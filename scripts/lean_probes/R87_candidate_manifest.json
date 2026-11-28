@@ -1,0 +1,138 @@
+{
+  "status": "R87_R1_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46167998566,
+    "head": "0457ff3be9b611a377ec21a9833ffabbaff4b9e1",
+    "tree": "bfb2a7c1ee3fd88c1d53a4108a8908d407ecccf7",
+    "module": "artifacts.«olean-r86».ValidCheckpointR86",
+    "olean_sha256": "fc1463c2ac49ffbe54d080191d79bea8af2c9a58c222cbeb5c74d2a9746286ab",
+    "olean_bytes": 127232,
+    "artifact_local_id": 15272473382,
+    "artifact_local_name": "codeai-olean-r86-local-46167998566-1",
+    "artifact_local_sha256": "f5ba31ae8d45dec535640ba20302943166b9d854eb4e8c57a6a178124de8b484",
+    "artifact_independent_id": 15273092042,
+    "artifact_independent_name": "codeai-olean-r86-independent-46167998566-1",
+    "artifact_independent_sha256": "a3bfdc3efe1b0b559f984ec3230a43a308f27d20f214a0927cc04c124e1a40b8",
+    "direct_digest": "69c1f1f702563ba9a8b6f44df7f7898196b67ab8de097063911de187b90c1b4e",
+    "mcp_digest": "b30eb4ff4dd858f6ebec389ca2e1ea00eb4925cf60879c3dc40c9b5f4d5b86a0",
+    "key": "67710940bd7fff85bfad2070d2974116ef3c35b5109dffb76d12704213e9614b",
+    "diagnostics_digest": "65f9ba30803a96525b5a3836ae7d14395a112869f703d7a88a9255e76c290c04",
+    "manifest_digest": "8bcac11f6bf94e6827485a5f6b38f9d3f7f2979dfcd953a24bbeb83183d62bf6",
+    "replay_digest": "31cbe39dfd2c8e083112be0d9db1cd1105abcc2d24be489793f7726f47d2b530",
+    "r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "sandbox_job_id": 141049768171,
+    "independent_job_id": 141052052438,
+    "certified_audits": 481,
+    "complete_proofs": 382
+  },
+  "new_theorem_candidates": [
+    "KuuOSR87.registry_view_agrees",
+    "KuuOSR87.registry_view_injective",
+    "KuuOSR87.map_eq_injective",
+    "KuuOSR87.cache_projections_injective",
+    "KuuOSR87.checkpoint_check_iff_observed",
+    "KuuOSR87.observed_eq_iff",
+    "KuuOSR87.checkpoint_check_iff_eq",
+    "KuuOSR87.checkpoint_check_cache_eq",
+    "KuuOSR87.checkpoint_check_endpoint_eq",
+    "KuuOSR87.checkpoint_check_iff_valid",
+    "KuuOSR87.restore_isSome_iff",
+    "KuuOSR87.partial_check_not_sufficient",
+    "KuuOSR87.actual_local_cache_eq",
+    "KuuOSR87.actual_local_endpoint_eq",
+    "KuuOSR87.bool_key_cover"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "covered_identical_accept",
+    "typed_restore_accept",
+    "covered_advanced_equal",
+    "endpoint_change_reject",
+    "typed_restore_wrong_endpoint_reject",
+    "pending_change_reject",
+    "trace_length_change_reject",
+    "trace_value_change_reject",
+    "cache_id_change_reject",
+    "cache_order_change_reject",
+    "none_empty_distinguished",
+    "typed_restore_wrong_cache_reject",
+    "partial_key_false_positive",
+    "added_key_detects_difference",
+    "actual_local_match",
+    "actual_local_cache_reject"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_checkpoint_comparison_v1.lean",
+      "sha256": "56dbcf9f9a6b7bb91bfe81706d138c21feff6ebc6f473782483b083fca3fb6bf",
+      "bytes": 8768
+    },
+    {
+      "name": "codeai_registry_checkpoint_comparison_v1_tests.lean",
+      "sha256": "b3ad7ac3066d31f3d7611d0ab08772d56a0ccf8b60d9bdbac5ab99c420dd854e",
+      "bytes": 3859
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "required_direct_references": {
+    "KuuOSR87.registry_view_injective": [
+      "KuuOSR87.registry_view_agrees"
+    ],
+    "KuuOSR87.observed_eq_iff": [
+      "KuuOSR87.registry_view_injective",
+      "KuuOSR87.map_eq_injective",
+      "KuuOSR87.cache_projections_injective"
+    ],
+    "KuuOSR87.checkpoint_check_iff_eq": [
+      "KuuOSR87.checkpoint_check_iff_observed",
+      "KuuOSR87.observed_eq_iff"
+    ],
+    "KuuOSR87.checkpoint_check_cache_eq": [
+      "KuuOSR87.checkpoint_check_iff_observed",
+      "KuuOSR87.cache_projections_injective"
+    ],
+    "KuuOSR87.checkpoint_check_endpoint_eq": [
+      "KuuOSR87.registry_view_agrees",
+      "KuuOSR87.checkpoint_check_iff_observed"
+    ],
+    "KuuOSR87.checkpoint_check_iff_valid": [
+      "KuuOSR87.checkpoint_check_iff_eq",
+      "KuuOSR86.valid_unique"
+    ],
+    "KuuOSR87.restore_isSome_iff": [
+      "KuuOSR87.checkpoint_check_iff_valid"
+    ],
+    "KuuOSR87.actual_local_cache_eq": [
+      "KuuOSR87.checkpoint_check_cache_eq"
+    ],
+    "KuuOSR87.actual_local_endpoint_eq": [
+      "KuuOSR87.checkpoint_check_endpoint_eq"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 496,
+    "complete_proofs": 397,
+    "new_mcp": 15,
+    "reused_mcp": 481
+  },
+  "authority": {
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "registry_authentication_proved": false,
+    "proof_authority": false,
+    "action_authority": false,
+    "arbitrary_checkpoint_admission": false,
+    "runtime_complexity_proved": false,
+    "partial_observation_global_admission": false
+  }
+}
