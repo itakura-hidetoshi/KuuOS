@@ -1,0 +1,235 @@
+{
+  "status": "R106_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46282017735,
+    "head": "a4cf6729642e2ccbfe3f8ba15d642806a53cb586",
+    "tree": "435773f6215a620d90602ec6c66b098c86b03a68",
+    "module": "artifacts.«olean-r105».ContextFaultsR105",
+    "olean_sha256": "c5f8f9a07fc9acc318f39f1a336abedbfd5d35c0d8625e14ec4a68e00c924676",
+    "olean_bytes": 209160,
+    "artifact_local_id": 15318569730,
+    "artifact_local_name": "codeai-olean-r105-local-46282017735-1",
+    "artifact_local_sha256": "24b7edb6efb0f043dc11e291605ee02c46fac43f4454b1818bdcdf641578f3f9",
+    "artifact_independent_id": 15319363039,
+    "artifact_independent_name": "codeai-olean-r105-independent-46282017735-1",
+    "artifact_independent_sha256": "7d73e21d60f4d272ff574f85a85f01783a768b90c7b9ba7254dec68b27f1bee9",
+    "direct_digest": "d1fa1eb77cadc6ffa6de9479a96e10281a9f230494cfb448d2980e82d7f0ade5",
+    "mcp_digest": "199d03df738ab9fbec3ad7f50f1de91972136aef84e00e9354fa7afd6a9057df",
+    "key": "cdd0edb1371a37680219d5169771f10935186114c72bbda935bac044cf4b48d7",
+    "diagnostics_digest": "55799d6d95b34fb562e446ebaa3dd9571f48e02f335bf7ea8f4b82facb93b5ef",
+    "manifest_digest": "ea6df5df907c1a616aba245ebc027ddc954902b23d6c25ca0d95ec01a4f2eabc",
+    "replay_digest": "cc5841238a378b1b83e5c385af407ee8767cc219a334a02e80f8638741ff4cd2",
+    "sandbox_job_id": 141406105021,
+    "independent_job_id": 141411104664,
+    "certified_audits": 741,
+    "complete_proofs": 642,
+    "r101_r1_failure_evidence_digest": "d905b0e62ca07fc59619237867fea74b202ffa0f8911766db39c8537ae3cc344",
+    "r102_r1_failure_evidence_digest": "4703868aab4e56e3b929718fd8ac50aec587e819b10a1352894679b8dbd982b6",
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a",
+    "r94_r1_failure_evidence_digest": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "r94_r2_failure_evidence_digest": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "r95_r1_failure_evidence_digest": "06c0a226933ec1a15cb09c3ac7cf9e18034366c923b9d82621eb94262cd8ffc4",
+    "r98_r1_failure_evidence_digest": "6a317e082111ddba6d160dc00d4b82a6f0b03b98e0bc693d989cfcf401dd1562",
+    "r99_r1_failure_evidence_digest": "4f447e2ca18475f9b4c1a0bab804efc13cde084e7e3ba48eabf51ba01f9b7d86"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR106.residual_bit_clear_iff",
+    "KuuOSR106.scope_residual_empty_iff",
+    "KuuOSR106.residual_inventory_empty_iff",
+    "KuuOSR106.fault_after_bit",
+    "KuuOSR106.cache_fault_after_bit",
+    "KuuOSR106.scope_faults_after_mask",
+    "KuuOSR106.scope_faults_after_repair",
+    "KuuOSR106.context_faults_after_repair",
+    "KuuOSR106.repair_accepted_iff",
+    "KuuOSR106.scope_includes_self",
+    "KuuOSR106.inventory_includes_self",
+    "KuuOSR106.least_repair_sufficient",
+    "KuuOSR106.successful_plan_contains_faults",
+    "KuuOSR106.missing_fault_nogo",
+    "KuuOSR106.empty_repair_preserves_sources",
+    "KuuOSR106.actual_least_repair_sufficient"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "empty_preserves_sources",
+    "left_exact_repair",
+    "right_exact_repair",
+    "outside_exact_repair",
+    "all_three_sources_repaired",
+    "left_missing_rejected",
+    "right_missing_rejected",
+    "outside_missing_rejected",
+    "overlap_double_faults_both_needed",
+    "overwritten_fault_still_needed",
+    "cache_alias_same_repair",
+    "out_of_scope_value_preserved",
+    "least_repair_matrix",
+    "residual_exact_matrix",
+    "inclusion_success_matrix",
+    "actual_least_repair"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_context_repair_v1.lean",
+      "sha256": "09d548f60b1018e17aee790814888e0b31cb59e4b6c5c719435707eff76f8dca",
+      "bytes": 8342
+    },
+    {
+      "name": "codeai_registry_context_repair_v1_tests.lean",
+      "sha256": "50db83272ead6a465aabcaf4a8769fce591127a5f68c270457578902dfe8f44e",
+      "bytes": 5659
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 757,
+    "complete_proofs": 658,
+    "new_mcp": 16,
+    "reused_mcp": 741
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure",
+    "r94-r1-failure",
+    "r94-r2-failure",
+    "r95-r1-failure",
+    "r98-r1-failure",
+    "r99-r1-failure",
+    "r101-r1-failure",
+    "r102-r1-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false,
+    "global_termination_proved": false,
+    "monotone_progress_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR106.scope_residual_empty_iff": [
+      "KuuOSR105.clear_scope_iff_empty",
+      "KuuOSR106.residual_bit_clear_iff"
+    ],
+    "KuuOSR106.residual_inventory_empty_iff": [
+      "KuuOSR106.scope_residual_empty_iff"
+    ],
+    "KuuOSR106.scope_faults_after_mask": [
+      "KuuOSR106.fault_after_bit",
+      "KuuOSR106.cache_fault_after_bit"
+    ],
+    "KuuOSR106.scope_faults_after_repair": [
+      "KuuOSR101.packet_mask_select_coverage",
+      "KuuOSR106.scope_faults_after_mask"
+    ],
+    "KuuOSR106.context_faults_after_repair": [
+      "KuuOSR106.scope_faults_after_repair"
+    ],
+    "KuuOSR106.repair_accepted_iff": [
+      "KuuOSR105.accepted_glue_iff_no_faults",
+      "KuuOSR106.context_faults_after_repair",
+      "KuuOSR106.residual_inventory_empty_iff"
+    ],
+    "KuuOSR106.inventory_includes_self": [
+      "KuuOSR106.scope_includes_self"
+    ],
+    "KuuOSR106.least_repair_sufficient": [
+      "KuuOSR106.repair_accepted_iff",
+      "KuuOSR106.inventory_includes_self"
+    ],
+    "KuuOSR106.successful_plan_contains_faults": [
+      "KuuOSR106.repair_accepted_iff"
+    ],
+    "KuuOSR106.missing_fault_nogo": [
+      "KuuOSR106.successful_plan_contains_faults"
+    ],
+    "KuuOSR106.actual_least_repair_sufficient": [
+      "KuuOSR106.least_repair_sufficient"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/lean_probes/codeai_registry_exact_repair_count_v1.lean": "6c02718ccedbab08fbbf8423fc66ac634b2f3583e80417fff7c02ed41ed6a3ba",
+    "scripts/lean_probes/codeai_registry_exact_repair_count_v1_tests.lean": "67c175b7c26f7572fdefa6bde88da4ccbdf4d6e922ed835ef5085b7fcef05da3",
+    "scripts/lean_probes/R100_candidate_manifest.json": "154dd2caf52b815cab9bad1f9fed144d558fd9d7723e934d7c168f09e7d56078",
+    "scripts/check_codeai_olean_registry_exact_repair_count_v1_r100.py": "ab010b5b5a1b6863ff821650bd047cf79421cdfb5900a1172f2a8732d8c60886",
+    ".github/workflows/codeai-olean-registry-exact-repair-count-v1-r100.yml": "0b9bf03bc51405ba7dc47ded4f84fea27eff16595f5150ea4cd5fa3bd412ea15",
+    "scripts/lean_probes/codeai_registry_repair_coverage_v1.lean": "434a537351294685b405a2958607720bbc43dcc34959a84bda0db79f31322db5",
+    "scripts/lean_probes/codeai_registry_repair_coverage_v1_tests.lean": "8677547e9f4b5b17abc2761ef5661f720ddf3656f5596d58f31eaebeff5b81ca",
+    "scripts/lean_probes/R101_candidate_manifest.json": "ddf711175ecb6551ad9cfbbe54d1171e3dbb28249b476f4dab8dd9f111dcfe46",
+    "scripts/check_codeai_olean_registry_repair_coverage_v1_r101.py": "ddbf8e26f96ac947e88225a4c3741bce5503380bf855cf617383986cbdb56f1b",
+    ".github/workflows/codeai-olean-registry-repair-coverage-v1-r101.yml": "2c91557e18ba1a7f055d7363a61f5659f287029d9515813d84756f4071531237",
+    "scripts/lean_probes/codeai_registry_repair_coverage_v1_tests_r2.lean": "fc69978e024b0ff335d5ef95dd84c2325f43401e67ec21927cceeedcb3454114",
+    "scripts/lean_probes/R101_R2_candidate_manifest.json": "f6c95bb50bc98d35217e11102d021dbd6ce96e9a7e0edcfcbcf711ecdafaa163",
+    "scripts/check_codeai_olean_registry_repair_coverage_v1_r101_r2.py": "bea88a06532a3ec3ef4f43e6e741df05e4a4b03f96036c639990ab5d8a435abd",
+    ".github/workflows/codeai-olean-registry-repair-coverage-v1-r101-r2.yml": "4929a7c0c83dd44da2e0aba9e46923b4af1a1f8087c37ef381ece32b3cb2963e",
+    "scripts/lean_probes/R101_R1_failure_evidence.json": "d905b0e62ca07fc59619237867fea74b202ffa0f8911766db39c8537ae3cc344",
+    "scripts/lean_probes/codeai_registry_overlap_compatibility_v1.lean": "cff31523cadd460beadbc818bcd2caa923749e110db19ead0056604802860082",
+    "scripts/lean_probes/codeai_registry_overlap_compatibility_v1_tests.lean": "4234a49d77163b4cd69b9876b38733bbb6b2ebb0f835d33febee54dc2441faaa",
+    "scripts/lean_probes/R102_candidate_manifest.json": "9ca40e3c66702db2bff8a0f43e4cd76d37150ac35010c9bb2615fd29f4ad7edc",
+    "scripts/check_codeai_olean_registry_overlap_compatibility_v1_r102.py": "821e0f83ec3b421315f9bd5ad4a9d4533bf62a4c7eab90c63edd42594c2b8d99",
+    ".github/workflows/codeai-olean-registry-overlap-compatibility-v1-r102.yml": "4c8204025befe09756fada7cebf74f92c649e9cc9093d067346303b3c17b6136",
+    "scripts/lean_probes/codeai_registry_overlap_compatibility_v1_tests_r2.lean": "2622fb79c0aad4329dce89a7f0fe5658b444278afcaadd27c5638db871df3c58",
+    "scripts/lean_probes/R102_R2_candidate_manifest.json": "2af8f7cff42fe5df3c4b7c15d7a4f8a489d779cdad82aac153e42eb111e55011",
+    "scripts/check_codeai_olean_registry_overlap_compatibility_v1_r102_r2.py": "44d7c9e8d54986d593860108a6012f2bd93f22b0f1f6637a232d8a25d3c844c3",
+    ".github/workflows/codeai-olean-registry-overlap-compatibility-v1-r102-r2.yml": "3ff342cf8403edcf12941eefd3cb2481683c068168e66193e1e73551f4bfd9b2",
+    "scripts/lean_probes/R102_R1_failure_evidence.json": "4703868aab4e56e3b929718fd8ac50aec587e819b10a1352894679b8dbd982b6",
+    "scripts/lean_probes/codeai_registry_repair_gluing_v1.lean": "cca31ddad7d6dbdffe1ff42caf1f360c09eeef25851fcde181693ba99e2e84b9",
+    "scripts/lean_probes/codeai_registry_repair_gluing_v1_tests.lean": "0c302b451741a3e8ad6fbd4ae8208d1ee1472523f19e574fc4ab1bfa63192ea1",
+    "scripts/lean_probes/R103_candidate_manifest.json": "4e42573aa7c0fd2b8556990edc8af300b3648de57c333ef89936ce7f7258b611",
+    "scripts/check_codeai_olean_registry_repair_gluing_v1_r103.py": "54b6b3154eb70a0f25ce1c10a1612ff61a9ae2c87a20e6dec07b61874cfac759",
+    ".github/workflows/codeai-olean-registry-repair-gluing-v1-r103.yml": "af45d4118efb51a8451c7be40778b35ccbc487994900c1394e236be62d423d4b",
+    "scripts/lean_probes/codeai_registry_context_gluing_v1.lean": "11d2bfb1fb71b756f52cea5fbde88f9e3d3e8c991a629884ca27e9b92ebf329c",
+    "scripts/lean_probes/codeai_registry_context_gluing_v1_tests.lean": "b9c4a3dbf5ef5191782ab357ed6f4dc51a5e676557a6343edd8aa85c4cb1d115",
+    "scripts/lean_probes/R104_candidate_manifest.json": "1481136dfda210079c63ed618d4e6d872b59694c90539acaa9b1b27b3a2af111",
+    "scripts/check_codeai_olean_registry_context_gluing_v1_r104.py": "3cf2ef1930dd8547c672f1f62087f91997186d0a990ddb4edb182a4797766b57",
+    ".github/workflows/codeai-olean-registry-context-gluing-v1-r104.yml": "8d2bcf0b01022e9543344ac836e7ffcf2563b947f59f0bb17cd5d12c48e151c2",
+    "scripts/lean_probes/codeai_registry_context_faults_v1.lean": "7b4e52f0409c4791ee815fabe5ac72c5470b6f8377a32631d8b36f2fca5f71ab",
+    "scripts/lean_probes/codeai_registry_context_faults_v1_tests.lean": "39b9aa98db5736776c4015230354717b1b4d0195337859dfad23db209b18d02a",
+    "scripts/lean_probes/R105_candidate_manifest.json": "5ddd12a935427bc369da38d80cb8ba8633216ce54e6d21ba69c69e22cf1bf2f0",
+    "scripts/check_codeai_olean_registry_context_faults_v1_r105.py": "9022dded26b208bf8a4125f1cd733ec476db4bbd9b996cd95b25fba191df3f59",
+    ".github/workflows/codeai-olean-registry-context-faults-v1-r105.yml": "38319a7c35dbc18d96cecb41256de4476d8ab93a71011cfabad31a64ecbc383a"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP exact research HEAD/tree, completed run, both job steps, decoded logs, artifact metadata and parent source hashes",
+    "workflow_completed_at": "2026-11-29T16:42:07Z",
+    "independent_marker": "R105_INDEPENDENT_CONTEXT_FAULTS_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "Fixed target context and scopes. Pure target-block replacements on separate copies of left/right/base. Residual faults are exact original source-labelled faults minus selected masks; accepted gluing iff masks include all faults. Least only for this fixed family under componentwise inclusion, not arbitrary edit costs, authority, or actual writes.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT"
+}
