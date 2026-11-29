@@ -1,0 +1,41 @@
+{
+  "schema": "kuuos.codeai.r99.r1.failure-evidence.v1",
+  "head": "6ffd8dc60b911ba9beee8ae3bb98926d885a397e",
+  "tree": "33e8505d1e5fa451415adbd75cf39b6ee64f8ff0",
+  "run_id": 46246156567,
+  "attempt": 1,
+  "sandbox_job_id": 141293656471,
+  "independent_job_id": 141295527977,
+  "workflow_conclusion": "failure",
+  "failed_step": 13,
+  "failed_step_name": "Verify R99 registry bounded repair",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15304591153,
+  "artifact_name": "codeai-olean-r99-local-46246156567-1",
+  "artifact_sha256": "0658becdb370a61e4486e99334f1a825f05e67dcb63c98e3ece96663bc70cb4f",
+  "decoded_log_sha256": "3566a6ec5935a5d7b9e0a1dfcd96451083a40d8feba323208574ff2d00f705e6",
+  "diagnostics": [
+    {
+      "line": 56,
+      "column": 52,
+      "log_line": "2026-11-29T09:17:37.9403835Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r99/BoundedRepairR99.lean:56:52: error: Application type mismatch: The argument",
+      "context": [
+        "2026-11-29T09:17:37.9404959Z   ih",
+        "2026-11-29T09:17:37.9405538Z has type",
+        "2026-11-29T09:17:37.9407500Z   step p p✝ → RepairTrace step (n✝ + 1) p q✝",
+        "2026-11-29T09:17:37.9408055Z but is expected to have type",
+        "2026-11-29T09:17:37.9408596Z   RepairTrace step (n✝ + 1) p ?m.46",
+        "2026-11-29T09:17:37.9409114Z in the application",
+        "2026-11-29T09:17:37.9409552Z   RepairTrace.snoc ih",
+        "2026-11-29T09:17:37.9419932Z Traceback (most recent call last):",
+        "2026-11-29T09:17:37.9444861Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_bounded_repair_v1_r99.py\", line 307, in <module>",
+        "2026-11-29T09:17:37.9445798Z     if __name__=='__main__':main()",
+        "2026-11-29T09:17:37.9446284Z                             ^^^^^^"
+      ]
+    }
+  ],
+  "source_sha256": "a42a0ee051b24591022566b5396db82352fa476a2f1c0730db9855e1f9002e12",
+  "tests_sha256": "c46d173e0059a707c23156f1fb02372f17362252b4cfccd92c223be0302423aa",
+  "scope": "Observed GitHub MCP decoded job log and artifact metadata. R1 is not a certified parent. Archive bytes not downloaded or rehashed locally.",
+  "repair": "The dependent induction hypothesis expects the original prepend edge as an explicit argument. Use RepairTrace.snoc (ih edge) advance. Preserve the theorem statement, runRepair definition, all other proofs and all comparison controls."
+}
