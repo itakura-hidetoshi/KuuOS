@@ -1,0 +1,336 @@
+{
+  "parent": {
+    "run_id": 46208871974,
+    "head": "88b8b5e243e030a8bc4bbab11edb9e7ffbf726cc",
+    "tree": "a5b1fce02d779871cfb6d5c79ff0f6f265c72cfa",
+    "module": "artifacts.«olean-r90».PacketReplayR90",
+    "olean_sha256": "cedd09e18b7caa4d551d992d2890925d7053ca1d45aaade0ba9752e48bdbd7cb",
+    "olean_bytes": 472096,
+    "artifact_local_id": 15288179830,
+    "artifact_local_name": "codeai-olean-r90-r2-local-46208871974-1",
+    "artifact_local_sha256": "74b4092b0511e201f04f0e57eb5558c02a7ec11e0bf0e84034021bf811ecf7b9",
+    "artifact_independent_id": 15289247494,
+    "artifact_independent_name": "codeai-olean-r90-r2-independent-46208871974-1",
+    "artifact_independent_sha256": "e0e1382ea7d7947a9f9b935cb2e66207b9addf77fdd1f431b4c9123d71695a59",
+    "direct_digest": "96940759f88d651f0487ac20a6e0118afda131acff8053b1f66e61a379f8efbb",
+    "mcp_digest": "a67778ed65677a511107a3f3f5ec2499cee08706a5bc9369cac7ea19c931d855",
+    "key": "d2fa43304b01d1e48c023228b784a4b5a42cf01c438cc3fb749249c5bb3a7a91",
+    "diagnostics_digest": "fba8b6cb98f5396ecbabd3fd4001adf9f2a771495acf636f8033b4313247bdd0",
+    "manifest_digest": "360698956cd4cb23f7653ea38253ce9acb0ca45fe1b298076630226cde328843",
+    "replay_digest": "77d655daf65ef4f463e4f10849a1bc90776a30644c2c7b1d49c977fbd2373183",
+    "r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "sandbox_job_id": 141177808606,
+    "independent_job_id": 141180021912,
+    "certified_audits": 541,
+    "complete_proofs": 442
+  },
+  "new_theorem_candidates": [
+    "KuuOSR91.forget_bump",
+    "KuuOSR91.finish_rows_projection",
+    "KuuOSR91.diagnose_rows_projection",
+    "KuuOSR91.finish_rows_failure_sound",
+    "KuuOSR91.diagnose_rows_failure_sound",
+    "KuuOSR91.row_failure_complete",
+    "KuuOSR91.diagnose_rows_failure_iff",
+    "KuuOSR91.row_failure_position_bound",
+    "KuuOSR91.row_failure_unique",
+    "KuuOSR91.row_failure_iff_replay_rejected",
+    "KuuOSR91.terminal_diagnosis_exact",
+    "KuuOSR91.packet_diagnosis_exact",
+    "KuuOSR91.packet_diagnosis_none_iff",
+    "KuuOSR91.actual_packet_diagnosis_iff"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "valid_packet_no_fault",
+    "missing_second_row_at_one",
+    "missing_first_row_at_zero",
+    "first_row_mismatch_at_zero",
+    "second_row_mismatch_at_one",
+    "extra_row_at_end",
+    "pending_mismatch_at_end",
+    "endpoint_mismatch",
+    "cache_ids_mismatch",
+    "cache_values_mismatch",
+    "correct_blocked_packet_no_fault",
+    "dropped_blocked_suffix_at_one",
+    "extra_blocked_row_at_one",
+    "empty_packet_no_fault",
+    "actual_packet_no_fault",
+    "actual_missing_row_fault"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_packet_diagnostics_v1_r3.lean",
+      "sha256": "84291e737e8cd922ee933672c2762e9105d32303bc05c7eeed962caf4df55b03",
+      "bytes": 15767
+    },
+    {
+      "name": "codeai_registry_packet_diagnostics_v1_tests.lean",
+      "sha256": "d63ca2c54a51925bfd8957f5477ddee6e154cfe523c4bf4a979f60294aae8d01",
+      "bytes": 4219
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 555,
+    "complete_proofs": 456,
+    "new_mcp": 14,
+    "reused_mcp": 541
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "terminal_reason_individual_iff_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false
+  },
+  "status": "R91_R3_SOURCE_CANDIDATE_UNVERIFIED",
+  "required_direct_references": {
+    "KuuOSR91.diagnose_rows_projection": [
+      "KuuOSR91.finish_rows_projection",
+      "KuuOSR91.forget_bump"
+    ],
+    "KuuOSR91.diagnose_rows_failure_sound": [
+      "KuuOSR91.finish_rows_failure_sound"
+    ],
+    "KuuOSR91.diagnose_rows_failure_iff": [
+      "KuuOSR91.diagnose_rows_failure_sound",
+      "KuuOSR91.row_failure_complete"
+    ],
+    "KuuOSR91.row_failure_unique": [
+      "KuuOSR91.row_failure_complete"
+    ],
+    "KuuOSR91.row_failure_iff_replay_rejected": [
+      "KuuOSR91.diagnose_rows_projection",
+      "KuuOSR91.row_failure_complete",
+      "KuuOSR91.diagnose_rows_failure_sound"
+    ],
+    "KuuOSR91.packet_diagnosis_exact": [
+      "KuuOSR91.diagnose_rows_projection",
+      "KuuOSR91.terminal_diagnosis_exact"
+    ],
+    "KuuOSR91.packet_diagnosis_none_iff": [
+      "KuuOSR91.packet_diagnosis_exact",
+      "KuuOSR90.packet_check_iff_expected"
+    ],
+    "KuuOSR91.actual_packet_diagnosis_iff": [
+      "KuuOSR91.packet_diagnosis_none_iff"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/check_codeai_olean_registry_packet_replay_v1_r90_r2.py": "159b33eec3595c2758316f851f79dd9c39c0cc0858f25ef56f9d7cbb5d8d1b5a",
+    "scripts/lean_probes/R90_R2_candidate_manifest.json": "09baf92367841ef795cacdfaa27cb2d91b30b0425ae8bb41cf577aa906d3d4c6",
+    "scripts/lean_probes/codeai_registry_packet_replay_v1_r2.lean": "32fe94dc367c986bd1de9e0d2640a26424bf64654875dce64003add0eca1de2d",
+    "scripts/lean_probes/codeai_registry_packet_replay_v1_tests.lean": "08359b68f94f662d7045fd364ffd9633b0619789474058d98fb4b1083d09f2fe",
+    ".github/workflows/codeai-olean-registry-packet-replay-v1-r90-r2.yml": "33059234b39c8e9127dbc8353856cfc1f1ac52f6f0191da65a23627aca0317be",
+    "scripts/lean_probes/codeai_registry_packet_diagnostics_v1.lean": "5c9e7d94f7ce4661916daf5829261f821cf788dfd597bfe823e3f59cc55b3b81",
+    "scripts/lean_probes/codeai_registry_packet_diagnostics_v1_tests.lean": "d63ca2c54a51925bfd8957f5477ddee6e154cfe523c4bf4a979f60294aae8d01",
+    "scripts/lean_probes/R91_candidate_manifest.json": "c21cdb6a048892e7c0d87937a5e4ccc23ff4427b96b2888768879c0946b88c8b",
+    "scripts/check_codeai_olean_registry_packet_diagnostics_v1_r91.py": "084253527a3dfc413cbb88df5ea3e9067b7c8b257002e6298734f11ee341c294",
+    ".github/workflows/codeai-olean-registry-packet-diagnostics-v1-r91.yml": "fd5f4e8950f339b7f4f64b4eeed03b8cf74fa9cd6fe4e7fd8a25c821e1cda6bd",
+    "scripts/lean_probes/codeai_registry_packet_diagnostics_v1_r2.lean": "eefbebac8d65381b4a429bc75b4ff1877c7c8c7378e76aad8c9798915bd4eaf4",
+    "scripts/lean_probes/R91_R2_candidate_manifest.json": "26a6117b062c06eb220961d97bc1b2d106f4fa3643c476ee0327ee8fb3940fbf",
+    "scripts/check_codeai_olean_registry_packet_diagnostics_v1_r91_r2.py": "7f35da20c07b9f04dd3dfd0fb5daeab7245413ff913f25d268629a15c8add39d",
+    ".github/workflows/codeai-olean-registry-packet-diagnostics-v1-r91-r2.yml": "4bd1181d59ddd57f673cfe9a02d0b3b77f5915f2d12b3ab0011ae6d06125f8e4"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP read only; run and job API plus decoded job logs and artifact metadata",
+    "independent_certification_observed": true,
+    "independent_marker": "R90_INDEPENDENT_PACKET_REPLAY_GREEN",
+    "workflow_completed_at": "2026-11-29T01:13:39Z",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false,
+    "parent_source_recompiled": false,
+    "main_observed": "3f000e991228b20dece1049bbeec5876e807440b"
+  },
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT",
+  "repair": {
+    "r1_head": "8c29064a8a9aa69a0565805be9e8f18e3b4ff414",
+    "r1_tree": "b482b53c117a0362b0031e2a3bb7bd2bbcf135e1",
+    "r1_run": 46212395298,
+    "r1_sandbox_job": 141188781898,
+    "r1_independent_job": 141189928570,
+    "r1_artifact_id": 15290845215,
+    "r1_artifact_name": "codeai-olean-r91-local-46212395298-1",
+    "r1_artifact_sha256": "e9496206906bc31ac2709bcd1a1d45d676bf64011e264d2988356c687d529113",
+    "r1_formal_sha256": "5c9e7d94f7ce4661916daf5829261f821cf788dfd597bfe823e3f59cc55b3b81",
+    "r1_computation_sha256": "d63ca2c54a51925bfd8957f5477ddee6e154cfe523c4bf4a979f60294aae8d01",
+    "r1_manifest_sha256": "c21cdb6a048892e7c0d87937a5e4ccc23ff4427b96b2888768879c0946b88c8b",
+    "r1_verifier_sha256": "084253527a3dfc413cbb88df5ea3e9067b7c8b257002e6298734f11ee341c294",
+    "r1_workflow_sha256": "fd5f4e8950f339b7f4f64b4eeed03b8cf74fa9cd6fe4e7fd8a25c821e1cda6bd",
+    "changed_theorem": "KuuOSR91.row_failure_complete",
+    "diagnostics": [
+      {
+        "line": 195,
+        "column": 10,
+        "case": "wrongPending.nil",
+        "message": "unsolved goals"
+      },
+      {
+        "line": 196,
+        "column": 16,
+        "case": "wrongPending.cons",
+        "message": "unsolved goals"
+      }
+    ],
+    "r1_admitted": false,
+    "r1_source_recompiled": false,
+    "r1_direct_succeeded": false,
+    "r1_mcp_executed": false,
+    "old_fragments": [
+      "    | nil => simp only [diagnoseRows, finishRows, if_pos rfl, if_neg bad]\n",
+      "      simp only [diagnoseRows, stop, finishRows, if_pos rfl, if_neg bad]\n"
+    ],
+    "new_fragments": [
+      "    | nil =>\n      simp only [diagnoseRows, finishRows, if_pos rfl, if_neg bad]\n      exact if_pos True.intro\n",
+      "      simp only [diagnoseRows, stop, finishRows, if_pos rfl, if_neg bad]\n      exact if_pos True.intro\n"
+    ]
+  },
+  "repair_r2": {
+    "r2_head": "e8e270edaba62ad4a1bb8553cfb3fe3c9c47f16b",
+    "r2_tree": "4ff73ecddcff871ed86db2e1e795a4a26946db9b",
+    "r2_run": 46214202016,
+    "r2_sandbox_job": 141194433262,
+    "r2_independent_job": 141196445957,
+    "r2_artifact_id": 15291815422,
+    "r2_artifact_name": "codeai-olean-r91-r2-local-46214202016-1",
+    "r2_artifact_sha256": "6f7710f1a18f9e40046dda1f18671ba84e22d84560fd5843240426e0385bec3c",
+    "r2_formal_sha256": "eefbebac8d65381b4a429bc75b4ff1877c7c8c7378e76aad8c9798915bd4eaf4",
+    "r2_manifest_sha256": "26a6117b062c06eb220961d97bc1b2d106f4fa3643c476ee0327ee8fb3940fbf",
+    "r2_verifier_sha256": "7f35da20c07b9f04dd3dfd0fb5daeab7245413ff913f25d268629a15c8add39d",
+    "r2_workflow_sha256": "4bd1181d59ddd57f673cfe9a02d0b3b77f5915f2d12b3ab0011ae6d06125f8e4",
+    "r2_computation_sha256": "d63ca2c54a51925bfd8957f5477ddee6e154cfe523c4bf4a979f60294aae8d01",
+    "r2_direct_digest": "25c96fbc63f512775c63004e4a0cd573882d219e4d4b8b968640f71871c63a8c",
+    "r2_module_manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 883776,
+          "name": "PacketDiagnosticsR91.olean",
+          "sha256": "69cb476b2867c92a3c059216bac38c96aeb6cd82dbae03ee9562a4d2aa1669eb"
+        }
+      ],
+      "imported_audits": 555,
+      "imported_complete_proofs": 456,
+      "imported_replay_digest": "4c73783ba28bd5343cbcf5d2b5d32c0b3c8ed090c72a3d3e9ca95c2051955230",
+      "module": "artifacts.«olean-r91».PacketDiagnosticsR91",
+      "module_path": "artifacts/olean-r91/PacketDiagnosticsR91.olean",
+      "parent_imported_replay_digest": "77d655daf65ef4f463e4f10849a1bc90776a30644c2c7b1d49c977fbd2373183",
+      "parent_independent_run": 46208871974,
+      "parent_module": "artifacts.«olean-r90».PacketReplayR90",
+      "parent_olean_sha256": "cedd09e18b7caa4d551d992d2890925d7053ca1d45aaade0ba9752e48bdbd7cb",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r91.incremental-compiled-proof.v1",
+      "source_sha256": "38276862038bc51822b8dfbd0a37259bca73f7c4b9077e3b9b3d0c71849e3866",
+      "view_sha256": "ae6028f46ffed904a4563a02ef5cf300930cc71d67d7b1496144372da4fa434b"
+    },
+    "r2_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r2_comparisons": [
+      {
+        "actual_missing_row_fault": true,
+        "actual_packet_no_fault": true,
+        "cache_ids_mismatch": true,
+        "cache_values_mismatch": true,
+        "correct_blocked_packet_no_fault": true,
+        "dropped_blocked_suffix_at_one": true,
+        "empty_packet_no_fault": true,
+        "endpoint_mismatch": true,
+        "extra_blocked_row_at_one": true,
+        "extra_row_at_end": true,
+        "first_row_mismatch_at_zero": true,
+        "missing_first_row_at_zero": true,
+        "missing_second_row_at_one": true,
+        "pending_mismatch_at_end": true,
+        "second_row_mismatch_at_one": true,
+        "valid_packet_no_fault": true
+      }
+    ],
+    "r2_diagnostics": [
+      {
+        "result": {
+          "failed_dependencies": [],
+          "items": [],
+          "partial": false,
+          "still_elaborating_lines": null,
+          "success": true,
+          "timed_out": false
+        },
+        "severity": "error"
+      },
+      {
+        "result": {
+          "failed_dependencies": [],
+          "items": [
+            {
+              "column": 44,
+              "lean_tags": null,
+              "line": 196,
+              "message": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  simp only [diagnoseRows, finishRows, if_p̵o̵s̵ ̵r̵f̵l̵,̵ ̵i̵f̵_̵neg bad]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+              "severity": "warning"
+            },
+            {
+              "column": 50,
+              "lean_tags": null,
+              "line": 200,
+              "message": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  simp only [diagnoseRows, stop, finishRows, if_p̵o̵s̵ ̵r̵f̵l̵,̵ ̵i̵f̵_̵neg bad]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+              "severity": "warning"
+            }
+          ],
+          "partial": false,
+          "still_elaborating_lines": null,
+          "success": true,
+          "timed_out": false
+        },
+        "severity": "warning"
+      }
+    ],
+    "r2_admitted": false,
+    "r2_source_recompiled": false,
+    "r2_direct_succeeded": true,
+    "r2_mcp_succeeded": false,
+    "r2_independent_executed": false,
+    "changed_theorem": "KuuOSR91.row_failure_complete",
+    "old_fragments": [
+      "      simp only [diagnoseRows, finishRows, if_pos rfl, if_neg bad]\n",
+      "      simp only [diagnoseRows, stop, finishRows, if_pos rfl, if_neg bad]\n"
+    ],
+    "new_fragments": [
+      "      simp only [diagnoseRows, finishRows, if_neg bad]\n",
+      "      simp only [diagnoseRows, stop, finishRows, if_neg bad]\n"
+    ]
+  }
+}
