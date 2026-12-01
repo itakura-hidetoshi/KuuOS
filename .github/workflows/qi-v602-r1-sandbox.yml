@@ -1,0 +1,117 @@
+name: Qi v6.02 R1 isolated direct Lean and actual Lean MCP
+on:
+  push:
+    branches: [validation/qi-v602-r1-20261201]
+    paths:
+      - '.github/workflows/qi-v602-r1-sandbox.yml'
+      - 'scripts/qi_v602_r1_sandbox.py'
+      - 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.lean'
+permissions:
+  contents: read
+  actions: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: '042d0ffcf9ac7aeeda7bb10f68c401b3c69665b3'
+  PRIOR_BASE: '723c1b0101111955a54febc796a4194ccaeb4f41'
+  PRIOR_HEAD: '9d8381dcfc1156f9148947befd60545ff84756d1'
+  SOURCE: 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.lean'
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Reserve disk on disposable runner (unused SDKs only)
+        run: |
+          set -euo pipefail
+          df -h .
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+          done
+          df -h .
+      - name: Exact current canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '042d0ffcf9ac7aeeda7bb10f68c401b3c69665b3'
+          fetch-depth: 6
+          path: canonical
+          persist-credentials: false
+      - name: Exact validation input snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind candidate and frozen canonical input
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = ba6b7ebe22edaf71856c0bc1b8288c351aeb0a4c
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOuterReverseResidualV6_1.lean)" = f5573a1d2fb87d0cd42bfab5243c6d641c9542c2
+          test "$(git -C canonical hash-object scripts/ci_verified_pr_base_overlay_v1.py)" = be820085ad4bd1a586f0cb70fb5d9a1d9f25a473
+          test "$(git -C canonical hash-object scripts/ci_verified_pr_lineage_overlay_v1.py)" = e756874323590f9fd01639aff1db971f8089243b
+          test "$(git -C canonical hash-object scripts/ci_verified_additive_lineage_overlay_v1.py)" = 5866d69b8629f8a8a9932a19ccc88e43b49d40e3
+          test "$(git -C candidate hash-object "$SOURCE")" = 3d262ff4808ff29a8774fe315c43a52fe9e28267
+          test "$(git -C candidate hash-object scripts/qi_v602_r1_sandbox.py)" = 861b343f8b7a85c481fab36f869a649633e0f3ee
+          python3 -m py_compile candidate/scripts/qi_v602_r1_sandbox.py
+          mkdir -p "$RUNNER_TEMP/qi-v602-r1-evidence"
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Prefer verified cache for current canonical scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v602-r1-evidence/canonical-cache.log"
+      - name: If current artifact unavailable inherit exact bounded canonical lineage
+        if: steps.cache.outputs.restored != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 canonical/scripts/ci_verified_pr_lineage_overlay_v1.py --root canonical --base "$PRIOR_BASE" --head "$PRIOR_HEAD" --merge "$BASE" --report "$RUNNER_TEMP/qi-v602-r1-evidence/lineage-overlay.json" 2>&1 | tee "$RUNNER_TEMP/qi-v602-r1-evidence/lineage-overlay.log"
+      - name: Require verified dependencies and unchanged canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test -f .lake/build/lib/lean/KuuOSFormal.olean
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Direct pinned Lean and actual MCP on new v6.02 source
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v602_r1_sandbox.py --root canonical --candidate "candidate/$SOURCE" --out "$RUNNER_TEMP/qi-v602-r1-evidence/validation"
+      - name: Retain all evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v602-r1-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v602-r1-evidence/
+          if-no-files-found: warn
+          retention-days: 14
