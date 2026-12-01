@@ -444,6 +444,7 @@ jobs:
       # Read-only cross-PR artifact: exact scope and canonical producer
       # verified independently. A cache miss never skips Strict Lean.
       - name: Restore verified canonical Lean project artifact
+        id: canonical-project-artifact
         if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && steps.lean-pr-build-cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -454,6 +455,7 @@ jobs:
       # Prefer the certified complete base even when the PR has a RED partial
       # overlay. A refusal retains the ordinary Lake/Strict Lean fallback.
       - name: Restore verified base overlay for additive Lean PR
+        id: additive-pr-base
         if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
         shell: bash
         env:
@@ -469,8 +471,34 @@ jobs:
             --merge "$KUUOS_ACTUAL_TEST_MERGE" \
             --report artifacts/checks/lean-formal/base-overlay.json; then
             echo 'Verified base dependency overlay ready; Strict Lean still required.'
+            echo 'restored=true' >> "$GITHUB_OUTPUT"
           else
             echo 'Verified base overlay unavailable; retain ordinary Strict Lean fallback.'
+            echo 'restored=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      # Bounded fallback across exact-scope or purely additive Lean hops.
+      # Never substitute transport receipts for the selected Strict Lean check.
+      - name: Restore bounded verified PR lineage overlay
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && steps.canonical-project-artifact.outputs.restored != 'true' && steps.additive-pr-base.outputs.restored != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUUOS_ACTUAL_PR_BASE: ${{ github.event.pull_request.base.sha }}
+          KUUOS_ACTUAL_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          KUUOS_ACTUAL_TEST_MERGE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/checks/lean-formal
+          if git fetch --no-tags --depth=6 origin "$KUUOS_ACTUAL_TEST_MERGE" && \
+             test "$(git rev-parse HEAD)" = "$KUUOS_ACTUAL_TEST_MERGE" && \
+             python3 scripts/ci_verified_pr_lineage_overlay_v1.py --root "$PWD" \
+               --base "$KUUOS_ACTUAL_PR_BASE" --head "$KUUOS_ACTUAL_PR_HEAD" \
+               --merge "$KUUOS_ACTUAL_TEST_MERGE" \
+               --report artifacts/checks/lean-formal/lineage-overlay.json; then
+            echo 'Verified bounded lineage dependency overlay ready; Strict Lean still required.'
+          else
+            echo 'Verified bounded lineage unavailable; retain ordinary Strict Lean fallback.'
           fi
 
       # Keep the exact pinned Lean/Lake release and every existing strict
