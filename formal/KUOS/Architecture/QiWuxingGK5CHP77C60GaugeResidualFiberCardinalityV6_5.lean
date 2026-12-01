@@ -4,7 +4,7 @@ import Mathlib.Data.Sym.Card
 import Mathlib.Data.Finite.Card
 
 /-!
-Qi v6.05 R1: exact residual fiber cardinality.
+Qi v6.05 R2: exact residual fiber cardinality.
 Work over one finite coordinate set, coherent observed labels, and exact
 natural-number budget. Reuse mathlib's checked Sym.equivNatSumOfFintype.
 Do not confuse zero residual budget with an inconsistent observed budget.
@@ -72,8 +72,11 @@ def selectedV605Restrict (O : Finset A) (g : A → Nat) (N : Nat)
     selectedV605Residual O (N - selectedV604ObservedSum O g) := by
   refine ⟨fun x => f.val x.val, ?_⟩
   have hs := selectedV604Sum_split O g f.val f.property.1
-  have ht := f.property.2
+  have ht : (∑ x : A, f.val x) = N := f.property.2
   rw [selectedV605Missing_sum] at hs
+  rw [ht] at hs
+  change (∑ x : ↥(selectedV604Missing O), f.val x.val) =
+    N - selectedV604ObservedSum O g
   omega
 
 def selectedV605Restore (O : Finset A) (g : A → Nat) (N : Nat)
@@ -192,7 +195,11 @@ theorem selectedV605Refine_injective (O P : Finset A) (g : A → Nat) (N : Nat)
     (hOP : O ⊆ P) :
     Function.Injective (selectedV605Refine O P g N hOP) := by
   intro f q h
-  exact Subtype.ext (congrArg Subtype.val h)
+  apply Subtype.ext
+  have hv := congrArg
+    (fun z : selectedV605Fiber O g N => z.val) h
+  change f.val = q.val at hv
+  exact hv
 
 theorem selectedV605Refine_card_le (O P : Finset A) (g : A → Nat) (N : Nat)
     (hOP : O ⊆ P) :
