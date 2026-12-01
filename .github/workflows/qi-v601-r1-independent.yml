@@ -1,0 +1,106 @@
+name: Qi v6.01 R1 separate runner independent Lean
+on:
+  push:
+    branches: [validation/qi-v601-r1-20261201]
+    paths:
+      - '.github/workflows/qi-v601-r1-independent.yml'
+      - 'scripts/qi_v601_r1_independent.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: '2287cfd695fc04176f925e62706bce640ab89189'
+  PRIOR_BASE: '7ca2c76c095b8c4cac4311001203e6e12c0a7d51'
+  PRIOR_HEAD: '6767773b6e358fc94e222a43b3050904e3b4c33d'
+  SOURCE: 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOuterReverseResidualV6_1.lean'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Reserve disk on disposable runner (unused SDKs only)
+        run: |
+          set -euo pipefail
+          df -h .
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+          done
+          df -h .
+      - name: Exact current canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '2287cfd695fc04176f925e62706bce640ab89189'
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+      - name: Exact validation input snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind candidate and frozen canonical input
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = b16d84c18e272b566051acc1725a1d6b67ea3b59
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean)" = 23c207c01d74e37b959c4203e9c0b24034e9e091
+          test "$(git -C canonical hash-object scripts/ci_verified_pr_base_overlay_v1.py)" = be820085ad4bd1a586f0cb70fb5d9a1d9f25a473
+          test "$(git -C candidate hash-object "$SOURCE")" = f5573a1d2fb87d0cd42bfab5243c6d641c9542c2
+          test "$(git -C candidate hash-object scripts/qi_v601_r1_sandbox.py)" = 3c18c2d6404b19b3f9100be0c6aebcf349f3b976
+          test "$(git -C candidate hash-object scripts/qi_v601_r1_independent.py)" = 57bad9149684c66b1b20bf721d4215bbbc323669
+          python3 -m py_compile candidate/scripts/qi_v601_r1_sandbox.py candidate/scripts/qi_v601_r1_independent.py
+          mkdir -p "$RUNNER_TEMP/qi-v601-r1-independent-evidence"
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Prefer verified cache for current canonical scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v601-r1-independent-evidence/canonical-cache.log"
+      - name: If current artifact is unavailable inherit exact prior base via verified additive merge
+        if: steps.cache.outputs.restored != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 canonical/scripts/ci_verified_pr_base_overlay_v1.py --root canonical --base "$PRIOR_BASE" --head "$PRIOR_HEAD" --merge "$BASE" --report "$RUNNER_TEMP/qi-v601-r1-independent-evidence/base-overlay.json" 2>&1 | tee "$RUNNER_TEMP/qi-v601-r1-independent-evidence/base-overlay.log"
+      - name: Require verified dependencies and unchanged canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test -f .lake/build/lib/lean/KuuOSFormal.olean
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Fresh independent Lean and exact replay of 18 actual MCP receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v601_r1_independent.py --root canonical --candidate "candidate/$SOURCE" --out "$RUNNER_TEMP/qi-v601-r1-independent-evidence/validation"
+      - name: Retain all evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v601-r1-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v601-r1-independent-evidence/
+          if-no-files-found: warn
+          retention-days: 14
