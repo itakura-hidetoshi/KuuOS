@@ -1,0 +1,258 @@
+name: Qi v6.03 R1B Lake parent stability and actual Lean MCP
+on:
+  push:
+    branches: [validation/qi-v603-r1b-20261201]
+    paths:
+      - '.github/workflows/qi-v603-r1b-lake-parent.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: 'dae0e7107312dbc9f10a2cfcb7ed9b0526eeed8c'
+  BASE_TREE: 'f2ba309980effa4f8e9464ced7556998e3387668'
+  PRIOR_BASE: '042d0ffcf9ac7aeeda7bb10f68c401b3c69665b3'
+  PRIOR_HEAD: '13e79dd8e39b42dd6331882b6cf832a6c1d7f981'
+  SOURCE: 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeSiteCoordinateV6_3.lean'
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check disk capacity before optional SDK removal
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v603-r1b-evidence"
+      - name: Exact current canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'dae0e7107312dbc9f10a2cfcb7ed9b0526eeed8c'
+          fetch-depth: 8
+          path: canonical
+          persist-credentials: false
+      - name: Exact research input snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind candidate and frozen canonical input
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.lean)" = 0dd76ffa57c740d727ee621b6a3ca6f737f06bcf
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C canonical hash-object scripts/ci_verified_pr_base_overlay_v1.py)" = be820085ad4bd1a586f0cb70fb5d9a1d9f25a473
+          test "$(git -C canonical hash-object scripts/ci_verified_pr_lineage_overlay_v1.py)" = e756874323590f9fd01639aff1db971f8089243b
+          test "$(git -C canonical hash-object scripts/ci_verified_additive_lineage_overlay_v1.py)" = 5866d69b8629f8a8a9932a19ccc88e43b49d40e3
+          test "$(git -C candidate hash-object "$SOURCE")" = f930f0de8383d2bc44adaa85a6296e525cfc74ef
+          test "$(git -C candidate hash-object scripts/qi_v603_r1b_lake_parent_sandbox.py)" = 6bd42b8a92757b440378986d93b9e0f68499a464
+          python3 -m py_compile candidate/scripts/qi_v603_r1b_lake_parent_sandbox.py
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Prefer verified cache for current canonical scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v603-r1b-evidence/canonical-cache.log"
+      - name: If current artifact unavailable inherit exact bounded canonical lineage
+        if: steps.cache.outputs.restored != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 canonical/scripts/ci_verified_pr_lineage_overlay_v1.py --root canonical --base "$PRIOR_BASE" --head "$PRIOR_HEAD" --merge "$BASE" --report "$RUNNER_TEMP/qi-v603-r1b-evidence/lineage-overlay.json" 2>&1 | tee "$RUNNER_TEMP/qi-v603-r1b-evidence/lineage-overlay.log"
+      - name: Require verified dependencies and unchanged canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test -f .lake/build/lib/lean/KuuOSFormal.olean
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Verify exact prerequisite v6.01 olean (targeted fill if absent)
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          p=.lake/build/lib/lean/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOuterReverseResidualV6_1.olean
+          if [[ ! -f "$p" ]]; then
+            bash scripts/build_lean4.sh --no-update --no-cache --target KUOS.Architecture.QiWuxingGK5CHP77C60GaugeOuterReverseResidualV6_1 2>&1 | tee "$RUNNER_TEMP/qi-v603-r1b-evidence/parent-dependency.log"
+          fi
+          echo "29f4faef7adf6b6296f6e4e1cb6dc60b45a7015503adac00786359682e6b2c41  $p" | sha256sum -c -
+      - name: Verify standalone certified v6.02 artifact and retain both failed runs
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          from scripts import ci_verified_lean_project_cache_v1 as c
+          out=Path(os.environ['RUNNER_TEMP'])/'qi-v603-r1b-evidence'
+          art=c.api('actions/artifacts/15486394725')
+          run=c.api('actions/runs/46645671814')
+          archive_sha='5eea97f880af57c103cbccd45b93f846a5265a7a48ba15649a945421f2633e0b'
+          olean_sha='fcbb1be040f202549c0a818ec0ee801da1e71738e1f59fca953cd0659367664d'
+          src_sha='de8e2963f35b003052b6c5e5e9c14e0fcdc2376bb2613895a7cb5fcb2923bc92'
+          vh='6f768efc9185d3f75e944d884870f37d6325c8a7'
+          assert art['id']==15486394725 and not art['expired'] and art['size_in_bytes']==1151391 and art['digest']=='sha256:'+archive_sha
+          assert art['workflow_run']['id']==46645671814 and art['workflow_run']['head_sha']==vh
+          assert art['workflow_run']['repository_id']==art['workflow_run']['head_repository_id']==c.REPO_ID
+          assert run['id']==46645671814 and run['head_sha']==vh and run['status']=='completed' and run['conclusion']=='success' and run['run_attempt']==1
+          assert run['repository']['id']==run['head_repository']['id']==c.REPO_ID
+          jobs=c.api('actions/runs/46645671814/attempts/1/jobs?per_page=100')
+          assert jobs['total_count']==len(jobs['jobs'])==1
+          job=jobs['jobs'][0]
+          assert job['id']==142636124596 and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:s for s in job['steps']}
+          for name in ('Bind candidate and frozen canonical input','Fresh independent Lean and exact replay of 20 actual MCP receipts and R1 failure','Retain all evidence including failures'):
+              assert steps[name]['status']=='completed' and steps[name]['conclusion']=='success'
+          # Preserve the previous failed execution without recertifying it.
+          fail=c.api('actions/artifacts/15491372336')
+          failrun=c.api('actions/runs/46654404452')
+          failsha='17c3788285dc23e9d2ce855193b8eeac7e00b6f038d519b73eb8f4fb4ca74fd5'
+          assert fail['id']==15491372336 and not fail['expired'] and fail['size_in_bytes']==1300807 and fail['digest']=='sha256:'+failsha
+          assert fail['workflow_run']['id']==46654404452 and fail['workflow_run']['head_sha']=='d26ec788b38c262007caa25ab2f2f0ca47686a75'
+          assert fail['workflow_run']['repository_id']==fail['workflow_run']['head_repository_id']==c.REPO_ID
+          assert failrun['id']==46654404452 and failrun['head_sha']=='d26ec788b38c262007caa25ab2f2f0ca47686a75' and failrun['status']=='completed' and failrun['conclusion']=='failure' and failrun['run_attempt']==1
+          assert failrun['repository']['id']==failrun['head_repository']['id']==c.REPO_ID
+          c.download_zip({'artifact_id':15491372336,'artifact_digest':failsha,'artifact_size':1300807},out/'retained-r1b-transport-failure.zip')
+          print('QI_V603_R1B_TRANSPORT_FAILURE_RETAINED '+failsha,flush=True)
+          archive=out/'v602-independent.zip'
+          c.download_zip({'artifact_id':15486394725,'artifact_digest':archive_sha,'artifact_size':1151391},archive)
+          digest=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              receipt=json.loads(z.read('validation/independent.json'))
+              raw=z.read('validation/candidate.olean')
+          assert receipt['status']=='QI_V602_R2_INDEPENDENT_LEAN_GREEN' and receipt['canonical_head']=='042d0ffcf9ac7aeeda7bb10f68c401b3c69665b3' and receipt['validation_head']==vh
+          assert receipt['source_blob']=='0dd76ffa57c740d727ee621b6a3ca6f737f06bcf' and receipt['source_sha256']==src_sha
+          assert receipt['fresh_independent_direct'] is True and receipt['olean_bytes_equal'] is True and receipt['error_warning_sorryAx']==[0,0,0]
+          assert receipt['direct_audit_count']==33 and receipt['replayed_actual_mcp_audit_count']==20
+          assert receipt['parent_olean_sha256']=='29f4faef7adf6b6296f6e4e1cb6dc60b45a7015503adac00786359682e6b2c41'
+          assert receipt['olean_sha256']==digest(raw)==olean_sha
+          src=Path('formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.lean')
+          assert digest(src.read_bytes())==src_sha
+          # Keep standalone evidence separate from Lake-managed output.
+          (out/'v602-standalone-receipt.json').write_text(json.dumps(receipt,sort_keys=True)+'\n')
+          fail2=c.api('actions/artifacts/15491544673')
+          run2=c.api('actions/runs/46655709423')
+          sha2='3effa5eab612214dbc9efe0a0bc162f4700917876b342c3684d4153e48543fca'
+          vh2='139ed3cccca54a7b3aa2513a35ca4e8d76c3ae2e'
+          assert fail2['id']==15491544673 and not fail2['expired'] and fail2['size_in_bytes']==2692574 and fail2['digest']=='sha256:'+sha2
+          assert fail2['workflow_run']['id']==46655709423 and fail2['workflow_run']['head_sha']==vh2
+          assert fail2['workflow_run']['repository_id']==fail2['workflow_run']['head_repository_id']==c.REPO_ID
+          assert run2['id']==46655709423 and run2['head_sha']==vh2 and run2['status']=='completed' and run2['conclusion']=='failure' and run2['run_attempt']==1
+          assert run2['repository']['id']==run2['head_repository']['id']==c.REPO_ID
+          old=out/'retained-r1b-input-drift-failure.zip'
+          c.download_zip({'artifact_id':15491544673,'artifact_digest':sha2,'artifact_size':2692574},old)
+          with zipfile.ZipFile(old) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              olddirect=z.read('validation/direct.json')
+              oldresult=z.read('validation/candidate.olean')
+              oldlog=z.read('validation/direct.log')
+          d=json.loads(olddirect)
+          assert d['status']=='QI_V603_R1B_DIRECT_LOCAL_ONLY' and d['validation_head']==vh2
+          assert d['base']==os.environ['BASE'] and d['base_tree']==os.environ['BASE_TREE']
+          assert d['source_blob']=='f930f0de8383d2bc44adaa85a6296e525cfc74ef'
+          assert d['source_sha256']=='de8d4785444cf2758cd4bc0e91cd9ba533e558f9c17e2382a130324ad425c0ce'
+          assert d['parent_olean_sha256']==olean_sha and d['olean_sha256']==digest(oldresult)
+          assert len(d['axioms'])==31 and all(set(v)<=set(['propext','Classical.choice','Quot.sound']) for v in d['axioms'].values())
+          assert d['independent_ci'] is False and d['merge_authority'] is False
+          (out/'prior-direct.json').write_bytes(olddirect)
+          (out/'prior-direct.log').write_bytes(oldlog)
+          print('QI_V603_PRIOR_DIRECT_RETAINED',digest(olddirect),flush=True)
+          PY
+      - name: Establish stable Lake-managed parent with exact 33-audit replay
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v603-r1b-evidence"
+          lake build KUOS.Architecture.QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2 2>&1 | tee "$out/lake-parent-build.log"
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 - <<'PY'
+          import hashlib,json,os,re,subprocess
+          from pathlib import Path
+          out=Path(os.environ['RUNNER_TEMP'])/'qi-v603-r1b-evidence'
+          standalone=json.loads((out/'v602-standalone-receipt.json').read_bytes())
+          src=Path('formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.lean')
+          parent=Path('.lake/build/lib/lean/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2.olean')
+          ancestor=Path('.lake/build/lib/lean/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOuterReverseResidualV6_1.olean')
+          digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          source_sha='de8e2963f35b003052b6c5e5e9c14e0fcdc2376bb2613895a7cb5fcb2923bc92'
+          assert digest(src)==source_sha and parent.is_file()
+          assert ancestor.is_file() and digest(ancestor)=='29f4faef7adf6b6296f6e4e1cb6dc60b45a7015503adac00786359682e6b2c41'
+          ph=digest(parent)
+          names=re.findall(r'(?m)^#print axioms ([sS]electedV602\w+)\s*$',src.read_text())
+          assert len(names)==len(set(names))==33 and set(names)==set(standalone['axioms'])
+          ns='KUOS.Architecture.WuxingPentagonUnified.FivefoldP77FiniteRefinement.PentagonAdjoinedSixCell.'
+          audit=out/'AuditLakeParentV602.lean'
+          audit.write_text('import KUOS.Architecture.QiWuxingGK5CHP77C60GaugeAllSiteReverseRunV6_2\n'+'\n'.join('#print axioms '+ns+n for n in names)+'\n')
+          proc=subprocess.run(['lake','env','lean','-DwarningAsError=true','-Dweak.sorryAsError=true',str(audit)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          (out/'lake-parent-audit.log').write_text(proc.stdout)
+          print(proc.stdout,flush=True)
+          assert proc.returncode==0 and not re.search(r'\b(?:error|warning):|\bsorryAx\b',proc.stdout)
+          rows={}
+          for full,_,raw in re.findall(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",proc.stdout,re.S):
+              if not full.startswith(ns):continue
+              n=full.removeprefix(ns)
+              assert n in names and n not in rows
+              rows[n]=sorted(x.strip() for x in raw.split(',') if x.strip())
+          assert rows==standalone['axioms']
+          assert digest(parent)==ph and digest(src)==source_sha
+          version=subprocess.check_output(['lean','--version'],text=True).strip()
+          assert version==standalone['lean_version']
+          result={'status':'QI_V602_LAKE_PARENT_AUDITED','canonical_head':os.environ['BASE'],'canonical_tree':os.environ['BASE_TREE'],'validation_head':os.environ['GITHUB_SHA'],'source_blob':'0dd76ffa57c740d727ee621b6a3ca6f737f06bcf','source_sha256':source_sha,'standalone_olean_sha256':standalone['olean_sha256'],'lake_olean_sha256':ph,'byte_equal_to_standalone':ph==standalone['olean_sha256'],'audit_count':len(rows),'axioms':rows,'audit_log_sha256':digest(out/'lake-parent-audit.log'),'lean_version':version,'error_warning_sorryAx':[0,0,0],'proof_authority':False,'merge_authority':False}
+          (out/'lake-parent.json').write_text(json.dumps(result,sort_keys=True)+'\n')
+          print('QI_V602_LAKE_PARENT_AUDITED',json.dumps(result,sort_keys=True),flush=True)
+          PY
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Direct pinned Lean and actual MCP on new v6.03 source
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v603_r1b_lake_parent_sandbox.py --root canonical --candidate "candidate/$SOURCE" --out "$RUNNER_TEMP/qi-v603-r1b-evidence/validation" --base "$BASE" --base-tree "$BASE_TREE" --validation-head "$GITHUB_SHA" --parent-receipt "$RUNNER_TEMP/qi-v603-r1b-evidence/lake-parent.json" --prior-direct-receipt "$RUNNER_TEMP/qi-v603-r1b-evidence/prior-direct.json"
+      - name: Retain all evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v603-r1b-lake-parent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v603-r1b-evidence/
+          if-no-files-found: warn
+          retention-days: 14
