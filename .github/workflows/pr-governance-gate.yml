@@ -334,6 +334,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
 
       - name: Download selection receipt
         uses: actions/download-artifact@v5
@@ -447,6 +449,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           KUUOS_ACTUAL_PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$KUUOS_ACTUAL_PR_BASE"
+
+      # Additional read-only base-scope path: only fresh ordinary Lean files.
+      # Prefer the certified complete base even when the PR has a RED partial
+      # overlay. A refusal retains the ordinary Lake/Strict Lean fallback.
+      - name: Restore verified base overlay for additive Lean PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KUUOS_ACTUAL_PR_BASE: ${{ github.event.pull_request.base.sha }}
+          KUUOS_ACTUAL_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          KUUOS_ACTUAL_TEST_MERGE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/checks/lean-formal
+          if python3 scripts/ci_verified_pr_base_overlay_v1.py --root "$PWD" \
+            --base "$KUUOS_ACTUAL_PR_BASE" --head "$KUUOS_ACTUAL_PR_HEAD" \
+            --merge "$KUUOS_ACTUAL_TEST_MERGE" \
+            --report artifacts/checks/lean-formal/base-overlay.json; then
+            echo 'Verified base dependency overlay ready; Strict Lean still required.'
+          else
+            echo 'Verified base overlay unavailable; retain ordinary Strict Lean fallback.'
+          fi
 
       # Keep the exact pinned Lean/Lake release and every existing strict
       # Lake target, but avoid the upstream one-shot Elan install path.
