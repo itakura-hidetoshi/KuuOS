@@ -1,0 +1,118 @@
+name: Verified canonical base overlay for additive Lean PR — isolated benchmark
+on:
+  push:
+    branches: [validation/ci-base-scope-overlay-v1-20261201]
+    paths:
+      - '.github/workflows/ci-base-scope-overlay-v1-sandbox.yml'
+      - 'scripts/ci_verified_pr_base_overlay_v1.py'
+      - 'scripts/test_ci_verified_pr_base_overlay_v1.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  BASE: '3f000e991228b20dece1049bbeec5876e807440b'
+  PR_HEAD: '5214a70dfe1101c3ac91b0e1c7051a7cc6b2e5ba'
+  MERGE: 'c99ac15b5bdb7d90ba80ee095a8e362b34959fbf'
+  MERGE_TREE: '89cab093a3771d2fa379bf153f1fe2062bdf7206'
+  SOURCE: 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean'
+  SOURCE_BLOB: '23c207c01d74e37b959c4203e9c0b24034e9e091'
+  TARGET: 'KUOS.Architecture.QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+jobs:
+  sandbox:
+    name: Exact PR merge tree / verified base restore / strict Lean benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Reserve disk on disposable runner (unused SDKs only)
+        run: |
+          set -euo pipefail
+          df -h .
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+          done
+          df -h .
+      - name: Exact validation script snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          persist-credentials: false
+      - name: Exact real PR 3672 test merge snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: c99ac15b5bdb7d90ba80ee095a8e362b34959fbf
+          fetch-depth: 2
+          path: target
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind scripts and actual PR inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C pilot hash-object scripts/ci_verified_pr_base_overlay_v1.py)" = be820085ad4bd1a586f0cb70fb5d9a1d9f25a473
+          test "$(git -C pilot hash-object scripts/test_ci_verified_pr_base_overlay_v1.py)" = c25912d93c5682fafa953c43390bd371b7c6845f
+          test "$(git -C target rev-parse HEAD)" = "$MERGE"
+          test "$(git -C target rev-parse 'HEAD^{tree}')" = "$MERGE_TREE"
+          test "$(git -C target hash-object "$SOURCE")" = "$SOURCE_BLOB"
+          test "$(git -C target hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          mkdir -p "$RUNNER_TEMP/base-overlay-evidence"
+      - name: New Git topology and cache transaction negative tests
+        run: |
+          set -euo pipefail
+          python3 pilot/scripts/test_ci_verified_pr_base_overlay_v1.py 2>&1 | tee "$RUNNER_TEMP/base-overlay-evidence/contract-tests.log"
+      - name: Install exact pinned Lean
+        working-directory: target
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: target/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('target/lean-toolchain') }}-${{ hashFiles('target/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('target/lean-toolchain') }}-${{ hashFiles('target/lake-manifest.json') }}-
+      - name: Reproduce old cache-scope rejection (no proof result)
+        working-directory: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$MERGE" python3 scripts/ci_verified_lean_project_cache_v1.py probe --base "$BASE" | tee "$RUNNER_TEMP/base-overlay-evidence/old-route.log"
+          grep -F 'current proof scope differs from actual base' "$RUNNER_TEMP/base-overlay-evidence/old-route.log"
+      - name: Restore verified canonical base without weakening original admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          time python3 pilot/scripts/ci_verified_pr_base_overlay_v1.py --root target --base "$BASE" --head "$PR_HEAD" --merge "$MERGE" --report "$RUNNER_TEMP/base-overlay-evidence/base-overlay.json" 2>&1 | tee "$RUNNER_TEMP/base-overlay-evidence/base-overlay.log"
+          test -f target/.lake/build/lib/lean/KuuOSFormal.olean
+          test "$(git -C target rev-parse HEAD)" = "$MERGE"
+      - name: Restore pinned Mathlib only if missing
+        working-directory: target
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Benchmark unchanged Governance Strict Lean command
+        working-directory: target
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          timeout --signal=TERM --kill-after=30s 20m lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build "$TARGET" 2>&1 | tee "$RUNNER_TEMP/base-overlay-evidence/strict.log"
+          end=$(date +%s)
+          printf 'STRICT_LEAN_ELAPSED_SECONDS=%s\n' "$((end-start))" | tee "$RUNNER_TEMP/base-overlay-evidence/timing.txt"
+          test -f ".lake/build/lib/lean/${TARGET//.//}.olean"
+          sha256sum ".lake/build/lib/lean/${TARGET//.//}.olean" | tee "$RUNNER_TEMP/base-overlay-evidence/olean-sha256.txt"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          test "$(git rev-parse HEAD)" = "$MERGE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$MERGE_TREE"
+          grep -E '^Build completed successfully \([0-9]+ jobs\)\.$' "$RUNNER_TEMP/base-overlay-evidence/strict.log"
+      - name: Preserve benchmark including failures (not Governance authority)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-base-scope-overlay-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/base-overlay-evidence/
+          if-no-files-found: warn
+          retention-days: 14
