@@ -1,0 +1,104 @@
+name: Qi v6.00 R2 separate runner independent Lean
+on:
+  push:
+    branches: [validation/qi-v600-r1-20261201]
+    paths:
+      - '.github/workflows/qi-v600-r2-independent.yml'
+      - 'scripts/qi_v600_r2_independent.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: '3f000e991228b20dece1049bbeec5876e807440b'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Reserve disk on disposable runner (unused SDKs only)
+        run: |
+          set -euo pipefail
+          df -h .
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+          done
+          df -h .
+      - name: Immutable canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '3f000e991228b20dece1049bbeec5876e807440b'
+          path: canonical
+          persist-credentials: false
+      - name: Exact validation input snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Bind exact R1 source and all validation scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate hash-object scripts/qi_v600_r1_cached_sandbox.py)" = aba6dc4daffcac078a9f9a9d3bd37ab978b3b646
+          test "$(git -C candidate hash-object scripts/qi_v600_r2_cached_mcp_repair.py)" = dbf426e80a0718d266bc871e0f917525975d4093
+          test "$(git -C candidate hash-object scripts/qi_v600_r2_independent.py)" = 1e18e13b5c55b222aa5b78b383680fe9b4310661
+          python3 -m py_compile candidate/scripts/qi_v600_r2_independent.py
+          echo 'a1ae240dcd88640e4581df93044a71b7eae9161150f739a25116cce42a169c8b  candidate/formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean' | sha256sum -c -
+          python3 candidate/scripts/qi_v600_r1_cached_sandbox.py --candidate candidate/formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean --selftest
+          printf 'FROZEN_BASE=%s\nINPUT_HEAD=%s\n' "$BASE" "$GITHUB_SHA"
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore verified canonical project olean archive
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE"
+      - name: Require exact certified archive and fixed proof scope
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+          SCOPE: ${{ steps.cache.outputs.scope_digest }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          test "$SCOPE" = 2d9d0c313b6f7d8e4df0900fd0977324999a4200c1ed3c1adb178706370dbd6b
+          test -f .lake/build/lib/lean/KuuOSFormal.olean
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Restore only required pinned mathlib dependencies
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Fresh independent Lean on exact source; replay R2 real MCP receipts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v600_r2_independent.py \
+            --root canonical \
+            --candidate candidate/formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean \
+            --out "$RUNNER_TEMP/qi-v600-r2-independent-evidence"
+      - name: Preserve current-run evidence, including incomplete or failed runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v600-r2-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v600-r2-independent-evidence/
+          if-no-files-found: warn
+          retention-days: 14
