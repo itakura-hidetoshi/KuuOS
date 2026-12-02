@@ -162,6 +162,18 @@ PR3608_REVIEWED_HISTORIC_PROOF_REPAIR = {
     },
 }
 
+# PR #3684: exact PlanOS V0_71 field-projection repair, not a lint edit.
+# The archive remains immutable; require both Git blobs and the unique
+# proof-term replacement. This is provenance validation, not proof authority.
+PR3684_EXACT_HISTORIC_PROOF_REPAIR = {
+    "KUOS/PlanOS/SubsequentCycleCandidateSelectionAuthorizationGrantV0_71.lean": {
+        "old_blob": "1b09461d38b2f103ec77d09e582941acc185b137",
+        "new_blob": "ada79b8adf96bd696e67ee8d7011cea39cf1798b",
+        "old_proof": b"    b.surface.sourceRequest.selectionAuthorityForbidden,\n",
+        "new_proof": b"    b.surface.sourceRequest.authorityForbidden,\n",
+    },
+}
+
 # PR #3608: precise Lean code-generation declarations in the historic
 # original DecisionOS dependency closure. This is NOT a proof rewrite,
 # not a lax global exception, and NOT an edit to archived historical bytes.
@@ -246,6 +258,7 @@ class RestoredWiringTests(unittest.TestCase):
         seen = set()
         pinned_seen = set()
         reviewed_proof_seen = set()
+        pr3684_seen = set()
         reviewed_real_seen = set()
         for old in archived:
             rel = old.relative_to(before)
@@ -271,6 +284,16 @@ class RestoredWiringTests(unittest.TestCase):
                                      f'v0.47 proof replacement not unique: {rel}')
                     expected = expected.replace(
                         repair["old_proof"], repair["new_proof"], 1)
+                # Independently pin the exact PR #3684 correction.
+                repair3684 = PR3684_EXACT_HISTORIC_PROOF_REPAIR.get(rel.as_posix())
+                if repair3684 is not None:
+                    pr3684_seen.add(rel.as_posix())
+                    self.assertEqual(git_blob_sha(old.read_bytes()), repair3684["old_blob"],
+                                     f'PR #3684 archived source drift: {rel}')
+                    self.assertEqual(expected.count(repair3684["old_proof"]), 1,
+                                     f'PR #3684 proof replacement not unique: {rel}')
+                    expected = expected.replace(
+                        repair3684["old_proof"], repair3684["new_proof"], 1)
                 # Only mark real divisions and classical real functions as
                 # noncomputable; no theorem types, terms or source modules
                 # outside the exact reviewed declaration list may change.
@@ -294,6 +317,11 @@ class RestoredWiringTests(unittest.TestCase):
                 if repair is not None:
                     self.assertEqual(git_blob_sha(current), repair["new_blob"],
                                      f'v0.47 reviewed proof blob drift: {rel}')
+                if repair3684 is not None:
+                    self.assertEqual(git_blob_sha(current), repair3684["new_blob"],
+                                     f'PR #3684 repaired proof blob drift: {rel}')
+                    self.assertEqual(current, expected,
+                                     f'PR #3684 unexpected additional source change: {rel}')
                 fixed_sha = PR2339_INTEGRATED_PROOF_BLOBS.get(rel.as_posix())
                 if fixed_sha is not None:
                     pinned_seen.add(rel.as_posix())
@@ -309,6 +337,9 @@ class RestoredWiringTests(unittest.TestCase):
         self.assertEqual(reviewed_proof_seen,
                          set(PR3608_REVIEWED_HISTORIC_PROOF_REPAIR),
                          'all v0.47 proof repairs require unique archival matching')
+        self.assertEqual(pr3684_seen,
+                         set(PR3684_EXACT_HISTORIC_PROOF_REPAIR),
+                         'all PR #3684 repairs require unique archival matching')
         self.assertEqual(reviewed_real_seen,
                          set(PR3608_REVIEWED_REAL_NONCOMPUTABLE_DECLARATIONS),
                          'all v0.47 real decl modifiers must be exactly reviewed')
