@@ -1,0 +1,119 @@
+name: Qi v6.11 R5 genuine shared-edge witness diagram sandbox
+on:
+  push:
+    branches: [validation/qi-v611-r5-20261202]
+    paths:
+      - '.github/workflows/qi-v611-r5-sandbox.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: 'ab59f97213be5802aa36e1788f1c4ec243b1620b'
+  BASE_TREE: 'a14bb2a2a93d8e14e067a5b7e1022e467cffef96'
+  SOURCE: 'formal/KUOS/Architecture/QiC60SharedEdgeWitnessDiagramV6_11.lean'
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check disk capacity before optional SDK removal
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v611-r5-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/qi-v611-r5-evidence/research-head.txt"
+      - name: Exact current canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'ab59f97213be5802aa36e1788f1c4ec243b1620b'
+          fetch-depth: 12
+          path: canonical
+          persist-credentials: false
+      - name: Exact research input snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind candidate and frozen canonical input
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeHigherTransportV6_10.lean)" = db0ca1c961e6e84e3f375fbf100fa496ab357ec9
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C candidate hash-object "$SOURCE")" = 729ba599bbbfe67f5b1cd21dc433cb6fc80fa426
+          test "$(git -C candidate hash-object scripts/qi_v611_r5_sandbox.py)" = e3c7f3ec5989dc9a7a2ef5b6f225a5a4aa25e23a
+          test "$(git -C candidate hash-object scripts/qi_v611_r3_scoped_cache.py)" = b71dc921795a14509795ddd9a407887998059d5e
+          python3 -m py_compile candidate/scripts/qi_v611_r5_sandbox.py candidate/scripts/qi_v611_r3_scoped_cache.py 2>&1 | tee "$RUNNER_TEMP/qi-v611-r5-evidence/preflight.log"
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Prefer exact verified cache for current canonical scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v611-r5-evidence/canonical-cache.log"
+      - name: Resolve only pinned dependencies without non-additive lineage overlay
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Restore only exact transitive project dependency closure on canonical cache miss
+        if: steps.cache.outputs.restored != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v611_r3_scoped_cache.py --root canonical --out "$RUNNER_TEMP/qi-v611-r5-evidence" 2>&1 | tee "$RUNNER_TEMP/qi-v611-r5-evidence/scoped-cache.log"
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Authenticate prior evidence, audit Lake parent and execute fresh direct Lean plus actual MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v611_r5_sandbox.py --root canonical --candidate "candidate/$SOURCE" --out "$RUNNER_TEMP/qi-v611-r5-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v611-r5-evidence/sandbox-execution.log"
+      - name: Retain all evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v611-r5-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v611-r5-evidence/
+          if-no-files-found: error
+          retention-days: 14
