@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Qi v6.08 R2A: pinned direct Lean and actual MCP on stable Lake parent."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+PARENT = 'formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeMinimumRecoveryObservationV6_7.lean'
+PARENT_BLOB = '264337c9c0a61590e266d078988c5e81b29d99e8'
+PARENT_SHA = '83a97af1a5eba520b7963ada200bf8cd82b5cc93fa82d171b43bd7b24ec01471'
+PARENT_OLEAN_SHA = '816e8bac4921641e8e4f969341d0c4ef1b977750bb6c2619c7679d22fd498850'
+SOURCE = 'formal/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.lean'
+BLOB = '00851c28b36558c0946dea78e7a0e5c8062d0ba8'
+SOURCE_SHA = 'a0be994814dd6121a082ff794e66a5e50a8d238c3ea2dea23e2d3b08c17cb53c'
+NS = 'KUOS.Architecture.QiC60IncidenceV608Core.'
+LEAN = 'leanprover/lean4:v4.30.0-rc2'
+MATHLIB = '5450b53e5ddc75d46418fabb605edbf36bd0beb6'
+ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+MCP_VERSION = '0.30.0'
+BASE = '64c719cc1d46dd58d87593885c521c062b9ad1dc'
+BASE_TREE = '8354c290856c80038306ae0d1ca831581ba90932'
+
+
+def need(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def blob(raw):
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+
+
+def save(path, obj):
+    with path.open('x') as f:
+        f.write(json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False) + '\n')
+
+
+def normalize(ax):
+    need(isinstance(ax, list) and all(isinstance(x, str) for x in ax), 'AXIOM_FORMAT')
+    aliases = {'Classical.choice.{u}': 'Classical.choice', 'Quot.sound.{u}': 'Quot.sound'}
+    result = [aliases.get(x, x) for x in ax]
+    need(len(set(result)) == len(result) and set(result) <= ALLOWED, 'NONSTANDARD_OR_DUPLICATE_AXIOM')
+    return sorted(result)
+
+
+def inventory(raw):
+    need(blob(raw) == BLOB and sha(raw) == SOURCE_SHA, 'CANDIDATE_HASH')
+    s = raw.decode('utf-8')
+    names = re.findall(r'(?m)^(?:def|theorem|inductive|abbrev) ([sS]electedV608\w+)', s)
+    thms = re.findall(r'(?m)^theorem (selectedV608\w+)', s)
+    need(len(names) == len(set(names)) == 16 and len(thms) == 10, 'DECLARATION_INVENTORY')
+    need(names == re.findall(r'(?m)^#print axioms ([sS]electedV608\w+)\s*$', s), 'AUDIT_INVENTORY')
+    from scripts.kuuos_sandbox_lean_cycle_v1 import without_comments_strings
+    need(not re.search(r'\b(?:sorry|admit|axiom|unsafe|native_decide)\b', without_comments_strings(s)), 'FORBIDDEN_SOURCE_TOKEN')
+    return names, thms
+
+
+def audits(log, names):
+    need(not re.search(r'\b(?:error|warning):|\bsorryAx\b', log), 'LEAN_DIAGNOSTIC')
+    found = re.findall(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log, re.S)
+    result = {}
+    for full, _, raw in found:
+        if not full.startswith((NS + 'selectedV608', NS + 'SelectedV608')):
+            continue
+        n = full.removeprefix(NS)
+        need(n in names and n not in result, 'UNKNOWN_OR_DUPLICATE_AUDIT:' + n)
+        result[n] = normalize([a.strip() for a in raw.split(',') if a.strip()])
+    need(set(result) == set(names), 'MISSING_AUDIT:' + str(sorted(set(names) - set(result))))
+    return result
+
+
+def structured(response):
+    value = response.get('result')
+    need(isinstance(value, dict) and value.get('isError') is False, 'MCP_ERROR')
+    items = value.get('content')
+    need(isinstance(items, list) and all(isinstance(x, dict) for x in items), 'MCP_CONTENT')
+    texts = [x.get('text') for x in items if x.get('type') == 'text']
+    need(len(texts) == 1 and isinstance(texts[0], str), 'MCP_TEXT_RESULT')
+    txt = json.loads(texts[0])
+    obj = value.get('structuredContent')
+    need(isinstance(obj, dict), 'MCP_STRUCTURED_RESULT')
+    if set(obj) == {'result'}:
+        obj = obj['result']
+    need(isinstance(obj, dict) and obj == txt, 'MCP_REPRESENTATION_MISMATCH')
+    return obj
+
+
+def diagnostics(response):
+    d = structured(response)
+    need(d.get('success') is True and d.get('partial') is False and d.get('timed_out') is False
+         and d.get('failed_dependencies') == [] and d.get('items') == [], 'MCP_DIAGNOSTICS')
+    return d
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--root', required=True, type=Path)
+    p.add_argument('--candidate', required=True, type=Path)
+    p.add_argument('--out', required=True, type=Path)
+    p.add_argument('--base', required=True, help='Independently observed post-v6.07 canonical HEAD')
+    p.add_argument('--base-tree', required=True, help='Independently observed post-v6.07 canonical tree')
+    p.add_argument('--validation-head', required=True, help='Exact isolated checkout HEAD')
+    p.add_argument('--parent-receipt', required=True, type=Path)
+    a = p.parse_args()
+    need(a.base == BASE and a.base_tree == BASE_TREE, 'EXACT_BASE_BINDING')
+    root, candidate, out = a.root.resolve(), a.candidate.resolve(), a.out.resolve()
+    need(all(re.fullmatch(r'[0-9a-f]{40}', v) for v in (a.base, a.base_tree, a.validation_head)), 'SHA_FORMAT')
+    need(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_SHA') == a.validation_head, 'ISOLATED_RUNNER_BINDING')
+    # Must be a separate checkout. No writing to the validation source checkout.
+    need(not candidate.is_relative_to(root) and not out.is_relative_to(root), 'PATH_SCOPE')
+    need(candidate.name == Path(SOURCE).name, 'SOURCE_FILENAME')
+    need(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=candidate.parent, text=True).strip() == a.validation_head, 'VALIDATION_HEAD_DRIFT')
+    need(subprocess.check_output(['git', 'hash-object', str(candidate)], cwd=candidate.parent, text=True).strip() == BLOB, 'VALIDATION_BLOB_DRIFT')
+    need(subprocess.check_output(['git', 'show', f'{a.validation_head}:{SOURCE}'], cwd=candidate.parent) == candidate.read_bytes(), 'VALIDATION_SOURCE_NOT_COMMITTED')
+    out.mkdir(parents=True, exist_ok=False)
+    sys.path.insert(0, str(root))
+
+    def pins():
+        need(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip() == a.base, 'BASE_DRIFT')
+        need(subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], cwd=root, text=True).strip() == a.base_tree, 'BASE_TREE_DRIFT')
+        need(subprocess.check_output(['git', 'show', f'{a.base}:{PARENT}'], cwd=root) == (root/PARENT).read_bytes(), 'PARENT_NOT_COMMITTED')
+        need((root/'lean-toolchain').read_text().strip() == LEAN, 'LEAN_PIN')
+        packages = json.loads((root/'lake-manifest.json').read_text())['packages']
+        need([x['rev'] for x in packages if x['name'] == 'mathlib'] == [MATHLIB], 'MATHLIB_PIN')
+        for path in ('lean-toolchain', 'lake-manifest.json'):
+            need(subprocess.check_output(['git', 'show', f'{a.base}:{path}'], cwd=root) == (root/path).read_bytes(), 'PIN_SOURCE_DRIFT')
+        need(blob((root/PARENT).read_bytes()) == PARENT_BLOB and sha((root/PARENT).read_bytes()) == PARENT_SHA, 'PARENT_SOURCE_DRIFT')
+        subprocess.run(['git', 'diff', '--exit-code', a.base, '--', 'formal', 'lean', 'lakefile.toml', 'lake-manifest.json', 'lean-toolchain'], cwd=root, check=True)
+
+    pins()
+    raw = candidate.read_bytes()
+    names, thms = inventory(raw)
+    version = subprocess.check_output(['lean', '--version'], cwd=root, text=True).strip()
+    need('version 4.30.0-rc2' in version, 'LEAN_VERSION')
+    parent = root/'.lake/build/lib/lean/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeMinimumRecoveryObservationV6_7.olean'
+    need(parent.is_file(), 'PARENT_OLEAN_MISSING')
+    ph = sha(parent.read_bytes())
+    pr = json.loads(a.parent_receipt.read_bytes())
+    need(pr['status'] == 'QI_V607_LAKE_PARENT_AUDITED' and pr['canonical_head'] == a.base
+         and pr['canonical_tree'] == a.base_tree and pr['validation_head'] == a.validation_head
+         and pr['source_blob'] == PARENT_BLOB and pr['source_sha256'] == PARENT_SHA
+         and pr['standalone_olean_sha256'] == PARENT_OLEAN_SHA
+         and pr['lake_olean_sha256'] == ph and pr['lean_version'] == version
+         and pr['prior_independent_archive_sha256'] == '3fa61d4c8761d2dbe93da6102704dc44fb09b87ab64aea841f1057c1d5ba48d0'
+         and pr['v605_r1_failure_archive_sha256'] == 'e0d4acc0a797eebea8e84df3bf40167b9f1c58e46fbfb9b5d28a6705b43e70f3'
+         and pr['v608_r1_failure_archive_sha256'] == '63e71b47e0d27d0b6a77090e68b8dabc0a81cd5584620f756838d6698c188737'
+         and pr['audit_count'] == 10 and pr['error_warning_sorryAx'] == [0,0,0],
+         'PARENT_LAKE_RECEIPT_BINDING')
+    prerequisite = root/'.lake/build/lib/lean/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeObservationFiberDecompositionV6_6.olean'
+    qh = '36901bdda0ee7e163e0f6d023ee8c1da81069afa727af29a4bf1b6503fd232e2'
+    need(prerequisite.is_file() and sha(prerequisite.read_bytes()) == qh, 'PREREQUISITE_OLEAN_BINDING')
+    geometry=pr['geometry_dependencies']
+    need(pr['lineage_only'] is True and len(geometry)==9,'GEOMETRY_RECEIPT')
+    def geometry_snapshot():
+        observed={}
+        for module, expected in geometry.items():
+            path=module.replace('.','/')
+            lean=root/('formal/'+path+'.lean')
+            ole=root/('.lake/build/lib/lean/'+path+'.olean')
+            need(lean.is_file() and ole.is_file(),'GEOMETRY_MISSING:'+module)
+            observed[module]={'source_blob':blob(lean.read_bytes()),
+                              'source_sha256':sha(lean.read_bytes()),
+                              'olean_sha256':sha(ole.read_bytes())}
+        need(observed==geometry,'GEOMETRY_DRIFT')
+        return observed
+    # Snapshot independently for every phase; record actual changed input before failing.
+    def stable(stage):
+        obs = {'stage': stage, 'source_sha256': sha(target.read_bytes()) if target.is_file() else None,
+               'candidate_sha256': sha(candidate.read_bytes()),
+               'parent_olean_sha256': sha(parent.read_bytes()) if parent.is_file() else None,
+               'prerequisite_olean_sha256': sha(prerequisite.read_bytes()) if prerequisite.is_file() else None,
+               'geometry_dependencies': geometry_snapshot()}
+        save(out/('inputs-'+stage+'.json'), obs)
+        need(obs['source_sha256'] == SOURCE_SHA and obs['candidate_sha256'] == SOURCE_SHA
+             and obs['parent_olean_sha256'] == ph and obs['prerequisite_olean_sha256'] == qh,
+             'INPUT_DRIFT:'+json.dumps(obs,sort_keys=True))
+        return obs
+    target = root/SOURCE
+    need(not target.exists(), 'OVERWRITE_FORBIDDEN')
+    with target.open('xb') as f:
+        f.write(raw)
+    stable('before-direct')
+    result = out/'candidate.olean'
+    start = time.monotonic()
+    with (out/'direct.log').open('x') as f:
+        proc = subprocess.run(['lake', 'env', 'lean', '-DwarningAsError=true', '-Dweak.sorryAsError=true', '-o', str(result), SOURCE], cwd=root, stdout=f, stderr=subprocess.STDOUT)
+    dt = time.monotonic() - start
+    log = (out/'direct.log').read_text()
+    print(log, flush=True)
+    need(proc.returncode == 0 and result.is_file(), 'DIRECT_LEAN_FAILED')
+    rows = audits(log, names)
+    stable('after-direct')
+    direct = {'status': 'QI_V608_R2A_DIRECT_LOCAL_ONLY', 'base': a.base, 'base_tree': a.base_tree,
+              'validation_head': a.validation_head, 'source_blob': BLOB, 'source_sha256': sha(raw),
+              'parent_blob': PARENT_BLOB, 'parent_olean_sha256': ph, 'lean_version': version,
+              'parent_receipt_sha256': sha(a.parent_receipt.read_bytes()),
+              'direct_seconds': dt, 'axioms': rows, 'olean_sha256': sha(result.read_bytes()),
+              'independent_ci': False, 'merge_authority': False}
+    save(out/'direct.json', direct)
+    from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import (
+        MCPClient, PROTOCOL_VERSION, call_tool, tool_map, DISABLED_DURING_PROBE, server_version)
+    cmd = ['uvx', '--from', f'lean-lsp-mcp=={MCP_VERSION}', 'lean-lsp-mcp', '--transport', 'stdio']
+    version_mcp = server_version(cmd[:-2], root)
+    env = {'LEAN_PROJECT_PATH': str(root), 'LEAN_LOG_LEVEL': 'NONE', 'LEAN_MCP_DISABLED_TOOLS': DISABLED_DURING_PROBE, 'LEAN_MCP_SCRATCH_SLOTS': '1'}
+    mp = {}
+    start = time.monotonic()
+    stable('before-mcp')
+    client = MCPClient(cmd, cwd=root, env=env, timeout_seconds=240)
+    try:
+        init = client.request('initialize', {'protocolVersion': PROTOCOL_VERSION, 'capabilities': {}, 'clientInfo': {'name': 'Qi-v608-R2A', 'version': '1'}})
+        save(out/'mcp-initialize.json', init)
+        need(init['result']['serverInfo']['version'] == MCP_VERSION, 'MCP_VERSION')
+        client.notify('notifications/initialized')
+        tools = tool_map(client.request('tools/list'))
+        need({'lean_diagnostic_messages', 'lean_verify'} <= set(tools), 'MCP_TOOLS')
+        stable('mcp-initialized')
+        for severity in ('error', 'warning'):
+            r = call_tool(client, 'lean_diagnostic_messages', {'file_path': SOURCE, 'timeout_s': 180, 'severity': severity})
+            save(out/f'mcp-diagnostics-{severity}.json', r)
+            diagnostics(r)
+            stable('mcp-diagnostics-'+severity)
+        for i, n in enumerate(thms):
+            stable(f'mcp-before-{i:02d}')
+            r = call_tool(client, 'lean_verify', {'file_path': SOURCE, 'theorem_name': NS+n, 'scan_source': False})
+            save(out/f'mcp-verify-{i:02d}.json', r)
+            d = structured(r)
+            mp[n] = normalize(d.get('axioms'))
+            need(d.get('warnings') == [] and mp[n] == rows[n], 'MCP_AXIOM_MISMATCH:' + n)
+            stable(f'mcp-after-{i:02d}')
+            print('QI_V608_MCP_AXIOMS', n, json.dumps(mp[n]), flush=True)
+    finally:
+        client.close()
+    mt = time.monotonic() - start
+    pins()
+    stable('final')
+    need(len(mp) == 10 and set(mp) == set(thms), 'MCP_INCOMPLETE')
+    receipt = {'status': 'QI_V608_R2A_SANDBOX_GREEN', 'canonical_head': a.base, 'canonical_tree': a.base_tree,
+               'validation_head': a.validation_head, 'source_blob': BLOB, 'source_sha256': sha(raw),
+               'parent_olean_sha256': ph, 'olean_sha256': sha(result.read_bytes()),
+               'parent_receipt_sha256': sha(a.parent_receipt.read_bytes()),
+               'standalone_parent_olean_sha256': PARENT_OLEAN_SHA,
+               'direct_receipt_sha256': sha((out/'direct.json').read_bytes()), 'direct_seconds': dt,
+               'mcp_seconds': mt, 'direct_audit_count': 16, 'mcp_theorem_count': 10, 'mcp_axioms': mp,
+               'mcp_version': version_mcp, 'error_warning_sorryAx': [0,0,0],
+               'v605_r1_failure_archive_sha256': pr['v605_r1_failure_archive_sha256'],
+               'prior_independent_archive_sha256': pr['prior_independent_archive_sha256'],
+               'v608_r1_failure_archive_sha256': pr['v608_r1_failure_archive_sha256'],
+               'historical_f125_concrete_transport': 'BLOCKED_INHERITED_NATIVE_DECIDE_AXIOMS',
+               'scope': 'INCIDENCE_CORE_UNIFORM_TRANSPORT_PHYSICAL_SLICES',
+               'geometry_dependencies': geometry, 'lineage_only': True,
+               'independent_ci': False, 'merge_authority': False}
+    save(out/'sandbox.json', receipt)
+    print(json.dumps(receipt, sort_keys=True), flush=True)
+
+
+if __name__ == '__main__':
+    main()
