@@ -90,7 +90,7 @@ namespace PlanOSSubsequentCycleCandidateSelectionAuthorizationGrantBridge
       b.surface.sourceRequest.subsequentCycleCandidateSelected = false ∧
       b.surface.sourceRequest.subsequentCycleAdmissionRequested = false := by
   exact ⟨b.surface.sourceRequest.authorizationRequestedRequired,
-    b.surface.sourceRequest.selectionAuthorityForbidden,
+    b.surface.sourceRequest.authorityForbidden,
     b.surface.sourceRequest.selectionRequestForbidden,
     b.surface.sourceRequest.candidateSelectionForbidden,
     b.surface.sourceRequest.admissionRequestForbidden⟩
