@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pathlib
@@ -53,6 +54,17 @@ RETIRED_WORKFLOW_REFERENCES: dict[str, frozenset[str]] = {
         frozenset({".github/workflows/kuuos-github-mcp-workflow-dispatch-v0-5.yml"}),
     "tests/test_chatgpt_ci_completion_push_v0_2.py":
         frozenset({".github/workflows/chatgpt-ci-completion-push-v0-1.yml"}),
+}
+
+# Historical Actions run identity, not a checked-out dependency.
+# Run 45724163468; HEAD 0e844381339f604ac016788b298f4815604752f7.
+# Workflow blob 34ac9c79ce6f1e8aa0af71c7b7dd16e90cf91ea7.
+# Only the byte-identical archival validator is exempted.
+HISTORICAL_WORKFLOW_REFERENCES: dict[tuple[str, str], str] = {
+    (
+        "scripts/check_codeai_exact_diagnostic_memory_v1.py",
+        ".github/workflows/codeai-certified-cache-diagnostic-regeneration-v1.yml",
+    ): "734eb90e243ae4c28f26919e6a98fa8c8e4058ab0ef93615d00291ccb02fcff9",
 }
 
 VIRTUAL_FIXTURE_WORKFLOW_REFERENCES: dict[str, frozenset[str]] = {
@@ -255,6 +267,13 @@ def check_workflow_references(errors: list[str]) -> None:
             if workflow in virtual_fixture_refs or workflow in retired_refs:
                 continue
             if not (ROOT / workflow).is_file():
+                historical_sha = HISTORICAL_WORKFLOW_REFERENCES.get(
+                    (relative, workflow)
+                )
+                if historical_sha is not None and hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest() == historical_sha:
+                    continue
                 errors.append(f"missing workflow reference: {relative} -> {workflow}")
 
 
