@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 2
           persist-credentials: false
       - name: Observe exact canonical scope and existing artifact
         id: probe
@@ -42,6 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$GITHUB_SHA"
       - name: Restore main-only unfinished project checkpoint
+        id: main-checkpoint
         if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true' && steps.certified.outputs.restored != 'true'
         uses: actions/cache/restore@v5
         with:
@@ -49,6 +51,24 @@ jobs:
           key: kuuos-main-project-checkpoint-v1-${{ steps.probe.outputs.scope_digest }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             kuuos-main-project-checkpoint-v1-${{ steps.probe.outputs.scope_digest }}-
+      # Transport only from a certified first parent after a strictly additive
+      # Lean delta. A miss never changes the required full Strict Lean build.
+      - name: Restore verified additive canonical parent overlay
+        id: additive-main-parent
+        if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true' && steps.certified.outputs.restored != 'true' && steps.main-checkpoint.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if anchor="$(git rev-parse --verify "${GITHUB_SHA}^1")" &&
+            python3 scripts/ci_verified_additive_lineage_overlay_v1.py \
+              --root "$PWD" --anchor "$anchor" --tip "$GITHUB_SHA" \
+              --max-hops 1 --report "$RUNNER_TEMP/kuuos-main-additive-overlay.json"; then
+            echo 'restored=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Verified additive parent overlay unavailable; retain full Strict Lean fallback.'
+            echo 'restored=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install exact pinned Lean
         if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true'
         run: bash scripts/bootstrap_pinned_lean_ci.sh
