@@ -1,0 +1,116 @@
+name: Qi v6.19 R1 independent horizontal bifunctor and associator obstruction certification
+on:
+  push:
+    branches: [validation/qi-v619-r1-independent-20261204]
+    paths:
+      - '.github/workflows/qi-v619-r1-independent.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  QI_V619_CACHE_EXPECTED: '{"artifact_id":15832625796,"artifact_digest":"231b7aec949fed47baf4a38ba0d9cd45e797423e22a4702251c9e170c60d7ca3","artifact_size":940783072,"source_head":"12b7a503ff28f7d418433237f1539e353944682e","run_id":47317981138,"run_attempt":1,"job_id":144989822820,"scope_digest":"1a4668f575c83f05053ecc7dcfca3f919eade3e64f778d5dd0c13ef4b8a6c476"}'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: '12b7a503ff28f7d418433237f1539e353944682e'
+  BASE_TREE: '642592d09e1114ac46e47f457448bdb4d35cb713'
+  SOURCE: 'formal/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.lean'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Allocate isolated evidence and check disk capacity
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v619-r1-independent-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/qi-v619-r1-independent-evidence/research-head.txt"
+      - name: Exact canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '12b7a503ff28f7d418433237f1539e353944682e'
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+      - name: Exact candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fixed input blobs and syntax of harness
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.lean)" = b269845fe05f602a097400a3459f60ec99c7bab2
+          test "$(git -C canonical hash-object formal/Kuu/Strict.lean)" = 3de6a7b3e95bc657e9b46275b97df77c0f12c59d
+          test "$(git -C canonical hash-object formal/Kuu/Presentation.lean)" = b3d8ac68e70b3bc5086eefaca29f24316189095c
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.lean)" = a819692cb3d6cc9567d5e5cfaa250374f87b68ec
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeK5V6_12.lean)" = fe1669079143c8ca2eb68f45473574bd2d2546a7
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedHorizontalPeifferInterchange.lean)" = bcf067010955c3bc82c2dc82820a4d3df73231b9
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.lean)" = 93e2d9162f037ae078de7a844183753c3e3e8a4e
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.lean)" = b4ab93d37acff7c04a2148debe8a7348323c7fb3
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.lean)" = bc71b4f8c03cea9d7ae973d3162c04a9f8f91cd7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.lean)" = 8846708dd51d264f3349c91f68f53d8eaa9010c7
+          test "$(git -C candidate hash-object "$SOURCE")" = 8f1578c8d7db7086e1e5232a2c7f38c35622ea45
+          test "$(git -C candidate hash-object scripts/qi_v619_r1_sandbox.py)" = 76e1ad2c1788a12c562381d85e041ae16575c419
+          test "$(git -C candidate hash-object scripts/qi_v619_r1_independent.py)" = 3dc6204a3bf86e334ef1bda80d29c506e49b6ad9
+          python3 -m py_compile candidate/scripts/qi_v619_r1_sandbox.py candidate/scripts/qi_v619_r1_independent.py
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore trusted pinned dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore exact certified main project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v619-r1-independent-evidence/canonical-cache.log"
+      - name: Reject missing verified cache rather than cold project recomputation
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+      - name: Resolve exact external dependency pins only
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Fresh independent Lean and replay exact actual MCP evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v619_r1_independent.py --root canonical --candidate "candidate/$SOURCE" --cache-log "$RUNNER_TEMP/qi-v619-r1-independent-evidence/canonical-cache.log" --out "$RUNNER_TEMP/qi-v619-r1-independent-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v619-r1-independent-evidence/independent-execution.log"
+      - name: Retain evidence including all failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v619-r1-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v619-r1-independent-evidence/
+          if-no-files-found: error
+          retention-days: 14
