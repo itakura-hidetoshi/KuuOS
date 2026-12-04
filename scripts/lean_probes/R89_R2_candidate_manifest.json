@@ -1,0 +1,222 @@
+{
+  "status": "R89_R2_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46199255293,
+    "head": "affa295c856ddc6c80526644a6e7dca50f13bc9f",
+    "tree": "2565180b2b480765dd364e26fbf84b5a71de5734",
+    "module": "artifacts.«olean-r88».RelativeSupportR88",
+    "olean_sha256": "2b2c8e52c1740d9a91aeae84f0c4e51ba2ce46ffd8f88839fa3cce1f2b35b11f",
+    "olean_bytes": 293352,
+    "artifact_local_id": 15285621137,
+    "artifact_local_name": "codeai-olean-r88-r2-local-46199255293-1",
+    "artifact_local_sha256": "54091aa891c1f0bb8add830e953e0a9b0989f25cb31cfc48a344532020b61863",
+    "artifact_independent_id": 15285746101,
+    "artifact_independent_name": "codeai-olean-r88-r2-independent-46199255293-1",
+    "artifact_independent_sha256": "9da77b76cc08be1344cde5d8837b4c07f42ed8c6c09282068ce98125f3fa99e9",
+    "direct_digest": "c3654abf962776d90b8495d26cf8d27cd94b53bf318cbbb4715bf24f743d80ff",
+    "mcp_digest": "0617b96ce868d5dd5f1cd1167f451fe61007de9a08024e10c028f036dd2af981",
+    "key": "350fa1ea0bf86ee5cda2ed423e497ee7fe48f498d94921831e112683611be4b4",
+    "diagnostics_digest": "d051dc42b42330dc4a38d7c1d853e36d9289d7f230b95591cbbe5c2d7f59c16f",
+    "manifest_digest": "fb80936f9b184c17e8736976891f496e4d0fdcdb4e622f6329e55d96220b2f6b",
+    "replay_digest": "3d767f6edcd777645548b895ef8bcf967c324eaab320e0af9e8a7d24a61f59ab",
+    "r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "sandbox_job_id": 141147529304,
+    "independent_job_id": 141149874969,
+    "certified_audits": 511,
+    "complete_proofs": 412
+  },
+  "new_theorem_candidates": [
+    "KuuOSR89.unpack_registry_view",
+    "KuuOSR89.mask_registry_id",
+    "KuuOSR89.unpack_trace_view",
+    "KuuOSR89.mask_trace_id",
+    "KuuOSR89.mask_checkpoint_id",
+    "KuuOSR89.decode_encode_mask",
+    "KuuOSR89.decode_encode_supported",
+    "KuuOSR89.encode_eq_supported",
+    "KuuOSR89.restore_packet_iff",
+    "KuuOSR89.restore_packet_value",
+    "KuuOSR89.restore_packet_reencode",
+    "KuuOSR89.restore_packet_endpoint_length",
+    "KuuOSR89.restore_packet_history_lengths",
+    "KuuOSR89.actual_packet_restore_iff",
+    "KuuOSR89.actual_packet_roundtrip"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "finite_endpoint_length",
+    "finite_history_lengths",
+    "packet_reencode",
+    "restore_reencode",
+    "outside_baseline_preserved",
+    "short_endpoint_reject",
+    "long_endpoint_reject",
+    "changed_endpoint_reject",
+    "short_history_reject",
+    "short_history_row_reject",
+    "pending_change_reject",
+    "cache_change_reject",
+    "duplicate_key_conflict_reject",
+    "empty_packet_accept",
+    "actual_packet_roundtrip",
+    "actual_missing_row_reject"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_finite_packet_v1_r2.lean",
+      "sha256": "e5e2adb18b32b218a196565d40ffa60eaad9e1af891d4f2f7eea6ee2e5dc3dbd",
+      "bytes": 10663
+    },
+    {
+      "name": "codeai_registry_finite_packet_v1_tests.lean",
+      "sha256": "692b646627b71a0002469e1864de3f2b2fb2ddd4d0fbed26ea5300f423f8df86",
+      "bytes": 4302
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "required_direct_references": {
+    "KuuOSR89.unpack_trace_view": [
+      "KuuOSR89.unpack_registry_view"
+    ],
+    "KuuOSR89.mask_trace_id": [
+      "KuuOSR89.mask_registry_id"
+    ],
+    "KuuOSR89.mask_checkpoint_id": [
+      "KuuOSR89.mask_registry_id",
+      "KuuOSR89.mask_trace_id"
+    ],
+    "KuuOSR89.decode_encode_mask": [
+      "KuuOSR89.unpack_registry_view",
+      "KuuOSR89.unpack_trace_view"
+    ],
+    "KuuOSR89.decode_encode_supported": [
+      "KuuOSR89.decode_encode_mask",
+      "KuuOSR89.mask_checkpoint_id"
+    ],
+    "KuuOSR89.encode_eq_supported": [
+      "KuuOSR89.decode_encode_supported"
+    ],
+    "KuuOSR89.restore_packet_reencode": [
+      "KuuOSR89.restore_packet_iff",
+      "KuuOSR86.valid_unique"
+    ],
+    "KuuOSR89.restore_packet_endpoint_length": [
+      "KuuOSR89.restore_packet_iff"
+    ],
+    "KuuOSR89.restore_packet_history_lengths": [
+      "KuuOSR89.restore_packet_iff"
+    ],
+    "KuuOSR89.actual_packet_restore_iff": [
+      "KuuOSR89.restore_packet_iff"
+    ],
+    "KuuOSR89.actual_packet_roundtrip": [
+      "KuuOSR89.decode_encode_supported",
+      "KuuOSR88.valid_supported"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 526,
+    "complete_proofs": 427,
+    "new_mcp": 15,
+    "reused_mcp": 511
+  },
+  "authority": {
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "registry_authentication_proved": false,
+    "proof_authority": false,
+    "action_authority": false,
+    "arbitrary_checkpoint_admission": false,
+    "runtime_complexity_proved": false,
+    "partial_observation_global_admission": false,
+    "external_byte_codec_proved": false,
+    "external_reference_authentication": false
+  },
+  "repair": {
+    "r1_head": "37a7f92e850b89928f57f767108afac03cc935d1",
+    "r1_tree": "968096e62c75b2bd3caf44c18ebbe144598f6e37",
+    "r1_run": 46202057432,
+    "r1_sandbox_job": 141156274209,
+    "r1_independent_job": 141157618277,
+    "r1_artifact_id": 15286905061,
+    "r1_artifact_name": "codeai-olean-r89-local-46202057432-1",
+    "r1_artifact_sha256": "19b35107ca80e11fe109b6c80fbb893a4bcb57c0ae0ef47176f3410b9d8db28a",
+    "r1_formal_sha256": "b03bc2d3b903a53a072c854221bbbb9340d6cbe244336f5863c4c8fa0f31ce41",
+    "r1_manifest_sha256": "36a56d4e65bbe50c49ec58e1ae6f3614e3720471f175c183e619b8079e78fc8a",
+    "r1_verifier_sha256": "d3859034fb0951b5a6e34633558c16ada139ff78000faf11e52c4f14121280b4",
+    "r1_workflow_sha256": "57bf8ac104ccc0bf5623a93c953085fac81cdb8c11ed42a0ab573a91e9c9ef6e",
+    "changed_definitions": [
+      "KuuOSR89.packetDecidableEq"
+    ],
+    "changed_theorems": [
+      "KuuOSR89.restore_packet_endpoint_length",
+      "KuuOSR89.restore_packet_history_lengths"
+    ],
+    "edits": [
+      {
+        "before": "def unpackRegistry {κ : Type v} {α : Type u} [DecidableEq κ]",
+        "after": "-- A computable equality instance: inspect all finite fields, keeping cache\n-- row order and identifiers exact. No Classical.decEq or proof erasure.\ninstance packetDecidableEq {ι : Type w} {κ : Type v} {α : Type u}\n    [DecidableEq ι] [DecidableEq κ] [DecidableEq α] :\n    DecidableEq (Packet ι κ α) := fun p q =>\n  decidable_of_iff\n    (p.1 = q.1 ∧ p.2.1 = q.2.1 ∧ p.2.2.1 = q.2.2.1 ∧\n      p.2.2.2.map Prod.fst = q.2.2.2.map Prod.fst ∧\n      p.2.2.2.map Prod.snd = q.2.2.2.map Prod.snd)\n    (by\n      constructor\n      · intro h\n        have hc := cache_projections_injective p.2.2.2 q.2.2.2 h.2.2.2.1 h.2.2.2.2\n        exact Prod.ext h.1 (Prod.ext h.2.1 (Prod.ext h.2.2.1 hc))\n      · intro h\n        subst q\n        exact ⟨rfl,rfl,rfl,rfl,rfl⟩)\n\ndef unpackRegistry {κ : Type v} {α : Type u} [DecidableEq κ]"
+      },
+      {
+        "before": "  rw [(restore_packet_iff reg routes xs reference packet).mp h]\n  exact List.length_map",
+        "after": "  rw [(restore_packet_iff reg routes xs reference packet).mp h]\n  change ((batchKeys xs).map reference.val.1).length = (batchKeys xs).length\n  exact List.length_map reference.val.1"
+      },
+      {
+        "before": "  rw [← he]\n  exact List.length_map",
+        "after": "  rw [← he]\n  change ((batchKeys xs).map r).length = (batchKeys xs).length\n  exact List.length_map r"
+      }
+    ],
+    "diagnostics": [
+      {
+        "line": 104,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 111,
+        "message": "declaration uses `sorry`"
+      },
+      {
+        "line": 129,
+        "message": "declaration uses `sorry`"
+      },
+      {
+        "line": 162,
+        "message": "Type mismatch"
+      },
+      {
+        "line": 175,
+        "message": "Type mismatch"
+      },
+      {
+        "line": 244,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 245,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 256,
+        "message": "failed to synthesize instance of type class"
+      }
+    ],
+    "r1_recompile": false,
+    "pinned_lean_api": {
+      "ref": "v4.30.0-rc2",
+      "prop_lemmas_blob": "e2f8ad0a783af9626fdf9dfdc8fd8f112f154a12",
+      "list_lemmas_blob": "6db7245314909d2a91ce4a21744393e62f6311fb"
+    }
+  }
+}

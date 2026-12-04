@@ -1,0 +1,118 @@
+{
+  "schema": "kuuos.codeai.r94.r2.failure-evidence.v1",
+  "head": "6228c03983f2b951546d541c68455ab728e26370",
+  "tree": "2cfd4523b7a9d31b18883d2f12fb5ddff84563a4",
+  "run_id": 46228632433,
+  "attempt": 1,
+  "sandbox_job_id": 141239212221,
+  "independent_job_id": 141241546355,
+  "workflow_conclusion": "failure",
+  "failed_step": 15,
+  "failed_step_name": "Actual Lean MCP R94 new declarations and exact prior receipt reuse",
+  "direct_step": 13,
+  "direct_step_name": "Verify R94 registry unified obligations",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15296963886,
+  "artifact_name": "codeai-olean-r94-r2-local-46228632433-1",
+  "artifact_sha256": "92aabb0b04e18db8cec3468011ba14229366918380a4854f16f1e68c6dfce62b",
+  "decoded_log_sha256": "bd853ea890150f7df0c8afc50e8e24edb348dd60b9e5ca0889ce1aaa6f86599a",
+  "direct_observation": {
+    "audits": 593,
+    "comparisons": [
+      {
+        "actual_endpoint_necessary_not_authority": true,
+        "all_selected_needs_satisfied_by_reference": true,
+        "correctly_blocked_packet_has_no_need": true,
+        "endpoint_exact": true,
+        "history_fault_and_value_retained": true,
+        "history_issue_projection": true,
+        "history_need_satisfied_but_terminal_rejected": true,
+        "history_priority_over_terminal": true,
+        "ids_exact": true,
+        "terminal_issue_projection": true,
+        "terminal_need_satisfied_but_history_rejected": true,
+        "terminal_priority_retained": true,
+        "valid_no_need": true,
+        "values_exact": true,
+        "wrong_history_rejected": true,
+        "wrong_terminal_rejected": true
+      }
+    ],
+    "complete_proofs": 494,
+    "direct_digest": "200e2861b652cfa69a233474ae4216c207b5a45e8056c1ea0cc7c497ea0f73b7",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 378904,
+          "name": "UnifiedObligationsR94.olean",
+          "sha256": "cfa23bd4e1ba97360180ca73bc86b5171b9ad4149c7591a7390963a083f46456"
+        }
+      ],
+      "imported_audits": 593,
+      "imported_complete_proofs": 494,
+      "imported_replay_digest": "e5b2b38fa11b0aed178b8f7f2a4003f66d4ae285b891904920bb3f74f83004a4",
+      "module": "artifacts.«olean-r94».UnifiedObligationsR94",
+      "module_path": "artifacts/olean-r94/UnifiedObligationsR94.olean",
+      "parent_imported_replay_digest": "46f98ca282fdaeecbcc3839ddb6b99fb0dc5dc15552d4270f2cb03dafd99d0bc",
+      "parent_independent_run": 46222612995,
+      "parent_module": "artifacts.«olean-r93».TerminalObligationsR93",
+      "parent_olean_sha256": "388a8655347edfb5209ce75091f15edc0572a7a9ab09ea4f154c5743e7eb84d2",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r94.incremental-compiled-proof.v1",
+      "source_sha256": "0ecf6b7b38a50ac7c6efd647c04b3a780d6730c521b21790aceb454eb69dd8a9",
+      "view_sha256": "a3e6b202fe3588275d71a3ce7ebeb87e90f9dbf5f413684e99c7d81687fcd0f8"
+    }
+  },
+  "diagnostic_observations": [
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "error"
+    },
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [
+          {
+            "column": 13,
+            "lean_tags": null,
+            "line": 63,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+            "severity": "warning"
+          },
+          {
+            "column": 10,
+            "lean_tags": null,
+            "line": 76,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+            "severity": "warning"
+          },
+          {
+            "column": 13,
+            "lean_tags": null,
+            "line": 87,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+            "severity": "warning"
+          }
+        ],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "warning"
+    }
+  ],
+  "source_sha256": "c8df9d8e04659ed17c31b866a78a0b2345d303475d8c20587be697db7b3101f5",
+  "scope": "Observed GitHub MCP decoded job log and metadata; R2 is not an independently certified parent. Artifact bytes not downloaded or rehashed locally.",
+  "repair": "Replace the three unnecessary single-branch sequence-focus tactic uses by explicit equality transport. Do not suppress the linter or relax certification."
+}
