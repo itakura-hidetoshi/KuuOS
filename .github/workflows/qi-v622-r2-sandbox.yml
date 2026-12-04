@@ -1,0 +1,135 @@
+name: Qi v6.22 R2 exact parser repair and whole-source coherence sandbox
+on:
+  push:
+    branches: [validation/qi-v622-r2-20261205]
+    paths:
+      - '.github/workflows/qi-v622-r2-sandbox.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  QI_V622_CACHE_EXPECTED: '{"artifact_id":15856598140,"artifact_digest":"0edf193aed37a79d718004dd173bb72da8e93ff617543e4795f83f33a49cdfa5","artifact_size":940783229,"source_head":"7219f02b3e6110e46d633d0a396e7e3fb06810cb","run_id":47364511612,"run_attempt":1,"job_id":145150554281,"scope_digest":"bc3f199b1cf677f9ab4dd21247048570a035b7b5067cdcdb11c92165b1c1ef9c"}'
+  QI_V621_CACHE_EXPECTED: '{"artifact_id":15840529547,"artifact_digest":"e57eb07baffc649d7eabb176503861c214d04418cfcfa36e1e20a7ffdad60358","artifact_size":940783232,"source_head":"28648efd931fe29cfea0cc0363eed23644580c98","run_id":47334660564,"run_attempt":1,"job_id":145046864217,"scope_digest":"980eeb011159de01cfa3c2b61c5447e34af2e5280209c5e38e81fc07c612374a"}'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  BASE: '7219f02b3e6110e46d633d0a396e7e3fb06810cb'
+  BASE_TREE: '5e32c84a1e8cea9f74eb0e0436b46a906f4b5909'
+  SOURCE: 'formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean'
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Allocate isolated evidence and check disk capacity
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v622-r2-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/qi-v622-r2-evidence/research-head.txt"
+      - name: Exact canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '7219f02b3e6110e46d633d0a396e7e3fb06810cb'
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+      - name: Exact candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fixed input blobs and syntax of harness
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.lean)" = b269845fe05f602a097400a3459f60ec99c7bab2
+          test "$(git -C canonical hash-object formal/Kuu/Strict.lean)" = 3de6a7b3e95bc657e9b46275b97df77c0f12c59d
+          test "$(git -C canonical hash-object formal/Kuu/Presentation.lean)" = b3d8ac68e70b3bc5086eefaca29f24316189095c
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.lean)" = a819692cb3d6cc9567d5e5cfaa250374f87b68ec
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeK5V6_12.lean)" = fe1669079143c8ca2eb68f45473574bd2d2546a7
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedHorizontalPeifferInterchange.lean)" = bcf067010955c3bc82c2dc82820a4d3df73231b9
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.lean)" = 93e2d9162f037ae078de7a844183753c3e3e8a4e
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.lean)" = b4ab93d37acff7c04a2148debe8a7348323c7fb3
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.lean)" = bc71b4f8c03cea9d7ae973d3162c04a9f8f91cd7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.lean)" = 8846708dd51d264f3349c91f68f53d8eaa9010c7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.lean)" = 8f1578c8d7db7086e1e5232a2c7f38c35622ea45
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean)" = 087ce67e7f7e137c9c734f77ee662db366b2f1de
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5ReorientedTypedNineCycle.lean)" = 9d1d85eddb04fd563f4626f7d66d7ee09fc56907
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5ReorientedPentagonatorPeiffer.lean)" = 0d3761f981bae079aaaf40a78c801719dea7c271
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean)" = 029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean)" = 2cf6fe9083f27d331460ae998b997300f21f6e1f
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean)" = 58f43d45e2a49959d7565ec47f528dea761bb4ca
+          test "$(git -C candidate hash-object "$SOURCE")" = 81dc1c01cfe2426d4225c7931acc2e537e4297a9
+          test "$(git -C candidate hash-object scripts/qi_v622_r2_sandbox.py)" = e3cfd47e5ec1171234307dcdcb510932a5821576
+          test "$(git -C candidate hash-object scripts/qi_v621_r2_sandbox.py)" = e636e09777db4c328a8dfdd8221cb105acc7d7b7
+          python3 -m py_compile candidate/scripts/qi_v622_r2_sandbox.py candidate/scripts/qi_v621_r2_sandbox.py
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore trusted pinned dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore exact certified main project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v622-r2-evidence/canonical-cache.log"
+      - name: Reject missing verified cache rather than cold project recomputation
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+      - name: Resolve exact external dependency pins only
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Recover exact missing dependencies and evaluate entire candidate with direct Lean and actual Lean MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v622_r2_sandbox.py --root canonical --candidate "candidate/$SOURCE" --cache-log "$RUNNER_TEMP/qi-v622-r2-evidence/canonical-cache.log" --out "$RUNNER_TEMP/qi-v622-r2-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v622-r2-evidence/sandbox-execution.log"
+      - name: Retain evidence including all failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v622-r2-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v622-r2-evidence/
+          if-no-files-found: error
+          retention-days: 14
