@@ -1,0 +1,73 @@
+name: KuuOS Minimal Core R17 historical boundary sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r17/**'
+      - '.github/workflows/kuuos-minimal-core-r17-research.yml'
+permissions:
+  contents: read
+jobs:
+  historical-and-detached:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed source and append-only scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '636f03bdf8f285f822fa9a8fb677d749fdcb4cef^{tree}')" = '90225497d3f4a3638173b99f925ffb9d5ffd69f2'
+          test "$(git rev-parse '6c09d45d70c5eecd98e0c590c560b7e68a6b23fd^{tree}')" = 'eb6e2790bc7c5cd22bd21149d7c83b2aad49aba8'
+          git merge-base --is-ancestor 636f03bdf8f285f822fa9a8fb677d749fdcb4cef HEAD
+          test "$(git hash-object research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json)" = 'd5b6c0c030c36fb5cfcc41babb7b1c58dda2ff49'
+          test "$(git hash-object research/minimal_core/evidence/r16/r1-ci-47543198283-job-145745875697.json)" = 'c82690d1337d2fd840ec31af31fec77330d804e8'
+          test "$(git hash-object research/minimal_core/r16/generation_base_r16.py)" = '009750d9ca0a463eedfd828c629656a42b1200b3'
+          test "$(git hash-object research/minimal_core/r16/dependency_guard.py)" = 'db7edc439069c52c3f2a62b2fc4e182eb2a2aa7c'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','636f03bdf8f285f822fa9a8fb677d749fdcb4cef','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r17/','research/minimal_core/evidence/r17/')) or path=='.github/workflows/kuuos-minimal-core-r17-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r17-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r17-evidence/identity.txt"
+          sha256sum research/minimal_core/r17/*.py | tee "$RUNNER_TEMP/r17-evidence/source-sha256.txt"
+      - name: Isolated original R9 historical replay
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          old="$RUNNER_TEMP/r9-historical"
+          git worktree add --detach "$old" 6c09d45d70c5eecd98e0c590c560b7e68a6b23fd || exit 1
+          test "$(git -C "$old" rev-parse HEAD^{tree})" = eb6e2790bc7c5cd22bd21149d7c83b2aad49aba8 || exit 1
+          (cd "$old/research/minimal_core/r9" && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r17-evidence/historical-units.log" || rc=1
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I "$old/research/minimal_core/r9/run_original_redeliberation.py" --repo "$old" --run-original-fixtures | tee "$RUNNER_TEMP/r17-evidence/historical-r9.jsonl" || rc=1
+          exit "$rc"
+      - name: Detached R16 partial evidence probes
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r17/run_partial_evidence.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r17-evidence/partial-cases.jsonl"
+      - name: Historical and successor evidence reconciliation
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r17/reconcile.py --repo "$GITHUB_WORKSPACE" --evidence "$RUNNER_TEMP/r17-evidence"
+      - name: Research boundary
+        if: always()
+        run: echo 'Historical replay and successor analogues only; no retirement, active profile replacement, schema equivalence, migration or authority.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r17-evidence
+          path: ${{ runner.temp }}/r17-evidence/
+          if-no-files-found: error
