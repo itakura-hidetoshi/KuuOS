@@ -1,0 +1,579 @@
+{
+  "schema": "minimal_core_r11_scope_r1_runtime_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SYNTHETIC_RUNTIME_ONLY",
+  "tested_head": "9c40cda43ee7902cde22bde5896153ff76579370",
+  "tested_tree": "0f1f03766fd971c4b9952b09b9107c931423dfd4",
+  "parent": "88fb3a9274fc6242104c47bc2c3b8db84b0ee02b",
+  "source_r2_blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8",
+  "run": {
+    "id": 47535871984,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T15:23:15Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47535871984"
+  },
+  "job": {
+    "id": 145723015178,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed source and append-only research scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Preserve certified GRAVE profile",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Original R2 and successor compatibility and succession tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  "log_line_count": 332,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r11_scope/durable_core_successor.py",
+      "sha256": "9ab45dc04ef4e9a79d3228be42a17981ca6bc2c1ac4c8d0dd6b0e279b89dc878"
+    },
+    {
+      "path": "research/minimal_core/r11_scope/test_legacy_compat.py",
+      "sha256": "be8601ae979dfe281ec9ab83bf36747ab8b9463ebd962004565c2409c3fa2e63"
+    },
+    {
+      "path": "research/minimal_core/r11_scope/test_successor.py",
+      "sha256": "d2cb96544ba8c040d310d18ae15fd82a01ab8c841ae0942fc721e74b35f37ecb"
+    }
+  ],
+  "unit_tests": {
+    "counts": {
+      "original": 29,
+      "compatibility": 29,
+      "new_successor": 26
+    },
+    "total": 84,
+    "observed": [
+      "2026-12-05T15:23:07.9016079Z Ran 29 tests in 1.144s",
+      "2026-12-05T15:23:07.9016541Z OK",
+      "2026-12-05T15:23:10.5167999Z Ran 55 tests in 2.519s",
+      "2026-12-05T15:23:10.5168436Z OK"
+    ],
+    "cases": [
+      {
+        "name": "test_append_only",
+        "qualified": "test_durable_core.DurableTests.test_append_only",
+        "status": "ok"
+      },
+      {
+        "name": "test_clock_regression",
+        "qualified": "test_durable_core.DurableTests.test_clock_regression",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_attempt_fails_closed_on_audit",
+        "qualified": "test_durable_core.DurableTests.test_corrupt_attempt_fails_closed_on_audit",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_receipt_fails_closed",
+        "qualified": "test_durable_core.DurableTests.test_corrupt_receipt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_reservation_fails_closed",
+        "qualified": "test_durable_core.DurableTests.test_corrupt_reservation_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_durable_core.DurableTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_rolls_back_all",
+        "qualified": "test_durable_core.DurableTests.test_crash_before_commit_rolls_back_all",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_receipt",
+        "qualified": "test_durable_core.DurableTests.test_cross_scope_receipt",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_signature_mutation",
+        "qualified": "test_durable_core.DurableTests.test_cross_scope_signature_mutation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expiration_after_registration",
+        "qualified": "test_durable_core.DurableTests.test_expiration_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_keyring_mismatch_on_reopen",
+        "qualified": "test_durable_core.DurableTests.test_keyring_mismatch_on_reopen",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_no_effect_conflicts_with_recorded_effect",
+        "qualified": "test_durable_core.DurableTests.test_late_no_effect_conflicts_with_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_recorded_effect_conflicts_with_no_effect",
+        "qualified": "test_durable_core.DurableTests.test_late_recorded_effect_conflicts_with_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_admission_attempt_fails_closed",
+        "qualified": "test_durable_core.DurableTests.test_missing_admission_attempt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_receipt_does_not_hide_stale_tip",
+        "qualified": "test_durable_core.DurableTests.test_missing_receipt_does_not_hide_stale_tip",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_reservation",
+        "qualified": "test_durable_core.DurableTests.test_multiprocess_reservation",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_data_then_success_attempt_prefix",
+        "qualified": "test_durable_core.DurableTests.test_no_data_then_success_attempt_prefix",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_effect_requires_conclusive_binding",
+        "qualified": "test_durable_core.DurableTests.test_no_effect_requires_conclusive_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_nonce_and_invocation_shared_across_scopes",
+        "qualified": "test_durable_core.DurableTests.test_nonce_and_invocation_shared_across_scopes",
+        "status": "ok"
+      },
+      {
+        "name": "test_rehash_cannot_reuse_signature",
+        "qualified": "test_durable_core.DurableTests.test_rehash_cannot_reuse_signature",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_after_registration",
+        "qualified": "test_durable_core.DurableTests.test_revocation_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_does_not_erase_history",
+        "qualified": "test_durable_core.DurableTests.test_revocation_does_not_erase_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_role_key_mismatch",
+        "qualified": "test_durable_core.DurableTests.test_role_key_mismatch",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_mission_cannot_start_new_cycle_or_context",
+        "qualified": "test_durable_core.DurableTests.test_same_mission_cannot_start_new_cycle_or_context",
+        "status": "ok"
+      },
+      {
+        "name": "test_stale_tip_after_competing_admission",
+        "qualified": "test_durable_core.DurableTests.test_stale_tip_after_competing_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_definitive_no_effect",
+        "qualified": "test_durable_core.DurableTests.test_unknown_outcome_then_definitive_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_recorded_effect",
+        "qualified": "test_durable_core.DurableTests.test_unknown_outcome_then_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_valid_full_replay_after_restart",
+        "qualified": "test_durable_core.DurableTests.test_valid_full_replay_after_restart",
+        "status": "ok"
+      },
+      {
+        "name": "test_wa_routes_remain_admissible_without_effect",
+        "qualified": "test_durable_core.DurableTests.test_wa_routes_remain_admissible_without_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_append_only",
+        "qualified": "test_legacy_compat.DurableTests.test_append_only",
+        "status": "ok"
+      },
+      {
+        "name": "test_clock_regression",
+        "qualified": "test_legacy_compat.DurableTests.test_clock_regression",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_attempt_fails_closed_on_audit",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_attempt_fails_closed_on_audit",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_receipt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_receipt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_reservation_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_reservation_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_rolls_back_all",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_before_commit_rolls_back_all",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_receipt",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_receipt",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_signature_mutation",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_signature_mutation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expiration_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_expiration_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_keyring_mismatch_on_reopen",
+        "qualified": "test_legacy_compat.DurableTests.test_keyring_mismatch_on_reopen",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_no_effect_conflicts_with_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_no_effect_conflicts_with_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_recorded_effect_conflicts_with_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_recorded_effect_conflicts_with_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_admission_attempt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_admission_attempt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_receipt_does_not_hide_stale_tip",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_receipt_does_not_hide_stale_tip",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_reservation",
+        "qualified": "test_legacy_compat.DurableTests.test_multiprocess_reservation",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_data_then_success_attempt_prefix",
+        "qualified": "test_legacy_compat.DurableTests.test_no_data_then_success_attempt_prefix",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_effect_requires_conclusive_binding",
+        "qualified": "test_legacy_compat.DurableTests.test_no_effect_requires_conclusive_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_nonce_and_invocation_shared_across_scopes",
+        "qualified": "test_legacy_compat.DurableTests.test_nonce_and_invocation_shared_across_scopes",
+        "status": "ok"
+      },
+      {
+        "name": "test_rehash_cannot_reuse_signature",
+        "qualified": "test_legacy_compat.DurableTests.test_rehash_cannot_reuse_signature",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_does_not_erase_history",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_does_not_erase_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_role_key_mismatch",
+        "qualified": "test_legacy_compat.DurableTests.test_role_key_mismatch",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_mission_cannot_start_new_cycle_or_context",
+        "qualified": "test_legacy_compat.DurableTests.test_same_mission_cannot_start_new_cycle_or_context",
+        "status": "ok"
+      },
+      {
+        "name": "test_stale_tip_after_competing_admission",
+        "qualified": "test_legacy_compat.DurableTests.test_stale_tip_after_competing_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_definitive_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_definitive_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_valid_full_replay_after_restart",
+        "qualified": "test_legacy_compat.DurableTests.test_valid_full_replay_after_restart",
+        "status": "ok"
+      },
+      {
+        "name": "test_wa_routes_remain_admissible_without_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_wa_routes_remain_admissible_without_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "qualified": "test_successor.SuccessorTests.test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "status": "ok"
+      },
+      {
+        "name": "test_authenticated_source_image_cannot_be_changed",
+        "qualified": "test_successor.SuccessorTests.test_authenticated_source_image_cannot_be_changed",
+        "status": "ok"
+      },
+      {
+        "name": "test_competing_successor_rejected",
+        "qualified": "test_successor.SuccessorTests.test_competing_successor_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_correction_is_carried_not_discharged_by_replan",
+        "qualified": "test_successor.SuccessorTests.test_correction_is_carried_not_discharged_by_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_source_history_fails_closed_on_replay",
+        "qualified": "test_successor.SuccessorTests.test_corrupt_source_history_fails_closed_on_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_transition_fails_closed",
+        "qualified": "test_successor.SuccessorTests.test_corrupt_transition_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_successor.SuccessorTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_then_retry",
+        "qualified": "test_successor.SuccessorTests.test_crash_before_commit_then_retry",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_mission_rejected",
+        "qualified": "test_successor.SuccessorTests.test_cross_mission_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_direct_provision_not_a_replan",
+        "qualified": "test_successor.SuccessorTests.test_direct_provision_not_a_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_exact_replay_does_not_create_generation",
+        "qualified": "test_successor.SuccessorTests.test_exact_replay_does_not_create_generation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expired_signed_transition",
+        "qualified": "test_successor.SuccessorTests.test_expired_signed_transition",
+        "status": "ok"
+      },
+      {
+        "name": "test_global_reservation_survives_successor",
+        "qualified": "test_successor.SuccessorTests.test_global_reservation_survives_successor",
+        "status": "ok"
+      },
+      {
+        "name": "test_historical_replay_but_no_new_admission",
+        "qualified": "test_successor.SuccessorTests.test_historical_replay_but_no_new_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_ancestor_contradiction_propagates",
+        "qualified": "test_successor.SuccessorTests.test_late_ancestor_contradiction_propagates",
+        "status": "ok"
+      },
+      {
+        "name": "test_legacy_database_not_silently_migrated",
+        "qualified": "test_successor.SuccessorTests.test_legacy_database_not_silently_migrated",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_succession_attempt_detected",
+        "qualified": "test_successor.SuccessorTests.test_missing_succession_attempt_detected",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_competing_successors",
+        "qualified": "test_successor.SuccessorTests.test_multiprocess_competing_successors",
+        "status": "ok"
+      },
+      {
+        "name": "test_old_policy_signature_not_accepted_in_new_domain",
+        "qualified": "test_successor.SuccessorTests.test_old_policy_signature_not_accepted_in_new_domain",
+        "status": "ok"
+      },
+      {
+        "name": "test_reconciled_no_effect_can_succeed",
+        "qualified": "test_successor.SuccessorTests.test_reconciled_no_effect_can_succeed",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_cycle_and_skipped_cycle_rejected",
+        "qualified": "test_successor.SuccessorTests.test_same_cycle_and_skipped_cycle_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_source_completion_binding",
+        "qualified": "test_successor.SuccessorTests.test_source_completion_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_three_generations_keep_mission_and_history",
+        "qualified": "test_successor.SuccessorTests.test_three_generations_keep_mission_and_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_unclosed_effect_debt_cannot_transfer",
+        "qualified": "test_successor.SuccessorTests.test_unclosed_effect_debt_cannot_transfer",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_signature_and_revocation",
+        "qualified": "test_successor.SuccessorTests.test_wrong_signature_and_revocation",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_target_context_rejected",
+        "qualified": "test_successor.SuccessorTests.test_wrong_target_context_rejected",
+        "status": "ok"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15939188109,
+    "name": "minimal-core-r11-scope-evidence",
+    "size": 3063,
+    "reported_sha256": "43439a147804eecfcaad627631eefe396bec6c859d76e93c528f5afbdccac65f",
+    "downloaded_bytes_sha256": "43439a147804eecfcaad627631eefe396bec6c859d76e93c528f5afbdccac65f",
+    "independent_local_sha256_computed": true,
+    "member_sha256": {
+      "legacy.log": "c304341d0a3e0f7b8095168387ea738e8da6eace046984e6d1e34f0966d3b12a",
+      "successor.log": "2efd167ae6714a7b3c5553b366a233deb11e8359d11220108081b125e6243b8f",
+      "source-sha256.txt": "f47303efe6d71e7b900588e72e2d118d06071dcd80a29f0602982f866467eedd",
+      "lifecycle.json": "1d26cc5c38962e107378aa09c6b48968825b264ecb8548c84b46acbed425900e",
+      "identity.txt": "470d8df21c7b99896eeebe19e534d73c5f8194ccd5f43d0c1561743cd26d1e88"
+    },
+    "artifact_identity_verified": true,
+    "artifact_log_pass_counts": {
+      "legacy": 29,
+      "successor": 55
+    },
+    "artifact_source_sha256": [
+      {
+        "path": "research/minimal_core/r11_scope/durable_core_successor.py",
+        "sha256": "9ab45dc04ef4e9a79d3228be42a17981ca6bc2c1ac4c8d0dd6b0e279b89dc878"
+      },
+      {
+        "path": "research/minimal_core/r11_scope/test_legacy_compat.py",
+        "sha256": "be8601ae979dfe281ec9ab83bf36747ab8b9463ebd962004565c2409c3fa2e63"
+      },
+      {
+        "path": "research/minimal_core/r11_scope/test_successor.py",
+        "sha256": "d2cb96544ba8c040d310d18ae15fd82a01ab8c841ae0942fc721e74b35f37ecb"
+      }
+    ],
+    "artifact_full_log_byte_equivalence_not_claimed": true
+  },
+  "lifecycle": {
+    "unchanged_r9_profile": true,
+    "retired_paths": 6,
+    "new_code_retirement": false
+  },
+  "warnings": [
+    "2026-12-05T15:23:12.2776341Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "submission_obstructions": [
+    "Research HEAD advanced while candidate prepared; additive comparison verified before using updated parent.",
+    "MCP returned an invalid-length workflow blob identifier 8968b8dba9caa0e0ae00faf84bf11259f7f0a4a96. Direct blob-based tree creation rejected; content-based tree creation and exact content readback succeeded, fixed-HEAD CI succeeded. Independent workflow blob SHA remains unresolved."
+  ],
+  "limits": [
+    "Fixture issuer claims only; native R11 compiler receipt verifier and operational issuance not connected.",
+    "Separate policy/database version; old R2 stores not migrated.",
+    "Local SQLite transaction only, not distributed exactly-once or rollback protection.",
+    "No real host dispatch, production authority, Lean refinement, independent runner, R2/R9 code retirement or main integration."
+  ]
+}
