@@ -1,0 +1,122 @@
+name: Qi v6.34 R1 genuine C60 horizontal descent sandbox
+on:
+  push:
+    branches: [validation/qi-v634-r1-20261206]
+    paths:
+      - '.github/workflows/qi-v634-r1-sandbox.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  QI_V626_BASE: 'b8068b32d0ea51a04953990ed4cace1a35e0843e'
+  QI_V626_CACHE_EXPECTED: '{"artifact_id":15904505054,"artifact_digest":"be21755acd4dcf9a6562e5c9f8fe885e79798c32451a1d74156e793474b8aba0","artifact_size":940783078,"source_head":"b8068b32d0ea51a04953990ed4cace1a35e0843e","run_id":47452786550,"run_attempt":1,"job_id":145458568699,"scope_digest":"4586af927a4da234d874363d8d2b1629b2d531da8143042a7d7ab1dc1239cfb6"}'
+  QI_V627_CACHE_EXPECTED: '{"artifact_id":15910768260,"artifact_digest":"80500199a292c6cb6443f0d35a93afd06960847dd9eacf561d8c1b633fb9ea37","artifact_size":940783252,"source_head":"4a6dcdfbc520ee37b3dc280f39f40ea2092cd427","run_id":47468957839,"run_attempt":1,"job_id":145512589552,"scope_digest":"2e5ce8aed4a219a8727c46c2a09acaa31e4d1f9b2b91a01b48d33e138d0a02a1"}'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  QI_V634_CACHE_EXPECTED: '{"artifact_id":15941493658,"artifact_digest":"4f31487ea4febfd2a0db3046b613925a8226c06e6aab6449c292613f47d733c2","artifact_size":940783177,"source_head":"12a3082198d8c390725e25fc4213dd62d42a567c","run_id":47542088926,"run_attempt":1,"job_id":145742408324,"scope_digest":"7ee0c6a77a5cc0fb0d6356aeacb46c36c73b5a32c4f95b92f752598d18a9cfca"}'
+  BASE: '12a3082198d8c390725e25fc4213dd62d42a567c'
+  BASE_TREE: '900c0f5433eb72b046edda3072112a46bd6920ea'
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Allocate isolated evidence and check disk capacity
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v634-r1-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/qi-v634-r1-evidence/research-head.txt"
+      - name: Exact canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '12a3082198d8c390725e25fc4213dd62d42a567c'
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+      - name: Exact candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fixed input blobs and syntax of harness
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C candidate rev-parse 'HEAD^')" = "$BASE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeHomCategoryEquivalenceV6_33.lean)" = c162b14a316e76aea0e1bc1f2b13e3f4ebc6a142
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeHorizontalDescentV6_34.lean)" = dc8c44ab484ad7b4f534c0141bda4e1d54c93b3b
+          test "$(git -C candidate hash-object scripts/qi_v626_r2_sandbox.py)" = 697eeb93a13febcc472c646d9cdf1f808d1c5d6c
+          test "$(git -C candidate hash-object scripts/qi_v627_r2_sandbox.py)" = 3ee980991007bd4b10a890aa40b1d0f6ae3e5d0e
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          python3 -m py_compile candidate/scripts/qi_v634_r1_sandbox.py candidate/scripts/qi_v626_r2_sandbox.py candidate/scripts/qi_v627_r2_sandbox.py
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore trusted pinned dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore exact certified main project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v634-r1-evidence/canonical-cache.log"
+      - name: Reject missing verified cache rather than cold project recomputation
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+      - name: Resolve exact external dependency pins only
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Evaluate complete horizontal descent candidate with direct Lean and actual Lean MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v634_r1_sandbox.py --root canonical --candidate candidate --cache-log "$RUNNER_TEMP/qi-v634-r1-evidence/canonical-cache.log" --out "$RUNNER_TEMP/qi-v634-r1-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v634-r1-evidence/sandbox-execution.log"
+      - name: Retain evidence including all failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v634-r1-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v634-r1-evidence/
+          if-no-files-found: error
+          retention-days: 14
