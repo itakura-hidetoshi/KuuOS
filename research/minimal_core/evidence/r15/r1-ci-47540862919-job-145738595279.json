@@ -1,0 +1,1658 @@
+{
+  "schema": "minimal_core_r15_r1_typed_mission_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SYNTHETIC_RUNTIME_ONLY",
+  "tested_head": "4761e67459e8d22451e8d45f42f8a9a479bc2c00",
+  "tested_tree": "e9ada8a0ae88e5aab6fd22c423e4516254ba7405",
+  "parent": "562f0baebfec32c0a202406ecd162f7e4c16d667",
+  "fixed_reference_commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+  "fixed_reference_tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+  "run": {
+    "id": 47540862919,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T16:16:45Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47540862919"
+  },
+  "job": {
+    "id": 145738595279,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed source and append-only scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Preserve GRAVE profile",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Offline abstract compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Offline native-anchor compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Offline typed mission and review compatibility",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      }
+    ]
+  },
+  "log_line_count": 395,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r15/durable_core_mission.py",
+      "sha256": "beb4a0a4a48e87f7c3144b759c322daadd043543e594382c3a9036d92c7d4782"
+    },
+    {
+      "path": "research/minimal_core/r15/run_native_compat.py",
+      "sha256": "cf6afb24dbf260cf25ab639487da1a9f14a4e70617d5cfb72a40d1227d490b30"
+    },
+    {
+      "path": "research/minimal_core/r15/run_typed_mission.py",
+      "sha256": "4b8f28d6b49f94c56b09b129c96a15a7e284211a5c435cb8a1a74c68a068672b"
+    },
+    {
+      "path": "research/minimal_core/r15/test_legacy_compat.py",
+      "sha256": "c08f0338579ebabd3f41b90c70fe8d40060645949af9bf828f14eb954b1fcd59"
+    },
+    {
+      "path": "research/minimal_core/r15/test_successor_compat.py",
+      "sha256": "d151d379d5f21b7b40fd90f480f0726e20f48805c1806224a45beaf5c154e1e2"
+    },
+    {
+      "path": "research/minimal_core/r15/typed_mission.py",
+      "sha256": "384b8c6b83fcfd16182f2cdbd7e505e0ebd74407ac613cbcca5f7a8f0859c8d2"
+    }
+  ],
+  "unit_tests": {
+    "counts": {
+      "compatibility": 29,
+      "successor": 26
+    },
+    "total": 55,
+    "observed": [
+      "2026-12-05T16:14:55.8937965Z Ran 55 tests in 4.378s",
+      "2026-12-05T16:14:55.8938498Z OK"
+    ],
+    "cases": [
+      {
+        "name": "test_append_only",
+        "qualified": "test_legacy_compat.DurableTests.test_append_only",
+        "status": "ok"
+      },
+      {
+        "name": "test_clock_regression",
+        "qualified": "test_legacy_compat.DurableTests.test_clock_regression",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_attempt_fails_closed_on_audit",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_attempt_fails_closed_on_audit",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_receipt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_receipt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_reservation_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_reservation_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_rolls_back_all",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_before_commit_rolls_back_all",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_receipt",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_receipt",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_signature_mutation",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_signature_mutation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expiration_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_expiration_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_keyring_mismatch_on_reopen",
+        "qualified": "test_legacy_compat.DurableTests.test_keyring_mismatch_on_reopen",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_no_effect_conflicts_with_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_no_effect_conflicts_with_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_recorded_effect_conflicts_with_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_recorded_effect_conflicts_with_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_admission_attempt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_admission_attempt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_receipt_does_not_hide_stale_tip",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_receipt_does_not_hide_stale_tip",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_reservation",
+        "qualified": "test_legacy_compat.DurableTests.test_multiprocess_reservation",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_data_then_success_attempt_prefix",
+        "qualified": "test_legacy_compat.DurableTests.test_no_data_then_success_attempt_prefix",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_effect_requires_conclusive_binding",
+        "qualified": "test_legacy_compat.DurableTests.test_no_effect_requires_conclusive_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_nonce_and_invocation_shared_across_scopes",
+        "qualified": "test_legacy_compat.DurableTests.test_nonce_and_invocation_shared_across_scopes",
+        "status": "ok"
+      },
+      {
+        "name": "test_rehash_cannot_reuse_signature",
+        "qualified": "test_legacy_compat.DurableTests.test_rehash_cannot_reuse_signature",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_does_not_erase_history",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_does_not_erase_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_role_key_mismatch",
+        "qualified": "test_legacy_compat.DurableTests.test_role_key_mismatch",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_mission_cannot_start_new_cycle_or_context",
+        "qualified": "test_legacy_compat.DurableTests.test_same_mission_cannot_start_new_cycle_or_context",
+        "status": "ok"
+      },
+      {
+        "name": "test_stale_tip_after_competing_admission",
+        "qualified": "test_legacy_compat.DurableTests.test_stale_tip_after_competing_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_definitive_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_definitive_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_valid_full_replay_after_restart",
+        "qualified": "test_legacy_compat.DurableTests.test_valid_full_replay_after_restart",
+        "status": "ok"
+      },
+      {
+        "name": "test_wa_routes_remain_admissible_without_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_wa_routes_remain_admissible_without_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "qualified": "test_successor_compat.SuccessorTests.test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "status": "ok"
+      },
+      {
+        "name": "test_authenticated_source_image_cannot_be_changed",
+        "qualified": "test_successor_compat.SuccessorTests.test_authenticated_source_image_cannot_be_changed",
+        "status": "ok"
+      },
+      {
+        "name": "test_competing_successor_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_competing_successor_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_correction_is_carried_not_discharged_by_replan",
+        "qualified": "test_successor_compat.SuccessorTests.test_correction_is_carried_not_discharged_by_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_source_history_fails_closed_on_replay",
+        "qualified": "test_successor_compat.SuccessorTests.test_corrupt_source_history_fails_closed_on_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_transition_fails_closed",
+        "qualified": "test_successor_compat.SuccessorTests.test_corrupt_transition_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_successor_compat.SuccessorTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_then_retry",
+        "qualified": "test_successor_compat.SuccessorTests.test_crash_before_commit_then_retry",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_mission_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_cross_mission_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_direct_provision_not_a_replan",
+        "qualified": "test_successor_compat.SuccessorTests.test_direct_provision_not_a_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_exact_replay_does_not_create_generation",
+        "qualified": "test_successor_compat.SuccessorTests.test_exact_replay_does_not_create_generation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expired_signed_transition",
+        "qualified": "test_successor_compat.SuccessorTests.test_expired_signed_transition",
+        "status": "ok"
+      },
+      {
+        "name": "test_global_reservation_survives_successor",
+        "qualified": "test_successor_compat.SuccessorTests.test_global_reservation_survives_successor",
+        "status": "ok"
+      },
+      {
+        "name": "test_historical_replay_but_no_new_admission",
+        "qualified": "test_successor_compat.SuccessorTests.test_historical_replay_but_no_new_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_ancestor_contradiction_propagates",
+        "qualified": "test_successor_compat.SuccessorTests.test_late_ancestor_contradiction_propagates",
+        "status": "ok"
+      },
+      {
+        "name": "test_legacy_database_not_silently_migrated",
+        "qualified": "test_successor_compat.SuccessorTests.test_legacy_database_not_silently_migrated",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_succession_attempt_detected",
+        "qualified": "test_successor_compat.SuccessorTests.test_missing_succession_attempt_detected",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_competing_successors",
+        "qualified": "test_successor_compat.SuccessorTests.test_multiprocess_competing_successors",
+        "status": "ok"
+      },
+      {
+        "name": "test_old_policy_signature_not_accepted_in_new_domain",
+        "qualified": "test_successor_compat.SuccessorTests.test_old_policy_signature_not_accepted_in_new_domain",
+        "status": "ok"
+      },
+      {
+        "name": "test_reconciled_no_effect_can_succeed",
+        "qualified": "test_successor_compat.SuccessorTests.test_reconciled_no_effect_can_succeed",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_cycle_and_skipped_cycle_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_same_cycle_and_skipped_cycle_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_source_completion_binding",
+        "qualified": "test_successor_compat.SuccessorTests.test_source_completion_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_three_generations_keep_mission_and_history",
+        "qualified": "test_successor_compat.SuccessorTests.test_three_generations_keep_mission_and_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_unclosed_effect_debt_cannot_transfer",
+        "qualified": "test_successor_compat.SuccessorTests.test_unclosed_effect_debt_cannot_transfer",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_signature_and_revocation",
+        "qualified": "test_successor_compat.SuccessorTests.test_wrong_signature_and_revocation",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_target_context_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_wrong_target_context_rejected",
+        "status": "ok"
+      }
+    ]
+  },
+  "lifecycle": {
+    "active_suites": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7_r2",
+      "r8_r2",
+      "r9"
+    ],
+    "authority_granted": false,
+    "grave_paths": [
+      "research/minimal_core/r7/closed_loop_replay.py",
+      "research/minimal_core/r7/run_original_closed_loop.py",
+      "research/minimal_core/r7/test_closed_loop_replay.py",
+      "research/minimal_core/r8/next_cycle_replay.py",
+      "research/minimal_core/r8/run_original_next_cycle.py",
+      "research/minimal_core/r8/test_next_cycle_replay.py"
+    ],
+    "records": [
+      {
+        "historical_cases": 36,
+        "id": "r7-r1-to-r2",
+        "resolved_failure_ids": [
+          "other-replan"
+        ],
+        "retired_count": 3,
+        "shared_count": 1,
+        "successor_cases": 38
+      },
+      {
+        "historical_cases": 39,
+        "id": "r8-r1-to-r2",
+        "resolved_failure_ids": [
+          "missing-legacy",
+          "missing-plan",
+          "missing-compiler"
+        ],
+        "retired_count": 3,
+        "shared_count": 0,
+        "successor_cases": 43
+      }
+    ],
+    "scope": "R9 research regression profile only; no main/runtime deployment change",
+    "status": "RUNTIME_CHECK_PASSED"
+  },
+  "native_compatibility": {
+    "summary": {
+      "additional_fractional_path": true,
+      "cases": 34,
+      "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "expected_cases": 34,
+      "failed_cases": [],
+      "grave_active_imports": 0,
+      "grave_paths": 6,
+      "native_paths": 3,
+      "runtime_blobs_verified": 2099,
+      "scope": "synthetic pinned Learn-to-Plan source anchor, separate native and abstract missions in one SQLite policy domain; no native third cycle, existing abstract history equivalence, migration to R13, live trust or host authority",
+      "status": "RUNTIME_CHECK_PASSED",
+      "statuses": {
+        "BLOCKED": 22,
+        "NO_DATA": 2,
+        "RUNTIME_CHECK_PASSED": 10
+      },
+      "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+    },
+    "cases": [
+      {
+        "appeal": 0,
+        "envelope_sha256": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "repair-veto-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "projection": {
+          "reason": "no_abstract_receipts_issued",
+          "status": "REPRESENTABLE_ONLY"
+        },
+        "route": "REPAIR_PLAN",
+        "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756",
+        "source_debts": [
+          "correction",
+          "replan"
+        ],
+        "source_scope": [
+          "r7-repair-veto-mission",
+          "6fab5adcb0360d5774f3666dd21f5492a5919619a6549c22a8b5f6bd8be148cd",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "2e4b11a6285289976353bebd58350ca7db9f601061aabae5c5daf686c64a2935",
+          "authorization_id": "r7-repair-veto-act-authorization",
+          "host_license_digest": "6b62c9ef55e881b9f29905ed4d0d0df5b130c18d47e3aa82e7e2d839e4c6972e",
+          "host_receipt_digest": "25ce9723115329ecf483ae7047f3ed96dc97a932fb8faf3b3e9aada3cbb5a496",
+          "invocation_digest": "fac83b1e0c83fbecbb90cb4baa84cb802cc57a4189bc2f6714d855f638339165",
+          "invocation_id": "r7-repair-veto-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-repair-veto-mission",
+          "a3f56ac11b14a76778f29c96d6775d5dfa12efe35925c7546ba3403d2ba82535",
+          2
+        ],
+        "veto": 1
+      },
+      {
+        "appeal": 1,
+        "envelope_sha256": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "reobserve-veto-appeal-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "projection": {
+          "reason": "r2_selected_identity_or_route_not_representable",
+          "status": "NO_DATA"
+        },
+        "route": "OBSERVATION_PLAN",
+        "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841",
+        "source_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "source_scope": [
+          "r7-reobserve-veto-appeal-mission",
+          "5d97a720284f5a295a5870e1cf960c6ef5e31134ca0b37affeec59de98336f7a",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "190e77a5ca27a664eef60e18cac201269814f0cf215ea0995c3d0b1723af7276",
+          "authorization_id": "r7-reobserve-veto-appeal-act-authorization",
+          "host_license_digest": "432288dad2671194e097407e36582f7358a343db185899c638aa778cb4e53944",
+          "host_receipt_digest": "904a3e6624210aab214177b53319ccb34d2d59b86b6acb60ff3af2315965b280",
+          "invocation_digest": "b3d0875c0d09c9db74099de0be72ce80b12f9af86f6f05af57317a2249c4a28a",
+          "invocation_id": "r7-reobserve-veto-appeal-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-reobserve-veto-appeal-mission",
+          "3d864345e4c44734f970b077a9c87bbbcc4d2479f41ee23122f78782251262e8",
+          2
+        ],
+        "veto": 1
+      },
+      {
+        "appeal": 0,
+        "envelope_sha256": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "hold-no-activation-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "projection": {
+          "reason": "r2_selected_identity_or_route_not_representable",
+          "status": "NO_DATA"
+        },
+        "route": "HOLD",
+        "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08",
+        "source_debts": [
+          "replan"
+        ],
+        "source_scope": [
+          "r7-hold-no-activation-mission",
+          "ae0d8a9fe4eb1fc03412c1b53cb1ee0c717155e515525ef68f025904a26eae25",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "e9231f6bd3cdf3a14387b00bb3386970e89f27d1e5966127203608bd031ae581",
+          "authorization_id": "r7-hold-no-activation-act-authorization",
+          "host_license_digest": "05b4b848280d1c97384650c174a3b303c04dbae02bf563154c5de35d552a1495",
+          "host_receipt_digest": "2aa43dd165d8abfb32f9c0603102cf8a1545253ac16c631b4e13fa98341205b6",
+          "invocation_digest": "246a5a9e50c1585e712a93b2f18edde5e731c24ed4b6791ccedbb6d5d788ebb8",
+          "invocation_id": "r7-hold-no-activation-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-hold-no-activation-mission",
+          "f95e0c9268d08492623c30dbbfc4567fbf196769a1ce233baa2fe2a6db270920",
+          2
+        ],
+        "veto": 0
+      },
+      {
+        "abstract_receipts": 0,
+        "admitted": [
+          {
+            "inherited_debts": [
+              {
+                "kind": "correction",
+                "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+              },
+              {
+                "kind": "replan",
+                "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+              }
+            ],
+            "mission": "r7-repair-veto-mission",
+            "old_r2_projection": {
+              "reason": "no_abstract_receipts_issued",
+              "status": "REPRESENTABLE_ONLY"
+            },
+            "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+            "route": "REPAIR_PLAN"
+          },
+          {
+            "inherited_debts": [
+              {
+                "kind": "observation",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              },
+              {
+                "kind": "reobservation",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              },
+              {
+                "kind": "replan",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              }
+            ],
+            "mission": "r7-reobserve-veto-appeal-mission",
+            "old_r2_projection": {
+              "reason": "r2_selected_identity_or_route_not_representable",
+              "status": "NO_DATA"
+            },
+            "ref": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+            "route": "OBSERVATION_PLAN"
+          },
+          {
+            "inherited_debts": [
+              {
+                "kind": "replan",
+                "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08"
+              }
+            ],
+            "mission": "r7-hold-no-activation-mission",
+            "old_r2_projection": {
+              "reason": "r2_selected_identity_or_route_not_representable",
+              "status": "NO_DATA"
+            },
+            "ref": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+            "route": "HOLD"
+          }
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "three-native-routes-admitted-without-projection",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "restart-exact-archive-and-replay",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REPLAYED_NO_EFFECT",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "REPLAYED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "fractional-wa-native-admission-without-rounding",
+        "ok": true,
+        "old_r2_projection": {
+          "reason": "r2_nonrepresentable_wa_percentage",
+          "status": "NO_DATA"
+        },
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "NATIVE_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "competing-native-successor-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_already_consumed:mission",
+          "ref": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "counts": {
+          "BLOCKED": 4,
+          "COMMITTED": 1,
+          "REPLAYED": 3
+        },
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "eight-competing-native-transfers",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-to-abstract-alias-forbidden",
+        "ok": true,
+        "reason": "native_mission_not_abstract_provisionable",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "existing-abstract-mission-requires-real-anchor",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_mission_anchor_required",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "authorization_id",
+        "name": "native-spent-authorization_id-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "authorization_digest",
+        "name": "native-spent-authorization_digest-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "invocation_id",
+        "name": "native-spent-invocation_id-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "invocation_digest",
+        "name": "native-spent-invocation_digest-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "abstract-reservation-blocks-native-import",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_reservation_already_spent",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-basis-blocks-abstract-succession",
+        "ok": true,
+        "reason": "native_successor_receipt_already_consumed",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "abstract-basis-blocks-native-succession",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_basis_already_consumed",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "debts": [
+          "replan"
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "history": 10,
+        "name": "unrelated-abstract-mission-still-operates",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "missing-trusted-source-holds",
+        "ok": true,
+        "reason": "trusted_source_checkpoint_missing",
+        "status": "NO_DATA"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "wrong-trusted-source-rejected",
+        "ok": true,
+        "reason": "trusted_source_checkpoint_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "issuer-refuses-forged-native-witness",
+        "ok": true,
+        "reason": "native_replay_rejected:['successor:successor_exact_native_image']",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-signature",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_signature",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-debt-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "650e6b100d61899e8a8682158fcfd3dd7c79c7266f7ec04d39a071523b554334",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-veto-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "613d96742452138a16e295b57687b9f4d2715c6f1a952f2579a922b252afac73",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-cycle-substitution-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "661459c49b66b664b5974fff51029c03797833a46d17cd4ffa08db21ca19de6b",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-spent-identity-substitution-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "7e24f45ae9795f1037872f3285f9cfc03d733af181f3f1032eada1bb5839cdfa",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "expired-new-admission",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_receipt_not_current",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "revoked-issuer-new-admission",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "issuer_revoked",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "historical-replay-after-expiry-and-revocation",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REPLAYED_NO_EFFECT",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "REPLAYED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "native-commit-and-attempt-rollback-together",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "NATIVE_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "stored-native-tamper-fails-closed",
+        "ok": true,
+        "reason": "stored_native_anchor_invalid:native_signature",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "missing-consumption-attempt-fails-closed",
+        "ok": true,
+        "reason": "native_unlogged_commit",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-policy-cannot-open-native-store",
+        "ok": true,
+        "reason": "policy_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "NO_DATA",
+        "legacy_migration_to_r13": "not_certified",
+        "name": "retirement-dependencies-retained",
+        "new_retirements": 0,
+        "ok": true,
+        "r9_dependencies": [
+          "research/minimal_core/r9/grave_registry.py",
+          "research/minimal_core/r9/redeliberation.py",
+          "research/minimal_core/r9/run_original_redeliberation.py"
+        ],
+        "retirement": "HOLD",
+        "status": "NO_DATA"
+      }
+    ]
+  },
+  "typed_mission": {
+    "summary": {
+      "cases": 47,
+      "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "expected_cases": 47,
+      "failed_cases": [],
+      "grave_active_imports": 0,
+      "grave_paths": 6,
+      "original_act_receipts_created": 0,
+      "original_mission_cycle_advanced": false,
+      "research_successions": 6,
+      "runtime_blobs_verified": 2099,
+      "scope": "typed mission successor candidate, exact native effect fixture prefix and non-effect snapshot review; no canonical replacement, real effect, external observation, production trust, debt discharge or live migration",
+      "status": "RUNTIME_CHECK_PASSED",
+      "statuses": {
+        "BLOCKED": 26,
+        "NO_DATA": 3,
+        "RUNTIME_CHECK_PASSED": 18
+      },
+      "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+    },
+    "cases": [
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-repair-veto-mission",
+        "name": "repair-veto-native-source",
+        "native_activation_present": true,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "REPAIR_PLAN",
+        "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-reobserve-veto-appeal-mission",
+        "name": "reobserve-veto-appeal-native-source",
+        "native_activation_present": true,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "OBSERVATION_PLAN",
+        "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-hold-no-activation-mission",
+        "name": "hold-no-activation-native-source",
+        "native_activation_present": false,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "HOLD",
+        "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "DIVERGENT",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "repair-cycle-2-to-3",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "route": "REPAIR_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "FAILED",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 4,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "conflicted-cycle-3-to-4",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+            "source_cycle": 3
+          }
+        ],
+        "review_ref": "ed94ad4abafb5d1d749699d069b935cbba3ec22fac5f0bb7b2c578e8035d0a47",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 0,
+        "combined": "MATCHED",
+        "cycle": 5,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "matched-cycle-4-to-5-hold",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+            "source_cycle": 3
+          }
+        ],
+        "review_ref": "4997a4e07fd09f6d06f00f028b1341ed05c758cd8a7e3f40e6093b2e2fb33713",
+        "route": "HOLD",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "PASSED",
+        "veto_count": 1
+      },
+      {
+        "canonical_cycle": 2,
+        "cycles": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "multicycle-debts-and-history-preserved",
+        "ok": true,
+        "review_debts": 2,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "unchanged-research-hold-remains-hold",
+        "ok": true,
+        "reason": "hold_requires_new_observation",
+        "status": "NO_DATA"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "new-observation-reopens-cycle-5-to-6",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+            "source_cycle": 3
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "3a2f055d8c63714a63614c0329afe812c49bdc61facf9950b4957f49a3116803",
+            "source_cycle": 5
+          }
+        ],
+        "review_ref": "a82e84477897048b82002cc72c6ec52b1dc6d784247f623d34ab1f97d2faff09",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 1,
+        "combined": "INCONCLUSIVE",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "observation",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          },
+          {
+            "kind": "reobservation",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          }
+        ],
+        "name": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_reobservation",
+            "request_sha256": "a77e4fb51cfceafb56311a778d48017ef8925b2a9ec9f2d28f1b65c088dbb905",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "652c3683a0d0a24251e22672e58164a853caeacca62e10c35f0469ce1f3e33db",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "unchanged-native-hold-no-progression",
+        "ok": true,
+        "reason": "hold_requires_new_observation",
+        "status": "NO_DATA"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "replan",
+            "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08"
+          }
+        ],
+        "name": "native-hold-reopens-on-new-conflicting-observation",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "2206de03ec0bcad4588e430e681124f883b5fa9880da14e21eb32a11a9b0d025",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "9a02973d1537f6f7bc789efdaa5fa28088eadab77e059bcf96bc9d0bcd3d6b3e",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 0
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "missing-signed-observation-is-no-data",
+        "ok": true,
+        "reason": "signed_capture_missing:observation",
+        "status": "NO_DATA"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-observation-signature-rejected",
+        "ok": true,
+        "reason": "review_signature:observation",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "observer-cannot-serve-as-verifier",
+        "ok": true,
+        "reason": "review_signature:verification",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "capture-from-other-lineage-rejected",
+        "ok": true,
+        "reason": "capture_scope_or_content",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "capture-before-source-acceptance-rejected",
+        "ok": true,
+        "reason": "capture_time_or_expiry",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "evidence-incompatible-route-rejected",
+        "ok": true,
+        "reason": "review_route_incompatible_with_evidence",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-request-cannot-reopen-retired-cycle",
+        "ok": true,
+        "reason": "review_request_stale_or_substituted",
+        "status": "BLOCKED"
+      },
+      {
+        "active_cycle": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "history": 4,
+        "name": "restart-and-replay-do-not-reactivate-history",
+        "native_anchor_current": false,
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "counts": {
+          "BLOCKED": 4,
+          "COMMITTED": 1,
+          "REPLAYED": 3
+        },
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "eight-competing-review-successors-consumed-once",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-original-debt-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "dffdae2698c7d604cd722a61ecddc315ae2d828375a732c83a0d1d26c37255b9",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-false-effect-receipt-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "62a419acd6af0df1b9ad24ca2884daa539f0ae6f1b234b2b989b77e84bb47432",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-cycle-skip-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "2af1fa9f249a371b00fdbf5d8bb3d2f1646d9bf49812565a8026bb74a78ea3c0",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-dissent-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "187d5e2790f5e82ec2a42832692b83b4572a660319f2e1696d7670b47624a3b4",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-cycle-signature-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_signature:mission",
+          "ref": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "revoked-reviewer-cannot-start-new-cycle",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_issuer_revoked:verification",
+          "ref": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "expired-cycle-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_not_current",
+          "ref": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "review-and-attempt-rollback-together",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REVIEW_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "review-store-append-only-and-tamper-rejection",
+        "ok": true,
+        "reason": "stored_review_invalid:review_signature:mission",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "missing-review-attempt-detected",
+        "ok": true,
+        "reason": "review_unlogged_commit",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-native-policy-cannot-open-r14-store",
+        "ok": true,
+        "reason": "policy_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "shared-clock-regression-rejected",
+        "ok": true,
+        "reason": "clock_regression",
+        "status": "BLOCKED"
+      },
+      {
+        "anchor_ref": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "native-anchor-history-and-reservations-unchanged",
+        "native_cycle": 2,
+        "ok": true,
+        "r9_active": true,
+        "research_cycle": 6,
+        "retirement": "HOLD",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "active_cycle": 6,
+        "effect_events": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "initial": "9ff5aed8b13c051cd015f0c18d591d1156d24ba96d8afc26fac6b7ef59f5302e",
+        "name": "typed-effect-and-non-effect-common-replan-boundary",
+        "ok": true,
+        "original_mission_cycle": 2,
+        "review_events": 20,
+        "status": "RUNTIME_CHECK_PASSED",
+        "tip": "cebf25fa2193f10fb5ffa380142a2510a5688efa9ea8a556dab894c5fc9e1dcd",
+        "typed_transitions": 26
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missions": [
+          {
+            "cycle": 6,
+            "name": "repair-veto",
+            "rows": 27
+          },
+          {
+            "cycle": 3,
+            "name": "reobserve-veto-appeal",
+            "rows": 12
+          },
+          {
+            "cycle": 3,
+            "name": "hold-no-activation",
+            "rows": 12
+          }
+        ],
+        "name": "three-native-missions-and-full-dissent-materialized",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED",
+        "stored_rows": 51
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "effect-learning-cannot-substitute-review-learning",
+        "ok": true,
+        "reason": "typed_branch_substitution",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-effect-cannot-start-restricted-plan",
+        "ok": true,
+        "reason": "typed_effect_requires_effect_candidate",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "non-effect-evidence-cannot-replace-effect-path",
+        "ok": true,
+        "reason": "typed_review_requires_non_effect_plan",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-wrong-next-plan-basis-rejected",
+        "ok": true,
+        "reason": "typed_next_plan_basis",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-native-debt-erasure-rejected",
+        "ok": true,
+        "reason": "typed_native_obligation_changed:native_debts",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-review-debt-erasure-rejected",
+        "ok": true,
+        "reason": "typed_review_obligation_erased:review_debts",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-cycle-skip-rejected",
+        "ok": true,
+        "reason": "typed_event_image",
+        "status": "BLOCKED"
+      },
+      {
+        "events": 26,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "typed-materialization-restart-and-idempotency",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED",
+        "tip": "cebf25fa2193f10fb5ffa380142a2510a5688efa9ea8a556dab894c5fc9e1dcd"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-row-loss-not-silently-reconstructed",
+        "ok": true,
+        "reason": "typed_mission_integrity:typed_materialization_missing",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-row-rehash-cannot-change-authority",
+        "ok": true,
+        "reason": "typed_mission_integrity:typed_materialization_prefix_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "typed-and-source-admission-rollback-atomically",
+        "ok": true,
+        "source_review_rows": 1,
+        "status": "RUNTIME_CHECK_PASSED",
+        "typed_rows": 12
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15941506523,
+    "name": "minimal-core-r15-evidence",
+    "size": 9380,
+    "reported_sha256": "b7ddb9d4a97f6718c50d96a840367555e09cfbf945cfa7914fcd4057cb411294",
+    "downloaded_bytes_sha256": "b7ddb9d4a97f6718c50d96a840367555e09cfbf945cfa7914fcd4057cb411294",
+    "independent_local_sha256_computed": true,
+    "zip_integrity_check": "PASS",
+    "member_sha256": {
+      "compatibility.log": "ec87abca5879f004aecdb31839bcbcc65144662b7ff630226746b28e82cc2f1d",
+      "identity.txt": "ca9b2b497635c945490af3b85ed5ab44f169dfeff62ea5c639a347548b4f583a",
+      "lifecycle.json": "1d26cc5c38962e107378aa09c6b48968825b264ecb8548c84b46acbed425900e",
+      "native-compat.jsonl": "d4d02221780a34e7eff948bd088dac4563ed609345904f41c1b00851cd92968f",
+      "typed-cases.jsonl": "fe491e1e43c688094942e16ea6c3101c5cc497eaf978c4cc51e6a97720d3bded",
+      "source-sha256.txt": "9dd42846bc676230643ef624249f193f2d3c3c81c1ec2f1d2c4204ef73bb91ec"
+    },
+    "native_case_log_byte_match": true,
+    "typed_case_log_byte_match": true,
+    "lifecycle_log_byte_match": true,
+    "source_hash_log_byte_match": true,
+    "identity_byte_match": true,
+    "compatibility_test_rows_sha256": "29ae9438feaecf120c457dbb8646cb3f880d96a1ff80a1c3d21046eac1caf06c",
+    "compatibility_test_rows_match": true,
+    "compatibility_full_log_byte_equivalence_not_claimed": true
+  },
+  "warnings": [
+    "2026-12-05T16:16:43.2905879Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Synthetic original effect fixture and signed snapshot review; not independent external observation or real-world action.",
+    "Typed rows materialize already admitted source receipts, no autonomous direct typed-event acceptance.",
+    "Canonical Mission Cycle remains at 2. Native effect path only replayed fixture prefix, research successor cycles up to 6.",
+    "New local SQLite policy domain; no live migration, production trust, debt discharge, independent runner, Lean refinement or canonical deployment.",
+    "No GRAVE changes."
+  ]
+}
