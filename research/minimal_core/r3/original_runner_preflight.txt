@@ -1,0 +1,2 @@
+{"status": "NO_DATA", "reason": "pinned_git_object_db_unavailable", "detail": "Command '['git', '--no-replace-objects', '-C', '/nonexistent', 'rev-parse', '20bff292bf132a629ebcb754409552e14dbb9aa6^{commit}']' returned non-zero exit status 128."}
+exit_code=2

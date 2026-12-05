@@ -1,0 +1,13 @@
+README.md: OK
+minimal_core.py: OK
+test_minimal_core.py: OK
+source_probe.py: OK
+MinimalCoreCandidate.lean: OK
+durable_core.py: OK
+test_durable_core.py: OK
+admission_frontier.py: OK
+test_admission_frontier.py: OK
+AdmissionFrontierCandidate.lean: OK
+first_r2_test_output.txt: OK
+second_r2_test_output.txt: OK
+test_output.txt: OK

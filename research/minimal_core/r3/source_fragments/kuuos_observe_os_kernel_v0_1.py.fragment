@@ -1,0 +1,171 @@
+def build_initial_observe_state(
+    *, observe_id: str, act_state: Mapping[str, Any], now_ms: int
+) -> dict[str, Any]:
+    errors = validate_act_state(act_state)
+    if errors:
+        raise ValueError("invalid_source_act_state:" + ";".join(errors))
+    if act_state.get("current_phase") != "commit":
+        raise ValueError("source_act_not_committed")
+    if act_state.get("route") != "EFFECT_RECORDED":
+        raise ValueError("source_act_effect_not_recorded")
+    if act_state.get("effect_recorded") is not True:
+        raise ValueError("source_act_effect_flag_missing")
+    if act_state.get("observation_required") is not True:
+        raise ValueError("source_act_observation_debt_missing")
+    if act_state.get("verification_required") is not True:
+        raise ValueError("source_act_verification_debt_missing")
+    receipt = act_state.get("host_receipt")
+    if not isinstance(receipt, Mapping):
+        raise ValueError("source_host_receipt_missing")
+    if receipt.get("version") != HOST_RECEIPT_VERSION:
+        raise ValueError("source_host_receipt_version_invalid")
+    if receipt.get("status") != HOST_READY:
+        raise ValueError("source_host_receipt_not_ready")
+    if receipt.get("host_receipt_digest") != host_receipt_digest(receipt):
+        raise ValueError("source_host_receipt_digest_invalid")
+    if receipt.get("host_receipt_digest") != act_state.get("host_receipt_digest"):
+        raise ValueError("source_host_receipt_binding_mismatch")
+
+    state = {
+        "version": STATE_VERSION,
+        "observe_id": require_string(observe_id, "observe_id"),
+        "lineage_id": require_string(act_state.get("lineage_id"), "lineage_id"),
+        "source_act_id": require_string(act_state.get("act_id"), "source_act_id"),
+        "source_act_state_digest": require_string(
+            act_state.get("act_state_digest"), "source_act_state_digest"
+        ),
+        "source_act_version": require_int(act_state.get("act_version"), "source_act_version"),
+        "source_act_updated_at_ms": require_int(
+            act_state.get("updated_at_ms"), "source_act_updated_at_ms"
+        ),
+        "host_receipt_digest": require_string(
+            act_state.get("host_receipt_digest"), "host_receipt_digest"
+        ),
+        "host_invocation_digest": require_string(
+            act_state.get("host_invocation_digest"), "host_invocation_digest"
+        ),
+        "selected_step_id": require_string(
+            act_state.get("selected_step_id"), "selected_step_id"
+        ),
+        "selected_step_digest": require_string(
+            act_state.get("selected_step_digest"), "selected_step_digest"
+        ),
+        "operation_id": require_string(act_state.get("operation_id"), "operation_id"),
+        "expected_observation_digest": require_string(
+            act_state.get("expected_observation_digest"), "expected_observation_digest"
+        ),
+        "verification_criterion_digest": require_string(
+            act_state.get("verification_criterion_digest"),
+            "verification_criterion_digest",
+        ),
+        "mission_contract_digest": require_string(
+            act_state.get("mission_contract_digest"), "mission_contract_digest"
+        ),
+        "current_phase": "bind",
+        "route": "PENDING",
+        "event_index": 0,
+        "observe_version": 0,
+        "committed_records": 0,
+        "updated_at_ms": require_int(now_ms, "now_ms"),
+        "predecessor_observe_state_digest": "",
+        "observe_state_digest": "",
+        "observation_scope": {},
+        "observation_scope_digest": "",
+        "evidence_items": [],
+        "evidence_packet_digest": "",
+        "provenance_summary": {},
+        "quality_report": {},
+        "quality_report_digest": "",
+        "comparison_receipt": {},
+        "comparison_receipt_digest": "",
+        "observation_recorded": False,
+        "observation_debt_discharged": False,
+        "reobservation_required": False,
+        "verification_required": True,
+        "automatic_truth_promotion": False,
+        "automatic_belief_update": False,
+        "automatic_plan_completion": False,
+        "automatic_causal_attribution": False,
+        "processed_event_digests": [],
+        "event_history": [],
+        "record_summaries": [],
+        "non_authority": copy_non_authority(),
+        "boundary": copy_boundary(),
+    }
+    state["observe_state_digest"] = state_digest(state)
+    return state
+
+
+def validate_observe_state(state: Mapping[str, Any]) -> list[str]:
+    errors: list[str] = []
+    try:
+        if state.get("version") != STATE_VERSION:
+            errors.append("observe_state_version_invalid")
+        for field in (
+            "observe_id",
+            "lineage_id",
+            "source_act_id",
+            "source_act_state_digest",
+            "host_receipt_digest",
+            "host_invocation_digest",
+            "selected_step_id",
+            "selected_step_digest",
+            "operation_id",
+            "expected_observation_digest",
+            "verification_criterion_digest",
+            "mission_contract_digest",
+        ):
+            require_string(state.get(field), field)
+        for field in (
+            "source_act_version",
+            "source_act_updated_at_ms",
+            "event_index",
+            "observe_version",
+            "committed_records",
+            "updated_at_ms",
+        ):
+            require_int(state.get(field), field)
+        if state.get("current_phase") not in PHASES:
+            errors.append("observe_state_phase_invalid")
+        if state.get("route") not in ROUTES:
+            errors.append("observe_state_route_invalid")
+        if dict(state.get("non_authority", {})) != NON_AUTHORITY_FLAGS:
+            errors.append("observe_state_authority_escalation")
+        if dict(state.get("boundary", {})) != REQUIRED_BOUNDARY:
+            errors.append("observe_state_boundary_invalid")
+        if state.get("observe_state_digest") != state_digest(state):
+            errors.append("observe_state_digest_invalid")
+        processed = list(state.get("processed_event_digests", []))
+        if len(processed) != len(set(processed)):
+            errors.append("observe_processed_event_duplicate")
+        if len(list(state.get("event_history", []))) != int(
+            state.get("event_index", -1)
+        ):
+            errors.append("observe_event_history_count_mismatch")
+        if state.get("verification_required") is not True:
+            errors.append("observe_verification_debt_lost")
+        if state.get("automatic_truth_promotion") is not False:
+            errors.append("observe_truth_promotion_forbidden")
+        if state.get("automatic_belief_update") is not False:
+            errors.append("observe_automatic_belief_update_forbidden")
+        if state.get("automatic_plan_completion") is not False:
+            errors.append("observe_plan_completion_forbidden")
+        if state.get("automatic_causal_attribution") is not False:
+            errors.append("observe_causal_attribution_forbidden")
+        if state.get("observation_recorded") is True:
+            route = state.get("route")
+            if route == "PENDING":
+                errors.append("observe_recorded_route_pending")
+            discharged = state.get("observation_debt_discharged") is True
+            reobserve = state.get("reobservation_required") is True
+            if route in {"OBSERVATION_MATCHED", "OBSERVATION_DIVERGENT"}:
+                if not discharged or reobserve:
+                    errors.append("observe_directional_debt_semantics_invalid")
+            if route in {"OBSERVATION_INCONCLUSIVE", "OBSERVATION_CONFLICTED"}:
+                if discharged or not reobserve:
+                    errors.append("observe_open_debt_semantics_invalid")
+    except (TypeError, ValueError) as exc:
+        errors.append(str(exc))
+    return errors
+
+

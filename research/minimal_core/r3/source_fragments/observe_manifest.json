@@ -1,0 +1,21 @@
+[
+  {
+    "path": "runtime/kuuos_observe_os_types_v0_1.py",
+    "sha": "2bed5ca44ad3de69daa0ac0d2cc3c462ea30c0c9",
+    "lines": null,
+    "fragment_sha1": "fa01da0779a0c128b031db3373382ec97965543a",
+    "blobVerified": true,
+    "local": "source_fragments/kuuos_observe_os_types_v0_1.py"
+  },
+  {
+    "path": "runtime/kuuos_observe_os_kernel_v0_1.py",
+    "sha": "670b205f975149cacc3d6a82c3f27edcded8c4ca",
+    "lines": [
+      164,
+      334
+    ],
+    "fragment_sha1": "cc8269e5734daac2631ddcdc5220cad8ae4306ac",
+    "blobVerified": null,
+    "local": "source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment"
+  }
+]

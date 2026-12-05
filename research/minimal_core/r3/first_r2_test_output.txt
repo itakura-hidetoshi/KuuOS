@@ -1,0 +1,38 @@
+test_append_only (test_durable_core.DurableTests.test_append_only) ... ok
+test_clock_regression (test_durable_core.DurableTests.test_clock_regression) ... ok
+test_corrupt_attempt_fails_closed_on_audit (test_durable_core.DurableTests.test_corrupt_attempt_fails_closed_on_audit) ... ok
+test_corrupt_receipt_fails_closed (test_durable_core.DurableTests.test_corrupt_receipt_fails_closed) ... ok
+test_corrupt_reservation_fails_closed (test_durable_core.DurableTests.test_corrupt_reservation_fails_closed) ... ok
+test_crash_after_commit_then_replay (test_durable_core.DurableTests.test_crash_after_commit_then_replay) ... ok
+test_crash_before_commit_rolls_back_all (test_durable_core.DurableTests.test_crash_before_commit_rolls_back_all) ... ok
+test_cross_scope_receipt (test_durable_core.DurableTests.test_cross_scope_receipt) ... ok
+test_cross_scope_signature_mutation (test_durable_core.DurableTests.test_cross_scope_signature_mutation) ... ok
+test_expiration_after_registration (test_durable_core.DurableTests.test_expiration_after_registration) ... ok
+test_keyring_mismatch_on_reopen (test_durable_core.DurableTests.test_keyring_mismatch_on_reopen) ... ok
+test_multiprocess_reservation (test_durable_core.DurableTests.test_multiprocess_reservation) ... /usr/lib/python3.13/multiprocessing/synchronize.py:151: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fadeddf8130>
+  def __init__(self, value=1, *, ctx):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/synchronize.py:151: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fadeddf84f0>
+  def __init__(self, value=1, *, ctx):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/multiprocessing/synchronize.py:151: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fadeddf8040>
+  def __init__(self, value=1, *, ctx):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_data_then_success_attempt_prefix (test_durable_core.DurableTests.test_no_data_then_success_attempt_prefix) ... ok
+test_no_effect_requires_conclusive_binding (test_durable_core.DurableTests.test_no_effect_requires_conclusive_binding) ... ok
+test_nonce_and_invocation_shared_across_scopes (test_durable_core.DurableTests.test_nonce_and_invocation_shared_across_scopes) ... ok
+test_rehash_cannot_reuse_signature (test_durable_core.DurableTests.test_rehash_cannot_reuse_signature) ... ok
+test_revocation_after_registration (test_durable_core.DurableTests.test_revocation_after_registration) ... ok
+test_revocation_does_not_erase_history (test_durable_core.DurableTests.test_revocation_does_not_erase_history) ... ok
+test_role_key_mismatch (test_durable_core.DurableTests.test_role_key_mismatch) ... ok
+test_stale_tip_after_competing_admission (test_durable_core.DurableTests.test_stale_tip_after_competing_admission) ... ok
+test_unknown_outcome_then_definitive_no_effect (test_durable_core.DurableTests.test_unknown_outcome_then_definitive_no_effect) ... ok
+test_unknown_outcome_then_recorded_effect (test_durable_core.DurableTests.test_unknown_outcome_then_recorded_effect) ... ok
+test_valid_full_replay_after_restart (test_durable_core.DurableTests.test_valid_full_replay_after_restart) ... ok
+test_wa_routes_remain_admissible_without_effect (test_durable_core.DurableTests.test_wa_routes_remain_admissible_without_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.057s
+
+OK

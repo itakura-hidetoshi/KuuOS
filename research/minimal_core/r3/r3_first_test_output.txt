@@ -1,0 +1,42 @@
+test_advanced_target_holds (test_typed_handoff_adapter.AdapterTests.test_advanced_target_holds) ... ok
+test_bool_is_not_time (test_typed_handoff_adapter.AdapterTests.test_bool_is_not_time) ... ok
+test_bridge_block (test_typed_handoff_adapter.AdapterTests.test_bridge_block) ... ok
+test_bridge_hold (test_typed_handoff_adapter.AdapterTests.test_bridge_hold) ... ok
+test_builder_mutation (test_typed_handoff_adapter.AdapterTests.test_builder_mutation) ... ok
+test_direct_wa_bypass (test_typed_handoff_adapter.AdapterTests.test_direct_wa_bypass) ... ok
+test_duplicate_json_key (test_typed_handoff_adapter.AdapterTests.test_duplicate_json_key) ... ok
+test_extra_args (test_typed_handoff_adapter.AdapterTests.test_extra_args) ... ok
+test_missing_args (test_typed_handoff_adapter.AdapterTests.test_missing_args) ... ok
+test_missing_bridge_scope_visible (test_typed_handoff_adapter.AdapterTests.test_missing_bridge_scope_visible) ... ok
+test_missing_source (test_typed_handoff_adapter.AdapterTests.test_missing_source) ... ok
+test_nan_json (test_typed_handoff_adapter.AdapterTests.test_nan_json) ... ok
+test_noncanonical_json (test_typed_handoff_adapter.AdapterTests.test_noncanonical_json) ... ok
+test_plural_lineage_is_explicit_not_silent_equality (test_typed_handoff_adapter.AdapterTests.test_plural_lineage_is_explicit_not_silent_equality) ... ok
+test_request_hash_binds_payload (test_typed_handoff_adapter.AdapterTests.test_request_hash_binds_payload) ... ok
+test_requested_id_bound (test_typed_handoff_adapter.AdapterTests.test_requested_id_bound) ... ok
+test_six_edges (test_typed_handoff_adapter.AdapterTests.test_six_edges) ... ok
+test_snapshot_mutation_after_seal (test_typed_handoff_adapter.AdapterTests.test_snapshot_mutation_after_seal) ... ok
+test_substituted_lineage (test_typed_handoff_adapter.AdapterTests.test_substituted_lineage) ... ok
+test_substituted_mission (test_typed_handoff_adapter.AdapterTests.test_substituted_mission) ... ok
+test_target_changed_but_validator_passes (test_typed_handoff_adapter.AdapterTests.test_target_changed_but_validator_passes) ... ok
+test_target_validator_failure (test_typed_handoff_adapter.AdapterTests.test_target_validator_failure) ... ok
+test_time_regression (test_typed_handoff_adapter.AdapterTests.test_time_regression) ... ok
+test_uncommitted_source (test_typed_handoff_adapter.AdapterTests.test_uncommitted_source) ... ok
+test_unknown_edge (test_typed_handoff_adapter.AdapterTests.test_unknown_edge) ... ok
+test_validator_mutation (test_typed_handoff_adapter.AdapterTests.test_validator_mutation) ... ok
+test_validators_both_required (test_typed_handoff_adapter.AdapterTests.test_validators_both_required) ... ok
+test_wa_activation_missing (test_typed_handoff_adapter.AdapterTests.test_wa_activation_missing) ... ok
+test_wa_activation_resealed_wrong_route (test_typed_handoff_adapter.AdapterTests.test_wa_activation_resealed_wrong_route) ... ok
+test_wa_activation_time (test_typed_handoff_adapter.AdapterTests.test_wa_activation_time) ... ok
+test_wa_requires_real_replan_external (test_typed_handoff_adapter.AdapterTests.test_wa_requires_real_replan_external) ... ok
+test_missing_nested_receipt_even_with_resealed_state_and_target (test_original_fragment.FragmentTests.test_missing_nested_receipt_even_with_resealed_state_and_target) ... ok
+test_original_complete_observe_constructor_and_both_validators (test_original_fragment.FragmentTests.test_original_complete_observe_constructor_and_both_validators) ... ok
+test_receipt_reseal_not_bound (test_original_fragment.FragmentTests.test_receipt_reseal_not_bound) ... ok
+test_resealed_target_changed_unchecked_initial_field (test_original_fragment.FragmentTests.test_resealed_target_changed_unchecked_initial_field) ... ok
+test_resealed_target_debt_lost (test_original_fragment.FragmentTests.test_resealed_target_debt_lost) ... ok
+test_synthetic_host_never_authenticates_external_effect (test_original_fragment.FragmentTests.test_synthetic_host_never_authenticates_external_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.037s
+
+OK

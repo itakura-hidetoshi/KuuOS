@@ -1,0 +1,2 @@
+{"status": "NO_DATA", "reason": "fixture_execution_not_requested"}
+exit_code=2
