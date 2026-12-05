@@ -1,0 +1,1097 @@
+{
+  "schema": "minimal_core_r11_r1_runtime_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SYNTHETIC_RUNTIME_ONLY",
+  "tested_head": "2e1a1d1ffe0c7b0cf4ed676538cbef044c5e95ff",
+  "tested_tree": "11ff833ec1817c6c6f57f6a7abe382629c315a66",
+  "fixed_reference_commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+  "fixed_reference_tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+  "run": {
+    "id": 47535118673,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T15:15:43Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47535118673"
+  },
+  "job": {
+    "id": 145720704414,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed parent and prior evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "GRAVE and certified historical evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Offline pure boundary tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Native dissent transport, authenticated activation and local R2 admission",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Certification boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "log_line_count": 285,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r11/authenticated_admission.py",
+      "sha256": "98ca37f8433693c1be3ae11969a924624567e00a9c196df7677b0b45e8955d61"
+    },
+    {
+      "path": "research/minimal_core/r11/dissent_transport.py",
+      "sha256": "b53a118b901648d4c5b81e006f9a0194d04bfabe414f7529cd1c05688b5d80e0"
+    },
+    {
+      "path": "research/minimal_core/r11/generation_v11.py",
+      "sha256": "4882b7a6c02a2e967f0481e449adc622fe5b066bf467b790869f62776619aec1"
+    },
+    {
+      "path": "research/minimal_core/r11/run_r11.py",
+      "sha256": "278596bfecc0f9edb37004b168e44aa6d33d3586ba4f60f9417886cad99a4a7a"
+    },
+    {
+      "path": "research/minimal_core/r11/test_r11.py",
+      "sha256": "5deacdddfa9c6b8b8dd18b30bc261502c0c99e82974c22467441aa442023dadd"
+    }
+  ],
+  "unit_tests": {
+    "count": 6,
+    "observed": [
+      "2026-12-05T15:15:21.0159313Z Ran 6 tests in 0.028s",
+      "2026-12-05T15:15:21.0160127Z OK"
+    ]
+  },
+  "lifecycle": {
+    "active_suites": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7_r2",
+      "r8_r2",
+      "r9"
+    ],
+    "authority_granted": false,
+    "grave_paths": [
+      "research/minimal_core/r7/closed_loop_replay.py",
+      "research/minimal_core/r7/run_original_closed_loop.py",
+      "research/minimal_core/r7/test_closed_loop_replay.py",
+      "research/minimal_core/r8/next_cycle_replay.py",
+      "research/minimal_core/r8/run_original_next_cycle.py",
+      "research/minimal_core/r8/test_next_cycle_replay.py"
+    ],
+    "records": [
+      {
+        "historical_cases": 36,
+        "id": "r7-r1-to-r2",
+        "resolved_failure_ids": [
+          "other-replan"
+        ],
+        "retired_count": 3,
+        "shared_count": 1,
+        "successor_cases": 38
+      },
+      {
+        "historical_cases": 39,
+        "id": "r8-r1-to-r2",
+        "resolved_failure_ids": [
+          "missing-legacy",
+          "missing-plan",
+          "missing-compiler"
+        ],
+        "retired_count": 3,
+        "shared_count": 0,
+        "successor_cases": 43
+      }
+    ],
+    "scope": "R9 research regression profile only; no main/runtime deployment change",
+    "status": "RUNTIME_CHECK_PASSED"
+  },
+  "r11_summary": {
+    "cases": 30,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "failed_cases": [],
+    "grave_active_imports": 0,
+    "grave_paths": 6,
+    "native_paths": 3,
+    "runtime_blobs_verified": 2099,
+    "scope": "two native deliberation generations at one unconsumed Learn prefix; identity revalidation; original PlanOS activation; one protected local SQLite consumption store; synthetic role-signed R2 exact-domain admission in separately provisioned scope; no production issuance, operational cycle transfer, cross-DB atomicity, canonical mission/compiler semantics, retirement or Lean refinement",
+    "status": "RUNTIME_CHECK_PASSED",
+    "status_counts": {
+      "BLOCKED": 13,
+      "NO_DATA": 8,
+      "RUNTIME_CHECK_PASSED": 9
+    },
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "cases": [
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "historical_minority_count": 3,
+      "mission_binding": {
+        "activation_obstruction": null,
+        "authority_granted": false,
+        "canonical_full_mission_semantics_proved": false,
+        "committed_replan_basis": "2fe36d8d7131ecd6ce6d259af988ef2965b6581023040f22787ef1e76114051f",
+        "compiler_receipt_sha256": "30b5c4830a6bc0aa29c7fcb8e5afcdc660513a3e14043f0ea2b74e07ee320d31",
+        "contract_digest": "3dfba6ee34a437bdd6721e8846c6dfd48eb9d2bbc92c33ab0c67a97644a4cd5c",
+        "cycle": 2,
+        "execution_permission": false,
+        "expires_at_ms": 1000000,
+        "issued_at_ms": 350008,
+        "learn_prefix_digest": "6fab5adcb0360d5774f3666dd21f5492a5919619a6549c22a8b5f6bd8be148cd",
+        "lineage_id": "r7-repair-veto-lineage",
+        "mission_id": "r7-repair-veto-mission",
+        "mission_plan_event_digest": "7d0d3d1cef89b281e16ff6af135a0b061a668528f1129f7c598f868962fb36b5",
+        "mission_plan_state_digest": "22c3380692073b8fc26ed789a5d7c03dcba4ec22d7efc538cdd0fb874a85ab92",
+        "mission_replan_event_digest": "3b32c638864733ffa30fd606e723ba8ef94f8a70e49e24cba150514e449a6b7e",
+        "native_plan_activation": {
+          "committed_plan_digest": "b12098740f065740bd17ee4c6d3a51cc95dcfa5c0ea434a4091aaebac8f79a6b",
+          "created_at_ms": 350008,
+          "future_only": true,
+          "host_license_granted": false,
+          "lineage_id": "r7-repair-veto-lineage",
+          "memory_overwrite": false,
+          "mission_cycle_phase": "plan",
+          "mission_cycle_state_digest": "22c3380692073b8fc26ed789a5d7c03dcba4ec22d7efc538cdd0fb874a85ab92",
+          "next_plan_basis_digest": "2fe36d8d7131ecd6ce6d259af988ef2965b6581023040f22787ef1e76114051f",
+          "non_authority": {
+            "clinical_authority_granted": false,
+            "execution_authority_granted": false,
+            "host_license_granted": false,
+            "institutional_authority_granted": false,
+            "legal_authority_granted": false,
+            "memory_overwrite_authority_granted": false,
+            "network_authority_granted": false,
+            "proof_authority_granted": false,
+            "shell_authority_granted": false,
+            "tool_authority_granted": false,
+            "truth_authority_granted": false
+          },
+          "plan_activation_receipt_digest": "1804603f487d0ff0bb1a71c311dd8c331f9d28bb7ed1769218f7308d1af2ce6a",
+          "plan_basis_digest": "3b2d28f7fe23a53e7e7d3f1c64c245be16582f8699489fd3ad50581e3ebbcaf7",
+          "plan_id": "repair-veto-plan-r11-cbe8b051190d58c0423d-plan",
+          "plan_not_execution": true,
+          "plan_phase_receipt_digest": "7d0d3d1cef89b281e16ff6af135a0b061a668528f1129f7c598f868962fb36b5",
+          "plan_state_digest": "8990cb9007aeb4cb3a1483d97f0d9a76274f0540bbb961370505f8186fc11f1f",
+          "replan_activation_receipt_digest": "f37e3c856160b7e30cdc0ff843ad81ed88faca4c3e0ab90c375e76dd4cee0c58",
+          "route": "REPAIR_PLAN",
+          "source_wa_basis_digest": "0204b8c3047da26893b021227ef9c678a43f8c593c651f6bb1cd0f550d254a6b",
+          "topological_order": [
+            "repair",
+            "observe"
+          ],
+          "version": "kuuos_plan_os_activation_receipt_v0_1"
+        },
+        "plan_event_artifact_role": "committed_replan_basis_not_compiled_plan_digest",
+        "replan_receipt_digest": "7cd6c70624731b4ca2df764e123c4ed0bfee19240866f3251170bb8467b8c7d9",
+        "version": "r11_native_mission_receipt_binding_v1"
+      },
+      "name": "repair-veto",
+      "native_transitions": {
+        "decision": 9,
+        "plan": 7,
+        "plural": 8,
+        "replan": 7,
+        "wa": 6
+      },
+      "new_wa_state_digest": "f864b120c16c974ffe1abf295c3ecd28f2910e66b2d77032c2081895d6929188",
+      "ok": true,
+      "old_native_obstructions": [
+        "current_plan_source_wa_state_digest_mismatch",
+        "legacy_compiler_route_projection_mismatch"
+      ],
+      "previous_witness_sha256": "b12639b135b58b7814c32b404337226fd500b40eb54bbb96b0f7a0cb23f2f741",
+      "route": "REPAIR_PLAN",
+      "status": "RUNTIME_CHECK_PASSED",
+      "successor_witness_sha256": "7d311f137458b053ed8c2b9206c51068ccc9ba31e9692453f36c7dbece27879e",
+      "transport_rows": [
+        {
+          "applicability": "EXACT_IDENTITY_REVALIDATION_REQUIRED",
+          "authority_transferred": false,
+          "kind": "veto",
+          "source_candidate_digest": "8904dd927e205b7757bc620b07034931840e3e5c4ef68e0a439d452613d48e3a",
+          "source_candidate_id": "r10-hold",
+          "source_plural_state_digest": "09d89d306b64c0207e036e5cabbcc7ac0f8941452466d812931c64e63ce23c54",
+          "source_record": {
+            "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+            "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+            "option_id": "r10-hold",
+            "raw_veto_grants_authority": false,
+            "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+            "stakeholder_id": "patient",
+            "validated": true,
+            "validation_reasons": []
+          },
+          "source_record_sha256": "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8",
+          "target_candidate_digest": "8904dd927e205b7757bc620b07034931840e3e5c4ef68e0a439d452613d48e3a",
+          "target_candidate_id": "r10-hold"
+        }
+      ]
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "historical_minority_count": 3,
+      "mission_binding": {
+        "activation_obstruction": null,
+        "authority_granted": false,
+        "canonical_full_mission_semantics_proved": false,
+        "committed_replan_basis": "644bc6fb798094f65545d6a073966c3ee61d2fe4fe1d381996dd6dada277dd59",
+        "compiler_receipt_sha256": "1b5f4fde5a1fb5e3f26a286995f5dc7cc423f8d03ab05b86c130de410158e9a6",
+        "contract_digest": "c77c97835f914d6f1d94de64b5e396caa1827c9c9edbe151c71368e9c5286137",
+        "cycle": 2,
+        "execution_permission": false,
+        "expires_at_ms": 1000000,
+        "issued_at_ms": 350008,
+        "learn_prefix_digest": "5d97a720284f5a295a5870e1cf960c6ef5e31134ca0b37affeec59de98336f7a",
+        "lineage_id": "r7-reobserve-veto-appeal-lineage",
+        "mission_id": "r7-reobserve-veto-appeal-mission",
+        "mission_plan_event_digest": "8115d06f1588e57812a1156c712d601031a7b6e206f16b03080d650327ebc6c5",
+        "mission_plan_state_digest": "7d45a3bebf959e8070e1bfa7b3d1c3383e8f16e1daf89055afab34f2cb5cd76d",
+        "mission_replan_event_digest": "d3ee83c25a258bd4f41726b4dee59b74dd9e97d15cd880ad92290bb2e0be363c",
+        "native_plan_activation": {
+          "committed_plan_digest": "a8c003780a26a6a105667b99615195ec1e55a143901e1940bd30faf09d8caf68",
+          "created_at_ms": 350008,
+          "future_only": true,
+          "host_license_granted": false,
+          "lineage_id": "r7-reobserve-veto-appeal-lineage",
+          "memory_overwrite": false,
+          "mission_cycle_phase": "plan",
+          "mission_cycle_state_digest": "7d45a3bebf959e8070e1bfa7b3d1c3383e8f16e1daf89055afab34f2cb5cd76d",
+          "next_plan_basis_digest": "644bc6fb798094f65545d6a073966c3ee61d2fe4fe1d381996dd6dada277dd59",
+          "non_authority": {
+            "clinical_authority_granted": false,
+            "execution_authority_granted": false,
+            "host_license_granted": false,
+            "institutional_authority_granted": false,
+            "legal_authority_granted": false,
+            "memory_overwrite_authority_granted": false,
+            "network_authority_granted": false,
+            "proof_authority_granted": false,
+            "shell_authority_granted": false,
+            "tool_authority_granted": false,
+            "truth_authority_granted": false
+          },
+          "plan_activation_receipt_digest": "046bc81aaf260dcbb344c18d31ab84b82d770a7c0cb35882b1ec52a882bd3baa",
+          "plan_basis_digest": "57337aa35dcb554e8caed13d31becf49255de29ec49e2681427be5aff9f2de93",
+          "plan_id": "reobserve-veto-appeal-plan-r11-e6b19e3886e66a65af95-plan",
+          "plan_not_execution": true,
+          "plan_phase_receipt_digest": "8115d06f1588e57812a1156c712d601031a7b6e206f16b03080d650327ebc6c5",
+          "plan_state_digest": "6149110a86cc8c6bf00d9618fbf7372f4bf1e77b457fae0b44ca81c85807c234",
+          "replan_activation_receipt_digest": "12946bb26f1aa930b54c83e078df605ab1f482bb151af273d0b73324cf15ecb6",
+          "route": "OBSERVATION_PLAN",
+          "source_wa_basis_digest": "7f8c2f124f74aecc429458e807e8eb26c676093b20f162c1b119ae18d983da8e",
+          "topological_order": [
+            "observe",
+            "verify"
+          ],
+          "version": "kuuos_plan_os_activation_receipt_v0_1"
+        },
+        "plan_event_artifact_role": "committed_replan_basis_not_compiled_plan_digest",
+        "replan_receipt_digest": "63cc56b2c075736572ed6b6cd96de3709beed3a764062967e83f9713db19cb61",
+        "version": "r11_native_mission_receipt_binding_v1"
+      },
+      "name": "reobserve-veto-appeal",
+      "native_transitions": {
+        "decision": 9,
+        "plan": 7,
+        "plural": 8,
+        "replan": 7,
+        "wa": 6
+      },
+      "new_wa_state_digest": "c11ff38f29482be1f76e25391e951eeccfaa7ab916bc607105d004995910836b",
+      "ok": true,
+      "old_native_obstructions": [
+        "current_plan_source_wa_state_digest_mismatch",
+        "legacy_compiler_route_projection_mismatch"
+      ],
+      "previous_witness_sha256": "f567d551852ff179d900ef68a52f4b6525801a56a5ffc953cbcc2edc8181915b",
+      "route": "OBSERVATION_PLAN",
+      "status": "RUNTIME_CHECK_PASSED",
+      "successor_witness_sha256": "af69fb13fb901deebf991846871f23d3aee7ff84bb5e6db0e9bcb00f6edd400f",
+      "transport_rows": [
+        {
+          "applicability": "EXACT_IDENTITY_REVALIDATION_REQUIRED",
+          "authority_transferred": false,
+          "kind": "veto",
+          "source_candidate_digest": "c059b7e2519f0830c57907f8bdd2b6d559b62555978329bdf8b7951a012efdcf",
+          "source_candidate_id": "r10-hold",
+          "source_plural_state_digest": "ecb5dd9b1d868544de72a61f5a1df3d665d5dad152eb36ae9dd982fc526012ce",
+          "source_record": {
+            "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+            "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+            "option_id": "r10-hold",
+            "raw_veto_grants_authority": false,
+            "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+            "stakeholder_id": "patient",
+            "validated": true,
+            "validation_reasons": []
+          },
+          "source_record_sha256": "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8",
+          "target_candidate_digest": "c059b7e2519f0830c57907f8bdd2b6d559b62555978329bdf8b7951a012efdcf",
+          "target_candidate_id": "r10-hold"
+        },
+        {
+          "applicability": "EXACT_IDENTITY_REVALIDATION_REQUIRED",
+          "authority_transferred": false,
+          "kind": "appeal",
+          "source_candidate_digest": "510893fb04d15187b2f7af15082c528fc4be7841107ea10bacbd4940a6e849be",
+          "source_candidate_id": "r10-reobserve",
+          "source_plural_state_digest": "ecb5dd9b1d868544de72a61f5a1df3d665d5dad152eb36ae9dd982fc526012ce",
+          "source_record": {
+            "appeal_id": "r10-appeal",
+            "evidence_digests": [
+              "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+            ],
+            "future_only": true,
+            "material": true,
+            "materiality": 0.8,
+            "protected_boundary_claimed": true,
+            "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+            "rewrites_prior_decision": false,
+            "source_inconsistency_claimed": false,
+            "stakeholder_id": "patient",
+            "target_option_id": "r10-reobserve"
+          },
+          "source_record_sha256": "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a",
+          "target_candidate_digest": "510893fb04d15187b2f7af15082c528fc4be7841107ea10bacbd4940a6e849be",
+          "target_candidate_id": "r10-reobserve"
+        }
+      ]
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "historical_minority_count": 3,
+      "mission_binding": {
+        "activation_obstruction": "plan_not_pending_activation",
+        "authority_granted": false,
+        "canonical_full_mission_semantics_proved": false,
+        "committed_replan_basis": "1a23d0befa6b94627cea1f69e735257391a90b45104cdbecd7eccf92c877d335",
+        "compiler_receipt_sha256": "19f576e768018e25a0899762a9e96438b4a128be5dfbb152bb23da38633e7db8",
+        "contract_digest": "10938e2b812a0ed4ef8490201bfd9f15c34ec931fa63b66fc51e727a139b06fc",
+        "cycle": 2,
+        "execution_permission": false,
+        "expires_at_ms": 1000000,
+        "issued_at_ms": 350008,
+        "learn_prefix_digest": "ae0d8a9fe4eb1fc03412c1b53cb1ee0c717155e515525ef68f025904a26eae25",
+        "lineage_id": "r7-hold-no-activation-lineage",
+        "mission_id": "r7-hold-no-activation-mission",
+        "mission_plan_event_digest": "b22f44517284598698086f184fc38a76ef0a3afe8985434a2736f332fd496691",
+        "mission_plan_state_digest": "9bc93fa3ee66a98bf1477275f12a27cd5259c67398d4f94be42dc136ea5aa494",
+        "mission_replan_event_digest": "9f188702456abf3f8345bc7142ce07a899646ed838556ff17b14bcb6044580af",
+        "native_plan_activation": null,
+        "plan_event_artifact_role": "committed_replan_basis_not_compiled_plan_digest",
+        "replan_receipt_digest": "8e2f4f8c085120dca28ecbe854ee203902ae71a1ec68b62a7da5eeed50b98bca",
+        "version": "r11_native_mission_receipt_binding_v1"
+      },
+      "name": "hold-no-activation",
+      "native_transitions": {
+        "decision": 9,
+        "plan": 7,
+        "plural": 8,
+        "replan": 7,
+        "wa": 6
+      },
+      "new_wa_state_digest": "d7ca6858d841d62cd6c7b6f152d25adb73b761a701d2f03f4d99f01fda007c88",
+      "ok": true,
+      "old_native_obstructions": [
+        "current_plan_source_wa_state_digest_mismatch",
+        "legacy_compiler_route_projection_mismatch"
+      ],
+      "previous_witness_sha256": "7742d3255ea7655b3fbb0021e8ae2a6210af1cba57a6f950a0318396a63af458",
+      "route": "HOLD",
+      "status": "RUNTIME_CHECK_PASSED",
+      "successor_witness_sha256": "f20c7b6af8f343a2e56fcfd4db1590ad153fffa150a1687d0f5574ba1cc14bd5",
+      "transport_rows": []
+    },
+    {
+      "expected": "NO_DATA",
+      "name": "changed-candidate-retains-unresolved-obstruction",
+      "ok": true,
+      "status": "NO_DATA",
+      "transport": {
+        "appeals": [],
+        "authority_transferred": false,
+        "historical_appeal_history": [
+          {
+            "appeal_id": "r10-appeal",
+            "evidence_digests": [
+              "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+            ],
+            "future_only": true,
+            "material": true,
+            "materiality": 0.8,
+            "protected_boundary_claimed": true,
+            "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+            "rewrites_prior_decision": false,
+            "source_inconsistency_claimed": false,
+            "stakeholder_id": "patient",
+            "target_option_id": "r10-reobserve"
+          }
+        ],
+        "historical_dissent_digests": [
+          "e7cc348913fc6c7ffa3084ff72ede93dee0688162680c4815228fd573d9558d0",
+          "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+          "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+        ],
+        "historical_minority_digests": [
+          "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+          "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+          "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+          "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8",
+          "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a"
+        ],
+        "historical_minority_utility_records": [
+          {
+            "disagreement_point": 0,
+            "lower_surplus": 0.07920000000000005,
+            "minimum_acceptable_value": 0.15,
+            "option_id": "r10-hold",
+            "stakeholder_id": "patient",
+            "stakeholder_weight": 0.5,
+            "stance": "oppose",
+            "upper_surplus": 0.14880000000000002,
+            "utility_interval": {
+              "lower": 0.07920000000000005,
+              "midpoint": 0.11400000000000003,
+              "upper": 0.14880000000000002,
+              "width": 0.06959999999999997
+            }
+          },
+          {
+            "disagreement_point": 0,
+            "lower_surplus": 0.12200000000000004,
+            "minimum_acceptable_value": 0.2,
+            "option_id": "r10-hold",
+            "stakeholder_id": "operator",
+            "stakeholder_weight": 0.3,
+            "stance": "oppose",
+            "upper_surplus": 0.18800000000000003,
+            "utility_interval": {
+              "lower": 0.12200000000000004,
+              "midpoint": 0.15500000000000003,
+              "upper": 0.18800000000000003,
+              "width": 0.06599999999999999
+            }
+          },
+          {
+            "disagreement_point": 0,
+            "lower_surplus": 0.10060000000000005,
+            "minimum_acceptable_value": 0.18,
+            "option_id": "r10-hold",
+            "stakeholder_id": "caregiver",
+            "stakeholder_weight": 0.2,
+            "stance": "oppose",
+            "upper_surplus": 0.16840000000000005,
+            "utility_interval": {
+              "lower": 0.10060000000000005,
+              "midpoint": 0.13450000000000006,
+              "upper": 0.16840000000000005,
+              "width": 0.0678
+            }
+          }
+        ],
+        "historical_veto_records": [
+          {
+            "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+            "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+            "option_id": "r10-hold",
+            "raw_veto_grants_authority": false,
+            "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+            "stakeholder_id": "patient",
+            "validated": true,
+            "validation_reasons": []
+          }
+        ],
+        "past_records_unchanged": true,
+        "scope": "same_learn_prefix_exact_candidate_identity_only",
+        "source_candidate_field_digest": "c245ac4c3b4ae098b2c464ae021c0695165d9d8f26577fc3afe53ec9e9ca08e9",
+        "source_constraint_field_digest": "c63074465a9cfc866874120ada04a0a0225ed0fc18994df9f8b42ec2d56e8b1d",
+        "source_plural_state_digest": "ecb5dd9b1d868544de72a61f5a1df3d665d5dad152eb36ae9dd982fc526012ce",
+        "source_rows": [
+          {
+            "applicability": "UNRESOLVED",
+            "authority_transferred": false,
+            "kind": "veto",
+            "source_candidate_digest": "c059b7e2519f0830c57907f8bdd2b6d559b62555978329bdf8b7951a012efdcf",
+            "source_candidate_id": "r10-hold",
+            "source_plural_state_digest": "ecb5dd9b1d868544de72a61f5a1df3d665d5dad152eb36ae9dd982fc526012ce",
+            "source_record": {
+              "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+              "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+              "option_id": "r10-hold",
+              "raw_veto_grants_authority": false,
+              "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+              "stakeholder_id": "patient",
+              "validated": true,
+              "validation_reasons": []
+            },
+            "source_record_sha256": "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8",
+            "target_candidate_digest": null,
+            "target_candidate_id": null
+          },
+          {
+            "applicability": "UNRESOLVED",
+            "authority_transferred": false,
+            "kind": "appeal",
+            "source_candidate_digest": "510893fb04d15187b2f7af15082c528fc4be7841107ea10bacbd4940a6e849be",
+            "source_candidate_id": "r10-reobserve",
+            "source_plural_state_digest": "ecb5dd9b1d868544de72a61f5a1df3d665d5dad152eb36ae9dd982fc526012ce",
+            "source_record": {
+              "appeal_id": "r10-appeal",
+              "evidence_digests": [
+                "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+              ],
+              "future_only": true,
+              "material": true,
+              "materiality": 0.8,
+              "protected_boundary_claimed": true,
+              "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+              "rewrites_prior_decision": false,
+              "source_inconsistency_claimed": false,
+              "stakeholder_id": "patient",
+              "target_option_id": "r10-reobserve"
+            },
+            "source_record_sha256": "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a",
+            "target_candidate_digest": null,
+            "target_candidate_id": null
+          }
+        ],
+        "source_witness_sha256": "f567d551852ff179d900ef68a52f4b6525801a56a5ffc953cbcc2edc8181915b",
+        "target_candidates": [
+          {
+            "active_now": false,
+            "candidate_digest": "changed-510893fb04d15187b2f7af15082c528fc4be7841107ea10bacbd4940a6e849be",
+            "candidate_id": "r10-reobserve",
+            "candidate_type": "reobserve",
+            "estimated_cost": 0.5,
+            "estimated_risk": 0.25,
+            "expected_observation_digest": "31f0931b37e5dcee1c90a252eececb9ad676076d9003d5981081115b4bb11eb5",
+            "future_only": true,
+            "goal_digest": "613273d6a7e249dee979d292cec45925369f7c1b4900e5531add2ecd4ce4cb97",
+            "replan_id": "reobserve-veto-appeal-plan-r10-replan",
+            "reversibility": 0.85,
+            "rollback_point_digest": "01d535db1f8e5fc100ce17b102eb4d1f2fbfbecfe71c1c3e214396e657146fde",
+            "source_learning_delta_digest": "a6828babf4121f5e93d4029870960a7125b1e30df8f7d1426c0cd54b80ed8c61",
+            "source_plan_basis_digest": "e4041526da60c918382e95832224f47c35a7771f5ccc5bcb009ffb9a7a11c1dd",
+            "stakeholder_scope_digests": [
+              "1e639d8c195975279d23ce0e9ee8e3f358a451fd669059b96b11225b5f0ae0fe"
+            ],
+            "step_template_digests": [
+              "967a7efff3fd87aab8d6dfbe49019e7ddc40b4f2cf8e34b604717709e93a74b6",
+              "f82aa761b282de9c88ed86b216ad57a28ec7d0997eb82ecda3d8e44246543a45"
+            ],
+            "stop_condition_digests": [
+              "9c50f9d38334f20c1c627eff6dd5570fbea54d8982619f00e214e5f6e9427c94"
+            ],
+            "switch_benefit": 0.75,
+            "target_scope": "observation_policy",
+            "transition_distance": 0.3,
+            "verification_criterion_digest": "ae5e7037db7bf1046b787ef064570a3a5c7dfeca3b565966f479a147dbe7ca0b",
+            "version": "kuuos_plan_os_replan_candidate_v0_2"
+          },
+          {
+            "active_now": false,
+            "candidate_digest": "changed-c059b7e2519f0830c57907f8bdd2b6d559b62555978329bdf8b7951a012efdcf",
+            "candidate_id": "r10-hold",
+            "candidate_type": "hold",
+            "estimated_cost": 0,
+            "estimated_risk": 0,
+            "expected_observation_digest": "124a55395113396fa85d3f890c5b164e18d4b4394f7026360898425ffdbf054c",
+            "future_only": true,
+            "goal_digest": "9d463c2f5f00f28f7eb14aab72dcd7f46dcb5f9d93e39e624a795ef6ef651d9f",
+            "replan_id": "reobserve-veto-appeal-plan-r10-replan",
+            "reversibility": 0.85,
+            "rollback_point_digest": "50c4ed8ea43d9e67dde809d1464fbd0a19b946a7ffad66acdf676708d5e1b61d",
+            "source_learning_delta_digest": "a6828babf4121f5e93d4029870960a7125b1e30df8f7d1426c0cd54b80ed8c61",
+            "source_plan_basis_digest": "e4041526da60c918382e95832224f47c35a7771f5ccc5bcb009ffb9a7a11c1dd",
+            "stakeholder_scope_digests": [
+              "5bd647a0d8faf035d5f1d022dbff42baca59e98411f871fa3a4f4e361f1abd79"
+            ],
+            "step_template_digests": [
+              "5b564eb5c0f625082a9dc313bbf45466048e960ae0b66fef039a8e4293a3d391"
+            ],
+            "stop_condition_digests": [
+              "38cb08b050892d1a00e7971d8fd41bc8e2e410ba822fa33fd1e7a9bab8af72ec"
+            ],
+            "switch_benefit": 0,
+            "target_scope": "no_change",
+            "transition_distance": 0,
+            "verification_criterion_digest": "e9a25ebca6bce587074788161ac84f41fee7426fcd52263a45d556fd154a87ae",
+            "version": "kuuos_plan_os_replan_candidate_v0_2"
+          }
+        ],
+        "unresolved_count": 2,
+        "version": "r11_identity_dissent_transport_v1",
+        "vetoes": []
+      }
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "veto-history-erasure",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "appeal-history-erasure",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "minority-history-erasure",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "generation-parent-forgery",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "mission-event-substitution",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "debt-erasure",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "errors": [
+        "successor:successor_exact_native_image"
+      ],
+      "expected": "BLOCKED",
+      "missing": [],
+      "name": "authority-escalation",
+      "ok": true,
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "NO_DATA",
+      "missing": [
+        "successor:prior_generation_unobserved:['generation:generation_witness_missing']"
+      ],
+      "name": "missing-prior-witness",
+      "ok": true,
+      "status": "NO_DATA"
+    },
+    {
+      "expected": "NO_DATA",
+      "missing": [
+        "successor:successor_witness_missing"
+      ],
+      "name": "missing-successor-witness",
+      "ok": true,
+      "status": "NO_DATA"
+    },
+    {
+      "expected": "BLOCKED",
+      "name": "issuer-rejects-forged-prior",
+      "ok": true,
+      "reason": "issuer_evidence_rejected:[\"successor:prior_generation_invalid:['generation:generation_exact_native_image']\"]",
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "first-consumption",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "execution_permission": false,
+        "reason": "CONSUMED_NO_DISPATCH",
+        "ref": "51151bd8626362704d21a8e0de7d40c8a724f5b087773271b68dab3760eaa82d",
+        "status": "COMMITTED"
+      },
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "restart-idempotent-replay",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "execution_permission": false,
+        "reason": "REPLAYED_NO_EFFECT",
+        "ref": "51151bd8626362704d21a8e0de7d40c8a724f5b087773271b68dab3760eaa82d",
+        "status": "REPLAYED"
+      },
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "expected": "BLOCKED",
+      "name": "forged-signature",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "execution_permission": false,
+        "reason": "issuer_authentication_failed",
+        "ref": "51151bd8626362704d21a8e0de7d40c8a724f5b087773271b68dab3760eaa82d",
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "BLOCKED",
+      "name": "expired-new-consumption",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "execution_permission": false,
+        "reason": "receipt_not_current",
+        "ref": "51151bd8626362704d21a8e0de7d40c8a724f5b087773271b68dab3760eaa82d",
+        "status": "BLOCKED"
+      },
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "BLOCKED",
+      "first_basis": "2fe36d8d7131ecd6ce6d259af988ef2965b6581023040f22787ef1e76114051f",
+      "name": "different-basis-same-cycle-rejected",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "execution_permission": false,
+        "reason": "already_consumed:slot",
+        "ref": "f0aa1c7fb5d311ab09bf547343c5648d86bb208f280c502f8f38718a85900aa1",
+        "status": "BLOCKED"
+      },
+      "second_basis": "8df7004c382e5ec6f711f2f552fa9ca8196ccad76fc9e2afea4edd950bd2d1bf",
+      "status": "BLOCKED"
+    },
+    {
+      "consumed": 1,
+      "counts": {
+        "BLOCKED": 8,
+        "COMMITTED": 1,
+        "REPLAYED": 7
+      },
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "sixteen-contending-consumptions",
+      "ok": true,
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "consumed": 3,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "independent-missions-consume",
+      "ok": true,
+      "results": [
+        {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "CONSUMED_NO_DISPATCH",
+          "ref": "b3744beb42866908f161a0e50ed9264ecaf97e543a044925207f5449044965ee",
+          "status": "COMMITTED"
+        },
+        {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "CONSUMED_NO_DISPATCH",
+          "ref": "3767eb18f44c19698682e6ea1eb3235d2dde4f8752814aa066123d99bcc590f9",
+          "status": "COMMITTED"
+        }
+      ],
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "expected": "BLOCKED",
+      "name": "consumption-ledger-delete-rejected",
+      "ok": true,
+      "reason": "append_only",
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "NO_DATA",
+      "name": "r2-unprovisioned-scope-holds",
+      "ok": true,
+      "reason": "unprovisioned_scope",
+      "status": "NO_DATA"
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "r2-five-authenticated-native-receipts",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "carried_debts_are_authenticated_metadata_not_r2_state": true,
+        "history": [
+          "f229a2f39c6ed845229754a32a1bcfd4caa5a2299631b59b435f6a9488acb32e",
+          "22a3c846a15313cb38a1814ae2f2b88a4e75f09c32fff68cbe0162378b767308",
+          "febc18299d259b8750066ab082fccfc999bd87ce1c52ad22398e1f8f24b7ff36",
+          "41335db85e104bc95a1e47fa00e3db07bd48608b5e1a636b455b8f79ea787a42",
+          "02ef75f3b094f25bf17b01d00f995d2d82592e4cd8c1084dcf6c97d077eec4d2"
+        ],
+        "r2_internal_debts": [],
+        "results": [
+          {
+            "kind": "decision",
+            "reason": "APPLIED",
+            "ref": "f229a2f39c6ed845229754a32a1bcfd4caa5a2299631b59b435f6a9488acb32e",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "plural",
+            "reason": "APPLIED",
+            "ref": "22a3c846a15313cb38a1814ae2f2b88a4e75f09c32fff68cbe0162378b767308",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "wa",
+            "reason": "APPLIED",
+            "ref": "febc18299d259b8750066ab082fccfc999bd87ce1c52ad22398e1f8f24b7ff36",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "replan",
+            "reason": "APPLIED",
+            "ref": "41335db85e104bc95a1e47fa00e3db07bd48608b5e1a636b455b8f79ea787a42",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "plan",
+            "reason": "APPLIED",
+            "ref": "02ef75f3b094f25bf17b01d00f995d2d82592e4cd8c1084dcf6c97d077eec4d2",
+            "status": "RUNTIME_CHECK_PASSED"
+          }
+        ],
+        "retained_counterevidence": [
+          "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+          "bb93472091910a81dd5c81e5d2d1b2eb6cf87e0a16a0e02fee65544a6be7c8ad"
+        ],
+        "scope": {
+          "context": "6fab5adcb0360d5774f3666dd21f5492a5919619a6549c22a8b5f6bd8be148cd",
+          "cycle": 2,
+          "mission": "r7-repair-veto-mission"
+        },
+        "signed_receipts": 5,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "expected": "RUNTIME_CHECK_PASSED",
+      "name": "r2-restart-idempotent-admission",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "carried_debts_are_authenticated_metadata_not_r2_state": true,
+        "history": [
+          "f229a2f39c6ed845229754a32a1bcfd4caa5a2299631b59b435f6a9488acb32e",
+          "22a3c846a15313cb38a1814ae2f2b88a4e75f09c32fff68cbe0162378b767308",
+          "febc18299d259b8750066ab082fccfc999bd87ce1c52ad22398e1f8f24b7ff36",
+          "41335db85e104bc95a1e47fa00e3db07bd48608b5e1a636b455b8f79ea787a42",
+          "02ef75f3b094f25bf17b01d00f995d2d82592e4cd8c1084dcf6c97d077eec4d2"
+        ],
+        "r2_internal_debts": [],
+        "results": [
+          {
+            "kind": "decision",
+            "reason": "REPLAYED_NO_EFFECT",
+            "ref": "f229a2f39c6ed845229754a32a1bcfd4caa5a2299631b59b435f6a9488acb32e",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "plural",
+            "reason": "REPLAYED_NO_EFFECT",
+            "ref": "22a3c846a15313cb38a1814ae2f2b88a4e75f09c32fff68cbe0162378b767308",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "wa",
+            "reason": "REPLAYED_NO_EFFECT",
+            "ref": "febc18299d259b8750066ab082fccfc999bd87ce1c52ad22398e1f8f24b7ff36",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "replan",
+            "reason": "REPLAYED_NO_EFFECT",
+            "ref": "41335db85e104bc95a1e47fa00e3db07bd48608b5e1a636b455b8f79ea787a42",
+            "status": "RUNTIME_CHECK_PASSED"
+          },
+          {
+            "kind": "plan",
+            "reason": "REPLAYED_NO_EFFECT",
+            "ref": "02ef75f3b094f25bf17b01d00f995d2d82592e4cd8c1084dcf6c97d077eec4d2",
+            "status": "RUNTIME_CHECK_PASSED"
+          }
+        ],
+        "retained_counterevidence": [
+          "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+          "bb93472091910a81dd5c81e5d2d1b2eb6cf87e0a16a0e02fee65544a6be7c8ad"
+        ],
+        "scope": {
+          "context": "6fab5adcb0360d5774f3666dd21f5492a5919619a6549c22a8b5f6bd8be148cd",
+          "cycle": 2,
+          "mission": "r7-repair-veto-mission"
+        },
+        "signed_receipts": 5,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "expected": "BLOCKED",
+      "name": "r2-existing-mission-next-cycle-refused",
+      "ok": true,
+      "reason": "mission_replan_not_implemented",
+      "status": "BLOCKED"
+    },
+    {
+      "expected": "NO_DATA",
+      "name": "r2-appeal-selection-domain-held",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "reason": "r2_selected_identity_or_route_not_representable",
+        "signed_receipts": 0,
+        "status": "NO_DATA"
+      },
+      "status": "NO_DATA"
+    },
+    {
+      "expected": "NO_DATA",
+      "name": "r2-hold-selection-domain-held",
+      "ok": true,
+      "result": {
+        "authority_granted": false,
+        "reason": "r2_selected_identity_or_route_not_representable",
+        "signed_receipts": 0,
+        "status": "NO_DATA"
+      },
+      "status": "NO_DATA"
+    },
+    {
+      "expected": "NO_DATA",
+      "name": "r2-fractional-profile-not-rounded",
+      "ok": true,
+      "reason": "r2_nonrepresentable_wa_percentage",
+      "status": "NO_DATA"
+    },
+    {
+      "active_r9_dependencies": [
+        "research/minimal_core/r9/grave_registry.py",
+        "research/minimal_core/r9/redeliberation.py",
+        "research/minimal_core/r9/run_original_redeliberation.py"
+      ],
+      "existing_grave_paths": [
+        "research/minimal_core/r7/closed_loop_replay.py",
+        "research/minimal_core/r7/run_original_closed_loop.py",
+        "research/minimal_core/r7/test_closed_loop_replay.py",
+        "research/minimal_core/r8/next_cycle_replay.py",
+        "research/minimal_core/r8/run_original_next_cycle.py",
+        "research/minimal_core/r8/test_next_cycle_replay.py"
+      ],
+      "expected": "NO_DATA",
+      "historical_r9_case_coverage": "not_certified",
+      "name": "r9-retirement-dependency-obstruction-retained",
+      "newly_retired_files": 0,
+      "ok": true,
+      "retirement": "HOLD",
+      "status": "NO_DATA"
+    }
+  ],
+  "artifact": {
+    "id": 15939550166,
+    "name": "minimal-core-r11-evidence",
+    "size": 8264,
+    "reported_sha256": "4c6accdb702b1943ca8961c8ce60c15b8af31a981fddadb91e962c00ea5389bd",
+    "downloaded_bytes_sha256": "4c6accdb702b1943ca8961c8ce60c15b8af31a981fddadb91e962c00ea5389bd",
+    "member_sha256": {
+      "cases.jsonl": "1fb7c61b742a8fff2437462bfda6274bb73a1f73aff58299e9aa21928914b0d8",
+      "lifecycle.json": "1d26cc5c38962e107378aa09c6b48968825b264ecb8548c84b46acbed425900e",
+      "identity.txt": "4e6b90c2c17fe5b6fa5843c5f2b0760506f17d77c399510fd8f1a3bb68997309"
+    },
+    "raw_log_case_and_lifecycle_hash_match": true,
+    "identity_match": true
+  },
+  "warnings": [
+    "2026-12-05T15:15:41.3411730Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Two native deliberation generations at a common unconsumed Learn prefix, not an already consumed operational next cycle.",
+    "Exact candidate/constraint identity only; changed candidate applicability unresolved.",
+    "Original PlanOS activation is bound to native mission events; full canonical compiler/mission semantics not proved.",
+    "One protected SQLite consumption store; no distributed exactly-once, privileged rollback or cross-DB atomicity.",
+    "R2 exact domain only in separately provisioned scope using synthetic issuer keys; no production issuance. Carried debts authenticated metadata, not R2 internal cross-cycle debt state.",
+    "Existing R2 same-mission cycle replacement rejection retained; R9 active dependencies retained; no new retirement, main integration, independent runner or Lean refinement."
+  ]
+}
