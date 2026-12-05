@@ -1,0 +1,61 @@
+name: KuuOS Minimal Core R12 checkpoint migration sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r12/**'
+      - '.github/workflows/kuuos-minimal-core-r12-research.yml'
+permissions:
+  contents: read
+jobs:
+  offline-migration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed source and additive scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'f1baa4b1816544fff97b84d9662cbd5b5ca8f940^{tree}')" = 'f9db43b645e4c0eeba9cd19d1dc542b2d5ddaad4'
+          git merge-base --is-ancestor f1baa4b1816544fff97b84d9662cbd5b5ca8f940 HEAD
+          test "$(git hash-object research/minimal_core/r3/durable_core.py)" = 'ea59f998f55423d9d095972c9fe6c1208ffc68b8'
+          test "$(git hash-object research/minimal_core/r3/minimal_core.py)" = '8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb'
+          test "$(git hash-object research/minimal_core/r11_scope/durable_core_successor.py)" = '8ad39c92156e9f35a06695b127007e1ccaff8065'
+          test "$(git hash-object research/minimal_core/evidence/r11_scope/r1-ci-47535871984-job-145723015178.json)" = 'd2a4a288b10c600f0ef22aee9473d09d156d5b89'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','f1baa4b1816544fff97b84d9662cbd5b5ca8f940','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r12/','research/minimal_core/evidence/r12/')) or path=='.github/workflows/kuuos-minimal-core-r12-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r12-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r12-evidence/identity.txt"
+          sha256sum research/minimal_core/r12/*.py | tee "$RUNNER_TEMP/r12-evidence/source-sha256.txt"
+      - name: Preserve GRAVE profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r9/grave_registry.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r12-evidence/lifecycle.json"
+      - name: Offline migration rehearsal and full successor regression
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          (cd research/minimal_core/r11_scope && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r12-evidence/successor.log" || rc=1
+          (cd research/minimal_core/r12 && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r12-evidence/migration.log" || rc=1
+          exit "$rc"
+      - name: Research boundary
+        if: always()
+        run: echo 'Migration rehearsal only; no production cutover, native anchor proof, trusted production issuer, live source freeze, GRAVE change or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r12-evidence
+          path: ${{ runner.temp }}/r12-evidence/
+          if-no-files-found: error
