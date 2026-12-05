@@ -1,0 +1,113 @@
+name: KuuOS Minimal Core R8 R2 research sandbox
+
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r8_r2/**'
+      - '.github/workflows/kuuos-minimal-core-r8-r2-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  original-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 32
+          persist-credentials: false
+      - name: Fixed source and additive research scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          test "$(git rev-parse 'fe98697a1b7fd4679da62e98af51525bf2cc29ae^{tree}')" = 'a31e95ca6d7454c1431fd6f99a0853da20bf885a'
+          git merge-base --is-ancestor fe98697a1b7fd4679da62e98af51525bf2cc29ae HEAD
+          python3 - <<'PY'
+          import subprocess
+          base='20bff292bf132a629ebcb754409552e14dbb9aa6'
+          parent='fe98697a1b7fd4679da62e98af51525bf2cc29ae'
+          workflows={'.github/workflows/kuuos-minimal-core-r5-research.yml','.github/workflows/kuuos-minimal-core-r6-research.yml','.github/workflows/kuuos-minimal-core-r7-research.yml','.github/workflows/kuuos-minimal-core-r7-r2-research.yml','.github/workflows/kuuos-minimal-core-r8-research.yml','.github/workflows/kuuos-minimal-core-r8-r2-research.yml'}
+          for ref in (base,parent):
+              rows=subprocess.check_output(['git','diff','--no-renames','--name-status',ref,'HEAD'],text=True).splitlines()
+              for row in rows:
+                  status,path=row.split('\t',1)
+                  assert status=='A',row
+                  if ref==base:
+                      assert path.startswith('research/minimal_core/') or path in workflows,row
+                  else:
+                      assert path.startswith(('research/minimal_core/r8_r2/','research/minimal_core/evidence/r8/')) or path=='.github/workflows/kuuos-minimal-core-r8-r2-research.yml',row
+              print('append-only research paths:',ref,len(rows))
+          PY
+          for stage in r3 r4 r5; do
+            (cd "research/minimal_core/$stage"; if [ "$stage" = r3 ]; then sha256sum -c SHA256SUMS_R3; else sha256sum -c SHA256SUMS; fi)
+          done
+          test "$(git hash-object research/minimal_core/evidence/r6/ci-47519924910-job-145673746795.json)" = 'd7c3eddb416da6e715c4e56bfd6f51935dfc5c77'
+          test "$(git hash-object research/minimal_core/evidence/r7/r1-failure-ci-47521322737-job-145678120649.json)" = 'ef9c4e74f392b9ed6f3e1d5cccbe148de2f800be'
+          test "$(git hash-object research/minimal_core/evidence/r7/r2-ci-47521629381-job-145679060704.json)" = '1676d81656051468b193f0ee31bfd9f67dcf414b'
+          test "$(git hash-object research/minimal_core/evidence/r8/r1-failure-ci-47522727533-job-145682413324.json)" = '9abcf2cd08ad3f5541e74dbcd8212412942723dd'
+          echo "head=$GITHUB_SHA tree=$(git rev-parse HEAD^{tree})"
+          sha256sum research/minimal_core/r6/*.py research/minimal_core/r7/*.py research/minimal_core/r7_r2/*.py research/minimal_core/r8/*.py research/minimal_core/r8_r2/*.py
+      - name: Offline syntax and all R3 R4 R5 R6 R7 R8 regression
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 bash -uc '
+            rc=0
+            for stage in r3 r4 r5 r6 r7 r7_r2 r8 r8_r2; do
+              (cd "$1/research/minimal_core/$stage" && python3 -W error::ResourceWarning -m unittest -v) || rc=1
+            done
+            python3 -I -c "import ast,pathlib; p=pathlib.Path(\"$1/research/minimal_core/r8_r2\"); [ast.parse(f.read_text(),filename=str(f)) for f in sorted(p.glob(\"*.py\"))]" || rc=1
+            exit "$rc"
+          ' -- "$GITHUB_WORKSPACE"
+      - name: Original six-edge constructor fixtures at fixed commit
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r3/run_original_integration.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures
+      - name: Original Observe Verify Learn ledger replay at fixed commit
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r5/run_original_store_replay.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures
+      - name: Original upper stores and first Mission Cycle at fixed commit
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r6/run_original_upper_replay.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures
+      - name: Original same-plan closed-loop and future debt history replay
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r7-r2-evidence"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r7_r2/run_original_closed_loop.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r7-r2-evidence/cases.jsonl"
+      - name: Original committed replan and next-cycle compiler replay
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r8-r2-evidence"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r8_r2/run_original_next_cycle.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r8-r2-evidence/cases.jsonl"
+      - name: Certification boundary
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/r8-r2-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r8-r2-evidence/identity.txt"
+          echo 'Synthetic runtime only; no canonical receipt semantics, real effect, new decision/Wa authority, production R2 admission, Lean refinement or authority.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r8-r2-evidence
+          path: ${{ runner.temp }}/r8-r2-evidence/
+          if-no-files-found: error
