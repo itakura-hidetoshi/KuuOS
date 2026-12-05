@@ -1,0 +1,112 @@
+name: KuuOS Minimal Core R23 MemoryOS history bridge sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r23/**'
+      - '.github/workflows/kuuos-minimal-core-r23-research.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  memory-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Fixed evidence, native code and additive scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '80cf93eaa7b2fa4644dd1f6ef5ce3bc531611426^{tree}')" = '280180116af6596f5f4c315fa7bae9f79bad0d53'
+          git merge-base --is-ancestor 80cf93eaa7b2fa4644dd1f6ef5ce3bc531611426 HEAD
+          test "$(git hash-object research/minimal_core/evidence/r21/independent-ci-47577910529-job-145855411775.json)" = 'c2e9f1509c81f4b830ce0b8492982c3d5aff268c'
+          test "$(git hash-object research/minimal_core/evidence/r22/r2-ci-47578891315-job-145858547064.json)" = '82f75eb76e2a335dc61d8a63f895ed2814b2b04a'
+          test "$(git hash-object research/minimal_core/evidence/r22/independent-ci-47579642728-job-145860902698.json)" = '48a6ebf150728966246d1aa4aaafb2e1234d97d6'
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = '2724d61bf605936d6fed48715a5c9215791dc265'
+          test "$(git hash-object research/minimal_core/r22_r2/run_common.py)" = '92cdc9e519fd0faf306668328f030db86f12ecea'
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = '2bb836f8c4970adc56c27d18b465452046af6093'
+          test "$(git hash-object runtime/qi_process_tensor_v0_1.py)" = '59a4674d1134c95c4a4ba9eedd87da1c2edee8ad'
+          test "$(git hash-object runtime/kuuos_runtime_daemon_qi_process_tensor_trace_compaction_planner_v0_1.py)" = '2ab18adab7684dcb42ab01f302367efd42c12ac7'
+          test "$(git hash-object runtime/kuuos_runtime_daemon_qi_memoryos_process_tensor_retrieval_replay_v0_1.py)" = 'bc4496c5ef4acf3e8ddc131c199a2a00fb57668e'
+          test "$(git hash-object runtime/kuuos_runtime_daemon_status_v0_1.py)" = 'b7432f396418630fd7cc97d9d97ea2c867dcf453'
+          test "$(git hash-object formal/KUOS/DependentOriginationProcessTensorMemoryBridgeV0_8.lean)" = '3c1da80f140c9e01b3adc67d87dd6e311b650e86'
+          test "$(git hash-object formal/KUOS/OpenHorizon/MemoryOSProvenanceDAGRevocationV0_68.lean)" = '192abbc494ce65d62c51928e1b906bf1e0cc0c27'
+          test "$(git hash-object formal/KUOS/OpenHorizon/MemoryOSLineageQuotientRevocationCutV0_69.lean)" = '34d066bb8b80821d3ed7778afa877a4263227769'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','80cf93eaa7b2fa4644dd1f6ef5ce3bc531611426','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r23/','research/minimal_core/evidence/r23/')) or path=='.github/workflows/kuuos-minimal-core-r23-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r23-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r23-evidence/identity.txt"
+          sha256sum research/minimal_core/r23/*.py | tee "$RUNNER_TEMP/r23-evidence/source-sha256.txt"
+      - name: Retrieve pinned R21 ancestor artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47577910529
+          name: minimal-core-r21-independent-evidence
+          path: ${{ runner.temp }}/r23-ancestor
+      - name: Retrieve pinned R22 first artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47578891315
+          name: minimal-core-r22-r2-evidence
+          path: ${{ runner.temp }}/r23-first
+      - name: Retrieve pinned R22 independent artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47579642728
+          name: minimal-core-r22-r2-independent-evidence
+          path: ${{ runner.temp }}/r23-independent
+      - name: Offline history encoding and response comparison
+        id: evaluate
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r23/run_memory_bridge.py --repo "$GITHUB_WORKSPACE" --ancestor "$RUNNER_TEMP/r23-ancestor" --first "$RUNNER_TEMP/r23-first" --independent "$RUNNER_TEMP/r23-independent" --out "$RUNNER_TEMP/r23-evidence" 2>&1 | tee "$RUNNER_TEMP/r23-evidence/run.log"
+      - name: Reconcile finite response coverage and source boundaries
+        if: ${{ !cancelled() && steps.evaluate.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,hashlib,os,pathlib,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r23-evidence'
+          read=lambda p:json.loads((root/p).read_bytes())
+          s=read('summary.json');p=read('memory-image.json');inv=read('root-inventory.json')
+          rows=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          checks={}
+          checks['all_cases']=len(rows)==17 and len({x['name'] for x in rows})==17 and all(x['ok'] for x in rows)
+          checks['coverage']=s['histories']==7 and s['historical_journal_rows']==92 and s['prefix_count']==99 and s['actual_next_responses']==92 and s['candidate_responses']==891
+          checks['memory_image']=set(p['roots'])==set(inv) and all(p['roots'][k]['sha256']==v['sha256'] and p['roots'][k]['kind']==v['kind'] for k,v in inv.items()) and len(p['objects'])==s['shared_objects'] and len(inv)==s['root_count']==25
+          checks['size']=s['packed_bytes']==(root/'memory-image.json').stat().st_size<s['original_bytes']
+          checks['image_hash']=hashlib.sha256((root/'memory-image.json').read_bytes()).hexdigest()==s['archive_image_sha256']
+          checks['native_planner']=read('response-evidence.json')['planner']['ready']['compaction_plan_status']=='COMPACTION_READY'
+          checks['no_authority']=all(s[k] is False for k in ('canonical_memoryos_writeback','production_authority','actual_retirement','original_archive_deleted'))
+          checks['formal_boundary']=s['formal_linear_realization']==s['general_process_tensor_equivalence']=='NO_DATA'
+          checks['tracked_sources']=not subprocess.check_output(['git','status','--porcelain','--untracked-files=no']).strip()
+          report=dict(version='r23_reconciliation_v1',status='PASS' if all(checks.values()) else 'HOLD',checks=checks)
+          (root/'reconciliation.json').write_text(json.dumps(report,sort_keys=True)+'\n')
+          print(json.dumps(report,sort_keys=True),flush=True)
+          assert all(checks.values()),checks
+          PY
+      - name: Research boundary
+        if: always()
+        run: echo 'Reversible research memory representation; no actual MemoryOS writeback, authority, deletion, retirement or linear process-tensor refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r23-evidence
+          path: ${{ runner.temp }}/r23-evidence/
+          if-no-files-found: error
