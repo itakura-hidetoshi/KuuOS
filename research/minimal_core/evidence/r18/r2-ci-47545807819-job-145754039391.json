@@ -1,0 +1,523 @@
+{
+  "version": "r18_r2_scoped_lifecycle_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SCOPED_FIXTURE_ONLY",
+  "tested_head": "247794358939338d1a045ff88b2d5b4d4810c9a3",
+  "tested_tree": "d7b6e65de3aa38e077a0c35b74bd9d302eafe57c",
+  "run": 47545807819,
+  "job": 145754039391,
+  "conclusion": "success",
+  "completed_at": "2026-12-05T17:06:20Z",
+  "log_lines": 293,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r18/recovery.py",
+      "sha256": "a41df7e5fe0405721bdcf808a45f80fb1975b387df2d29c244f907d6444c365a"
+    },
+    {
+      "path": "research/minimal_core/r18_r2/lifecycle_r2.py",
+      "sha256": "5823200de995b39d1ab5fbe0ff19ab97b01acc64438c79757a30d27e1e8fb29f"
+    },
+    {
+      "path": "research/minimal_core/r18_r2/run_lifecycle.py",
+      "sha256": "590e063526f6d49af249f81d5eaf198c78f64223d7f8c4c8bd59ed62895c908f"
+    }
+  ],
+  "cases": [
+    {
+      "detail": {
+        "cases": [
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [
+              "phase_receipt:phase_receipt_missing",
+              "activation:activation_inputs_missing",
+              "materialization:materialization_activation_missing",
+              "legacy:legacy_inputs_missing",
+              "compiler_inputs_missing",
+              "carry:carry_inputs_missing"
+            ],
+            "name": "previous-prefix-missing-compiler-receipt",
+            "ok": true,
+            "reason": "legacy_prefix_incomplete",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "NO_DATA",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "compiler:legacy_compiler_route_projection_mismatch",
+              "carry:carry_exact_debt_image"
+            ],
+            "execution_permission": false,
+            "expected": "BLOCKED",
+            "missing": [],
+            "name": "previous-prefix-conflict",
+            "ok": true,
+            "reason": "legacy_prefix_conflict",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "BLOCKED"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": {
+              "adapter_snapshot_sha256": "11a21735209af34aff22c3fbe6645b38678399b9bd429068b5e9711cd6af17db",
+              "compiler_receipt_sha256": "ec27c6fc68046ee3326d4225970c3d51bfd0946e4776150514d25f6f65d5a653",
+              "phase_receipt_sha256": "d20be461d645b7fcec80419eaa9324e0953f441288c52836904e2346644f6786",
+              "receipt_digest": "d2d5075fd2d909521175cbaf17b24e6c7dad929fdd38f25a1c1987a874339bdc",
+              "source_checkpoint": "22428dce26030717d1554456fb8a9eed1c6c7fb8917928f3b34c2b1cca8392a8"
+            },
+            "errors": [],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [],
+            "name": "already-compiled-prefix",
+            "ok": true,
+            "reason": "legacy_already_consumed_archive_only",
+            "source_checkpoint": "22428dce26030717d1554456fb8a9eed1c6c7fb8917928f3b34c2b1cca8392a8",
+            "source_status": "RUNTIME_CHECK_PASSED",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "compiler:legacy_compiler_route_projection_mismatch"
+            ],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [],
+            "name": "intact-obstructed-prefix",
+            "ok": true,
+            "reason": "legacy_obstructed_archive_only",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "mission:next_mission_commit_image"
+            ],
+            "execution_permission": false,
+            "expected": "BLOCKED",
+            "missing": [
+              "phase_receipt:phase_receipt_missing",
+              "activation:activation_inputs_missing",
+              "materialization:materialization_activation_missing",
+              "legacy:legacy_inputs_missing",
+              "compiler_inputs_missing",
+              "carry:carry_inputs_missing"
+            ],
+            "name": "missing-and-conflicting-prefix",
+            "ok": true,
+            "reason": "legacy_prefix_conflict",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "BLOCKED"
+          }
+        ],
+        "total": 5
+      },
+      "name": "three-legacy-ingress-obligations-plus-two-probes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "components": [
+          {
+            "activation_granted": false,
+            "component_id": "665643dff15eb1e5c0afeaf4a028bf80e49b88ea593ae4d29799f909ba52b257",
+            "kind": "plan_payload",
+            "method": "exact_AST_branch_and_shared_bindings",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2",
+              "path": "research/minimal_core/r9/redeliberation.py",
+              "sha256": "db32f48334b8c4928b71cc442f5878e32bef5b05b7954d3b53f23879ba4d84be"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "3e2b32459fa56d69d1790b92c623a658fac72a95",
+              "path": "research/minimal_core/r16/plan_payload.py",
+              "sha256": "26aedcb8b0766dd1145b3097cccbd0728fe58450c699d6ae3eb858e735d003fa"
+            },
+            "witness_sha256": "8baeaf671ff95beeaa09f68f837d9d25c420d57a2b751f9b63d716f089d77a9f"
+          },
+          {
+            "activation_granted": false,
+            "component_id": "b878dc47463a13a05ef47d6107b110bdccf0be9bba54dceffb8711974b009166",
+            "kind": "historical_audit",
+            "method": "exact_source_bytes",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "6800892b2e033989922f176478c2baef939a89f2",
+              "path": "research/minimal_core/r9/grave_registry.py",
+              "sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "6800892b2e033989922f176478c2baef939a89f2",
+              "path": "research/minimal_core/r16/historical_lifecycle.py",
+              "sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+            },
+            "witness_sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+          },
+          {
+            "activation_granted": false,
+            "component_id": "deb8b9e201fa49daf044f33c100bca6178e006b7f0b64dc4dc06b8e07c9b2105",
+            "kind": "fixture_setup",
+            "method": "exact_named_import_surface",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "85758c6caf2b2ee1b15871ff6196844d040dab4b",
+              "path": "research/minimal_core/r9/run_original_redeliberation.py",
+              "sha256": "bd612d6346cb840da5d46a3b4d660246dce18290021c22ac65f40211655db3cc"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "78c7979ab1ab1ebbf800d101a73a89b6d20c47e4",
+              "path": "research/minimal_core/r16/fixture_support.py",
+              "sha256": "ed36dea688189993ad9e60a13515a8f5c3009d2d45fbf98eff92ebaff1502b4a"
+            },
+            "witness_sha256": "fd941197ed2a53837a31b8dcdbfb9a9648e778290472e621333a5d5dc0a60696"
+          }
+        ],
+        "count": 3
+      },
+      "name": "source-recovery-components-verified",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "trusted_basis_mismatch"
+      },
+      "name": "wrong-trusted-basis-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "unverified_component"
+      },
+      "name": "unverified-component-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "role_authentication"
+      },
+      "name": "role-substitution-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "ACTIVE",
+        "recovered": 1,
+        "successor_selected": false
+      },
+      "name": "autophagy-does-not-activate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "component_already_harvested"
+      },
+      "name": "duplicate-harvest-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "successor_not_selected"
+      },
+      "name": "successor-not-selected-before-close",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leases": {
+          "work1": {
+            "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+            "git_blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2",
+            "path": "research/minimal_core/r9/redeliberation.py",
+            "sha256": "db32f48334b8c4928b71cc442f5878e32bef5b05b7954d3b53f23879ba4d84be"
+          }
+        }
+      },
+      "name": "old-work-lease-recorded",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "FADE",
+        "remaining_work": 1
+      },
+      "name": "fade-closes-ingress-not-existing-work",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "old_ingress_closed"
+      },
+      "name": "new-old-lease-after-fade-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "dependency_or_quiescence_unresolved"
+      },
+      "name": "dependency-and-quiescence-gate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leases": {}
+      },
+      "name": "drain-existing-work",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "lease_identity"
+      },
+      "name": "consumed-lease-not-reused",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "autophagy_not_complete"
+      },
+      "name": "unrecovered-components-block-review",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_authority_transferred": false,
+        "recovered": 3
+      },
+      "name": "all-three-components-recovered",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "review_or_approval_missing"
+      },
+      "name": "approval-without-review-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "approval_expired"
+      },
+      "name": "expired-approval-does-not-close",
+      "ok": true
+    },
+    {
+      "detail": {
+        "committed": 1,
+        "fresh_review": "68c545022865be66d966a8d9d227b55dc3cf13ee437ae2fa5f2584c89a0f74d5",
+        "stale": 1
+      },
+      "name": "fresh-review-after-expiry-and-atomic-approval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_leases": 0,
+        "phase": "QUARANTINE",
+        "selected": {
+          "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+          "git_blob": "468f2aabb629d6b1868364aba84b6f48df3957a7",
+          "path": "research/minimal_core/r16/run_generation_compat.py",
+          "sha256": "a4282fc62a5c09a99362c7f4e03d6d229a4c3f2e687feb70827a3554813bbbd5"
+        }
+      },
+      "name": "separate-executor-closes-and-selects-successor",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "stable_observation_required"
+      },
+      "name": "grave-before-observation-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "entry_not_in_successor_profile"
+      },
+      "name": "closed-old-entry-not-selected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fault_injection": true,
+        "old_resurrected": false,
+        "phase": "ALERT",
+        "successor_selected": false
+      },
+      "name": "fault-injection-alert-never-resurrects-old",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_post_close_cases": 23,
+        "forbidden_import_attempts": 0,
+        "old_module_imports": 0,
+        "old_search_paths": 0,
+        "phase": "OBSERVED",
+        "source_log_sha256": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7"
+      },
+      "name": "actual-successor-replay-after-quarantine-and-alert",
+      "ok": true
+    },
+    {
+      "detail": {
+        "historical_prefix_records": 5,
+        "phase": "GRAVE",
+        "recovered_parts": 3,
+        "retired_scope_paths": 4
+      },
+      "name": "terminal-grave-and-read-only-memorial",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_resurrected": false,
+        "terminal": true
+      },
+      "name": "no-resurrection-or-authority-transfer",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "GRAVE",
+        "replayed": 5,
+        "tip": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c"
+      },
+      "name": "restart-historical-replay-and-memorial-isolation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "history_preserved": true,
+        "journal_rows": 14,
+        "new_execution_authority": false
+      },
+      "name": "preserve-archive-and-provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "external_checkpoint_mismatch"
+      },
+      "name": "append-only-and-external-tip-detect-tail-rollback",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "basis_sha256": "5bc544643c97ecce5dc12a9d5e25d91911bc193e9b96bf6e46972445cc38b7ef",
+    "canonical_grave_paths_added": 0,
+    "failed_cases": [],
+    "final_phase": "GRAVE",
+    "fixture_roles_only": true,
+    "legacy_obligations": 3,
+    "old_module_imports": 0,
+    "old_schema_equivalence": "NO_DATA",
+    "prefix_cases": 5,
+    "production_authority": false,
+    "production_retirement": false,
+    "recovered_components": 3,
+    "repository_deletion": false,
+    "scope": "isolated R18 research selector only",
+    "scoped_retired_paths": 4,
+    "status": "RUNTIME_CHECK_PASSED",
+    "terminal_tip": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c",
+    "tests": 29,
+    "version": "r18_lifecycle_sandbox_summary_v1"
+  },
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "case_image": true,
+    "summary_image": true,
+    "artifact": true,
+    "source_image": true,
+    "identity": true,
+    "reconciliation": true
+  },
+  "failed_predecessor": {
+    "head": "7b7f823b533ee2d967a3240f5a61d2c2be4bef4e",
+    "evidence_blob": "2f28d410fddd664bdccf482ad2f4a197f5e7f824",
+    "repair": "list pairs instead of non-JSON tuple pairs; strict source seal unchanged; historical basis exact bytes preserved"
+  },
+  "artifact": {
+    "id": 15943138328,
+    "size": 25472,
+    "reported_sha256": "00102228bc0da79ddb1f2ca582acbee2421d0cca2c22498fb31092c554f45d34",
+    "locally_computed_sha256": "00102228bc0da79ddb1f2ca582acbee2421d0cca2c22498fb31092c554f45d34",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "basis.json": "f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e",
+      "cases.jsonl": "6b702342f4613b7d6a70db0ef2c8583b1037f88b60f2505d095ba8aaa7432380",
+      "identity.txt": "139aa4ccfb6e23df4c83c1be96238340e4d04f569e3f221a21d45006cb68cfda",
+      "journal.jsonl": "44a73c23b40fc5e3e719f6298ba14687e23048edb7bb073118f68ebbecfcc68b",
+      "memorial.json": "aaea6388cbb5f1baa2e1f75cf399e0fd0181d1ce38fe53d0c7968b23c74d6c1a",
+      "post-closure-generation.jsonl": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7",
+      "post-closure-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.log": "42c6605aa98cda3bc94c1315653ca2d5b863052d4052cebb20dfc2f22cdcd5ef",
+      "source-sha256.txt": "b479c3ff38ae84f513baf218ce36b1b6e6ba78ae56ed99c90fc6e6e3ddbc1196",
+      "summary.json": "ad6283ee6853d3fa9ad0e7f51ec55aa08bc0b20393bdbcf8e3722b361b8dc002"
+    },
+    "parsed_run_log_matches_cases_and_summary": true,
+    "prior_basis_byte_identical": true,
+    "post_close_23_case_log_byte_hash_matches_prior_r16": true,
+    "post_close_stderr_empty": true,
+    "memorial_matches_basis": true,
+    "observations": [
+      false,
+      true
+    ],
+    "journal_ops": [
+      "HARVEST",
+      "LEASE",
+      "FADE",
+      "RELEASE",
+      "HARVEST",
+      "HARVEST",
+      "REVIEW",
+      "APPROVE",
+      "REVIEW",
+      "APPROVE",
+      "CLOSE",
+      "OBSERVE",
+      "OBSERVE",
+      "GRAVE"
+    ],
+    "journal_tip_matches_summary": true
+  },
+  "warnings": [
+    "2026-12-05T17:06:17.4433135Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Research selector with synthetic role keys and clock; no canonical lifecycle authority or active-r9 profile replacement.",
+    "No actual repository deletion, production retirement, live database migration, or Lean refinement.",
+    "Historical receipt-schema equivalence remains NO_DATA; closure is scoped legacy ingress refusal and retained history.",
+    "No separate independent R18 R2 runner certification."
+  ]
+}
