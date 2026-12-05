@@ -1,0 +1,614 @@
+{
+  "version": "r18_r2_independent_evidence_v1",
+  "status": "INDEPENDENT_CI_SUCCESS_SCOPED_FIXTURE_ONLY",
+  "workflow_head": "a6d22b30b005a4bce23fc1f9959eb5708b793d5a",
+  "workflow_tree": "8e8689c604043c728f88c9fd0861d4dfd329a6a5",
+  "tested_head": "247794358939338d1a045ff88b2d5b4d4810c9a3",
+  "tested_tree": "d7b6e65de3aa38e077a0c35b74bd9d302eafe57c",
+  "prior_evidence_blob": "05d35a9da8730048e48deb14a19aaa8009702615",
+  "run": {
+    "id": 47546533349,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T17:13:35Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47546533349"
+  },
+  "job": {
+    "id": 145756286042,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Bind independent run to fixed certified source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Fixed source, retained history and additive scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Offline historical prefix, scoped apoptosis and autophagy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Evidence consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Independently replay authenticated journal and compare exact scoped outcomes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      }
+    ]
+  },
+  "runner": {
+    "name": "GitHub Actions 1000445781",
+    "first_runner_name": null,
+    "physical_runner_distinctness": "NO_DATA",
+    "separate_workflow_run_and_job": true
+  },
+  "log_line_count": 369,
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "report": true,
+    "cases": true,
+    "summary": true,
+    "artifact": true,
+    "member_hashes": true,
+    "fixed_inputs": true,
+    "race_difference": true
+  },
+  "cases": [
+    {
+      "detail": {
+        "cases": [
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [
+              "phase_receipt:phase_receipt_missing",
+              "activation:activation_inputs_missing",
+              "materialization:materialization_activation_missing",
+              "legacy:legacy_inputs_missing",
+              "compiler_inputs_missing",
+              "carry:carry_inputs_missing"
+            ],
+            "name": "previous-prefix-missing-compiler-receipt",
+            "ok": true,
+            "reason": "legacy_prefix_incomplete",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "NO_DATA",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "compiler:legacy_compiler_route_projection_mismatch",
+              "carry:carry_exact_debt_image"
+            ],
+            "execution_permission": false,
+            "expected": "BLOCKED",
+            "missing": [],
+            "name": "previous-prefix-conflict",
+            "ok": true,
+            "reason": "legacy_prefix_conflict",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "BLOCKED"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": {
+              "adapter_snapshot_sha256": "11a21735209af34aff22c3fbe6645b38678399b9bd429068b5e9711cd6af17db",
+              "compiler_receipt_sha256": "ec27c6fc68046ee3326d4225970c3d51bfd0946e4776150514d25f6f65d5a653",
+              "phase_receipt_sha256": "d20be461d645b7fcec80419eaa9324e0953f441288c52836904e2346644f6786",
+              "receipt_digest": "d2d5075fd2d909521175cbaf17b24e6c7dad929fdd38f25a1c1987a874339bdc",
+              "source_checkpoint": "22428dce26030717d1554456fb8a9eed1c6c7fb8917928f3b34c2b1cca8392a8"
+            },
+            "errors": [],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [],
+            "name": "already-compiled-prefix",
+            "ok": true,
+            "reason": "legacy_already_consumed_archive_only",
+            "source_checkpoint": "22428dce26030717d1554456fb8a9eed1c6c7fb8917928f3b34c2b1cca8392a8",
+            "source_status": "RUNTIME_CHECK_PASSED",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "compiler:legacy_compiler_route_projection_mismatch"
+            ],
+            "execution_permission": false,
+            "expected": "NO_DATA",
+            "missing": [],
+            "name": "intact-obstructed-prefix",
+            "ok": true,
+            "reason": "legacy_obstructed_archive_only",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "NO_DATA"
+          },
+          {
+            "admission_allowed": false,
+            "authority_granted": false,
+            "consumed": null,
+            "errors": [
+              "mission:next_mission_commit_image"
+            ],
+            "execution_permission": false,
+            "expected": "BLOCKED",
+            "missing": [
+              "phase_receipt:phase_receipt_missing",
+              "activation:activation_inputs_missing",
+              "materialization:materialization_activation_missing",
+              "legacy:legacy_inputs_missing",
+              "compiler_inputs_missing",
+              "carry:carry_inputs_missing"
+            ],
+            "name": "missing-and-conflicting-prefix",
+            "ok": true,
+            "reason": "legacy_prefix_conflict",
+            "source_checkpoint": "5f6b93b85434555d26a1e14356441c7bd93ac60903c6f670d95d91623b765509",
+            "source_status": "BLOCKED",
+            "status": "BLOCKED"
+          }
+        ],
+        "total": 5
+      },
+      "name": "three-legacy-ingress-obligations-plus-two-probes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "components": [
+          {
+            "activation_granted": false,
+            "component_id": "665643dff15eb1e5c0afeaf4a028bf80e49b88ea593ae4d29799f909ba52b257",
+            "kind": "plan_payload",
+            "method": "exact_AST_branch_and_shared_bindings",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2",
+              "path": "research/minimal_core/r9/redeliberation.py",
+              "sha256": "db32f48334b8c4928b71cc442f5878e32bef5b05b7954d3b53f23879ba4d84be"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "3e2b32459fa56d69d1790b92c623a658fac72a95",
+              "path": "research/minimal_core/r16/plan_payload.py",
+              "sha256": "26aedcb8b0766dd1145b3097cccbd0728fe58450c699d6ae3eb858e735d003fa"
+            },
+            "witness_sha256": "8baeaf671ff95beeaa09f68f837d9d25c420d57a2b751f9b63d716f089d77a9f"
+          },
+          {
+            "activation_granted": false,
+            "component_id": "b878dc47463a13a05ef47d6107b110bdccf0be9bba54dceffb8711974b009166",
+            "kind": "historical_audit",
+            "method": "exact_source_bytes",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "6800892b2e033989922f176478c2baef939a89f2",
+              "path": "research/minimal_core/r9/grave_registry.py",
+              "sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "6800892b2e033989922f176478c2baef939a89f2",
+              "path": "research/minimal_core/r16/historical_lifecycle.py",
+              "sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+            },
+            "witness_sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+          },
+          {
+            "activation_granted": false,
+            "component_id": "deb8b9e201fa49daf044f33c100bca6178e006b7f0b64dc4dc06b8e07c9b2105",
+            "kind": "fixture_setup",
+            "method": "exact_named_import_surface",
+            "old_authority_transferred": false,
+            "source": {
+              "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+              "git_blob": "85758c6caf2b2ee1b15871ff6196844d040dab4b",
+              "path": "research/minimal_core/r9/run_original_redeliberation.py",
+              "sha256": "bd612d6346cb840da5d46a3b4d660246dce18290021c22ac65f40211655db3cc"
+            },
+            "successor": {
+              "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+              "git_blob": "78c7979ab1ab1ebbf800d101a73a89b6d20c47e4",
+              "path": "research/minimal_core/r16/fixture_support.py",
+              "sha256": "ed36dea688189993ad9e60a13515a8f5c3009d2d45fbf98eff92ebaff1502b4a"
+            },
+            "witness_sha256": "fd941197ed2a53837a31b8dcdbfb9a9648e778290472e621333a5d5dc0a60696"
+          }
+        ],
+        "count": 3
+      },
+      "name": "source-recovery-components-verified",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "trusted_basis_mismatch"
+      },
+      "name": "wrong-trusted-basis-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "unverified_component"
+      },
+      "name": "unverified-component-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "role_authentication"
+      },
+      "name": "role-substitution-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "ACTIVE",
+        "recovered": 1,
+        "successor_selected": false
+      },
+      "name": "autophagy-does-not-activate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "component_already_harvested"
+      },
+      "name": "duplicate-harvest-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "successor_not_selected"
+      },
+      "name": "successor-not-selected-before-close",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leases": {
+          "work1": {
+            "commit": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+            "git_blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2",
+            "path": "research/minimal_core/r9/redeliberation.py",
+            "sha256": "db32f48334b8c4928b71cc442f5878e32bef5b05b7954d3b53f23879ba4d84be"
+          }
+        }
+      },
+      "name": "old-work-lease-recorded",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "FADE",
+        "remaining_work": 1
+      },
+      "name": "fade-closes-ingress-not-existing-work",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "old_ingress_closed"
+      },
+      "name": "new-old-lease-after-fade-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "dependency_or_quiescence_unresolved"
+      },
+      "name": "dependency-and-quiescence-gate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leases": {}
+      },
+      "name": "drain-existing-work",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "lease_identity"
+      },
+      "name": "consumed-lease-not-reused",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "autophagy_not_complete"
+      },
+      "name": "unrecovered-components-block-review",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_authority_transferred": false,
+        "recovered": 3
+      },
+      "name": "all-three-components-recovered",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "review_or_approval_missing"
+      },
+      "name": "approval-without-review-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "approval_expired"
+      },
+      "name": "expired-approval-does-not-close",
+      "ok": true
+    },
+    {
+      "detail": {
+        "committed": 1,
+        "fresh_review": "68c545022865be66d966a8d9d227b55dc3cf13ee437ae2fa5f2584c89a0f74d5",
+        "stale": 1
+      },
+      "name": "fresh-review-after-expiry-and-atomic-approval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_leases": 0,
+        "phase": "QUARANTINE",
+        "selected": {
+          "commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7",
+          "git_blob": "468f2aabb629d6b1868364aba84b6f48df3957a7",
+          "path": "research/minimal_core/r16/run_generation_compat.py",
+          "sha256": "a4282fc62a5c09a99362c7f4e03d6d229a4c3f2e687feb70827a3554813bbbd5"
+        }
+      },
+      "name": "separate-executor-closes-and-selects-successor",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "stable_observation_required"
+      },
+      "name": "grave-before-observation-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "entry_not_in_successor_profile"
+      },
+      "name": "closed-old-entry-not-selected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fault_injection": true,
+        "old_resurrected": false,
+        "phase": "ALERT",
+        "successor_selected": false
+      },
+      "name": "fault-injection-alert-never-resurrects-old",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_post_close_cases": 23,
+        "forbidden_import_attempts": 0,
+        "old_module_imports": 0,
+        "old_search_paths": 0,
+        "phase": "OBSERVED",
+        "source_log_sha256": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7"
+      },
+      "name": "actual-successor-replay-after-quarantine-and-alert",
+      "ok": true
+    },
+    {
+      "detail": {
+        "historical_prefix_records": 5,
+        "phase": "GRAVE",
+        "recovered_parts": 3,
+        "retired_scope_paths": 4
+      },
+      "name": "terminal-grave-and-read-only-memorial",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_resurrected": false,
+        "terminal": true
+      },
+      "name": "no-resurrection-or-authority-transfer",
+      "ok": true
+    },
+    {
+      "detail": {
+        "phase": "GRAVE",
+        "replayed": 5,
+        "tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f"
+      },
+      "name": "restart-historical-replay-and-memorial-isolation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "history_preserved": true,
+        "journal_rows": 14,
+        "new_execution_authority": false
+      },
+      "name": "preserve-archive-and-provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "external_checkpoint_mismatch"
+      },
+      "name": "append-only-and-external-tip-detect-tail-rollback",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "basis_sha256": "5bc544643c97ecce5dc12a9d5e25d91911bc193e9b96bf6e46972445cc38b7ef",
+    "canonical_grave_paths_added": 0,
+    "failed_cases": [],
+    "final_phase": "GRAVE",
+    "fixture_roles_only": true,
+    "legacy_obligations": 3,
+    "old_module_imports": 0,
+    "old_schema_equivalence": "NO_DATA",
+    "prefix_cases": 5,
+    "production_authority": false,
+    "production_retirement": false,
+    "recovered_components": 3,
+    "repository_deletion": false,
+    "scope": "isolated R18 research selector only",
+    "scoped_retired_paths": 4,
+    "status": "RUNTIME_CHECK_PASSED",
+    "terminal_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+    "tests": 29,
+    "version": "r18_lifecycle_sandbox_summary_v1"
+  },
+  "report": {
+    "approval_race_winner_ttl": 60,
+    "artifact_members": {
+      "basis.json": "f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e",
+      "cases.jsonl": "1e21200a0e38e01ea14c92b14a39f61cfd1f48467c0ed6b681adf296c558421e",
+      "identity.txt": "61d4cf9d20fea945e1c165a1ee71771be8100571cfb96e505759b1fc6fe36420",
+      "independent-input.txt": "afc3a3fbb26838abb4a62004435c0020e398ef379c104fa97f5184a5ee90165c",
+      "journal.jsonl": "4f61fe15a9d2227f0c50d60ccc26d56d14ef870dfcdc073dad7af01b4f2ae465",
+      "memorial.json": "d209388e6153ef3078a7b98650b820415004826549407588c59868207c5ca1c8",
+      "post-closure-generation.jsonl": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7",
+      "post-closure-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.log": "6e4f2a788574afc7ba9a9ff2d850530aa67408eb200376e5386dce1dbf801ba0",
+      "source-sha256.txt": "b479c3ff38ae84f513baf218ce36b1b6e6ba78ae56ed99c90fc6e6e3ddbc1196",
+      "summary.json": "a2a82025f8d14e59f28f82a840caad283efe7a0b5b2f5a7e1fcf83ed874f12f4"
+    },
+    "case_count": 29,
+    "checks": {
+      "approval_race_domain": true,
+      "authenticated_replay": true,
+      "case_image_except_terminal_tip": true,
+      "cases": true,
+      "detached_import_boundary": true,
+      "fixed_inputs": true,
+      "journal_operations": true,
+      "journal_tip": true,
+      "memorial": true,
+      "non_authority": true,
+      "summary_except_terminal_tip": true
+    },
+    "observed_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+    "post_close_cases": 23,
+    "previous_tip": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c",
+    "prior_job": 145754039391,
+    "prior_run": 47545807819,
+    "run_id": "47546533349",
+    "runner_name": "GitHub Actions 1000445781",
+    "scope": "independent synthetic scoped selector reproduction; no canonical retirement or production authority",
+    "status": "PASS",
+    "tested_head": "247794358939338d1a045ff88b2d5b4d4810c9a3",
+    "tested_tree": "d7b6e65de3aa38e077a0c35b74bd9d302eafe57c",
+    "tip_byte_equal": false,
+    "version": "r18_r2_independent_reconciliation_v1",
+    "workflow_head": "a6d22b30b005a4bce23fc1f9959eb5708b793d5a"
+  },
+  "artifact": {
+    "id": 15943269966,
+    "size": 27045,
+    "reported_sha256": "2ac66abd3829096ccb97ba7cb9af6c7088c0d1d014f22b258a4e4aba7e7b8b3b",
+    "locally_computed_sha256": "2ac66abd3829096ccb97ba7cb9af6c7088c0d1d014f22b258a4e4aba7e7b8b3b",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "basis.json": "f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e",
+      "identity.txt": "61d4cf9d20fea945e1c165a1ee71771be8100571cfb96e505759b1fc6fe36420",
+      "cases.jsonl": "1e21200a0e38e01ea14c92b14a39f61cfd1f48467c0ed6b681adf296c558421e",
+      "independent-input.txt": "afc3a3fbb26838abb4a62004435c0020e398ef379c104fa97f5184a5ee90165c",
+      "independent-reconciliation.json": "cedae58ef7bc7ab0a2f782bca43c09b77003a8ff7f944a7386cf11c0c5657e90",
+      "journal.jsonl": "4f61fe15a9d2227f0c50d60ccc26d56d14ef870dfcdc073dad7af01b4f2ae465",
+      "memorial.json": "d209388e6153ef3078a7b98650b820415004826549407588c59868207c5ca1c8",
+      "post-closure-generation.jsonl": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7",
+      "post-closure-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.log": "6e4f2a788574afc7ba9a9ff2d850530aa67408eb200376e5386dce1dbf801ba0",
+      "source-sha256.txt": "b479c3ff38ae84f513baf218ce36b1b6e6ba78ae56ed99c90fc6e6e3ddbc1196",
+      "summary.json": "a2a82025f8d14e59f28f82a840caad283efe7a0b5b2f5a7e1fcf83ed874f12f4"
+    },
+    "both_journal_local_signature_parent_and_timestamp_checks": true,
+    "previous_approval_ttl": 50,
+    "observed_approval_ttl": 60,
+    "terminal_tip_difference_preserved": true,
+    "prior_basis_and_post_closure_log_bytes_equal": true
+  },
+  "warnings": [
+    "2026-12-05T17:13:32.1518414Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Synthetic research selector only; no canonical lifecycle transition or live migration.",
+    "Separate workflow job verified; physical runner distinctness NO_DATA.",
+    "Two admissible race winners yield different authenticated terminal tips; no forced byte equality of journals.",
+    "No production retirement, authority, main integration or Lean refinement."
+  ]
+}
