@@ -1,0 +1,329 @@
+{
+  "version": "r22_r2_common_lifecycle_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SCOPED_FIXTURE_ONLY",
+  "tested_head": "99ec91d07160243a0e5b8063e86a214269cd8523",
+  "tested_tree": "742bcd194d4254db6cfd444ea0fc8161190676d1",
+  "parent": "62b06f996e983435529bc552fb1c674d8ec82709",
+  "failure_evidence_blob": "1fde976fdde408b49cd4d7ccc0108eccdb81625a",
+  "historical_archive_evidence_blob": "c2e9f1509c81f4b830ce0b8492982c3d5aff268c",
+  "run": {
+    "id": 47578891315,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T22:48:16Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47578891315"
+  },
+  "job": {
+    "id": 145858547064,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed inputs and append-only scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Retrieve pinned independent historical artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Offline common-engine replay and two new profile generations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Reconcile common engine and retained ancestor lineage",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "log_line_count": 301,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r22/lifecycle_common.py",
+      "sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1"
+    },
+    {
+      "path": "research/minimal_core/r22_r2/run_common.py",
+      "sha256": "d8322a6fbe61df10dbccd7d6f2f815111b518f6170bee732ee55b5958525c895"
+    }
+  ],
+  "cases": [
+    {
+      "detail": {
+        "historical_admission": false,
+        "tips": {
+          "independent": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+          "initial": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c",
+          "r21": "84f389bc7a2d4b18e4e907e60eb2b426983f5ab6e4e5ced55897a7112a6d38ff"
+        },
+        "total_rows": 44
+      },
+      "name": "actual-three-archives-replayed-by-one-engine",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "archive_bytes_mismatch"
+      },
+      "name": "wrong-archive-hash-refused",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "role_authentication"
+      },
+      "name": "rehash-does-not-authenticate-altered-history",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "external_checkpoint_mismatch"
+      },
+      "name": "rehashed-truncated-history-cannot-meet-trusted-tip",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "basis_scope"
+      },
+      "name": "historical-profile-substitution-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "basis_scope"
+      },
+      "name": "historical-basis-has-no-admission-api",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "trusted_basis_mismatch"
+      },
+      "name": "wrong-trusted-basis-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "retired_identity_reintroduced"
+      },
+      "name": "ancestor-identity-cannot-become-new-retirement-subject",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "successor_is_retired"
+      },
+      "name": "ancestor-identity-cannot-become-successor",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "ancestor_inventory"
+      },
+      "name": "ancestor-inventory-erasure-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "diagnostic_image"
+      },
+      "name": "diagnostic-count-cannot-be-weakened",
+      "ok": true
+    },
+    {
+      "detail": {
+        "generation": 3,
+        "inherited_identities": 6,
+        "journal_rows": 12,
+        "new_scoped_identities": 2,
+        "one_approval_committed": true,
+        "phase": "GRAVE",
+        "post_close_rows": 44,
+        "quarantine_diagnostic_only": true,
+        "role_separation_fixture": true,
+        "terminal_tip": "6874d4d84fa6dec4d8da9a7e556d5af03632e25b0932d6afc9f7b5461f90b131"
+      },
+      "name": "generation-three-common-engine-lifecycle",
+      "ok": true
+    },
+    {
+      "detail": {
+        "generation": 4,
+        "inherited_identities": 8,
+        "journal_rows": 12,
+        "new_scoped_identities": 1,
+        "one_approval_committed": true,
+        "phase": "GRAVE",
+        "post_close_rows": 56,
+        "quarantine_diagnostic_only": true,
+        "role_separation_fixture": true,
+        "terminal_tip": "8e8a36c329ac488938afdca077c121614b7e90ccfafa4b6ea3aa73966230fc69"
+      },
+      "name": "generation-four-same-engine-new-profile",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "receipt_scope"
+      },
+      "name": "old-generation-receipt-rejected-and-all-ancestors-preserved",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "ancestor_generation_or_lineage"
+      },
+      "name": "foreign-lineage-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "external_checkpoint_mismatch"
+      },
+      "name": "persisted-tail-rollback-detected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "old_lifecycle_imports": 0,
+        "original_runtime_imports": 0
+      },
+      "name": "old-lifecycle-execution-modules-not-imported",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "canonical_grave_paths_added": 0,
+    "cases": 17,
+    "engine_sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1",
+    "failed_cases": [],
+    "final_tips": {
+      "g3": "6874d4d84fa6dec4d8da9a7e556d5af03632e25b0932d6afc9f7b5461f90b131",
+      "g4": "8e8a36c329ac488938afdca077c121614b7e90ccfafa4b6ea3aa73966230fc69"
+    },
+    "formal_refinement": "NO_DATA",
+    "historical_and_new_profiles_share_transition_engine": true,
+    "historical_archive_rows": 44,
+    "new_engine_copies": 1,
+    "new_generations": 2,
+    "new_journal_rows": {
+      "g3": 12,
+      "g4": 12
+    },
+    "production_authority": false,
+    "production_retirement": false,
+    "repository_deletion": false,
+    "status": "RUNTIME_CHECK_PASSED",
+    "version": "r22_common_lifecycle_summary_v1"
+  },
+  "reconciliation": {
+    "case_count": 17,
+    "checks": {
+      "all_cases": true,
+      "historical_44": true,
+      "journal_images": true,
+      "lineage": true,
+      "no_authority": true,
+      "no_historical_import": true,
+      "one_engine": true,
+      "profile_not_engine_retired": true,
+      "tracked_sources": true,
+      "two_new_generations": true
+    },
+    "status": "PASS",
+    "version": "r22_reconciliation_v1"
+  },
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "cases": true,
+    "summary": true,
+    "reconciliation": true,
+    "source_hashes": true,
+    "artifact": true
+  },
+  "artifact": {
+    "id": 15957501724,
+    "size": 36505,
+    "reported_sha256": "aacdb1b45d894a4a7bbfc14d05315506ab0e2823d6940c1c1eff40153e3ce91c",
+    "locally_computed_sha256": "aacdb1b45d894a4a7bbfc14d05315506ab0e2823d6940c1c1eff40153e3ce91c",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "basis-g3.json": "7cfbdb99a77683c7c5d2c8cbc4498d81122666b45abce3285cd4d77d29601da2",
+      "basis-g4.json": "2ad7b8ff24a7a3898a395ee6b69785e73295929dbccb69fd2280fcb9470ffeca",
+      "cases.jsonl": "0f260631d87685c1c76b1818bd5e9bd322f06769092eb535d9d58b95b71399e9",
+      "identity.txt": "91ae4e5adf4939946dee7e980b9925af8ce02fa066434d3dd8d8c954ea47634d",
+      "journal-g3.jsonl": "4e150e0aabbc633f70bd54e94976436aa5543abacd86bc10d044de02734dd380",
+      "journal-g4.jsonl": "8ca647b45ab328fd6c8060c7b244f988f8fd07c725febca13593fc5e50175c6b",
+      "memorial-g3.json": "c125fbf78a706786af77704c337111333e3037933da8b43ce958e63fdd3631f5",
+      "memorial-g4.json": "209dba773d4644b0b89e530567469b571a8e142e37d14872c92e8cecc942bc57",
+      "profile-g3.json": "c0f8c24b3ddd4de08d2583fb36dc16f221bd344042c803606eda6288fa3366a7",
+      "profile-g4.json": "49af1ad0300cd0ca5a0ec5fc171adae63df43db22086ba66bda3842076f07ccf",
+      "reconciliation.json": "b3f920cf6bd7b6ede2b47b85650b1bfca2e2b77f346c980ce976a5df48a216e3",
+      "run.log": "92779fb59978b6ed7490d9ea2f6d6e20eb05d8a13cf19eab3545730580e8d957",
+      "source-sha256.txt": "c924fbbcaa7627ce91b3e8887924725ca2ab65a0c56f44a9df4f297511a1ff77",
+      "summary.json": "be3e3560afc2a6e0cf52502b83c25be954f8a2654b6ae85c0a8291be65e6b573"
+    },
+    "local_parsed_run_cases_summary_equal": true,
+    "local_authenticated_new_journal_rows": [
+      12,
+      12
+    ],
+    "local_ancestor_memorial_lineage_equal": true,
+    "old_artifact_members_verified_in_ci": 25
+  },
+  "warnings": [
+    "2026-12-05T22:48:12.4626757Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Finite fixture replay and local SQLite selector, not production lifecycle authority.",
+    "New historical-profile replay does not admit old receipts.",
+    "Only scoped specialized implementation identities and profile identities retired in fixture journals; no deployed process or repository deletion.",
+    "No independent R22 job, live migration, canonical GRAVE, main integration or Lean refinement."
+  ]
+}
