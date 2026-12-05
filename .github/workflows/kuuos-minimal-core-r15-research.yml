@@ -1,0 +1,81 @@
+name: KuuOS Minimal Core R15 typed mission sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r15/**'
+      - '.github/workflows/kuuos-minimal-core-r15-research.yml'
+permissions:
+  contents: read
+jobs:
+  typed-mission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed source and append-only scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '562f0baebfec32c0a202406ecd162f7e4c16d667^{tree}')" = 'e2efb843aa8be8b195b896a5cae258d878f81bb0'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor 562f0baebfec32c0a202406ecd162f7e4c16d667 HEAD
+          test "$(git hash-object research/minimal_core/r14/review_cycle.py)" = '0195ff8ccf8035fc634a48bc2c0f4712b4dde0b5'
+          test "$(git hash-object research/minimal_core/r14/durable_core_review.py)" = 'dbf95f5394692e02ebdb24ecf36c8fd4a76f7f72'
+          test "$(git hash-object research/minimal_core/evidence/r14/r1-ci-47539642678-job-145734771057.json)" = 'cfbd4c1f5899dcf1f0b863b28fd8070a9f08312b'
+          python3 - <<'PY'
+          import pathlib,subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','562f0baebfec32c0a202406ecd162f7e4c16d667','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r15/','research/minimal_core/evidence/r15/')) or path=='.github/workflows/kuuos-minimal-core-r15-research.yml'),row
+          root=pathlib.Path('research/minimal_core')
+          for a in ['test_legacy_compat.py','test_successor_compat.py','run_native_compat.py']:
+              expected=(root/'r14'/a).read_text().replace('from durable_core_review import *','from durable_core_mission import *').replace('import durable_core_review as dc','import durable_core_mission as dc')
+              assert (root/'r15'/a).read_text()==expected
+          old=(root/'r14'/'run_review_cycle.py').read_text().replace('import durable_core_review as dc','import durable_core_mission as dc\nimport typed_mission as tm')
+          new=(root/'r15'/'run_typed_mission.py').read_text()
+          before=old.split("    names=[r['name'] for r in rows];ok=len(rows)==34",1)[0]
+          assert new.startswith(before)
+          PY
+          mkdir -p "$RUNNER_TEMP/r15-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r15-evidence/identity.txt"
+          sha256sum research/minimal_core/r15/*.py | tee "$RUNNER_TEMP/r15-evidence/source-sha256.txt"
+      - name: Preserve GRAVE profile
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r9/grave_registry.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r15-evidence/lifecycle.json"
+      - name: Offline abstract compatibility
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          cd research/minimal_core/r15
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v 2>&1 | tee "$RUNNER_TEMP/r15-evidence/compatibility.log"
+      - name: Offline native-anchor compatibility
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r15/run_native_compat.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r15-evidence/native-compat.jsonl"
+      - name: Offline typed mission and review compatibility
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r15/run_typed_mission.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r15-evidence/typed-cases.jsonl"
+      - name: Research boundary
+        if: always()
+        run: echo 'Typed research mission successor only. Original native fixture and review evidence remain distinct. No canonical deployment, new effect, external observer, live migration, debt discharge, retirement or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r15-evidence
+          path: ${{ runner.temp }}/r15-evidence/
+          if-no-files-found: error
