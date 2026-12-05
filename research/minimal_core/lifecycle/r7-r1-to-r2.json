@@ -1,0 +1,84 @@
+{
+  "id": "r7-r1-to-r2",
+  "former_suite": "r7",
+  "successor_suite": "r7_r2",
+  "former": {
+    "head": "cda90024e571933d2209755ab9a483276c76080f",
+    "tree": "e1baa46f73ab82776232ff668e71d6592d9d23ed",
+    "evidence_path": "research/minimal_core/evidence/r7/r1-failure-ci-47521322737-job-145678120649.json",
+    "evidence_blob": "ef9c4e74f392b9ed6f3e1d5cccbe148de2f800be",
+    "run": 47521322737,
+    "job": 145678120649
+  },
+  "successor": {
+    "head": "7f76db5deb11e17357baaf27d216d7943f345ed9",
+    "tree": "3beecab424da75ff5523d9ed184b3a929e16f1b8",
+    "evidence_path": "research/minimal_core/evidence/r7/r2-ci-47521629381-job-145679060704.json",
+    "evidence_blob": "1676d81656051468b193f0ee31bfd9f67dcf414b",
+    "run": 47521629381,
+    "job": 145679060704
+  },
+  "files": [
+    {
+      "path": "research/minimal_core/r7/closed_loop_replay.py",
+      "blob": "55e59b6a10b3bb429a0f3184765751a24f9e483e",
+      "successor_path": "research/minimal_core/r7_r2/closed_loop_replay.py",
+      "successor_blob": "d3a87ccc9c8be8d420d25d7f810dd138bce08c24"
+    },
+    {
+      "path": "research/minimal_core/r7/run_original_closed_loop.py",
+      "blob": "27ad9d15937b225b25844c8f730127de5cc763e3",
+      "successor_path": "research/minimal_core/r7_r2/run_original_closed_loop.py",
+      "successor_blob": "c28d21fc43c01278600db084d4828452c5f66841"
+    },
+    {
+      "path": "research/minimal_core/r7/test_closed_loop_replay.py",
+      "blob": "08dea0965db187565d16b5872437dbcb3663f1b5",
+      "successor_path": "research/minimal_core/r7_r2/test_closed_loop_replay.py",
+      "successor_blob": "8a2ccedd3c33585ba18cff32579a2c171d728c7c"
+    }
+  ],
+  "retained_shared": [
+    {
+      "path": "research/minimal_core/r7/upper_fixture.py",
+      "blob": "356476f6375a7dce3bb6ae8fd76d7f73bf37532a",
+      "role": "active_shared_fixture_not_grave"
+    }
+  ],
+  "failed_cases": [
+    {
+      "name": "other-replan",
+      "failed_status": "BLOCKED",
+      "required_status": "BLOCKED",
+      "successor_status": "BLOCKED",
+      "successor_ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "event": "FADE",
+      "reason": "observed regression failure; no active selection in replacement profile"
+    },
+    {
+      "event": "SUPERSEDE",
+      "reason": "same-root successor repaired all recorded failing case IDs without changing expected results"
+    },
+    {
+      "event": "GRAVE",
+      "reason": "replacement R2 is sandbox-certified within synthetic runtime scope; obsolete R1 suite removed from R9 active regression dispatch"
+    }
+  ],
+  "former_use_scope": "research-only R1 regression/audit/runner",
+  "death_reason": "superseded verified repair; failure evidence remains",
+  "failure_mode": {
+    "status": "REPAIR_REQUIRED",
+    "observed_failure": "other-replan is BLOCKED as required but its prior genesis mismatch reason is absent",
+    "cause": "replan_check raised after replay_stage returned; outer attempt did not collect the returned result",
+    "repair": "accumulate independent future-boundary checks within existing stage report and recompute precedence; preserve R1 expected diagnostic; add mixed-missing and missing-only regressions",
+    "authority_granted": false
+  },
+  "possible_reactivation_conditions": "historical replay allowed read-only; new candidate requires explicit new evidence, same-root lineage, full successor revalidation and an append-only new identity; old identity never automatically becomes active",
+  "delete_allowed": false,
+  "history_replay_allowed": true,
+  "active_selection_allowed": false
+}

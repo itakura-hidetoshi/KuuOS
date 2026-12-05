@@ -1,0 +1,37 @@
+{
+  "version": "minimal_core_research_lifecycle_v1",
+  "scope": "R9 research regression profile only; no main/runtime deployment change",
+  "fixed_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+  "fixed_reference_tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+  "anchor_head": "e69d44ae44b4e273e91e06f81c5103ce3335ca20",
+  "anchor_tree": "41fa6472f208fff9e4ae0efa4da6bc6619799fc4",
+  "rules": {
+    "append_only": true,
+    "no_destructive_deletion": true,
+    "fade_precedes_grave": true,
+    "successor_evidence_required": true,
+    "same_root_required": true,
+    "retained_history_readable": true,
+    "active_import_forbidden": true,
+    "reauthorization_required": true
+  },
+  "active_suites": [
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7_r2",
+    "r8_r2",
+    "r9"
+  ],
+  "records": [
+    {
+      "path": "research/minimal_core/lifecycle/r7-r1-to-r2.json",
+      "blob": "acf6fd7bec2d313f2dbd97b21d8882d765d5a529"
+    },
+    {
+      "path": "research/minimal_core/lifecycle/r8-r1-to-r2.json",
+      "blob": "73315294e289c2f3cea9890cc53c642db0b0baa7"
+    }
+  ]
+}
