@@ -1,0 +1,3346 @@
+{
+  "schema": "minimal-core-r9-r1-sandbox-evidence-v1",
+  "status": "SANDBOX_SUCCESS_SYNTHETIC_RUNTIME_ONLY",
+  "tested_head": "6c09d45d70c5eecd98e0c590c560b7e68a6b23fd",
+  "tested_tree": "eb6e2790bc7c5cd22bd21149d7c83b2aad49aba8",
+  "fixed_reference_commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+  "fixed_reference_tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+  "run": {
+    "id": 47530872619,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47530872619",
+    "completed_at": "2026-12-05T14:31:25Z"
+  },
+  "job": {
+    "id": 145707551837,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed source and additive research scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Evidence bound GRAVE registry and active dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Offline syntax and verified active-suite regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Original six-edge constructor fixtures at fixed commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Original Observe Verify Learn ledger replay at fixed commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Original upper stores and first Mission Cycle at fixed commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Original same-plan closed-loop and future debt history replay",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Original committed replan and next-cycle compiler replay",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Native fresh deliberation and successor PlanOS proposals",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Certification boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      }
+    ],
+    "log_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47530872619/job/145707551837"
+  },
+  "log_line_count": 1480,
+  "source_sha256_lines": [
+    "8935f5388908e8efe1a14965e0c55bdf057f0720043b342f0e87f20f7dc0b3f1  research/minimal_core/r6/run_original_upper_replay.py",
+    "c445de2fa9a4c8ed6452792b4672ae67e59b7c4ec461805d1de8c3a9fc644206  research/minimal_core/r6/test_upper_replay.py",
+    "260f6d16138f6d88720179012cea717004a4ab35329645e4c30ed576f444fb94  research/minimal_core/r6/upper_replay.py",
+    "c1002101e309c4233b533b2fe14dd2ade6887ddbb91b7c142c29717f534d04a4  research/minimal_core/r7/closed_loop_replay.py",
+    "d7adb6fbd9eff133ddb4521b4a7e080a3c524639ce69ed5745a19e7e70628524  research/minimal_core/r7/run_original_closed_loop.py",
+    "e85f80534388a628504a10e08c5f51b9e2b8652181815f6eac96d86afcfa1ff2  research/minimal_core/r7/test_closed_loop_replay.py",
+    "76e1b73382db59c178480f16b0e7301d94292311fe4180caa31adb35ca5e0d64  research/minimal_core/r7/upper_fixture.py",
+    "6863ebed8cda0f8be41ebd11284cfff43de1bbcec4c460d0156c562320995172  research/minimal_core/r7_r2/closed_loop_replay.py",
+    "f9b17f411a4ce404f15b7d1fbeb4004d013ef942ac6378b644d7cf2843b02a44  research/minimal_core/r7_r2/run_original_closed_loop.py",
+    "50f8aa503d65f8d6433c606780799c281a068141e1d5105172df7d47f5bd4445  research/minimal_core/r7_r2/test_closed_loop_replay.py",
+    "6dcd8aa2cac7c76c26778e58268a69b249f60bc277e46f08a134441dbdbe14a9  research/minimal_core/r8/next_cycle_replay.py",
+    "328913159d7de156c3e9476dfae027a96b464ddca06d786d99d15ea132670f35  research/minimal_core/r8/run_original_next_cycle.py",
+    "4f27768fc888a67f50463ed6285e2f9b558b047f87efcf9d3be6c095b44fac54  research/minimal_core/r8/test_next_cycle_replay.py",
+    "e403253d804a334e179c7b34e6869b93f6f99f1b184c447e49dc104dc236b6ab  research/minimal_core/r8_r2/next_cycle_replay.py",
+    "b02070980f7b2159fa32158cd568a27988311b3c7199996eddd44ddfd11bc347  research/minimal_core/r8_r2/run_original_next_cycle.py",
+    "995a97cc34ee46773b239c987edcf370437ba7e0bd60517dd539e350f1ae09c5  research/minimal_core/r8_r2/test_next_cycle_replay.py",
+    "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518  research/minimal_core/r9/grave_registry.py",
+    "db32f48334b8c4928b71cc442f5878e32bef5b05b7954d3b53f23879ba4d84be  research/minimal_core/r9/redeliberation.py",
+    "bd612d6346cb840da5d46a3b4d660246dce18290021c22ac65f40211655db3cc  research/minimal_core/r9/run_original_redeliberation.py",
+    "30012dc1f40e30c75ec5d703336b1817af6aea85d5b51063d8cf3b0d2b16ff79  research/minimal_core/r9/test_redeliberation.py"
+  ],
+  "regression": {
+    "r3": 113,
+    "r4": 30,
+    "r5": 28,
+    "r6": 13,
+    "r7_r2": 12,
+    "r8_r2": 19,
+    "r9": 17,
+    "active_executed_total": 232,
+    "retired_historical_unit_cases_not_rerun": 25,
+    "observed_test_lines": [
+      "Ran 113 tests in 4.247s",
+      "Ran 30 tests in 0.927s",
+      "Ran 28 tests in 0.089s",
+      "Ran 13 tests in 0.002s",
+      "Ran 12 tests in 0.001s",
+      "Ran 19 tests in 0.002s",
+      "Ran 17 tests in 0.017s"
+    ]
+  },
+  "lifecycle": {
+    "manifest_blob": "4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6",
+    "manifest_path": "research/minimal_core/lifecycle/active-r9.json",
+    "records": [
+      {
+        "path": "research/minimal_core/lifecycle/r7-r1-to-r2.json",
+        "blob": "acf6fd7bec2d313f2dbd97b21d8882d765d5a529"
+      },
+      {
+        "path": "research/minimal_core/lifecycle/r8-r1-to-r2.json",
+        "blob": "73315294e289c2f3cea9890cc53c642db0b0baa7"
+      }
+    ],
+    "profile": {
+      "active_suites": [
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7_r2",
+        "r8_r2",
+        "r9"
+      ],
+      "authority_granted": false,
+      "grave_paths": [
+        "research/minimal_core/r7/closed_loop_replay.py",
+        "research/minimal_core/r7/run_original_closed_loop.py",
+        "research/minimal_core/r7/test_closed_loop_replay.py",
+        "research/minimal_core/r8/next_cycle_replay.py",
+        "research/minimal_core/r8/run_original_next_cycle.py",
+        "research/minimal_core/r8/test_next_cycle_replay.py"
+      ],
+      "records": [
+        {
+          "historical_cases": 36,
+          "id": "r7-r1-to-r2",
+          "resolved_failure_ids": [
+            "other-replan"
+          ],
+          "retired_count": 3,
+          "shared_count": 1,
+          "successor_cases": 38
+        },
+        {
+          "historical_cases": 39,
+          "id": "r8-r1-to-r2",
+          "resolved_failure_ids": [
+            "missing-legacy",
+            "missing-plan",
+            "missing-compiler"
+          ],
+          "retired_count": 3,
+          "shared_count": 0,
+          "successor_cases": 43
+        }
+      ],
+      "scope": "R9 research regression profile only; no main/runtime deployment change",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    "active_import_check_count": 0,
+    "scope": "R9 research profile only; old source and prior workflows preserved"
+  },
+  "r3_summary": {
+    "status": "RUNTIME_CHECK_PASSED",
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+    "runtime_blobs_verified": 2099,
+    "results": [
+      {
+        "edge": [
+          "DecisionOS",
+          "PluralDecisionOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:DecisionOS",
+          "validator:PluralDecisionOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f1ab5c0c77bac2f60314c1104555d7c2a7840f81e81befd288fb8756fdc02ebd",
+        "source_sha256": "c9bacf784e97f3eef3a51cd0546fee8c1ee548d03fb428026929895d89e6b4ea",
+        "target_sha256": "b100a6b0f436cc952ef569e35e930aa77bf9e4b1fc3deca778b25423e46f66e4",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "DecisionOS",
+          "PluralDecisionOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0929e15158e3b47dc04e942ad2d133d6dfd57f08949f09acbb746ef62e7e10eb",
+        "source_sha256": "c9bacf784e97f3eef3a51cd0546fee8c1ee548d03fb428026929895d89e6b4ea",
+        "target_sha256": "815e6e3de3ff2aa9a03d607d4ab6bbd29e12dfe3396c5ac586b1530fbc558bde",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "PluralDecisionOS",
+          "WaOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:PluralDecisionOS",
+          "validator:WaOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "53def8d35a94b7ac533f79eed7e97e5614adc454ee371012b1fbe7d76719c992",
+        "source_sha256": "1beb3809d369ad4f1db714b52f17b87861a01bfcbf4f941dd5d25e38cf4ed6b7",
+        "target_sha256": "0fc64eceabe0b76af7926bfc97ed30ca1bf3a5b21caa60bb94d76f134e3bead3",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "PluralDecisionOS",
+          "WaOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "4a5099b0e9c3ed8b6b4b1cc3475e88c7fd7c34ea543106969b800b22a4b5a448",
+        "source_sha256": "1beb3809d369ad4f1db714b52f17b87861a01bfcbf4f941dd5d25e38cf4ed6b7",
+        "target_sha256": "69708b5bc4b62c00c9ccf5f90656d0dd450fe0fcc620f8b0265a0da38c2e5e41",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:WaOS",
+          "validator:PlanOS",
+          "initial_target_scope",
+          "wa_activation_full_reconstruction",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "643d7adcaedc8af5757604e2f7102c7fa258b3c036768feff8676690df2dc7b2",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "4d4aba8eb9dbef1a320e39796d444527b7e826dbd29b52621f20e710406f79a6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "5a3cf901807dfcc9508ead89217ddaf4623491d0087d6cbb1ce43eebaff6a094",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "2180ef83da4839a16237c8d47fff6a6f8d8955105f79af5399e70850d212888c",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "resealed_wrong_route",
+        "status": "BLOCKED",
+        "issues": [
+          "wa_activation_not_constructor_image"
+        ],
+        "checked": [
+          "validator:WaOS",
+          "validator:PlanOS",
+          "initial_target_scope"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "bb87aff4992c6bf18585f3000e00b68061a97c24665b6a36c8c3fff21555ac9e",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "4d4aba8eb9dbef1a320e39796d444527b7e826dbd29b52621f20e710406f79a6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ActOS",
+          "validator:ObserveOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "9f2cfff2539e30fe75dbc08d8646d1028009ccf5c8edab8f7059f83a959d5020",
+        "source_sha256": "3edba332e124896efff1d66b829a1c5b254126f7d9d328a23260811ba7ee7693",
+        "target_sha256": "f7316503a864c97ab4ec7e5e4aefe7a793ca6de59e8d1e724fc1d2c2bb9fff12",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f5d8e90f9bff410a016fef8663ff9aa8511f5f7987259f4884bd817cfc2f99a8",
+        "source_sha256": "3edba332e124896efff1d66b829a1c5b254126f7d9d328a23260811ba7ee7693",
+        "target_sha256": "93245d5d42f0b6ae2cc040b874d751b74c4dbd87fefe7da2b99b180a53456648",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "resealed_missing_host_receipt",
+        "status": "BLOCKED",
+        "issues": [
+          "source_host_receipt_missing"
+        ],
+        "checked": [
+          "validator:ActOS",
+          "validator:ObserveOS",
+          "initial_target_scope"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f6cfa7b18af1f1d38feccac368335ad2f427ce484d560dab53cfe58352b65219",
+        "source_sha256": "6fd58763683caee0c188e02ff7bf324b7a0e1f686208e9c841a8cd19da0f9bb3",
+        "target_sha256": "ef31b6e489441f91f0000345979158951aacfadb0e9833813fb5b684e6c10036",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "eb704b82bbb0e292d8514b0819218ff918888cf766f85a86019a25cc80376648",
+        "source_sha256": "d495048142ceed2d79205dbf97bd70d3ab3940899a0b4011d28c3be4757f7a37",
+        "target_sha256": "f6c3ac4cf23bc8cc2a0e574fa4c07a090b3ade5740246ba4ba5fe8a00d09afde",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "be02d9a5ca8ecb8dca3c4567f557f11f018970b722ef05e87cb14f8df3e03dd2",
+        "source_sha256": "d495048142ceed2d79205dbf97bd70d3ab3940899a0b4011d28c3be4757f7a37",
+        "target_sha256": "d2e069601b331f52f63e45c81b7c20ed3c03d3a3534514670956477a83ea0c26",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "16ac6dd06959bed5a1cf664977e30780d9d43d58d0dc789044b62d226f272997",
+        "source_sha256": "fcc188c9b2543da5ad138bff6fedf4fb6135f2b3ffd90bba2b6f9efb8d91cb52",
+        "target_sha256": "efb69e1fe68e7d007fcba3aac9aafcc06eb16c092ec93333d7bc273a6b0ba0af",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "3b18dcc78aadf8634178e3355c932c8c4fd3dfcab43599ac8e346ad28dcb2d6e",
+        "source_sha256": "fcc188c9b2543da5ad138bff6fedf4fb6135f2b3ffd90bba2b6f9efb8d91cb52",
+        "target_sha256": "0cbe231428614451f6d908ea0110c061139d98e038b3fc873cafa50b19e3546a",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "a5adc8c09cea183cb5cbca2d151cdee29b4adc2795faf6fa0facc779c5ffc95b",
+        "source_sha256": "046e011ebdeb63656b86b29629e40ce436e76ffa10fa40b9006d62e454c16fa8",
+        "target_sha256": "c270c58fd38685273da47ac547544a775a71e83605fe142a772410ad1b27f69e",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0d46a5b7b249f7b2345a54b165256ee06e355fe8a9d1924ba21c7b0cd1669931",
+        "source_sha256": "046e011ebdeb63656b86b29629e40ce436e76ffa10fa40b9006d62e454c16fa8",
+        "target_sha256": "ef6e99662769b74006c39ccaa29ec66269ff7f9cd4c12248e3937a88e21d5f22",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "2f7d8eba77b3c5e6dfaec4cd16f9419c1ea8d6654b13371e08ffc64aaa080989",
+        "source_sha256": "9ff67f30fc39504b8cdd37e853e90e2e1568c08fc412185f23cd860dc89ffd24",
+        "target_sha256": "108124d49429fa346dc2147512aca72ca411c25e247670b338c6c2aa3ee8a665",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "b9c8ba329615c751b2d8a8a6addfcbf2e8052616ef2df9e3e0369d29e8249aec",
+        "source_sha256": "9ff67f30fc39504b8cdd37e853e90e2e1568c08fc412185f23cd860dc89ffd24",
+        "target_sha256": "22452d6811c020588f24f15c70ebc6103eb0e305b7dec2da4ccb5d0c0a6e86da",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "9b39347282a00c4fd2feeea63b8a65bfa151b0f57c205c986c95a4b27e783924",
+        "source_sha256": "09111f46e1ebb3614a83d6fe6da45ed68c43d8e177f6a93601ebd509fcf8e661",
+        "target_sha256": "d9408fc38a6705f047d1c48b27f19a45e9cac50bb8f3d0cfe6bfa6846ff17be6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0fda967810cf0910649957fd0a2dd36055d8dbbf4a14aae21d6aeb9c94abcda1",
+        "source_sha256": "09111f46e1ebb3614a83d6fe6da45ed68c43d8e177f6a93601ebd509fcf8e661",
+        "target_sha256": "b08f26c17ee9fb64777edc18aafaa07da666d4599172bcad9fb956a21986bc1a",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "2de0d623badf40038b0aa3ee5fa46b58e9bbab5e205ae762a7d656599deb6d1b",
+        "source_sha256": "cc8d1b195686c1f9b5478c2622a6ff3464f950c33fcfc5dacebb356f6e007021",
+        "target_sha256": "04c149f3f4b74885f4b0905239e7352dfcee86d62554703b38cd2ac3f9fada3d",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "314dbc2efce0588ef02a85d941187bf1496babc793a88645a0d0a919671e68ff",
+        "source_sha256": "cc8d1b195686c1f9b5478c2622a6ff3464f950c33fcfc5dacebb356f6e007021",
+        "target_sha256": "972565b0dc69b6cc15bb60bf9199cf3fb97248ee8a9cfa9090c2bff1d7223d48",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "329e56db66e822dba9956a9f92a1527a8a488e155614581e3ad3c08eaa5b15a1",
+        "source_sha256": "958f1bb09a181ad8bb2edc11b7e652ae62c1af451b4ee842783e44daea119777",
+        "target_sha256": "159464b55ba3e9c26e7985e99969831fa6256602c4f144ae6b292da9a48b2048",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "378292e6facd539395d72800006ff65b5279363634616de9b63ea27837bb67d2",
+        "source_sha256": "958f1bb09a181ad8bb2edc11b7e652ae62c1af451b4ee842783e44daea119777",
+        "target_sha256": "2074413abd48106f518b83ca263cec7bb6ddab08fefbbc643f3941adef6ed84f",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      }
+    ],
+    "scope": "original synthetic fixtures only; no external effect/authority/refinement"
+  },
+  "r5_summary": {
+    "case_count": 38,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "complete_transitions": 84,
+    "counts": {
+      "complete": 16,
+      "missing_suffix": 16,
+      "resealed_commit_index": 3,
+      "unchanged_digest_snapshot": 3
+    },
+    "native_recovery_counterexamples": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "runtime_blobs_verified": 2099,
+    "scope": "original synthetic fixtures, original stores and replay kernels, no external effects or authority",
+    "status": "RUNTIME_CHECK_PASSED",
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "r6_summary": {
+    "cases": 54,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "failed_cases": [],
+    "positive_mission_transitions": 48,
+    "positive_upper_transitions": 263,
+    "runtime_blobs_verified": 2099,
+    "scope": "fixed original synthetic stores; first fixed-mission-state cycle only; no external effect, canonical receipt semantics, refinement or authority",
+    "status": "RUNTIME_CHECK_PASSED",
+    "statuses": {
+      "BLOCKED": 25,
+      "NATIVE_REJECTED": 1,
+      "NO_DATA": 19,
+      "RUNTIME_CHECK_PASSED": 9
+    },
+    "successful_routes": [
+      "ENDORSE",
+      "ESCALATE",
+      "HOLD",
+      "REJECT",
+      "REOBSERVE",
+      "REPAIR"
+    ],
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "r7_summary": {
+    "cases": 38,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "failed_cases": [],
+    "positive_act_transitions": 48,
+    "positive_lower_transitions": 128,
+    "positive_mission_tail_transitions": 48,
+    "positive_replan_history_transitions": 8,
+    "positive_upper_transitions": 240,
+    "runtime_blobs_verified": 2099,
+    "scope": "native synthetic stores, fixed mission-state two-cycle trace; no real host effect, canonical receipt semantics, compiler/next plan activation, R2 admission or Lean refinement",
+    "status": "RUNTIME_CHECK_PASSED",
+    "statuses": {
+      "BLOCKED": 18,
+      "NO_DATA": 12,
+      "RUNTIME_CHECK_PASSED": 8
+    },
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "r8_summary": {
+    "adapter_commits": 2,
+    "cases": 43,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "compiled_plan_transitions": 14,
+    "compiler_paths": 2,
+    "complete_replan_routes": 9,
+    "failed_cases": [],
+    "new_replan_transitions": 54,
+    "next_mission_transitions": 9,
+    "replan_transitions": 63,
+    "retained_route_obstructions": 7,
+    "runtime_blobs_verified": 2099,
+    "scope": "native synthetic fixed mission-state R7 continuation, synthetic choice/qi, no new Wa decision or canonical receipt semantics, no external effect or execution authority",
+    "status": "RUNTIME_CHECK_PASSED",
+    "statuses": {
+      "BLOCKED": 29,
+      "NO_DATA": 12,
+      "RUNTIME_CHECK_PASSED": 2
+    },
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "r9_summary": {
+    "cases": 35,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "failed_cases": [],
+    "fresh_native_paths": 7,
+    "fresh_plan_transitions": 49,
+    "fresh_upper_transitions": 161,
+    "grave_active_imports": 0,
+    "grave_paths": 6,
+    "historical_native_obstructions_preserved": 14,
+    "runtime_blobs_verified": 2099,
+    "scope": "synthetic same-root restricted successor proposals, not v0.3 compiler receipts, plan activation, external execution, canonical receipt semantics or production admission",
+    "status": "RUNTIME_CHECK_PASSED",
+    "statuses": {
+      "BLOCKED": 19,
+      "NO_DATA": 9,
+      "RUNTIME_CHECK_PASSED": 7
+    },
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "cases": [
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "HOLD",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "6e7cedda0ef8d68135693a726bf2143579be23c4c70e6e3fe4c9fab5adb39879",
+          "snapshot_sha256": "6e7cedda0ef8d68135693a726bf2143579be23c4c70e6e3fe4c9fab5adb39879",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "e5f1bb6d3343d9a8eeb948a818ca92fe9c52ea37855c746426ee5216e3d31d42",
+          "snapshot_sha256": "e5f1bb6d3343d9a8eeb948a818ca92fe9c52ea37855c746426ee5216e3d31d42",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "0d4684d16cf5ac5ce2c2324072e68679e47484ed7ab749431bee20d6e2217fdb",
+          "snapshot_sha256": "0d4684d16cf5ac5ce2c2324072e68679e47484ed7ab749431bee20d6e2217fdb",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "6b73c80e00ed38f04c86e3887130427de07355e5ea8846f8c80f62aa94894ece",
+          "snapshot_sha256": "6b73c80e00ed38f04c86e3887130427de07355e5ea8846f8c80f62aa94894ece",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "HOLD",
+        "fresh_plural_route": "HOLD",
+        "fresh_wa_route": "HOLD",
+        "kind": "hold",
+        "learning_kind": "hold",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "4a8e247676ca6c572ff787960b9142bbc1712f96d588f956ce8fb7d0875b064b",
+        "mission_raw_snapshot_sha256": "1f478369130e149ba44d75db79af4e124dbf1af65f40e804c9f5152a0ec3ec4a",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "MATCHED",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "PASSED"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "matched-hold",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "REPAIR_PLAN",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "REPAIR_PLAN",
+        "fresh_plural_route": "CONSENSUS_CANDIDATE",
+        "fresh_wa_route": "REPAIR",
+        "kind": "repair",
+        "learning_kind": "repair",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "a0c302976be7f23c9c06e526d226e2b60b89c27563225b40addda066698f21cb",
+        "mission_raw_snapshot_sha256": "6d7944cd3863563a180ecd7540b167ab13b57e6a24aa5d86a8b3f85ccec47ef5",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "DIVERGENT",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "FAILED"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "divergent-repair",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "HOLD",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "b814af21987e025c3ddf5fe0d1ae0ca247eff9abe8b023f777391be58ee885f2",
+          "snapshot_sha256": "b814af21987e025c3ddf5fe0d1ae0ca247eff9abe8b023f777391be58ee885f2",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "023f96463b01a8274601e256e3490c25c1369d508bb798d3d12ba49e4749211d",
+          "snapshot_sha256": "023f96463b01a8274601e256e3490c25c1369d508bb798d3d12ba49e4749211d",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "2f0778a3c1ab0efcc9ea53f8aac66168e30ae7fc2c3969e6429c16564f7958c0",
+          "snapshot_sha256": "2f0778a3c1ab0efcc9ea53f8aac66168e30ae7fc2c3969e6429c16564f7958c0",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "dd8aa875d1f3b0b8df0d9772d194f2d89e40eebdda4438711482593f6fe28f25",
+          "snapshot_sha256": "dd8aa875d1f3b0b8df0d9772d194f2d89e40eebdda4438711482593f6fe28f25",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "HOLD",
+        "fresh_plural_route": "HOLD",
+        "fresh_wa_route": "HOLD",
+        "kind": "hold",
+        "learning_kind": "hold",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "314457ecd29ef78cf5e26426fcbcf7a4a70f4ce15d88319f08d075f7d9baef28",
+        "mission_raw_snapshot_sha256": "7931c7cc68c6fe05bb0b7030c38866cf1fa240b1a6d0d807fedaded91981e0b8",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "DIVERGENT",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "FAILED"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "divergent-hold",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "OBSERVATION_PLAN",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "410dfd01e2ef8523516339b9118b41aad6e91a4e486c93ba7c281ca1f803a40d",
+          "snapshot_sha256": "410dfd01e2ef8523516339b9118b41aad6e91a4e486c93ba7c281ca1f803a40d",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "9e90ecf9bbc97629afdf31a5e6938c426fd906f5d4b1b4183f9f4ea4f5b2c6a1",
+          "snapshot_sha256": "9e90ecf9bbc97629afdf31a5e6938c426fd906f5d4b1b4183f9f4ea4f5b2c6a1",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "d3e0de520ab0e9d801202695db48c1f75c5d59c92487e2d72cdc56f52fefb096",
+          "snapshot_sha256": "d3e0de520ab0e9d801202695db48c1f75c5d59c92487e2d72cdc56f52fefb096",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3a216550c3b56fa71642f64bd5191143b75ad37c54918a77867c386f2919b846",
+          "snapshot_sha256": "3a216550c3b56fa71642f64bd5191143b75ad37c54918a77867c386f2919b846",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "OBSERVATION_PLAN",
+        "fresh_plural_route": "APPEAL",
+        "fresh_wa_route": "REOBSERVE",
+        "kind": "reobserve",
+        "learning_kind": "reobservation",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "b71682d3c87cd72716005ffd30375854ce9e37b1b84aa2d469b19490240b29d9",
+        "mission_raw_snapshot_sha256": "26ed9b8027e156a747450102f7dd091f386484de3db7e264ee686b889a0bbfbb",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "INCONCLUSIVE",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "INDETERMINATE"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "inconclusive-reobserve",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "REOBSERVE",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "HOLD",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "a0649c3a819f6214e9eca39e4ddd327976d063f6817c343623b5825c64bc4d1f",
+          "snapshot_sha256": "a0649c3a819f6214e9eca39e4ddd327976d063f6817c343623b5825c64bc4d1f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "a49be94f447e9441e97263ac00c11ba11be86459ce39a947b4c60dcccfc74129",
+          "snapshot_sha256": "a49be94f447e9441e97263ac00c11ba11be86459ce39a947b4c60dcccfc74129",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "bbc568765ed0d4cedcd270c5cffa03eecc55ca4518e5ff91f4eaea1c973c6f41",
+          "snapshot_sha256": "bbc568765ed0d4cedcd270c5cffa03eecc55ca4518e5ff91f4eaea1c973c6f41",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "ee3df8c34c769f442c028d3acb83e155a5d33c97482faae232a1bc708922c42d",
+          "snapshot_sha256": "ee3df8c34c769f442c028d3acb83e155a5d33c97482faae232a1bc708922c42d",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "HOLD",
+        "fresh_plural_route": "HOLD",
+        "fresh_wa_route": "HOLD",
+        "kind": "hold",
+        "learning_kind": "hold",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "89d278bfcc5f4525ffd3ed988935debdc0538cd7422dcf7ef1eef8427f3bab68",
+        "mission_raw_snapshot_sha256": "6bfc8287114ed09717e35c7db675fb73905214beeafe97d886be55178d8dcc21",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "INCONCLUSIVE",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "INDETERMINATE"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "inconclusive-hold",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "OBSERVATION_PLAN",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "32cf55e920007929efe1f2bfcd1549c9655ac896db1129b4a80edfde44cf3698",
+          "snapshot_sha256": "32cf55e920007929efe1f2bfcd1549c9655ac896db1129b4a80edfde44cf3698",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "992b25e34e6d53eb98c743aba082c57a28fe1a27f0701f2e28cfba2704dd1502",
+          "snapshot_sha256": "992b25e34e6d53eb98c743aba082c57a28fe1a27f0701f2e28cfba2704dd1502",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "80c121b7a0251754f697b9778e31c51972de3838b3f69598fcba56cc440f1f58",
+          "snapshot_sha256": "80c121b7a0251754f697b9778e31c51972de3838b3f69598fcba56cc440f1f58",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "86006e11ca196be8932cb730632de90f1dbfcf9083da04cf2a249476247652cf",
+          "snapshot_sha256": "86006e11ca196be8932cb730632de90f1dbfcf9083da04cf2a249476247652cf",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "OBSERVATION_PLAN",
+        "fresh_plural_route": "APPEAL",
+        "fresh_wa_route": "REOBSERVE",
+        "kind": "reobserve",
+        "learning_kind": "reobservation",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "3d022259139d76eb125a17c96eb08855b059ca1e203885f7a4bc535011779539",
+        "mission_raw_snapshot_sha256": "1eb4da2ef4b56769d162a0ba7654fce6cda02c0e20880cd650d47bd46cdd282f",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "CONFLICTED",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "INDETERMINATE"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "conflicted-reobserve",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "REOBSERVE",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": "HOLD",
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "snapshot_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "snapshot_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "snapshot_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": true,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "snapshot_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "RUNTIME_CHECK_PASSED",
+      "fixture": {
+        "compiled_plan_present": false,
+        "fresh_decision_route": "SELECT_CANDIDATE",
+        "fresh_plan_route": "HOLD",
+        "fresh_plural_route": "HOLD",
+        "fresh_wa_route": "HOLD",
+        "kind": "hold",
+        "learning_kind": "hold",
+        "mission_prefix_retained": true,
+        "mission_raw_ledger_sha256": "0fea6ca11e3c92da0cb99aa28b487c7f951b785e630505a8dfd5cc8579630c29",
+        "mission_raw_snapshot_sha256": "daf01286a4a3746b8ba8c8bf69af6e257d9952fbfdaf3c39831cbfbc62143bbe",
+        "native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "native_v03_compiler_receipt_issued": false,
+        "observation": "CONFLICTED",
+        "old_plan_unchanged": true,
+        "old_replan_unchanged": true,
+        "old_wa_unchanged": true,
+        "original_r7_history_retained": true,
+        "plan_phase_activation_issued": false,
+        "verification": "INDETERMINATE"
+      },
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "conflicted-hold",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "RUNTIME_CHECK_PASSED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED"
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "fresh_stages_missing"
+      ],
+      "name": "missing-fresh-stages",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED"
+      },
+      "errors": [
+        "fresh_stage_order"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "wrong-stage-order",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "44dc3963ac3e501c2ccd939030be9ca1a865e5fac43fc58234114606be24296d",
+          "snapshot_sha256": "44dc3963ac3e501c2ccd939030be9ca1a865e5fac43fc58234114606be24296d",
+          "status": "BLOCKED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "wa:args:arguments_source_image",
+        "wa:genesis:genesis_source_image",
+        "wa:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "fresh_native_deliberation_unresolved"
+      ],
+      "name": "old-wa-reused",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "32cf55e920007929efe1f2bfcd1549c9655ac896db1129b4a80edfde44cf3698",
+          "snapshot_sha256": "32cf55e920007929efe1f2bfcd1549c9655ac896db1129b4a80edfde44cf3698",
+          "status": "BLOCKED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "BLOCKED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "decision:args:arguments_source_image",
+        "decision:genesis:genesis_source_image",
+        "decision:source_step_1:event_source_image:1",
+        "plural:genesis:genesis_source_image",
+        "plural:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "fresh_native_deliberation_unresolved"
+      ],
+      "name": "other-decision",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "80c121b7a0251754f697b9778e31c51972de3838b3f69598fcba56cc440f1f58",
+          "snapshot_sha256": "80c121b7a0251754f697b9778e31c51972de3838b3f69598fcba56cc440f1f58",
+          "status": "BLOCKED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "BLOCKED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "plural:args:arguments_source_image",
+        "plural:genesis:genesis_source_image",
+        "plural:source_step_1:event_source_image:1",
+        "wa:genesis:genesis_source_image",
+        "wa:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "fresh_native_deliberation_unresolved"
+      ],
+      "name": "other-plural",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "86006e11ca196be8932cb730632de90f1dbfcf9083da04cf2a249476247652cf",
+          "snapshot_sha256": "86006e11ca196be8932cb730632de90f1dbfcf9083da04cf2a249476247652cf",
+          "status": "BLOCKED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "wa:args:arguments_source_image",
+        "wa:genesis:genesis_source_image",
+        "wa:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "fresh_native_deliberation_unresolved"
+      ],
+      "name": "other-wa",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 5,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [
+            "commits_incomplete",
+            "replay_incomplete"
+          ],
+          "reconstructed_sha256": "ed2acc351c19fecb923922308b6ca88b23c2cfa915b5e23b1a23e84534a07353",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "NO_DATA",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "wa:commits_incomplete",
+        "wa:replay_incomplete",
+        "fresh_native_deliberation_unresolved"
+      ],
+      "name": "missing-wa-commit",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": null,
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "wa_activation:new_wa_receipt_missing",
+        "bridge:new_wa_receipt_required"
+      ],
+      "name": "missing-new-wa-receipt",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "wa_activation:new_wa_receipt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "bridge:new_wa_receipt_required"
+      ],
+      "name": "old-wa-receipt",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "wa_activation:new_wa_receipt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "bridge:new_wa_receipt_required"
+      ],
+      "name": "other-wa-receipt",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "bridge:bridge_missing"
+      ],
+      "name": "missing-bridge",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "bridge:bridge_exact_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "other-bridge",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "bridge:bridge_exact_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "old-wa-authority-promotion",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "bridge:bridge_exact_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "candidate-map-substitution",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "bridge:bridge_exact_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "bridge-debt-erasure",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "new_plan_trace_missing"
+      ],
+      "name": "missing-new-plan",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "323eefa416910001bd0c348a027dc62c6609ce4216ba419a0ed032b6e9133d00",
+          "snapshot_sha256": "323eefa416910001bd0c348a027dc62c6609ce4216ba419a0ed032b6e9133d00",
+          "status": "BLOCKED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "plan:args:arguments_source_image",
+        "plan:genesis:genesis_source_image",
+        "plan:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "proposal:new_plan_replay_required"
+      ],
+      "name": "old-plan-reused",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [
+            "args:arguments_source_image",
+            "genesis:genesis_source_image",
+            "source_step_1:event_source_image:1"
+          ],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "992b25e34e6d53eb98c743aba082c57a28fe1a27f0701f2e28cfba2704dd1502",
+          "snapshot_sha256": "992b25e34e6d53eb98c743aba082c57a28fe1a27f0701f2e28cfba2704dd1502",
+          "status": "BLOCKED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "plan:args:arguments_source_image",
+        "plan:genesis:genesis_source_image",
+        "plan:source_step_1:event_source_image:1"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "proposal:new_plan_replay_required"
+      ],
+      "name": "other-plan",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [
+            "commits_incomplete",
+            "replay_incomplete"
+          ],
+          "reconstructed_sha256": "8be3ba499788294e935e8bb36fca73b14f1d101ea1c501e739ecb9e085f3da26",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "NO_DATA",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "plan:commits_incomplete",
+        "plan:replay_incomplete",
+        "proposal:new_plan_replay_required"
+      ],
+      "name": "missing-plan-commit",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "proposal:proposal_missing"
+      ],
+      "name": "missing-proposal",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "proposal:proposal_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "repair-debt-erasure",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "snapshot_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "snapshot_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "snapshot_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "snapshot_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "proposal:proposal_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "hold-debt-erasure",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "proposal:proposal_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "proposal-authority-escalation",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "snapshot_sha256": "d6a95bf8860862fc498a1f8063f88682dc535dcaac85362d96bd1c189cd8c3a3",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "snapshot_sha256": "d53fa6a942f48aa46e5f5eca40166b4ac12d6a5d54b2952e1224436a340cf748",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "snapshot_sha256": "cd70bbd1b3222fb45a3bfaccf8a91ba858317f6b29ba5b35a653ef389050ff73",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "snapshot_sha256": "3acd4fcbe6b3e811efbb5e96ffaf8ff569065ca08754c264eb9fe9b5513ad00f",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "proposal:proposal_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "counterfeit-canonical-compiler",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "route": "REPAIR",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "compiled_route": null,
+        "decision": {
+          "checked_steps": 9,
+          "errors": [],
+          "expected_steps": 9,
+          "missing": [],
+          "reconstructed_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "snapshot_sha256": "8f6bf7527b70b8e8f2261bc7f3670a79a099379103dcd9a3e8a94f88acffb0c9",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "decision"
+        },
+        "native_new_wa_substitution_obstruction": "current_plan_source_wa_state_digest_mismatch",
+        "plan": {
+          "checked_steps": 7,
+          "errors": [],
+          "expected_steps": 7,
+          "missing": [],
+          "reconstructed_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "snapshot_sha256": "8b074cb84d4f4c974b7a4aa1914740bbddf05a1d8855393bf9cb860fa495ae44",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plan"
+        },
+        "plural": {
+          "checked_steps": 8,
+          "errors": [],
+          "expected_steps": 8,
+          "missing": [],
+          "reconstructed_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "snapshot_sha256": "cda6a809ae75abb3ee18bf0d908d7d7288feb572d937d26e13ec181782e09bdf",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "plural"
+        },
+        "proposal_checked": false,
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED",
+        "wa": {
+          "checked_steps": 6,
+          "errors": [],
+          "expected_steps": 6,
+          "missing": [],
+          "reconstructed_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "snapshot_sha256": "7317520c9242e34d23e383c91fc47e603d03db247741faebe162be842dfd9762",
+          "status": "RUNTIME_CHECK_PASSED",
+          "stem": "wa"
+        }
+      },
+      "errors": [
+        "proposal:proposal_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "hold-activation-escalation",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "route": "HOLD",
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "r8_native_obstruction": null,
+        "r8_prefix_status": "NO_DATA"
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "r8_prefix:phase_receipt:phase_receipt_missing",
+        "r8_prefix:activation:activation_inputs_missing",
+        "r8_prefix:materialization:materialization_activation_missing",
+        "r8_prefix:legacy:legacy_inputs_missing",
+        "r8_prefix:compiler_inputs_missing",
+        "r8_prefix:carry:carry_inputs_missing",
+        "exact_obstructed_r8_prefix_required"
+      ],
+      "name": "previous-prefix-missing-compiler-receipt",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [],
+      "route": null,
+      "status": "NO_DATA"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "r8_native_obstruction": "legacy_compiler_route_projection_mismatch",
+        "r8_prefix_status": "BLOCKED"
+      },
+      "errors": [
+        "r8_prefix:carry:carry_exact_debt_image"
+      ],
+      "execution_permission": false,
+      "expected": "BLOCKED",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [],
+      "name": "previous-prefix-conflict",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [],
+      "route": null,
+      "status": "BLOCKED"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "details": {
+        "r8_native_obstruction": null,
+        "r8_prefix_status": "RUNTIME_CHECK_PASSED"
+      },
+      "errors": [],
+      "execution_permission": false,
+      "expected": "NO_DATA",
+      "fixture": null,
+      "host_reinvoked": false,
+      "missing": [
+        "exact_obstructed_r8_prefix_required"
+      ],
+      "name": "already-compiled-prefix",
+      "obligations": [
+        "synthetic_decision_assessments_and_appeal",
+        "research_bridge_not_canonical_compiler",
+        "no_production_R2_admission",
+        "no_Lean_refinement"
+      ],
+      "ok": true,
+      "open_debts": [],
+      "route": null,
+      "status": "NO_DATA"
+    }
+  ],
+  "artifact": {
+    "id": 15937296255,
+    "name": "minimal-core-r9-evidence",
+    "digest_reported_by_github": "sha256:d961a66e444250b53ce11df10318686957ff3a43d82c73af4d1ef979a571e130",
+    "size_in_bytes": 5747,
+    "expires_at": "2027-03-05T14:30:10Z",
+    "bytes_independently_downloaded_and_hashed": false
+  },
+  "warnings": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Fresh synthetic DecisionOS/Plural/Wa and PlanOS proposals bound to the R8 committed basis; not a new canonical DecisionOS receipt inserted before native replan deliberate",
+    "Synthetic scores, appeal and HOLD threshold; nonempty prior veto/appeal history transport unimplemented",
+    "Old v0.3 compiler obstructions preserved; separate research-only bridge, no v0.3 compiler receipt, plan activation, real host effect or execution authority",
+    "Historical R7/R8 mission receipt conventions remain noncanonical",
+    "GRAVE is scoped to active R9 regression selection; no deletion or main/production retirement; active-import checks at runner start/end, not a global interpreter sandbox",
+    "No production R2 admission, trusted issuer, independent runner certification, Lean proof/refinement",
+    "Artifact bytes not independently hashed"
+  ]
+}
