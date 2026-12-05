@@ -1,0 +1,1 @@
+{"status": "NO_DATA", "reason": "pinned_source_or_fixture_unavailable", "detail": "Command '['git', '--no-replace-objects', '-C', '/tmp/kuuos_r5', 'rev-parse', '20bff292bf132a629ebcb754409552e14dbb9aa6^{commit}']' returned non-zero exit status 128."}

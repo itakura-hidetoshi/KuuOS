@@ -1,0 +1,31 @@
+test_all_three (test_store_replay.StoreTests.test_all_three) ... ok
+test_boolean_commit_index (test_store_replay.StoreTests.test_boolean_commit_index) ... ok
+test_determinism (test_store_replay.StoreTests.test_determinism) ... ok
+test_digest_corruption (test_store_replay.StoreTests.test_digest_corruption) ... ok
+test_extra_commit (test_store_replay.StoreTests.test_extra_commit) ... ok
+test_history_prefix_disagrees (test_store_replay.StoreTests.test_history_prefix_disagrees) ... ok
+test_hold_preserves_source_correction (test_store_replay.StoreTests.test_hold_preserves_source_correction) ... ok
+test_hold_preserves_source_reobservation (test_store_replay.StoreTests.test_hold_preserves_source_reobservation) ... ok
+test_invalid_snapshot_even_with_missing_ledger (test_store_replay.StoreTests.test_invalid_snapshot_even_with_missing_ledger) ... ok
+test_known_suffix_error_after_gap (test_store_replay.StoreTests.test_known_suffix_error_after_gap) ... ok
+test_missing_event_payload (test_store_replay.StoreTests.test_missing_event_payload) ... ok
+test_missing_ledger (test_store_replay.StoreTests.test_missing_ledger) ... ok
+test_missing_middle (test_store_replay.StoreTests.test_missing_middle) ... ok
+test_missing_original_bridge (test_store_replay.StoreTests.test_missing_original_bridge) ... ok
+test_missing_snapshot (test_store_replay.StoreTests.test_missing_snapshot) ... ok
+test_missing_suffix (test_store_replay.StoreTests.test_missing_suffix) ... ok
+test_mutating_backend (test_store_replay.StoreTests.test_mutating_backend) ... ok
+test_no_effectful_edge (test_store_replay.StoreTests.test_no_effectful_edge) ... ok
+test_noncanonical_json (test_store_replay.StoreTests.test_noncanonical_json) ... ok
+test_partial_debts_not_closed (test_store_replay.StoreTests.test_partial_debts_not_closed) ... ok
+test_reordered_commits (test_store_replay.StoreTests.test_reordered_commits) ... ok
+test_resealed_bad_result (test_store_replay.StoreTests.test_resealed_bad_result) ... ok
+test_resealed_event_extra_field (test_store_replay.StoreTests.test_resealed_event_extra_field) ... ok
+test_resealed_snapshot (test_store_replay.StoreTests.test_resealed_snapshot) ... ok
+test_resealed_wrong_commit_index (test_store_replay.StoreTests.test_resealed_wrong_commit_index) ... ok
+test_source_substitution (test_store_replay.StoreTests.test_source_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.078s
+
+OK
