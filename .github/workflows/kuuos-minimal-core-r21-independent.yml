@@ -1,0 +1,168 @@
+name: KuuOS Minimal Core R21 independent second lifecycle verification
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - '.github/workflows/kuuos-minimal-core-r21-independent.yml'
+permissions:
+  contents: read
+jobs:
+  independent-second-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Bind independent job to certified source and prior evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 'eae66e17b2ddfc0ec106624ba1182b9be83be428'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD)" = "$(printf 'A\t.github/workflows/kuuos-minimal-core-r21-independent.yml')"
+          mkdir -p "$RUNNER_TEMP/r21-evidence"
+          git show HEAD:research/minimal_core/evidence/r21/r1-ci-47575662483-job-145848269406.json > "$RUNNER_TEMP/r21-prior.json"
+          test "$(git hash-object "$RUNNER_TEMP/r21-prior.json")" = 'de6bd53368934895536bfb5fe69e04c44dae9a48'
+          git checkout --detach aa5da230e679d678c1b1940cebd59722405da2fa
+          test "$(git rev-parse HEAD^{tree})" = 'a3277758e4152446b1b97c4a2fc464859ec3d303'
+          test -z "$(git status --porcelain)"
+          printf 'workflow_head=%s\ntested_head=%s\nprior_run=47575662483\nprior_job=145848269406\nrunner_name=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" "$RUNNER_NAME" | tee "$RUNNER_TEMP/r21-evidence/independent-input.txt"
+      - name: Fixed source and additive scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'aa5da230e679d678c1b1940cebd59722405da2fa'
+          test "$(git rev-parse 'b71680bfe732a184c2e64f6217788871ec825e1c^{tree}')" = '5b133c2bdb0ed61fb1800d489f2dfd649152b2e2'
+          test "$(git rev-parse 'de2e0ef02e6796385525a1022ae70e06e6f84419^{tree}')" = 'f85c4e0ebe1e9d6aedcf3816c1adaf7d53e65277'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor b71680bfe732a184c2e64f6217788871ec825e1c HEAD
+          test "$(git hash-object research/minimal_core/evidence/r18/r2-ci-47545807819-job-145754039391.json)" = '05d35a9da8730048e48deb14a19aaa8009702615'
+          test "$(git hash-object research/minimal_core/evidence/r18/independent-ci-47546533349-job-145756286042.json)" = '27116c2c7626612919d37250f9f782e966533d2d'
+          test "$(git hash-object research/minimal_core/evidence/r20/r1-ci-47548361266-job-145762066883.json)" = 'c4e444b3c8b1069e946bf8a2ba9ef2e1e0f5661d'
+          test "$(git hash-object research/minimal_core/evidence/r20/independent-ci-47549142809-job-145764568192.json)" = '6d5565743f8814a7b3d970ceeae98b79d498004e'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','b71680bfe732a184c2e64f6217788871ec825e1c','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r21/','research/minimal_core/evidence/r21/')) or path=='.github/workflows/kuuos-minimal-core-r21-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r21-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r21-evidence/identity.txt"
+          sha256sum research/minimal_core/r21/*.py | tee "$RUNNER_TEMP/r21-evidence/source-sha256.txt"
+      - name: Reproduce certified R20 and reconnect historical inspectors
+        id: stage
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r21/stage.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r21-evidence" 2>&1 | tee "$RUNNER_TEMP/r21-evidence/stage.log"
+      - name: Replay ancestor archives and execute second scoped lifecycle
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r21/run_cycle.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r21-evidence" --ancestor independent 2>&1 | tee "$RUNNER_TEMP/r21-evidence/run.log"
+      - name: Reconcile second lifecycle and retained source boundaries
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r21-evidence'
+          read=lambda p:json.loads((root/p).read_bytes())
+          sha=lambda p:hashlib.sha256((root/p).read_bytes()).hexdigest()
+          b,s,m,stage=map(read,['basis.json','summary.json','memorial.json','stage.json'])
+          rows=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          checks={}
+          checks['all_cases']=len(rows)==20 and len({x['name'] for x in rows})==20 and all(x['ok'] for x in rows)
+          checks['second_grave']=s['status']=='RUNTIME_CHECK_PASSED' and s['final_phase']=='GRAVE' and s['new_scoped_retired_paths']==2 and s['recovered_components']==7
+          checks['ancestor_branches']=s['ancestor_branches']==2 and s['selected_ancestor']=='independent' and m['ancestor_history_branches']==b['ancestor_history_branches'] and b['ancestor_history_branches']['initial']['terminal_tip']!=b['ancestor_history_branches']['independent']['terminal_tip']
+          checks['ancestor_exact_artifacts']=all(sha('ancestor-'+k+'-journal.jsonl')==v['journal_sha256'] and sha('ancestor-'+k+'-memorial.json')==v['memorial_sha256'] for k,v in b['ancestor_history_branches'].items())
+          checks['selected_memorial']=m['ancestor_memorial']==read('ancestor-independent-memorial.json')==b['ancestor_memorial'] and len(m['ancestor_memorial']['retired'])==4
+          checks['post_close_image']=s['post_close_cases']==59 and all(sha('post-close-'+k+'.jsonl')==v['sha256'] for k,v in b['diagnostic_image'].items()) and sum(v['cases'] for v in b['diagnostic_image'].values())==59
+          checks['no_old_ingress']=s['dependency_boundary']=={'old_module_imports':0,'old_search_paths':0,'forbidden_import_attempts':0}
+          checks['memorial']=m['retired']==b['old_targets'] and m['recovered']==b['components'] and m['read_only'] and m['non_resurrection'] and not m['old_authority_transferred'] and [x['stable'] for x in m['observations']]==[False,True]
+          checks['source_image']=len(stage['core_sources'])==19 and len(stage['adapter_sources'])==5 and all(hashlib.sha256((pathlib.Path('research/minimal_core/r20_shadow')/x['path']).read_bytes()).hexdigest()==x['sha256'] for x in stage['core_sources']+stage['adapter_sources'])
+          checks['tracked_sources']=not subprocess.check_output(['git','status','--porcelain','--untracked-files=no']).strip()
+          checks['non_authority']=s['canonical_grave_paths_added']==0 and not s['production_retirement'] and not s['production_authority'] and not s['repository_deletion'] and s['formal_refinement']=='NO_DATA'
+          report=dict(version='r21_reconciliation_v1',status='PASS' if all(checks.values()) else 'HOLD',checks=checks,case_count=len(rows),post_close_cases=s['post_close_cases'],scoped_only=True)
+          (root/'reconciliation.json').write_text(json.dumps(report,sort_keys=True)+'\n')
+          print(json.dumps(report,sort_keys=True),flush=True)
+          assert all(checks.values()),checks
+          PY
+      - name: Independent exact reproduction and authenticated archive replay
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" RUNNER_TEMP="$RUNNER_TEMP" RUNNER_NAME="$RUNNER_NAME" GITHUB_SHA="$GITHUB_SHA" GITHUB_RUN_ID="$GITHUB_RUN_ID" python3 -I -B - <<'PY'
+          import json,pathlib,sys,hashlib,os,tempfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r21-evidence'
+          repo=pathlib.Path.cwd()
+          prior=json.loads((root.parent/'r21-prior.json').read_bytes())
+          shadow=repo/'research/minimal_core/r20_shadow'
+          sys.path.insert(0,str(shadow))
+          import recovery as r
+          import lifecycle_r2 as old
+          import lifecycle_r21 as new
+          read=lambda n:json.loads((root/n).read_bytes())
+          h=lambda raw:hashlib.sha256(raw).hexdigest()
+          summary=read('summary.json');basis=read('basis.json')
+          stage=read('stage.json');memorial=read('memorial.json')
+          cases=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          checks={}
+          checks['prior_identity']=prior['tested_head']=='aa5da230e679d678c1b1940cebd59722405da2fa' and prior['tested_tree']=='a3277758e4152446b1b97c4a2fc464859ec3d303' and prior['status']=='SANDBOX_SUCCESS_SCOPED_FIXTURE_ONLY'
+          fixed=[x for x in sorted(prior['artifact']['member_sha256']) if x!='identity.txt']
+          checks['fixed_artifact_members']=len(fixed)==22 and all(h((root/n).read_bytes())==prior['artifact']['member_sha256'][n] for n in fixed)
+          checks['all_case_images']=len(cases)==20 and cases==prior['cases'] and all(x['ok'] for x in cases)
+          checks['summary_image']=summary==prior['summary']
+          checks['stage_image']=stage==prior['stage'] and len(stage['core_sources'])==19 and len(stage['adapter_sources'])==5
+          checks['generated_source_bytes']=all(h((shadow/x['path']).read_bytes())==x['sha256'] for x in stage['core_sources']+stage['adapter_sources'])
+          checks['reconciliation_image']=read('reconciliation.json')==prior['reconciliation']
+          checks['post_close_59']=sum(v['cases'] for v in basis['diagnostic_image'].values())==59 and all(h((root/('post-close-'+k+'.jsonl')).read_bytes())==v['sha256'] for k,v in basis['diagnostic_image'].items())
+          detail={}
+          def restore(dbpath,mod,prefix,b,keyprefix,tip,want):
+              rows=[json.loads(x) for x in (root/(prefix+'journal.jsonl')).read_bytes().splitlines()]
+              keys={k:bytes.fromhex(h((keyprefix+k).encode())) for k in mod.KEY_ROLES}
+              ledger=mod.Ledger(dbpath,b,keys,lambda:rows[-1]['accepted_at'],expected_basis=r.h(r.seal(b)))
+              with ledger.tx() as c:
+                  for x in rows:
+                      c.execute('INSERT INTO journal VALUES(?,?,?,?,?,?)',(x['seq'],x['ref'],r.seal(x['body']),x['tag'],x['accepted_at'],x['acceptance_tag']))
+              state=ledger.view(expected_tip=tip)['state']
+              assert len(rows)==want and state['phase']=='GRAVE' and ledger.memorial()==read(prefix+'memorial.json')
+              assert not state['leases'] and state['successor_selected']
+              return dict(rows=len(rows),terminal_tip=tip)
+          with tempfile.TemporaryDirectory(prefix='r21-independent-archive-') as tmp:
+              tmp=pathlib.Path(tmp)
+              detail['r21']=restore(tmp/'r21.sqlite',new,'',basis,'r21 fixture ',summary['terminal_tip'],16)
+              for label,ref in basis['ancestor_history_branches'].items():
+                  detail[label]=restore(tmp/(label+'.sqlite'),old,'ancestor-'+label+'-',read('ancestor-basis.json'),'r18 fixture ',ref['terminal_tip'],14)
+          checks['authenticated_replay']=sum(x['rows'] for x in detail.values())==44 and detail['initial']['terminal_tip']!=detail['independent']['terminal_tip']
+          checks['ancestor_retention']=memorial['ancestor_memorial']==read('ancestor-independent-memorial.json') and memorial['ancestor_history_branches']==basis['ancestor_history_branches'] and len(memorial['ancestor_memorial']['retired'])==4 and len(memorial['retired'])==2
+          checks['no_authority']=not summary['production_authority'] and not summary['production_retirement'] and summary['canonical_grave_paths_added']==0 and memorial['non_resurrection'] and not memorial['old_authority_transferred']
+          checks['import_boundary']=r.assert_detached()==summary['dependency_boundary']
+          report=dict(version='r21_independent_reconciliation_v1',status='PASS' if all(checks.values()) else 'HOLD',
+              tested_head=prior['tested_head'],tested_tree=prior['tested_tree'],workflow_head=os.environ['GITHUB_SHA'],
+              run_id=os.environ['GITHUB_RUN_ID'],runner_name=os.environ['RUNNER_NAME'],prior_run=47575662483,prior_job=145848269406,
+              checks=checks,exact_member_count=len(fixed),cases=20,post_close_cases=59,archive_replay=detail,
+              artifact_members={p.name:h(p.read_bytes()) for p in sorted(root.iterdir()) if p.is_file()},
+              scope='independent second-generation scoped research selector; no canonical retirement or production authority')
+          raw=json.dumps(report,sort_keys=True)+'\n'
+          (root/'independent-reconciliation.json').write_text(raw)
+          print(raw,end='',flush=True)
+          assert all(checks.values()),checks
+          PY
+      - name: Research boundary
+        if: always()
+        run: echo 'Second scoped lifecycle only; no production or canonical retirement, live migration, repository deletion, external authority, or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r21-independent-evidence
+          path: ${{ runner.temp }}/r21-evidence/
+          if-no-files-found: error
