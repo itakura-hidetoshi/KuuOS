@@ -1,0 +1,69 @@
+name: KuuOS Minimal Core R13 native anchor sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r13/**'
+      - '.github/workflows/kuuos-minimal-core-r13-research.yml'
+permissions:
+  contents: read
+jobs:
+  original-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed parent and source identities
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'e26b73d9f7768483d14becfa9a7e1cd1fd447ab3^{tree}')" = '1501081cc5d57569fae88c260f68ae747869067e'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor e26b73d9f7768483d14becfa9a7e1cd1fd447ab3 HEAD
+          test "$(git hash-object research/minimal_core/r11_scope/durable_core_successor.py)" = '8ad39c92156e9f35a06695b127007e1ccaff8065'
+          test "$(git hash-object research/minimal_core/r11_scope/test_legacy_compat.py)" = '13dad46cc105f6a9e7700f23af849db4b7ef43a8'
+          test "$(git hash-object research/minimal_core/r11_scope/test_successor.py)" = '401b37d5a1297c1f343cfae7f1187a774159e081'
+          test "$(git hash-object research/minimal_core/evidence/r12/r1-ci-47536878256-job-145726174504.json)" = '0473049378930f0ce3698dda7e3048b3d92f0b35'
+          test "$(git hash-object research/minimal_core/evidence/r11/r1-ci-47535118673-job-145720704414.json)" = 'fa0acdcd82626836345b61e271d825a0a63a1fc3'
+          python3 - <<'PY'
+          import pathlib,subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','e26b73d9f7768483d14becfa9a7e1cd1fd447ab3','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r13/','research/minimal_core/evidence/r13/')) or path=='.github/workflows/kuuos-minimal-core-r13-research.yml'),row
+          root=pathlib.Path('research/minimal_core')
+          for a,b in [('test_legacy_compat.py','test_legacy_compat.py'),('test_successor.py','test_successor_compat.py')]:
+              expected=(root/'r11_scope'/a).read_text().replace('from durable_core_successor import *','from durable_core_native import *')
+              assert (root/'r13'/b).read_text()==expected
+          PY
+          mkdir -p "$RUNNER_TEMP/r13-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r13-evidence/identity.txt"
+          sha256sum research/minimal_core/r13/*.py | tee "$RUNNER_TEMP/r13-evidence/source-sha256.txt"
+      - name: Preserve GRAVE profile
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r9/grave_registry.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r13-evidence/lifecycle.json"
+      - name: Offline abstract path compatibility and native original-runtime cases
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          (cd research/minimal_core/r13 && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r13-evidence/compatibility.log" || rc=1
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r13/run_native_anchor.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r13-evidence/cases.jsonl" || rc=1
+          exit "$rc"
+      - name: Research boundary
+        if: always()
+        run: echo 'Synthetic native anchor only. No production trust, existing abstract history equivalence, third native cycle, R13 database migration, live cutover, dispatch, retirement or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r13-evidence
+          path: ${{ runner.temp }}/r13-evidence/
+          if-no-files-found: error
