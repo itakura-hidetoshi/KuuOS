@@ -1,0 +1,9 @@
+# Minimal Core R11 R1 — native dissent, activation and authenticated consumption
+
+Research candidate. Exact R10 parent and fixed original runtime. R10 and R9 source/evidence remain intact.
+
+- Two independently replayed native deliberation generations sharing one unconsumed Learn prefix. Preserve full prior veto/appeal/negative utility records and prior evidence digests. Revalidate claims only at the exact same candidate and constraint identity; changed target remains NO_DATA with original record, not an automatic veto or erasure. Different operational Mission Cycle transport is not yet established.
+- Reconstruct the existing native Replan/Wa/Plan receipt and Mission Cycle event bindings; call the original PlanOS plan-phase activation constructor for eligible non-effectful plans. HOLD remains unactivated. The mission plan event carries the committed replan basis, not the compiled plan digest; no claim of full canonical compiler or mission receipt semantics.
+- Local fixture issuer signs only after full replay and source reconstruction. Distinct role keys and a trusted clock are assumptions of the offline harness. Protected SQLite transaction, stable mission/lineage/cycle slot plus unique receipt/basis/compiler/activation indices, append-only attempts, exact replay. No distributed exactly-once or privileged rollback guarantee.
+- Use the unchanged R2 DurableCore and role-HMAC receipts for representable native cases only. Exact integer percentage domain (no rounding), original selected identity and source field. Five receipts through Plan in an administrator-provisioned isolated scope; no host dispatch. Existing same-mission cycle replacement refusal retained. Carry debt metadata and counterevidence, not an assertion that R2 has implemented cross-cycle debt state. No cross-database atomicity or production trust boundary.
+- R9 remains active until successor case coverage AND removal of runtime dependencies are certified; no destructive deletion.

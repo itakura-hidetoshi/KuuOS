@@ -1,0 +1,73 @@
+name: KuuOS Minimal Core R11 research sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r11/**'
+      - '.github/workflows/kuuos-minimal-core-r11-research.yml'
+permissions:
+  contents: read
+jobs:
+  original-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed parent and prior evidence
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'e520f02afebe7cc5ea068709c8262a45b31bc81a^{tree}')" = 'e689bac2e8911a39dc59ff0a40cfc31ca5340a27'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor e520f02afebe7cc5ea068709c8262a45b31bc81a HEAD
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','e520f02afebe7cc5ea068709c8262a45b31bc81a','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r11/','research/minimal_core/evidence/r11/')) or path=='.github/workflows/kuuos-minimal-core-r11-research.yml'),row
+          PY
+          test "$(git hash-object research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json)" = 'd5b6c0c030c36fb5cfcc41babb7b1c58dda2ff49'
+          test "$(git hash-object research/minimal_core/evidence/r10/r1-ci-47533186193-job-145714729549.json)" = '94f9624c0a4b819ac84033fb039c10b3b15fd4e2'
+          test "$(git hash-object research/minimal_core/r10/generation.py)" = 'c7e618712dc1c924e1499277ccb99bb4739c9b4d'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          echo "head=$GITHUB_SHA tree=$(git rev-parse HEAD^{tree})"
+          sha256sum research/minimal_core/r11/*.py
+      - name: GRAVE and certified historical evidence
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r11-evidence"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r9/grave_registry.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r11-evidence/lifecycle.json"
+      - name: Offline pure boundary tests
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/minimal_core/r11
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v
+      - name: Native dissent transport, authenticated activation and local R2 admission
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r11-evidence"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r11/run_r11.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r11-evidence/cases.jsonl"
+      - name: Certification boundary
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/r11-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r11-evidence/identity.txt"
+          echo 'Synthetic native runtime, protected local SQLite consumption and fixture-role R2 admission only. No production issuer, cross-database atomicity, operational cycle transfer, canonical full mission/compiler semantics, new GRAVE retirement or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r11-evidence
+          path: ${{ runner.temp }}/r11-evidence/
+          if-no-files-found: error
