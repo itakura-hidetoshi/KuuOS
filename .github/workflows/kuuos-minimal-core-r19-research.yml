@@ -1,0 +1,76 @@
+name: KuuOS Minimal Core R19 native self-organization sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r19/**'
+      - '.github/workflows/kuuos-minimal-core-r19-research.yml'
+permissions:
+  contents: read
+jobs:
+  native-supervisor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 96
+          persist-credentials: false
+      - name: Fixed source and append-only scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '5dd384f716c89566eb905113ba195886c0291327^{tree}')" = 'c09013853b62f4050848e07bf1da1bae6dfe9259'
+          git merge-base --is-ancestor 5dd384f716c89566eb905113ba195886c0291327 HEAD
+          test "$(git hash-object research/minimal_core/evidence/r18/r2-ci-47545807819-job-145754039391.json)" = '05d35a9da8730048e48deb14a19aaa8009702615'
+          test "$(git hash-object research/minimal_core/evidence/r18/independent-ci-47546533349-job-145756286042.json)" = '27116c2c7626612919d37250f9f782e966533d2d'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','5dd384f716c89566eb905113ba195886c0291327','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r19/','research/minimal_core/evidence/r19/')) or path=='.github/workflows/kuuos-minimal-core-r19-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r19-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r19-evidence/identity.txt"
+          sha256sum research/minimal_core/r19/*.py | tee "$RUNNER_TEMP/r19-evidence/source-sha256.txt"
+      - name: Offline native v0.78 and historical lifecycle candidate bridge
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r19/run_self_organization.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r19-evidence" 2>&1 | tee "$RUNNER_TEMP/r19-evidence/run.log"
+      - name: Evidence consistency
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,os
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r19-evidence'
+          a=json.loads((root/'anchor.json').read_bytes())
+          s=json.loads((root/'summary.json').read_bytes())
+          rows=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          packets=json.loads((root/'packets.json').read_bytes())
+          assert len(rows)==18 and len({x['name'] for x in rows})==18 and all(x['ok'] for x in rows)
+          assert s['status']=='RUNTIME_CHECK_PASSED' and s['cases']==18 and s['successive_review_generations']==2
+          assert s['measured_shared_declarations']==len(a['shared_declarations'])>0 and s['history_branches']==2
+          assert a['history_branches']['initial']['terminal_tip']!=a['history_branches']['independent']['terminal_tip']
+          assert s['actual_retirements']==0 and not s['production_authority'] and s['formal_refinement']=='NO_DATA'
+          for p in packets.values():
+              assert p['old_grave_scope_unchanged'] and not p['production_authority'] and not p['execution_permission']
+              if p['seed'] is not None:
+                  assert not p['seed']['authority_granted'] and not p['seed']['execution_permission'] and not p['seed']['retired_ingress_reopened']
+          print('R19 candidate-only reconciliation: PASS')
+          PY
+      - name: Research boundary
+        if: always()
+        run: echo 'Native finite supervisor, synthetic review priorities, candidate seeds only; no canonical or production retirement, new effect or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r19-evidence
+          path: ${{ runner.temp }}/r19-evidence/
+          if-no-files-found: error
