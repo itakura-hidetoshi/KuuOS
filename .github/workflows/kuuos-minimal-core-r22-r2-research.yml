@@ -1,0 +1,98 @@
+name: KuuOS Minimal Core R22 R2 common lifecycle sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r22_r2/**'
+      - '.github/workflows/kuuos-minimal-core-r22-r2-research.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  common-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Fixed inputs and append-only scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'a7e7365739455e95b0b51ff5d9ff7b19e05be753^{tree}')" = '6c7f3844ed8f1537ef56af517261338202a495b8'
+          test "$(git rev-parse 'aa5da230e679d678c1b1940cebd59722405da2fa^{tree}')" = 'a3277758e4152446b1b97c4a2fc464859ec3d303'
+          git merge-base --is-ancestor 62b06f996e983435529bc552fb1c674d8ec82709 HEAD
+          test "$(git rev-parse '62b06f996e983435529bc552fb1c674d8ec82709^{tree}')" = '455666e9d279ea960d50e44085e620ded15af8eb'
+          test "$(git hash-object research/minimal_core/evidence/r22/r1-failure-47578732423-job-145858023708.json)" = '1fde976fdde408b49cd4d7ccc0108eccdb81625a'
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = '2724d61bf605936d6fed48715a5c9215791dc265'
+          test "$(git hash-object research/minimal_core/r22/run_common.py)" = '35a6230a7609af6a41a752a23166ef67fa2016f9'
+          test "$(git hash-object research/minimal_core/evidence/r21/independent-ci-47577910529-job-145855411775.json)" = 'c2e9f1509c81f4b830ce0b8492982c3d5aff268c'
+          test "$(git hash-object research/minimal_core/r18_r2/lifecycle_r2.py)" = '831493cdcf1340bbadab4d596f66437d70a848d7'
+          test "$(git hash-object research/minimal_core/r18/recovery.py)" = '4cce98401537c66d48d67e5cdcb2bd527a9f1dc3'
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = '2bb836f8c4970adc56c27d18b465452046af6093'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','62b06f996e983435529bc552fb1c674d8ec82709','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r22_r2/','research/minimal_core/evidence/r22/')) or path=='.github/workflows/kuuos-minimal-core-r22-r2-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r22-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r22-evidence/identity.txt"
+          sha256sum research/minimal_core/r22/lifecycle_common.py research/minimal_core/r22_r2/run_common.py | tee "$RUNNER_TEMP/r22-evidence/source-sha256.txt"
+      - name: Retrieve pinned independent historical artifact
+        id: archive
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47577910529
+          name: minimal-core-r21-independent-evidence
+          path: ${{ runner.temp }}/r22-ancestor
+      - name: Offline common-engine replay and two new profile generations
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' && steps.archive.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r22_r2/run_common.py --repo "$GITHUB_WORKSPACE" --archive "$RUNNER_TEMP/r22-ancestor" --out "$RUNNER_TEMP/r22-evidence" 2>&1 | tee "$RUNNER_TEMP/r22-evidence/run.log"
+      - name: Reconcile common engine and retained ancestor lineage
+        if: ${{ !cancelled() && steps.archive.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r22-evidence'
+          read=lambda p:json.loads((root/p).read_bytes())
+          s=read('summary.json');b3=read('basis-g3.json');b4=read('basis-g4.json')
+          m3=read('memorial-g3.json');m4=read('memorial-g4.json')
+          p3=read('profile-g3.json');p4=read('profile-g4.json')
+          rows=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          checks={}
+          checks['all_cases']=len(rows)==17 and len({x['name'] for x in rows})==17 and all(x['ok'] for x in rows)
+          checks['historical_44']=s['historical_archive_rows']==44 and rows[0]['detail']['total_rows']==44
+          checks['two_new_generations']=s['status']=='RUNTIME_CHECK_PASSED' and s['new_generations']==2 and set(s['final_tips'])=={'g3','g4'}
+          checks['one_engine']=p3['engine_sha256']==p4['engine_sha256']==s['engine_sha256']==hashlib.sha256(pathlib.Path('research/minimal_core/r22/lifecycle_common.py').read_bytes()).hexdigest() and s['new_engine_copies']==1
+          checks['lineage']=m4['ancestor_memorial']==m3 and m3['ancestor_memorial']==b3['ancestor_memorial'] and b4['ancestor_tip']==s['final_tips']['g3'] and len(m3['prior_retired'])==6 and len(m4['prior_retired'])==8
+          checks['profile_not_engine_retired']=m4['retired']==b3['successor_entries'] and m4['retired'][0]['kind']=='research_profile_identity' and m4['retired'][0]['engine_sha256']==p4['engine_sha256']
+          checks['no_authority']=all(not s[k] for k in ('production_authority','production_retirement','repository_deletion')) and s['canonical_grave_paths_added']==0 and s['formal_refinement']=='NO_DATA'
+          checks['journal_images']=all([json.loads(x) for x in (root/('journal-'+k+'.jsonl')).read_bytes().splitlines()][-1]['ref']==v for k,v in s['final_tips'].items())
+          checks['no_historical_import']=rows[-1]['detail']=={'old_lifecycle_imports':0,'original_runtime_imports':0}
+          checks['tracked_sources']=not subprocess.check_output(['git','status','--porcelain','--untracked-files=no']).strip()
+          report=dict(version='r22_reconciliation_v1',status='PASS' if all(checks.values()) else 'HOLD',checks=checks,case_count=len(rows))
+          (root/'reconciliation.json').write_text(json.dumps(report,sort_keys=True)+'\n')
+          print(json.dumps(report,sort_keys=True),flush=True)
+          assert all(checks.values()),checks
+          PY
+      - name: Research boundary
+        if: always()
+        run: echo 'Common research lifecycle only; no canonical retirement, live migration, production authority, source deletion or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r22-r2-evidence
+          path: ${{ runner.temp }}/r22-evidence/
+          if-no-files-found: error

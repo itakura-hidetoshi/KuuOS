@@ -1,0 +1,50 @@
+{
+  "version": "r22_r1_failure_evidence_v1",
+  "status": "FAILED_SETUP_NO_TRANSITION_VERDICT",
+  "tested_head": "62b06f996e983435529bc552fb1c674d8ec82709",
+  "tested_tree": "455666e9d279ea960d50e44085e620ded15af8eb",
+  "run": 47578732423,
+  "job": 145858023708,
+  "log_line_count": 294,
+  "tracebacks": [
+    [
+      "2026-12-05T22:46:18.7075488Z Traceback (most recent call last):",
+      "2026-12-05T22:46:18.7076660Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r22/run_common.py\", line 12, in <module>",
+      "2026-12-05T22:46:18.7078028Z     from lifecycle_common import Ledger,ROLES,KEY_ROLES,tag,seal,h,require,policy_for,profile_for,replay_archive",
+      "2026-12-05T22:46:18.7078760Z ModuleNotFoundError: No module named 'lifecycle_common'",
+      "2026-12-05T22:46:18.7248197Z ##[error]Process completed with exit code 1."
+    ],
+    [
+      "2026-12-05T22:46:18.8318168Z Traceback (most recent call last):",
+      "2026-12-05T22:46:18.8318574Z   File \"<stdin>\", line 4, in <module>",
+      "2026-12-05T22:46:18.8318917Z   File \"<stdin>\", line 3, in <lambda>",
+      "2026-12-05T22:46:18.8319343Z   File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes",
+      "2026-12-05T22:46:18.8411330Z     with self.open(mode='rb') as f:",
+      "2026-12-05T22:46:18.8411674Z          ^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T22:46:18.8412050Z   File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open",
+      "2026-12-05T22:46:18.8414343Z     return io.open(self, mode, buffering, encoding, errors, newline)",
+      "2026-12-05T22:46:18.8415242Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T22:46:18.8415920Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/r22-evidence/summary.json'",
+      "2026-12-05T22:46:18.8541918Z ##[error]Process completed with exit code 1."
+    ]
+  ],
+  "root_cause": "Python isolated mode does not include the script directory; runner inserted r3 but not r22",
+  "historical_artifact_download": "SUCCESS",
+  "tests_executed": 0,
+  "tests_unobserved": 17,
+  "all_lifecycle_claims": "NO_DATA",
+  "downstream_failure": "summary absent because module import stopped execution",
+  "artifact": {
+    "id": 15956494788,
+    "size": 823,
+    "reported_sha256": "decb7da9443d8c59044ccd47e15b4054856bc976a28c80b2237f7a1e0beb97e1",
+    "locally_computed_sha256": "decb7da9443d8c59044ccd47e15b4054856bc976a28c80b2237f7a1e0beb97e1",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "identity.txt": "a8cf19195837072ee09498692eec3be3dea2b6c443e75bab3648d4656ebb084b",
+      "run.log": "f9ed0f96133992949ae4a027784c6e7fccc7ff56fdd2cc4a5823f1bd505142b8",
+      "source-sha256.txt": "6f75e979240b9d1da8dc482df3dcc7c857b8a954b2eeba7f02b8225b0965e3ab"
+    }
+  },
+  "repair": "explicit fixed r22 module directory in isolated runner, preserving -I -B, unchanged engine and all cases"
+}
