@@ -1,0 +1,74 @@
+name: KuuOS Minimal Core R16 detached dependency sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r16/**'
+      - '.github/workflows/kuuos-minimal-core-r16-research.yml'
+permissions:
+  contents: read
+jobs:
+  detached-successor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Bind source and prior independent evidence
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '691366c822281b10d30db881fa9a3aead538c128^{tree}')" = '42b9211b4434c3b77e92c6447920bac1d48a694f'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor 691366c822281b10d30db881fa9a3aead538c128 HEAD
+          test "$(git hash-object research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json)" = 'd5b6c0c030c36fb5cfcc41babb7b1c58dda2ff49'
+          test "$(git hash-object research/minimal_core/evidence/r10/r1-ci-47533186193-job-145714729549.json)" = '94f9624c0a4b819ac84033fb039c10b3b15fd4e2'
+          test "$(git hash-object research/minimal_core/evidence/r15/r1-ci-47540862919-job-145738595279.json)" = '64cefbc496f30001af66c50e741f9bbe3ea38bb5'
+          test "$(git hash-object research/minimal_core/evidence/r15/independent-ci-47541647866-job-145741012248.json)" = '49c1e885f75ff5b4646fbb7dd9fdc4921469a1a5'
+          test "$(git hash-object research/minimal_core/r16/historical_lifecycle.py)" = '6800892b2e033989922f176478c2baef939a89f2'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','691366c822281b10d30db881fa9a3aead538c128','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r16/','research/minimal_core/evidence/r16/')) or path=='.github/workflows/kuuos-minimal-core-r16-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r16-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r16-evidence/identity.txt"
+          sha256sum research/minimal_core/r16/*.py | tee "$RUNNER_TEMP/r16-evidence/source-sha256.txt"
+      - name: Historical GRAVE evidence without R9 runtime import
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r16/historical_lifecycle.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r16-evidence/lifecycle.json"
+      - name: Detached abstract, generation, native and typed regression
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          (cd research/minimal_core/r16 && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r16-evidence/compatibility.log" || rc=1
+          for pair in 'run_generation_compat.py generation-compat.jsonl' 'run_native_compat.py native-compat.jsonl' 'run_typed_mission.py typed-cases.jsonl'; do
+            read -r runner output <<< "$pair"
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I "research/minimal_core/r16/$runner" --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r16-evidence/$output" || rc=1
+          done
+          exit "$rc"
+      - name: Reconcile successor coverage and explicit retirement obstructions
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r16/reconcile.py --repo "$GITHUB_WORKSPACE" --evidence "$RUNNER_TEMP/r16-evidence"
+      - name: Research boundary
+        if: always()
+        run: echo 'Dependency detachment candidate; no retirement, canonical replacement, live migration, new effect or production authorization.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r16-evidence
+          path: ${{ runner.temp }}/r16-evidence/
+          if-no-files-found: error
