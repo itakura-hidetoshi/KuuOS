@@ -1,0 +1,489 @@
+{
+  "version": "r23_independent_memory_bridge_evidence_v1",
+  "status": "INDEPENDENT_CI_SUCCESS_EXACT_ENCODING_AND_FINITE_RESPONSES_ONLY",
+  "workflow_head": "12425022ebe5caba20d9c8ec748641773ac13b33",
+  "workflow_tree": "9964aefc606e8ee9eb090cccc2d0ad4c15fb4c8f",
+  "tested_head": "99ba3274427f6d468785f308c6358e7404cdd418",
+  "tested_tree": "e00bb4943306cef15f93417c90b62c0acb153d21",
+  "prior_evidence_blob": "9ac122a43acbf86a73813ad2d62d50db2b25e8e4",
+  "run": {
+    "id": 47580801634,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T23:08:58Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47580801634"
+  },
+  "job": {
+    "id": 145864556067,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Bind independent job to certified source and evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Fixed evidence, native code and additive scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Retrieve pinned R21 ancestor artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Retrieve pinned R22 first artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Retrieve pinned R22 independent artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Offline history encoding and response comparison",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Reconcile finite response coverage and source boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Retrieve first certified compact image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Independently restore all roots and compare exact response evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      }
+    ]
+  },
+  "runner": {
+    "name": "GitHub Actions 1000445851",
+    "first_runner_name": null,
+    "physical_runner_distinctness": "NO_DATA",
+    "separate_workflow_run_and_job": true
+  },
+  "log_line_count": 443,
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "report": true,
+    "cases": true,
+    "summary": true,
+    "reconciliation": true,
+    "artifact": true,
+    "local_members": true,
+    "fixed_members": true
+  },
+  "report": {
+    "archive_rows_replayed": 184,
+    "artifact_members": {
+      "cases.jsonl": "252f0c02911b05c14ec6c9e9fb97862decd548979048d1a2313fab7ae484de50",
+      "identity.txt": "0660937808cf27cc715993aaa7594307ad4876d3283f27d14dae41953452005d",
+      "independent-input.txt": "1d3a9a03565856f135899a4e07b5053d7099465445d1b25dbb003ce90904b531",
+      "memory-image.json": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+      "provenance-image.json": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e",
+      "reconciliation.json": "fa8f476adfc7e88039f989616457d3ff1902b25affc3a17aa8c42103d90a6821",
+      "response-evidence.json": "d1a44c59d0f9cf74d498e2180ea81d0e5bd4a0bbce355171054268a7fa8cc2d8",
+      "root-inventory.json": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526",
+      "run.log": "a1939e46b5f54190613431b508debfef92d6f5ba934a3768812a2f2e88238aa2",
+      "source-sha256.txt": "269010ad48d5a202b92948c7683541574735fc5428230f5418a6a669a00a5804",
+      "summary.json": "512522690b394b808a0b1de5035c0b3b1f6a49887db274826e61ec0cbebd13c5"
+    },
+    "candidate_responses": 891,
+    "checks": {
+      "all_authentic_histories": true,
+      "all_roots_recovered": true,
+      "cases": true,
+      "explicit_causal_dependencies": true,
+      "external_root_inventory": true,
+      "finite_response_image": true,
+      "first_members": true,
+      "fixed_bytes": true,
+      "non_authority": true,
+      "prior_identity": true,
+      "reconciliation": true,
+      "summary": true
+    },
+    "exact_member_count": 9,
+    "root_reconstructions": 50,
+    "run_id": "47580801634",
+    "runner_name": "GitHub Actions 1000445851",
+    "scope": "independent reversible encoding and finite response preservation; no general linear process tensor theorem or MemoryOS writeback",
+    "status": "PASS",
+    "tested_head": "99ba3274427f6d468785f308c6358e7404cdd418",
+    "tested_tree": "e00bb4943306cef15f93417c90b62c0acb153d21",
+    "version": "r23_independent_reconciliation_v1",
+    "workflow_head": "12425022ebe5caba20d9c8ec748641773ac13b33"
+  },
+  "cases": [
+    {
+      "detail": {
+        "original_bytes": 510799,
+        "packed_bytes": 130608,
+        "roots": 25,
+        "saved_bytes": 380191,
+        "shared_objects": 93
+      },
+      "name": "actual-archive-bytes-recovered-with-smaller-representation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "admission_allowed": false,
+        "archives": 7,
+        "rows": 92,
+        "tips": {
+          "r18-independent": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+          "r18-initial": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c",
+          "r21": "84f389bc7a2d4b18e4e907e60eb2b426983f5ab6e4e5ced55897a7112a6d38ff",
+          "r22-first-g3": "6874d4d84fa6dec4d8da9a7e556d5af03632e25b0932d6afc9f7b5461f90b131",
+          "r22-first-g4": "8e8a36c329ac488938afdca077c121614b7e90ccfafa4b6ea3aa73966230fc69",
+          "r22-independent-g3": "2b3941d31ff7f44d4194eb9b0969422bd2c5b126d29c1b93c0d17a485dafd447",
+          "r22-independent-g4": "598adbdb4dbf6323bafa08b62744e24c937758b0277fd06bd7713527af257c71"
+        }
+      },
+      "name": "seven-authenticated-history-replays",
+      "ok": true
+    },
+    {
+      "detail": {
+        "per_history": {
+          "r18-independent": {
+            "actual_next": 14,
+            "authority_granted": false,
+            "candidate_blocked": 122,
+            "candidate_interventions": 135,
+            "candidate_transition": 13,
+            "prefixes": 15,
+            "response_digest": "ccc59d11766ecda9e4e6825cfd0d3af065a1260ef69da88411907f3d957abf11"
+          },
+          "r18-initial": {
+            "actual_next": 14,
+            "authority_granted": false,
+            "candidate_blocked": 122,
+            "candidate_interventions": 135,
+            "candidate_transition": 13,
+            "prefixes": 15,
+            "response_digest": "b30557ed07347b7b9b4a6876149ff8058a0c34afcc61ce9ed9d905f91f3e3815"
+          },
+          "r21": {
+            "actual_next": 16,
+            "authority_granted": false,
+            "candidate_blocked": 139,
+            "candidate_interventions": 153,
+            "candidate_transition": 14,
+            "prefixes": 17,
+            "response_digest": "e3814899ee61f118447c6cf8e0216b57b329f41746a3889b027cb1b836e7ab13"
+          },
+          "r22-first-g3": {
+            "actual_next": 12,
+            "authority_granted": false,
+            "candidate_blocked": 103,
+            "candidate_interventions": 117,
+            "candidate_transition": 14,
+            "prefixes": 13,
+            "response_digest": "74f20f0db50085601d68fbee6edc6e1c64931cce586739b8770412149c7163bc"
+          },
+          "r22-first-g4": {
+            "actual_next": 12,
+            "authority_granted": false,
+            "candidate_blocked": 103,
+            "candidate_interventions": 117,
+            "candidate_transition": 14,
+            "prefixes": 13,
+            "response_digest": "b9eaae496952589018c1d7e587ea628817d44dc3967bac062bcbbe45a09ffcb2"
+          },
+          "r22-independent-g3": {
+            "actual_next": 12,
+            "authority_granted": false,
+            "candidate_blocked": 103,
+            "candidate_interventions": 117,
+            "candidate_transition": 14,
+            "prefixes": 13,
+            "response_digest": "6376ee37dea23e922e21dd94de4438ce482804905ceba24ec7023615e6ad62a6"
+          },
+          "r22-independent-g4": {
+            "actual_next": 12,
+            "authority_granted": false,
+            "candidate_blocked": 103,
+            "candidate_interventions": 117,
+            "candidate_transition": 14,
+            "prefixes": 13,
+            "response_digest": "3d0837978b102ebfbf0b6e1e5f6cfb3bbe8ef941c33bc24866c699d567c1cae6"
+          }
+        },
+        "total": {
+          "actual_next": 92,
+          "candidate_blocked": 795,
+          "candidate_interventions": 891,
+          "candidate_transition": 96,
+          "prefixes": 99
+        }
+      },
+      "name": "all-prefix-and-finite-future-intervention-responses-preserved",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ancestor_tips": [
+          "6874d4d84fa6dec4d8da9a7e556d5af03632e25b0932d6afc9f7b5461f90b131",
+          "2b3941d31ff7f44d4194eb9b0969422bd2c5b126d29c1b93c0d17a485dafd447"
+        ],
+        "distinct_full_states": true,
+        "independent_corroboration_not_granted": true,
+        "same_coarse_phase_and_operation_word": true,
+        "same_lineage": true,
+        "tips": [
+          "8e8a36c329ac488938afdca077c121614b7e90ccfafa4b6ea3aa73966230fc69",
+          "598adbdb4dbf6323bafa08b62744e24c937758b0277fd06bd7713527af257c71"
+        ]
+      },
+      "name": "same-coarse-state-distinct-history-and-same-lineage",
+      "ok": true
+    },
+    {
+      "detail": {
+        "branch_affected": [
+          "r22-first-g3:12",
+          "r22-first-g4:0",
+          "r22-first-g4:1",
+          "r22-first-g4:10",
+          "r22-first-g4:11",
+          "r22-first-g4:12",
+          "r22-first-g4:2",
+          "r22-first-g4:3",
+          "r22-first-g4:4",
+          "r22-first-g4:5",
+          "r22-first-g4:6",
+          "r22-first-g4:7",
+          "r22-first-g4:8",
+          "r22-first-g4:9"
+        ],
+        "history_deleted": false,
+        "nodes": 99,
+        "scope": "hypothetical explicit dependency overlay, not actual revocation",
+        "shared_affected_count": 53
+      },
+      "name": "revocation-propagation-preserved-without-branch-collapse",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "causal_cycle"
+      },
+      "name": "cycle-is-not-admissible-provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "missing_parent:a"
+      },
+      "name": "missing-dependency-is-not-complete-provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "authority_granted": false,
+        "linear_realization": "NO_DATA",
+        "missing_history_status": "COMPACTION_HELD",
+        "native_status": "COMPACTION_READY",
+        "unsafe_status": "COMPACTION_HELD"
+      },
+      "name": "existing-qi-evaluator-and-compaction-planner-hold-boundaries",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "no actual Qi append-writeback receipts in lifecycle archive",
+        "status": "QI_MEMORYOS_PROCESS_TENSOR_RETRIEVAL_REPLAY_BLOCKED",
+        "writeback_created": false
+      },
+      "name": "no-counterfeit-memoryos-writeback-or-retrieval-ready-receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "trusted_root_mismatch:r22-independent-g4/basis"
+      },
+      "name": "trusted-root-cannot-be-replaced",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "root_missing:r22-independent-g4/basis"
+      },
+      "name": "unavailable-root-remains-no-data",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "object_missing:5a6e5a3ec2c1ebaf2411e73b4197eef371e657fee91c5a27cbeaf9955ca817b3"
+      },
+      "name": "unavailable-shared-object-remains-no-data",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "object_hash_mismatch:5a6e5a3ec2c1ebaf2411e73b4197eef371e657fee91c5a27cbeaf9955ca817b3"
+      },
+      "name": "shared-object-tampering-blocked",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "reference_cycle"
+      },
+      "name": "shared-object-cycle-blocked",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "reconstructed_root_mismatch:r22-independent-g4/basis"
+      },
+      "name": "other-history-cannot-substitute-current-root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "journal_chain"
+      },
+      "name": "reordered-signed-interventions-not-equivalent",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_retirement": false,
+        "actual_revocation": false,
+        "archive_retained": true,
+        "source_overwrite": false
+      },
+      "name": "historical-memory-retained-no-authority-transfer",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "actual_next_responses": 92,
+    "actual_retirement": false,
+    "archive_image_sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+    "candidate_responses": 891,
+    "canonical_memoryos_writeback": false,
+    "cases": 17,
+    "failed_cases": [],
+    "formal_linear_realization": "NO_DATA",
+    "general_process_tensor_equivalence": "NO_DATA",
+    "historical_journal_rows": 92,
+    "histories": 7,
+    "original_archive_deleted": false,
+    "original_bytes": 510799,
+    "packed_bytes": 130608,
+    "prefix_count": 99,
+    "production_authority": false,
+    "response_domain": "all archived prefixes, actual next event, one observed payload per nine operation families at each prefix",
+    "root_count": 25,
+    "shared_objects": 93,
+    "status": "RUNTIME_CHECK_PASSED",
+    "version": "r23_memory_bridge_summary_v1"
+  },
+  "reconciliation": {
+    "checks": {
+      "all_cases": true,
+      "coverage": true,
+      "formal_boundary": true,
+      "image_hash": true,
+      "memory_image": true,
+      "native_planner": true,
+      "no_authority": true,
+      "size": true,
+      "tracked_sources": true
+    },
+    "status": "PASS",
+    "version": "r23_reconciliation_v1"
+  },
+  "artifact": {
+    "id": 15957991959,
+    "size": 39616,
+    "reported_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "locally_computed_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "cases.jsonl": "252f0c02911b05c14ec6c9e9fb97862decd548979048d1a2313fab7ae484de50",
+      "identity.txt": "0660937808cf27cc715993aaa7594307ad4876d3283f27d14dae41953452005d",
+      "independent-input.txt": "1d3a9a03565856f135899a4e07b5053d7099465445d1b25dbb003ce90904b531",
+      "independent-reconciliation.json": "923036fc4bcb832fc1c47be04099b58e1818cef71f1e09de2f7e07126efeaedc",
+      "memory-image.json": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+      "provenance-image.json": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e",
+      "reconciliation.json": "fa8f476adfc7e88039f989616457d3ff1902b25affc3a17aa8c42103d90a6821",
+      "response-evidence.json": "d1a44c59d0f9cf74d498e2180ea81d0e5bd4a0bbce355171054268a7fa8cc2d8",
+      "root-inventory.json": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526",
+      "run.log": "a1939e46b5f54190613431b508debfef92d6f5ba934a3768812a2f2e88238aa2",
+      "source-sha256.txt": "269010ad48d5a202b92948c7683541574735fc5428230f5418a6a669a00a5804",
+      "summary.json": "512522690b394b808a0b1de5035c0b3b1f6a49887db274826e61ec0cbebd13c5"
+    },
+    "local_member_hashes_match_runner_report": true,
+    "prior_fixed_members_byte_equal": 9,
+    "local_scope": "ZIP/member bytes; archive signatures and intervention responses verified by CI"
+  },
+  "warnings": [
+    "2026-12-05T23:08:57.3586437Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Independent job verified; physical runner distinctness NO_DATA.",
+    "Reversible finite canonical JSON/JSONL encoding, not a general linear process-tensor realization or general semantic compression theorem.",
+    "No actual MemoryOS append-writeback receipts; original retrieval function remained blocked.",
+    "No production authority, actual revocation, retirement, deletion, canonical MemoryOS mutation, deployment, main integration, or Lean refinement."
+  ]
+}
