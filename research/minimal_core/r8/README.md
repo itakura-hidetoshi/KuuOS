@@ -1,0 +1,11 @@
+# R8 — same-prefix replan and native next-cycle compiler boundary
+
+Research-only append-only continuation of R7 R2. The previously observed plan, learn state, mission ledger, R7 history and debt sidecar are not overwritten.
+
+The original v0.2 replan store is extended through all seven phases. At the next mission plan phase (cycle 2, never the old cycle), the native v0.3 next-plan activation, materialization, legacy compatibility constructor, compiler and single-use adapter store are audited using exact constructor images and original event replay. The R7 historical replan event stores a debt-sidecar digest, not the new next-plan basis. R8 binds that exact historical event and appends the next plan event carrying the actual committed basis. This mapping is an explicit synthetic fixture convention; it does not prove canonical receipt semantics.
+
+The synthetic choice request and synthetic Qi/decision/Wa receipts are bound to the source debt and plan. They are NOT a new independently authorized DecisionOS/Plural/Wa deliberation. The R8 carry sidecar retains correction, observation, reobservation, replan and counterevidence without automatic discharge. It is a research record, not production admission or execution authority.
+
+Nine complete replan paths are attempted. Matched strengthen/continue should compile using the retained ENDORSE Wa route. Repair, reobserve and HOLD are expected to encounter the original v0.3 legacy_compiler_route_projection_mismatch because the old Wa route is ENDORSE. The failure is deliberately retained; no fake route, compiler receipt, host authorization or replacement source Wa is permitted. HOLD withholds all templates, and repair/reobserve have only non-effectful materialization.
+
+The suite includes 15 pure unit tests and 39 original-runtime cases including actual early/late/wrong-phase activation rejection, tampered bindings, missing evidence, adapter index forgery, debt erasure and nonexecution. Counts above are intended test scope, not measured outcomes. R7 prefix fixture.success is local and synthetic, and R8 audits never reinvoke it. No real effect, production R2 admission, independent runner certification, Lean proof or refinement is claimed.
