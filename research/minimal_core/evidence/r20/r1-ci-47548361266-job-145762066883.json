@@ -1,0 +1,4060 @@
+{
+  "version": "r20_r1_recovery_evidence_v1",
+  "status": "SANDBOX_SUCCESS_SCOPED_REFACTOR_ONLY",
+  "tested_head": "de2e0ef02e6796385525a1022ae70e06e6f84419",
+  "tested_tree": "f85c4e0ebe1e9d6aedcf3816c1adaf7d53e65277",
+  "parent": "b9e6dc15222017e73171bed913fb359b5fcea174",
+  "prior_evidence_blobs": [
+    "c82690d1337d2fd840ec31af31fec77330d804e8",
+    "7f9f3ee2a585bff6c7bac7982bc771bc6420796d"
+  ],
+  "run": {
+    "id": 47548361266,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T17:34:31Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47548361266"
+  },
+  "job": {
+    "id": 145762066883,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Bind inputs and additive scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Recover common declarations and measure binding closure",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Runtime binding probes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Historical GRAVE evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "All 159 unchanged R16 regression checks on recovered shadow",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Reconcile original coverage and direct R16 successor observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "log_line_count": 434,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r20/binding_probes.py",
+      "sha256": "cca01527d0599aa1683f41662292408a92db2073edd2944b9daad5828ed5c809"
+    },
+    {
+      "path": "research/minimal_core/r20/generation_base_r16.py",
+      "sha256": "b0da3af9702e5666859613bd08fc501f8d67f09b8b7ff3188f80bab85e451a09"
+    },
+    {
+      "path": "research/minimal_core/r20/generation_common.py",
+      "sha256": "c6624c8ed29e3a1570f9ef4480f4d9370ca143fb3a897677df7321d08f8c7893"
+    },
+    {
+      "path": "research/minimal_core/r20/generation_r16.py",
+      "sha256": "ef8c6a4fc4710c1afdfce8ff5eb58d2925c7fdba02794c36518a24dadd6deefd"
+    },
+    {
+      "path": "research/minimal_core/r20/prepare_shadow.py",
+      "sha256": "74ff825d156317c6389306a30740cb23a549caf522b2a2cd2b69eb6fbbeca6c1"
+    },
+    {
+      "path": "research/minimal_core/r20/reconcile_successor.py",
+      "sha256": "ad511495760d7731ce61abcefe1ab7103c1701547acc6c66b364dcea038d4dad"
+    }
+  ],
+  "unit_tests": {
+    "total": 55,
+    "cases": [
+      {
+        "name": "test_append_only",
+        "qualified": "test_legacy_compat.DurableTests.test_append_only",
+        "status": "ok"
+      },
+      {
+        "name": "test_clock_regression",
+        "qualified": "test_legacy_compat.DurableTests.test_clock_regression",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_attempt_fails_closed_on_audit",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_attempt_fails_closed_on_audit",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_receipt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_receipt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_reservation_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_corrupt_reservation_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_rolls_back_all",
+        "qualified": "test_legacy_compat.DurableTests.test_crash_before_commit_rolls_back_all",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_receipt",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_receipt",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_scope_signature_mutation",
+        "qualified": "test_legacy_compat.DurableTests.test_cross_scope_signature_mutation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expiration_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_expiration_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_keyring_mismatch_on_reopen",
+        "qualified": "test_legacy_compat.DurableTests.test_keyring_mismatch_on_reopen",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_no_effect_conflicts_with_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_no_effect_conflicts_with_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_recorded_effect_conflicts_with_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_late_recorded_effect_conflicts_with_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_admission_attempt_fails_closed",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_admission_attempt_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_receipt_does_not_hide_stale_tip",
+        "qualified": "test_legacy_compat.DurableTests.test_missing_receipt_does_not_hide_stale_tip",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_reservation",
+        "qualified": "test_legacy_compat.DurableTests.test_multiprocess_reservation",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_data_then_success_attempt_prefix",
+        "qualified": "test_legacy_compat.DurableTests.test_no_data_then_success_attempt_prefix",
+        "status": "ok"
+      },
+      {
+        "name": "test_no_effect_requires_conclusive_binding",
+        "qualified": "test_legacy_compat.DurableTests.test_no_effect_requires_conclusive_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_nonce_and_invocation_shared_across_scopes",
+        "qualified": "test_legacy_compat.DurableTests.test_nonce_and_invocation_shared_across_scopes",
+        "status": "ok"
+      },
+      {
+        "name": "test_rehash_cannot_reuse_signature",
+        "qualified": "test_legacy_compat.DurableTests.test_rehash_cannot_reuse_signature",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_after_registration",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_after_registration",
+        "status": "ok"
+      },
+      {
+        "name": "test_revocation_does_not_erase_history",
+        "qualified": "test_legacy_compat.DurableTests.test_revocation_does_not_erase_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_role_key_mismatch",
+        "qualified": "test_legacy_compat.DurableTests.test_role_key_mismatch",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_mission_cannot_start_new_cycle_or_context",
+        "qualified": "test_legacy_compat.DurableTests.test_same_mission_cannot_start_new_cycle_or_context",
+        "status": "ok"
+      },
+      {
+        "name": "test_stale_tip_after_competing_admission",
+        "qualified": "test_legacy_compat.DurableTests.test_stale_tip_after_competing_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_definitive_no_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_definitive_no_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_unknown_outcome_then_recorded_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_unknown_outcome_then_recorded_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_valid_full_replay_after_restart",
+        "qualified": "test_legacy_compat.DurableTests.test_valid_full_replay_after_restart",
+        "status": "ok"
+      },
+      {
+        "name": "test_wa_routes_remain_admissible_without_effect",
+        "qualified": "test_legacy_compat.DurableTests.test_wa_routes_remain_admissible_without_effect",
+        "status": "ok"
+      },
+      {
+        "name": "test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "qualified": "test_successor_compat.SuccessorTests.test_ancestor_obligations_cannot_be_erased_in_signed_claim",
+        "status": "ok"
+      },
+      {
+        "name": "test_authenticated_source_image_cannot_be_changed",
+        "qualified": "test_successor_compat.SuccessorTests.test_authenticated_source_image_cannot_be_changed",
+        "status": "ok"
+      },
+      {
+        "name": "test_competing_successor_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_competing_successor_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_correction_is_carried_not_discharged_by_replan",
+        "qualified": "test_successor_compat.SuccessorTests.test_correction_is_carried_not_discharged_by_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_source_history_fails_closed_on_replay",
+        "qualified": "test_successor_compat.SuccessorTests.test_corrupt_source_history_fails_closed_on_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_corrupt_transition_fails_closed",
+        "qualified": "test_successor_compat.SuccessorTests.test_corrupt_transition_fails_closed",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_after_commit_then_replay",
+        "qualified": "test_successor_compat.SuccessorTests.test_crash_after_commit_then_replay",
+        "status": "ok"
+      },
+      {
+        "name": "test_crash_before_commit_then_retry",
+        "qualified": "test_successor_compat.SuccessorTests.test_crash_before_commit_then_retry",
+        "status": "ok"
+      },
+      {
+        "name": "test_cross_mission_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_cross_mission_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_direct_provision_not_a_replan",
+        "qualified": "test_successor_compat.SuccessorTests.test_direct_provision_not_a_replan",
+        "status": "ok"
+      },
+      {
+        "name": "test_exact_replay_does_not_create_generation",
+        "qualified": "test_successor_compat.SuccessorTests.test_exact_replay_does_not_create_generation",
+        "status": "ok"
+      },
+      {
+        "name": "test_expired_signed_transition",
+        "qualified": "test_successor_compat.SuccessorTests.test_expired_signed_transition",
+        "status": "ok"
+      },
+      {
+        "name": "test_global_reservation_survives_successor",
+        "qualified": "test_successor_compat.SuccessorTests.test_global_reservation_survives_successor",
+        "status": "ok"
+      },
+      {
+        "name": "test_historical_replay_but_no_new_admission",
+        "qualified": "test_successor_compat.SuccessorTests.test_historical_replay_but_no_new_admission",
+        "status": "ok"
+      },
+      {
+        "name": "test_late_ancestor_contradiction_propagates",
+        "qualified": "test_successor_compat.SuccessorTests.test_late_ancestor_contradiction_propagates",
+        "status": "ok"
+      },
+      {
+        "name": "test_legacy_database_not_silently_migrated",
+        "qualified": "test_successor_compat.SuccessorTests.test_legacy_database_not_silently_migrated",
+        "status": "ok"
+      },
+      {
+        "name": "test_missing_succession_attempt_detected",
+        "qualified": "test_successor_compat.SuccessorTests.test_missing_succession_attempt_detected",
+        "status": "ok"
+      },
+      {
+        "name": "test_multiprocess_competing_successors",
+        "qualified": "test_successor_compat.SuccessorTests.test_multiprocess_competing_successors",
+        "status": "ok"
+      },
+      {
+        "name": "test_old_policy_signature_not_accepted_in_new_domain",
+        "qualified": "test_successor_compat.SuccessorTests.test_old_policy_signature_not_accepted_in_new_domain",
+        "status": "ok"
+      },
+      {
+        "name": "test_reconciled_no_effect_can_succeed",
+        "qualified": "test_successor_compat.SuccessorTests.test_reconciled_no_effect_can_succeed",
+        "status": "ok"
+      },
+      {
+        "name": "test_same_cycle_and_skipped_cycle_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_same_cycle_and_skipped_cycle_rejected",
+        "status": "ok"
+      },
+      {
+        "name": "test_source_completion_binding",
+        "qualified": "test_successor_compat.SuccessorTests.test_source_completion_binding",
+        "status": "ok"
+      },
+      {
+        "name": "test_three_generations_keep_mission_and_history",
+        "qualified": "test_successor_compat.SuccessorTests.test_three_generations_keep_mission_and_history",
+        "status": "ok"
+      },
+      {
+        "name": "test_unclosed_effect_debt_cannot_transfer",
+        "qualified": "test_successor_compat.SuccessorTests.test_unclosed_effect_debt_cannot_transfer",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_signature_and_revocation",
+        "qualified": "test_successor_compat.SuccessorTests.test_wrong_signature_and_revocation",
+        "status": "ok"
+      },
+      {
+        "name": "test_wrong_target_context_rejected",
+        "qualified": "test_successor_compat.SuccessorTests.test_wrong_target_context_rejected",
+        "status": "ok"
+      }
+    ]
+  },
+  "generation": {
+    "cases": [
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "divergent-repair",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "9327d9efd36cac4ee52beb5469dee418f4f998671a2baf778964ec87d3e3cc62",
+          "debt_discharged": false,
+          "decision_receipt_digest": "b6bc1761d389cf63e4962bff16dc9fc8b5773613c878da977379417d5c1749e4",
+          "dissent_evidence_digests": [
+            "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+            "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+            "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "096b810697edcec6fcbbab4c57dedade93dfa12a1c914504e39f86c386eead66",
+            "1750863d725d2d82c635855eca9d04eea884b2f2e46676524dc8a26c89acd0c8"
+          ],
+          "minority_stakeholder_digests": [
+            "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+            "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+            "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+            "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8"
+          ],
+          "mission_learn_state_digest": "bb33c9fe9ed32a22cb64f3d9a24b04e0159bfad6ca18c6dfc50121234ed59282",
+          "mission_plan_event_digest": "c64a7238ea93f44af1c10893821a6b69ffaa2911606e8ebc31aef6b931ba497e",
+          "mission_plan_state_digest": "e24b8de9ba573fcec155c4e26ddb50fab7717eaff9ca46bda1f86bb4ad12a3db",
+          "mission_replan_event_digest": "7c7bb896c6983646cc5e574446ac8beebd3e967e76975a69da6afa19d6eb89e4",
+          "new_plan_basis_digest": "6c887d0a09adef639c6de9be3cb9462d45639c92398599e7aae88c7f2d58fda5",
+          "new_plan_state_digest": "4f10a9a934d9bb22734f1f60e9638d856d6b12e9dae6a05ade90813f7563bb5a",
+          "new_wa_activation_receipt_digest": "3e2979ba35813230392c21a454de1e3a7d5afb071884fd06b7f5c116135e254d",
+          "new_wa_basis_digest": "0eb826ff268d4febf2446ed415ff2beb6f84c1760f68ff3ab01453795cd11d74",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "66616eef6b9b86c64f2bad136ebb10a5d643adae886821b2bb654daa7a641df5",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "correction",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "63bd297dcdcf12c96494615eee1169b6aa79b79c7a5662233d4ccb092d1a6e2a",
+          "previous_plan_state_digest": "57bf1e2140bb81c26ff626da5d38bc493207a066397f840e37c77e9981b12d83",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "e05b3079a1ed6889e78ee8c02bf603836534be157dd2e9fe6bdb254c19253fee",
+          "replan_basis_digest": "deb6d865d4cf07e4c07895beaff60cf7daa686b97369767036cbe016d57e343d",
+          "replan_phase_receipt_digest": "f248395a01a2f535f8c7f8f9310f14e9f25da9fd353d82b7830e4999bcc92b13",
+          "replan_state_digest": "7d49230e4f5b17733959ebacaf256acc5f4f675af2226c8bec08845e36756425",
+          "route": "REPAIR_PLAN",
+          "selected_candidate_digest": "9d33f36be62545c31dd3e70f52367df6d153fa80b2307647b994c89b84724942",
+          "selected_candidate_id": "r10-repair",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [
+            "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653"
+          ],
+          "source_debt_sha256": "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [
+            {
+              "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+              "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+              "option_id": "r10-hold",
+              "raw_veto_grants_authority": false,
+              "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+              "stakeholder_id": "patient",
+              "validated": true,
+              "validation_reasons": []
+            }
+          ],
+          "withheld_templates": []
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "0e31f5eeafbaa60178e94a2d851a34a742d71921aad0ec81171f637b13942961"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "divergent-hold",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "9327d9efd36cac4ee52beb5469dee418f4f998671a2baf778964ec87d3e3cc62",
+          "debt_discharged": false,
+          "decision_receipt_digest": "baf175d0a0d72389915cb2783f959a308fbcb303b828115333d6c00d650c3210",
+          "dissent_evidence_digests": [
+            "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+            "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "5ab345d1a362db25158020b58d6c065de44ead78744931d557408d2773399212"
+          ],
+          "minority_stakeholder_digests": [
+            "1616f90d7ad0c699322d8369c8eeaf3b7ac222d0be555c25df1bffae8340d336",
+            "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+            "c3a92f94e6859626d519394ec5805eb3333ee1f15ab6d3885a92d670ff89f301",
+            "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+            "17c3ede329e91bd863081e88a1db2a884ff816b7925988b27a38eb7ff96deae0",
+            "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+          ],
+          "mission_learn_state_digest": "bb33c9fe9ed32a22cb64f3d9a24b04e0159bfad6ca18c6dfc50121234ed59282",
+          "mission_plan_event_digest": "ffb16662b4f91c87b035e88d96d88212b9e7b83531dd345f16f851ee5bb5d7a2",
+          "mission_plan_state_digest": "bb087deb518e628f81ba1815586128640142f33353c8f0cba216277c7c8d1cb8",
+          "mission_replan_event_digest": "b221b2800fb7eef2529b10efe16b2b3b284a14884b151b8aa9bbe40e8362d186",
+          "new_plan_basis_digest": "66708b8d7f021f1e433b1969c6de1b56706493410b3a950fdc7b7da207c1c023",
+          "new_plan_state_digest": "6dc742ae214cc8d6172586bff60322db2733b5185a6acf5f4ba1129d1741733b",
+          "new_wa_activation_receipt_digest": "4592941d739d4da24b16adf224986bc850016ec7d2503b9378714f8cd20bddbd",
+          "new_wa_basis_digest": "55cc59d59864ff9bc94108d7a2eb0be474af65d405f00838440a5b7a7af822d3",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "98c8a7f7d1ec21b56438decc9cf941b4b0e739897003d080506b5414fb6862d2",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "correction",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "b42c3137238119f7cec6bbf63e633cc628dc6f084208f58c87ae3281a2166722",
+          "previous_plan_state_digest": "57bf1e2140bb81c26ff626da5d38bc493207a066397f840e37c77e9981b12d83",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "e05b3079a1ed6889e78ee8c02bf603836534be157dd2e9fe6bdb254c19253fee",
+          "replan_basis_digest": "334948eb4df0582eb5ab83395c4b817843587e2917ce1f1ab05c8eb999fdf639",
+          "replan_phase_receipt_digest": "26113f9ee32963b74a993fd3961f37d1654c33e73df446b84bb0b02eef177870",
+          "replan_state_digest": "f8be039d29cf075b6a3e2b7edb65dd024ff85ae7b3a0533070e11b69294b62ca",
+          "route": "HOLD",
+          "selected_candidate_digest": "291c812a7264c9da9cf49b5b6088b466dad79c7f3a369cd08f74484e6af755ff",
+          "selected_candidate_id": "r10-hold",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [
+            "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653"
+          ],
+          "source_debt_sha256": "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": [
+            "5ab345d1a362db25158020b58d6c065de44ead78744931d557408d2773399212"
+          ]
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "387ea46d69f806b8958efadb89017a980e422b0160709c37c3dc202059c6f8a4"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "inconclusive-reobserve",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [
+            {
+              "appeal_id": "r10-appeal",
+              "evidence_digests": [
+                "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+              ],
+              "future_only": true,
+              "material": true,
+              "materiality": 0.8,
+              "protected_boundary_claimed": true,
+              "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+              "rewrites_prior_decision": false,
+              "source_inconsistency_claimed": false,
+              "stakeholder_id": "patient",
+              "target_option_id": "r10-reobserve"
+            }
+          ],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "9cdf573a28791ea9e2b3b98a5d6f7b090021d90e4a6ba2226e72b7904336a437",
+          "debt_discharged": false,
+          "decision_receipt_digest": "a827ce7d16353b08f73602cfbb0f939e593deb8a7f03e3346b4854a566284446",
+          "dissent_evidence_digests": [
+            "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+            "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "0a4250fe9f8c208d48b6ee5547415b7af4d4682dbbbc669095194b06231ba7b0",
+            "6e7d440ef591360454681f1fc2e6de353dea916a19b24e686ef2f15f6be10620"
+          ],
+          "minority_stakeholder_digests": [
+            "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+            "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+            "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+            "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a"
+          ],
+          "mission_learn_state_digest": "9afd531f57aaeba1e730aed6723a2cb251ad6b6ba5c2cbf8b71b75019429328d",
+          "mission_plan_event_digest": "728dde73f556e10a431c700e9141e8d73a209657a8c850e16162957daad9c19f",
+          "mission_plan_state_digest": "d06666e0173b0f78eacdc16425be74f18f6c735c1a7bfc274e436e3e2fa52e53",
+          "mission_replan_event_digest": "d4236fe6ecd65c8d8890d23e9aed0048294298730e24711c05e18035820f76d2",
+          "new_plan_basis_digest": "c16c86d4e2e2d91503e4f9c94e067e311dfddb1b93ce6095a42645c850d2acd3",
+          "new_plan_state_digest": "90e5db2bb4fa778a0a0ca1d3fc981229d34bb3484bdf0a8e0f07c7f742026024",
+          "new_wa_activation_receipt_digest": "be1f10f77e71650850dcca3f43105a9f1a90c15f55cb98ae8a7c41db77ee8804",
+          "new_wa_basis_digest": "4f33db5c133fb47024270405c69e08fe91483806b12e839412a77c619a64dafd",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "2dce0b3d5cabbeaa0895d57ae085b90255f635dcb997f2eaba48a0205b0df5dc",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "observation",
+            "reobservation",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "a518f32a8b851db06360eb813c203765e939af59df6565f252d302bf0e7397ae",
+          "previous_plan_state_digest": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+          "replan_basis_digest": "5cd6e0c8a8bf72eef3343512feb2127b816653c1ef8b48747ae0781dbe8d616f",
+          "replan_phase_receipt_digest": "958622e2750125529d4c03638746ff1646275ce1e61560be0cabcde6cc921d58",
+          "replan_state_digest": "6aee96bbb3fcfee94a603513436b3d971e2affc4348bbbfe79986d5357dac60a",
+          "route": "OBSERVATION_PLAN",
+          "selected_candidate_digest": "805a516d20db9437c132be831d69e87c0946ba62d7092cb6e285110e4df6961a",
+          "selected_candidate_id": "r10-reobserve",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [],
+          "source_debt_sha256": "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": []
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "d9495dad9500c94c0b2f79c6c04a6abbac4965ea60f0117f115ef4317fe0da99"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "inconclusive-hold",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "9cdf573a28791ea9e2b3b98a5d6f7b090021d90e4a6ba2226e72b7904336a437",
+          "debt_discharged": false,
+          "decision_receipt_digest": "1c4266bd23ab91651f6b52b695eaa113b0f05ed2fd57f926955aa17328a7beec",
+          "dissent_evidence_digests": [
+            "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "3269133b931aa9282545d92ac014f4c81be8a4a4c5d2c348f0203c19246d6e61"
+          ],
+          "minority_stakeholder_digests": [
+            "1a996821c6c318bdf74462fd7ff3ac9e32faa499028b902eef217cc6f0bef3a0",
+            "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+            "2d2881521fd9bc1597d4c0148c1df13be1feaf01ddfb2b43f368443b2e6aa5d8",
+            "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+            "e0ff382e92dc9948a7682a081fdc10846061f75271c28673622bf99b9095a6a2",
+            "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+          ],
+          "mission_learn_state_digest": "9afd531f57aaeba1e730aed6723a2cb251ad6b6ba5c2cbf8b71b75019429328d",
+          "mission_plan_event_digest": "edd93ef21a7ffa500b4e8d9abae0e3c7f456c9c3a5820969e8a5ff5cb2f4b1ac",
+          "mission_plan_state_digest": "a7bb57da45a2a9f81a1eb87a7756b3a0207c5a58c6023e03ee7bfcfde6c8dc7a",
+          "mission_replan_event_digest": "a5c8c7e7d84698fe69e80df3be9df9c943da3937e7157da7292b5fa1e941aefc",
+          "new_plan_basis_digest": "bf361562f3e6d3cd7a8eccac52bd5663095aa50e6cc5190c6395dff7b7f724d9",
+          "new_plan_state_digest": "5ee01159379e16fdfb36b7d879dbb343e950768c15f3c1e6afa076715bb51548",
+          "new_wa_activation_receipt_digest": "29abfc3ee6fa838989a0fce4082323ee816c0b46b02eb97f66b71148071b87ed",
+          "new_wa_basis_digest": "6e185dfcdf2df3f1aa2316f7c0c57c661fbb55a50a8d854499ae39d33b9e1ba6",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "88002a6a69276c556cbe36a63c5c83313f8ad86e8e9f5be4698323fe13bf12b8",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "observation",
+            "reobservation",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "526b851b2ee9f9171584df97ab8565f2f8ee8b52e822c4779bceeaedb39d7772",
+          "previous_plan_state_digest": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+          "replan_basis_digest": "7c26cb9a35ca4859bb4f39a1b083b0d06acf83106521d16840f6be20e4bcb99d",
+          "replan_phase_receipt_digest": "07aba26fae466e6455500474bab89bd9f6a20c5bf3755eae0195bc2771174687",
+          "replan_state_digest": "60410cdd5d7ac0671a06d4bf68c19e08ed4376d87822aea7626442c40dd1c0ab",
+          "route": "HOLD",
+          "selected_candidate_digest": "7e5b0a3e1b16d1f0eb2ba256fbf2a6c5d13c31287fb4c7461e33170ea0d50040",
+          "selected_candidate_id": "r10-hold",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [],
+          "source_debt_sha256": "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": [
+            "3269133b931aa9282545d92ac014f4c81be8a4a4c5d2c348f0203c19246d6e61"
+          ]
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "7f19e2a6372fd48f9ee08b5982c8ec9b9aa0c9bd5139bd651750cc3e8c4031f4"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "conflicted-reobserve",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [
+            {
+              "appeal_id": "r10-appeal",
+              "evidence_digests": [
+                "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+              ],
+              "future_only": true,
+              "material": true,
+              "materiality": 0.8,
+              "protected_boundary_claimed": true,
+              "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+              "rewrites_prior_decision": false,
+              "source_inconsistency_claimed": false,
+              "stakeholder_id": "patient",
+              "target_option_id": "r10-reobserve"
+            }
+          ],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "5ffe2a5b8812b3f7af1b2c3b1e896562b70f9955e3ae4bede924992a11e599a4",
+          "debt_discharged": false,
+          "decision_receipt_digest": "6cd9c307629b1568aca34660bafbe6c84743a996fd0c9ce6f6e4db84bd148a08",
+          "dissent_evidence_digests": [
+            "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+            "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "9bbbc43a6436bd5aa5c45e1b991e5261555e0b0e5b7f158525fd02fd8f485d12",
+            "4e3f9fb35bf0b575be819830fa77d460b84c61369ff93665c718c5f8da2e5b05"
+          ],
+          "minority_stakeholder_digests": [
+            "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+            "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+            "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+            "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a"
+          ],
+          "mission_learn_state_digest": "1e5e1d053357ffaebf3d1e34e3f621e96e46ebf1cc1f0492566fa41923b58dd0",
+          "mission_plan_event_digest": "622610280338cc32a0ddc19340a01ce4c878ce7a06826e3b439ebbc3bf2a56c4",
+          "mission_plan_state_digest": "c1fdbfe0f379f8c2edb2167acf20e41db0523497f333d09f3d3522d8b3fedfd8",
+          "mission_replan_event_digest": "c057a0d7e0401e0628643b96a9596895a71cff6377d4e8cafb94fd7bbf5a7e1c",
+          "new_plan_basis_digest": "15f99449a6c1040778a32749528a7872e2325da9df39245377e77476f734329c",
+          "new_plan_state_digest": "419adfac7a2e28c6078fca81e6199eaee475a8bd59e5a19d4c04e4b953788324",
+          "new_wa_activation_receipt_digest": "45b6de8442794210601a8d96695aaa9279c9e2df6e4da45782e9d8f64d3fdab6",
+          "new_wa_basis_digest": "1639bfca276e7e322210a7eba314cae1f6ac9640849231bfbf9a9d062188fe63",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "56a638821570cd8ae3481ccaf31a95bc6d8b23f6b630f8886d1dc2c10bd534e1",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "observation",
+            "reobservation",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "b2f0da9c47c722f2da94034c59507c9dd482e6f538ee49721a427a00c21ba2b4",
+          "previous_plan_state_digest": "bdfff4ad56ff81ba5a4b8fbed7f408a4a367d2997ca976226b6da2a715b8d7e3",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "5797e9a98ea5f37308a7b629b9fd6c51c47640365b8391b96df57df015cf6594",
+          "replan_basis_digest": "680112a0a012b1e4a2244112db2ac4268d8912ca06a8cceb3b8485994e398844",
+          "replan_phase_receipt_digest": "b61f91006667269a23141589b2caaed39f9b8a9243dc59419161eed0e774b7d8",
+          "replan_state_digest": "b6d3bb8fa109da2823aa107aadc32e36108ce23433bdec0904e62e8d6274f95c",
+          "route": "OBSERVATION_PLAN",
+          "selected_candidate_digest": "201852e0882029a02bf99e1b0ac897b8044d9eaa809d7cc3b8bb49f2d5159a1c",
+          "selected_candidate_id": "r10-reobserve",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [],
+          "source_debt_sha256": "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": []
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "b053472e8e9b4854bccbb5d6b03c33817c2aa576af0cc930b9b461d41da781c5"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "conflicted-hold",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "5ffe2a5b8812b3f7af1b2c3b1e896562b70f9955e3ae4bede924992a11e599a4",
+          "debt_discharged": false,
+          "decision_receipt_digest": "4fd622f731889e86739e5936474b31ff1b165a8c6d32d3ab709d1857b36081e9",
+          "dissent_evidence_digests": [
+            "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "8a7f4c66eec10da7146e455d4dd4111ecbe58fa97fd1d13fe64bf88d1dd8a059"
+          ],
+          "minority_stakeholder_digests": [
+            "1a996821c6c318bdf74462fd7ff3ac9e32faa499028b902eef217cc6f0bef3a0",
+            "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+            "2d2881521fd9bc1597d4c0148c1df13be1feaf01ddfb2b43f368443b2e6aa5d8",
+            "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+            "e0ff382e92dc9948a7682a081fdc10846061f75271c28673622bf99b9095a6a2",
+            "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+          ],
+          "mission_learn_state_digest": "1e5e1d053357ffaebf3d1e34e3f621e96e46ebf1cc1f0492566fa41923b58dd0",
+          "mission_plan_event_digest": "b1cad10f06b9f36672065371b208fc950927fd6014bb8aa246fc3dcf529d7662",
+          "mission_plan_state_digest": "2d416975fc6ab855ef82e4d0d65c0ef8a2b0f90341b76b829b127efd05b055c8",
+          "mission_replan_event_digest": "924f8a2a59c46456a43eced163d39c5795c5cd4abe6120359b4a8d9e5f227697",
+          "new_plan_basis_digest": "3a1abb4e417314b158bc3f2e87d1b7b1c1fd9fe8891181bee88a6268cceb9a79",
+          "new_plan_state_digest": "efa34ffb8028c322aef7381826f4f8301fdbe581d8e7d0fd989c16a78a48d6be",
+          "new_wa_activation_receipt_digest": "ef2f1776e836d2d10025763a248103e89a5ada595297d60f90fd5c7711e6403c",
+          "new_wa_basis_digest": "1f50603a168f8a5cf73b1e432f763308828f161f224522108c7613de9466d806",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "d58a22a9f2259fb7709e14ebb4ae240fcf6cac57154be66bd14406a1434c910d",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "observation",
+            "reobservation",
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "385d308463622c3dd5729913123588400e31dcd7745ac3f32ee780a0b240c06f",
+          "previous_plan_state_digest": "bdfff4ad56ff81ba5a4b8fbed7f408a4a367d2997ca976226b6da2a715b8d7e3",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "5797e9a98ea5f37308a7b629b9fd6c51c47640365b8391b96df57df015cf6594",
+          "replan_basis_digest": "2c133d805468be9c258adacabd423df0b0f86e4a852240b191c803974fb02d43",
+          "replan_phase_receipt_digest": "185c0270c539dc6ed200156a3d25074ec4224436bb0608883958cbc492142d5f",
+          "replan_state_digest": "e2cacea09582748c4739c4b54244fc35b8210e5b88459c40620dad0c730c8af8",
+          "route": "HOLD",
+          "selected_candidate_digest": "36aa3a529469af7e104526ae24facd1ef09e64cd2f0d4602cc517dc5105b5a62",
+          "selected_candidate_id": "r10-hold",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [],
+          "source_debt_sha256": "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": [
+            "8a7f4c66eec10da7146e455d4dd4111ecbe58fa97fd1d13fe64bf88d1dd8a059"
+          ]
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "333bcfcccc17ad3486ef0cbb61cdeeec302000d8ae4687426f9ec4ecfd41493a"
+      },
+      {
+        "errors": [],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missing": [],
+        "name": "matched-hold",
+        "ok": true,
+        "receipt": {
+          "active_from_cycle": 2,
+          "admission_status": "NO_DATA",
+          "appeal_history": [],
+          "authority_granted": false,
+          "canonical_compiler_receipt_issued": false,
+          "constrained_replan_state_digest": "3b0cd624ebe2ae4c36185a674a31f236033e49bae59e53f93b0b507864f7d69b",
+          "debt_discharged": false,
+          "decision_receipt_digest": "09ebfe23af574258263f77c47d7e991e5a1ee1c8fbffe19cc34df154bed0586e",
+          "dissent_evidence_digests": [
+            "f1b1571c080ed14eac61dfac3ed280f369dc29a3f9d59267aa2925b05a77d662"
+          ],
+          "execution_permission": false,
+          "materialized_templates": [
+            "13794ca8b8a149c7cec9d7f268ab5d33ec1efb96c12c51fb9edbe012ca18d7df"
+          ],
+          "minority_stakeholder_digests": [
+            "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+            "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+            "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+          ],
+          "mission_learn_state_digest": "d092f2e467f037575ea1b644ea0bcb0a83484fc669c2e3f0f07f60132f7f61eb",
+          "mission_plan_event_digest": "d8e8bfb1fc43b5fa636bf5188506ac514f129d57982c5110ad9fe081417b9a2e",
+          "mission_plan_state_digest": "b967899ccb1c44a790eaaff9f0666059fbb60076068a47a48a5a5088dbc2824d",
+          "mission_replan_event_digest": "8d0297aaac23afe6be0f14cf6ba5823fe074916e6b8c9e004223adce98e43a3c",
+          "new_plan_basis_digest": "25595e262513a761eb3ca859059b44c287f3e389d403c95a7e9163e4124d8625",
+          "new_plan_state_digest": "22cd83fa788c2e5657408eef7f6220735e2a1636c5f4d44103602de5ba05939f",
+          "new_wa_activation_receipt_digest": "3d8415533be46440fb2bbbc36c7b8cef1132ef517fdc6ed7bc8ba89ad7c5418f",
+          "new_wa_basis_digest": "8749764982e92f0489aad737955e6f408e9d30f79a874dd905e3ff3345df91ee",
+          "new_wa_role": "successor_plan_source",
+          "new_wa_state_digest": "33aa74a3111a1a54da10902fe1206f70d319204a15b7426db0fe13b483ecfecc",
+          "old_native_obstructions": [
+            "current_plan_source_wa_state_digest_mismatch",
+            "legacy_compiler_route_projection_mismatch"
+          ],
+          "open_debts": [
+            "replan"
+          ],
+          "plan_phase_activation_issued": false,
+          "plural_state_digest": "8432c183afc9017e0b4aa08b5fe08f83770cbb83989016ed4414a1a9b70e2090",
+          "previous_plan_state_digest": "40eccb1ad2cd0cc3fe9b534d898c289d98449bf1826200ccf9e80f3580549679",
+          "previous_wa_role": "historical_provenance_only",
+          "previous_wa_state_digest": "401439520b777d365ccd2f5573332f6535fed40caa370d714799bedbc565a481",
+          "replan_basis_digest": "2db0337f630ad94b12e4bb25e9f89d9e94a17c60ec145bb9c10b507a7cfa73b4",
+          "replan_phase_receipt_digest": "e82562267bc423ce048adc037d4c206653379b8b1d070bca7188d2a66e59b28f",
+          "replan_state_digest": "33c8b42016326d264ee81e505060582a620dde24cc01d5a5f5d95c04920a455d",
+          "route": "HOLD",
+          "selected_candidate_digest": "2d0e2c195c2eb20f644a112fa4257734bd95d0b40c13245ba2664599a2c0b3d4",
+          "selected_candidate_id": "r10-hold",
+          "single_use_consumption_certified": false,
+          "source_counterevidence_digests": [],
+          "source_debt_sha256": "f1b1571c080ed14eac61dfac3ed280f369dc29a3f9d59267aa2925b05a77d662",
+          "version": "r10_research_compiler_receipt_v1",
+          "veto_records": [],
+          "withheld_templates": [
+            "13794ca8b8a149c7cec9d7f268ab5d33ec1efb96c12c51fb9edbe012ca18d7df"
+          ]
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "witness_sha256": "aed8cc75f58e85bc84b0c59fe4b3b794364ba1b22f787855da6054c40565c3ba"
+      },
+      {
+        "constrained_sha256": "8551fc4feaebb15d83df4a5c211c99d7495df39fe8bef758d96cf196b76a03d2",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "same-constrained-field-different-selection",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [],
+        "execution_permission": false,
+        "expected": "NO_DATA",
+        "missing": [
+          "generation:generation_witness_missing"
+        ],
+        "name": "missing-generation",
+        "ok": true,
+        "receipt": null,
+        "status": "NO_DATA"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [],
+        "execution_permission": false,
+        "expected": "NO_DATA",
+        "missing": [
+          "generation:assessment_missing"
+        ],
+        "name": "missing-assessment",
+        "ok": true,
+        "receipt": null,
+        "status": "NO_DATA"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "cross-assessment-witness",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "cross-lineage-witness",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "decision-receipt-substitution",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "new-wa-substitution",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "veto-erasure",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "counterevidence-erasure",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "debt-erasure",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "wrong-cycle",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "fake-authority",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "fake-canonical-compiler",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "wrong-mission-basis",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "old-option-materialization",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      },
+      {
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "errors": [
+          "generation:generation_exact_native_image"
+        ],
+        "execution_permission": false,
+        "expected": "BLOCKED",
+        "missing": [],
+        "name": "appeal-erasure",
+        "ok": true,
+        "receipt": null,
+        "status": "BLOCKED"
+      }
+    ],
+    "summary": {
+      "cases": 23,
+      "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "dependency_boundary": {
+        "forbidden_import_attempts": 0,
+        "old_module_imports": 0,
+        "old_search_paths": 0
+      },
+      "failed_cases": [],
+      "grave_active_imports": 0,
+      "grave_paths": 6,
+      "native_paths": 7,
+      "native_transitions": {
+        "decision": 63,
+        "plan": 49,
+        "plural": 56,
+        "replan": 49,
+        "wa": 42
+      },
+      "runtime_blobs_verified": 2099,
+      "scope": "synthetic native preselection deliberation and restricted research compiler; no trusted issuer, real execution, canonical compiler, single-use consumption, historical nonempty dissent retargeting or Lean refinement",
+      "status": "RUNTIME_CHECK_PASSED",
+      "statuses": {
+        "BLOCKED": 13,
+        "NO_DATA": 2,
+        "RUNTIME_CHECK_PASSED": 8
+      },
+      "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+    }
+  },
+  "native": {
+    "cases": [
+      {
+        "appeal": 0,
+        "envelope_sha256": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "repair-veto-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "prior_policy_envelope_sha256": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "projection": {
+          "reason": "no_abstract_receipts_issued",
+          "status": "REPRESENTABLE_ONLY"
+        },
+        "route": "REPAIR_PLAN",
+        "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756",
+        "source_debts": [
+          "correction",
+          "replan"
+        ],
+        "source_scope": [
+          "r7-repair-veto-mission",
+          "6fab5adcb0360d5774f3666dd21f5492a5919619a6549c22a8b5f6bd8be148cd",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "2e4b11a6285289976353bebd58350ca7db9f601061aabae5c5daf686c64a2935",
+          "authorization_id": "r7-repair-veto-act-authorization",
+          "host_license_digest": "6b62c9ef55e881b9f29905ed4d0d0df5b130c18d47e3aa82e7e2d839e4c6972e",
+          "host_receipt_digest": "25ce9723115329ecf483ae7047f3ed96dc97a932fb8faf3b3e9aada3cbb5a496",
+          "invocation_digest": "fac83b1e0c83fbecbb90cb4baa84cb802cc57a4189bc2f6714d855f638339165",
+          "invocation_id": "r7-repair-veto-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-repair-veto-mission",
+          "a3f56ac11b14a76778f29c96d6775d5dfa12efe35925c7546ba3403d2ba82535",
+          2
+        ],
+        "veto": 1
+      },
+      {
+        "appeal": 1,
+        "envelope_sha256": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "reobserve-veto-appeal-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "prior_policy_envelope_sha256": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "projection": {
+          "reason": "r2_selected_identity_or_route_not_representable",
+          "status": "NO_DATA"
+        },
+        "route": "OBSERVATION_PLAN",
+        "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841",
+        "source_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "source_scope": [
+          "r7-reobserve-veto-appeal-mission",
+          "5d97a720284f5a295a5870e1cf960c6ef5e31134ca0b37affeec59de98336f7a",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "190e77a5ca27a664eef60e18cac201269814f0cf215ea0995c3d0b1723af7276",
+          "authorization_id": "r7-reobserve-veto-appeal-act-authorization",
+          "host_license_digest": "432288dad2671194e097407e36582f7358a343db185899c638aa778cb4e53944",
+          "host_receipt_digest": "904a3e6624210aab214177b53319ccb34d2d59b86b6acb60ff3af2315965b280",
+          "invocation_digest": "b3d0875c0d09c9db74099de0be72ce80b12f9af86f6f05af57317a2249c4a28a",
+          "invocation_id": "r7-reobserve-veto-appeal-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-reobserve-veto-appeal-mission",
+          "3d864345e4c44734f970b077a9c87bbbcc4d2479f41ee23122f78782251262e8",
+          2
+        ],
+        "veto": 1
+      },
+      {
+        "appeal": 0,
+        "envelope_sha256": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "hold-no-activation-issuer",
+        "native_transitions": {
+          "decision": 9,
+          "plan": 7,
+          "plural": 8,
+          "replan": 7,
+          "wa": 6
+        },
+        "ok": true,
+        "prior_policy_envelope_sha256": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "projection": {
+          "reason": "r2_selected_identity_or_route_not_representable",
+          "status": "NO_DATA"
+        },
+        "route": "HOLD",
+        "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08",
+        "source_debts": [
+          "replan"
+        ],
+        "source_scope": [
+          "r7-hold-no-activation-mission",
+          "ae0d8a9fe4eb1fc03412c1b53cb1ee0c717155e515525ef68f025904a26eae25",
+          1
+        ],
+        "spent": {
+          "authorization_digest": "e9231f6bd3cdf3a14387b00bb3386970e89f27d1e5966127203608bd031ae581",
+          "authorization_id": "r7-hold-no-activation-act-authorization",
+          "host_license_digest": "05b4b848280d1c97384650c174a3b303c04dbae02bf563154c5de35d552a1495",
+          "host_receipt_digest": "2aa43dd165d8abfb32f9c0603102cf8a1545253ac16c631b4e13fa98341205b6",
+          "invocation_digest": "246a5a9e50c1585e712a93b2f18edde5e731c24ed4b6791ccedbb6d5d788ebb8",
+          "invocation_id": "r7-hold-no-activation-act-invocation"
+        },
+        "status": "RUNTIME_CHECK_PASSED",
+        "target_scope": [
+          "r7-hold-no-activation-mission",
+          "f95e0c9268d08492623c30dbbfc4567fbf196769a1ce233baa2fe2a6db270920",
+          2
+        ],
+        "veto": 0
+      },
+      {
+        "abstract_receipts": 0,
+        "admitted": [
+          {
+            "inherited_debts": [
+              {
+                "kind": "correction",
+                "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+              },
+              {
+                "kind": "replan",
+                "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+              }
+            ],
+            "mission": "r7-repair-veto-mission",
+            "old_r2_projection": {
+              "reason": "no_abstract_receipts_issued",
+              "status": "REPRESENTABLE_ONLY"
+            },
+            "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+            "route": "REPAIR_PLAN"
+          },
+          {
+            "inherited_debts": [
+              {
+                "kind": "observation",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              },
+              {
+                "kind": "reobservation",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              },
+              {
+                "kind": "replan",
+                "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+              }
+            ],
+            "mission": "r7-reobserve-veto-appeal-mission",
+            "old_r2_projection": {
+              "reason": "r2_selected_identity_or_route_not_representable",
+              "status": "NO_DATA"
+            },
+            "ref": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+            "route": "OBSERVATION_PLAN"
+          },
+          {
+            "inherited_debts": [
+              {
+                "kind": "replan",
+                "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08"
+              }
+            ],
+            "mission": "r7-hold-no-activation-mission",
+            "old_r2_projection": {
+              "reason": "r2_selected_identity_or_route_not_representable",
+              "status": "NO_DATA"
+            },
+            "ref": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+            "route": "HOLD"
+          }
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "three-native-routes-admitted-without-projection",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "restart-exact-archive-and-replay",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REPLAYED_NO_EFFECT",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "REPLAYED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "fractional-wa-native-admission-without-rounding",
+        "ok": true,
+        "old_r2_projection": {
+          "reason": "r2_nonrepresentable_wa_percentage",
+          "status": "NO_DATA"
+        },
+        "prior_policy_envelope_sha256": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "NATIVE_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "competing-native-successor-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_already_consumed:mission",
+          "ref": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "counts": {
+          "BLOCKED": 4,
+          "COMMITTED": 1,
+          "REPLAYED": 3
+        },
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "eight-competing-native-transfers",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-to-abstract-alias-forbidden",
+        "ok": true,
+        "reason": "native_mission_not_abstract_provisionable",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "existing-abstract-mission-requires-real-anchor",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_mission_anchor_required",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "authorization_id",
+        "name": "native-spent-authorization_id-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "authorization_digest",
+        "name": "native-spent-authorization_digest-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "invocation_id",
+        "name": "native-spent-invocation_id-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "field": "invocation_digest",
+        "name": "native-spent-invocation_digest-blocks-abstract",
+        "ok": true,
+        "reason": "native_reservation_identity_already_spent",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "abstract-reservation-blocks-native-import",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_reservation_already_spent",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-basis-blocks-abstract-succession",
+        "ok": true,
+        "reason": "native_successor_receipt_already_consumed",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "abstract-basis-blocks-native-succession",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "abstract_basis_already_consumed",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "debts": [
+          "replan"
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "history": 10,
+        "name": "unrelated-abstract-mission-still-operates",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "missing-trusted-source-holds",
+        "ok": true,
+        "reason": "trusted_source_checkpoint_missing",
+        "status": "NO_DATA"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "wrong-trusted-source-rejected",
+        "ok": true,
+        "reason": "trusted_source_checkpoint_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "issuer-refuses-forged-native-witness",
+        "ok": true,
+        "reason": "native_replay_rejected:['successor:successor_exact_native_image']",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-signature",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_signature",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-debt-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "b0020728fb5ac973f1c20c3b80fdc90965781bf9ec6521c5b8b6e8dc60b64f8c",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-veto-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "a43be438e285abd8405a32928e6164aea78ddd2f204090826b80747e366903d5",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-cycle-substitution-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "ce5659420294d289e1d45149b1b1e61ad8b2a073fe30fc4c9641037d1bac5c44",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "authenticated-spent-identity-substitution-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_anchor_replay_image",
+          "ref": "1c3d113444d08c8e5e8f9ff63c5c2f242dbaa4a74fcabce5bd2dc7a2108ce2da",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "expired-new-admission",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "native_receipt_not_current",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "revoked-issuer-new-admission",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "issuer_revoked",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "historical-replay-after-expiry-and-revocation",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REPLAYED_NO_EFFECT",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "REPLAYED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "native-commit-and-attempt-rollback-together",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "NATIVE_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "stored-native-tamper-fails-closed",
+        "ok": true,
+        "reason": "stored_native_anchor_invalid:native_signature",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "missing-consumption-attempt-fails-closed",
+        "ok": true,
+        "reason": "native_unlogged_commit",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-policy-cannot-open-native-store",
+        "ok": true,
+        "reason": "policy_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "dependency_boundary": {
+          "forbidden_import_attempts": 0,
+          "old_module_imports": 0,
+          "old_search_paths": 0
+        },
+        "expected": "NO_DATA",
+        "legacy_migration_to_r13": "not_certified",
+        "name": "retirement-dependencies-retained",
+        "new_retirements": 0,
+        "ok": true,
+        "r9_dependencies": [],
+        "retirement": "HOLD",
+        "status": "NO_DATA"
+      }
+    ],
+    "summary": {
+      "additional_fractional_path": true,
+      "cases": 34,
+      "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "dependency_boundary": {
+        "forbidden_import_attempts": 0,
+        "old_module_imports": 0,
+        "old_search_paths": 0
+      },
+      "expected_cases": 34,
+      "failed_cases": [],
+      "grave_active_imports": 0,
+      "grave_paths": 6,
+      "native_paths": 3,
+      "runtime_blobs_verified": 2099,
+      "scope": "synthetic pinned Learn-to-Plan source anchor, separate native and abstract missions in one SQLite policy domain; no native third cycle, existing abstract history equivalence, migration to R13, live trust or host authority",
+      "status": "RUNTIME_CHECK_PASSED",
+      "statuses": {
+        "BLOCKED": 22,
+        "NO_DATA": 2,
+        "RUNTIME_CHECK_PASSED": 10
+      },
+      "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+    }
+  },
+  "typed": {
+    "cases": [
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-repair-veto-mission",
+        "name": "repair-veto-native-source",
+        "native_activation_present": true,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "REPAIR_PLAN",
+        "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-reobserve-veto-appeal-mission",
+        "name": "reobserve-veto-appeal-native-source",
+        "native_activation_present": true,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "OBSERVATION_PLAN",
+        "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "mission": "r7-hold-no-activation-mission",
+        "name": "hold-no-activation-native-source",
+        "native_activation_present": false,
+        "ok": true,
+        "original_obstructions": {
+          "act_v01": "source_plan_not_effect_candidate",
+          "mission_v021": "act_action_receipt_digest_missing;act_lower_authority_receipt_digest_missing;act_licensed_effect_receipt_required",
+          "original_phase_map_unchanged": true
+        },
+        "route": "HOLD",
+        "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "DIVERGENT",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "repair-cycle-2-to-3",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "route": "REPAIR_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "FAILED",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 4,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "conflicted-cycle-3-to-4",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+            "source_cycle": 3
+          }
+        ],
+        "review_ref": "ed78805cd58f9cae8e975009f17480afd6c820a1aa64c9fee27898d513bc86e8",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 0,
+        "combined": "MATCHED",
+        "cycle": 5,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "matched-cycle-4-to-5-hold",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+            "source_cycle": 3
+          }
+        ],
+        "review_ref": "1e5aa6663a1bae8ca02bd87a2fc449bfc27b40c5499b9f5994f3f176d6c39731",
+        "route": "HOLD",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "PASSED",
+        "veto_count": 1
+      },
+      {
+        "canonical_cycle": 2,
+        "cycles": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "multicycle-debts-and-history-preserved",
+        "ok": true,
+        "review_debts": 2,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "unchanged-research-hold-remains-hold",
+        "ok": true,
+        "reason": "hold_requires_new_observation",
+        "status": "NO_DATA"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "correction",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b372cb49b124d457cd1427ade829f7222a3cb3d9b951cdf4ddd722ae6d004756"
+          }
+        ],
+        "name": "new-observation-reopens-cycle-5-to-6",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_repair_review",
+            "request_sha256": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+            "source_cycle": 2
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+            "source_cycle": 3
+          },
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "69e300a3e4e76c147d14152aef8e991224c0f06def185a7373e9ae2cf0fb5af7",
+            "source_cycle": 5
+          }
+        ],
+        "review_ref": "10cad982124c8e90ca13c00d9ab86f51a528bf73194d3f84c61a1e38a9b15683",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "appeal_count": 1,
+        "combined": "INCONCLUSIVE",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "observation",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          },
+          {
+            "kind": "reobservation",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          },
+          {
+            "kind": "replan",
+            "source_checkpoint": "b7b3d20a0e02d41e64880dadfd01cca664c83f4298c239902aada3e105440841"
+          }
+        ],
+        "name": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_reobservation",
+            "request_sha256": "f520b9f5c5f29398d809c046ce1fd35fabe4bd47d3264ddf9654cf2164200c05",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "6efdff3da45950dad442abade5f60994db36a4111e7a96eed7aa8b37bf9aaf39",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 1
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "unchanged-native-hold-no-progression",
+        "ok": true,
+        "reason": "hold_requires_new_observation",
+        "status": "NO_DATA"
+      },
+      {
+        "appeal_count": 0,
+        "combined": "CONFLICTED",
+        "cycle": 3,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "inherited_debts": [
+          {
+            "kind": "replan",
+            "source_checkpoint": "0d19cd082ff444053524eefcfc9b31ca3bf0f66e40d53a8ffb138288e2880f08"
+          }
+        ],
+        "name": "native-hold-reopens-on-new-conflicting-observation",
+        "native_cycle_unchanged": 2,
+        "ok": true,
+        "review_debts": [
+          {
+            "kind": "snapshot_conflict",
+            "request_sha256": "8dd6b7727f25d2ec3b381fd17182ca811e5d3aeccd839402034cce6eb16b590f",
+            "source_cycle": 2
+          }
+        ],
+        "review_ref": "908277f9ab4f76acbee0d94ed5fe6086c10e0510f686fa46e9fa70d6d1a9e165",
+        "route": "REOBSERVE_REVIEW",
+        "status": "RUNTIME_CHECK_PASSED",
+        "verdict": "INDETERMINATE",
+        "veto_count": 0
+      },
+      {
+        "expected": "NO_DATA",
+        "name": "missing-signed-observation-is-no-data",
+        "ok": true,
+        "reason": "signed_capture_missing:observation",
+        "status": "NO_DATA"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-observation-signature-rejected",
+        "ok": true,
+        "reason": "review_signature:observation",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "observer-cannot-serve-as-verifier",
+        "ok": true,
+        "reason": "review_signature:verification",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "capture-from-other-lineage-rejected",
+        "ok": true,
+        "reason": "capture_scope_or_content",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "capture-before-source-acceptance-rejected",
+        "ok": true,
+        "reason": "capture_time_or_expiry",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "evidence-incompatible-route-rejected",
+        "ok": true,
+        "reason": "review_route_incompatible_with_evidence",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-request-cannot-reopen-retired-cycle",
+        "ok": true,
+        "reason": "review_request_stale_or_substituted",
+        "status": "BLOCKED"
+      },
+      {
+        "active_cycle": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "history": 4,
+        "name": "restart-and-replay-do-not-reactivate-history",
+        "native_anchor_current": false,
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "counts": {
+          "BLOCKED": 4,
+          "COMMITTED": 1,
+          "REPLAYED": 3
+        },
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "eight-competing-review-successors-consumed-once",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-original-debt-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "119f0b0d53eaeec0fe9477bc473651d467764a37b0c55933b905bc3951499fc4",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-false-effect-receipt-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "56e4738a69846a6aad0e6af757383d0b9b82c085e1702fe0b4a3e0ee73f31f38",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-cycle-skip-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "a2f44aefafa1808ff0c8fda9d0dbc4dbf36873ad06f2f8fe3d31fe6f0b458966",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "signed-dissent-erasure-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_exact_cycle_image",
+          "ref": "8861004879b9fd56bc5649c134b3721c10aa253b52dbe75fafdcfa4849325e81",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "forged-cycle-signature-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_signature:mission",
+          "ref": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "revoked-reviewer-cannot-start-new-cycle",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_issuer_revoked:verification",
+          "ref": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "expired-cycle-rejected",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "review_not_current",
+          "ref": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+          "status": "BLOCKED"
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "review-and-attempt-rollback-together",
+        "ok": true,
+        "result": {
+          "authority_granted": false,
+          "execution_permission": false,
+          "reason": "REVIEW_SUCCESSOR_COMMITTED_NO_DISPATCH",
+          "ref": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+          "status": "COMMITTED"
+        },
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "review-store-append-only-and-tamper-rejection",
+        "ok": true,
+        "reason": "stored_review_invalid:review_signature:mission",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "missing-review-attempt-detected",
+        "ok": true,
+        "reason": "review_unlogged_commit",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "old-native-policy-cannot-open-r14-store",
+        "ok": true,
+        "reason": "policy_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "shared-clock-regression-rejected",
+        "ok": true,
+        "reason": "clock_regression",
+        "status": "BLOCKED"
+      },
+      {
+        "anchor_ref": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "native-anchor-history-and-reservations-unchanged",
+        "native_cycle": 2,
+        "ok": true,
+        "r9_active": true,
+        "research_cycle": 6,
+        "retirement": "HOLD",
+        "status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "active_cycle": 6,
+        "effect_events": 6,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "initial": "9ff5aed8b13c051cd015f0c18d591d1156d24ba96d8afc26fac6b7ef59f5302e",
+        "name": "typed-effect-and-non-effect-common-replan-boundary",
+        "ok": true,
+        "original_mission_cycle": 2,
+        "review_events": 20,
+        "status": "RUNTIME_CHECK_PASSED",
+        "tip": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907",
+        "typed_transitions": 26
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "missions": [
+          {
+            "cycle": 6,
+            "name": "repair-veto",
+            "rows": 27
+          },
+          {
+            "cycle": 3,
+            "name": "reobserve-veto-appeal",
+            "rows": 12
+          },
+          {
+            "cycle": 3,
+            "name": "hold-no-activation",
+            "rows": 12
+          }
+        ],
+        "name": "three-native-missions-and-full-dissent-materialized",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED",
+        "stored_rows": 51
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "effect-learning-cannot-substitute-review-learning",
+        "ok": true,
+        "reason": "typed_branch_substitution",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "native-effect-cannot-start-restricted-plan",
+        "ok": true,
+        "reason": "typed_effect_requires_effect_candidate",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "non-effect-evidence-cannot-replace-effect-path",
+        "ok": true,
+        "reason": "typed_review_requires_non_effect_plan",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-wrong-next-plan-basis-rejected",
+        "ok": true,
+        "reason": "typed_next_plan_basis",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-native-debt-erasure-rejected",
+        "ok": true,
+        "reason": "typed_native_obligation_changed:native_debts",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "rehashed-review-debt-erasure-rejected",
+        "ok": true,
+        "reason": "typed_review_obligation_erased:review_debts",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-cycle-skip-rejected",
+        "ok": true,
+        "reason": "typed_event_image",
+        "status": "BLOCKED"
+      },
+      {
+        "events": 26,
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "typed-materialization-restart-and-idempotency",
+        "ok": true,
+        "status": "RUNTIME_CHECK_PASSED",
+        "tip": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-row-loss-not-silently-reconstructed",
+        "ok": true,
+        "reason": "typed_mission_integrity:typed_materialization_missing",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "BLOCKED",
+        "name": "typed-row-rehash-cannot-change-authority",
+        "ok": true,
+        "reason": "typed_mission_integrity:typed_materialization_prefix_mismatch",
+        "status": "BLOCKED"
+      },
+      {
+        "expected": "RUNTIME_CHECK_PASSED",
+        "name": "typed-and-source-admission-rollback-atomically",
+        "ok": true,
+        "source_review_rows": 1,
+        "status": "RUNTIME_CHECK_PASSED",
+        "typed_rows": 12
+      }
+    ],
+    "summary": {
+      "cases": 47,
+      "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "dependency_boundary": {
+        "forbidden_import_attempts": 0,
+        "old_module_imports": 0,
+        "old_search_paths": 0
+      },
+      "expected_cases": 47,
+      "failed_cases": [],
+      "grave_active_imports": 0,
+      "grave_paths": 6,
+      "original_act_receipts_created": 0,
+      "original_mission_cycle_advanced": false,
+      "research_successions": 6,
+      "runtime_blobs_verified": 2099,
+      "scope": "typed mission successor candidate, exact native effect fixture prefix and non-effect snapshot review; no canonical replacement, real effect, external observation, production trust, debt discharge or live migration",
+      "status": "RUNTIME_CHECK_PASSED",
+      "statuses": {
+        "BLOCKED": 26,
+        "NO_DATA": 3,
+        "RUNTIME_CHECK_PASSED": 18
+      },
+      "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+    }
+  },
+  "binding_probes": {
+    "cases": [
+      {
+        "detail": {
+          "separate_constructs": true,
+          "separate_restricted_maps": true,
+          "separate_validators": true,
+          "shared": 5
+        },
+        "name": "direct_shared_and_variant_identities",
+        "ok": true
+      },
+      {
+        "detail": {
+          "count": 33,
+          "global_identity_occurrences": [
+            [
+              "select_candidate",
+              "Conflict"
+            ],
+            [
+              "select_candidate",
+              "Missing"
+            ],
+            [
+              "select_candidate",
+              "require"
+            ],
+            [
+              "old_sources",
+              "LoopWitness"
+            ],
+            [
+              "old_sources",
+              "Missing"
+            ],
+            [
+              "old_sources",
+              "PASS"
+            ],
+            [
+              "old_sources",
+              "audit_loop"
+            ],
+            [
+              "old_sources",
+              "require"
+            ],
+            [
+              "old_sources",
+              "unpack"
+            ],
+            [
+              "Mission",
+              "mission_api"
+            ],
+            [
+              "Mission",
+              "mission_commit"
+            ],
+            [
+              "Mission",
+              "require"
+            ],
+            [
+              "Mission",
+              "seal"
+            ],
+            [
+              "Mission",
+              "unpack"
+            ],
+            [
+              "Driver",
+              "PASS"
+            ],
+            [
+              "Driver",
+              "PHASES"
+            ],
+            [
+              "Driver",
+              "api"
+            ],
+            [
+              "Driver",
+              "capture"
+            ],
+            [
+              "Driver",
+              "digest"
+            ],
+            [
+              "Driver",
+              "lower_api"
+            ],
+            [
+              "Driver",
+              "replay_stage"
+            ],
+            [
+              "Driver",
+              "require"
+            ],
+            [
+              "Driver",
+              "seal"
+            ],
+            [
+              "Driver",
+              "stage_audit"
+            ],
+            [
+              "Driver",
+              "unpack"
+            ],
+            [
+              "candidate_field",
+              "label_digest"
+            ],
+            [
+              "audit_generation",
+              "Missing"
+            ],
+            [
+              "audit_generation",
+              "NO_DATA"
+            ],
+            [
+              "audit_generation",
+              "attempt"
+            ],
+            [
+              "audit_generation",
+              "outcome"
+            ],
+            [
+              "audit_generation",
+              "require"
+            ],
+            [
+              "audit_generation",
+              "seal"
+            ],
+            [
+              "audit_generation",
+              "unpack"
+            ]
+          ]
+        },
+        "name": "resolved_runtime_globals_identical",
+        "ok": true
+      },
+      {
+        "detail": {
+          "calls": [
+            "base",
+            "successor",
+            "base"
+          ],
+          "correct": [
+            "RUNTIME_CHECK_PASSED",
+            "RUNTIME_CHECK_PASSED"
+          ],
+          "cross_generation": "BLOCKED",
+          "missing": "NO_DATA"
+        },
+        "name": "audit_constructor_isolation_and_missing_conflict",
+        "ok": true
+      },
+      {
+        "detail": {
+          "generation_maps_distinct": true
+        },
+        "name": "candidate_field_keeps_local_map",
+        "ok": true
+      },
+      {
+        "detail": {
+          "base_accepted": true,
+          "successor_refused": "assessment_schema"
+        },
+        "name": "generation_specific_assessment_schema_retained",
+        "ok": true
+      },
+      {
+        "detail": {
+          "import_boundary": {
+            "forbidden_import_attempts": 0,
+            "old_module_imports": 0,
+            "old_search_paths": 0
+          },
+          "new_policy": "KuuOS-Minimal-Core-R20-recovered-generator-research-v1",
+          "policy_hash": "b264ec09f8aecc66effc4c1e3960467299e4f4b345d3c85f300ceba2145f9145"
+        },
+        "name": "new_policy_and_active_import_boundary",
+        "ok": true
+      }
+    ],
+    "summary": {
+      "cases": 6,
+      "failed": [],
+      "status": "RUNTIME_CHECK_PASSED",
+      "version": "r20_binding_probes_v1"
+    }
+  },
+  "recovery_manifest": {
+    "authority_granted": false,
+    "changed_shadow_files": [
+      "dependency_guard.py",
+      "durable_core_r16.py",
+      "generation_base_r16.py",
+      "generation_common.py",
+      "generation_r16.py"
+    ],
+    "declarations": [
+      {
+        "common_ast_sha256": "1e8078df1c3da782bc745c49c3e26c5398d387151b0352261b69c86c9a1f7a3f",
+        "explicit_argument": null,
+        "global_bindings": [
+          {
+            "kind": "builtin",
+            "name": "dict"
+          },
+          {
+            "kind": "builtin",
+            "name": "list"
+          }
+        ],
+        "mode": "direct_shared",
+        "name": "unique",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3"
+      },
+      {
+        "common_ast_sha256": "9f198b332de5b6a044be085af4161b48904c47cba00a0f99dddfd1907a63d5d9",
+        "explicit_argument": null,
+        "global_bindings": [
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "Conflict"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "Missing"
+          },
+          {
+            "kind": "builtin",
+            "name": "all"
+          },
+          {
+            "kind": "builtin",
+            "name": "len"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "require"
+          },
+          {
+            "kind": "builtin",
+            "name": "set"
+          }
+        ],
+        "mode": "direct_shared",
+        "name": "select_candidate",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11"
+      },
+      {
+        "common_ast_sha256": "c6b5218db047b83ab6d6f7e97633c3159a31c3a20193b2c558bdad4992de28d3",
+        "explicit_argument": null,
+        "global_bindings": [
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "LoopWitness"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "Missing"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "PASS"
+          },
+          {
+            "kind": "builtin",
+            "name": "any"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "audit_loop"
+          },
+          {
+            "kind": "builtin",
+            "name": "repr"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "require"
+          },
+          {
+            "kind": "builtin",
+            "name": "type"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "unpack"
+          },
+          {
+            "kind": "builtin",
+            "name": "zip"
+          }
+        ],
+        "mode": "direct_shared",
+        "name": "old_sources",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec"
+      },
+      {
+        "common_ast_sha256": "c6eff9322710ca287e94c29f9245f3a14c1febfd3c59521ed304922cbc777809",
+        "explicit_argument": null,
+        "global_bindings": [
+          {
+            "kind": "builtin",
+            "name": "len"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "mission_api"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "mission_commit"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "require"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "seal"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "unpack"
+          }
+        ],
+        "mode": "direct_shared",
+        "name": "Mission",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a"
+      },
+      {
+        "common_ast_sha256": "614f2d2b81999849a76328ad39b64621b9d2d3b1dd447b6a90f536e064110af2",
+        "explicit_argument": null,
+        "global_bindings": [
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "PASS"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "PHASES"
+          },
+          {
+            "binding_sha256": "7e61d82dfaf7153e67fa506e2564115fd019f1d25058648c05742d46ac1f2f71",
+            "kind": "same_AST_binding",
+            "name": "api"
+          },
+          {
+            "binding_sha256": "7e61d82dfaf7153e67fa506e2564115fd019f1d25058648c05742d46ac1f2f71",
+            "kind": "same_AST_binding",
+            "name": "capture"
+          },
+          {
+            "kind": "builtin",
+            "name": "dict"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "digest"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "lower_api"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "replay_stage"
+          },
+          {
+            "kind": "builtin",
+            "name": "repr"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "require"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "seal"
+          },
+          {
+            "binding_sha256": "7e61d82dfaf7153e67fa506e2564115fd019f1d25058648c05742d46ac1f2f71",
+            "kind": "same_AST_binding",
+            "name": "stage_audit"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "unpack"
+          }
+        ],
+        "mode": "direct_shared",
+        "name": "Driver",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661"
+      },
+      {
+        "common_ast_sha256": "cf9a6235351560c7747a34922f97d28b3712cc3d8799d3f8031b08f057b3e870",
+        "explicit_argument": "RESTRICTED",
+        "global_bindings": [
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "label_digest"
+          },
+          {
+            "kind": "builtin",
+            "name": "range"
+          },
+          {
+            "kind": "builtin",
+            "name": "set"
+          }
+        ],
+        "mode": "explicit_generation_argument",
+        "name": "candidate_field",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd"
+      },
+      {
+        "common_ast_sha256": "061e5a510a243b49068e114f0f369eabad13bc543f2f35f77c1d5a7aba32b54e",
+        "explicit_argument": "construct",
+        "global_bindings": [
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "Missing"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "NO_DATA"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "attempt"
+          },
+          {
+            "kind": "builtin",
+            "name": "dict"
+          },
+          {
+            "binding_sha256": "e1621815e76052cf6cde4b84d0e5de130ad2c5875fea16fc3c349bcb428d5878",
+            "kind": "same_AST_binding",
+            "name": "outcome"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "require"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "seal"
+          },
+          {
+            "binding_sha256": "eccb5bea8e88aa7f1321df89df2bc80bb522ff49d3d77f400763162ee8920f11",
+            "kind": "same_AST_binding",
+            "name": "unpack"
+          }
+        ],
+        "mode": "explicit_generation_argument",
+        "name": "audit_generation",
+        "scope": "static declaration and resolved-binding image",
+        "source_ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e"
+      }
+    ],
+    "direct_shared": 5,
+    "equivalence_scope": "exact extracted declaration images and global binding ASTs; not general Python reflection or mutation equivalence",
+    "execution_permission": false,
+    "explicit_generation_arguments": 2,
+    "new_policy": "KuuOS-Minimal-Core-R20-recovered-generator-research-v1",
+    "old_r16_imports_forbidden": true,
+    "original_generator_lines": 788,
+    "removed_active_generator_lines": 121,
+    "retired_paths_added": 0,
+    "shadow_sources": [
+      {
+        "path": "dependency_guard.py",
+        "sha256": "12c2605e74f4e167560f65c1651e776edd3e553419e58cf29177fc98f972df15"
+      },
+      {
+        "path": "dissent_r16.py",
+        "sha256": "d77c6a350e5e440d2edde14991de680f135da62e0cc6bedf5af773a576c1fb0c"
+      },
+      {
+        "path": "durable_core_r16.py",
+        "sha256": "1b8d4d106f6d85d85a775d53e8a6827ad80e6e844018d9daf3b29fecd0ec3a8d"
+      },
+      {
+        "path": "fixture_support.py",
+        "sha256": "ed36dea688189993ad9e60a13515a8f5c3009d2d45fbf98eff92ebaff1502b4a"
+      },
+      {
+        "path": "generation_base_r16.py",
+        "sha256": "b0da3af9702e5666859613bd08fc501f8d67f09b8b7ff3188f80bab85e451a09"
+      },
+      {
+        "path": "generation_common.py",
+        "sha256": "c6624c8ed29e3a1570f9ef4480f4d9370ca143fb3a897677df7321d08f8c7893"
+      },
+      {
+        "path": "generation_r16.py",
+        "sha256": "ef8c6a4fc4710c1afdfce8ff5eb58d2925c7fdba02794c36518a24dadd6deefd"
+      },
+      {
+        "path": "historical_lifecycle.py",
+        "sha256": "d792b42d0ead09c08287dbfe9027471affe5a2058734e0bc3f10625653f03518"
+      },
+      {
+        "path": "native_anchor_r16.py",
+        "sha256": "08ebc9f75078d0713829def3f7cdde2e7227836204eb7f9befa594b82fe5bf6e"
+      },
+      {
+        "path": "native_binding.py",
+        "sha256": "22aad353b48335814404ebabaa1d4829a7fa18114a292bbd60abda846e5de4e0"
+      },
+      {
+        "path": "plan_payload.py",
+        "sha256": "26aedcb8b0766dd1145b3097cccbd0728fe58450c699d6ae3eb858e735d003fa"
+      },
+      {
+        "path": "reconcile.py",
+        "sha256": "ffb9ba047a36b23121e4fb200329ee46dabf8d963baf0ac7df6bbfb581adb590"
+      },
+      {
+        "path": "review_cycle_r16.py",
+        "sha256": "cd71d708cf62c7b03123d53806dddf181a7e536e8bb601308b30c16def6092a9"
+      },
+      {
+        "path": "run_generation_compat.py",
+        "sha256": "a4282fc62a5c09a99362c7f4e03d6d229a4c3f2e687feb70827a3554813bbbd5"
+      },
+      {
+        "path": "run_native_compat.py",
+        "sha256": "426077af428970c1e161331ece0438ccb06681c1c0a701515c89e6a83472da96"
+      },
+      {
+        "path": "run_typed_mission.py",
+        "sha256": "db8f80b7a88be49d6d602a874d9cf7ad159033e86da922fc44a1291f3db57f3a"
+      },
+      {
+        "path": "test_legacy_compat.py",
+        "sha256": "ed51940325c8c0c513a6c1a2afc1dfad08f462dbd364c46472f48bed4c871ef0"
+      },
+      {
+        "path": "test_successor_compat.py",
+        "sha256": "fd360aa2756e368536d43c30d94bd94da13b7bf191977dd2f239c11cd7fabb2c"
+      },
+      {
+        "path": "typed_mission_r16.py",
+        "sha256": "9da91597ba58aaf6c1d608eb9104483d8baa66096eaabce31852f65f255eedde"
+      }
+    ],
+    "status": "RUNTIME_CHECK_PASSED",
+    "successor_generator_lines": 667,
+    "version": "r20_recovery_manifest_v1"
+  },
+  "prior_reconciliation": {
+    "authority_granted": false,
+    "checks": {
+      "active_import_boundary": true,
+      "four_exact_prior_domain_packet_images": true,
+      "historical_evidence_success": true,
+      "historical_grave_bytes": true,
+      "only_declared_policy_identifier_changes": true,
+      "r10_exact_cases": true,
+      "r10_exact_summary": true,
+      "r15_native_case_status": true,
+      "r15_native_summary": true,
+      "r15_typed_case_status": true,
+      "r15_typed_summary": true,
+      "r9_detachment_observed": true,
+      "r9_seven_restricted_path_images": true,
+      "unit_test_image": true
+    },
+    "declared_policy_identifier_differences": [
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "repair-veto-issuer",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+        "before": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "case": "reobserve-veto-appeal-issuer",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+        "before": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "case": "hold-no-activation-issuer",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "three-native-routes-admitted-without-projection",
+        "path": "admitted.0.ref"
+      },
+      {
+        "after": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+        "before": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "case": "three-native-routes-admitted-without-projection",
+        "path": "admitted.1.ref"
+      },
+      {
+        "after": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+        "before": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "case": "three-native-routes-admitted-without-projection",
+        "path": "admitted.2.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "restart-exact-archive-and-replay",
+        "path": "result.ref"
+      },
+      {
+        "after": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+        "before": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+        "case": "fractional-wa-native-admission-without-rounding",
+        "path": "result.ref"
+      },
+      {
+        "after": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+        "before": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+        "case": "competing-native-successor-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "existing-abstract-mission-requires-real-anchor",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "abstract-reservation-blocks-native-import",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "abstract-basis-blocks-native-succession",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "forged-signature",
+        "path": "result.ref"
+      },
+      {
+        "after": "b0020728fb5ac973f1c20c3b80fdc90965781bf9ec6521c5b8b6e8dc60b64f8c",
+        "before": "650e6b100d61899e8a8682158fcfd3dd7c79c7266f7ec04d39a071523b554334",
+        "case": "authenticated-debt-erasure-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "a43be438e285abd8405a32928e6164aea78ddd2f204090826b80747e366903d5",
+        "before": "613d96742452138a16e295b57687b9f4d2715c6f1a952f2579a922b252afac73",
+        "case": "authenticated-veto-erasure-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "ce5659420294d289e1d45149b1b1e61ad8b2a073fe30fc4c9641037d1bac5c44",
+        "before": "661459c49b66b664b5974fff51029c03797833a46d17cd4ffa08db21ca19de6b",
+        "case": "authenticated-cycle-substitution-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "1c3d113444d08c8e5e8f9ff63c5c2f242dbaa4a74fcabce5bd2dc7a2108ce2da",
+        "before": "7e24f45ae9795f1037872f3285f9cfc03d733af181f3f1032eada1bb5839cdfa",
+        "case": "authenticated-spent-identity-substitution-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "expired-new-admission",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "revoked-issuer-new-admission",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "historical-replay-after-expiry-and-revocation",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "native-commit-and-attempt-rollback-together",
+        "path": "result.ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+        "case": "repair-cycle-2-to-3",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "case": "repair-cycle-2-to-3",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+        "case": "conflicted-cycle-3-to-4",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+        "case": "conflicted-cycle-3-to-4",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "ed78805cd58f9cae8e975009f17480afd6c820a1aa64c9fee27898d513bc86e8",
+        "before": "ed94ad4abafb5d1d749699d069b935cbba3ec22fac5f0bb7b2c578e8035d0a47",
+        "case": "conflicted-cycle-3-to-4",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+        "case": "matched-cycle-4-to-5-hold",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+        "case": "matched-cycle-4-to-5-hold",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "1e5aa6663a1bae8ca02bd87a2fc449bfc27b40c5499b9f5994f3f176d6c39731",
+        "before": "4997a4e07fd09f6d06f00f028b1341ed05c758cd8a7e3f40e6093b2e2fb33713",
+        "case": "matched-cycle-4-to-5-hold",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "79120af89d5eb8f15881abc7a99af611794db0454271f88f7ead842e4dde8da6",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "9e452ea029300255660bcbdb0676bf841404cbfb0ff9217eb3440b08fd66c2c6",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "69e300a3e4e76c147d14152aef8e991224c0f06def185a7373e9ae2cf0fb5af7",
+        "before": "3a2f055d8c63714a63614c0329afe812c49bdc61facf9950b4957f49a3116803",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "path": "review_debts.2.request_sha256"
+      },
+      {
+        "after": "10cad982124c8e90ca13c00d9ab86f51a528bf73194d3f84c61a1e38a9b15683",
+        "before": "a82e84477897048b82002cc72c6ec52b1dc6d784247f623d34ab1f97d2faff09",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "path": "review_ref"
+      },
+      {
+        "after": "f520b9f5c5f29398d809c046ce1fd35fabe4bd47d3264ddf9654cf2164200c05",
+        "before": "a77e4fb51cfceafb56311a778d48017ef8925b2a9ec9f2d28f1b65c088dbb905",
+        "case": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "6efdff3da45950dad442abade5f60994db36a4111e7a96eed7aa8b37bf9aaf39",
+        "before": "652c3683a0d0a24251e22672e58164a853caeacca62e10c35f0469ce1f3e33db",
+        "case": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "path": "review_ref"
+      },
+      {
+        "after": "8dd6b7727f25d2ec3b381fd17182ca811e5d3aeccd839402034cce6eb16b590f",
+        "before": "2206de03ec0bcad4588e430e681124f883b5fa9880da14e21eb32a11a9b0d025",
+        "case": "native-hold-reopens-on-new-conflicting-observation",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "908277f9ab4f76acbee0d94ed5fe6086c10e0510f686fa46e9fa70d6d1a9e165",
+        "before": "9a02973d1537f6f7bc789efdaa5fa28088eadab77e059bcf96bc9d0bcd3d6b3e",
+        "case": "native-hold-reopens-on-new-conflicting-observation",
+        "path": "review_ref"
+      },
+      {
+        "after": "119f0b0d53eaeec0fe9477bc473651d467764a37b0c55933b905bc3951499fc4",
+        "before": "dffdae2698c7d604cd722a61ecddc315ae2d828375a732c83a0d1d26c37255b9",
+        "case": "signed-original-debt-erasure-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "56e4738a69846a6aad0e6af757383d0b9b82c085e1702fe0b4a3e0ee73f31f38",
+        "before": "62a419acd6af0df1b9ad24ca2884daa539f0ae6f1b234b2b989b77e84bb47432",
+        "case": "signed-false-effect-receipt-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "a2f44aefafa1808ff0c8fda9d0dbc4dbf36873ad06f2f8fe3d31fe6f0b458966",
+        "before": "2af1fa9f249a371b00fdbf5d8bb3d2f1646d9bf49812565a8026bb74a78ea3c0",
+        "case": "signed-cycle-skip-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "8861004879b9fd56bc5649c134b3721c10aa253b52dbe75fafdcfa4849325e81",
+        "before": "187d5e2790f5e82ec2a42832692b83b4572a660319f2e1696d7670b47624a3b4",
+        "case": "signed-dissent-erasure-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "case": "forged-cycle-signature-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "case": "revoked-reviewer-cannot-start-new-cycle",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "case": "expired-cycle-rejected",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "6180f549b04b35036d404906cf57c9923896f27dde580f7fcba0e4d16fa7f366",
+        "case": "review-and-attempt-rollback-together",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "case": "native-anchor-history-and-reservations-unchanged",
+        "path": "anchor_ref"
+      },
+      {
+        "after": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907",
+        "before": "cebf25fa2193f10fb5ffa380142a2510a5688efa9ea8a556dab894c5fc9e1dcd",
+        "case": "typed-effect-and-non-effect-common-replan-boundary",
+        "path": "tip"
+      },
+      {
+        "after": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907",
+        "before": "cebf25fa2193f10fb5ffa380142a2510a5688efa9ea8a556dab894c5fc9e1dcd",
+        "case": "typed-materialization-restart-and-idempotency",
+        "path": "tip"
+      }
+    ],
+    "execution_permission": false,
+    "prior_domain_packet_images": [
+      {
+        "actual": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "equal": true,
+        "expected": "c52d332d021ce739dbeedfa6616391ea11b50d40887d3fbb0a0de43c2752b332",
+        "name": "repair-veto-issuer"
+      },
+      {
+        "actual": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "equal": true,
+        "expected": "8fe8bcc21e8dca0255bd0af91121d2ce74f7682f237f909fea096dead2208072",
+        "name": "reobserve-veto-appeal-issuer"
+      },
+      {
+        "actual": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "equal": true,
+        "expected": "ca7e6a6b5909e399f8a81e0cb274f362b71707106e78f8463033fc768288d624",
+        "name": "hold-no-activation-issuer"
+      },
+      {
+        "actual": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+        "equal": true,
+        "expected": "0c58efb9a0885afa4be3c7b968dd03fe96aafb06d188ce6e1067fe3a786e5886",
+        "name": "fractional-wa-native-admission-without-rounding"
+      }
+    ],
+    "r10_cases": 23,
+    "r15_native_cases": 34,
+    "r15_typed_cases": 47,
+    "r9_coverage": [
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "matched-hold",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "divergent-repair",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "divergent-hold",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "inconclusive-reobserve",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "inconclusive-hold",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "conflicted-reobserve",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "RUNTIME_CHECK_PASSED",
+        "name": "conflicted-hold",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "RUNTIME_CHECK_PASSED"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-fresh-stages",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "wrong-stage-order",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "old-wa-reused",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-decision",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-plural",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-wa",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-wa-commit",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-new-wa-receipt",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "old-wa-receipt",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-wa-receipt",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-bridge",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-bridge",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "old-wa-authority-promotion",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "candidate-map-substitution",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "bridge-debt-erasure",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-new-plan",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "old-plan-reused",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "other-plan",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-plan-commit",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "missing-proposal",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "repair-debt-erasure",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "hold-debt-erasure",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "proposal-authority-escalation",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "counterfeit-canonical-compiler",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "hold-activation-escalation",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "previous-prefix-missing-compiler-receipt",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "BLOCKED",
+        "name": "previous-prefix-conflict",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      },
+      {
+        "historical_status": "NO_DATA",
+        "name": "already-compiled-prefix",
+        "old_receipt_schema_equivalence": "NO_DATA",
+        "successor_route_debt_status": "NO_DATA"
+      }
+    ],
+    "r9_full_receipt_schema_equivalence": "NO_DATA",
+    "r9_positive_route_debt_matches": 7,
+    "r9_remaining_historical_case_obligations": 28,
+    "retired_paths_added": 0,
+    "retirement": "HOLD",
+    "scope": "synthetic successor import detachment only; historical read/isolated compatibility probe remains; no live migration or retirement",
+    "status": "RUNTIME_CHECK_PASSED",
+    "total": 159,
+    "unexpected_differences": [],
+    "unit_tests": 55,
+    "version": "r16_dependency_detachment_report_v1"
+  },
+  "reconciliation": {
+    "binding_probes": 6,
+    "checks": {
+      "binding_probes": true,
+      "generation_byte_image": true,
+      "lifecycle_byte_image": true,
+      "native_case_image": true,
+      "old_files_unchanged": true,
+      "only_policy_identity_differences": true,
+      "policy_domain_changed": true,
+      "preserved_r16_reconciliation": true,
+      "recovery_manifest": true,
+      "shadow_files_unchanged": true,
+      "tracked_tree_unmodified": true,
+      "typed_case_image": true,
+      "unit_test_image": true
+    },
+    "formal_refinement": "NO_DATA",
+    "old_r16_module_ingress_forbidden_in_shadow": true,
+    "old_regression_total": 159,
+    "original_generator_lines": 788,
+    "policy_identity_differences": [
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "repair-veto-issuer",
+        "group": "native",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+        "before": "db2a98e643b65da1c4e63ac071c0f86e806f16c04d769ae9635ff4f14620e5b9",
+        "case": "reobserve-veto-appeal-issuer",
+        "group": "native",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+        "before": "1adb8298d5f29f2fdec9979d3935a985e409142e01f1a94e4ec83ca34d43491b",
+        "case": "hold-no-activation-issuer",
+        "group": "native",
+        "path": "envelope_sha256"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "three-native-routes-admitted-without-projection",
+        "group": "native",
+        "path": "admitted.0.ref"
+      },
+      {
+        "after": "8298e84c1bdd5f69e7ee4064e2055bcd3592258a98e2f2446206fc064adeba09",
+        "before": "db2a98e643b65da1c4e63ac071c0f86e806f16c04d769ae9635ff4f14620e5b9",
+        "case": "three-native-routes-admitted-without-projection",
+        "group": "native",
+        "path": "admitted.1.ref"
+      },
+      {
+        "after": "797967d5c631e3ca0ce9c4e69e2327ca86d969a5f5c4f3e8c01a745e5f83cecc",
+        "before": "1adb8298d5f29f2fdec9979d3935a985e409142e01f1a94e4ec83ca34d43491b",
+        "case": "three-native-routes-admitted-without-projection",
+        "group": "native",
+        "path": "admitted.2.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "restart-exact-archive-and-replay",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+        "before": "ed98c1f5d60d5f2974b6f366c760e10d988656fae274c7579c7a3bafdf6734d1",
+        "case": "fractional-wa-native-admission-without-rounding",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "18e16e3fa296b4bc986de534bb8affef0f886bb39abd99fc633c582d9f2ec2e6",
+        "before": "ed98c1f5d60d5f2974b6f366c760e10d988656fae274c7579c7a3bafdf6734d1",
+        "case": "competing-native-successor-rejected",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "existing-abstract-mission-requires-real-anchor",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "abstract-reservation-blocks-native-import",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "abstract-basis-blocks-native-succession",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "forged-signature",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "b0020728fb5ac973f1c20c3b80fdc90965781bf9ec6521c5b8b6e8dc60b64f8c",
+        "before": "af13f93c2cc1db970eac0996b20cbcaa438674fe4b23b3f01d5fac0db4f88dce",
+        "case": "authenticated-debt-erasure-rejected",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "a43be438e285abd8405a32928e6164aea78ddd2f204090826b80747e366903d5",
+        "before": "b56c64f3fe7245256fa469d1e4caf337c729d16cfa4e808c4c41da1d47aa0629",
+        "case": "authenticated-veto-erasure-rejected",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "ce5659420294d289e1d45149b1b1e61ad8b2a073fe30fc4c9641037d1bac5c44",
+        "before": "19dea50235a20639b171b7f0f4769e2e6c469254be6b4dc7be6ccf1e0912a627",
+        "case": "authenticated-cycle-substitution-rejected",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "1c3d113444d08c8e5e8f9ff63c5c2f242dbaa4a74fcabce5bd2dc7a2108ce2da",
+        "before": "6964bd7b6286c3b85db42105caa8243b23b2ffb985a5bd167c5a56704dbd4ba4",
+        "case": "authenticated-spent-identity-substitution-rejected",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "expired-new-admission",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "revoked-issuer-new-admission",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "historical-replay-after-expiry-and-revocation",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "native-commit-and-attempt-rollback-together",
+        "group": "native",
+        "path": "result.ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "b3b2f31135cd137379a3023fa9aea4397b0cd4f71d993f83e7e5f61673862f2e",
+        "case": "repair-cycle-2-to-3",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "f571db6f1f5ac18dc0284a8c4bb1d35e5c484bcc6bc669a27de8f8d4dd9f689e",
+        "case": "repair-cycle-2-to-3",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "b3b2f31135cd137379a3023fa9aea4397b0cd4f71d993f83e7e5f61673862f2e",
+        "case": "conflicted-cycle-3-to-4",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "ddd5ae1b2009c3c67760e238a2d0a9ef688c2b746ff8852a6ae2729a8de7b976",
+        "case": "conflicted-cycle-3-to-4",
+        "group": "typed",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "ed78805cd58f9cae8e975009f17480afd6c820a1aa64c9fee27898d513bc86e8",
+        "before": "040022183ba51dc57d495b6475bd7f0ec8cfa9aedbcfca6bd83972b7d45e38e1",
+        "case": "conflicted-cycle-3-to-4",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "b3b2f31135cd137379a3023fa9aea4397b0cd4f71d993f83e7e5f61673862f2e",
+        "case": "matched-cycle-4-to-5-hold",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "ddd5ae1b2009c3c67760e238a2d0a9ef688c2b746ff8852a6ae2729a8de7b976",
+        "case": "matched-cycle-4-to-5-hold",
+        "group": "typed",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "1e5aa6663a1bae8ca02bd87a2fc449bfc27b40c5499b9f5994f3f176d6c39731",
+        "before": "0519ff678439412683490e100e3ac84bec6aa707c36ebb48b574caa4e6f4bb2d",
+        "case": "matched-cycle-4-to-5-hold",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "f58e27ac88c92f1cdf35bf069ddd4ee8ef1c0fa507113c8a49eef4cc328d25f6",
+        "before": "b3b2f31135cd137379a3023fa9aea4397b0cd4f71d993f83e7e5f61673862f2e",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "f40e95781cf0f6da5404acc1eae4278563197a5482af49d41503550a57c3da23",
+        "before": "ddd5ae1b2009c3c67760e238a2d0a9ef688c2b746ff8852a6ae2729a8de7b976",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "group": "typed",
+        "path": "review_debts.1.request_sha256"
+      },
+      {
+        "after": "69e300a3e4e76c147d14152aef8e991224c0f06def185a7373e9ae2cf0fb5af7",
+        "before": "1484dc4377105ca4e6a95b97931ec4d27ba434aedbfb2d460ca90161a0e80aef",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "group": "typed",
+        "path": "review_debts.2.request_sha256"
+      },
+      {
+        "after": "10cad982124c8e90ca13c00d9ab86f51a528bf73194d3f84c61a1e38a9b15683",
+        "before": "5a5ed0dcfc789cb61148cd59b17e56072cc2fe0d934b53e1939a5b2424621ea6",
+        "case": "new-observation-reopens-cycle-5-to-6",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "f520b9f5c5f29398d809c046ce1fd35fabe4bd47d3264ddf9654cf2164200c05",
+        "before": "820eebedcf17809f7e835cfe19acbe03ac12f56da606378e576fbff7447de212",
+        "case": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "6efdff3da45950dad442abade5f60994db36a4111e7a96eed7aa8b37bf9aaf39",
+        "before": "5227b0abcb981a27a8fc7f49114c4756ad4df861cf6e08826921c1b417f70cc4",
+        "case": "explicit-unavailability-reobserve-cycle-2-to-3",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "8dd6b7727f25d2ec3b381fd17182ca811e5d3aeccd839402034cce6eb16b590f",
+        "before": "fd4bde2718b7eb66760a4fe14a5e9b734ae01bae69b14583906cc53ccdf52d9b",
+        "case": "native-hold-reopens-on-new-conflicting-observation",
+        "group": "typed",
+        "path": "review_debts.0.request_sha256"
+      },
+      {
+        "after": "908277f9ab4f76acbee0d94ed5fe6086c10e0510f686fa46e9fa70d6d1a9e165",
+        "before": "daebea122c4f79c5819331da81572d88ca1e01e9ecf45a57f28a15f7d5cec243",
+        "case": "native-hold-reopens-on-new-conflicting-observation",
+        "group": "typed",
+        "path": "review_ref"
+      },
+      {
+        "after": "119f0b0d53eaeec0fe9477bc473651d467764a37b0c55933b905bc3951499fc4",
+        "before": "53221c97e8d8fd15055198fb790e57ea0c213d3604fdf10fade9b4b819493b7c",
+        "case": "signed-original-debt-erasure-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "56e4738a69846a6aad0e6af757383d0b9b82c085e1702fe0b4a3e0ee73f31f38",
+        "before": "115b343ff1077558579b8f34186706d93e8c36c97701b639c30f96e5e0097b30",
+        "case": "signed-false-effect-receipt-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "a2f44aefafa1808ff0c8fda9d0dbc4dbf36873ad06f2f8fe3d31fe6f0b458966",
+        "before": "0d5845df15e9adda622a90109bfb06490defa21b4e0a6ebbd036168bfa08b922",
+        "case": "signed-cycle-skip-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "8861004879b9fd56bc5649c134b3721c10aa253b52dbe75fafdcfa4849325e81",
+        "before": "d5cee63d0518bdff31a5de9ad10bc1579f12a47cf9355826dd4b0ee2127bb191",
+        "case": "signed-dissent-erasure-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "f571db6f1f5ac18dc0284a8c4bb1d35e5c484bcc6bc669a27de8f8d4dd9f689e",
+        "case": "forged-cycle-signature-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "f571db6f1f5ac18dc0284a8c4bb1d35e5c484bcc6bc669a27de8f8d4dd9f689e",
+        "case": "revoked-reviewer-cannot-start-new-cycle",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "f571db6f1f5ac18dc0284a8c4bb1d35e5c484bcc6bc669a27de8f8d4dd9f689e",
+        "case": "expired-cycle-rejected",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "98c708c21762bda494624ec33ae16120670037c8187727cd7cb09db2023aacad",
+        "before": "f571db6f1f5ac18dc0284a8c4bb1d35e5c484bcc6bc669a27de8f8d4dd9f689e",
+        "case": "review-and-attempt-rollback-together",
+        "group": "typed",
+        "path": "result.ref"
+      },
+      {
+        "after": "694935c403f8448279cc6dd77f187bf870759698381a923e5d577cf5b199c3bf",
+        "before": "86889dc5e168db2a969868ed9f3ccfd74a7cce62707a02e6e41d652faf87027a",
+        "case": "native-anchor-history-and-reservations-unchanged",
+        "group": "typed",
+        "path": "anchor_ref"
+      },
+      {
+        "after": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907",
+        "before": "fa92a33561ec17bc66ed013bb83a4674432193b7a61fc64cc459fd16ea0d64e3",
+        "case": "typed-effect-and-non-effect-common-replan-boundary",
+        "group": "typed",
+        "path": "tip"
+      },
+      {
+        "after": "498975f662c23dc75e2da62dc18cd067ade4a5d788d4022d20415409fc4e7907",
+        "before": "fa92a33561ec17bc66ed013bb83a4674432193b7a61fc64cc459fd16ea0d64e3",
+        "case": "typed-materialization-restart-and-idempotency",
+        "group": "typed",
+        "path": "tip"
+      }
+    ],
+    "production_authority": false,
+    "recovered_declarations": 7,
+    "removed_active_generator_lines": 121,
+    "retired_paths_added": 0,
+    "scope": "isolated refactored generator sources and certified R16 finite regression, not general equivalence or active profile cutover",
+    "status": "RUNTIME_CHECK_PASSED",
+    "successor_generator_lines": 667,
+    "unexpected_differences": [],
+    "version": "r20_recovered_generator_reconciliation_v1"
+  },
+  "lifecycle": {
+    "active_suites": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7_r2",
+      "r8_r2",
+      "r9"
+    ],
+    "authority_granted": false,
+    "grave_paths": [
+      "research/minimal_core/r7/closed_loop_replay.py",
+      "research/minimal_core/r7/run_original_closed_loop.py",
+      "research/minimal_core/r7/test_closed_loop_replay.py",
+      "research/minimal_core/r8/next_cycle_replay.py",
+      "research/minimal_core/r8/run_original_next_cycle.py",
+      "research/minimal_core/r8/test_next_cycle_replay.py"
+    ],
+    "records": [
+      {
+        "historical_cases": 36,
+        "id": "r7-r1-to-r2",
+        "resolved_failure_ids": [
+          "other-replan"
+        ],
+        "retired_count": 3,
+        "shared_count": 1,
+        "successor_cases": 38
+      },
+      {
+        "historical_cases": 39,
+        "id": "r8-r1-to-r2",
+        "resolved_failure_ids": [
+          "missing-legacy",
+          "missing-plan",
+          "missing-compiler"
+        ],
+        "retired_count": 3,
+        "shared_count": 0,
+        "successor_cases": 43
+      }
+    ],
+    "scope": "R9 research regression profile only; no main/runtime deployment change",
+    "status": "RUNTIME_CHECK_PASSED"
+  },
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "cases": true,
+    "tests": true,
+    "probes": true,
+    "summary": true,
+    "artifact": true,
+    "case_bytes": true,
+    "report_bytes": true,
+    "life_bytes": true,
+    "source_bytes": true,
+    "identity_bytes": true
+  },
+  "artifact": {
+    "id": 15944248324,
+    "size": 32151,
+    "reported_sha256": "56947173d1a7f42cb1932c7c7d9ae38bb542ef8b0e71a2f07b359d4db4b9c0ef",
+    "locally_computed_sha256": "56947173d1a7f42cb1932c7c7d9ae38bb542ef8b0e71a2f07b359d4db4b9c0ef",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "binding-probes.json": "addb932573193b7ae543eb9de42e1e75fdf3be27c70b071ee301dcf94faf5349",
+      "compatibility.log": "17e6117e167edc2e43a5fc9356bba9eb2171c4d154553ac0252183ddcc68f1cb",
+      "binding.log": "de89f5210608be1c69fcbed6dec7e4a1af649a3678559bcbedbc44582f3ce5de",
+      "generation-compat.jsonl": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7",
+      "identity.txt": "4356d57b909068f49a14aaf506716dd3456730105748e9c6f21909a45ae16baf",
+      "native-compat.jsonl": "ce9bc470586f1be4f55f367094363b78e0b3e1fd3ebfe423d81e1da7ad22392a",
+      "lifecycle.json": "1d26cc5c38962e107378aa09c6b48968825b264ecb8548c84b46acbed425900e",
+      "r20-reconciliation.json": "d1014bddde3296ebb1a84aa2801b076caca14c9da3e49bbf27b4a6d79ecc4afb",
+      "reconciliation.json": "5931fa88ef634483b74e84974670caff731d337a430cde5ccc63e875b67185aa",
+      "recovery-manifest.json": "797d39c91dbd43a18623aba3b8507614c29437f094214daf97a41e55509e9677",
+      "recovery.log": "797d39c91dbd43a18623aba3b8507614c29437f094214daf97a41e55509e9677",
+      "source-sha256.txt": "36ef2b33ffd7f6748d170b641a6a4e874eb0c01bc4b82c996a499052aa12fe41",
+      "typed-cases.jsonl": "0a96b5abe8abc7fc75e04febd2567b4410dec2d4fc2034d6b2754ea390309559"
+    },
+    "case_logs_and_reports_byte_match": true,
+    "source_and_identity_byte_match": true,
+    "compatibility_full_log_byte_equivalence_not_claimed": true
+  },
+  "warnings": [
+    "2026-12-05T17:34:29.2555461Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Finite regression and resolved-binding checks, not unrestricted Python semantic equivalence.",
+    "Temporary isolated shadow profile; R16 remains historically retained, no active cutover or GRAVE transition.",
+    "New policy domain; no live database migration, production trust or external action.",
+    "No independent R20 job or Lean refinement yet."
+  ]
+}
