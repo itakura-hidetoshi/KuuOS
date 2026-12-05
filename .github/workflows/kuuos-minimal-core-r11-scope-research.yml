@@ -1,0 +1,65 @@
+name: KuuOS Minimal Core R11 scope successor sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r11_scope/**'
+      - '.github/workflows/kuuos-minimal-core-r11-scope-research.yml'
+permissions:
+  contents: read
+jobs:
+  offline-succession:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - name: Fixed source and append-only research scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '88fb3a9274fc6242104c47bc2c3b8db84b0ee02b^{tree}')" = 'ce551c901dc30f33cfbbdbb81f217915ca6ed662'
+          git merge-base --is-ancestor 88fb3a9274fc6242104c47bc2c3b8db84b0ee02b HEAD
+          test "$(git hash-object research/minimal_core/r3/durable_core.py)" = 'ea59f998f55423d9d095972c9fe6c1208ffc68b8'
+          test "$(git hash-object research/minimal_core/r3/minimal_core.py)" = '8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb'
+          test "$(git hash-object research/minimal_core/r3/test_durable_core.py)" = '8564b6725af8b54aa7dd869c6965e5a6017efc2c'
+          test "$(git hash-object research/minimal_core/evidence/r10/r1-ci-47533186193-job-145714729549.json)" = '94f9624c0a4b819ac84033fb039c10b3b15fd4e2'
+          test "$(git hash-object research/minimal_core/evidence/r11/r1-ci-47535118673-job-145720704414.json)" = 'fa0acdcd82626836345b61e271d825a0a63a1fc3'
+          python3 - <<'PY'
+          import pathlib,subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','88fb3a9274fc6242104c47bc2c3b8db84b0ee02b','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r11_scope/','research/minimal_core/evidence/r11_scope/')) or path=='.github/workflows/kuuos-minimal-core-r11-scope-research.yml'),row
+          root=pathlib.Path('research/minimal_core')
+          old=(root/'r3/test_durable_core.py').read_text()
+          expected=old.replace('from durable_core import *','from durable_core_successor import *').replace('mission_replan_not_implemented','mission_successor_requires_authenticated_transition')
+          assert (root/'r11_scope/test_legacy_compat.py').read_text()==expected
+          PY
+          mkdir -p "$RUNNER_TEMP/r11-scope-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r11-scope-evidence/identity.txt"
+          sha256sum research/minimal_core/r11_scope/*.py | tee "$RUNNER_TEMP/r11-scope-evidence/source-sha256.txt"
+      - name: Preserve certified GRAVE profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r9/grave_registry.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r11-scope-evidence/lifecycle.json"
+      - name: Original R2 and successor compatibility and succession tests
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          (cd research/minimal_core/r3 && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v test_durable_core) 2>&1 | tee "$RUNNER_TEMP/r11-scope-evidence/legacy.log" || rc=1
+          (cd research/minimal_core/r11_scope && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r11-scope-evidence/successor.log" || rc=1
+          exit "$rc"
+      - name: Boundary
+        if: always()
+        run: echo 'Fixture-only R2 successor research. No native verifier, migration, production issuer, dispatch, debt discharge, Lean refinement, or GRAVE change.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r11-scope-evidence
+          path: ${{ runner.temp }}/r11-scope-evidence/
+          if-no-files-found: error
