@@ -1,0 +1,3 @@
+# R7 R2: retain independent diagnostics
+
+R1: cda90024e571933d2209755ab9a483276c76080f, run 47521322737, job 145678120649. All 36 cases evaluated: 35 matched their expected evidence-qualified result. The other-replan case was BLOCKED but lost the prior genesis mismatch when the later boundary check raised. Original source and full per-case results are retained. R2 changes diagnostic aggregation, not authorization, replay, source constraints or expected rejection. It requires both independent contradictions and adds mixed missing/conflict and missing-only cases. Uses the original pinned R7 upper fixture without modification. Runtime scope and obligations remain synthetic only.
