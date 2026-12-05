@@ -1,0 +1,166 @@
+name: Qi v6.30 R1 independent natural strict-cone equivalence certification
+on:
+  push:
+    branches: [validation/qi-v630-r1-independent-20261205]
+    paths:
+      - '.github/workflows/qi-v630-r1-independent.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  QI_V626_BASE: 'b8068b32d0ea51a04953990ed4cace1a35e0843e'
+  QI_V626_CACHE_EXPECTED: '{"artifact_id":15904505054,"artifact_digest":"be21755acd4dcf9a6562e5c9f8fe885e79798c32451a1d74156e793474b8aba0","artifact_size":940783078,"source_head":"b8068b32d0ea51a04953990ed4cace1a35e0843e","run_id":47452786550,"run_attempt":1,"job_id":145458568699,"scope_digest":"4586af927a4da234d874363d8d2b1629b2d531da8143042a7d7ab1dc1239cfb6"}'
+  QI_V625_SANDBOX_EXPECTED: '{"artifact_id":15900441796,"artifact_digest":"9e79bf633ab7aea02e6e6444b203d70ce015be98d257d9be75d113972e1e93db","artifact_size":939622665}'
+  QI_V625_BASE: '142f96ec755493d46e5c238bf12b5003a3f85db9'
+  QI_V625_CACHE_EXPECTED: '{"artifact_id":15900156674,"artifact_digest":"e1a18ff2d76d8ca75d6ea7d70eff9331bedca3a3fe2973bb7d05239c98bef2af","artifact_size":940783263,"source_head":"142f96ec755493d46e5c238bf12b5003a3f85db9","run_id":47445375556,"run_attempt":1,"job_id":145433360792,"scope_digest":"9a6429ecd764322a2bed9993a5bc93ff374abb6069c7a2dbff6a48ee261689fb"}'
+  QI_V624_SANDBOX_EXPECTED: '{"artifact_id":15897383254,"artifact_digest":"a7a5e10882203c2feff6d8b02b00023e805f04da8b5083d30e93a631c3d1971b","artifact_size":937552650}'
+  QI_V624_BASE: '6d766a499ab83d7370f3e8483c0e68073ba820d4'
+  QI_V624_CACHE_EXPECTED: '{"artifact_id":15898695776,"artifact_digest":"002475343f45d92ab803598eaf1e33aa857ed86c7e2c808470988714f67cc646","artifact_size":940783164,"source_head":"6d766a499ab83d7370f3e8483c0e68073ba820d4","run_id":47439883116,"run_attempt":1,"job_id":145414524111,"scope_digest":"ef8f19be95cbe2ae7d55d2febe99d04789dd462a9c60053d541b858ede69007d"}'
+  QI_V623_SANDBOX_EXPECTED: '{"artifact_id":15893715516,"artifact_digest":"41e7571d1fb4d07c033d3ca5295214aeb9ac1a5f963a89dade0b32e6a7330b62","artifact_size":935070796}'
+  QI_V623_BASE: '755c7eab446fde2ec46ea5d03732855e50196425'
+  QI_V623_CACHE_EXPECTED: '{"artifact_id":15862067819,"artifact_digest":"43a5a1a9c6d4e0cf35c89814380a1834fb97d6e24c5a89d2c5eacb52630d1422","artifact_size":940783107,"source_head":"755c7eab446fde2ec46ea5d03732855e50196425","run_id":47375340801,"run_attempt":1,"job_id":145188815141,"scope_digest":"59a2f24df96e24fea40c546a485767212583da657c38b3b1d80773d324d177f7"}'
+  QI_V622_CACHE_EXPECTED: '{"artifact_id":15856598140,"artifact_digest":"0edf193aed37a79d718004dd173bb72da8e93ff617543e4795f83f33a49cdfa5","artifact_size":940783229,"source_head":"7219f02b3e6110e46d633d0a396e7e3fb06810cb","run_id":47364511612,"run_attempt":1,"job_id":145150554281,"scope_digest":"bc3f199b1cf677f9ab4dd21247048570a035b7b5067cdcdb11c92165b1c1ef9c"}'
+  QI_V621_CACHE_EXPECTED: '{"artifact_id":15840529547,"artifact_digest":"e57eb07baffc649d7eabb176503861c214d04418cfcfa36e1e20a7ffdad60358","artifact_size":940783232,"source_head":"28648efd931fe29cfea0cc0363eed23644580c98","run_id":47334660564,"run_attempt":1,"job_id":145046864217,"scope_digest":"980eeb011159de01cfa3c2b61c5447e34af2e5280209c5e38e81fc07c612374a"}'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  QI_V627_CACHE_EXPECTED: '{"artifact_id":15910768260,"artifact_digest":"80500199a292c6cb6443f0d35a93afd06960847dd9eacf561d8c1b633fb9ea37","artifact_size":940783252,"source_head":"4a6dcdfbc520ee37b3dc280f39f40ea2092cd427","run_id":47468957839,"run_attempt":1,"job_id":145512589552,"scope_digest":"2e5ce8aed4a219a8727c46c2a09acaa31e4d1f9b2b91a01b48d33e138d0a02a1"}'
+  QI_V628_CACHE_EXPECTED: '{"artifact_id":15914722904,"artifact_digest":"d3d0dbd5c5486dc1ce1ffffdc45cdc76887fbdc7cf98cc3732868f19a80f06df","artifact_size":940783248,"source_head":"20bff292bf132a629ebcb754409552e14dbb9aa6","run_id":47478056482,"run_attempt":1,"job_id":145542130978,"scope_digest":"11f5b8e2bb375fd44e352248485d3cd0acd546f801230bb60117c873f81a36f5"}'
+  QI_V629_CACHE_EXPECTED: '{"artifact_id":15923785298,"artifact_digest":"718089a0c06de00c74e3bf670ce27f333d6233d91d74099dc34cd0673316dfe7","artifact_size":940783192,"source_head":"b9471d869fe43c46b0ebbc3715fe7123f0ee9206","run_id":47497772259,"run_attempt":1,"job_id":145604668645,"scope_digest":"c07ffca04dc8ca638f81462ba6f0af09a567be5b45c3321b736a19208f9ebaf2"}'
+  QI_V630_CACHE_EXPECTED: '{"artifact_id":15927347164,"artifact_digest":"bb59cdd879c8d0c8dbf71757a73437d12151a897546ffa803e4f4df472e7b9d2","artifact_size":940782974,"source_head":"7d9b2df90531c304e4c5f7d3e63914f6b0c783db","run_id":47507295648,"run_attempt":1,"job_id":145634375975,"scope_digest":"3f71b71045da08a48aec004b7d2766fa4184fc78d1f64d7adeeef203ae4d85bd"}'
+  BASE: '7d9b2df90531c304e4c5f7d3e63914f6b0c783db'
+  BASE_TREE: '9c5a0a1e3bc24fd984cb1963b1366f6c939919af'
+  SOURCE: 'formal/KUOS/Architecture/QiC60SharedEdgeGlobalNativeBicategoryV6_26.lean'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Allocate isolated evidence and check disk capacity
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v630-r1-independent-evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/qi-v630-r1-independent-evidence/research-head.txt"
+      - name: Exact canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '7d9b2df90531c304e4c5f7d3e63914f6b0c783db'
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+      - name: Exact candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fixed input blobs and syntax of harness
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.lean)" = b269845fe05f602a097400a3459f60ec99c7bab2
+          test "$(git -C canonical hash-object formal/Kuu/Strict.lean)" = 3de6a7b3e95bc657e9b46275b97df77c0f12c59d
+          test "$(git -C canonical hash-object formal/Kuu/Presentation.lean)" = b3d8ac68e70b3bc5086eefaca29f24316189095c
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.lean)" = a819692cb3d6cc9567d5e5cfaa250374f87b68ec
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeK5V6_12.lean)" = fe1669079143c8ca2eb68f45473574bd2d2546a7
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedHorizontalPeifferInterchange.lean)" = bcf067010955c3bc82c2dc82820a4d3df73231b9
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.lean)" = 93e2d9162f037ae078de7a844183753c3e3e8a4e
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.lean)" = b4ab93d37acff7c04a2148debe8a7348323c7fb3
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.lean)" = bc71b4f8c03cea9d7ae973d3162c04a9f8f91cd7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.lean)" = 8846708dd51d264f3349c91f68f53d8eaa9010c7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.lean)" = 8f1578c8d7db7086e1e5232a2c7f38c35622ea45
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean)" = 087ce67e7f7e137c9c734f77ee662db366b2f1de
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5ReorientedTypedNineCycle.lean)" = 9d1d85eddb04fd563f4626f7d66d7ee09fc56907
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5ReorientedPentagonatorPeiffer.lean)" = 0d3761f981bae079aaaf40a78c801719dea7c271
+          test "$(git -C canonical hash-object formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean)" = 029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean)" = 2cf6fe9083f27d331460ae998b997300f21f6e1f
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean)" = 58f43d45e2a49959d7565ec47f528dea761bb4ca
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean)" = 81dc1c01cfe2426d4225c7931acc2e537e4297a9
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeFaceSupportedIncidenceDiagramV6_23.lean)" = 02f8a5e8c1afe4d220a9237f3b44316ad9b52748
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNativeIncidenceCoherenceV6_24.lean)" = 4d5beac34e88f1e92fdd3cdeaad098be592827bb
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictIncidenceLimitV6_25.lean)" = 96622dbe0faa34da82ef99b3ea7cc746bf93f80b
+          test "$(git -C canonical hash-object "$SOURCE")" = 7e43341a5ecc461748f43f7cc72fc5972ae63d4f
+          test "$(git -C candidate rev-parse 'HEAD^')" = e705732f2d81fdccb47bc3fc13279ab39316ab31
+          test "$(git -C candidate rev-parse 'HEAD^^{tree}')" = c7304b18cc738f445382fdedc1fb34e9b24b1694
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeBicategoryIncidenceV6_27.lean)" = 078d4cbb7ec2ac77f1c56c535d75f3668e49707b
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictPseudofunctorIncidenceV6_27.lean)" = 8858751e10a33654dac67221e83d85c887d37a9b
+          test "$(git -C candidate hash-object scripts/qi_v627_r2_sandbox.py)" = 3ee980991007bd4b10a890aa40b1d0f6ae3e5d0e
+          test "$(git -C candidate hash-object scripts/qi_v627_r2_independent.py)" = 345397179ad6faae02d053026e05cb13eae25a98
+          test "$(git -C candidate hash-object scripts/qi_v628_r1_sandbox.py)" = f6fe7f515884a4c9848d9a00e721348e921ed0b2
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictConePrelaxDescentV6_28.lean)" = c480c91eb0c933bf600aea271885f443525f8473
+          test "$(git -C candidate hash-object scripts/qi_v626_r2_sandbox.py)" = 697eeb93a13febcc472c646d9cdf1f808d1c5d6c
+          test "$(git -C candidate hash-object scripts/qi_v625_r1_independent.py)" = 80bc4f88f28e6446813ad445c1fa7186e5c8ff22
+          test "$(git -C candidate hash-object scripts/qi_v625_r1_sandbox.py)" = ddd2cea5eeb75490a989f062710192c613d9904f
+          test "$(git -C candidate hash-object scripts/qi_v624_r1_independent.py)" = 71394eceb06e33b74b5ab904436a872d39bf6519
+          test "$(git -C candidate hash-object scripts/qi_v624_r1_sandbox.py)" = 6162878d9593953c508ec597c708a3fd666a50e3
+          test "$(git -C candidate hash-object scripts/qi_v623_r2_independent_retry.py)" = a20ee9b60754734694033f890ed9e86030f0624f
+          test "$(git -C candidate hash-object scripts/qi_v623_r2_sandbox.py)" = 551e32f94d15d2a4c66895612e5d84319da84f4d
+          test "$(git -C candidate hash-object scripts/qi_v622_r2_sandbox.py)" = e3cfd47e5ec1171234307dcdcb510932a5821576
+          test "$(git -C candidate hash-object scripts/qi_v621_r2_sandbox.py)" = e636e09777db4c328a8dfdd8221cb105acc7d7b7
+          test "$(git -C candidate hash-object scripts/qi_v628_r1_independent.py)" = 2c8db94d4e3dd3f9cfaf55ca8d4505794858ac64
+          test "$(git -C candidate hash-object scripts/qi_v629_r1_sandbox.py)" = b04db049cb73bc0e3c407c806d79910a7b612521
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictConeDescentV6_29.lean)" = 926b3da0d88d61df5345ad9839785319291baa69
+          test "$(git -C candidate hash-object scripts/qi_v629_r1_independent.py)" = 68475e3bdfba01b78e7dd64ad20af439746df01d
+          test "$(git -C candidate hash-object scripts/qi_v630_r1_sandbox.py)" = 7bef1da05215eab02adcdb316686a30ef1482888
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrictConeNaturalityV6_30.lean)" = bf4212a62da07a576d72b3f6dcbe340db66a11d2
+          test "$(git -C candidate hash-object scripts/qi_v630_r1_independent.py)" = 6f2a3b91d487bb87cbf649de01ad0aef8e821cd4
+          python3 -m py_compile candidate/scripts/qi_v630_r1_independent.py candidate/scripts/qi_v630_r1_sandbox.py candidate/scripts/qi_v629_r1_independent.py candidate/scripts/qi_v629_r1_sandbox.py candidate/scripts/qi_v628_r1_independent.py candidate/scripts/qi_v628_r1_sandbox.py candidate/scripts/qi_v627_r2_independent.py candidate/scripts/qi_v626_r2_sandbox.py candidate/scripts/qi_v625_r1_independent.py candidate/scripts/qi_v625_r1_sandbox.py candidate/scripts/qi_v624_r1_independent.py candidate/scripts/qi_v624_r1_sandbox.py candidate/scripts/qi_v623_r2_independent_retry.py candidate/scripts/qi_v623_r2_sandbox.py candidate/scripts/qi_v622_r2_sandbox.py candidate/scripts/qi_v621_r2_sandbox.py candidate/scripts/qi_v627_r2_sandbox.py
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore trusted pinned dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore exact certified main project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v630-r1-independent-evidence/canonical-cache.log"
+      - name: Reject missing verified cache rather than cold project recomputation
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+      - name: Resolve exact external dependency pins only
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Fresh independent natural strict-cone Lean and replay exact actual MCP evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 candidate/scripts/qi_v630_r1_independent.py --root canonical --candidate candidate --cache-log "$RUNNER_TEMP/qi-v630-r1-independent-evidence/canonical-cache.log" --out "$RUNNER_TEMP/qi-v630-r1-independent-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v630-r1-independent-evidence/independent-execution.log"
+      - name: Retain evidence including all failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v630-r1-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v630-r1-independent-evidence/
+          if-no-files-found: error
+          retention-days: 14
