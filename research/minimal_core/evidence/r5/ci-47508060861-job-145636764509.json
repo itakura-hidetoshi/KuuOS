@@ -1,0 +1,1896 @@
+{
+  "record_kind": "observed_github_actions_runtime_fixture_evidence",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "tested_head": "086c757f7fb6be353f60f28c769ac3e9c87d4bed",
+  "tested_tree": "31bbded1894332e246809f9fd0a8161998206348",
+  "run_id": 47508060861,
+  "job_id": 145636764509,
+  "run_attempt": 1,
+  "run_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47508060861",
+  "job_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47508060861/job/145636764509",
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "job_conclusion": "success",
+  "started_at": "2026-12-05T10:11:14Z",
+  "updated_at": "2026-12-05T10:11:32Z",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Fixed source and additive research scope",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Offline R3 R4 R5 regression",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Original six-edge constructor fixtures at fixed commit",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Original Observe Verify Learn ledger replay at fixed commit",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Certification boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Post Run actions/checkout@v6",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    }
+  ],
+  "regression_log_lines": [
+    "Ran 113 tests in 3.369s",
+    "OK",
+    "Ran 30 tests in 0.552s",
+    "OK",
+    "Ran 28 tests in 0.047s",
+    "OK"
+  ],
+  "head_log_line": "head=086c757f7fb6be353f60f28c769ac3e9c87d4bed run=47508060861 attempt=1",
+  "original_six_edge_results": {
+    "status": "RUNTIME_CHECK_PASSED",
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07",
+    "runtime_blobs_verified": 2099,
+    "results": [
+      {
+        "edge": [
+          "DecisionOS",
+          "PluralDecisionOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:DecisionOS",
+          "validator:PluralDecisionOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f1ab5c0c77bac2f60314c1104555d7c2a7840f81e81befd288fb8756fdc02ebd",
+        "source_sha256": "c9bacf784e97f3eef3a51cd0546fee8c1ee548d03fb428026929895d89e6b4ea",
+        "target_sha256": "b100a6b0f436cc952ef569e35e930aa77bf9e4b1fc3deca778b25423e46f66e4",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "DecisionOS",
+          "PluralDecisionOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0929e15158e3b47dc04e942ad2d133d6dfd57f08949f09acbb746ef62e7e10eb",
+        "source_sha256": "c9bacf784e97f3eef3a51cd0546fee8c1ee548d03fb428026929895d89e6b4ea",
+        "target_sha256": "815e6e3de3ff2aa9a03d607d4ab6bbd29e12dfe3396c5ac586b1530fbc558bde",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "PluralDecisionOS",
+          "WaOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:PluralDecisionOS",
+          "validator:WaOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "53def8d35a94b7ac533f79eed7e97e5614adc454ee371012b1fbe7d76719c992",
+        "source_sha256": "1beb3809d369ad4f1db714b52f17b87861a01bfcbf4f941dd5d25e38cf4ed6b7",
+        "target_sha256": "0fc64eceabe0b76af7926bfc97ed30ca1bf3a5b21caa60bb94d76f134e3bead3",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "PluralDecisionOS",
+          "WaOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "4a5099b0e9c3ed8b6b4b1cc3475e88c7fd7c34ea543106969b800b22a4b5a448",
+        "source_sha256": "1beb3809d369ad4f1db714b52f17b87861a01bfcbf4f941dd5d25e38cf4ed6b7",
+        "target_sha256": "69708b5bc4b62c00c9ccf5f90656d0dd450fe0fcc620f8b0265a0da38c2e5e41",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:WaOS",
+          "validator:PlanOS",
+          "initial_target_scope",
+          "wa_activation_full_reconstruction",
+          "full_initial_state_reconstruction"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "643d7adcaedc8af5757604e2f7102c7fa258b3c036768feff8676690df2dc7b2",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "4d4aba8eb9dbef1a320e39796d444527b7e826dbd29b52621f20e710406f79a6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "5a3cf901807dfcc9508ead89217ddaf4623491d0087d6cbb1ce43eebaff6a094",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "2180ef83da4839a16237c8d47fff6a6f8d8955105f79af5399e70850d212888c",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "WaOS",
+          "PlanOS"
+        ],
+        "case": "resealed_wrong_route",
+        "status": "BLOCKED",
+        "issues": [
+          "wa_activation_not_constructor_image"
+        ],
+        "checked": [
+          "validator:WaOS",
+          "validator:PlanOS",
+          "initial_target_scope"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "bb87aff4992c6bf18585f3000e00b68061a97c24665b6a36c8c3fff21555ac9e",
+        "source_sha256": "d1054e7f1c8b03dc639917d19c527f81db49fc0718acd5c32a1936ec8cffd1fe",
+        "target_sha256": "4d4aba8eb9dbef1a320e39796d444527b7e826dbd29b52621f20e710406f79a6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved",
+          "actual_mission_replan_and_scope"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ActOS",
+          "validator:ObserveOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "9f2cfff2539e30fe75dbc08d8646d1028009ccf5c8edab8f7059f83a959d5020",
+        "source_sha256": "3edba332e124896efff1d66b829a1c5b254126f7d9d328a23260811ba7ee7693",
+        "target_sha256": "f7316503a864c97ab4ec7e5e4aefe7a793ca6de59e8d1e724fc1d2c2bb9fff12",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f5d8e90f9bff410a016fef8663ff9aa8511f5f7987259f4884bd817cfc2f99a8",
+        "source_sha256": "3edba332e124896efff1d66b829a1c5b254126f7d9d328a23260811ba7ee7693",
+        "target_sha256": "93245d5d42f0b6ae2cc040b874d751b74c4dbd87fefe7da2b99b180a53456648",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ActOS",
+          "ObserveOS"
+        ],
+        "case": "resealed_missing_host_receipt",
+        "status": "BLOCKED",
+        "issues": [
+          "source_host_receipt_missing"
+        ],
+        "checked": [
+          "validator:ActOS",
+          "validator:ObserveOS",
+          "initial_target_scope"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "f6cfa7b18af1f1d38feccac368335ad2f427ce484d560dab53cfe58352b65219",
+        "source_sha256": "6fd58763683caee0c188e02ff7bf324b7a0e1f686208e9c841a8cd19da0f9bb3",
+        "target_sha256": "ef31b6e489441f91f0000345979158951aacfadb0e9833813fb5b684e6c10036",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "eb704b82bbb0e292d8514b0819218ff918888cf766f85a86019a25cc80376648",
+        "source_sha256": "d495048142ceed2d79205dbf97bd70d3ab3940899a0b4011d28c3be4757f7a37",
+        "target_sha256": "f6c3ac4cf23bc8cc2a0e574fa4c07a090b3ade5740246ba4ba5fe8a00d09afde",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "be02d9a5ca8ecb8dca3c4567f557f11f018970b722ef05e87cb14f8df3e03dd2",
+        "source_sha256": "d495048142ceed2d79205dbf97bd70d3ab3940899a0b4011d28c3be4757f7a37",
+        "target_sha256": "d2e069601b331f52f63e45c81b7c20ed3c03d3a3534514670956477a83ea0c26",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "16ac6dd06959bed5a1cf664977e30780d9d43d58d0dc789044b62d226f272997",
+        "source_sha256": "fcc188c9b2543da5ad138bff6fedf4fb6135f2b3ffd90bba2b6f9efb8d91cb52",
+        "target_sha256": "efb69e1fe68e7d007fcba3aac9aafcc06eb16c092ec93333d7bc273a6b0ba0af",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "3b18dcc78aadf8634178e3355c932c8c4fd3dfcab43599ac8e346ad28dcb2d6e",
+        "source_sha256": "fcc188c9b2543da5ad138bff6fedf4fb6135f2b3ffd90bba2b6f9efb8d91cb52",
+        "target_sha256": "0cbe231428614451f6d908ea0110c061139d98e038b3fc873cafa50b19e3546a",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "a5adc8c09cea183cb5cbca2d151cdee29b4adc2795faf6fa0facc779c5ffc95b",
+        "source_sha256": "046e011ebdeb63656b86b29629e40ce436e76ffa10fa40b9006d62e454c16fa8",
+        "target_sha256": "c270c58fd38685273da47ac547544a775a71e83605fe142a772410ad1b27f69e",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0d46a5b7b249f7b2345a54b165256ee06e355fe8a9d1924ba21c7b0cd1669931",
+        "source_sha256": "046e011ebdeb63656b86b29629e40ce436e76ffa10fa40b9006d62e454c16fa8",
+        "target_sha256": "ef6e99662769b74006c39ccaa29ec66269ff7f9cd4c12248e3937a88e21d5f22",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:ObserveOS",
+          "validator:VerifyOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "2f7d8eba77b3c5e6dfaec4cd16f9419c1ea8d6654b13371e08ffc64aaa080989",
+        "source_sha256": "9ff67f30fc39504b8cdd37e853e90e2e1568c08fc412185f23cd860dc89ffd24",
+        "target_sha256": "108124d49429fa346dc2147512aca72ca411c25e247670b338c6c2aa3ee8a665",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "ObserveOS",
+          "VerifyOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "b9c8ba329615c751b2d8a8a6addfcbf2e8052616ef2df9e3e0369d29e8249aec",
+        "source_sha256": "9ff67f30fc39504b8cdd37e853e90e2e1568c08fc412185f23cd860dc89ffd24",
+        "target_sha256": "22452d6811c020588f24f15c70ebc6103eb0e305b7dec2da4ccb5d0c0a6e86da",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "9b39347282a00c4fd2feeea63b8a65bfa151b0f57c205c986c95a4b27e783924",
+        "source_sha256": "09111f46e1ebb3614a83d6fe6da45ed68c43d8e177f6a93601ebd509fcf8e661",
+        "target_sha256": "d9408fc38a6705f047d1c48b27f19a45e9cac50bb8f3d0cfe6bfa6846ff17be6",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "0fda967810cf0910649957fd0a2dd36055d8dbbf4a14aae21d6aeb9c94abcda1",
+        "source_sha256": "09111f46e1ebb3614a83d6fe6da45ed68c43d8e177f6a93601ebd509fcf8e661",
+        "target_sha256": "b08f26c17ee9fb64777edc18aafaa07da666d4599172bcad9fb956a21986bc1a",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "2de0d623badf40038b0aa3ee5fa46b58e9bbab5e205ae762a7d656599deb6d1b",
+        "source_sha256": "cc8d1b195686c1f9b5478c2622a6ff3464f950c33fcfc5dacebb356f6e007021",
+        "target_sha256": "04c149f3f4b74885f4b0905239e7352dfcee86d62554703b38cd2ac3f9fada3d",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "314dbc2efce0588ef02a85d941187bf1496babc793a88645a0d0a919671e68ff",
+        "source_sha256": "cc8d1b195686c1f9b5478c2622a6ff3464f950c33fcfc5dacebb356f6e007021",
+        "target_sha256": "972565b0dc69b6cc15bb60bf9199cf3fb97248ee8a9cfa9090c2bff1d7223d48",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "positive",
+        "status": "RUNTIME_CHECK_PASSED",
+        "issues": [],
+        "checked": [
+          "validator:VerifyOS",
+          "validator:LearnOS",
+          "initial_target_scope",
+          "full_initial_state_reconstruction",
+          "original_v02_handoff"
+        ],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "329e56db66e822dba9956a9f92a1527a8a488e155614581e3ad3c08eaa5b15a1",
+        "source_sha256": "958f1bb09a181ad8bb2edc11b7e652ae62c1af451b4ee842783e44daea119777",
+        "target_sha256": "159464b55ba3e9c26e7985e99969831fa6256602c4f144ae6b292da9a48b2048",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      },
+      {
+        "edge": [
+          "VerifyOS",
+          "LearnOS"
+        ],
+        "case": "mission_substitution",
+        "status": "BLOCKED",
+        "issues": [
+          "mission_mismatch"
+        ],
+        "checked": [],
+        "mode": "original_checkout_initial_state_only",
+        "request_sha256": "378292e6facd539395d72800006ff65b5279363634616de9b63ea27837bb67d2",
+        "source_sha256": "958f1bb09a181ad8bb2edc11b7e652ae62c1af451b4ee842783e44daea119777",
+        "target_sha256": "2074413abd48106f518b83ca263cec7bb6ddab08fefbbc643f3941adef6ed84f",
+        "formal_reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+        "admission_status": "NO_DATA",
+        "authority_granted": false,
+        "obligations": [
+          "trusted_request_and_issuer_binding",
+          "authentic_source_and_external_evidence",
+          "refinement_not_proved"
+        ]
+      }
+    ],
+    "scope": "original synthetic fixtures only; no external effect/authority/refinement"
+  },
+  "original_store_replay_summary": {
+    "case_count": 38,
+    "commit": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+    "complete_transitions": 84,
+    "counts": {
+      "complete": 16,
+      "missing_suffix": 16,
+      "resealed_commit_index": 3,
+      "unchanged_digest_snapshot": 3
+    },
+    "native_recovery_counterexamples": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "runtime_blobs_verified": 2099,
+    "scope": "original synthetic fixtures, original stores and replay kernels, no external effects or authority",
+    "status": "RUNTIME_CHECK_PASSED",
+    "tree": "5a2ece3fc3c556c5e0387e015ef69db4539d5d07"
+  },
+  "original_store_replay_results": [
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 6,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 6,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification"
+      ],
+      "reconstructed_sha256": "015eb2102c715e6a295f47d4609e43b99a833450e1fcd5c533bf28ba46fac948",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "63723c2cbb025ff059bdcaf3f94a7c00178246114d21ff19ed5d99320d866acd",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 6,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "2ec3d8d83fedf102215943093bff0f955fd4cfbb9062e78a4e8516aa8b4bfa9b",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "739b825d6b25d699dd576337e08978595f642c52e3141022309a4a7a0fa37135",
+      "status": "NO_DATA",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "unchanged_digest_snapshot",
+      "checked_steps": 6,
+      "errors": [
+        "snapshot_invalid:['observe_state_digest_invalid']"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 6,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "015eb2102c715e6a295f47d4609e43b99a833450e1fcd5c533bf28ba46fac948",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "bd4a9d10d3c1a0174f5153baadae04e1458512c9194d48fa6bfcad0aadf1043b",
+      "status": "BLOCKED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "resealed_commit_index",
+      "checked_steps": 0,
+      "errors": [
+        "commit_index:1"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 6,
+      "missing": [
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "verification",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "bec49aeac4bf8e3dfd69071f9226d54a029fcfe2285f9d9f88dde1ac20c5404b",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "147f7102af3054178f8b6971078ba2493281bfeb420a834a7f0f7bb4fdd4f5a6",
+      "status": "BLOCKED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning"
+      ],
+      "reconstructed_sha256": "dcd97ba6bb52e25f9883d2433832cc686d4902c6713269c537327fa4e4cee86b",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "f9fa491c5f48c0930cb0a5a8832b695b3af4b21b1ef84e169f8c0724b5071f5e",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "2df941d387f0484e0c77343d54533dde95af69d8361fef2bf8a00dc26c63492c",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "b357296cab647667f764d7ca09108e3d3f4de12be8570b38b31ecbd43a7a1e23",
+      "status": "NO_DATA",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "unchanged_digest_snapshot",
+      "checked_steps": 5,
+      "errors": [
+        "snapshot_invalid:['verify_state_digest_invalid']"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "dcd97ba6bb52e25f9883d2433832cc686d4902c6713269c537327fa4e4cee86b",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "b15734d5aaa6c1396a0d2b2404237131f24243b3b80659a9969f404dd2b79457",
+      "status": "BLOCKED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "resealed_commit_index",
+      "checked_steps": 0,
+      "errors": [
+        "commit_index:1"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 5,
+      "missing": [
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "matched",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "ed1c60f0f6913b1503a09e472e9197ce3796e3cb25fe8457cd16e381aea6290c",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "ddacf4c1ffd3603f5e1743d23114269e931dd9187e4695896729bf1f13ef2bc5",
+      "status": "BLOCKED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-reinforcement",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "replan"
+      ],
+      "reconstructed_sha256": "ff5c40d8f502c02c13c62276f477fe87c58180750886033adcf5223f26bcb1b1",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "41647722285270839dde5ed42ef57b8539eb38ef655b6eb3719c4874d725e101",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-reinforcement",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "4aa8a5ddb8b00b60e9332f6faa20036f9e4f139f628077eda021390ff1c27211",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "d751d56fbd405f8d69d9c7ffb8a6b9d8a6f345e60975f26b826be467ec5de3e4",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "unchanged_digest_snapshot",
+      "checked_steps": 5,
+      "errors": [
+        "snapshot_invalid:['learn_state_digest_invalid']"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-reinforcement",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "replan",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "ff5c40d8f502c02c13c62276f477fe87c58180750886033adcf5223f26bcb1b1",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "fb1dd34e04bd03f896a77d815b2540c43585f0662fcfe7db0ca1bb5add433bef",
+      "status": "BLOCKED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "resealed_commit_index",
+      "checked_steps": 0,
+      "errors": [
+        "commit_index:1"
+      ],
+      "expected": "BLOCKED",
+      "expected_steps": 5,
+      "missing": [
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-reinforcement",
+      "native_recovery_returned_original": true,
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "cb4f20d22ea0fcd077f7aeced9a70ed0022b62ef9b60e054fd002e9bf7f3da7e",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "7f6ad1fc521986cb7c4a7475ec11126dc0bad3eae986b15d47a0f22230b4f725",
+      "status": "BLOCKED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "replan"
+      ],
+      "reconstructed_sha256": "2c785ab71ae6ae480a49a06a800ccc8390bd848df6c2ba880cd167423e85129c",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "9493eda3a03af189a2e83a88927cfa54bce238e94fb59049cf60cef7867f5a85",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-matched-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "38359a542fc322bfef34b9849c30b422ec64d57b09b03ac8d27b28673b28d45a",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "512cc1a3b7c7d85dbf09ce88e34506738f2d5541ef87381d8a618f8fac4cfce7",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 6,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 6,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "divergent",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification"
+      ],
+      "reconstructed_sha256": "1252ee1774e3a80d3d5225c7fddf906da01ac01ce4719c9140310bc2fd276f4a",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "b3a4e1cd170a1c386a5ca8cb94885a3c899f02aac3818051f7d6ab88b1484189",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 6,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "divergent",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "b768f16587feeec19fa2257cce61e5b81fbc671c8ae9d0c394445dda7d5bb90f",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "dbcdf08d6aeb76beca63c6780c6ce917a8198c3bc1335cf540ce02a29946f034",
+      "status": "NO_DATA",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "divergent",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "correction"
+      ],
+      "reconstructed_sha256": "f88628ca619ab8b9aa7510c2fa7c4aa7c92d71ec0b0d953fd4de9f4681d40819",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "298121b57d00eb9767d0c8053f174751b2e7e5382ede12e43f17785ae74e1b0b",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "divergent",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "correction",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "30850b5c3be776bdc7eb78642c064c2eea4468f46b6019aa99cfbacd6fd234a1",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "7e52a26fb402c7f0652dcf1502a87af43dbb5a353332173127ee17a9b3eeda0e",
+      "status": "NO_DATA",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-divergent-repair",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "reconstructed_sha256": "743c7492c9ac0a3d3eec8e3b38500363636256178b1efcfa9ce9e0b393c896fb",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "18165db58a97b751d0028046d65e0ed6a10aa44a3d18ada2147985f9a37ab77c",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-divergent-repair",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "correction",
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "f9f9556c283f6a57a55d6364585344f3c0ecf50c342a589a93a7d362d1090a84",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "1a210bfc6360d077ae0289d7e3b00a923c100eea90a45b1ab3d1638e8b5d52a3",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-divergent-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "replan",
+        "correction"
+      ],
+      "reconstructed_sha256": "d47df7764d55231f23d5407502623260daf05bc7653bb5b19280a4b0ded5a48d",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "a45f108fc9b6c10cc52b87d58d28aeac7acd1853131fc3e6ad5fd8a7798753df",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-divergent-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "learning",
+        "correction",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "e34b1257dffac6c7064575bb9105492f5fb5afd81ae3ca5ff3547f2ad983a3c1",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "4b73b4ead58e72b39a4465c184bfe627555f2fdd2a43d16e2edec21e3e4ddea9",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 6,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 6,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "inconclusive",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "verification",
+        "reobservation"
+      ],
+      "reconstructed_sha256": "a87996e6e0991aca8cd66ff0482d5f556eb6de1057eb6b8cd70e23241342bc35",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "4ad71aeec49bec44daa72846bd85f225cf7322ca569c0898f389055a197cbc4c",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 6,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "inconclusive",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "verification",
+        "reobservation",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "d03e35be78aed84f442cd1a676c7ec7fd7982f256671ac68a72e8985d609cbc9",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "d8c5b625adde5391c8238cee7041d47997ca3e8ad785c5f097dca436b7eb9280",
+      "status": "NO_DATA",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "inconclusive",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "learning",
+        "reobservation"
+      ],
+      "reconstructed_sha256": "a846f616082c2877b213f9d20a56ae72598facc0f31efad150dcda11bd7c407c",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "221f02c1d8ee6198e435ec032f5d325b3bd37dcd1a3749a35ab58160bdaf277a",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "inconclusive",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "learning",
+        "reobservation",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "30865bf0e96058f2a5c4f9bc21f75d603a529a06b6ff488a83e4b495085fac60",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "8e9eadd4d08b1d1f26c315b45fb79db4de1c5a88df89f2245fa8b63a6af6042c",
+      "status": "NO_DATA",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-inconclusive-reobservation",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "replan"
+      ],
+      "reconstructed_sha256": "e6405b0ad3ba0a148d90b5d152a8e18780937a883fbc3c9488b7cdaf77cf985e",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "589badc55d52c24ec5470445a18a74baf1d1e2fa11edfa7eb1266d30162b2a19",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-inconclusive-reobservation",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "bbaa3069bedb0d36592611573fe29a3115bce014ba64ddbe64b1166b4b65f3ec",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "36606dfca60e8b8a79b13f893c388c7660624932731386561f5429a1aa7cc992",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-inconclusive-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "replan"
+      ],
+      "reconstructed_sha256": "c11959cb43eea64715b04583facce9ec2643bf3fba44ab9196b273a9fd7d6ed1",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "d35a7af042c1c374c22777db5255b071a9d841ef7124243bae86fe292efc5464",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-inconclusive-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "d5426e815e0a5bdec48c693c1824cfadbc68d9713380914325f735b300b623fe",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "66616e104a0c3d33624c3a7a355140084963fb34ef5ea55065cb6d9cec304f6b",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 6,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 6,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "conflicted",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "verification",
+        "reobservation"
+      ],
+      "reconstructed_sha256": "d7775d851c4f817f0ddda15a9ad0fed554b0cf857f9b398377bc08120262602d",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "9c0dbf07bcab6ba3f1850697873d796634fe99ad43d4028aaca76e9fa831263c",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 6,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "conflicted",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "observation",
+        "verification",
+        "reobservation",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "60c701dacc25b8a8896513eaba428e785cc5b1048bd991e5956666f32e77eb93",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "a3d64dd9fd0fa9e63ae41bccad048f28ecd9c1060164055480c62b38aa006b4e",
+      "status": "NO_DATA",
+      "stem": "observe"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "conflicted",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "learning",
+        "reobservation"
+      ],
+      "reconstructed_sha256": "94d70da80e5102421fec6ee5116a7e8f348e4e1151fdf9e9b566f296e9f9c229",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "97e63708170d7a97d5466d46e3b89373a1efaf56438b2e620e0ddeeedec654a4",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "conflicted",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "verification",
+        "learning",
+        "reobservation",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "f8673b4f3a350c0541f8f8bc15a5a2a6e911e7a7bc0566645872f2e8e723f38c",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "da3614910ac2ffb5977e7063df19213e61e1ecd808211c3349a21c986843541f",
+      "status": "NO_DATA",
+      "stem": "verify"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-conflicted-reobservation",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "replan"
+      ],
+      "reconstructed_sha256": "95ecd949a25d3c8204eda4c711f88d419dc6864a52d0a7ba3a427e6ddd72f649",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "5466565a47a4dbbeb1220cd0aa0f78bb243b95981b2e6bfd5303f7b46911e92c",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-conflicted-reobservation",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "40db500be14305afe77569fffef70512ccedc5bdb4fab414029965da526eab91",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "25b3a4e51277075dc0afab4a5b256365ed9c06f07e15e13c2c618c79e0dccab0",
+      "status": "NO_DATA",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "complete",
+      "checked_steps": 5,
+      "errors": [],
+      "expected": "RUNTIME_CHECK_PASSED",
+      "expected_steps": 5,
+      "missing": [],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-conflicted-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "replan"
+      ],
+      "reconstructed_sha256": "7e102794bc4e6752564ccc5040184458365736ecb1129b97ed0947e2e9ec7b9b",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "218c486140707cea488ff419450712ba99388eb251f3e07bbfce750aad2254c4",
+      "status": "RUNTIME_CHECK_PASSED",
+      "stem": "learn"
+    },
+    {
+      "admission_status": "NO_DATA",
+      "authority_granted": false,
+      "case": "missing_suffix",
+      "checked_steps": 4,
+      "errors": [],
+      "expected": "NO_DATA",
+      "expected_steps": 5,
+      "missing": [
+        "commit_packets_incomplete",
+        "replay_incomplete"
+      ],
+      "mode": "pinned_original_runtime_store_replay",
+      "name": "r5-conflicted-hold",
+      "obligations": [
+        "authentic_issuer_and_request",
+        "authentic_external_evidence",
+        "trusted_store_tip_and_capture",
+        "semantic_refinement_unproved"
+      ],
+      "ok": true,
+      "open_debts": [
+        "reobservation",
+        "learning",
+        "trace_unresolved"
+      ],
+      "reconstructed_sha256": "ef52370293113963f161afea8dbf19757192e7ac3c0b8b9d908829efa31f4b6a",
+      "reference": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+      "request_sha256": "d7caafe22c740ee780c3c90a179d9e8088ad1dc81d72dd587af091b0e8042181",
+      "status": "NO_DATA",
+      "stem": "learn"
+    }
+  ],
+  "scope": "Recorded original fixture execution only. No external execution authorization, Lean proof or global runtime certification. This receipt does not certify the later evidence-only commit."
+}
