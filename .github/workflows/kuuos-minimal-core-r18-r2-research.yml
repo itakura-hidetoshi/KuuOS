@@ -1,0 +1,93 @@
+name: KuuOS Minimal Core R18 R2 scoped lifecycle sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r18_r2/**'
+      - '.github/workflows/kuuos-minimal-core-r18-r2-research.yml'
+permissions:
+  contents: read
+jobs:
+  scoped-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 96
+          persist-credentials: false
+      - name: Fixed source, retained history and additive scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '8504aaa1451bbd6a79444a90c32d85353b953099^{tree}')" = 'd90ac527b434db34d40d0077b98c7ab86ad5257c'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          test "$(git rev-parse '6c09d45d70c5eecd98e0c590c560b7e68a6b23fd^{tree}')" = 'eb6e2790bc7c5cd22bd21149d7c83b2aad49aba8'
+          test "$(git rev-parse '3bbbe177c465c2dc7a41efd119032932b6b94de7^{tree}')" = '8db50169ad20aadc72c51054c10aa7a26d2b5346'
+          test "$(git rev-parse '3b7e29f0b60a9569fa2d1d89bf3d295defba260d^{tree}')" = 'c55b74f3e9f506a541945695ede4c020054653eb'
+          git merge-base --is-ancestor 7b7f823b533ee2d967a3240f5a61d2c2be4bef4e HEAD
+          test "$(git rev-parse '7b7f823b533ee2d967a3240f5a61d2c2be4bef4e^{tree}')" = '470c655be9879b4b091cc29bad917c08e197ca84'
+          test "$(git hash-object research/minimal_core/evidence/r18/r1-failure-47545462662-job-145752967693.json)" = '2f28d410fddd664bdccf482ad2f4a197f5e7f824'
+          test "$(git hash-object research/minimal_core/r18/recovery.py)" = '4cce98401537c66d48d67e5cdcb2bd527a9f1dc3'
+          test "$(git hash-object research/minimal_core/r18/lifecycle.py)" = 'c051d829bfe279359abe0b20051dd4347b4ebcbc'
+          test "$(git hash-object research/minimal_core/r18/run_lifecycle.py)" = '32816631e30e7949fa5b65a035dd39e0e33c3ed4'
+          test "$(git hash-object research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json)" = 'd5b6c0c030c36fb5cfcc41babb7b1c58dda2ff49'
+          test "$(git hash-object research/minimal_core/evidence/r16/r1-ci-47543198283-job-145745875697.json)" = 'c82690d1337d2fd840ec31af31fec77330d804e8'
+          test "$(git hash-object research/minimal_core/evidence/r17/r1-ci-47544086099-job-145748661821.json)" = 'e913d8d82de17a504e02f2e3f2356c4ed9f67b80'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSApoptosisDependencyReviewV0_3.lean)" = '313660169bc7d9f3c1a4304cb49926c1ce9e0a9d'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSApoptosisIndependentAuthorizationV0_7.lean)" = '412b351abc8ca7c78b9f8cc178f5b74e653a6a9d'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSLifecycleStageV0_31.lean)" = '34a494dd77358c699046c4936135eff898d2d5c6'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSLifecycleStageV0_32.lean)" = 'eccacbfffe4eadfd87e6757bc928043649e9aae4'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSLifecycleStageV0_34.lean)" = '7277d2f51cd5f015ab4f7a8966e2e54f0096808a'
+          test "$(git hash-object formal/KUOS/WORLD/KuuOSLifecycleStageV0_36.lean)" = '87584ccb58b650ac96c783b17f7bcb1e43bab191'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','7b7f823b533ee2d967a3240f5a61d2c2be4bef4e','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r18_r2/','research/minimal_core/evidence/r18/')) or path=='.github/workflows/kuuos-minimal-core-r18-r2-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r18-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r18-evidence/identity.txt"
+          sha256sum research/minimal_core/r18/recovery.py research/minimal_core/r18_r2/*.py | tee "$RUNNER_TEMP/r18-evidence/source-sha256.txt"
+      - name: Offline historical prefix, scoped apoptosis and autophagy
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r18_r2/run_lifecycle.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r18-evidence" 2>&1 | tee "$RUNNER_TEMP/r18-evidence/run.log"
+      - name: Evidence consistency
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'r18-evidence'
+          assert hashlib.sha256((root/'basis.json').read_bytes()).hexdigest()=='f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e'
+          basis=json.loads((root/'basis.json').read_bytes())
+          s=json.loads((root/'summary.json').read_bytes())
+          m=json.loads((root/'memorial.json').read_bytes())
+          rows=[json.loads(x) for x in (root/'cases.jsonl').read_bytes().splitlines()]
+          assert len(rows)==29 and len({x['name'] for x in rows})==29 and all(x['ok'] for x in rows)
+          assert s['status']=='RUNTIME_CHECK_PASSED' and s['tests']==29 and s['failed_cases']==[]
+          assert s['final_phase']=='GRAVE' and s['scoped_retired_paths']==4 and s['recovered_components']==3
+          assert s['canonical_grave_paths_added']==0 and not s['production_retirement'] and not s['repository_deletion']
+          assert len(basis['prefix_cases'])==5 and all(x['ok'] and not x['admission_allowed'] for x in basis['prefix_cases'])
+          assert hashlib.sha256((root/'post-closure-generation.jsonl').read_bytes()).hexdigest()==basis['certified_generation_case_log_sha256']
+          assert m['retired']==basis['old_targets'] and m['recovered']==basis['components'] and m['legacy_prefix_evidence']==basis['prefix_cases']
+          assert m['read_only'] and m['non_resurrection'] and not m['repository_deleted'] and not m['old_authority_transferred']
+          assert [x['stable'] for x in m['observations']]==[False,True]
+          print('Scoped lifecycle evidence reconciliation: PASS')
+          PY
+      - name: Research boundary
+        if: always()
+        run: echo 'Scoped research selector and fixture roles only; no actual active-r9 or canonical GRAVE change, live migration, production authority, physical deletion or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r18-r2-evidence
+          path: ${{ runner.temp }}/r18-evidence/
+          if-no-files-found: error

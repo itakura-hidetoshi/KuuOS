@@ -1,0 +1,79 @@
+{
+  "version": "r18_r1_failure_evidence_v1",
+  "tested_head": "7b7f823b533ee2d967a3240f5a61d2c2be4bef4e",
+  "tested_tree": "470c655be9879b4b091cc29bad917c08e197ca84",
+  "run": 47545462662,
+  "job": 145752967693,
+  "conclusion": "failure",
+  "raw_log_lines": 288,
+  "traces": [
+    [
+      "2026-12-05T17:02:34.6199872Z Traceback (most recent call last):",
+      "2026-12-05T17:02:34.6200583Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r18/run_lifecycle.py\", line 201, in <module>",
+      "2026-12-05T17:02:34.6201429Z     if __name__=='__main__':raise SystemExit(main())",
+      "2026-12-05T17:02:34.6201796Z                                              ^^^^^^",
+      "2026-12-05T17:02:34.6202458Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r18/run_lifecycle.py\", line 200, in main",
+      "2026-12-05T17:02:34.6203095Z     result=run(a.repo.resolve(),a.out.resolve());return 0 if result['status']=='RUNTIME_CHECK_PASSED' else 1",
+      "2026-12-05T17:02:34.6203556Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.6203944Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r18/run_lifecycle.py\", line 32, in run",
+      "2026-12-05T17:02:34.6204375Z     store=Ledger(path,b,keys,lambda:now[0],expected_basis=root)",
+      "2026-12-05T17:02:34.6204716Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.6205153Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r18/lifecycle.py\", line 98, in __init__",
+      "2026-12-05T17:02:34.6205839Z     self.keyring=h(seal(sorted((k,h(v)) for k,v in keys.items())))",
+      "2026-12-05T17:02:34.6206192Z                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.6206757Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r3/typed_handoff_adapter.py\", line 48, in seal",
+      "2026-12-05T17:02:34.6207192Z     _json_type(x)",
+      "2026-12-05T17:02:34.6207571Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r3/typed_handoff_adapter.py\", line 43, in _json_type",
+      "2026-12-05T17:02:34.6208024Z     for v in x: _json_type(v)",
+      "2026-12-05T17:02:34.6208269Z                 ^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.6208661Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r3/typed_handoff_adapter.py\", line 45, in _json_type",
+      "2026-12-05T17:02:34.6209104Z     raise Conflict('non_json_value')",
+      "2026-12-05T17:02:34.6209395Z typed_handoff_adapter.Conflict: non_json_value",
+      "2026-12-05T17:02:34.6434526Z ##[error]Process completed with exit code 1."
+    ],
+    [
+      "2026-12-05T17:02:34.7217256Z Traceback (most recent call last):",
+      "2026-12-05T17:02:34.7219550Z   File \"<stdin>\", line 4, in <module>",
+      "2026-12-05T17:02:34.7220067Z   File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes",
+      "2026-12-05T17:02:34.7520532Z     with self.open(mode='rb') as f:",
+      "2026-12-05T17:02:34.7521058Z          ^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.7521438Z   File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open",
+      "2026-12-05T17:02:34.7526757Z     return io.open(self, mode, buffering, encoding, errors, newline)",
+      "2026-12-05T17:02:34.7527283Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "2026-12-05T17:02:34.7528110Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/r18-evidence/summary.json'",
+      "2026-12-05T17:02:34.7645520Z ##[error]Process completed with exit code 1."
+    ]
+  ],
+  "stage": "ledger_initialization",
+  "root_cause": "keyring sorted tuple pairs violate original strict JSON seal; use sorted list pairs",
+  "basis_verified_from_actual_artifact": {
+    "runtime_blobs": 2099,
+    "prefix_cases_passed": 5,
+    "component_witnesses": 3,
+    "coverage": {
+      "historical_replay": 35,
+      "legacy_ingress": 3,
+      "negative_analogue": 25,
+      "positive_analogue": 7
+    },
+    "old_schema_equivalence": "NO_DATA"
+  },
+  "lifecycle_tests_executed": 0,
+  "lifecycle_tests_unobserved": 29,
+  "artifact": {
+    "id": 15942873345,
+    "size": 4286,
+    "reported_sha256": "ba782dfe167498fe73260b654d83e507bb1eda6c766e8f59e88cf23e5422afaf",
+    "locally_computed_sha256": "ba782dfe167498fe73260b654d83e507bb1eda6c766e8f59e88cf23e5422afaf",
+    "zip_integrity": "PASS",
+    "members": {
+      "basis.json": "f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e",
+      "run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity.txt": "972f8582938fa5f50f8bef131c23ffb310f59c489005d73c6ecfc08588a9291d",
+      "source-sha256.txt": "8d39cdfd6f68c29c12e687cf9adc5c13edd10d5b96281faf740cabaf6b402dc3"
+    }
+  },
+  "downstream_failure": "summary absent because initialization stopped; no lifecycle verdict",
+  "retirement_performed": false,
+  "repair_constraints": "same basis; strict seal unchanged; append only; all 29 cases retained; capture stderr"
+}
