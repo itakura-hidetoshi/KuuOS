@@ -1,0 +1,88 @@
+name: KuuOS Minimal Core R20 shared generator recovery sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r20/**'
+      - '.github/workflows/kuuos-minimal-core-r20-research.yml'
+permissions:
+  contents: read
+jobs:
+  recovery-shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Bind inputs and additive scope
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'b9e6dc15222017e73171bed913fb359b5fcea174^{tree}')" = 'ed88eb63ae93bf5266b0d0277113e1bf13e051a2'
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          git merge-base --is-ancestor b9e6dc15222017e73171bed913fb359b5fcea174 HEAD
+          test "$(git hash-object research/minimal_core/evidence/r16/r1-ci-47543198283-job-145745875697.json)" = 'c82690d1337d2fd840ec31af31fec77330d804e8'
+          test "$(git hash-object research/minimal_core/evidence/r19/r1-ci-47547399994-job-145759026540.json)" = '7f9f3ee2a585bff6c7bac7982bc771bc6420796d'
+          test "$(git hash-object research/minimal_core/lifecycle/active-r9.json)" = '4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6'
+          python3 - <<'PY'
+          import subprocess
+          for row in subprocess.check_output(['git','diff','--no-renames','--name-status','b9e6dc15222017e73171bed913fb359b5fcea174','HEAD'],text=True).splitlines():
+              status,path=row.split('\t',1)
+              assert status=='A' and (path.startswith(('research/minimal_core/r20/','research/minimal_core/evidence/r20/')) or path=='.github/workflows/kuuos-minimal-core-r20-research.yml'),row
+          PY
+          mkdir -p "$RUNNER_TEMP/r20-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r20-evidence/identity.txt"
+          sha256sum research/minimal_core/r20/*.py | tee "$RUNNER_TEMP/r20-evidence/source-sha256.txt"
+      - name: Recover common declarations and measure binding closure
+        id: recover
+        if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r20/prepare_shadow.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r20-evidence" 2>&1 | tee "$RUNNER_TEMP/r20-evidence/recovery.log"
+      - name: Runtime binding probes
+        if: ${{ !cancelled() && steps.recover.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r20/binding_probes.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r20-evidence" 2>&1 | tee "$RUNNER_TEMP/r20-evidence/binding.log"
+      - name: Historical GRAVE evidence
+        if: ${{ !cancelled() && steps.recover.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r20_shadow/historical_lifecycle.py --repo "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/r20-evidence/lifecycle.json"
+      - name: All 159 unchanged R16 regression checks on recovered shadow
+        if: ${{ !cancelled() && steps.recover.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          (cd research/minimal_core/r20_shadow && sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest -v) 2>&1 | tee "$RUNNER_TEMP/r20-evidence/compatibility.log" || rc=1
+          for pair in 'run_generation_compat.py generation-compat.jsonl' 'run_native_compat.py native-compat.jsonl' 'run_typed_mission.py typed-cases.jsonl'; do
+            read -r runner output <<< "$pair"
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "research/minimal_core/r20_shadow/$runner" --repo "$GITHUB_WORKSPACE" --run-original-fixtures 2>&1 | tee "$RUNNER_TEMP/r20-evidence/$output" || rc=1
+          done
+          exit "$rc"
+      - name: Reconcile original coverage and direct R16 successor observations
+        if: ${{ !cancelled() && steps.recover.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r20_shadow/reconcile.py --repo "$GITHUB_WORKSPACE" --evidence "$RUNNER_TEMP/r20-evidence" || rc=1
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B research/minimal_core/r20/reconcile_successor.py --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/r20-evidence" || rc=1
+          exit "$rc"
+      - name: Research boundary
+        if: always()
+        run: echo 'Isolated recovery candidate only; no active profile change, canonical GRAVE, production authority, live migration or Lean refinement.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r20-evidence
+          path: ${{ runner.temp }}/r20-evidence/
+          if-no-files-found: error
