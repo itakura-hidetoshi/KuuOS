@@ -1,0 +1,579 @@
+{
+  "version": "r19_r1_native_self_organization_evidence_v1",
+  "status": "SANDBOX_SUCCESS_CANDIDATE_ONLY",
+  "tested_head": "0c28b3d217c21c6ca02fe038fc62ca1eee96e26a",
+  "tested_tree": "05927c741827e89257f51e822e127275a267fec7",
+  "parent": "5dd384f716c89566eb905113ba195886c0291327",
+  "observed_main": "12a3082198d8c390725e25fc4213dd62d42a567c",
+  "fixed_runtime": "20bff292bf132a629ebcb754409552e14dbb9aa6",
+  "prior_evidence_blobs": [
+    "05d35a9da8730048e48deb14a19aaa8009702615",
+    "27116c2c7626612919d37250f9f782e966533d2d"
+  ],
+  "run": {
+    "id": 47547399994,
+    "attempt": 1,
+    "conclusion": "success",
+    "updated_at": "2026-12-05T17:22:01Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/47547399994"
+  },
+  "job": {
+    "id": 145759026540,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Fixed source and append-only scope",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Offline native v0.78 and historical lifecycle candidate bridge",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Evidence consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Research boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  "log_lines": 264,
+  "source_sha256": [
+    {
+      "path": "research/minimal_core/r19/run_self_organization.py",
+      "sha256": "056cd2ca60fb83cb0816b72755db8fdc8edcc345814dd05d2ade544c3a9db57e"
+    },
+    {
+      "path": "research/minimal_core/r19/self_organization.py",
+      "sha256": "9a27a64e9406e37a29e4839abbedd11cbf44c8fac2a893f741badb5b66f33292"
+    }
+  ],
+  "cases": [
+    {
+      "detail": {
+        "declarations": [
+          {
+            "ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661",
+            "name": "Driver"
+          },
+          {
+            "ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a",
+            "name": "Mission"
+          },
+          {
+            "ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e",
+            "name": "audit_generation"
+          },
+          {
+            "ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd",
+            "name": "candidate_field"
+          },
+          {
+            "ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec",
+            "name": "old_sources"
+          },
+          {
+            "ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11",
+            "name": "select_candidate"
+          },
+          {
+            "ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3",
+            "name": "unique"
+          }
+        ],
+        "equivalence": "NO_DATA",
+        "history_branches": {
+          "independent": {
+            "evidence_blob": "27116c2c7626612919d37250f9f782e966533d2d",
+            "journal_sha256": "4f61fe15a9d2227f0c50d60ccc26d56d14ef870dfcdc073dad7af01b4f2ae465",
+            "terminal_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f"
+          },
+          "initial": {
+            "evidence_blob": "05d35a9da8730048e48deb14a19aaa8009702615",
+            "journal_sha256": "44a73c23b40fc5e3e719f6298ba14687e23048edb7bb073118f68ebbecfcc68b",
+            "terminal_tip": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c"
+          }
+        },
+        "recovered_components": 3
+      },
+      "name": "real-source-overlap-and-two-historical-tips",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "explicit_history_selection_required"
+      },
+      "name": "history-choice-required",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "unknown_history_branch"
+      },
+      "name": "foreign-history-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 2,
+        "seed": {
+          "authority_granted": false,
+          "canonical_lifecycle_advanced": false,
+          "execution_permission": false,
+          "historical_memorial_retained": true,
+          "history_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+          "new_identity": "a2a70064f5f25ed5c7edf7ed2f460f4e7f78be31fe91b4bf557eb8352ea2777d",
+          "parent_packet": null,
+          "requests": [
+            {
+              "authorization_required_for_actual_retirement": true,
+              "coordinate": "recovery_review_priority",
+              "equivalence": "NO_DATA",
+              "kind": "AUTOPHAGY_REVIEW",
+              "measured_overlap": [
+                {
+                  "ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661",
+                  "name": "Driver"
+                },
+                {
+                  "ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a",
+                  "name": "Mission"
+                },
+                {
+                  "ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e",
+                  "name": "audit_generation"
+                },
+                {
+                  "ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd",
+                  "name": "candidate_field"
+                },
+                {
+                  "ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec",
+                  "name": "old_sources"
+                },
+                {
+                  "ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11",
+                  "name": "select_candidate"
+                },
+                {
+                  "ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3",
+                  "name": "unique"
+                }
+              ],
+              "source_priority": 0,
+              "target_priority": 1,
+              "target_sources": [
+                {
+                  "blob": "009750d9ca0a463eedfd828c629656a42b1200b3",
+                  "path": "research/minimal_core/r16/generation_base_r16.py"
+                },
+                {
+                  "blob": "2096a8089eea556a19bd574daa6c6b2f2223ff32",
+                  "path": "research/minimal_core/r16/generation_r16.py"
+                }
+              ]
+            },
+            {
+              "authorization_required_for_actual_retirement": true,
+              "coordinate": "retirement_review_priority",
+              "equivalence": "NO_DATA",
+              "kind": "APOPTOSIS_REVIEW",
+              "measured_overlap": [
+                {
+                  "ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661",
+                  "name": "Driver"
+                },
+                {
+                  "ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a",
+                  "name": "Mission"
+                },
+                {
+                  "ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e",
+                  "name": "audit_generation"
+                },
+                {
+                  "ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd",
+                  "name": "candidate_field"
+                },
+                {
+                  "ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec",
+                  "name": "old_sources"
+                },
+                {
+                  "ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11",
+                  "name": "select_candidate"
+                },
+                {
+                  "ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3",
+                  "name": "unique"
+                }
+              ],
+              "source_priority": 0,
+              "target_priority": 1,
+              "target_sources": [
+                {
+                  "blob": "009750d9ca0a463eedfd828c629656a42b1200b3",
+                  "path": "research/minimal_core/r16/generation_base_r16.py"
+                },
+                {
+                  "blob": "2096a8089eea556a19bd574daa6c6b2f2223ff32",
+                  "path": "research/minimal_core/r16/generation_r16.py"
+                }
+              ]
+            }
+          ],
+          "retired_ingress_reopened": false,
+          "version": "r19_next_review_seed_v1"
+        },
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_ADOPTED",
+          "SELF_ORGANIZATION_NO_CHANGE"
+        ],
+        "stop": "STOP_NO_CHANGE"
+      },
+      "name": "actual-v078-convergence-creates-only-review-seeds",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 1,
+        "seed": {
+          "authority_granted": false,
+          "canonical_lifecycle_advanced": false,
+          "execution_permission": false,
+          "historical_memorial_retained": true,
+          "history_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f",
+          "new_identity": "93da18a315c7e1ec47f4e4fc7797979170b22a79bd593e64d8154bb954c384fd",
+          "parent_packet": null,
+          "requests": [
+            {
+              "authorization_required_for_actual_retirement": true,
+              "coordinate": "recovery_review_priority",
+              "equivalence": "NO_DATA",
+              "kind": "AUTOPHAGY_REVIEW",
+              "measured_overlap": [
+                {
+                  "ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661",
+                  "name": "Driver"
+                },
+                {
+                  "ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a",
+                  "name": "Mission"
+                },
+                {
+                  "ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e",
+                  "name": "audit_generation"
+                },
+                {
+                  "ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd",
+                  "name": "candidate_field"
+                },
+                {
+                  "ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec",
+                  "name": "old_sources"
+                },
+                {
+                  "ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11",
+                  "name": "select_candidate"
+                },
+                {
+                  "ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3",
+                  "name": "unique"
+                }
+              ],
+              "source_priority": 0,
+              "target_priority": 1,
+              "target_sources": [
+                {
+                  "blob": "009750d9ca0a463eedfd828c629656a42b1200b3",
+                  "path": "research/minimal_core/r16/generation_base_r16.py"
+                },
+                {
+                  "blob": "2096a8089eea556a19bd574daa6c6b2f2223ff32",
+                  "path": "research/minimal_core/r16/generation_r16.py"
+                }
+              ]
+            },
+            {
+              "authorization_required_for_actual_retirement": true,
+              "coordinate": "retirement_review_priority",
+              "equivalence": "NO_DATA",
+              "kind": "APOPTOSIS_REVIEW",
+              "measured_overlap": [
+                {
+                  "ast_sha256": "704c454c9dfec9569e0a835e600971b0acef2c6f83282037721da21c1d127661",
+                  "name": "Driver"
+                },
+                {
+                  "ast_sha256": "85784f9d5aa91ca067ec02ea3108faaf360d837282fe9eaa847cdcd6cb621b3a",
+                  "name": "Mission"
+                },
+                {
+                  "ast_sha256": "a758a1733c764db3b54b4e69ec8c91ed08453dedcefaef86c2a15f540f48397e",
+                  "name": "audit_generation"
+                },
+                {
+                  "ast_sha256": "acb5a1888c0fca0d148f22310ee8c46fafff7747e8e3fb3506fc2553a51f68bd",
+                  "name": "candidate_field"
+                },
+                {
+                  "ast_sha256": "8cc6dfd261f6d405cd550f8fde5d80815a471088d05d8bd0cec527a25db6c1ec",
+                  "name": "old_sources"
+                },
+                {
+                  "ast_sha256": "cb61134897958680eb735615702c94ce9416b52785616cbeff2efe6205577a11",
+                  "name": "select_candidate"
+                },
+                {
+                  "ast_sha256": "74beb3c7b46ad723edc18b5562ad719bd74ff5bbd01a6304abc06a86bb29b5a3",
+                  "name": "unique"
+                }
+              ],
+              "source_priority": 0,
+              "target_priority": 1,
+              "target_sources": [
+                {
+                  "blob": "009750d9ca0a463eedfd828c629656a42b1200b3",
+                  "path": "research/minimal_core/r16/generation_base_r16.py"
+                },
+                {
+                  "blob": "2096a8089eea556a19bd574daa6c6b2f2223ff32",
+                  "path": "research/minimal_core/r16/generation_r16.py"
+                }
+              ]
+            }
+          ],
+          "retired_ingress_reopened": false,
+          "version": "r19_next_review_seed_v1"
+        },
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_ADOPTED"
+        ],
+        "stop": "STOP_MAX_CYCLES"
+      },
+      "name": "finite-supervisor-stops-at-bound",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 1,
+        "seed": null,
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_ROLLED_BACK"
+        ],
+        "stop": "STOP_REOBSERVATION_ROLLBACK"
+      },
+      "name": "rollback-restores-review-state-not-retired-module",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 1,
+        "seed": null,
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_NO_CHANGE"
+        ],
+        "stop": "STOP_NO_CHANGE"
+      },
+      "name": "conflicting-shadow-contexts-do-not-create-retirement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 1,
+        "seed": null,
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_NO_CHANGE"
+        ],
+        "stop": "STOP_NO_CHANGE"
+      },
+      "name": "no-change-and-separate-read-only-observation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cycles": 1,
+        "seed": null,
+        "separate_reobservation": true,
+        "statuses": [
+          "SELF_ORGANIZATION_NO_CHANGE"
+        ],
+        "stop": "STOP_NO_CHANGE"
+      },
+      "name": "protected-authority-memorial-ingress-unchanged",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "cycle_bound"
+      },
+      "name": "excessive-cycle-bound-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "seeds": [
+          "6ea178b39b3d449af0e39ff95749fb29bc447b393b3d160da24955911fac9690",
+          "c93bddb05a552801dfaf84c13720dea80c08dc32047713d77bedf07f9eafb1cf"
+        ],
+        "tips": [
+          "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c",
+          "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f"
+        ]
+      },
+      "name": "competing-historical-branches-not-collapsed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "accepted_packets": 2,
+        "first": "8dd18b9745595f3b0e43fc09b1aef6df70cbd0841b024a4254b05b8059611ea9",
+        "parent": "a42957ed86078f568c98b9ba80d6c9b9e5384f7288a34aff5e5f03d2388ef80c",
+        "second": "c85dda3ea23a408fb9f4d14f9e9a03eac5fc6d91515f2eee5dbfc93bccef7d08"
+      },
+      "name": "two-successive-review-generations-exact-replay",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "predecessor_binding"
+      },
+      "name": "cross-history-parent-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "fresh_context_required"
+      },
+      "name": "reused-observation-context-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "supervisor_packet_replay_image"
+      },
+      "name": "tampered-seed-authority-rejected-by-replay",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "supervisor_packet_replay_image"
+      },
+      "name": "rehashed-foreign-parent-rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "supervisor_packet_replay_image"
+      },
+      "name": "retired-r9-identity-cannot-be-reintroduced",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reason": "protected_fixture_state"
+      },
+      "name": "protected-input-substitution-rejected",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "actual_retirements": 0,
+    "cases": 18,
+    "failed_cases": [],
+    "formal_refinement": "NO_DATA",
+    "history_branches": 2,
+    "measured_shared_declarations": 7,
+    "old_grave_scope_unchanged": true,
+    "production_authority": false,
+    "scope": "actual v0.78 supervisor on synthetic review-priority coordinates; candidate-only connection to scoped R18 evidence",
+    "status": "RUNTIME_CHECK_PASSED",
+    "successive_review_generations": 2,
+    "version": "r19_self_organization_summary_v1"
+  },
+  "checks": {
+    "head": true,
+    "run": true,
+    "job": true,
+    "cases": true,
+    "summary": true,
+    "source_bytes": true,
+    "identity": true,
+    "artifact": true,
+    "reconciliation": true
+  },
+  "artifact": {
+    "id": 15943852512,
+    "size": 17871,
+    "reported_sha256": "86caa5e5a5a09774fe4ea74211c0bc49245be50f6a8c39de61f11415f765a5ac",
+    "locally_computed_sha256": "86caa5e5a5a09774fe4ea74211c0bc49245be50f6a8c39de61f11415f765a5ac",
+    "zip_integrity": "PASS",
+    "member_sha256": {
+      "anchor.json": "9985ad9b9fe0fd997cd030ed978b555d138f42a5240dffb22a73162a011035fb",
+      "cases.jsonl": "4fcf25af01c3111af9d161650f4763f36e39ddb2cdda441a79f2443fa187154c",
+      "identity.txt": "4633782176b620efd388d0f4a3ba21f699a101291294dfe7e02262e225c22c02",
+      "packets.json": "b9ceff7e5c6ffe6ee5d5e736078aa2e610a6604b37e74cd3c6da506cf50fb10b",
+      "run.log": "8c649577958e451d3e673cd733f1ad61c966fb049cb2c94c5989a8d8174db165",
+      "source-sha256.txt": "37030073131b394cd691189a1346550bf1e1eadd0be7db1e44269c0de37438d4",
+      "summary.json": "4d42cc5511dbc9830e96efebdb48444f095f4e184c34df9da6a71bdaf18d8c1e"
+    },
+    "local_run_log_matches_all_cases_and_summary": true,
+    "packet_non_authority_checked": true,
+    "packets": 10
+  },
+  "warnings": [
+    "2026-12-05T17:21:58.0672355Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "limits": [
+    "Real native v0.78 supervisor; synthetic review-priority coordinates; no measured repository-wide cost or proved substitution.",
+    "Seven exact top-level AST matches are candidates, not semantic equivalence.",
+    "Native NO_CHANGE empty reobservation retained; separate read-only wrapper observation; Lean refinement NO_DATA.",
+    "Separate R18 historical fixture tips preserved, no new actual retirements or production authority.",
+    "No independent R19 job, live cutover, canonical replacement, or main integration."
+  ]
+}
