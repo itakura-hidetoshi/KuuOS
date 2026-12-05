@@ -1,0 +1,35 @@
+test_all_four_original_verdicts (test_transition_replay.ReplayTests.test_all_four_original_verdicts) ... ok
+test_bad_commit_count (test_transition_replay.ReplayTests.test_bad_commit_count) ... ok
+test_boolean_event_index (test_transition_replay.ReplayTests.test_boolean_event_index) ... ok
+test_determinism (test_transition_replay.ReplayTests.test_determinism) ... ok
+test_duplicate_event (test_transition_replay.ReplayTests.test_duplicate_event) ... ok
+test_event_digest_bad (test_transition_replay.ReplayTests.test_event_digest_bad) ... ok
+test_event_resealed_extra_field (test_transition_replay.ReplayTests.test_event_resealed_extra_field) ... ok
+test_extra_event (test_transition_replay.ReplayTests.test_extra_event) ... ok
+test_extra_result (test_transition_replay.ReplayTests.test_extra_result) ... ok
+test_forged_final_valid_validator (test_transition_replay.ReplayTests.test_forged_final_valid_validator) ... ok
+test_history_only (test_transition_replay.ReplayTests.test_history_only) ... ok
+test_known_final_debt_conflict_without_events (test_transition_replay.ReplayTests.test_known_final_debt_conflict_without_events) ... ok
+test_known_history_prefix_conflict_with_missing_suffix (test_transition_replay.ReplayTests.test_known_history_prefix_conflict_with_missing_suffix) ... ok
+test_low_quality_directional (test_transition_replay.ReplayTests.test_low_quality_directional) ... ok
+test_missing_final (test_transition_replay.ReplayTests.test_missing_final) ... ok
+test_missing_host_receipt (test_transition_replay.ReplayTests.test_missing_host_receipt) ... ok
+test_missing_intermediate_packet (test_transition_replay.ReplayTests.test_missing_intermediate_packet) ... ok
+test_missing_packets (test_transition_replay.ReplayTests.test_missing_packets) ... ok
+test_missing_result (test_transition_replay.ReplayTests.test_missing_result) ... ok
+test_missing_suffix (test_transition_replay.ReplayTests.test_missing_suffix) ... ok
+test_no_fake_status_upgrade (test_transition_replay.ReplayTests.test_no_fake_status_upgrade) ... ok
+test_noncanonical_event (test_transition_replay.ReplayTests.test_noncanonical_event) ... ok
+test_other_edges_hold_without_execution (test_transition_replay.ReplayTests.test_other_edges_hold_without_execution) ... ok
+test_reordered_events (test_transition_replay.ReplayTests.test_reordered_events) ... ok
+test_results_exist_but_event_suffix_missing (test_transition_replay.ReplayTests.test_results_exist_but_event_suffix_missing) ... ok
+test_stale_predecessor (test_transition_replay.ReplayTests.test_stale_predecessor) ... ok
+test_time_regression (test_transition_replay.ReplayTests.test_time_regression) ... ok
+test_valid_resealed_changed_payload_breaks_original_result (test_transition_replay.ReplayTests.test_valid_resealed_changed_payload_breaks_original_result) ... ok
+test_wrong_final_identity (test_transition_replay.ReplayTests.test_wrong_final_identity) ... ok
+test_wrong_result_digest (test_transition_replay.ReplayTests.test_wrong_result_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.996s
+
+OK
