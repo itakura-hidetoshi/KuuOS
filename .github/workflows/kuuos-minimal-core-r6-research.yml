@@ -1,0 +1,90 @@
+name: KuuOS Minimal Core R6 research sandbox
+
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r6/**'
+      - '.github/workflows/kuuos-minimal-core-r6-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  original-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 32
+          persist-credentials: false
+      - name: Fixed source and additive research scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse '20bff292bf132a629ebcb754409552e14dbb9aa6^{tree}')" = '5a2ece3fc3c556c5e0387e015ef69db4539d5d07'
+          test "$(git rev-parse '3e5540ca49d65683eb269da24d5f746f202c8cf1^{tree}')" = '3a4120c8ddada49f4f9ce11c77208d7f6391adbd'
+          test "$(git hash-object research/minimal_core/evidence/r6/upper_replay_original.py)" = 'c4c7f022c9d53a3490dc0036322eef5010bba771'
+          git merge-base --is-ancestor 3e5540ca49d65683eb269da24d5f746f202c8cf1 HEAD
+          python3 - <<'PY'
+          import subprocess
+          base='20bff292bf132a629ebcb754409552e14dbb9aa6'
+          parent='3e5540ca49d65683eb269da24d5f746f202c8cf1'
+          workflows={'.github/workflows/kuuos-minimal-core-r5-research.yml','.github/workflows/kuuos-minimal-core-r6-research.yml'}
+          for ref in (base,parent):
+              rows=subprocess.check_output(['git','diff','--no-renames','--name-status',ref,'HEAD'],text=True).splitlines()
+              for row in rows:
+                  status,path=row.split('\t',1)
+                  assert status=='A',row
+                  if ref==base:
+                      assert path.startswith('research/minimal_core/') or path in workflows,row
+                  else:
+                      assert path.startswith(('research/minimal_core/r6/','research/minimal_core/evidence/r6/')) or path=='.github/workflows/kuuos-minimal-core-r6-research.yml',row
+              print('append-only research paths:',ref,len(rows))
+          PY
+          for stage in r3 r4 r5; do
+            (cd "research/minimal_core/$stage"; if [ "$stage" = r3 ]; then sha256sum -c SHA256SUMS_R3; else sha256sum -c SHA256SUMS; fi)
+          done
+          echo "head=$GITHUB_SHA tree=$(git rev-parse HEAD^{tree})"
+          sha256sum research/minimal_core/r6/*.py
+      - name: Offline syntax and all R3 R4 R5 R6 regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONDONTWRITEBYTECODE=1 bash -euc '
+            for stage in r3 r4 r5 r6; do
+              (cd "$1/research/minimal_core/$stage"; python3 -W error::ResourceWarning -m unittest -v)
+            done
+            python3 -I -c "import ast,pathlib; p=pathlib.Path(\"$1/research/minimal_core/r6\"); [ast.parse(f.read_text(),filename=str(f)) for f in sorted(p.glob(\"*.py\"))]"
+          ' -- "$GITHUB_WORKSPACE"
+      - name: Original six-edge constructor fixtures at fixed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r3/run_original_integration.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures
+      - name: Original Observe Verify Learn ledger replay at fixed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r5/run_original_store_replay.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures
+      - name: Original upper stores and Mission Cycle replan replay at fixed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r6-evidence"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I research/minimal_core/r6/run_original_upper_replay.py --repo "$GITHUB_WORKSPACE" --run-original-fixtures | tee "$RUNNER_TEMP/r6-evidence/cases.jsonl"
+      - name: Certification boundary
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/r6-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | tee "$RUNNER_TEMP/r6-evidence/identity.txt"
+          echo 'Synthetic runtime fixture only; no Lean proof, production admission, external effect, canonical receipt semantics or authority.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r6-evidence
+          path: ${{ runner.temp }}/r6-evidence/
+          if-no-files-found: error

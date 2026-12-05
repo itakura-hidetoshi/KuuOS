@@ -1,0 +1,11 @@
+# Minimal Core R6 — upper original ledger replay
+
+Research candidate, not a certificate. Fixed reference commit `20bff292bf132a629ebcb754409552e14dbb9aa6`, tree `5a2ece3fc3c556c5e0387e015ef69db4539d5d07`; parent research HEAD `3e5540ca49d65683eb269da24d5f746f202c8cf1`.
+
+The previously saved candidate `c4c7f022c9d53a3490dc0036322eef5010bba771` is retained as an exact blob under evidence/r6. The repaired candidate uses the original store and kernel functions, with no edits to R1–R5, runtime or Lean. Static review: Plural register_stakeholders legitimately introduces source_binding_receipt_digest; its exact event, transition and snapshot remain checked. Mission Cycle evidence now includes the native persistent genesis and all native ledger commit images, including mission_usage_delta. HOLD requires no active plan; terminal Wa routes cannot activate.
+
+The original runner constructs independently supplied constructor arguments, uses the original synthetic fixture helpers and persistent stores, then independently audits complete byte-canonical replay. Its intended positive cases: ENDORSE (including validated veto reselection), REOBSERVE (appeal and suspected false harmony), REPAIR, ESCALATE (handover and minority), HOLD, REJECT. Distinct lineages without transport evidence remain NO_DATA. QUARANTINE is probed by a rejected unjustified requested route and a forged snapshot; no native positive reachability or universal impossibility is asserted. Mission Cycle uses a fixed mission-state first-cycle fixture, not the general changing-mission-state case. Replan artifact binding is an explicit fixture convention. The synthetic act-phase metadata does not represent an external action.
+
+Expected test scope, not observed results: 13 dependency-free boundary tests and 54 original fixture cases; 263 upper and 48 mission transitions for 9 successful chains. Prior R3/R4/R5 regression and original fixtures run again. The workflow verifies all 2,099 fixed runtime blobs, confines execution to a network-isolated unprivileged process and records exact HEAD/tree.
+
+No Lean proof, Python-to-Lean refinement, trusted receipt issuer, production R2 admission, external effect or execution authority is certified. No current-main integration is attempted. Status remains TEST_REQUIRED until the actual fixed-head Sandbox is observed.
