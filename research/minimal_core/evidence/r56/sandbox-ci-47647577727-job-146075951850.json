@@ -1,0 +1,144 @@
+{
+  "status": "R56_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "6628f8fce70e3f2c02aa09877095598280587239",
+  "source_tree": "5f9cb8e4b551522c2fc48f4f233bd4d809bc88cd",
+  "parent_head": "d2d74bf9db17a30de51d2a58c0f6c50da3bddec4",
+  "parent_tree": "53815afd80b351b918ca18a0d4df4dc86579713f",
+  "workflow_blob": "a1c0d7ae6af9f2ea8c2d445d2691121d1842c597",
+  "source_blobs": {
+    "launch_recovery.py": "8e7b1cea9abd986bb1e64a6c70fad2a342299c40",
+    "test_launch_recovery.py": "e46a4480ffc46f91534b0426ce8ad37583a62640",
+    "README.md": "6cb4e7ffa5ee56c912ab75bf216001b397513917"
+  },
+  "source_sha256": {
+    "launch_recovery.py": "b85691fc2491e4ffab30b479a423ef519963448f47ff58d45860efcfdb63944a",
+    "test_launch_recovery.py": "e6228950263a76e261d9dd8e1ff71edad0dcd9735d55aba26dc18c2374c0b487"
+  },
+  "sandbox": {
+    "run": 47647577727,
+    "job": 146075951850,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446205",
+    "conclusion": "success",
+    "log_lines": 1387,
+    "artifact": {
+      "id": 15985954591,
+      "size": 7765,
+      "sha256": "742aba62e7afea1ca5b4c0d2c6ef6832bff19fc0e2904406d47a5bd6e719197b",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "3443c090ca6716634c257d1f06eee8e5a58bdbf025d67c09bac30401c496b95a",
+        "normal.json": "e04fc8896325e903c72ee3e458c530a0afd60b62e3b4a69753e709009a58c679",
+        "optimized.json": "e04fc8896325e903c72ee3e458c530a0afd60b62e3b4a69753e709009a58c679",
+        "reconciliation.json": "e23a5733f12a246aa06503e96ce4101cbf48130a01c446a8e120d305e7cba444",
+        "source-sha256.txt": "3817d7ed3a3c16fd636071170ab74f391396617c524ee4eea2f9e5e8ebfb1c3d",
+        "normal-replay/comparisons.json": "c0cdb5fb0e5ae6273d0eb2c179e392dd3c7ae9fe3b30287d3d692beafa3c15b8",
+        "optimized-replay/comparisons.json": "c0cdb5fb0e5ae6273d0eb2c179e392dd3c7ae9fe3b30287d3d692beafa3c15b8",
+        "normal-replay/observations.json": "7f7ef1a27be59513e441956d7e470a2b0946ad3f3ff47a6ce726a611998500b1",
+        "optimized-replay/observations.json": "7f7ef1a27be59513e441956d7e470a2b0946ad3f3ff47a6ce726a611998500b1",
+        "normal-replay/reservations.jsonl": "40fcac03d4d1d9416440db32f7fe612ef810b3ff66ae38eb0ec640f8974cc6d5",
+        "optimized-replay/reservations.jsonl": "40fcac03d4d1d9416440db32f7fe612ef810b3ff66ae38eb0ec640f8974cc6d5"
+      }
+    }
+  },
+  "inputs": {
+    "r55_sandbox_artifact": 15985359852,
+    "r55_independent_artifact": 15986009790,
+    "r55_independent_evidence_blob": "147039fbdc17dded038626381d5d05ef29b6a8b8",
+    "input_member_pins": 422,
+    "fixed_source_blobs": 130
+  },
+  "result": {
+    "actual_generations": [
+      1,
+      3,
+      4
+    ],
+    "actual_inflight_death_recovered": false,
+    "checks": [
+      "first_generation",
+      "first_stopped_comparison",
+      "exact_unlaunched_reservation",
+      "third_generation",
+      "third_actual_comparison",
+      "actual_idle_death_recovery",
+      "recovered_comparison",
+      "append_only_reservations",
+      "raw_host_obstruction",
+      "prior_evidence_unchanged"
+    ],
+    "common_launches": 12,
+    "execution_permission": false,
+    "formal_python_refinement": false,
+    "global_old_route_revocation": false,
+    "historical_transfer_term": "b757208b675dc8181319f5574a969551b5329da2e52a47d7dbbbce61d0fdb7a8",
+    "idle_abnormal_deaths": 1,
+    "lean_executed": false,
+    "old_generation_ports_refused": true,
+    "os_privilege_isolation": false,
+    "pending_request_recovery_blocked": true,
+    "prior_nested_runtime_replayed": false,
+    "production_authority": false,
+    "raw_host_obstruction": true,
+    "rejections": [
+      "overlapping_start",
+      "live_death",
+      "retired_sequential",
+      "retired_batch",
+      "retired_seed",
+      "retired_direct",
+      "stopped_port",
+      "interrupted_reservation",
+      "pending_start",
+      "rollback_prefix",
+      "stale_first_port",
+      "stale_generation_on_current_port",
+      "unlaunched_generation_on_current_port",
+      "historical_term_as_generation",
+      "surviving_group",
+      "start_before_death_reconciled",
+      "dead_port",
+      "dead_generation_on_current_port",
+      "post_recovery_retired_sequential",
+      "post_recovery_retired_batch",
+      "post_recovery_retired_seed",
+      "post_recovery_retired_direct",
+      "ambiguous_outcome_restart",
+      "ambiguous_outcome_recovery"
+    ],
+    "replay_sha256": {
+      "comparisons.json": "c0cdb5fb0e5ae6273d0eb2c179e392dd3c7ae9fe3b30287d3d692beafa3c15b8",
+      "observations.json": "7f7ef1a27be59513e441956d7e470a2b0946ad3f3ff47a6ce726a611998500b1",
+      "reservations.jsonl": "40fcac03d4d1d9416440db32f7fe612ef810b3ff66ae38eb0ec640f8974cc6d5"
+    },
+    "reservations": 4,
+    "retired_profiles": 4,
+    "source_retirement": false,
+    "status": "R56_SCOPED_LAUNCH_RECOVERY_PASS",
+    "stopped_generations": 2,
+    "terminal_reservation": "41e0f67e27f952d87bc57e719a23e0da73a7dbcefa9e8a08ba62fd3e6622ecfc",
+    "unlaunched_reservations": [
+      2
+    ],
+    "result_sha256": "e04fc8896325e903c72ee3e458c530a0afd60b62e3b4a69753e709009a58c679",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true
+  },
+  "limits": {
+    "independent_ci": false,
+    "incremental_certification": true,
+    "prior_nested_runtime_replayed": false,
+    "actual_inflight_death_recovered": false,
+    "pending_request_recovery_blocked": true,
+    "raw_host_obstruction": true,
+    "global_old_route_revocation": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "os_privilege_isolation": false,
+    "source_retirement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA"
+  },
+  "observation": "Observed completed successful Sandbox job and actual downloaded ZIP. Current container checked size, SHA-256, CRC, all 11 unique member digests, identity and source hash listing, result and reconciliation, three paired replay members. Independently recalculated the four reservation row parent links and terminal hash, bound ready observations to generations 1,3,4 and unlaunched reservation 2, verified recorded stop and idle death fields and compared all twelve recorded R56 launch cases and raw obstruction with actual retained R55 independent ZIP bytes. This is scoped stopped/idle recovery, not proof of in-flight death recovery; unresolved marker refusal is a negative state fixture. No independent R56 run yet."
+}
