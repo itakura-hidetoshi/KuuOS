@@ -1,0 +1,112 @@
+{
+  "status": "R40_R1_AUDIT_COUNT_FAILURE_RUNTIME_COMPLETED",
+  "source_head": "06e53de6cdbe3310c5bac2c223af2201967273df",
+  "source_tree": "32ded41a5a96a79013cfaec7d35b9923021ec7b8",
+  "parent_head": "31332cdde128d0bd74f8cc1c2d686d9077074481",
+  "parent_tree": "97ef9d0440cce00222e6f0f8731782b12de32459",
+  "workflow_blob": "7c904f4640168bc6adf9b762a87d0107df5436fe",
+  "source_blobs": {
+    "immediate_observation.py": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49",
+    "test_immediate_observation.py": "edd0fb18e9ed2d167862646636a0aaece97bf457",
+    "README.md": "c6601b962fe44069b9fd8e83f7b0501871d24eca"
+  },
+  "source_sha256": {
+    "immediate_observation.py": "323fb9266ea7a83984012030628db71d0c60ae6c26eb8df1603e90566bac7e35",
+    "test_immediate_observation.py": "f030d85e027ffa632d1fd42424ee6f51bb5a796873b8d4909ab696670193c8cb"
+  },
+  "sandbox": {
+    "run": 47617637245,
+    "job": 145981298508,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446068",
+    "conclusion": "failure",
+    "log_lines": 498,
+    "artifact": {
+      "id": 15973983075,
+      "size": 3065,
+      "sha256": "158393e54ad5781016f3dc63ddb356daa00c87e22da1612c700ed06e2f409dfe",
+      "crc": "PASS",
+      "members": {
+        "normal.json": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+        "optimized.json": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+        "identity.txt": "6d5eed0945134d1015f54edd7fc51e85ab1e2c45788f49b72b8e636400880b65",
+        "source-sha256.txt": "29daa4c2374269b8595818475a73b70cb3fb17e3244c58c348d29fc01fa84a3c"
+      }
+    }
+  },
+  "result": {
+    "result_sha256": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+    "normal_optimized_byte_equal": true,
+    "runtime_status": "R40_SCOPED_IMMEDIATE_OBSERVATION_PASS",
+    "checks": [
+      "R39_exact_replay",
+      "genesis_all_25",
+      "ordered_interleaved",
+      "unknown_local_NO_DATA",
+      "empty_observation",
+      "read_stage_refusal_preserved",
+      "both_gate_checks_under_existing_locks",
+      "pending_recovery",
+      "projection_recovery",
+      "interstage_schedule_distinct",
+      "revoked_17_8",
+      "narrowed_15_10",
+      "transfer_preserves_17_8",
+      "final_3_22",
+      "local_terminal_obstructions",
+      "exact_reobservation",
+      "original_terminal_bytes_unchanged",
+      "total_trust_reset_retained"
+    ],
+    "rejections": [
+      "duplicate_key",
+      "partial_update",
+      "pending_observation",
+      "projection_behind",
+      "returned_bundle_is_not_later_authority",
+      "context_aba_bundle",
+      "stale_membership_bundle",
+      "retired_observation",
+      "stale_term_bundle",
+      "closed_observation"
+    ],
+    "observations": 14,
+    "measured_states": 9,
+    "totals": {
+      "old": {
+        "pins": 18,
+        "projection_checks": 18,
+        "terminal_contexts": 104,
+        "durable_contexts": 54
+      },
+      "new": {
+        "pins": 9,
+        "projection_checks": 9,
+        "terminal_contexts": 63,
+        "durable_contexts": 36
+      }
+    },
+    "obstructions": 3
+  },
+  "failure": {
+    "phase": "post-execution reconciliation",
+    "expected_checks": 17,
+    "actual_checks": 18,
+    "expected_rejections": 10,
+    "actual_rejections": 10,
+    "error": "RuntimeError: checks/rejections",
+    "later_reconciliation_predicates": "not executed in R1",
+    "reconciliation_member_present": false
+  },
+  "repair": "Keep all source/test bytes and R1 workflow; add separate R2 workflow requiring complete exact ordered check/rejection names, reexecute both modes and compare raw R1 outputs, retain all subsequent reconciliation predicates.",
+  "limits": {
+    "sandbox_certified": false,
+    "independent_ci": false,
+    "old_routes_graved": false,
+    "formal_python_refinement": false,
+    "production_authority": false,
+    "global_atomic_delivery": false,
+    "lean_executed": false
+  },
+  "observation": "MCP decoded 498 log lines; runtime normal and optimized both completed before reconciliation check failed. Actual ZIP verified in container, SHA-256, CRC and four member digests and exact normal/optimized equality. No later predicate or R1 GREEN inferred."
+}
