@@ -1,0 +1,87 @@
+{
+  "status": "INDEPENDENT_R32_EXACT_REPLAY_MATCH_SCOPED_ONLY",
+  "submission_head": "2159c7f5ef767d1f1edc6c48eedc94fc380c8d35",
+  "submission_tree": "a9dce4b96c1ebdfa932f31e2c5ba22a9df0cb888",
+  "parent_head": "32cacced093b1194e4af054a5c2c6da08661de1f",
+  "parent_tree": "3f239662821c44081869b8d639f9d19fe751f874",
+  "workflow_blob": "d8208f80ee85175494dff907b9dcd4145d616229",
+  "first_evidence_blob": "aee9c88113e29b390084350d593cfaa244fed457",
+  "recovery_evidence_blob": "709fa68ec40a5f239dc8bd9e617956b8bc7af09a",
+  "ci": {
+    "run": 47609909107,
+    "job": 145956968915,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446027",
+    "prior_runner": "GitHub Actions 1000446024",
+    "distinct_runner_name": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 335,
+    "artifact": {
+      "id": 15970214872,
+      "size": 9344,
+      "sha256": "a612b0ab4f6fe11278537a62924abdba678a52882784fd22bf83c4f60ae86462",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "a992903387ed2632cbfb40048354c404a189be02b2f283bdaa79e05178ae9f97",
+        "normal-result.json": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+        "normal-members.json": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+        "normal.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "optimized-members.json": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+        "optimized-result.json": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+        "optimized.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "reconciliation.json": "1fc290529847ad7f1151708c6bc4f4523a8976c2735e2e1012c7580a0d59c95c"
+      }
+    }
+  },
+  "inputs": {
+    "recovered_files": 10,
+    "r23_artifact": 15957991959,
+    "r23_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "r23_members": 12,
+    "first_run": 47609482039,
+    "first_artifact": 15970392582,
+    "first_sha256": "8858e4784ff2d62aa3f39e0070637fa6f68e5e2728ec93b14c483470c471f983",
+    "first_members": 8
+  },
+  "replay": {
+    "result_sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+    "output_inventory_sha256": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+    "output_members": 21,
+    "normal_optimized_first_local_byte_equal": true,
+    "common_artifact_members_byte_equal": 6,
+    "counts": {
+      "coarse_without_exact": 1,
+      "distinct_diamond_lineages": 144,
+      "family_roundtrips": 837,
+      "obstructions_recovered": 144,
+      "overlaps": 7533,
+      "readout_rows": 306714,
+      "revocation_pairs": 9801,
+      "tampered_families_rejected": 9,
+      "triple_coherence": 67797,
+      "view_diamonds": 324,
+      "view_roundtrips": 9,
+      "word_product_naturality": 77841
+    },
+    "faults": 16,
+    "storage": {
+      "anchor_payload_bytes": 1613,
+      "full_nine_chart_payload_bytes": 6822,
+      "view_catalog_bytes": 19124,
+      "view_catalog_files": 20
+    }
+  },
+  "limits": {
+    "prior_r32_result_original_recovered": false,
+    "full_r31_reexecution": false,
+    "prior_r29_920_records_available": false,
+    "native_f55_bridge": false,
+    "r33_durable_integration": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "new_lean_proof": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "MCP success and decoded 335-line log observed; actual downloaded ZIP SHA-256, CRC, eight member digests, identity and reconciliation verified in container. Six common result/inventory/log members are byte-identical to first CI. Both saved local normal and optimized 21-file inventories independently recomputed and compared. Certification limited to reproduced finite recovered R32 model; no historical certification promotion."
+}
