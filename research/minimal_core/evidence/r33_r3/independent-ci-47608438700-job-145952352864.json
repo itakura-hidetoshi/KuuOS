@@ -1,0 +1,87 @@
+{
+  "status": "INDEPENDENT_EXECUTION_MATCH_SCOPED_ONLY",
+  "source_head": "dbb8a5c2ecab640b7ef8a1f4b8fd4f78298ac1d1",
+  "source_tree": "fad75a8cf5eee7249f0a49855cc1928c809d635b",
+  "submission_head": "e7a38b8d4adb0ffdff59e39ccdb1a71e02e7c669",
+  "submission_tree": "7c4ead84ed3250a564feffa1d8fa0dad82fadbd5",
+  "submission_workflow_blob": "a8e4988d5146421843fcf7ea9c0dc5537484760f",
+  "sandbox_evidence_blob": "1aa7229626e1c6fa53f767acc6add39e8bd0fd92",
+  "independent": {
+    "run": 47608438700,
+    "job": 145952352864,
+    "attempt": 1,
+    "conclusion": "success",
+    "runner_name": "GitHub Actions 1000446019",
+    "previous_runner_name": "GitHub Actions 1000445992",
+    "distinct_runner_name": true,
+    "physical_runner_independence": "NO_DATA",
+    "log_lines": 320,
+    "artifact": {
+      "id": 15970825058,
+      "size": 7177,
+      "sha256": "7870b875b035ca0a6a2dc96b37fc1857d55a3459ce0a0339e483ad2ba2290765",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "c4207548cf650ddd3d7c3b3b2cd9e056fdf46b7a2c0eec675c3aabfef2842555",
+        "independent-reconciliation.json": "5d43b7c3ffa92b437e49897b8db032d7be66821164ac6573dfdc3a1807b7a471",
+        "normal.json": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+        "optimized.json": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+        "source-sha256.txt": "b1cc5f1a5447a31167d85d78a5e09e7e0ab95c8a7b26f2789b4012bc726d565e"
+      }
+    }
+  },
+  "inputs": {
+    "r23_artifact": 15957991959,
+    "sandbox_artifact": 15969057048,
+    "input_member_pins": 16,
+    "raw_zip_pins_and_crc": true
+  },
+  "result": {
+    "roots": 25,
+    "causal_nodes": 99,
+    "revocation_pairs": 2475,
+    "blocked": 1155,
+    "allowed": 1320,
+    "checks": 5,
+    "rejections": 19,
+    "independent_closure_count": true,
+    "normal_optimized_sandbox_byte_equal": true,
+    "source_blobs": 7,
+    "source_sha256": 2,
+    "production_authority": false,
+    "actual_revocation": false,
+    "lean_executed": false,
+    "durable_integration": false
+  },
+  "recovered_r33_r2": {
+    "status": "ORIGINAL_BYTES_RECOVERED_LOCAL_HISTORY_ONLY_NOT_INDEPENDENTLY_CERTIFIED",
+    "path": "research/minimal_core/r33_r2",
+    "files": {
+      "anchored_lifecycle_r2.py": {
+        "sha256": "4160534c696737788d76fc4a920080db591a71f221d44a2ea1a76ef9b2aa4ab2",
+        "blob": "78e93f0ce3656aea9a892e2d2f3133fe67fcd83c"
+      },
+      "test_anchored_lifecycle_r2.py": {
+        "sha256": "f7322e24cc6edfc1abb6f1a019ec54ea942f72e20936dc96471dcc393d8c47df",
+        "blob": "84d59b49d197d37f15b10cab355f3cfdc36425a7"
+      },
+      "r33_r2_result.json": {
+        "sha256": "0fcd0e3319c8809fc6a1fdad0163b760a847ee42d30c117a9fe53b005c76a879",
+        "blob": "7e6ed04def3b7e6679d104cf7f4f269d189403c0"
+      },
+      "scope_limits.json": {
+        "sha256": "17969b17dd5838800c524e83f9294053da4c30de5d0eb40740a8344b61cc5b99",
+        "blob": "dcdb2c44cb3e37f96cd23618c845171a72e167b0"
+      }
+    },
+    "note": "Recovered exact original bytes from prior files, verified all SHA-256 against R33 R3 local-evidence.json and Git blob hashes against originals. R33 R2 dependencies and old historical experiments are not yet fully restored or rerun."
+  },
+  "limits": [
+    "No physical host independence evidence",
+    "No production authority, actual revocation, new Lean proof or R33 R2 durable integration",
+    "External point freshness remains assumed",
+    "R24-R33 R1 history not certified as GitHub ancestors",
+    "Node.js 20 action deprecation warning observed"
+  ],
+  "observation": "Verified CI job result, decoded log and downloaded independent artifact raw byte SHA-256, ZIP CRC, member hashes and equality to sandbox normal/optimized outputs. Additional independent graph closure counts reproduced. R2 originals are preserved separately, with no inferred certification."
+}
