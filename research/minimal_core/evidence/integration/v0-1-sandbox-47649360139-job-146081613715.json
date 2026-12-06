@@ -1,0 +1,67 @@
+{
+  "status": "MAIN_INTEGRATION_V01_SANDBOX_PASS_SCOPED",
+  "canonical_base": "32d324059b1f9c940f5270617e77f83bba36fcc5",
+  "source_head": "a79325f898a5103fc8c57d4fa1bcfa5a5bfae3e4",
+  "source_tree": "9a40c116bbec177fd82521695676d4cf478bd824",
+  "workflow_blob": "f0c51c0d9b93645ebea147b13c66233e586bd02a",
+  "files": {
+    "runtime/kuuos_minimal_core_v0_1.py": "0fa39454998d055c64fcc9c661933f90fa850f48",
+    "tests/test_kuuos_minimal_core_v0_1.py": "631ef1738d353e8b397f25c48664ac8961c20180",
+    "docs/KUUOS_MINIMAL_CORE_v0_1.md": "c9f415d4d0da94b528810b2941a9c43850ced903",
+    "ci/check_registry.d/minimal_core_v0_1.json": "47ccd8fcf260689fd3f7f3a3b7430910af68ab4a",
+    ".github/workflows/kuuos-minimal-core-v0-1-validation.yml": "f0c51c0d9b93645ebea147b13c66233e586bd02a"
+  },
+  "sandbox": {
+    "run": 47649360139,
+    "job": 146081613715,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446222",
+    "conclusion": "success",
+    "log_lines": 373,
+    "artifact": {
+      "id": 15987785779,
+      "size": 5008,
+      "sha256": "a059b70873d96a1d4c453cd13b9d3bfc128354de104dde063438a468b169decc",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "29fd047cba96379171a3fe4c734a6831e4ba777c6e74dd43b84ce4a6c1932a85",
+        "normal-counts.txt": "4959985ab2df48017ecc5ac8b335b7898434194b00117436eeedacec296845b4",
+        "normal.log": "2d15d743b2e9d5ccce602006914068967bf8de80fddad742c533b5e2ea81e66d",
+        "optimized-counts.txt": "4959985ab2df48017ecc5ac8b335b7898434194b00117436eeedacec296845b4",
+        "optimized.log": "ad4e6e5f74b5a8e3ba056ca23d981fbd6a5e1b198dfec74314bd28863ba137f5",
+        "source-sha256.txt": "de4ecb845d89d469386378768fa37ee3137ded6664138f8348c731df33c8391e"
+      }
+    }
+  },
+  "source_sha256": {
+    "runtime/kuuos_minimal_core_v0_1.py": "39a59b64e3b3f2904debd0ee6d070b3034ec34e59bef1c056438b85220666b8d",
+    "tests/test_kuuos_minimal_core_v0_1.py": "44c444891b8bfd1843d195e25e9a1436694ea4e20a260e68f7605dbf3f7472c9"
+  },
+  "results": {
+    "fixed_source_pins": 13,
+    "normal_tests": 116,
+    "optimized_tests": 13,
+    "native_commit_counts": {
+      "DecisionOS": 9,
+      "PlanOS": 7,
+      "ActOS": 6,
+      "ObserveOS": 6,
+      "VerifyOS": 5,
+      "LearnOS": 5
+    },
+    "native_commits": 38,
+    "normal_optimized_counts_exact": true
+  },
+  "limits": {
+    "independent_ci": false,
+    "pr_governance": false,
+    "merged": false,
+    "production_authority": false,
+    "default_routing_changed": false,
+    "cross_store_atomicity": false,
+    "lean_executed": false,
+    "formal_python_refinement": false,
+    "global_revocation": false
+  },
+  "observation": "Fetched actual completed job and 373 decoded log lines. Downloaded the actual ZIP to the current container, verified size, SHA-256, CRC, six unique members, identity, source hash list, 116/13 successful tests, exact normal/optimized count file equality and 38 native commits. Native tests compare full original and guarded genesis/ledger/snapshot bytes. No new authority or default routing. Independent PR CI and Governance required."
+}
