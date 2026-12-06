@@ -1,0 +1,83 @@
+{
+  "status": "MAIN_INTEGRATION_V02_SANDBOX_PASS_SCOPED",
+  "canonical_base": "e29b3e3d614c5fdbaebd4a9f74a78253fc1f4d88",
+  "source_head": "3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8",
+  "source_tree": "03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33",
+  "files": {
+    "runtime/kuuos_minimal_core_v0_2.py": "1af7e846f4f11ffd0c37482a760cbde8ba2756f4",
+    "tests/test_kuuos_minimal_core_v0_2.py": "91b33b4e60487bfc73ad1e469c05990d4a74d364",
+    "docs/KUUOS_MINIMAL_CORE_v0_2.md": "69afb6af15009cfe8dfc495aacdc29fe1ac1ec64",
+    "ci/check_registry.d/minimal_core_v0_2.json": "cb4877fce4f09e176f916cd12dbf6c6d06fcb154",
+    ".github/workflows/kuuos-minimal-core-v0-2-validation.yml": "537bfd0611b43fc6fb4d5a9a20e2bd3273f02303"
+  },
+  "sandbox": {
+    "run": 47652245860,
+    "job": 146090721116,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446414",
+    "conclusion": "success",
+    "log_lines": 354,
+    "artifact": {
+      "id": 15988737102,
+      "size": 4583,
+      "sha256": "54b5e136cd46b210cfbdb0273e776e3d7378a547b018f1eae85105d7813cfa4a",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "6025ff47e1ccb5186b260c9670de12e313df0073b48573f5bba108b9529fcdc9",
+        "normal.log": "1a9cd18c64e985c60a0b4ad211e0b93ac3823df6bd833c7fbbc625e74ac45d8d",
+        "optimized-counts.txt": "b3dc3b555fd62ea3960e7e7043c686a6e2091a1e3675aab2903d7f2ef0fabee2",
+        "normal-counts.txt": "b3dc3b555fd62ea3960e7e7043c686a6e2091a1e3675aab2903d7f2ef0fabee2",
+        "optimized.log": "c5a89293245425f75c178ae84f2ba00717264d81c35fa6206343d3963a5f1eb1",
+        "source-sha256.txt": "6e3eba632f3f14ac39facf904839e0c98403beb0cc571e0800b97eeb84ad9bb8"
+      }
+    }
+  },
+  "source_sha256": {
+    "runtime/kuuos_minimal_core_v0_1.py": "39a59b64e3b3f2904debd0ee6d070b3034ec34e59bef1c056438b85220666b8d",
+    "runtime/kuuos_minimal_core_v0_2.py": "d662237302c8d015a9a0c8fa94a707304fc81d67b8d949e5aaeb750e0a1ebe9a",
+    "tests/test_kuuos_minimal_core_v0_2.py": "a758cbfc68a98840c288c4c3703488a49766a10cd051a9807322d45fa2fe0b29"
+  },
+  "results": {
+    "fixed_source_pins": 18,
+    "normal_tests": 88,
+    "optimized_tests": 12,
+    "native_counts": {
+      "ActOS": 6,
+      "DecisionOS": 9,
+      "DecisionOSPlural": 8,
+      "DecisionOSWa": 6,
+      "LearnOS": 5,
+      "ObserveOS": 6,
+      "PlanOS": 7,
+      "VerifyOS": 5
+    },
+    "native_commits": 52,
+    "actual_upper_initializations": [
+      [
+        "DecisionOS",
+        "DecisionOSPlural"
+      ],
+      [
+        "DecisionOSPlural",
+        "DecisionOSWa"
+      ],
+      [
+        "DecisionOSWa",
+        "PlanOS"
+      ]
+    ],
+    "normal_optimized_count_file_byte_equal": true
+  },
+  "prior_v01_main_push_all_six_workflows_success_observed": true,
+  "limits": {
+    "independent_ci": false,
+    "governance": false,
+    "merged": false,
+    "default_routing_changed": false,
+    "downstream_initialization": false,
+    "cross_store_atomicity": false,
+    "host_authority": false,
+    "formal_python_refinement": false
+  },
+  "observation": "Observed successful job and 354 decoded log lines. Downloaded actual ZIP and verified size SHA-256 CRC six unique members and all digests, identity, source hash list, successful 88 and 12 test counts and names, exact normal/optimized count file equality, 52 native commit counts and three actual typed initialization edges. Original ledger byte comparisons are executed by the tests. No independent CI or Governance completion asserted."
+}
