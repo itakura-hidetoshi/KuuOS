@@ -1,0 +1,147 @@
+{
+  "status": "R55_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "90c984cdbe4e9610d023ced114cfd72345f35c7a",
+  "source_tree": "b4eff226a82756d00861e0ac808e9ecb49ea7275",
+  "parent_head": "62a85b0eb755243390455a70fd15e05da2f11e01",
+  "parent_tree": "66f6d9dc167d5500c529377d07904c8183534fac",
+  "workflow_blob": "509b26b92ba6631ef8e2f56069085755ee85468f",
+  "source_blobs": {
+    "launch_port.py": "5475eb0b9ce382da5c49398e3e28eca1b9783563",
+    "test_launch_port.py": "a06678f8fda25c4d05e175e8d1c3d5e50553d0af",
+    "README.md": "0df9be5bd7b86d873c82443307cb2382e22455f5"
+  },
+  "source_sha256": {
+    "launch_port.py": "8a4e992688605e21d1e53a3de59c8c8ee06eab031e43b432824a4f168163d707",
+    "test_launch_port.py": "a11d9c2c317b641bb6172958ebe64d12be4597568262fc5615a08d531aed9bb7"
+  },
+  "sandbox": {
+    "run": 47645355028,
+    "job": 146068918875,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446193",
+    "conclusion": "success",
+    "log_lines": 1324,
+    "artifact": {
+      "id": 15985359852,
+      "size": 7588,
+      "sha256": "fac2c579a14b72e00a1a60445610af35c7bbf9899847a1bd316c26536ec5124f",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "16defba12bc143c8cad103f5bc6cbdfa3ce6bb30ad962c7746fe8ebe4b8ad86e",
+        "normal.json": "3442a43483018c96ea22bbe89d22d9f2c3d0f303ab4768615891a4e01b928f7f",
+        "optimized.json": "3442a43483018c96ea22bbe89d22d9f2c3d0f303ab4768615891a4e01b928f7f",
+        "reconciliation.json": "b97f4f6f8c0f91500cc3f486c697115105c1f2874b7e368a2edb0d2759fbcb5c",
+        "source-sha256.txt": "9480fc738ca28cc63c5da9f711d5b2205a1c548bbe0dbce736de8d5d2c3288f7",
+        "normal-replay/consumer.json": "05180450ce8c22534e3402b1f55845b96336bb4275cfa13329ef5846afc996ba",
+        "optimized-replay/consumer.json": "05180450ce8c22534e3402b1f55845b96336bb4275cfa13329ef5846afc996ba",
+        "normal-replay/obstruction.json": "ad253a01e500dd1c85f3c417344c1a564907a1531ffc50c0b92c2f73780283b8",
+        "optimized-replay/obstruction.json": "ad253a01e500dd1c85f3c417344c1a564907a1531ffc50c0b92c2f73780283b8",
+        "normal-replay/owner.json": "1db144bf639992e1518fea40b9643d713c6e9ae1cde343fa7a41c26d464a7558",
+        "optimized-replay/owner.json": "1db144bf639992e1518fea40b9643d713c6e9ae1cde343fa7a41c26d464a7558"
+      }
+    }
+  },
+  "inputs": {
+    "r54_sandbox_artifact": 15984774869,
+    "r54_independent_artifact": 15985129299,
+    "r54_independent_evidence_blob": "0c5dcc7000bd64cc9f673d81b492546d124eaffc",
+    "input_member_pins": 400,
+    "fixed_source_blobs": 125
+  },
+  "result": {
+    "checks": [
+      "actual_R54_archive",
+      "private_worker_ready",
+      "consumer_results_match_R54",
+      "admin_status_matches",
+      "confirmed_stop",
+      "stopped_channel_refused",
+      "raw_host_obstruction_retained",
+      "prior_artifact_unchanged"
+    ],
+    "common_launches": 8,
+    "consumer_checks": [
+      "consumer_separate_process",
+      "bounded_status",
+      "rejections_precede_launch",
+      "eight_results",
+      "retained_status"
+    ],
+    "consumer_process_distinct": true,
+    "execution_permission": false,
+    "formal_python_refinement": false,
+    "global_old_route_revocation": false,
+    "lean_executed": false,
+    "new_credential_registry": false,
+    "old_credential_revoked": true,
+    "old_entry_calls_inside_port": 0,
+    "os_privilege_isolation": false,
+    "prior_nested_runtime_replayed": false,
+    "production_authority": false,
+    "raw_host_obstruction": true,
+    "rejections": [
+      "operation_controller",
+      "operation_handover",
+      "operation_legacy",
+      "operation_raw",
+      "operation_configure",
+      "operation_stop",
+      "operation_import",
+      "operation_execute",
+      "operation_credentials",
+      "operation_reset",
+      "retired_sequential",
+      "retired_batch",
+      "retired_seed",
+      "retired_direct",
+      "prior_term",
+      "forged_term",
+      "unknown_mode",
+      "unknown_incarnation",
+      "boolean_incarnation",
+      "path_injection",
+      "token_injection",
+      "callback_injection",
+      "profile_object",
+      "malformed",
+      "noncanonical",
+      "extra_envelope_field",
+      "status_arity"
+    ],
+    "replay_sha256": {
+      "consumer.json": "05180450ce8c22534e3402b1f55845b96336bb4275cfa13329ef5846afc996ba",
+      "obstruction.json": "ad253a01e500dd1c85f3c417344c1a564907a1531ffc50c0b92c2f73780283b8",
+      "owner.json": "1db144bf639992e1518fea40b9643d713c6e9ae1cde343fa7a41c26d464a7558"
+    },
+    "retired_profiles": 4,
+    "scoped_byte_port": true,
+    "source_retirement": false,
+    "status": "R55_SCOPED_LAUNCH_PORT_PASS",
+    "successor_modes": [
+      "sequential",
+      "batch",
+      "seed",
+      "direct"
+    ],
+    "transfer_tip": "b757208b675dc8181319f5574a969551b5329da2e52a47d7dbbbce61d0fdb7a8",
+    "worker_process_distinct": true,
+    "result_sha256": "3442a43483018c96ea22bbe89d22d9f2c3d0f303ab4768615891a4e01b928f7f",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true
+  },
+  "limits": {
+    "independent_ci": false,
+    "incremental_certification": true,
+    "prior_nested_runtime_replayed": false,
+    "raw_host_obstruction": true,
+    "global_old_route_revocation": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "os_privilege_isolation": false,
+    "source_retirement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA"
+  },
+  "observation": "Observed actual completed successful Sandbox job. Current container inspected raw ZIP, size, SHA-256, CRC, 11 unique members, identity, source hash list, reconciliation, three paired replay files and exact normal/optimized equality. Independently compared eight actual R55 cases to R54 independent comparisons and retained host obstruction to R54 boundary. Consumer and owner stop states match, eight completed, 27 refused, zero old calls. Scoped protocol separation only; same-host owner can still invoke archived source. No independent run yet."
+}
