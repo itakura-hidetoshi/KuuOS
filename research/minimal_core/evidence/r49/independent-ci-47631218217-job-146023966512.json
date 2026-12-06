@@ -1,0 +1,252 @@
+{
+  "status": "R49_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "464dde842273a520ae56e5d2368e183b8b11f58c",
+  "source_tree": "be381bf285701e73f1fab2764e7e8178f92a225f",
+  "submission_head": "9b36a84d948d62fd51602361a1257fc5c9216a9a",
+  "submission_tree": "3dab37152ce111d348aab69adaadcdcc59432ed5",
+  "workflow_blob": "361e5fc0fcd0f8f6bda6ed9d3ee33bc2a2ef08ed",
+  "sandbox_evidence_blob": "17efd7ff409f75f9f15bb6647ae653f43ae6b665",
+  "source_blobs": {
+    "batch_boot.py": "ad49329bfc9e323a379351420b00d8d67815f532",
+    "test_batch_boot.py": "4a7970637705879dece621775134bcc72ecbd4a3",
+    "README.md": "2bc39c12fbac51dfe22609d8bb5c8494a34d9109"
+  },
+  "source_sha256": {
+    "batch_boot.py": "3cd6f7ccb477b31532411b14a99df2725f4f81204a6d7a7020feedbf41718617",
+    "test_batch_boot.py": "fddb8f9ee1f825594e025a6dd0be8ab5b95656ec79e35b34ea0855821413c1f1"
+  },
+  "independent": {
+    "run": 47631218217,
+    "job": 146023966512,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446143",
+    "prior_runner": "GitHub Actions 1000446141",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 1049,
+    "artifact": {
+      "id": 15979996654,
+      "size": 15369,
+      "sha256": "00b9d8d47de2d2bc90cee15082a811a928cf52091f6710df6fbe77e45511c0c8",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "876fbbc0e5cfa0b3d74e92379b61de1947a9c62a372d28b24366d7d4a8ee9bd2",
+        "normal.json": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+        "optimized.json": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+        "reconciliation.json": "09b254ede68d50b91802f45e285c549f9b41d45d8a5b8c9abdb228a82e7f598c",
+        "source-sha256.txt": "78c2a35d6bac4e1982bd01d0ed40f7c4f29f3712884d6dfd6c45063ba02c31ca",
+        "normal-replay/comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+        "normal-replay/continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+        "normal-replay/continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+        "normal-replay/interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee",
+        "optimized-replay/comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+        "optimized-replay/continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+        "optimized-replay/continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+        "optimized-replay/interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r39_independent_artifact": 15973159681,
+    "r40_r1_failed_artifact": 15973983075,
+    "r40_r2_sandbox_artifact": 15974201810,
+    "r40_r2_independent_artifact": 15974870433,
+    "r41_sandbox_artifact": 15974294621,
+    "r41_independent_artifact": 15974104637,
+    "r42_sandbox_artifact": 15974603897,
+    "r42_independent_artifact": 15975537236,
+    "r42_independent_evidence_blob": "067b460d3d764646f5a47d1967b9244fc4a64d0c",
+    "input_member_pins": 236,
+    "fixed_source_blobs": 95,
+    "initial_run": 47626832047,
+    "initial_artifact": 15977878122,
+    "initial_artifact_sha256": "ff8bed10e77cb6b331179138f02e6f86e22a30ebd4ce50315bfb2473da4a6843",
+    "initial_artifact_members": 13,
+    "r43_sandbox_artifact": 15975323676,
+    "r43_independent_artifact": 15975683360,
+    "r43_independent_evidence_blob": "d05a183e03b2ac45aefc4754d3315f7c0c26c515",
+    "r44_sandbox_artifact": 15976426779,
+    "r44_independent_artifact": 15975843388,
+    "r44_independent_evidence_blob": "78ca4ffe55fcde11991c84c717c22b1d945e571c",
+    "r45_sandbox_artifact": 15976723154,
+    "r45_independent_artifact": 15976723645,
+    "r45_independent_evidence_blob": "b6d3f5dda650b17725743df539fcf936ec11dcd5",
+    "r46_sandbox_artifact": 15977107425,
+    "r46_independent_artifact": 15977437425,
+    "r46_independent_evidence_blob": "95d5535df73008c3a1d7870ea84dc547595682f1",
+    "r32_design_source_blob": "68086a8925e8e612b9e84b8e7b711002bf102995",
+    "r47_sandbox_artifact": 15977878122,
+    "r47_independent_artifact": 15978161734,
+    "r47_independent_evidence_blob": "90729b75c7ae8a85ffc9f3665692027c7caabce1",
+    "r48_r1_failed_artifact": 15978815701,
+    "r48_r1_failed_members": 3,
+    "r2_artifact": 15978174602,
+    "r2_artifact_sha256": "7767d41c7b37669202f8d2c167b9dd05274c1f78a2628a7aa6b85b15a8067324",
+    "r2_artifact_members": 11,
+    "r48_r2_sandbox_artifact": 15978174602,
+    "r48_r2_independent_artifact": 15978747673,
+    "r48_r2_independent_evidence_blob": "b8070beac54b78fd3541c3114371302e3fc2975c",
+    "sandbox_artifact": 15980065733,
+    "sandbox_artifact_sha256": "f760c1f74a2bcf73261339b85a3d4578888bc5ecc7e8b097002a45dd600c3206",
+    "sandbox_artifact_members": 13
+  },
+  "result": {
+    "actual_counts": [
+      {
+        "group_updates": 0,
+        "handovers": 2,
+        "projection_syncs": 1,
+        "witness_updates": 12
+      },
+      {
+        "group_updates": 0,
+        "handovers": 2,
+        "projection_syncs": 1,
+        "witness_updates": 12
+      }
+    ],
+    "actual_incarnations": [
+      13,
+      14
+    ],
+    "all_input_refinement": false,
+    "allowed": [
+      25,
+      17,
+      15,
+      3,
+      0
+    ],
+    "batch_group_updates": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "batch_interruption_requires_discard": true,
+    "batch_projection_syncs": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "causal_nodes": 99,
+    "checks": [
+      "R48_exact_replay_and_three_outputs",
+      "actual_R48_generation_twelve",
+      "five_shadow_states_exact",
+      "all_real_witness_updates_preserved",
+      "intermediate_group_and_projection_rounds_reduced",
+      "all_twelve_partial_batches_hold_and_discard",
+      "preflight_refusals_no_change",
+      "complete_history_and_projection_exact",
+      "actual_generation_thirteen",
+      "same_policy_new_term",
+      "source_and_exact_prefix_preserved"
+    ],
+    "comparison_incarnations": [
+      1,
+      3,
+      4,
+      5,
+      13
+    ],
+    "execution_permission": false,
+    "formal_python_refinement": false,
+    "full_witness_history_validated": true,
+    "histories": 7,
+    "interruption_cuts": 12,
+    "journal_rows": 92,
+    "lean_executed": false,
+    "live_general_batch_update": false,
+    "live_witness_successors_preserved": true,
+    "new_trust_layer": false,
+    "output_member_sha256": {
+      "comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+      "continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+      "continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+      "interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee"
+    },
+    "prior_r48_exact": true,
+    "production_authority": false,
+    "rejections": [
+      "missing_tip",
+      "wrong_tip",
+      "wrong_profile",
+      "invalid_cut",
+      "cannot_reapply_to_non_genesis",
+      "reader_no_batch_install",
+      "admin_no_batch_update",
+      "overlapping_start",
+      "closed_port",
+      "old_term_bundle"
+    ],
+    "reservation_only": [
+      8
+    ],
+    "roots": 25,
+    "sequential_group_updates": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sequential_projection_syncs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "source_retirement": false,
+    "status": "R49_SCOPED_BATCH_BOOT_PASS",
+    "total_trust_reset_counterexample": true,
+    "unpublished_bootstrap_only": true,
+    "witness_updates": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "result_sha256": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true,
+    "final_transcript_tip": "92af30a0542d16925fd195eaeeb309877cf7bd4505a35a1f449015029866c962",
+    "total_sequential_group_updates": 10,
+    "total_batch_group_updates": 0,
+    "total_sequential_projection_syncs": 10,
+    "total_batch_projection_syncs": 4,
+    "total_witness_updates_each": 30,
+    "normal_optimized_first_byte_equal": true,
+    "replay_first_byte_equal": true,
+    "shared_members_exact": 11
+  },
+  "limits": {
+    "independent_ci": true,
+    "unpublished_bootstrap_only": true,
+    "interruption_fixture_scope": "four updates across three witnesses; all twelve append positions",
+    "live_general_batch_update": false,
+    "retained_external_tip_required": true,
+    "source_retirement": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "all_input_refinement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA",
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful independent job and 1049 decoded log lines. Actual initial and independent ZIPs inspected in container: SHA-256, CRC, thirteen member inventories and hashes, identity, source digest lists, normal/optimized JSON and reconciliation equality, four paired replay members, all eleven shared members byte-identical. Independently recomputed all nineteen transcript parent links and R48 exact seventeen-row prefix, terminal tip 92af30a0542d16925fd195eaeeb309877cf7bd4505a35a1f449015029866c962. Five isolated paired comparisons, twelve interrupted batch positions hold and discard, real witness successor calls preserved. No general batch update, timing claim, formal proof, source retirement, production authority or new trust layer."
+}
