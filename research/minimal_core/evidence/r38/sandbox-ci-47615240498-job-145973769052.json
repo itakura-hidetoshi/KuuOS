@@ -1,0 +1,212 @@
+{
+  "status": "R38_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "f9cf51787a77f3d74badd83a7778ae23b7646db3",
+  "source_tree": "e1701e1c6b46d860d5ae27e260d752d0950feb28",
+  "parent_head": "8290383b958c9a3a5b0339d29982c991c1149ac6",
+  "parent_tree": "aff8e558e19ff0b572ea259d47a7b3047b47b2cd",
+  "workflow_blob": "69205f37c5e675c00cab415e5c407afa49e95626",
+  "source_blobs": {
+    "shared_read.py": "15a0748bf2625b2668a4675cadfe61bff7971632",
+    "test_shared_read.py": "973a578233b6be6324b93b4050f20d4496560bd5",
+    "README.md": "88a7f5452aad59e831adbea805132f19d2f8ad59"
+  },
+  "source_sha256": {
+    "shared_read.py": "84d87e41babce00c82c8ee98146ff8b709da84bb3c01845657ed5776a8f84e80",
+    "test_shared_read.py": "78fe974e3b44b12fb8a312037e11622a54001d168e3a56db4a871655bace3d09"
+  },
+  "sandbox": {
+    "run": 47615240498,
+    "job": 145973769052,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446063",
+    "conclusion": "success",
+    "log_lines": 428,
+    "artifact": {
+      "id": 15973225938,
+      "size": 3506,
+      "sha256": "59690c88f6832b9e1e41442a068c01cec6026f85889d60950d938f011b091888",
+      "crc": "PASS",
+      "members": {
+        "normal.json": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+        "optimized.json": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+        "identity.txt": "58be43b92245c7cb4ae3e86326aa501b42f1ed5cedeeb689aac01eadbba9823b",
+        "reconciliation.json": "bda46b96ee356249ebe5e499b3f73ecf3f8c9d831c917b123767486346c7efab",
+        "source-sha256.txt": "03cacf04ab178341e8a9ac17b866ce43bf257af261686ff7e2eb5b34838d8058"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r37_evidence_blob": "77e509491487e37f586ddd394399400ec26ba48d",
+    "input_member_pins": 57,
+    "fixed_source_blobs": 36
+  },
+  "result": {
+    "result_sha256": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+    "normal_optimized_byte_equal": true,
+    "prior_r37_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "checks": 16,
+    "rejections": 15,
+    "observations": [
+      {
+        "stage": "genesis",
+        "roots": 25,
+        "allowed": 25,
+        "held": 0,
+        "legacy_bytes": 13896,
+        "shared_bytes": 6024,
+        "legacy_scope": {
+          "pin": 50,
+          "projection": 50
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "revoked",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "context_narrowed",
+        "roots": 25,
+        "allowed": 15,
+        "held": 10,
+        "legacy_bytes": 8304,
+        "shared_bytes": 3662,
+        "legacy_scope": {
+          "pin": 40,
+          "projection": 40
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "context_restored",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "member_rotated",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "coordinator_transferred",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "second_revocation",
+        "roots": 25,
+        "allowed": 3,
+        "held": 22,
+        "legacy_bytes": 1674,
+        "shared_bytes": 908,
+        "legacy_scope": {
+          "pin": 28,
+          "projection": 28
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "reobservation",
+        "roots": 25,
+        "allowed": 3,
+        "held": 22,
+        "legacy_bytes": 1674,
+        "shared_bytes": 908,
+        "legacy_scope": {
+          "pin": 28,
+          "projection": 28
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      }
+    ],
+    "aggregate": {
+      "legacy_bytes": 63188,
+      "shared_bytes": 27990,
+      "legacy_group_pins": 314,
+      "shared_group_pins": 16,
+      "legacy_projection_checks": 314,
+      "shared_projection_checks": 16
+    },
+    "prior_routes_preserved": true,
+    "no_new_authority_layer": true,
+    "total_trust_reset_counterexample": true
+  },
+  "limits": {
+    "formal_python_refinement": false,
+    "global_atomic_delivery": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "old_routes_graved": false,
+    "lean_executed": false,
+    "independent_ci": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful GitHub MCP job and 428 decoded log lines. Downloaded ZIP and verified raw SHA-256, CRC, all five members, identity, normal/optimized byte equality in container. Eight finite-state shadow comparisons only; byte counts are canonical evidence representations and pin/check counts, not wall-clock or heap benchmarks. Retained fence and exclusive raw endpoints are still assumptions."
+}
