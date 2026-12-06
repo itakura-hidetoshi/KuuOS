@@ -1,0 +1,135 @@
+{
+  "status": "R41_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "9e5baf5312b6ab7bbe247376f4d70b624cffac43",
+  "source_tree": "9c6e53a0ab61d15ceda5b98bc91e2ef105a08613",
+  "submission_head": "b831621e73336bd2876ddf49d1184977e6abf095",
+  "submission_tree": "532ba7c9ea89087b95115c4e7fb522b82887ab08",
+  "workflow_blob": "daa757458c1c4ac3baf9a6278de67e4d88041a94",
+  "sandbox_evidence_blob": "137af5001fcf0015bdc4c87ec0024a13148c58b3",
+  "source_blobs": {
+    "read_kernel.py": "b26175cac21935887e04f1aacb13a91d722fb365",
+    "test_read_kernel.py": "0b6808209af584ba9ad470cdcea26bb1eaae7c40",
+    "README.md": "9faf7b8a9c89d047823ed60af3c56c3a62d0e1cc"
+  },
+  "source_sha256": {
+    "read_kernel.py": "525bbaad2f63927c0631e5a3f2986f5ea163dda85123288b24ef50cb538b109b",
+    "test_read_kernel.py": "02648f213e02b1818bc5664d44e7b413c5ae775db7c112874099f3dd862807dd"
+  },
+  "independent": {
+    "run": 47619595977,
+    "job": 145987432423,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446076",
+    "prior_runner": "GitHub Actions 1000446074",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 626,
+    "artifact": {
+      "id": 15974104637,
+      "size": 9634,
+      "sha256": "3217ed26cc38e134a6b1023bd18f47acce43351bca84bd41e382d8502fd8e1f1",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "57ec4cbd20c6a8f3e2b43f9792952396aa6d738d9992bea47324fd4b540cb31f",
+        "normal.json": "a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd",
+        "optimized.json": "a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd",
+        "reconciliation.json": "794be3b5d493ebdf1dbc01918c34c9fa5ee77dc6540a2c68fc033971a5f950dc",
+        "source-sha256.txt": "ba2b69d55675121628d96ea092a85ae6c96ad1728e720329f65ae3203919a0e8"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r39_independent_artifact": 15973159681,
+    "r40_r1_failed_artifact": 15973983075,
+    "r40_r2_sandbox_artifact": 15974201810,
+    "r40_r2_independent_artifact": 15974870433,
+    "r40_independent_evidence_blob": "74ec07ca2cb6643bb69faa8d4c2ec63e6cd1f322",
+    "input_member_pins": 81,
+    "fixed_source_blobs": 52,
+    "initial_run": 47619211691,
+    "initial_artifact": 15974294621,
+    "initial_artifact_sha256": "88485c79c85182ad30f0410b8242b8509a7394185567e75f46f349a1a336fc68",
+    "initial_artifact_members": 5
+  },
+  "result": {
+    "result_sha256": "a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd",
+    "normal_optimized_byte_equal": true,
+    "prior_r40_exact": true,
+    "checks": [
+      "R40_exact_replay",
+      "all_25_genesis_roots",
+      "stable_batch_order_and_empty",
+      "malformed_and_mixed_preflight_preserved",
+      "read_refusal_separate",
+      "one_frame_per_operation",
+      "pending_and_projection_obstructions_preserved",
+      "context_aba_no_old_evidence",
+      "turnover_preserved",
+      "local_terminal_errors_preserved",
+      "exact_reobservation",
+      "total_trust_reset_retained"
+    ],
+    "cases": 515,
+    "stage_cases": 471,
+    "extra_cases": 44,
+    "observations": 14,
+    "roots": 25,
+    "histories": 7,
+    "journal_rows": 92,
+    "causal_nodes": 99,
+    "totals": {
+      "requested": 280,
+      "validated": 149,
+      "read": 148,
+      "validation_refused": 131,
+      "read_refused": 1
+    },
+    "shared_frame_modes": [
+      "scalar_validate",
+      "scalar_read",
+      "batch_validate",
+      "batch_read",
+      "immediate"
+    ],
+    "shared_frame_count": 5,
+    "shared_pin_count": 5,
+    "shared_projection_checks": 5,
+    "shared_terminal_contexts": 23,
+    "old_orchestration_not_called_in_probe": true,
+    "total_trust_reset_counterexample": true,
+    "scalar_general_retirement": "HOLD",
+    "two_pass_general_retirement": "HOLD",
+    "retained_dependencies": [
+      "R33 Gate",
+      "R34 terminal",
+      "R35 projection",
+      "R36 witness",
+      "R37 fence",
+      "R38 evidence",
+      "R39 traversal",
+      "R40 immediate adapter"
+    ],
+    "normal_optimized_first_byte_equal": true,
+    "shared_members_exact": 3
+  },
+  "limits": {
+    "independent_ci": true,
+    "old_routes_graved": false,
+    "source_retirement": false,
+    "production_authority": false,
+    "formal_python_refinement": false,
+    "global_atomic_delivery": false,
+    "lean_executed": false,
+    "node20_action_deprecation_warning": true,
+    "physical_runner_independence": "NO_DATA"
+  },
+  "observation": "Observed successful independent job and decoded 626 log lines. Container inspected both actual ZIPs, sizes, SHA-256, CRC, member hashes, identities, source digest lists, exact normal/optimized/first equality and reconciliation result/digest equality. Recomputed 280 requested,149 validated,148 read,131 validation refusals,1 read refusal across 14 observations; 515 unique comparisons and 12 checks. No new authority, all-input equivalence, actual route retirement or Lean proof."
+}
