@@ -1,0 +1,83 @@
+{
+  "status": "RECOVERED_R32_EXACT_REPLAY_MATCH_SCOPED_ONLY",
+  "submission_head": "c1f30b5c4b4d57fff513da2d295d2d7d924e4004",
+  "submission_tree": "7810670690768e23f027975ca8055d11bc47df52",
+  "parent_head": "7fb5ce744fc5e5a5dd89884074f36d4485965247",
+  "parent_tree": "f745cfe0686c674af7227433f4afd15653cf5da3",
+  "workflow_blob": "7c5d1fd1578b07990ef0342e088bc03249735bfd",
+  "recovery_evidence_blob": "709fa68ec40a5f239dc8bd9e617956b8bc7af09a",
+  "ci": {
+    "run": 47609482039,
+    "job": 145955623165,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446024",
+    "conclusion": "success",
+    "log_lines": 290,
+    "artifact": {
+      "id": 15970392582,
+      "size": 9253,
+      "sha256": "8858e4784ff2d62aa3f39e0070637fa6f68e5e2728ec93b14c483470c471f983",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "1d665c15b6db8979410680a8fbbafb271cc2120a5a4e7a4e25210c9f449b0866",
+        "normal-members.json": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+        "normal-result.json": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+        "normal.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "optimized-members.json": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+        "optimized-result.json": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+        "optimized.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "reconciliation.json": "4f588d703c7fd6a50ac61dddb38eddd88926a9a23abc911ec0568177d51c391f"
+      }
+    }
+  },
+  "inputs": {
+    "recovered_files": 10,
+    "earlier_recorded_sha256_pins": 9,
+    "r32_source_sha256_pin_origin": "current recovery of original file",
+    "r23_artifact": 15957991959,
+    "r23_members": 12,
+    "r23_raw_zip_crc_and_pins": true
+  },
+  "replay": {
+    "local_result_blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+    "result_sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+    "output_inventory_sha256": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+    "output_members": 21,
+    "normal_optimized_local_byte_equal": true,
+    "counts": {
+      "coarse_without_exact": 1,
+      "distinct_diamond_lineages": 144,
+      "family_roundtrips": 837,
+      "obstructions_recovered": 144,
+      "overlaps": 7533,
+      "readout_rows": 306714,
+      "revocation_pairs": 9801,
+      "tampered_families_rejected": 9,
+      "triple_coherence": 67797,
+      "view_diamonds": 324,
+      "view_roundtrips": 9,
+      "word_product_naturality": 77841
+    },
+    "faults": 16,
+    "storage": {
+      "anchor_payload_bytes": 1613,
+      "full_nine_chart_payload_bytes": 6822,
+      "view_catalog_bytes": 19124,
+      "view_catalog_files": 20
+    }
+  },
+  "limits": {
+    "prior_r32_result_original_recovered": false,
+    "full_r31_reexecution": false,
+    "prior_r29_920_records_available": false,
+    "native_f55_bridge": false,
+    "r33_durable_integration": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "new_lean_proof": false,
+    "independent_second_ci": false,
+    "physical_runner_independence": "NO_DATA",
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "GitHub MCP returned completed successful job; checked decoded 290-line log, downloaded ZIP actual bytes, SHA-256, CRC, eight artifact file SHA-256s, identity, reconciliation and exact normal/optimized result and inventory equality to local result hashes. All 21 output members compared through inventories by CI. Prior R32 historical output is not recovered; new replay cannot retroactively certify old stages."
+}
