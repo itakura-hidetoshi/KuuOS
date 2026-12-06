@@ -1,0 +1,83 @@
+{
+  "status": "R36_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "d762d9a0d6c4f730b5389df12a99a1f58cab5537",
+  "source_tree": "31cd648f4576461885aa2ebd5dbde3f93224323a",
+  "parent_head": "eb2cf8b328c4837c7f876bc262deb85017d6ef0a",
+  "parent_tree": "583ed74de22fce291f0beadb0496087b0d49a861",
+  "workflow_blob": "56f5bbaef899bfe7f25f10f61e27d477447f0725",
+  "source_blobs": {
+    "witness_handover.py": "5206bcdb7fa4b774336465a00ba4aa5be381c953",
+    "test_witness_handover.py": "2c230e6875d1b546baa28e6badd7c6f86b0ed2f2",
+    "README.md": "23431c6eaef39ea7526837a2c87c53be6ccd5ef9"
+  },
+  "source_sha256": {
+    "witness_handover.py": "548852e78a997266318cf8f28576442105ef947a3c375a1202cb335970785599",
+    "test_witness_handover.py": "6f44be94845ad2294ea152dbc8cc8808e2d7f086c034b287b70ee564ef57adc2"
+  },
+  "sandbox": {
+    "run": 47613463722,
+    "job": 145968168041,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446042",
+    "conclusion": "success",
+    "log_lines": 365,
+    "artifact": {
+      "id": 15971958111,
+      "size": 3871,
+      "sha256": "6430a14c45c9d15cb62180f37dcdfe4bed09eafca20551d86db6f0ab72c0d1b4",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "a7b7fc71fad3a1cc4d06c416133c82697943dc7ecee2e85509d75ea53f754069",
+        "normal.json": "3a54e9bccc9acaeb3c10eae98ddc7bc10f0e5a6d6115aaf29b477fbb9f1532af",
+        "optimized.json": "3a54e9bccc9acaeb3c10eae98ddc7bc10f0e5a6d6115aaf29b477fbb9f1532af",
+        "reconciliation.json": "319c6c344176ac1a565058c79b9fe08d78606a96e136b8d644388b50964c7000",
+        "source-sha256.txt": "8842d7fb70fbaa2fb5da82f782f1d9b718c0ca6507a8b121f30280e97f46152a"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r35_evidence_blob": "c2a440e797321284a4c126a95a0f45a4d6e144de",
+    "input_member_pins": 47,
+    "fixed_source_blobs": 26
+  },
+  "result": {
+    "result_sha256": "3a54e9bccc9acaeb3c10eae98ddc7bc10f0e5a6d6115aaf29b477fbb9f1532af",
+    "normal_optimized_byte_equal": true,
+    "prior_r35_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "witnesses": 3,
+    "rotations": 3,
+    "retired_original_witnesses": 3,
+    "membership_records": 4,
+    "initial_global_allowed": 17,
+    "initial_global_held": 8,
+    "final_allowed": 3,
+    "final_held": 22,
+    "final_configuration_tip": "1050100ea8ab278bf370fe85af32b10e784c87535678c161c1b674595b4c269b",
+    "final_membership_tip": "917797e616b4077cec4b5fcb4ebc8d420a6fdfecf998d0d7dce6a3af1fa9e7ad",
+    "checks": 21,
+    "rejections": 24,
+    "total_trust_reset_counterexample": true,
+    "retained_coordinator_required": true,
+    "unanimity_required": true
+  },
+  "limits": {
+    "distributed_consensus": false,
+    "durable_membership_authority": false,
+    "physical_host_independence": "NO_DATA",
+    "production_authority": false,
+    "actual_revocation": false,
+    "atomic_external_delivery": false,
+    "lean_executed": false,
+    "independent_ci": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "GitHub MCP job completed success with 365 decoded log lines. Downloaded ZIP; independently verified raw SHA-256, CRC, all five member digests, identity and normal/optimized equality in container. Separately computed R23 ancestor closure on 25 actual roots: 25/0 before revocation, 17/8 after r22-independent-g3:0, 3/22 after additionally revoking r18-initial:0. Controlled finite same-host fixture with retained coordinator only; total trust reset remains a counterexample."
+}
