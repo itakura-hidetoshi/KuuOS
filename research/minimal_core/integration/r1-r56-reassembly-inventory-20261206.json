@@ -1,0 +1,4369 @@
+{
+  "schema": "KUUOS_MINIMAL_CORE_R1_R56_REASSEMBLY_INVENTORY_V1",
+  "status": "HOLD_FULL_REASSEMBLY_NOT_CERTIFIED",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "source_anchor": {
+    "head": "b8b45e77f6061a6a1ab8b95639e305506c7bc335",
+    "tree": "ce51cd259f98b387946372cd20f9e7f8f98c939f",
+    "minimal_core_tree": "4d5850b54b5a7521753812f394cd48798e7eb1cd",
+    "inventory_truncated": false,
+    "source_files": 344,
+    "workflow_files": 82
+  },
+  "canonical_main_at_observation": "e29b3e3d614c5fdbaebd4a9f74a78253fc1f4d88",
+  "prior_integration": {
+    "pr3720": "merged; partial opt-in native store boundary, not the R1-R56 core",
+    "pr3721": "draft/open at separate observation; do not treat as complete or promote before review",
+    "source_preserved": true
+  },
+  "rules": [
+    "Every R1-R56 stage, revision, source, retained evidence, negative case and dependency must have a mapping or an explicit unresolved obligation.",
+    "No independent implementation substituted for R1-R56, no global linearization or sequence flattening, no deletion or hidden omission.",
+    "Keep source bytes, exact archive/replay scopes and proof assumptions. Reuse certified kernels; only consolidate where exact equivalence and non-regression established.",
+    "A source pin or a local report is not a new CI/Lean certificate. Record local, independent, replay, missing and incompatible separately.",
+    "Existing v0.1/v0.2 changes are compatibility candidates, not the research core or an automatic authority."
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r3/minimal_core.py",
+        "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb"
+      },
+      "role": "Reference monitor: scoped receipts, Wa/Verify checks and no-effect replay; free candidate generation outside gate",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve R1 decision/Verify finite grids, refusal and missing evidence, observation debt and no invented effect.",
+      "tracked_paths": [
+        "research/minimal_core/r3/AdmissionFrontierCandidate.lean",
+        "research/minimal_core/r3/MinimalCoreCandidate.lean",
+        "research/minimal_core/r3/README.md",
+        "research/minimal_core/r3/README_R3.md",
+        "research/minimal_core/r3/SHA256SUMS",
+        "research/minimal_core/r3/SHA256SUMS_R3",
+        "research/minimal_core/r3/admission_frontier.py",
+        "research/minimal_core/r3/durable_core.py",
+        "research/minimal_core/r3/first_r2_test_output.txt",
+        "research/minimal_core/r3/first_runner_isolated_failure.txt",
+        "research/minimal_core/r3/minimal_core.py",
+        "research/minimal_core/r3/original_runner_no_optin.txt",
+        "research/minimal_core/r3/original_runner_preflight.txt",
+        "research/minimal_core/r3/r2_hash_recheck.txt",
+        "research/minimal_core/r3/r2_replay.log",
+        "research/minimal_core/r3/r3_first_test_output.txt",
+        "research/minimal_core/r3/r3_test_output.txt",
+        "research/minimal_core/r3/run_original_integration.py",
+        "research/minimal_core/r3/second_r2_test_output.txt",
+        "research/minimal_core/r3/source_fragment_backend.py",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_types_v0_1.py",
+        "research/minimal_core/r3/source_fragments/observe_manifest.json",
+        "research/minimal_core/r3/source_probe.py",
+        "research/minimal_core/r3/test_admission_frontier.py",
+        "research/minimal_core/r3/test_durable_core.py",
+        "research/minimal_core/r3/test_minimal_core.py",
+        "research/minimal_core/r3/test_original_fragment.py",
+        "research/minimal_core/r3/test_original_runner.py",
+        "research/minimal_core/r3/test_output.txt",
+        "research/minimal_core/r3/test_typed_handoff_adapter.py",
+        "research/minimal_core/r3/typed_handoff_adapter.py",
+        "research/minimal_core/recovered_local/r1_original/README.md",
+        "research/minimal_core/recovered_local/r1_original/initial_test_output.txt",
+        "research/minimal_core/recovered_local/r1_original/test_output.txt",
+        "research/minimal_core/recovered_local/r1_original/source_probe_output.json",
+        "research/minimal_core/recovered_local/r1_original/SHA256SUMS"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 2,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r3/durable_core.py",
+        "blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8"
+      },
+      "role": "Authenticated envelopes, SQLite CAS, durable accepted/attempt histories, global local nonce/invocation reservation; admission_frontier.py finite checks",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve R1 rules, HMAC role distinction, old signatures and revocation, partial evidence frontier, late contradiction.",
+      "tracked_paths": [
+        "research/minimal_core/r3/AdmissionFrontierCandidate.lean",
+        "research/minimal_core/r3/MinimalCoreCandidate.lean",
+        "research/minimal_core/r3/README.md",
+        "research/minimal_core/r3/README_R3.md",
+        "research/minimal_core/r3/SHA256SUMS",
+        "research/minimal_core/r3/SHA256SUMS_R3",
+        "research/minimal_core/r3/admission_frontier.py",
+        "research/minimal_core/r3/durable_core.py",
+        "research/minimal_core/r3/first_r2_test_output.txt",
+        "research/minimal_core/r3/first_runner_isolated_failure.txt",
+        "research/minimal_core/r3/minimal_core.py",
+        "research/minimal_core/r3/original_runner_no_optin.txt",
+        "research/minimal_core/r3/original_runner_preflight.txt",
+        "research/minimal_core/r3/r2_hash_recheck.txt",
+        "research/minimal_core/r3/r2_replay.log",
+        "research/minimal_core/r3/r3_first_test_output.txt",
+        "research/minimal_core/r3/r3_test_output.txt",
+        "research/minimal_core/r3/run_original_integration.py",
+        "research/minimal_core/r3/second_r2_test_output.txt",
+        "research/minimal_core/r3/source_fragment_backend.py",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_types_v0_1.py",
+        "research/minimal_core/r3/source_fragments/observe_manifest.json",
+        "research/minimal_core/r3/source_probe.py",
+        "research/minimal_core/r3/test_admission_frontier.py",
+        "research/minimal_core/r3/test_durable_core.py",
+        "research/minimal_core/r3/test_minimal_core.py",
+        "research/minimal_core/r3/test_original_fragment.py",
+        "research/minimal_core/r3/test_original_runner.py",
+        "research/minimal_core/r3/test_output.txt",
+        "research/minimal_core/r3/test_typed_handoff_adapter.py",
+        "research/minimal_core/r3/typed_handoff_adapter.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 3,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+        "blob": "2bb836f8c4970adc56c27d18b465452046af6093"
+      },
+      "role": "Typed constructor image for six supported initial edges and distinct activation evidence",
+      "mandatory_equivalence_and_obstruction_checks": "Reconstruct native initial bytes; no direct Decision to Plan, no signer or global authority.",
+      "tracked_paths": [
+        "research/minimal_core/r3/AdmissionFrontierCandidate.lean",
+        "research/minimal_core/r3/MinimalCoreCandidate.lean",
+        "research/minimal_core/r3/README.md",
+        "research/minimal_core/r3/README_R3.md",
+        "research/minimal_core/r3/SHA256SUMS",
+        "research/minimal_core/r3/SHA256SUMS_R3",
+        "research/minimal_core/r3/admission_frontier.py",
+        "research/minimal_core/r3/durable_core.py",
+        "research/minimal_core/r3/first_r2_test_output.txt",
+        "research/minimal_core/r3/first_runner_isolated_failure.txt",
+        "research/minimal_core/r3/minimal_core.py",
+        "research/minimal_core/r3/original_runner_no_optin.txt",
+        "research/minimal_core/r3/original_runner_preflight.txt",
+        "research/minimal_core/r3/r2_hash_recheck.txt",
+        "research/minimal_core/r3/r2_replay.log",
+        "research/minimal_core/r3/r3_first_test_output.txt",
+        "research/minimal_core/r3/r3_test_output.txt",
+        "research/minimal_core/r3/run_original_integration.py",
+        "research/minimal_core/r3/second_r2_test_output.txt",
+        "research/minimal_core/r3/source_fragment_backend.py",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment",
+        "research/minimal_core/r3/source_fragments/kuuos_observe_os_types_v0_1.py",
+        "research/minimal_core/r3/source_fragments/observe_manifest.json",
+        "research/minimal_core/r3/source_probe.py",
+        "research/minimal_core/r3/test_admission_frontier.py",
+        "research/minimal_core/r3/test_durable_core.py",
+        "research/minimal_core/r3/test_minimal_core.py",
+        "research/minimal_core/r3/test_original_fragment.py",
+        "research/minimal_core/r3/test_original_runner.py",
+        "research/minimal_core/r3/test_output.txt",
+        "research/minimal_core/r3/test_typed_handoff_adapter.py",
+        "research/minimal_core/r3/typed_handoff_adapter.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 4,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r4/transition_replay.py",
+        "blob": "c00ad1719c680112ae449b0431b9688a920ceaf7"
+      },
+      "role": "ObserveOS transition trace replay",
+      "mandatory_equivalence_and_obstruction_checks": "Replay actual phase history; preserve missing host receipt and source limitations.",
+      "tracked_paths": [
+        "research/minimal_core/r4/README.md",
+        "research/minimal_core/r4/SHA256SUMS",
+        "research/minimal_core/r4/first_r4_test_output.txt",
+        "research/minimal_core/r4/kuuos_observe_os_kernel_v0_1.py.source",
+        "research/minimal_core/r4/r3_hash_recheck_R4.txt",
+        "research/minimal_core/r4/r3_replay_R4.log",
+        "research/minimal_core/r4/r4_test_output.txt",
+        "research/minimal_core/r4/test_transition_replay.py",
+        "research/minimal_core/r4/transition_replay.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 5,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r5/store_replay.py",
+        "blob": "b7c9efb1dd343bcb2a7c4e394d66bd3720ed96c4"
+      },
+      "role": "Original Observe/Verify/Learn commit-chain audit",
+      "mandatory_equivalence_and_obstruction_checks": "Exact commit and state replay with source obligations; native store bytes unchanged.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r5/ci-47508060861-job-145636764509.json",
+        "research/minimal_core/r5/README.md",
+        "research/minimal_core/r5/SHA256SUMS",
+        "research/minimal_core/r5/first_test_output.txt",
+        "research/minimal_core/r5/r3_hash_recheck.txt",
+        "research/minimal_core/r5/r3_regression.txt",
+        "research/minimal_core/r5/run_original_store_replay.py",
+        "research/minimal_core/r5/runner_no_optin.txt",
+        "research/minimal_core/r5/runner_preflight.txt",
+        "research/minimal_core/r5/second_test_output.txt",
+        "research/minimal_core/r5/store_replay.py",
+        "research/minimal_core/r5/test_output.txt",
+        "research/minimal_core/r5/test_store_replay.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 6,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r6/upper_replay.py",
+        "blob": "e724c0b27401dadd2426f7162ef7f93b5e3ef919"
+      },
+      "role": "Upper Decision/Plural/Wa/Plan native replay and replan witness",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve upstream provenance, alternatives, activation checks and explicit missing Mission linkage.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r6/ci-47519924910-job-145673746795.json",
+        "research/minimal_core/evidence/r6/upper_replay_original.py",
+        "research/minimal_core/r6/README.md",
+        "research/minimal_core/r6/run_original_upper_replay.py",
+        "research/minimal_core/r6/test_upper_replay.py",
+        "research/minimal_core/r6/upper_replay.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 7,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r7_r2/closed_loop_replay.py",
+        "blob": "d3a87ccc9c8be8d420d25d7f810dd138bce08c24"
+      },
+      "role": "Closed-loop replay and mission tail/debt",
+      "mandatory_equivalence_and_obstruction_checks": "Keep R7 first failure and R2 repair; distinguish native fixture effect from evidence-only replay.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r7/r1-failure-ci-47521322737-job-145678120649.json",
+        "research/minimal_core/evidence/r7/r2-ci-47521629381-job-145679060704.json",
+        "research/minimal_core/lifecycle/r7-r1-to-r2.json",
+        "research/minimal_core/r7/README.md",
+        "research/minimal_core/r7/closed_loop_replay.py",
+        "research/minimal_core/r7/run_original_closed_loop.py",
+        "research/minimal_core/r7/test_closed_loop_replay.py",
+        "research/minimal_core/r7/upper_fixture.py",
+        "research/minimal_core/r7_r2/README.md",
+        "research/minimal_core/r7_r2/closed_loop_replay.py",
+        "research/minimal_core/r7_r2/run_original_closed_loop.py",
+        "research/minimal_core/r7_r2/test_closed_loop_replay.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 8,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r8_r2/next_cycle_replay.py",
+        "blob": "9d456b20f67e5a5a515fc479a3487ee56981d80e"
+      },
+      "role": "Next-cycle replan compiler and carry-over",
+      "mandatory_equivalence_and_obstruction_checks": "Keep old same-Wa compiler obstruction, typed debt and non-authority; R1 failure and R2 revision.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r8/r1-failure-ci-47522727533-job-145682413324.json",
+        "research/minimal_core/evidence/r8/r2-ci-47523067623-job-145683455120.json",
+        "research/minimal_core/lifecycle/r8-r1-to-r2.json",
+        "research/minimal_core/r8/README.md",
+        "research/minimal_core/r8/next_cycle_replay.py",
+        "research/minimal_core/r8/run_original_next_cycle.py",
+        "research/minimal_core/r8/test_next_cycle_replay.py",
+        "research/minimal_core/r8_r2/README.md",
+        "research/minimal_core/r8_r2/next_cycle_replay.py",
+        "research/minimal_core/r8_r2/run_original_next_cycle.py",
+        "research/minimal_core/r8_r2/test_next_cycle_replay.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 9,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r9/redeliberation.py",
+        "blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2"
+      },
+      "role": "Fresh deliberation and GRAVE registry",
+      "mandatory_equivalence_and_obstruction_checks": "Retain old plan, new Wa lineage and selection obstruction; no source removal.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json",
+        "research/minimal_core/r9/README.md",
+        "research/minimal_core/r9/grave_registry.py",
+        "research/minimal_core/r9/redeliberation.py",
+        "research/minimal_core/r9/run_original_redeliberation.py",
+        "research/minimal_core/r9/test_redeliberation.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 10,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r10/generation.py",
+        "blob": "c7e618712dc1c924e1499277ccb99bb4739c9b4d"
+      },
+      "role": "Learn-prefix fork and native pre-selection successor compiler",
+      "mandatory_equivalence_and_obstruction_checks": "Old vs new branch histories, explicit candidate construction and non-authority.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r10/r1-ci-47533186193-job-145714729549.json",
+        "research/minimal_core/r10/README.md",
+        "research/minimal_core/r10/generation.py",
+        "research/minimal_core/r10/run_generation.py",
+        "research/minimal_core/r10/test_generation.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 11,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r11/authenticated_admission.py",
+        "blob": "3aa3e1b7ca572e07c55243bd1cc8af64e3785460"
+      },
+      "role": "Authenticated single-use admission plus dissent transport and scope succession",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve nonempty veto/appeal identity, unmatched obstruction, separate keys, replay reservation; r11_scope successor.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r11/r1-ci-47535118673-job-145720704414.json",
+        "research/minimal_core/evidence/r11_scope/r1-ci-47535871984-job-145723015178.json",
+        "research/minimal_core/r11/README.md",
+        "research/minimal_core/r11/authenticated_admission.py",
+        "research/minimal_core/r11/dissent_transport.py",
+        "research/minimal_core/r11/generation_v11.py",
+        "research/minimal_core/r11/run_r11.py",
+        "research/minimal_core/r11/test_r11.py",
+        "research/minimal_core/r11_scope/README.md",
+        "research/minimal_core/r11_scope/durable_core_successor.py",
+        "research/minimal_core/r11_scope/test_legacy_compat.py",
+        "research/minimal_core/r11_scope/test_successor.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 12,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r12/migration.py",
+        "blob": "71960d8bc773fb4ca1678cb07bf1fdc26bf850cc"
+      },
+      "role": "Old R2 to scope successor checkpoint migration rehearsal",
+      "mandatory_equivalence_and_obstruction_checks": "Exact original archive, no re-signing historical events as new authority; distinct domains and externally held hash.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r12/r1-ci-47536878256-job-145726174504.json",
+        "research/minimal_core/r12/README.md",
+        "research/minimal_core/r12/migration.py",
+        "research/minimal_core/r12/test_migration.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 13,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r13/native_anchor.py",
+        "blob": "c54314881f6e55d91089038b3c65a40440f7fb20"
+      },
+      "role": "Native anchor admitted once into successor monitor",
+      "mandatory_equivalence_and_obstruction_checks": "Exact native history, no synthetic R2 receipts, no migration into occupied abstract mission.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r13/r1-ci-47538402167-job-145730923019.json",
+        "research/minimal_core/r13/README.md",
+        "research/minimal_core/r13/durable_core_native.py",
+        "research/minimal_core/r13/native_anchor.py",
+        "research/minimal_core/r13/run_native_anchor.py",
+        "research/minimal_core/r13/test_legacy_compat.py",
+        "research/minimal_core/r13/test_successor_compat.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 14,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r14/review_cycle.py",
+        "blob": "0195ff8ccf8035fc634a48bc2c0f4712b4dde0b5"
+      },
+      "role": "Non-effect review cycle with distinct observation and verification constructors",
+      "mandatory_equivalence_and_obstruction_checks": "Retain native Act debt and review branch distinction; no pretend real effect.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r14/r1-ci-47539642678-job-145734771057.json",
+        "research/minimal_core/r14/README.md",
+        "research/minimal_core/r14/durable_core_review.py",
+        "research/minimal_core/r14/review_cycle.py",
+        "research/minimal_core/r14/run_native_compat.py",
+        "research/minimal_core/r14/run_review_cycle.py",
+        "research/minimal_core/r14/test_legacy_compat.py",
+        "research/minimal_core/r14/test_successor_compat.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 15,
+      "group": "native_lineage",
+      "primary_source": {
+        "path": "research/minimal_core/r15/typed_mission.py",
+        "blob": "152e92b1c43b85fe41a72b2301333208f0cefe69"
+      },
+      "role": "Typed mission successor materialization in same acceptance transaction",
+      "mandatory_equivalence_and_obstruction_checks": "Both native and review constructors retained, explicit replan obligations; no canonical mission equivalence claim.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r15/independent-ci-47541647866-job-145741012248.json",
+        "research/minimal_core/evidence/r15/r1-ci-47540862919-job-145738595279.json",
+        "research/minimal_core/r15/README.md",
+        "research/minimal_core/r15/durable_core_mission.py",
+        "research/minimal_core/r15/run_native_compat.py",
+        "research/minimal_core/r15/run_typed_mission.py",
+        "research/minimal_core/r15/test_legacy_compat.py",
+        "research/minimal_core/r15/test_successor_compat.py",
+        "research/minimal_core/r15/typed_mission.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 16,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r16/durable_core_r16.py",
+        "blob": "65d60df9b62b66eee3682b0f8d13d9aacbdbecf4"
+      },
+      "role": "Detached integrated generation: native binding, typed mission, dissent, historical lifecycle and dependency guard",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve all R16 source files and old policy-dependent identity comparisons, no silent digest substitution.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r16/r1-ci-47543198283-job-145745875697.json",
+        "research/minimal_core/r16/README.md",
+        "research/minimal_core/r16/dependency_guard.py",
+        "research/minimal_core/r16/dissent_r16.py",
+        "research/minimal_core/r16/durable_core_r16.py",
+        "research/minimal_core/r16/fixture_support.py",
+        "research/minimal_core/r16/generation_base_r16.py",
+        "research/minimal_core/r16/generation_r16.py",
+        "research/minimal_core/r16/historical_lifecycle.py",
+        "research/minimal_core/r16/native_anchor_r16.py",
+        "research/minimal_core/r16/native_binding.py",
+        "research/minimal_core/r16/plan_payload.py",
+        "research/minimal_core/r16/reconcile.py",
+        "research/minimal_core/r16/review_cycle_r16.py",
+        "research/minimal_core/r16/run_generation_compat.py",
+        "research/minimal_core/r16/run_native_compat.py",
+        "research/minimal_core/r16/run_typed_mission.py",
+        "research/minimal_core/r16/test_legacy_compat.py",
+        "research/minimal_core/r16/test_successor_compat.py",
+        "research/minimal_core/r16/typed_mission_r16.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 17,
+      "group": "admission",
+      "primary_source": {
+        "path": "research/minimal_core/r17/partial_evidence.py",
+        "blob": "0a8dd9f0a9d1f6bccdfd79e0e81117bb431706a8"
+      },
+      "role": "Partial evidence vs contradiction, complete native image audit",
+      "mandatory_equivalence_and_obstruction_checks": "NO_DATA distinct from BLOCKED; preserve full-image check and mismatch.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r17/r1-ci-47544086099-job-145748661821.json",
+        "research/minimal_core/r17/README.md",
+        "research/minimal_core/r17/partial_evidence.py",
+        "research/minimal_core/r17/reconcile.py",
+        "research/minimal_core/r17/run_partial_evidence.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 18,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r18_r2/lifecycle_r2.py",
+        "blob": "831493cdcf1340bbadab4d596f66437d70a848d7"
+      },
+      "role": "Apoptosis, signed lifecycle and provenance-preserving reuse",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve failed R1, two branches and recovery; leases, quiescence, review, quarantine and scoped GRAVE.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r18/independent-ci-47546533349-job-145756286042.json",
+        "research/minimal_core/evidence/r18/r1-failure-47545462662-job-145752967693.json",
+        "research/minimal_core/evidence/r18/r2-ci-47545807819-job-145754039391.json",
+        "research/minimal_core/r18/README.md",
+        "research/minimal_core/r18/lifecycle.py",
+        "research/minimal_core/r18/recovery.py",
+        "research/minimal_core/r18/run_lifecycle.py",
+        "research/minimal_core/r18_r2/lifecycle_r2.py",
+        "research/minimal_core/r18_r2/run_lifecycle.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 19,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r19/self_organization.py",
+        "blob": "e53d50637e6462a291b98b2ffea72416e6d88309"
+      },
+      "role": "Original self-organization candidate-only review seeds",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve both race outcomes, native proposals do not grant retirement authority.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r19/r1-ci-47547399994-job-145759026540.json",
+        "research/minimal_core/r19/README.md",
+        "research/minimal_core/r19/run_self_organization.py",
+        "research/minimal_core/r19/self_organization.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 20,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r20/reconcile_successor.py",
+        "blob": "268564777d030d72a4a6d5a66ed4e487c2f55d4d"
+      },
+      "role": "Generated shadow successor reconciliation with R16",
+      "mandatory_equivalence_and_obstruction_checks": "Separate policy identities and preserve all predicates; keep generated source/CI receipts.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r20/independent-ci-47549142809-job-145764568192.json",
+        "research/minimal_core/evidence/r20/r1-ci-47548361266-job-145762066883.json",
+        "research/minimal_core/r20/README.md",
+        "research/minimal_core/r20/binding_probes.py",
+        "research/minimal_core/r20/generation_base_r16.py",
+        "research/minimal_core/r20/generation_common.py",
+        "research/minimal_core/r20/generation_r16.py",
+        "research/minimal_core/r20/prepare_shadow.py",
+        "research/minimal_core/r20/reconcile_successor.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 21,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r21/stage.py",
+        "blob": "f1d5a718a17cb634d6c78a4348960c05236d81b9"
+      },
+      "role": "Selected staged second-generation lifecycle successor",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve exact certified R20 image, R17/R18 connections and ancestor archive.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r21/independent-ci-47577910529-job-145855411775.json",
+        "research/minimal_core/evidence/r21/r1-ci-47575662483-job-145848269406.json",
+        "research/minimal_core/r21/README.md",
+        "research/minimal_core/r21/run_cycle.py",
+        "research/minimal_core/r21/stage.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 22,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r22/lifecycle_common.py",
+        "blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+      },
+      "role": "Common lifecycle transition, new vs historical policy domains",
+      "mandatory_equivalence_and_obstruction_checks": "Reuse R22 actual common engine; immutable replay, diagnostic quarantine, observation before selection, all prior identities and race outcomes.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r22/independent-ci-47579642728-job-145860902698.json",
+        "research/minimal_core/evidence/r22/r1-failure-47578732423-job-145858023708.json",
+        "research/minimal_core/evidence/r22/r2-ci-47578891315-job-145858547064.json",
+        "research/minimal_core/r22/README.md",
+        "research/minimal_core/r22/lifecycle_common.py",
+        "research/minimal_core/r22/run_common.py",
+        "research/minimal_core/r22_r2/run_common.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 23,
+      "group": "memory",
+      "primary_source": {
+        "path": "research/minimal_core/r23/memory_image.py",
+        "blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+      },
+      "role": "Reversible compact memory image and explicit causal overlay",
+      "mandatory_equivalence_and_obstruction_checks": "99 prefix, 92 next, 891 candidate comparisons in stated fixture; retain seven histories, branch identity, signatures and causal revocation.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json",
+        "research/minimal_core/evidence/r23/r1-ci-47580529078-job-145863691637.json",
+        "research/minimal_core/r23/README.md",
+        "research/minimal_core/r23/memory_image.py",
+        "research/minimal_core/r23/run_memory_bridge.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 24,
+      "group": "memory",
+      "primary_source": null,
+      "role": "Selective History Activation; Merkle partial proof and selective recovery (historical report only)",
+      "mandatory_equivalence_and_obstruction_checks": "HOLD original source and proof inventory recovery; do not replace with R23 whole-image replay or declare equivalent.",
+      "tracked_paths": [],
+      "historical_workflow_paths": [],
+      "observation_status": "HOLD_ORIGINAL_MISSING",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 25,
+      "group": "memory",
+      "primary_source": null,
+      "role": "Authenticated History Checkpoint; exact checkpoint/suffix replay (historical report only)",
+      "mandatory_equivalence_and_obstruction_checks": "HOLD original checkpoint implementation, parameters, results and trust roots; preserve exact replay distinction.",
+      "tracked_paths": [],
+      "historical_workflow_paths": [],
+      "observation_status": "HOLD_ORIGINAL_MISSING",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 26,
+      "group": "memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r26_local/closed_response.py",
+        "blob": "c525373917cc7ded7c455787cb8edbb74a02c80d"
+      },
+      "role": "Finite closed symbolic response DAG; exact/decision quotients and shortest distinguishing words",
+      "mandatory_equivalence_and_obstruction_checks": "Recovered pinned R3 source and local result; preserve all reachable candidate edges, blocked termination, open frontier HOLD; missing image/dependencies.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r26_local/closed_response.py",
+        "research/minimal_core/recovered_local/r26_local/closed_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 27,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r27_local/contextual_transport.py",
+        "blob": "b83e7c709f432da1a4e7f77b0efb4b90dcd89bfd"
+      },
+      "role": "Nonlinear history-relative contextual transport and bounded open horizons",
+      "mandatory_equivalence_and_obstruction_checks": "Exact context-specific roots and restriction, no unsupported linearization; missing response_quotient/checkpoint_relative/context image.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r27_local/contextual_transport.py",
+        "research/minimal_core/recovered_local/r27_local/context_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 28,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r28_local/c60_memory_descent.py",
+        "blob": "d5a0c71ba68c612b9f98db1b2e9691c4af2215a8"
+      },
+      "role": "Genuine C60 combinatorial incidence and synthetic memory placement",
+      "mandatory_equivalence_and_obstruction_checks": "Keep all overlaps, local substitution/obstruction; result recovered, native Lean dependent map and full input replay pending.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r28_local/c60_memory_descent.py",
+        "research/minimal_core/recovered_local/r28_local/r28_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 29,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r29_local/k5_memory_composition_r3.py",
+        "blob": "8cc47d52ec3402255c6fa86d9f7546c98c934798"
+      },
+      "role": "Typed segment composition over genuine K5 routes and noncommuting examples",
+      "mandatory_equivalence_and_obstruction_checks": "Result recovered; retain 920 ordered receipts as missing originals, exact endpoint and rotation addresses; no inferred F45/F54/F55 map.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r29_local/k5_memory_composition_r3.py",
+        "research/minimal_core/recovered_local/r29_local/normal_r3/r29_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 30,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r30_local/k5_memory_holonomy_r3.py",
+        "blob": "4a7d76c5c56bbc0969cafe244b9b49c213dd6703"
+      },
+      "role": "Nine-root free-word transport, Cech descent, holonomy and abelian/coarse counterexample",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve exact word and obstruction, no abelianization as equality; shared atlas original still missing.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r30_local/k5_memory_holonomy_r3.py",
+        "research/minimal_core/recovered_local/r30_local/normal_r3/obstruction_evidence.json",
+        "research/minimal_core/recovered_local/r30_local/normal_r3/r30_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 31,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r31_local/r31_self_organizing_memory.py",
+        "blob": "402f156e055efb4089c922df8112a07cb49c31fc"
+      },
+      "role": "Native v0.78 proposals + exact memory admissibility and readout view R2",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve independent scoring versus admissibility, sensor selection, 93 sections, decoder and protected distinctions; full original run missing.",
+      "tracked_paths": [
+        "research/minimal_core/recovered_local/r31_local/normal_r2/r31_r2_result.json",
+        "research/minimal_core/recovered_local/r31_local/r31_readout_view_r2.py",
+        "research/minimal_core/recovered_local/r31_local/r31_self_organizing_memory.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RECOVERED_PARTIAL_HOLD_FULL_REPLAY",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 32,
+      "group": "geometry_memory",
+      "primary_source": {
+        "path": "research/minimal_core/recovered_local/r32_local/r32_shared_anchor_r2.py",
+        "blob": "68086a8925e8e612b9e84b8e7b711002bf102995"
+      },
+      "role": "Shared exact/coarse payloads, distinct root/chart view lineage and transactional scoped view",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve recovered independent finite replay and 99 provenance-node fixture; no full prior R29/R31 certification.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r32_recovered/independent-ci-47609909107-job-145956968915.json",
+        "research/minimal_core/evidence/r32_recovered/replay-ci-47609482039-job-145955623165.json",
+        "research/minimal_core/recovered_local/r32_local/r32_shared_anchor_r2.py",
+        "research/minimal_core/recovered_local/r32_local/replay-20261206/r32_result.json"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "RETAINED_SCOPED_INDEPENDENT_REPLAY_NOT_PRIOR_FULL_RUN",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 33,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r33_r3/bound_archive.py",
+        "blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+      },
+      "role": "R33 R2 anchored lifecycle and R3 scoped archive provenance, post-GRAVE read evidence",
+      "mandatory_equivalence_and_obstruction_checks": "Retain separate R2 scope limits and missing R1 original; R3 independent scoped result does not supersede or certify R2.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r33_r3/independent-ci-47608438700-job-145952352864.json",
+        "research/minimal_core/evidence/r33_r3/sandbox-ci-47605656750-job-145943534101.json",
+        "research/minimal_core/r33_r2/anchored_lifecycle_r2.py",
+        "research/minimal_core/r33_r2/r33_r2_result.json",
+        "research/minimal_core/r33_r2/scope_limits.json",
+        "research/minimal_core/r33_r2/test_anchored_lifecycle_r2.py",
+        "research/minimal_core/r33_r3/README.md",
+        "research/minimal_core/r33_r3/bound_archive.py",
+        "research/minimal_core/r33_r3/local-evidence.json",
+        "research/minimal_core/r33_r3/test_bound_archive.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "R3_RETAINED_SCOPED_CI_R1_R2_NOT_FULLY_RECOVERED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 34,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r34/terminal_read.py",
+        "blob": "a98d3a45974c503e73422b000c701b77ae1f207c"
+      },
+      "role": "Authenticated terminal journal replay and locked archival reads",
+      "mandatory_equivalence_and_obstruction_checks": "Retain R22/R33 scope, four disposable copies and read-only distinction.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r34/independent-ci-47610849702-job-145959972172.json",
+        "research/minimal_core/evidence/r34/sandbox-ci-47610658929-job-145959342868.json",
+        "research/minimal_core/r34/README.md",
+        "research/minimal_core/r34/terminal_read.py",
+        "research/minimal_core/r34/test_terminal_read.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 35,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r35/monotone_read.py",
+        "blob": "c54738ecbd8490dd2c77a9e8419da982fe65f20c"
+      },
+      "role": "External retained witness, monotone revocation and projection",
+      "mandatory_equivalence_and_obstruction_checks": "No rollback of revocation under retained witness, projection not issuer; total trust reset unresolved.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r35/independent-ci-47611832859-job-145963028828.json",
+        "research/minimal_core/evidence/r35/sandbox-ci-47611602266-job-145962308436.json",
+        "research/minimal_core/r35/README.md",
+        "research/minimal_core/r35/monotone_read.py",
+        "research/minimal_core/r35/test_monotone_read.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 36,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r36/witness_handover.py",
+        "blob": "5206bcdb7fa4b774336465a00ba4aa5be381c953"
+      },
+      "role": "Finite unanimous witness handover",
+      "mandatory_equivalence_and_obstruction_checks": "No distributed consensus promotion, preserve split/interrupted witness recovery and joint pins.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r36/independent-ci-47613689629-job-145968890195.json",
+        "research/minimal_core/evidence/r36/sandbox-ci-47613463722-job-145968168041.json",
+        "research/minimal_core/r36/README.md",
+        "research/minimal_core/r36/test_witness_handover.py",
+        "research/minimal_core/r36/witness_handover.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 37,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r37/coordinator_transfer.py",
+        "blob": "a0eabf3d2d567d083b966a2c26db32f4af99f806"
+      },
+      "role": "Retained coordinator fence and credential transfer",
+      "mandatory_equivalence_and_obstruction_checks": "Exact state/term and old-token invalidation, exclusive raw witness endpoints assumption.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r37/independent-ci-47614484147-job-145971400539.json",
+        "research/minimal_core/evidence/r37/sandbox-ci-47614286348-job-145970761791.json",
+        "research/minimal_core/r37/README.md",
+        "research/minimal_core/r37/coordinator_transfer.py",
+        "research/minimal_core/r37/test_coordinator_transfer.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 38,
+      "group": "readout",
+      "primary_source": {
+        "path": "research/minimal_core/r38/shared_read.py",
+        "blob": "15a0748bf2625b2668a4675cadfe61bff7971632"
+      },
+      "role": "Shared scope and batch root-specific readout",
+      "mandatory_equivalence_and_obstruction_checks": "Retain distinct root decisions and scalar result semantics, no bulk authority.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r38/independent-ci-47615460061-job-145974460505.json",
+        "research/minimal_core/evidence/r38/sandbox-ci-47615240498-job-145973769052.json",
+        "research/minimal_core/r38/README.md",
+        "research/minimal_core/r38/shared_read.py",
+        "research/minimal_core/r38/test_shared_read.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 39,
+      "group": "readout",
+      "primary_source": {
+        "path": "research/minimal_core/r39/stream_read.py",
+        "blob": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee"
+      },
+      "role": "Per-stream terminal replay sharing",
+      "mandatory_equivalence_and_obstruction_checks": "Exact root results, one transaction per stream, no global atomicity.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r39/independent-ci-47616559215-job-145977906555.json",
+        "research/minimal_core/evidence/r39/sandbox-ci-47616274162-job-145977001010.json",
+        "research/minimal_core/r39/README.md",
+        "research/minimal_core/r39/stream_read.py",
+        "research/minimal_core/r39/test_stream_read.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 40,
+      "group": "readout",
+      "primary_source": {
+        "path": "research/minimal_core/r40/immediate_observation.py",
+        "blob": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49"
+      },
+      "role": "Immediate observation vs externally timed two-pass read",
+      "mandatory_equivalence_and_obstruction_checks": "Retain R1 audit failure and R2 repair; different observation and refusal contracts.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r40/r1-failure-47617637245-job-145981298508.json",
+        "research/minimal_core/evidence/r40/r2-independent-ci-47618223167-job-145983153001.json",
+        "research/minimal_core/evidence/r40/r2-sandbox-ci-47617897806-job-145982122685.json",
+        "research/minimal_core/r40/README.md",
+        "research/minimal_core/r40/immediate_observation.py",
+        "research/minimal_core/r40/test_immediate_observation.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 41,
+      "group": "readout",
+      "primary_source": {
+        "path": "research/minimal_core/r41/read_kernel.py",
+        "blob": "b26175cac21935887e04f1aacb13a91d722fb365"
+      },
+      "role": "One read kernel, distinct scalar/batch/immediate contracts",
+      "mandatory_equivalence_and_obstruction_checks": "Keep failure precedence, root/stream distinctions and original pins.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r41/independent-ci-47619595977-job-145987432423.json",
+        "research/minimal_core/evidence/r41/sandbox-ci-47619211691-job-145986224900.json",
+        "research/minimal_core/r41/README.md",
+        "research/minimal_core/r41/read_kernel.py",
+        "research/minimal_core/r41/test_read_kernel.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 42,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r42/scoped_selector.py",
+        "blob": "0b19f17f04d83b844f6b7ee4d604c6a86bde3661"
+      },
+      "role": "Scoped profile retirement using R22",
+      "mandatory_equivalence_and_obstruction_checks": "Logical retired profiles distinct from source modules; no physical deletion.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r42/independent-ci-47620844678-job-145991338734.json",
+        "research/minimal_core/evidence/r42/sandbox-ci-47620481242-job-145990215914.json",
+        "research/minimal_core/r42/README.md",
+        "research/minimal_core/r42/scoped_selector.py",
+        "research/minimal_core/r42/test_scoped_selector.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 43,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r43/grave_transfer.py",
+        "blob": "a29b643c676971f3a58417d63e52956ef729e7ac"
+      },
+      "role": "GRAVE evidence bound to actual existing R37 handover",
+      "mandatory_equivalence_and_obstruction_checks": "No archive-as-authority, successor credential requires retained owner.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r43/independent-ci-47621935386-job-145994748481.json",
+        "research/minimal_core/evidence/r43/sandbox-ci-47621711299-job-145994042654.json",
+        "research/minimal_core/r43/README.md",
+        "research/minimal_core/r43/grave_transfer.py",
+        "research/minimal_core/r43/test_grave_transfer.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 44,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r44/bounded_service.py",
+        "blob": "f9056422c9439f8e79f5badb2916118698f1f38c"
+      },
+      "role": "Bounded JSON wire read/admin channels with private worker",
+      "mandatory_equivalence_and_obstruction_checks": "Separate capability holder and reader, no arbitrary callable/import; same-host limitation.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r44/independent-ci-47623063701-job-145998308382.json",
+        "research/minimal_core/evidence/r44/sandbox-ci-47622860260-job-145997634096.json",
+        "research/minimal_core/r44/README.md",
+        "research/minimal_core/r44/bounded_service.py",
+        "research/minimal_core/r44/test_bounded_service.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 45,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r45/restart_service.py",
+        "blob": "31f6cb977b2730a1392fe4340975ea18f4976ad6"
+      },
+      "role": "Stopped service restart with retained transcript tip",
+      "mandatory_equivalence_and_obstruction_checks": "Exact history, old policy and term replay; no recovery of lost host trust.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r45/independent-ci-47624355287-job-146002338156.json",
+        "research/minimal_core/evidence/r45/sandbox-ci-47624113814-job-146001570532.json",
+        "research/minimal_core/r45/README.md",
+        "research/minimal_core/r45/restart_service.py",
+        "research/minimal_core/r45/test_restart_service.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 46,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r46/recovery_service.py",
+        "blob": "bc32ecaf26f01ff159e78fe1a386da596df417d7"
+      },
+      "role": "Exact-prefix append recovery and observed worker-group death",
+      "mandatory_equivalence_and_obstruction_checks": "No truncation, no restart on ambiguous process identity or live survivor.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r46/independent-ci-47625579687-job-146006198007.json",
+        "research/minimal_core/evidence/r46/sandbox-ci-47625323508-job-146005380220.json",
+        "research/minimal_core/r46/README.md",
+        "research/minimal_core/r46/recovery_service.py",
+        "research/minimal_core/r46/test_recovery_service.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 47,
+      "group": "memory",
+      "primary_source": {
+        "path": "research/minimal_core/r47/historical_image.py",
+        "blob": "9558c2266d4b5c4601c78bf932e8f1cd2cb555ab"
+      },
+      "role": "Historical prefix images and exact policy/term reconstruction",
+      "mandatory_equivalence_and_obstruction_checks": "No new historical observation or authority; retain original bytes and lineage.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r47/independent-ci-47627126476-job-146011019789.json",
+        "research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json",
+        "research/minimal_core/r47/README.md",
+        "research/minimal_core/r47/historical_image.py",
+        "research/minimal_core/r47/test_historical_image.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 48,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r48/compact_boot.py",
+        "blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8"
+      },
+      "role": "Unpublished compact bootstrap with exact history",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve failed initial run and R2 repair; reconstructed vs live terms.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r48/r1-failure-47628058331-job-146013968523.json",
+        "research/minimal_core/evidence/r48/r2-independent-ci-47628724504-job-146016052648.json",
+        "research/minimal_core/evidence/r48/r2-sandbox-ci-47628376324-job-146014959060.json",
+        "research/minimal_core/r48/README.md",
+        "research/minimal_core/r48/compact_boot.py",
+        "research/minimal_core/r48/test_compact_boot.py",
+        "research/minimal_core/r48_r2/test_compact_boot.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 49,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r49/batch_boot.py",
+        "blob": "ad49329bfc9e323a379351420b00d8d67815f532"
+      },
+      "role": "Checked unpublished batch policy bootstrap",
+      "mandatory_equivalence_and_obstruction_checks": "Every witness successor preserved, interrupted batch discarded; no active fence use.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r49/independent-ci-47631218217-job-146023966512.json",
+        "research/minimal_core/evidence/r49/sandbox-ci-47630782024-job-146022606199.json",
+        "research/minimal_core/r49/README.md",
+        "research/minimal_core/r49/batch_boot.py",
+        "research/minimal_core/r49/test_batch_boot.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 50,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r50/seeded_boot.py",
+        "blob": "2d73d8289ad2eefc5eb444c2f8422768d3d09945"
+      },
+      "role": "Verified history seeded read-only witnesses",
+      "mandatory_equivalence_and_obstruction_checks": "Independent child verification, no mutable import API; retain proof of source history.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r50/independent-ci-47632778057-job-146028898470.json",
+        "research/minimal_core/evidence/r50/sandbox-ci-47632250212-job-146027227708.json",
+        "research/minimal_core/r50/README.md",
+        "research/minimal_core/r50/seeded_boot.py",
+        "research/minimal_core/r50/test_seeded_boot.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 51,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r51/direct_boot.py",
+        "blob": "ccc3b5ee77f4d042635eea6748be19bbca178ede"
+      },
+      "role": "Direct unpublished bootstrap and current exposed handover",
+      "mandatory_equivalence_and_obstruction_checks": "Historical terms reconstructed not falsely executed, retain current credential and witness checks.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r51/independent-ci-47634271284-job-146033654525.json",
+        "research/minimal_core/evidence/r51/sandbox-ci-47633723797-job-146031898501.json",
+        "research/minimal_core/r51/README.md",
+        "research/minimal_core/r51/direct_boot.py",
+        "research/minimal_core/r51/test_direct_boot.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 52,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r52/common_service.py",
+        "blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a"
+      },
+      "role": "Unified stopped-service boot/read/stop kernel across four modes",
+      "mandatory_equivalence_and_obstruction_checks": "Use actual R52 CommonWorker/CommonOwner, R41 and R46, not replacement by v0.1.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r52/independent-ci-47637699199-job-146044597961.json",
+        "research/minimal_core/evidence/r52/sandbox-ci-47637276367-job-146043262183.json",
+        "research/minimal_core/r52/README.md",
+        "research/minimal_core/r52/common_service.py",
+        "research/minimal_core/r52/test_common_service.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 53,
+      "group": "lifecycle",
+      "primary_source": {
+        "path": "research/minimal_core/r53/launch_selector.py",
+        "blob": "a56fe7cc206b48432b875fdc8b09f9a0bfd4ab88"
+      },
+      "role": "Scoped GRAVE of four old launch profiles",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve all eight comparisons, old algorithm source dependencies and raw-owner counterexample.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r53/independent-ci-47640625301-job-146053945402.json",
+        "research/minimal_core/evidence/r53/sandbox-ci-47640277160-job-146052846452.json",
+        "research/minimal_core/r53/README.md",
+        "research/minimal_core/r53/launch_selector.py",
+        "research/minimal_core/r53/test_launch_selector.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 54,
+      "group": "authority_read",
+      "primary_source": {
+        "path": "research/minimal_core/r54/launch_admission.py",
+        "blob": "1795b80d8d9b0a97b8e08c02905da728f7996fc4"
+      },
+      "role": "R37 credential revocation connected to R53 retirement",
+      "mandatory_equivalence_and_obstruction_checks": "Exact transfer and new launch admission; raw owner bypass and total reset held.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r54/independent-ci-47644723543-job-146066898071.json",
+        "research/minimal_core/evidence/r54/sandbox-ci-47644043160-job-146064771119.json",
+        "research/minimal_core/r54/README.md",
+        "research/minimal_core/r54/launch_admission.py",
+        "research/minimal_core/r54/test_launch_admission.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 55,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r55/launch_port.py",
+        "blob": "5475eb0b9ce382da5c49398e3e28eca1b9783563"
+      },
+      "role": "Separate requester and credential-bearing worker, restricted byte port",
+      "mandatory_equivalence_and_obstruction_checks": "All 27 rejections and eight actual cases, no OS-level security claim.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r55/independent-ci-47646779896-job-146073446111.json",
+        "research/minimal_core/evidence/r55/sandbox-ci-47645355028-job-146068918875.json",
+        "research/minimal_core/r55/README.md",
+        "research/minimal_core/r55/launch_port.py",
+        "research/minimal_core/r55/test_launch_port.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    },
+    {
+      "stage": 56,
+      "group": "execution",
+      "primary_source": {
+        "path": "research/minimal_core/r56/launch_recovery.py",
+        "blob": "8e7b1cea9abd986bb1e64a6c70fad2a342299c40"
+      },
+      "role": "Retained launch reservations, interrupted append and observed idle recovery",
+      "mandatory_equivalence_and_obstruction_checks": "Preserve generations 1/3/4 vs unlaunched 2, no ambiguous in-flight recovery, 12 actual comparisons.",
+      "tracked_paths": [
+        "research/minimal_core/evidence/r56/independent-ci-47647971380-job-146077215617.json",
+        "research/minimal_core/evidence/r56/sandbox-ci-47647577727-job-146075951850.json",
+        "research/minimal_core/r56/README.md",
+        "research/minimal_core/r56/launch_recovery.py",
+        "research/minimal_core/r56/test_launch_recovery.py"
+      ],
+      "historical_workflow_paths": [],
+      "observation_status": "SOURCE_TRACKED_NOT_MAIN_INTEGRATION_CERTIFIED",
+      "destination_status": "REASSEMBLY_REQUIRED",
+      "integrated": false,
+      "allow_omit": false
+    }
+  ],
+  "original_inventory": [
+    {
+      "path": "research/minimal_core/evidence/integration/v0-1-independent-47649629931-job-146082459027.json",
+      "blob": "f2a54fc2564d7b6d33f04e9575fd538c12deb105",
+      "mode": "100644",
+      "size": 4029
+    },
+    {
+      "path": "research/minimal_core/evidence/integration/v0-1-merged-e29b3e3-governance-47649629919.json",
+      "blob": "81fb479cd3be97f826734a07fb6ccab3b4676cd2",
+      "mode": "100644",
+      "size": 2569
+    },
+    {
+      "path": "research/minimal_core/evidence/integration/v0-1-sandbox-47649360139-job-146081613715.json",
+      "blob": "b96924602036f7dd42d977720e8aec74d5a5cee4",
+      "mode": "100644",
+      "size": 3069
+    },
+    {
+      "path": "research/minimal_core/evidence/r10/r1-ci-47533186193-job-145714729549.json",
+      "blob": "94f9624c0a4b819ac84033fb039c10b3b15fd4e2",
+      "mode": "100644",
+      "size": 43065
+    },
+    {
+      "path": "research/minimal_core/evidence/r11/r1-ci-47535118673-job-145720704414.json",
+      "blob": "fa0acdcd82626836345b61e271d825a0a63a1fc3",
+      "mode": "100644",
+      "size": 44850
+    },
+    {
+      "path": "research/minimal_core/evidence/r11_scope/r1-ci-47535871984-job-145723015178.json",
+      "blob": "d2a4a288b10c600f0ef22aee9473d09d156d5b89",
+      "mode": "100644",
+      "size": 21965
+    },
+    {
+      "path": "research/minimal_core/evidence/r12/r1-ci-47536878256-job-145726174504.json",
+      "blob": "0473049378930f0ce3698dda7e3048b3d92f0b35",
+      "mode": "100644",
+      "size": 20718
+    },
+    {
+      "path": "research/minimal_core/evidence/r13/r1-ci-47538402167-job-145730923019.json",
+      "blob": "1f9d9720b73c03581a5b2825cb98f3afbf95c14a",
+      "mode": "100644",
+      "size": 35279
+    },
+    {
+      "path": "research/minimal_core/evidence/r14/r1-ci-47539642678-job-145734771057.json",
+      "blob": "cfbd4c1f5899dcf1f0b863b28fd8070a9f08312b",
+      "mode": "100644",
+      "size": 54215
+    },
+    {
+      "path": "research/minimal_core/evidence/r15/independent-ci-47541647866-job-145741012248.json",
+      "blob": "49c1e885f75ff5b4646fbb7dd9fdc4921469a1a5",
+      "mode": "100644",
+      "size": 57590
+    },
+    {
+      "path": "research/minimal_core/evidence/r15/r1-ci-47540862919-job-145738595279.json",
+      "blob": "64cefbc496f30001af66c50e741f9bbe3ea38bb5",
+      "mode": "100644",
+      "size": 57767
+    },
+    {
+      "path": "research/minimal_core/evidence/r16/r1-ci-47543198283-job-145745875697.json",
+      "blob": "c82690d1337d2fd840ec31af31fec77330d804e8",
+      "mode": "100644",
+      "size": 122389
+    },
+    {
+      "path": "research/minimal_core/evidence/r17/r1-ci-47544086099-job-145748661821.json",
+      "blob": "e913d8d82de17a504e02f2e3f2356c4ed9f67b80",
+      "mode": "100644",
+      "size": 233823
+    },
+    {
+      "path": "research/minimal_core/evidence/r18/independent-ci-47546533349-job-145756286042.json",
+      "blob": "27116c2c7626612919d37250f9f782e966533d2d",
+      "mode": "100644",
+      "size": 21650
+    },
+    {
+      "path": "research/minimal_core/evidence/r18/r1-failure-47545462662-job-145752967693.json",
+      "blob": "2f28d410fddd664bdccf482ad2f4a197f5e7f824",
+      "mode": "100644",
+      "size": 5030
+    },
+    {
+      "path": "research/minimal_core/evidence/r18/r2-ci-47545807819-job-145754039391.json",
+      "blob": "05d35a9da8730048e48deb14a19aaa8009702615",
+      "mode": "100644",
+      "size": 18047
+    },
+    {
+      "path": "research/minimal_core/evidence/r19/r1-ci-47547399994-job-145759026540.json",
+      "blob": "7f9f3ee2a585bff6c7bac7982bc771bc6420796d",
+      "mode": "100644",
+      "size": 20440
+    },
+    {
+      "path": "research/minimal_core/evidence/r20/independent-ci-47549142809-job-145764568192.json",
+      "blob": "6d5565743f8814a7b3d970ceeae98b79d498004e",
+      "mode": "100644",
+      "size": 156804
+    },
+    {
+      "path": "research/minimal_core/evidence/r20/r1-ci-47548361266-job-145762066883.json",
+      "blob": "c4e444b3c8b1069e946bf8a2ba9ef2e1e0f5661d",
+      "mode": "100644",
+      "size": 155410
+    },
+    {
+      "path": "research/minimal_core/evidence/r21/independent-ci-47577910529-job-145855411775.json",
+      "blob": "c2e9f1509c81f4b830ce0b8492982c3d5aff268c",
+      "mode": "100644",
+      "size": 20727
+    },
+    {
+      "path": "research/minimal_core/evidence/r21/r1-ci-47575662483-job-145848269406.json",
+      "blob": "de6bd53368934895536bfb5fe69e04c44dae9a48",
+      "mode": "100644",
+      "size": 16834
+    },
+    {
+      "path": "research/minimal_core/evidence/r22/independent-ci-47579642728-job-145860902698.json",
+      "blob": "48a6ebf150728966246d1aa4aaafb2e1234d97d6",
+      "mode": "100644",
+      "size": 14397
+    },
+    {
+      "path": "research/minimal_core/evidence/r22/r1-failure-47578732423-job-145858023708.json",
+      "blob": "1fde976fdde408b49cd4d7ccc0108eccdb81625a",
+      "mode": "100644",
+      "size": 2917
+    },
+    {
+      "path": "research/minimal_core/evidence/r22/r2-ci-47578891315-job-145858547064.json",
+      "blob": "82f75eb76e2a335dc61d8a63f895ed2814b2b04a",
+      "mode": "100644",
+      "size": 10402
+    },
+    {
+      "path": "research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json",
+      "blob": "603453a8fd2e7c673a9815a95665d4c85b7499a9",
+      "mode": "100644",
+      "size": 17347
+    },
+    {
+      "path": "research/minimal_core/evidence/r23/r1-ci-47580529078-job-145863691637.json",
+      "blob": "9ac122a43acbf86a73813ad2d62d50db2b25e8e4",
+      "mode": "100644",
+      "size": 14887
+    },
+    {
+      "path": "research/minimal_core/evidence/r32_recovered/independent-ci-47609909107-job-145956968915.json",
+      "blob": "f57e015664132e06c6fe22706f2a43e94a3e3759",
+      "mode": "100644",
+      "size": 3912
+    },
+    {
+      "path": "research/minimal_core/evidence/r32_recovered/replay-ci-47609482039-job-145955623165.json",
+      "blob": "aee9c88113e29b390084350d593cfaa244fed457",
+      "mode": "100644",
+      "size": 3682
+    },
+    {
+      "path": "research/minimal_core/evidence/r33_r3/independent-ci-47608438700-job-145952352864.json",
+      "blob": "169fd41636cca521094eb481af1c5f98d6c3d648",
+      "mode": "100644",
+      "size": 3866
+    },
+    {
+      "path": "research/minimal_core/evidence/r33_r3/sandbox-ci-47605656750-job-145943534101.json",
+      "blob": "1aa7229626e1c6fa53f767acc6add39e8bd0fd92",
+      "mode": "100644",
+      "size": 3135
+    },
+    {
+      "path": "research/minimal_core/evidence/r34/independent-ci-47610849702-job-145959972172.json",
+      "blob": "5707f5a9f2de2b9c9c00c31a8db6fb02911aa117",
+      "mode": "100644",
+      "size": 3598
+    },
+    {
+      "path": "research/minimal_core/evidence/r34/sandbox-ci-47610658929-job-145959342868.json",
+      "blob": "299639db9a265a9667c9e4ea98a1ce4e1aa9dc4d",
+      "mode": "100644",
+      "size": 4548
+    },
+    {
+      "path": "research/minimal_core/evidence/r35/independent-ci-47611832859-job-145963028828.json",
+      "blob": "c2a440e797321284a4c126a95a0f45a4d6e144de",
+      "mode": "100644",
+      "size": 3962
+    },
+    {
+      "path": "research/minimal_core/evidence/r35/sandbox-ci-47611602266-job-145962308436.json",
+      "blob": "b1edfdb880c5c149c3c845ae3f2ffb0323eadb05",
+      "mode": "100644",
+      "size": 4785
+    },
+    {
+      "path": "research/minimal_core/evidence/r36/independent-ci-47613689629-job-145968890195.json",
+      "blob": "30a923f90c3049b954ddf98f5e24e48474a41fe7",
+      "mode": "100644",
+      "size": 3994
+    },
+    {
+      "path": "research/minimal_core/evidence/r36/sandbox-ci-47613463722-job-145968168041.json",
+      "blob": "0feee0c4c54330d53bd19cc0a327dfb8736fd776",
+      "mode": "100644",
+      "size": 3643
+    },
+    {
+      "path": "research/minimal_core/evidence/r37/independent-ci-47614484147-job-145971400539.json",
+      "blob": "77e509491487e37f586ddd394399400ec26ba48d",
+      "mode": "100644",
+      "size": 4230
+    },
+    {
+      "path": "research/minimal_core/evidence/r37/sandbox-ci-47614286348-job-145970761791.json",
+      "blob": "fc51ef441377b33897f8837260a9ea3707b2a3fa",
+      "mode": "100644",
+      "size": 3733
+    },
+    {
+      "path": "research/minimal_core/evidence/r38/independent-ci-47615460061-job-145974460505.json",
+      "blob": "0cf5aad0b3bac73091e8d95ce767bb28d9e94002",
+      "mode": "100644",
+      "size": 6686
+    },
+    {
+      "path": "research/minimal_core/evidence/r38/sandbox-ci-47615240498-job-145973769052.json",
+      "blob": "6000c6694ca40214672fd96dc68548b86170cb68",
+      "mode": "100644",
+      "size": 6167
+    },
+    {
+      "path": "research/minimal_core/evidence/r39/independent-ci-47616559215-job-145977906555.json",
+      "blob": "1cd3b3a2843a6ed358a5ac579ab307133982989d",
+      "mode": "100644",
+      "size": 8219
+    },
+    {
+      "path": "research/minimal_core/evidence/r39/sandbox-ci-47616274162-job-145977001010.json",
+      "blob": "201b0c51aca2c446e3e7bd7f2b0da59b2ae5c978",
+      "mode": "100644",
+      "size": 7693
+    },
+    {
+      "path": "research/minimal_core/evidence/r40/r1-failure-47617637245-job-145981298508.json",
+      "blob": "49ba6cc90e24fbdcf501ae4c7dfdee215798edec",
+      "mode": "100644",
+      "size": 4181
+    },
+    {
+      "path": "research/minimal_core/evidence/r40/r2-independent-ci-47618223167-job-145983153001.json",
+      "blob": "74ec07ca2cb6643bb69faa8d4c2ec63e6cd1f322",
+      "mode": "100644",
+      "size": 4967
+    },
+    {
+      "path": "research/minimal_core/evidence/r40/r2-sandbox-ci-47617897806-job-145982122685.json",
+      "blob": "c4503a0b8a31c6e09090ceb736a6a6b9cde8a28b",
+      "mode": "100644",
+      "size": 4418
+    },
+    {
+      "path": "research/minimal_core/evidence/r41/independent-ci-47619595977-job-145987432423.json",
+      "blob": "76e49eaedfb18e04ecb553647b943d6dac4b709b",
+      "mode": "100644",
+      "size": 5232
+    },
+    {
+      "path": "research/minimal_core/evidence/r41/sandbox-ci-47619211691-job-145986224900.json",
+      "blob": "137af5001fcf0015bdc4c87ec0024a13148c58b3",
+      "mode": "100644",
+      "size": 4693
+    },
+    {
+      "path": "research/minimal_core/evidence/r42/independent-ci-47620844678-job-145991338734.json",
+      "blob": "067b460d3d764646f5a47d1967b9244fc4a64d0c",
+      "mode": "100644",
+      "size": 8230
+    },
+    {
+      "path": "research/minimal_core/evidence/r42/sandbox-ci-47620481242-job-145990215914.json",
+      "blob": "c1ed8fdeadbcc3a9fceb3977a7640406c14799c8",
+      "mode": "100644",
+      "size": 7690
+    },
+    {
+      "path": "research/minimal_core/evidence/r43/independent-ci-47621935386-job-145994748481.json",
+      "blob": "d05a183e03b2ac45aefc4754d3315f7c0c26c515",
+      "mode": "100644",
+      "size": 6455
+    },
+    {
+      "path": "research/minimal_core/evidence/r43/sandbox-ci-47621711299-job-145994042654.json",
+      "blob": "a45daf0fce4ccc8a6e3112c794cd7dbc61083ce1",
+      "mode": "100644",
+      "size": 5852
+    },
+    {
+      "path": "research/minimal_core/evidence/r44/independent-ci-47623063701-job-145998308382.json",
+      "blob": "78ca4ffe55fcde11991c84c717c22b1d945e571c",
+      "mode": "100644",
+      "size": 6369
+    },
+    {
+      "path": "research/minimal_core/evidence/r44/sandbox-ci-47622860260-job-145997634096.json",
+      "blob": "1615313abd21d39b90552540451d8527c4544d15",
+      "mode": "100644",
+      "size": 6077
+    },
+    {
+      "path": "research/minimal_core/evidence/r45/independent-ci-47624355287-job-146002338156.json",
+      "blob": "b6d3f5dda650b17725743df539fcf936ec11dcd5",
+      "mode": "100644",
+      "size": 7524
+    },
+    {
+      "path": "research/minimal_core/evidence/r45/sandbox-ci-47624113814-job-146001570532.json",
+      "blob": "6c9174a870c7897211b7e6b5a27b0997b4ee7d0a",
+      "mode": "100644",
+      "size": 7080
+    },
+    {
+      "path": "research/minimal_core/evidence/r46/independent-ci-47625579687-job-146006198007.json",
+      "blob": "95d5535df73008c3a1d7870ea84dc547595682f1",
+      "mode": "100644",
+      "size": 8903
+    },
+    {
+      "path": "research/minimal_core/evidence/r46/sandbox-ci-47625323508-job-146005380220.json",
+      "blob": "89b98bfd773ce980ed57aedfab5a579f3dd927a9",
+      "mode": "100644",
+      "size": 8518
+    },
+    {
+      "path": "research/minimal_core/evidence/r47/independent-ci-47627126476-job-146011019789.json",
+      "blob": "90729b75c7ae8a85ffc9f3665692027c7caabce1",
+      "mode": "100644",
+      "size": 9314
+    },
+    {
+      "path": "research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json",
+      "blob": "64e91d5e617307c0559690247630354bd68a1f52",
+      "mode": "100644",
+      "size": 8917
+    },
+    {
+      "path": "research/minimal_core/evidence/r48/r1-failure-47628058331-job-146013968523.json",
+      "blob": "ae60f6d92c1ef33cdbce6c261ce1f088535555df",
+      "mode": "100644",
+      "size": 3533
+    },
+    {
+      "path": "research/minimal_core/evidence/r48/r2-independent-ci-47628724504-job-146016052648.json",
+      "blob": "b8070beac54b78fd3541c3114371302e3fc2975c",
+      "mode": "100644",
+      "size": 9363
+    },
+    {
+      "path": "research/minimal_core/evidence/r48/r2-sandbox-ci-47628376324-job-146014959060.json",
+      "blob": "440ebca531bc454250f3952e2d6f04d2f2d50018",
+      "mode": "100644",
+      "size": 8673
+    },
+    {
+      "path": "research/minimal_core/evidence/r49/independent-ci-47631218217-job-146023966512.json",
+      "blob": "8915fcb0137e8a933d89809d181c806d6190a4cf",
+      "mode": "100644",
+      "size": 10070
+    },
+    {
+      "path": "research/minimal_core/evidence/r49/sandbox-ci-47630782024-job-146022606199.json",
+      "blob": "17efd7ff409f75f9f15bb6647ae653f43ae6b665",
+      "mode": "100644",
+      "size": 9980
+    },
+    {
+      "path": "research/minimal_core/evidence/r5/ci-47508060861-job-145636764509.json",
+      "blob": "339e642d6804b061df0bfa1408b8c695b4e4dc3f",
+      "mode": "100644",
+      "size": 64178
+    },
+    {
+      "path": "research/minimal_core/evidence/r50/independent-ci-47632778057-job-146028898470.json",
+      "blob": "f3e2927611356d1e2ecfba5ba940bf46a2f07e00",
+      "mode": "100644",
+      "size": 10920
+    },
+    {
+      "path": "research/minimal_core/evidence/r50/sandbox-ci-47632250212-job-146027227708.json",
+      "blob": "6d58b43c17faa6e9e2caeb72faa6b7e06427ed6b",
+      "mode": "100644",
+      "size": 10909
+    },
+    {
+      "path": "research/minimal_core/evidence/r51/independent-ci-47634271284-job-146033654525.json",
+      "blob": "d74ec642d0f2319a3d7fadf9c0de5e7797728064",
+      "mode": "100644",
+      "size": 10677
+    },
+    {
+      "path": "research/minimal_core/evidence/r51/sandbox-ci-47633723797-job-146031898501.json",
+      "blob": "d6bb1122600495b4bb5dfbc69de9efbaad60b161",
+      "mode": "100644",
+      "size": 10804
+    },
+    {
+      "path": "research/minimal_core/evidence/r52/independent-ci-47637699199-job-146044597961.json",
+      "blob": "e71e3d7873aa6cc31684911859d40a1fa6f3b9c3",
+      "mode": "100644",
+      "size": 10921
+    },
+    {
+      "path": "research/minimal_core/evidence/r52/sandbox-ci-47637276367-job-146043262183.json",
+      "blob": "487ba63475d761695b7263f102593dbca40e99fd",
+      "mode": "100644",
+      "size": 10862
+    },
+    {
+      "path": "research/minimal_core/evidence/r53/independent-ci-47640625301-job-146053945402.json",
+      "blob": "7324355835e8c640d355ca4dc56c6b8cd195760d",
+      "mode": "100644",
+      "size": 10828
+    },
+    {
+      "path": "research/minimal_core/evidence/r53/sandbox-ci-47640277160-job-146052846452.json",
+      "blob": "d2191b36a3c9694e21f747b458608093b9580246",
+      "mode": "100644",
+      "size": 10461
+    },
+    {
+      "path": "research/minimal_core/evidence/r54/independent-ci-47644723543-job-146066898071.json",
+      "blob": "0c5dcc7000bd64cc9f673d81b492546d124eaffc",
+      "mode": "100644",
+      "size": 6885
+    },
+    {
+      "path": "research/minimal_core/evidence/r54/sandbox-ci-47644043160-job-146064771119.json",
+      "blob": "8d60048a068e38bbcf90204111b728cbb5aa2211",
+      "mode": "100644",
+      "size": 6318
+    },
+    {
+      "path": "research/minimal_core/evidence/r55/independent-ci-47646779896-job-146073446111.json",
+      "blob": "147039fbdc17dded038626381d5d05ef29b6a8b8",
+      "mode": "100644",
+      "size": 6589
+    },
+    {
+      "path": "research/minimal_core/evidence/r55/sandbox-ci-47645355028-job-146068918875.json",
+      "blob": "f1ff78d257a6b72ce51938e74014c54198de24bc",
+      "mode": "100644",
+      "size": 6028
+    },
+    {
+      "path": "research/minimal_core/evidence/r56/independent-ci-47647971380-job-146077215617.json",
+      "blob": "93a844d43c00be3398c7482a2628a85c7446d9ad",
+      "mode": "100644",
+      "size": 6904
+    },
+    {
+      "path": "research/minimal_core/evidence/r56/sandbox-ci-47647577727-job-146075951850.json",
+      "blob": "609f9227465715560b5b46e72bf1d3648569e4ab",
+      "mode": "100644",
+      "size": 6431
+    },
+    {
+      "path": "research/minimal_core/evidence/r6/ci-47519924910-job-145673746795.json",
+      "blob": "d7c3eddb416da6e715c4e56bfd6f51935dfc5c77",
+      "mode": "100644",
+      "size": 320746
+    },
+    {
+      "path": "research/minimal_core/evidence/r6/upper_replay_original.py",
+      "blob": "c4c7f022c9d53a3490dc0036322eef5010bba771",
+      "mode": "100644",
+      "size": 17446
+    },
+    {
+      "path": "research/minimal_core/evidence/r7/r1-failure-ci-47521322737-job-145678120649.json",
+      "blob": "ef9c4e74f392b9ed6f3e1d5cccbe148de2f800be",
+      "mode": "100644",
+      "size": 363748
+    },
+    {
+      "path": "research/minimal_core/evidence/r7/r2-ci-47521629381-job-145679060704.json",
+      "blob": "1676d81656051468b193f0ee31bfd9f67dcf414b",
+      "mode": "100644",
+      "size": 411481
+    },
+    {
+      "path": "research/minimal_core/evidence/r8/r1-failure-ci-47522727533-job-145682413324.json",
+      "blob": "9abcf2cd08ad3f5541e74dbcd8212412942723dd",
+      "mode": "100644",
+      "size": 448724
+    },
+    {
+      "path": "research/minimal_core/evidence/r8/r2-ci-47523067623-job-145683455120.json",
+      "blob": "6e97155ec53d1bac374ec91120b15289162b13ac",
+      "mode": "100644",
+      "size": 526091
+    },
+    {
+      "path": "research/minimal_core/evidence/r9/r1-ci-47530872619-job-145707551837.json",
+      "blob": "d5b6c0c030c36fb5cfcc41babb7b1c58dda2ff49",
+      "mode": "100644",
+      "size": 120736
+    },
+    {
+      "path": "research/minimal_core/lifecycle/active-r9.json",
+      "blob": "4fdb1abd1c2f2fa59347c7061a8125e00e2e00f6",
+      "mode": "100644",
+      "size": 1087
+    },
+    {
+      "path": "research/minimal_core/lifecycle/r7-r1-to-r2.json",
+      "blob": "acf6fd7bec2d313f2dbd97b21d8882d765d5a529",
+      "mode": "100644",
+      "size": 3545
+    },
+    {
+      "path": "research/minimal_core/lifecycle/r8-r1-to-r2.json",
+      "blob": "73315294e289c2f3cea9890cc53c642db0b0baa7",
+      "mode": "100644",
+      "size": 3802
+    },
+    {
+      "path": "research/minimal_core/r10/README.md",
+      "blob": "52ec7e6825336079b6bdee3ed802fc2c9295b55b",
+      "mode": "100644",
+      "size": 1976
+    },
+    {
+      "path": "research/minimal_core/r10/generation.py",
+      "blob": "c7e618712dc1c924e1499277ccb99bb4739c9b4d",
+      "mode": "100644",
+      "size": 29939
+    },
+    {
+      "path": "research/minimal_core/r10/run_generation.py",
+      "blob": "fe1319d58526f9120358d1f12d0840f629b1b439",
+      "mode": "100644",
+      "size": 9307
+    },
+    {
+      "path": "research/minimal_core/r10/test_generation.py",
+      "blob": "354145cf814beaf615834d36b15fcc2b577a9cde",
+      "mode": "100644",
+      "size": 2799
+    },
+    {
+      "path": "research/minimal_core/r11/README.md",
+      "blob": "951e8a839c3a58071fe3dd9bbc076ea53c405841",
+      "mode": "100644",
+      "size": 1976
+    },
+    {
+      "path": "research/minimal_core/r11/authenticated_admission.py",
+      "blob": "3aa3e1b7ca572e07c55243bd1cc8af64e3785460",
+      "mode": "100644",
+      "size": 17050
+    },
+    {
+      "path": "research/minimal_core/r11/dissent_transport.py",
+      "blob": "57ca31c468e250278a86b1824577358c8ceca17d",
+      "mode": "100644",
+      "size": 6242
+    },
+    {
+      "path": "research/minimal_core/r11/generation_v11.py",
+      "blob": "7b037113e028b09ae0ab679779d2f14f0ec0262f",
+      "mode": "100644",
+      "size": 30968
+    },
+    {
+      "path": "research/minimal_core/r11/run_r11.py",
+      "blob": "815815aba7092c0074120e92db6faffc1dc06cab",
+      "mode": "100644",
+      "size": 16643
+    },
+    {
+      "path": "research/minimal_core/r11/test_r11.py",
+      "blob": "14583fbab30d67d8cba52e4e6905987e62459c4d",
+      "mode": "100644",
+      "size": 3039
+    },
+    {
+      "path": "research/minimal_core/r11_scope/README.md",
+      "blob": "349a948d075313f9827421ebe2790c5fc9f28dba",
+      "mode": "100644",
+      "size": 2240
+    },
+    {
+      "path": "research/minimal_core/r11_scope/durable_core_successor.py",
+      "blob": "8ad39c92156e9f35a06695b127007e1ccaff8065",
+      "mode": "100644",
+      "size": 35448
+    },
+    {
+      "path": "research/minimal_core/r11_scope/test_legacy_compat.py",
+      "blob": "13dad46cc105f6a9e7700f23af849db4b7ef43a8",
+      "mode": "100644",
+      "size": 14693
+    },
+    {
+      "path": "research/minimal_core/r11_scope/test_successor.py",
+      "blob": "401b37d5a1297c1f343cfae7f1187a774159e081",
+      "mode": "100644",
+      "size": 13939
+    },
+    {
+      "path": "research/minimal_core/r12/README.md",
+      "blob": "0e0b8223e5d8d4068e71d19ecf2294db901dba06",
+      "mode": "100644",
+      "size": 2012
+    },
+    {
+      "path": "research/minimal_core/r12/migration.py",
+      "blob": "71960d8bc773fb4ca1678cb07bf1fdc26bf850cc",
+      "mode": "100644",
+      "size": 13686
+    },
+    {
+      "path": "research/minimal_core/r12/test_migration.py",
+      "blob": "14f3019119b050f2c8053a21971a190a87dafa44",
+      "mode": "100644",
+      "size": 12955
+    },
+    {
+      "path": "research/minimal_core/r13/README.md",
+      "blob": "08582fad4fb6f2f9eb6c95814213568b01c2eac1",
+      "mode": "100644",
+      "size": 2819
+    },
+    {
+      "path": "research/minimal_core/r13/durable_core_native.py",
+      "blob": "ac0818995baeb0988afa0254f64e44b81c52a66d",
+      "mode": "100644",
+      "size": 37157
+    },
+    {
+      "path": "research/minimal_core/r13/native_anchor.py",
+      "blob": "c54314881f6e55d91089038b3c65a40440f7fb20",
+      "mode": "100644",
+      "size": 18303
+    },
+    {
+      "path": "research/minimal_core/r13/run_native_anchor.py",
+      "blob": "081d88e912b1ee4feb51939b6e554cd5997eff81",
+      "mode": "100644",
+      "size": 21578
+    },
+    {
+      "path": "research/minimal_core/r13/test_legacy_compat.py",
+      "blob": "e46a4c00930f394bb7605f646b02f0bca44bec73",
+      "mode": "100644",
+      "size": 14690
+    },
+    {
+      "path": "research/minimal_core/r13/test_successor_compat.py",
+      "blob": "6f28ef9d99eea1054c96b2dbe628ee4e90408165",
+      "mode": "100644",
+      "size": 13936
+    },
+    {
+      "path": "research/minimal_core/r14/README.md",
+      "blob": "d5b42b45355009416eb78c0d6dc2816ea885024b",
+      "mode": "100644",
+      "size": 2397
+    },
+    {
+      "path": "research/minimal_core/r14/durable_core_review.py",
+      "blob": "dbf95f5394692e02ebdb24ecf36c8fd4a76f7f72",
+      "mode": "100644",
+      "size": 37622
+    },
+    {
+      "path": "research/minimal_core/r14/review_cycle.py",
+      "blob": "0195ff8ccf8035fc634a48bc2c0f4712b4dde0b5",
+      "mode": "100644",
+      "size": 22227
+    },
+    {
+      "path": "research/minimal_core/r14/run_native_compat.py",
+      "blob": "c014960bf6a615d4801df9bcd665e26a80b62857",
+      "mode": "100644",
+      "size": 21578
+    },
+    {
+      "path": "research/minimal_core/r14/run_review_cycle.py",
+      "blob": "550ac99b6668fba10be40e15f6c553a068b87a15",
+      "mode": "100644",
+      "size": 19955
+    },
+    {
+      "path": "research/minimal_core/r14/test_legacy_compat.py",
+      "blob": "7dd760f54ab5171bf948e6a92632e24435404db2",
+      "mode": "100644",
+      "size": 14690
+    },
+    {
+      "path": "research/minimal_core/r14/test_successor_compat.py",
+      "blob": "154161b36928118b9325249d95b9e963a568739d",
+      "mode": "100644",
+      "size": 13936
+    },
+    {
+      "path": "research/minimal_core/r15/README.md",
+      "blob": "0e1d1637703a4ebd08edf63d8684e28987639838",
+      "mode": "100644",
+      "size": 2732
+    },
+    {
+      "path": "research/minimal_core/r15/durable_core_mission.py",
+      "blob": "07b8a025a203969a644790088d7c26c4b4678e00",
+      "mode": "100644",
+      "size": 38072
+    },
+    {
+      "path": "research/minimal_core/r15/run_native_compat.py",
+      "blob": "d72e2586a821486dc40d65ea7e404f4615e20a4b",
+      "mode": "100644",
+      "size": 21579
+    },
+    {
+      "path": "research/minimal_core/r15/run_typed_mission.py",
+      "blob": "6dffed9edcbf1064e3b0933ad1a404870c088b82",
+      "mode": "100644",
+      "size": 28856
+    },
+    {
+      "path": "research/minimal_core/r15/test_legacy_compat.py",
+      "blob": "8700fa6f3d7e15f06866ce9a9d6bac58cc346622",
+      "mode": "100644",
+      "size": 14691
+    },
+    {
+      "path": "research/minimal_core/r15/test_successor_compat.py",
+      "blob": "eda5a5a65bfb828fd6d932ac05567fae228c5e5b",
+      "mode": "100644",
+      "size": 13937
+    },
+    {
+      "path": "research/minimal_core/r15/typed_mission.py",
+      "blob": "152e92b1c43b85fe41a72b2301333208f0cefe69",
+      "mode": "100644",
+      "size": 19887
+    },
+    {
+      "path": "research/minimal_core/r16/README.md",
+      "blob": "5b8cccdb11c200433fba0d993d86ecb3ad403f82",
+      "mode": "100644",
+      "size": 2125
+    },
+    {
+      "path": "research/minimal_core/r16/dependency_guard.py",
+      "blob": "db7edc439069c52c3f2a62b2fc4e182eb2a2aa7c",
+      "mode": "100644",
+      "size": 1395
+    },
+    {
+      "path": "research/minimal_core/r16/dissent_r16.py",
+      "blob": "94518ad41d75081ecd3079e36dde92356aca3d90",
+      "mode": "100644",
+      "size": 6216
+    },
+    {
+      "path": "research/minimal_core/r16/durable_core_r16.py",
+      "blob": "65d60df9b62b66eee3682b0f8d13d9aacbdbecf4",
+      "mode": "100644",
+      "size": 37617
+    },
+    {
+      "path": "research/minimal_core/r16/fixture_support.py",
+      "blob": "78c7979ab1ab1ebbf800d101a73a89b6d20c47e4",
+      "mode": "100644",
+      "size": 3560
+    },
+    {
+      "path": "research/minimal_core/r16/generation_base_r16.py",
+      "blob": "009750d9ca0a463eedfd828c629656a42b1200b3",
+      "mode": "100644",
+      "size": 29941
+    },
+    {
+      "path": "research/minimal_core/r16/generation_r16.py",
+      "blob": "2096a8089eea556a19bd574daa6c6b2f2223ff32",
+      "mode": "100644",
+      "size": 30970
+    },
+    {
+      "path": "research/minimal_core/r16/historical_lifecycle.py",
+      "blob": "6800892b2e033989922f176478c2baef939a89f2",
+      "mode": "100644",
+      "size": 7500
+    },
+    {
+      "path": "research/minimal_core/r16/native_anchor_r16.py",
+      "blob": "cd9b4ae992ddcf6d3323a2c0fb4ccbfe95f2042f",
+      "mode": "100644",
+      "size": 18253
+    },
+    {
+      "path": "research/minimal_core/r16/native_binding.py",
+      "blob": "e10f0ceefab77c8c2ecef8c4d8976dd312321287",
+      "mode": "100644",
+      "size": 7301
+    },
+    {
+      "path": "research/minimal_core/r16/plan_payload.py",
+      "blob": "3e2b32459fa56d69d1790b92c623a658fac72a95",
+      "mode": "100644",
+      "size": 1353
+    },
+    {
+      "path": "research/minimal_core/r16/reconcile.py",
+      "blob": "27423df5a487dc9639d173c4fadebda081d0715b",
+      "mode": "100644",
+      "size": 7306
+    },
+    {
+      "path": "research/minimal_core/r16/review_cycle_r16.py",
+      "blob": "6ac587c75a4b42295f810b5259fc9a8c29ca14e6",
+      "mode": "100644",
+      "size": 22202
+    },
+    {
+      "path": "research/minimal_core/r16/run_generation_compat.py",
+      "blob": "468f2aabb629d6b1868364aba84b6f48df3957a7",
+      "mode": "100644",
+      "size": 9405
+    },
+    {
+      "path": "research/minimal_core/r16/run_native_compat.py",
+      "blob": "6814f5f76d1d291dc4b43acea24c8d4b2311b501",
+      "mode": "100644",
+      "size": 21825
+    },
+    {
+      "path": "research/minimal_core/r16/run_typed_mission.py",
+      "blob": "ffd4b21b4200bbac4cc0a3e16601c449d57357b3",
+      "mode": "100644",
+      "size": 28998
+    },
+    {
+      "path": "research/minimal_core/r16/test_legacy_compat.py",
+      "blob": "5bafd774faaf7c69c1a605648b295c9c6296323e",
+      "mode": "100644",
+      "size": 14687
+    },
+    {
+      "path": "research/minimal_core/r16/test_successor_compat.py",
+      "blob": "8ad5f10a8203df1e6530ca55c978de25f210a075",
+      "mode": "100644",
+      "size": 13933
+    },
+    {
+      "path": "research/minimal_core/r16/typed_mission_r16.py",
+      "blob": "5ea229817361ae9997a4b3e45a57dbf857913582",
+      "mode": "100644",
+      "size": 19866
+    },
+    {
+      "path": "research/minimal_core/r17/README.md",
+      "blob": "9af835d18ead85bd53ab8d43aea33dae353eacc5",
+      "mode": "100644",
+      "size": 1607
+    },
+    {
+      "path": "research/minimal_core/r17/partial_evidence.py",
+      "blob": "0a8dd9f0a9d1f6bccdfd79e0e81117bb431706a8",
+      "mode": "100644",
+      "size": 3713
+    },
+    {
+      "path": "research/minimal_core/r17/reconcile.py",
+      "blob": "646213f457c3c5bc442f2ae0cbf3f82a71642e34",
+      "mode": "100644",
+      "size": 4183
+    },
+    {
+      "path": "research/minimal_core/r17/run_partial_evidence.py",
+      "blob": "926d50e18ba93d14cacef16d553c9e3f6f60d779",
+      "mode": "100644",
+      "size": 8825
+    },
+    {
+      "path": "research/minimal_core/r18/README.md",
+      "blob": "b0a33f9db86ee4a81f00c4b5c5d168b2b86fd3a7",
+      "mode": "100644",
+      "size": 3756
+    },
+    {
+      "path": "research/minimal_core/r18/lifecycle.py",
+      "blob": "c051d829bfe279359abe0b20051dd4347b4ebcbc",
+      "mode": "100644",
+      "size": 11947
+    },
+    {
+      "path": "research/minimal_core/r18/recovery.py",
+      "blob": "4cce98401537c66d48d67e5cdcb2bd527a9f1dc3",
+      "mode": "100644",
+      "size": 12051
+    },
+    {
+      "path": "research/minimal_core/r18/run_lifecycle.py",
+      "blob": "32816631e30e7949fa5b65a035dd39e0e33c3ed4",
+      "mode": "100644",
+      "size": 15111
+    },
+    {
+      "path": "research/minimal_core/r18_r2/lifecycle_r2.py",
+      "blob": "831493cdcf1340bbadab4d596f66437d70a848d7",
+      "mode": "100644",
+      "size": 11968
+    },
+    {
+      "path": "research/minimal_core/r18_r2/run_lifecycle.py",
+      "blob": "b2f37eb88d81a06ba7b6689eb54156c766e8cbe9",
+      "mode": "100644",
+      "size": 15181
+    },
+    {
+      "path": "research/minimal_core/r19/README.md",
+      "blob": "09a78840b359d15692a6491bd26d62d661a9b6d1",
+      "mode": "100644",
+      "size": 2627
+    },
+    {
+      "path": "research/minimal_core/r19/run_self_organization.py",
+      "blob": "5d4d825eec71c287045346a9adf82ff0d7021c68",
+      "mode": "100644",
+      "size": 8911
+    },
+    {
+      "path": "research/minimal_core/r19/self_organization.py",
+      "blob": "e53d50637e6462a291b98b2ffea72416e6d88309",
+      "mode": "100644",
+      "size": 12971
+    },
+    {
+      "path": "research/minimal_core/r20/README.md",
+      "blob": "273d166b152cb7b5c4dfd7f64bf22f7f9369508a",
+      "mode": "100644",
+      "size": 2639
+    },
+    {
+      "path": "research/minimal_core/r20/binding_probes.py",
+      "blob": "6fa2b12a4e6fc7a342409a265d98bfd2391d4def",
+      "mode": "100644",
+      "size": 5290
+    },
+    {
+      "path": "research/minimal_core/r20/generation_base_r16.py",
+      "blob": "252d0f993eb61cc2b115b6eb5015fb04df07450c",
+      "mode": "100644",
+      "size": 21021
+    },
+    {
+      "path": "research/minimal_core/r20/generation_common.py",
+      "blob": "0ea4d0000f4efc1a5489d6e1e15337b35f4921c5",
+      "mode": "100644",
+      "size": 9982
+    },
+    {
+      "path": "research/minimal_core/r20/generation_r16.py",
+      "blob": "663641750443e7534cb0db66378432fd3e62b04c",
+      "mode": "100644",
+      "size": 22050
+    },
+    {
+      "path": "research/minimal_core/r20/prepare_shadow.py",
+      "blob": "c2746661093950f13230f9498795dbcea462c23f",
+      "mode": "100644",
+      "size": 9362
+    },
+    {
+      "path": "research/minimal_core/r20/reconcile_successor.py",
+      "blob": "268564777d030d72a4a6d5a66ed4e487c2f55d4d",
+      "mode": "100644",
+      "size": 5083
+    },
+    {
+      "path": "research/minimal_core/r21/README.md",
+      "blob": "172b36499cb33b1110acb2036028ae72e84048a1",
+      "mode": "100644",
+      "size": 2794
+    },
+    {
+      "path": "research/minimal_core/r21/run_cycle.py",
+      "blob": "90d911cca770fa387011fac6b16979d610b7ff55",
+      "mode": "100644",
+      "size": 19045
+    },
+    {
+      "path": "research/minimal_core/r21/stage.py",
+      "blob": "f1d5a718a17cb634d6c78a4348960c05236d81b9",
+      "mode": "100644",
+      "size": 5542
+    },
+    {
+      "path": "research/minimal_core/r22/README.md",
+      "blob": "91600d7952cde0892663f5b74fb10e26c5f4abf8",
+      "mode": "100644",
+      "size": 2661
+    },
+    {
+      "path": "research/minimal_core/r22/lifecycle_common.py",
+      "blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+      "mode": "100644",
+      "size": 18016
+    },
+    {
+      "path": "research/minimal_core/r22/run_common.py",
+      "blob": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+      "mode": "100644",
+      "size": 20560
+    },
+    {
+      "path": "research/minimal_core/r22_r2/run_common.py",
+      "blob": "92cdc9e519fd0faf306668328f030db86f12ecea",
+      "mode": "100644",
+      "size": 20595
+    },
+    {
+      "path": "research/minimal_core/r23/README.md",
+      "blob": "4112df7c55f2bfe417420609135186f1a9acd1e9",
+      "mode": "100644",
+      "size": 2976
+    },
+    {
+      "path": "research/minimal_core/r23/memory_image.py",
+      "blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+      "mode": "100644",
+      "size": 4090
+    },
+    {
+      "path": "research/minimal_core/r23/run_memory_bridge.py",
+      "blob": "7e79e7e8e013fb3058c08349272122b58de00d09",
+      "mode": "100644",
+      "size": 18999
+    },
+    {
+      "path": "research/minimal_core/r3/AdmissionFrontierCandidate.lean",
+      "blob": "9fbd38e5d81cf49c7de05af9dde4e16e25602b53",
+      "mode": "100644",
+      "size": 2362
+    },
+    {
+      "path": "research/minimal_core/r3/MinimalCoreCandidate.lean",
+      "blob": "f81f9785b7046aef1757f40fc54e6042b13271e9",
+      "mode": "100644",
+      "size": 5640
+    },
+    {
+      "path": "research/minimal_core/r3/README.md",
+      "blob": "b1b8769440a7e17e07fc306d061eb6fb76be421a",
+      "mode": "100644",
+      "size": 9550
+    },
+    {
+      "path": "research/minimal_core/r3/README_R3.md",
+      "blob": "7d8c12d33ae340abf467acfddd6879051c79cd50",
+      "mode": "100644",
+      "size": 10667
+    },
+    {
+      "path": "research/minimal_core/r3/SHA256SUMS",
+      "blob": "cd389c864473fd9c7a621497c171c171617df43e",
+      "mode": "100644",
+      "size": 1132
+    },
+    {
+      "path": "research/minimal_core/r3/SHA256SUMS_R3",
+      "blob": "6a58e64fe0582e59d15e23b87691c4641b67ac1d",
+      "mode": "100644",
+      "size": 2882
+    },
+    {
+      "path": "research/minimal_core/r3/admission_frontier.py",
+      "blob": "2a48d551c86af107c6058c7172f77e92638aa199",
+      "mode": "100644",
+      "size": 1172
+    },
+    {
+      "path": "research/minimal_core/r3/durable_core.py",
+      "blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8",
+      "mode": "100644",
+      "size": 18148
+    },
+    {
+      "path": "research/minimal_core/r3/first_r2_test_output.txt",
+      "blob": "0d057d2243bd8dbb5214fb58843845406ca8401d",
+      "mode": "100644",
+      "size": 3553
+    },
+    {
+      "path": "research/minimal_core/r3/first_runner_isolated_failure.txt",
+      "blob": "b64f6582323f3800a276dc2178643ef1cee9243c",
+      "mode": "100644",
+      "size": 311
+    },
+    {
+      "path": "research/minimal_core/r3/minimal_core.py",
+      "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb",
+      "mode": "100644",
+      "size": 14072
+    },
+    {
+      "path": "research/minimal_core/r3/original_runner_no_optin.txt",
+      "blob": "52d77d691e79005110b447217c6e7480be029087",
+      "mode": "100644",
+      "size": 79
+    },
+    {
+      "path": "research/minimal_core/r3/original_runner_preflight.txt",
+      "blob": "1a3d0c05d4dd8233826d99e52fdca0fe3014b595",
+      "mode": "100644",
+      "size": 258
+    },
+    {
+      "path": "research/minimal_core/r3/r2_hash_recheck.txt",
+      "blob": "f97c3e0f409335fa9221c1af3d833e8c8110bddf",
+      "mode": "100644",
+      "size": 326
+    },
+    {
+      "path": "research/minimal_core/r3/r2_replay.log",
+      "blob": "059a7b916630276d964ed2025975d69100874199",
+      "mode": "100644",
+      "size": 6911
+    },
+    {
+      "path": "research/minimal_core/r3/r3_first_test_output.txt",
+      "blob": "2797e821b2de79e396a6290dba5d8f5d1179ed94",
+      "mode": "100644",
+      "size": 4090
+    },
+    {
+      "path": "research/minimal_core/r3/r3_test_output.txt",
+      "blob": "946430180505146cc559d68db4073047fc938bf0",
+      "mode": "100644",
+      "size": 11570
+    },
+    {
+      "path": "research/minimal_core/r3/run_original_integration.py",
+      "blob": "230d318528c427d47277375b4249393b7dd38979",
+      "mode": "100644",
+      "size": 10700
+    },
+    {
+      "path": "research/minimal_core/r3/second_r2_test_output.txt",
+      "blob": "529208d7998651ea8f794782ad39aacb35996459",
+      "mode": "100644",
+      "size": 6318
+    },
+    {
+      "path": "research/minimal_core/r3/source_fragment_backend.py",
+      "blob": "73c8bc70a5ff51b4f69d146029f46af170c4fea3",
+      "mode": "100644",
+      "size": 2195
+    },
+    {
+      "path": "research/minimal_core/r3/source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment",
+      "blob": "78935adcc9363e1a6ddac940207dfd4eda1769d5",
+      "mode": "100644",
+      "size": 7823
+    },
+    {
+      "path": "research/minimal_core/r3/source_fragments/kuuos_observe_os_types_v0_1.py",
+      "blob": "2bed5ca44ad3de69daa0ac0d2cc3c462ea30c0c9",
+      "mode": "100644",
+      "size": 4693
+    },
+    {
+      "path": "research/minimal_core/r3/source_fragments/observe_manifest.json",
+      "blob": "823351da70be1249eef36254dc6238b35d30af0d",
+      "mode": "100644",
+      "size": 620
+    },
+    {
+      "path": "research/minimal_core/r3/source_probe.py",
+      "blob": "6c07e3cca7a42895ff4539cdc35ce356dba9f908",
+      "mode": "100644",
+      "size": 8295
+    },
+    {
+      "path": "research/minimal_core/r3/test_admission_frontier.py",
+      "blob": "cd9b587ed415b0752f9b2a0869547e9447f88f24",
+      "mode": "100644",
+      "size": 2601
+    },
+    {
+      "path": "research/minimal_core/r3/test_durable_core.py",
+      "blob": "8564b6725af8b54aa7dd869c6965e5a6017efc2c",
+      "mode": "100644",
+      "size": 14662
+    },
+    {
+      "path": "research/minimal_core/r3/test_minimal_core.py",
+      "blob": "53fdaf6b7c6aef28cd1f45fae1b7852821dcee04",
+      "mode": "100644",
+      "size": 13971
+    },
+    {
+      "path": "research/minimal_core/r3/test_original_fragment.py",
+      "blob": "db509aba37874b2685685afd1b8968cd2a832617",
+      "mode": "100644",
+      "size": 4031
+    },
+    {
+      "path": "research/minimal_core/r3/test_original_runner.py",
+      "blob": "195a6d3505d133038adb318697c288cfb30084de",
+      "mode": "100644",
+      "size": 3066
+    },
+    {
+      "path": "research/minimal_core/r3/test_output.txt",
+      "blob": "68857b76673bd24d9ec8c585e3f6a0b0e5c40dd9",
+      "mode": "100644",
+      "size": 6911
+    },
+    {
+      "path": "research/minimal_core/r3/test_typed_handoff_adapter.py",
+      "blob": "0e8067f4b6b8cdf9650fac1cc1b2a4eccd657bd3",
+      "mode": "100644",
+      "size": 7831
+    },
+    {
+      "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+      "blob": "2bb836f8c4970adc56c27d18b465452046af6093",
+      "mode": "100644",
+      "size": 10350
+    },
+    {
+      "path": "research/minimal_core/r33_r2/anchored_lifecycle_r2.py",
+      "blob": "78e93f0ce3656aea9a892e2d2f3133fe67fcd83c",
+      "mode": "100644",
+      "size": 14318
+    },
+    {
+      "path": "research/minimal_core/r33_r2/r33_r2_result.json",
+      "blob": "7e6ed04def3b7e6679d104cf7f4f269d189403c0",
+      "mode": "100644",
+      "size": 18937
+    },
+    {
+      "path": "research/minimal_core/r33_r2/scope_limits.json",
+      "blob": "dcdb2c44cb3e37f96cd23618c845171a72e167b0",
+      "mode": "100644",
+      "size": 436
+    },
+    {
+      "path": "research/minimal_core/r33_r2/test_anchored_lifecycle_r2.py",
+      "blob": "84d59b49d197d37f15b10cab355f3cfdc36425a7",
+      "mode": "100644",
+      "size": 16700
+    },
+    {
+      "path": "research/minimal_core/r33_r3/README.md",
+      "blob": "672e7cd31e2f1c67f23e425f03f6d6b18210e19b",
+      "mode": "100644",
+      "size": 2213
+    },
+    {
+      "path": "research/minimal_core/r33_r3/bound_archive.py",
+      "blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+      "mode": "100644",
+      "size": 10072
+    },
+    {
+      "path": "research/minimal_core/r33_r3/local-evidence.json",
+      "blob": "1efa6088a0b4915e6809a58bf2970a0f2ccb06be",
+      "mode": "100644",
+      "size": 1375
+    },
+    {
+      "path": "research/minimal_core/r33_r3/test_bound_archive.py",
+      "blob": "c99a8725ddcb7f749cfbce530dda041a572d6dcd",
+      "mode": "100644",
+      "size": 6022
+    },
+    {
+      "path": "research/minimal_core/r34/README.md",
+      "blob": "e3a9d9735a7a4d5147cdc047e7bdb1f36d75fba9",
+      "mode": "100644",
+      "size": 1935
+    },
+    {
+      "path": "research/minimal_core/r34/terminal_read.py",
+      "blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+      "mode": "100644",
+      "size": 7975
+    },
+    {
+      "path": "research/minimal_core/r34/test_terminal_read.py",
+      "blob": "2afcdbe02a75c46a955221153f827c413688a2cb",
+      "mode": "100644",
+      "size": 8057
+    },
+    {
+      "path": "research/minimal_core/r35/README.md",
+      "blob": "164dd0ba41b4f55b7acd01b399b76a352d850a8d",
+      "mode": "100644",
+      "size": 2374
+    },
+    {
+      "path": "research/minimal_core/r35/monotone_read.py",
+      "blob": "c54738ecbd8490dd2c77a9e8419da982fe65f20c",
+      "mode": "100644",
+      "size": 12148
+    },
+    {
+      "path": "research/minimal_core/r35/test_monotone_read.py",
+      "blob": "c7965da9c7f774a7b2620e3f8930bc96650f85ee",
+      "mode": "100644",
+      "size": 14401
+    },
+    {
+      "path": "research/minimal_core/r36/README.md",
+      "blob": "23431c6eaef39ea7526837a2c87c53be6ccd5ef9",
+      "mode": "100644",
+      "size": 2290
+    },
+    {
+      "path": "research/minimal_core/r36/test_witness_handover.py",
+      "blob": "2c230e6875d1b546baa28e6badd7c6f86b0ed2f2",
+      "mode": "100644",
+      "size": 10971
+    },
+    {
+      "path": "research/minimal_core/r36/witness_handover.py",
+      "blob": "5206bcdb7fa4b774336465a00ba4aa5be381c953",
+      "mode": "100644",
+      "size": 6697
+    },
+    {
+      "path": "research/minimal_core/r37/README.md",
+      "blob": "84d6e53dddf21a3c055fb8ab5c000abdaf5e75d9",
+      "mode": "100644",
+      "size": 2145
+    },
+    {
+      "path": "research/minimal_core/r37/coordinator_transfer.py",
+      "blob": "a0eabf3d2d567d083b966a2c26db32f4af99f806",
+      "mode": "100644",
+      "size": 7709
+    },
+    {
+      "path": "research/minimal_core/r37/test_coordinator_transfer.py",
+      "blob": "bc37ae0833f674b19a4dd51e667c7eab919f0ccb",
+      "mode": "100644",
+      "size": 11618
+    },
+    {
+      "path": "research/minimal_core/r38/README.md",
+      "blob": "88a7f5452aad59e831adbea805132f19d2f8ad59",
+      "mode": "100644",
+      "size": 3093
+    },
+    {
+      "path": "research/minimal_core/r38/shared_read.py",
+      "blob": "15a0748bf2625b2668a4675cadfe61bff7971632",
+      "mode": "100644",
+      "size": 6153
+    },
+    {
+      "path": "research/minimal_core/r38/test_shared_read.py",
+      "blob": "973a578233b6be6324b93b4050f20d4496560bd5",
+      "mode": "100644",
+      "size": 11411
+    },
+    {
+      "path": "research/minimal_core/r39/README.md",
+      "blob": "177a1c713f3687aeedd11f936724db3c5f9e4a05",
+      "mode": "100644",
+      "size": 1891
+    },
+    {
+      "path": "research/minimal_core/r39/stream_read.py",
+      "blob": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee",
+      "mode": "100644",
+      "size": 2941
+    },
+    {
+      "path": "research/minimal_core/r39/test_stream_read.py",
+      "blob": "26af16f1ad0ee60bd0c39fb2380ef69d4d547fcc",
+      "mode": "100644",
+      "size": 12197
+    },
+    {
+      "path": "research/minimal_core/r4/README.md",
+      "blob": "d3d773dca86534e21557584cd5ddfb8d84cd9036",
+      "mode": "100644",
+      "size": 4708
+    },
+    {
+      "path": "research/minimal_core/r4/SHA256SUMS",
+      "blob": "ad016652e2866fd6d7360421fbbd5ed022097278",
+      "mode": "100644",
+      "size": 708
+    },
+    {
+      "path": "research/minimal_core/r4/first_r4_test_output.txt",
+      "blob": "ddbf41cc10a63bd2090321da8944fd90e19afd1b",
+      "mode": "100644",
+      "size": 2513
+    },
+    {
+      "path": "research/minimal_core/r4/kuuos_observe_os_kernel_v0_1.py.source",
+      "blob": "670b205f975149cacc3d6a82c3f27edcded8c4ca",
+      "mode": "100644",
+      "size": 31921
+    },
+    {
+      "path": "research/minimal_core/r4/r3_hash_recheck_R4.txt",
+      "blob": "5a03de6b14cd7d5074d991261ce66dc54a65df1f",
+      "mode": "100644",
+      "size": 960
+    },
+    {
+      "path": "research/minimal_core/r4/r3_replay_R4.log",
+      "blob": "7776e44360864783351b560555ee83e95ba72cd1",
+      "mode": "100644",
+      "size": 11570
+    },
+    {
+      "path": "research/minimal_core/r4/r4_test_output.txt",
+      "blob": "ae810525fc7c2fec21a3fb198cef951a3be75283",
+      "mode": "100644",
+      "size": 3097
+    },
+    {
+      "path": "research/minimal_core/r4/test_transition_replay.py",
+      "blob": "cdd42e5f7d4f19085529c4349529315191d271bc",
+      "mode": "100644",
+      "size": 10859
+    },
+    {
+      "path": "research/minimal_core/r4/transition_replay.py",
+      "blob": "c00ad1719c680112ae449b0431b9688a920ceaf7",
+      "mode": "100644",
+      "size": 11382
+    },
+    {
+      "path": "research/minimal_core/r40/README.md",
+      "blob": "c6601b962fe44069b9fd8e83f7b0501871d24eca",
+      "mode": "100644",
+      "size": 2231
+    },
+    {
+      "path": "research/minimal_core/r40/immediate_observation.py",
+      "blob": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49",
+      "mode": "100644",
+      "size": 3357
+    },
+    {
+      "path": "research/minimal_core/r40/test_immediate_observation.py",
+      "blob": "edd0fb18e9ed2d167862646636a0aaece97bf457",
+      "mode": "100644",
+      "size": 12915
+    },
+    {
+      "path": "research/minimal_core/r41/README.md",
+      "blob": "9faf7b8a9c89d047823ed60af3c56c3a62d0e1cc",
+      "mode": "100644",
+      "size": 2378
+    },
+    {
+      "path": "research/minimal_core/r41/read_kernel.py",
+      "blob": "b26175cac21935887e04f1aacb13a91d722fb365",
+      "mode": "100644",
+      "size": 6455
+    },
+    {
+      "path": "research/minimal_core/r41/test_read_kernel.py",
+      "blob": "0b6808209af584ba9ad470cdcea26bb1eaae7c40",
+      "mode": "100644",
+      "size": 17360
+    },
+    {
+      "path": "research/minimal_core/r42/README.md",
+      "blob": "e45a011c5431471ddab6165a7721029bb1abff93",
+      "mode": "100644",
+      "size": 2713
+    },
+    {
+      "path": "research/minimal_core/r42/scoped_selector.py",
+      "blob": "0b19f17f04d83b844f6b7ee4d604c6a86bde3661",
+      "mode": "100644",
+      "size": 4369
+    },
+    {
+      "path": "research/minimal_core/r42/test_scoped_selector.py",
+      "blob": "c76452307f077204c156ce3c06e3000ef5f08568",
+      "mode": "100644",
+      "size": 18966
+    },
+    {
+      "path": "research/minimal_core/r43/README.md",
+      "blob": "43a674ef9d59e8a3d524f234456b5ebaea617b5c",
+      "mode": "100644",
+      "size": 2164
+    },
+    {
+      "path": "research/minimal_core/r43/grave_transfer.py",
+      "blob": "a29b643c676971f3a58417d63e52956ef729e7ac",
+      "mode": "100644",
+      "size": 5118
+    },
+    {
+      "path": "research/minimal_core/r43/test_grave_transfer.py",
+      "blob": "c22a285b1533363ea10bffb1397bd77ff8ae3ccc",
+      "mode": "100644",
+      "size": 10263
+    },
+    {
+      "path": "research/minimal_core/r44/README.md",
+      "blob": "bfd403b1b501fd7ca8a52ee318029f9c300b1f5a",
+      "mode": "100644",
+      "size": 2959
+    },
+    {
+      "path": "research/minimal_core/r44/bounded_service.py",
+      "blob": "f9056422c9439f8e79f5badb2916118698f1f38c",
+      "mode": "100644",
+      "size": 11551
+    },
+    {
+      "path": "research/minimal_core/r44/test_bounded_service.py",
+      "blob": "c10caef8390d578f6983a7a3867811699ca9a9e0",
+      "mode": "100644",
+      "size": 9117
+    },
+    {
+      "path": "research/minimal_core/r45/README.md",
+      "blob": "cd8c3c56016da9feb5de32c5c9a5bbe6aa94b3c1",
+      "mode": "100644",
+      "size": 2836
+    },
+    {
+      "path": "research/minimal_core/r45/restart_service.py",
+      "blob": "31f6cb977b2730a1392fe4340975ea18f4976ad6",
+      "mode": "100644",
+      "size": 10236
+    },
+    {
+      "path": "research/minimal_core/r45/test_restart_service.py",
+      "blob": "b333d5c46bc18afa943295d87fa3cad9616118ce",
+      "mode": "100644",
+      "size": 9423
+    },
+    {
+      "path": "research/minimal_core/r46/README.md",
+      "blob": "348d96d0afb63c5928699cfdc4bc4e2b78433cb3",
+      "mode": "100644",
+      "size": 2952
+    },
+    {
+      "path": "research/minimal_core/r46/recovery_service.py",
+      "blob": "bc32ecaf26f01ff159e78fe1a386da596df417d7",
+      "mode": "100644",
+      "size": 8248
+    },
+    {
+      "path": "research/minimal_core/r46/test_recovery_service.py",
+      "blob": "d94f3a3b55061ee43599c01a1dc11f6600ebd889",
+      "mode": "100644",
+      "size": 13043
+    },
+    {
+      "path": "research/minimal_core/r47/README.md",
+      "blob": "f74aa8b424b449debd4b6e1b23c31b53d2187385",
+      "mode": "100644",
+      "size": 3069
+    },
+    {
+      "path": "research/minimal_core/r47/historical_image.py",
+      "blob": "9558c2266d4b5c4601c78bf932e8f1cd2cb555ab",
+      "mode": "100644",
+      "size": 12665
+    },
+    {
+      "path": "research/minimal_core/r47/test_historical_image.py",
+      "blob": "1cd99db49a444440d5cec6c9ff99ec52b9281c02",
+      "mode": "100644",
+      "size": 9864
+    },
+    {
+      "path": "research/minimal_core/r48/README.md",
+      "blob": "de6633795f479826e1c21b395138337ae7185408",
+      "mode": "100644",
+      "size": 2618
+    },
+    {
+      "path": "research/minimal_core/r48/compact_boot.py",
+      "blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+      "mode": "100644",
+      "size": 12811
+    },
+    {
+      "path": "research/minimal_core/r48/test_compact_boot.py",
+      "blob": "0048926c67356274c58f68760294e78101798daa",
+      "mode": "100644",
+      "size": 9624
+    },
+    {
+      "path": "research/minimal_core/r48_r2/test_compact_boot.py",
+      "blob": "e4d324eb839361a4b2b36600348a1ea177dc68d9",
+      "mode": "100644",
+      "size": 9697
+    },
+    {
+      "path": "research/minimal_core/r49/README.md",
+      "blob": "2bc39c12fbac51dfe22609d8bb5c8494a34d9109",
+      "mode": "100644",
+      "size": 2531
+    },
+    {
+      "path": "research/minimal_core/r49/batch_boot.py",
+      "blob": "ad49329bfc9e323a379351420b00d8d67815f532",
+      "mode": "100644",
+      "size": 13467
+    },
+    {
+      "path": "research/minimal_core/r49/test_batch_boot.py",
+      "blob": "4a7970637705879dece621775134bcc72ecbd4a3",
+      "mode": "100644",
+      "size": 11352
+    },
+    {
+      "path": "research/minimal_core/r5/README.md",
+      "blob": "b0068deb2b80e39152f8421c7117afdc0c9048e3",
+      "mode": "100644",
+      "size": 4751
+    },
+    {
+      "path": "research/minimal_core/r5/SHA256SUMS",
+      "blob": "a9b835444a0f38e09b34def97d74610c469a6c95",
+      "mode": "100644",
+      "size": 942
+    },
+    {
+      "path": "research/minimal_core/r5/first_test_output.txt",
+      "blob": "fe7b58ce3d4de315cd7dabfb9a27988b9243ba0d",
+      "mode": "100644",
+      "size": 2459
+    },
+    {
+      "path": "research/minimal_core/r5/r3_hash_recheck.txt",
+      "blob": "5a03de6b14cd7d5074d991261ce66dc54a65df1f",
+      "mode": "100644",
+      "size": 960
+    },
+    {
+      "path": "research/minimal_core/r5/r3_regression.txt",
+      "blob": "5253ed0d50eb4e23d92b5ab2a23fd4e8b2cbc244",
+      "mode": "100644",
+      "size": 11570
+    },
+    {
+      "path": "research/minimal_core/r5/run_original_store_replay.py",
+      "blob": "e97933ef8882888eea91594a42d029bece0bd5b2",
+      "mode": "100644",
+      "size": 9372
+    },
+    {
+      "path": "research/minimal_core/r5/runner_no_optin.txt",
+      "blob": "aa183de1a91a642703e26f8a4e2ce9dad7606870",
+      "mode": "100644",
+      "size": 67
+    },
+    {
+      "path": "research/minimal_core/r5/runner_preflight.txt",
+      "blob": "2cfa75833a7805aaaeabf7164251552b9a8a34ef",
+      "mode": "100644",
+      "size": 251
+    },
+    {
+      "path": "research/minimal_core/r5/second_test_output.txt",
+      "blob": "e9bec69d7bea1ab3076fe377e76ab351ea5fbac1",
+      "mode": "100644",
+      "size": 2563
+    },
+    {
+      "path": "research/minimal_core/r5/store_replay.py",
+      "blob": "b7c9efb1dd343bcb2a7c4e394d66bd3720ed96c4",
+      "mode": "100644",
+      "size": 13593
+    },
+    {
+      "path": "research/minimal_core/r5/test_output.txt",
+      "blob": "c573fd44f2f792278de32a05d6893f7b59cad262",
+      "mode": "100644",
+      "size": 2671
+    },
+    {
+      "path": "research/minimal_core/r5/test_store_replay.py",
+      "blob": "3c0a89a76351f3e684f21284cc3b5199199ea8c0",
+      "mode": "100644",
+      "size": 11653
+    },
+    {
+      "path": "research/minimal_core/r50/README.md",
+      "blob": "728c9e94fe922fe375e1fd7c99298fea67eab3bf",
+      "mode": "100644",
+      "size": 2955
+    },
+    {
+      "path": "research/minimal_core/r50/seeded_boot.py",
+      "blob": "2d73d8289ad2eefc5eb444c2f8422768d3d09945",
+      "mode": "100644",
+      "size": 13128
+    },
+    {
+      "path": "research/minimal_core/r50/test_seeded_boot.py",
+      "blob": "d1cb0216d5d7e508fb61f689aa946f0d1281f127",
+      "mode": "100644",
+      "size": 13308
+    },
+    {
+      "path": "research/minimal_core/r51/README.md",
+      "blob": "f0f72384fafea19386da7c6d4191bcba26851b9a",
+      "mode": "100644",
+      "size": 2978
+    },
+    {
+      "path": "research/minimal_core/r51/direct_boot.py",
+      "blob": "ccc3b5ee77f4d042635eea6748be19bbca178ede",
+      "mode": "100644",
+      "size": 10175
+    },
+    {
+      "path": "research/minimal_core/r51/test_direct_boot.py",
+      "blob": "bcd35978ec2ee08854d26b91400b54a2ffb00437",
+      "mode": "100644",
+      "size": 14183
+    },
+    {
+      "path": "research/minimal_core/r52/README.md",
+      "blob": "4579310a891fb8fde07af9fe3c4238f4750d7092",
+      "mode": "100644",
+      "size": 2627
+    },
+    {
+      "path": "research/minimal_core/r52/common_service.py",
+      "blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a",
+      "mode": "100644",
+      "size": 9771
+    },
+    {
+      "path": "research/minimal_core/r52/test_common_service.py",
+      "blob": "33bf0879e49bb21fdc99ad3bf390e4dbe2c4841d",
+      "mode": "100644",
+      "size": 10592
+    },
+    {
+      "path": "research/minimal_core/r53/README.md",
+      "blob": "5ebd4e05f9e09d3f0368f9d4a47c5018a302c9f6",
+      "mode": "100644",
+      "size": 2469
+    },
+    {
+      "path": "research/minimal_core/r53/launch_selector.py",
+      "blob": "a56fe7cc206b48432b875fdc8b09f9a0bfd4ab88",
+      "mode": "100644",
+      "size": 8041
+    },
+    {
+      "path": "research/minimal_core/r53/test_launch_selector.py",
+      "blob": "812ff2e8767fbe3e2b25ddba3ddfd9b663e78d5e",
+      "mode": "100644",
+      "size": 12366
+    },
+    {
+      "path": "research/minimal_core/r54/README.md",
+      "blob": "83b4123595ba3372931e69eea98f024feb9ce867",
+      "mode": "100644",
+      "size": 1704
+    },
+    {
+      "path": "research/minimal_core/r54/launch_admission.py",
+      "blob": "1795b80d8d9b0a97b8e08c02905da728f7996fc4",
+      "mode": "100644",
+      "size": 4971
+    },
+    {
+      "path": "research/minimal_core/r54/test_launch_admission.py",
+      "blob": "e0762f4f7719f9a39505e525c1d172816fa452b5",
+      "mode": "100644",
+      "size": 7598
+    },
+    {
+      "path": "research/minimal_core/r55/README.md",
+      "blob": "0df9be5bd7b86d873c82443307cb2382e22455f5",
+      "mode": "100644",
+      "size": 1212
+    },
+    {
+      "path": "research/minimal_core/r55/launch_port.py",
+      "blob": "5475eb0b9ce382da5c49398e3e28eca1b9783563",
+      "mode": "100644",
+      "size": 8087
+    },
+    {
+      "path": "research/minimal_core/r55/test_launch_port.py",
+      "blob": "a06678f8fda25c4d05e175e8d1c3d5e50553d0af",
+      "mode": "100644",
+      "size": 6107
+    },
+    {
+      "path": "research/minimal_core/r56/README.md",
+      "blob": "6cb4e7ffa5ee56c912ab75bf216001b397513917",
+      "mode": "100644",
+      "size": 1653
+    },
+    {
+      "path": "research/minimal_core/r56/launch_recovery.py",
+      "blob": "8e7b1cea9abd986bb1e64a6c70fad2a342299c40",
+      "mode": "100644",
+      "size": 8254
+    },
+    {
+      "path": "research/minimal_core/r56/test_launch_recovery.py",
+      "blob": "e46a4480ffc46f91534b0426ce8ad37583a62640",
+      "mode": "100644",
+      "size": 6840
+    },
+    {
+      "path": "research/minimal_core/r6/README.md",
+      "blob": "fba3cb0cca2a6ff234cd2c906f3d05cabe0ae55f",
+      "mode": "100644",
+      "size": 2343
+    },
+    {
+      "path": "research/minimal_core/r6/run_original_upper_replay.py",
+      "blob": "434b558d9fc0691073bca20710e23e8deed7a5ed",
+      "mode": "100644",
+      "size": 22394
+    },
+    {
+      "path": "research/minimal_core/r6/test_upper_replay.py",
+      "blob": "8b8cd5550aa6b4eee765e1d0b6e3ac37c3cd2940",
+      "mode": "100644",
+      "size": 3209
+    },
+    {
+      "path": "research/minimal_core/r6/upper_replay.py",
+      "blob": "e724c0b27401dadd2426f7162ef7f93b5e3ef919",
+      "mode": "100644",
+      "size": 20041
+    },
+    {
+      "path": "research/minimal_core/r7/README.md",
+      "blob": "18ba0603e6d25348be4385dd16311afdd2069e90",
+      "mode": "100644",
+      "size": 1985
+    },
+    {
+      "path": "research/minimal_core/r7/closed_loop_replay.py",
+      "blob": "55e59b6a10b3bb429a0f3184765751a24f9e483e",
+      "mode": "100644",
+      "size": 28250
+    },
+    {
+      "path": "research/minimal_core/r7/run_original_closed_loop.py",
+      "blob": "27ad9d15937b225b25844c8f730127de5cc763e3",
+      "mode": "100644",
+      "size": 19223
+    },
+    {
+      "path": "research/minimal_core/r7/test_closed_loop_replay.py",
+      "blob": "08dea0965db187565d16b5872437dbcb3663f1b5",
+      "mode": "100644",
+      "size": 3096
+    },
+    {
+      "path": "research/minimal_core/r7/upper_fixture.py",
+      "blob": "356476f6375a7dce3bb6ae8fd76d7f73bf37532a",
+      "mode": "100644",
+      "size": 9146
+    },
+    {
+      "path": "research/minimal_core/r7_r2/README.md",
+      "blob": "ca4a642348e0ad8ad7530d946074bc503c2a4374",
+      "mode": "100644",
+      "size": 684
+    },
+    {
+      "path": "research/minimal_core/r7_r2/closed_loop_replay.py",
+      "blob": "d3a87ccc9c8be8d420d25d7f810dd138bce08c24",
+      "mode": "100644",
+      "size": 28594
+    },
+    {
+      "path": "research/minimal_core/r7_r2/run_original_closed_loop.py",
+      "blob": "c28d21fc43c01278600db084d4828452c5f66841",
+      "mode": "100644",
+      "size": 19731
+    },
+    {
+      "path": "research/minimal_core/r7_r2/test_closed_loop_replay.py",
+      "blob": "8a2ccedd3c33585ba18cff32579a2c171d728c7c",
+      "mode": "100644",
+      "size": 3962
+    },
+    {
+      "path": "research/minimal_core/r8/README.md",
+      "blob": "8dc5b95a3a5cfb5c6f9d87826d82777b58f178a1",
+      "mode": "100644",
+      "size": 2214
+    },
+    {
+      "path": "research/minimal_core/r8/next_cycle_replay.py",
+      "blob": "87db27a306da7868c3347665f5f6db354ee4e387",
+      "mode": "100644",
+      "size": 24682
+    },
+    {
+      "path": "research/minimal_core/r8/run_original_next_cycle.py",
+      "blob": "13d9b8b6e26c3b8d386e0905ce12d185c55ad086",
+      "mode": "100644",
+      "size": 18976
+    },
+    {
+      "path": "research/minimal_core/r8/test_next_cycle_replay.py",
+      "blob": "fb722022166be85e66e010c9d799b5387909ef02",
+      "mode": "100644",
+      "size": 3688
+    },
+    {
+      "path": "research/minimal_core/r8_r2/README.md",
+      "blob": "4bbc70c6a4ecd3e803eb27544d453ee932919117",
+      "mode": "100644",
+      "size": 968
+    },
+    {
+      "path": "research/minimal_core/r8_r2/next_cycle_replay.py",
+      "blob": "9d456b20f67e5a5a515fc479a3487ee56981d80e",
+      "mode": "100644",
+      "size": 26580
+    },
+    {
+      "path": "research/minimal_core/r8_r2/run_original_next_cycle.py",
+      "blob": "ae411b30882b47042a561ff5ed90e513148ca15b",
+      "mode": "100644",
+      "size": 20000
+    },
+    {
+      "path": "research/minimal_core/r8_r2/test_next_cycle_replay.py",
+      "blob": "55fab1d54fcfe2aa608ce5961978ac8f44829b53",
+      "mode": "100644",
+      "size": 4962
+    },
+    {
+      "path": "research/minimal_core/r9/README.md",
+      "blob": "726ba05b32a67b3cb2e7b28967002f8f60363138",
+      "mode": "100644",
+      "size": 2309
+    },
+    {
+      "path": "research/minimal_core/r9/grave_registry.py",
+      "blob": "6800892b2e033989922f176478c2baef939a89f2",
+      "mode": "100644",
+      "size": 7500
+    },
+    {
+      "path": "research/minimal_core/r9/redeliberation.py",
+      "blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2",
+      "mode": "100644",
+      "size": 25810
+    },
+    {
+      "path": "research/minimal_core/r9/run_original_redeliberation.py",
+      "blob": "85758c6caf2b2ee1b15871ff6196844d040dab4b",
+      "mode": "100644",
+      "size": 13218
+    },
+    {
+      "path": "research/minimal_core/r9/test_redeliberation.py",
+      "blob": "f0edc95db993c809f8da46e6def296f10e11c0f5",
+      "mode": "100644",
+      "size": 5166
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r27_local/contextual_transport.py",
+      "blob": "b83e7c709f432da1a4e7f77b0efb4b90dcd89bfd",
+      "mode": "100644",
+      "size": 15033
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r28_local/c60_memory_descent.py",
+      "blob": "d5a0c71ba68c612b9f98db1b2e9691c4af2215a8",
+      "mode": "100644",
+      "size": 13620
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r29_local/k5_memory_composition_r3.py",
+      "blob": "8cc47d52ec3402255c6fa86d9f7546c98c934798",
+      "mode": "100644",
+      "size": 25085
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r30_local/k5_memory_holonomy_r3.py",
+      "blob": "4a7d76c5c56bbc0969cafe244b9b49c213dd6703",
+      "mode": "100644",
+      "size": 21732
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r30_local/normal_r3/obstruction_evidence.json",
+      "blob": "303c3f72b11dee066a5b35d3556a54a14d8a7d68",
+      "mode": "100644",
+      "size": 6792
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r30_local/normal_r3/r30_result.json",
+      "blob": "0e9bdc9a1c1ba0d6ef141b1e9a0c7b271c73d517",
+      "mode": "100644",
+      "size": 4420
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r31_local/normal_r2/r31_r2_result.json",
+      "blob": "f6bfb289f492ee72a395daf03007cad70d415c19",
+      "mode": "100644",
+      "size": 8880
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r31_local/r31_readout_view_r2.py",
+      "blob": "6c8f96e4c01df7e945a61efd8add990124d8e73c",
+      "mode": "100644",
+      "size": 14030
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r31_local/r31_self_organizing_memory.py",
+      "blob": "402f156e055efb4089c922df8112a07cb49c31fc",
+      "mode": "100644",
+      "size": 21746
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r32_local/r32_shared_anchor_r2.py",
+      "blob": "68086a8925e8e612b9e84b8e7b711002bf102995",
+      "mode": "100644",
+      "size": 20274
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r32_local/replay-20261206/r32_result.json",
+      "blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+      "mode": "100644",
+      "size": 2333
+    },
+    {
+      "path": "research/minimal_core/recovered_local/recovery-evidence.json",
+      "blob": "709fa68ec40a5f239dc8bd9e617956b8bc7af09a",
+      "mode": "100644",
+      "size": 4522
+    }
+  ],
+  "historical_workflows": [
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r10-research.yml",
+      "blob": "b4ec001477319aea1cc5c4251dfe8608d5db6f5d",
+      "size": 3998
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r11-research.yml",
+      "blob": "c9954749c86e0b4b10dd367bea9e3418dacafaaf",
+      "size": 4378
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r11-scope-research.yml",
+      "blob": "8968b8dba9caa0eae00faf84bf11259f7f0a4a96",
+      "size": 4379
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r12-research.yml",
+      "blob": "97f4e011c0bbbfd60f1db32af72c1b6d4f4f0868",
+      "size": 3761
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r13-research.yml",
+      "blob": "ffb80430ad932bf09f400a192e034da151b6dee9",
+      "size": 4625
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r14-research.yml",
+      "blob": "a33dc7064df9d347815ef2bfc80710e5a4a856e4",
+      "size": 5052
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r15-independent.yml",
+      "blob": "92d845552accb9bea9d31a319d48430c9059abc6",
+      "size": 9933
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r15-research.yml",
+      "blob": "b6b1330d5ce86aa770947111274d6fbcae4b1390",
+      "size": 5330
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r16-research.yml",
+      "blob": "5440689eff1af98d9118c5ebb4c60e7096f12a04",
+      "size": 4931
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r17-research.yml",
+      "blob": "f36e8981ea168612da83bd8d30af8f2705cdbfa5",
+      "size": 4749
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r18-r2-independent.yml",
+      "blob": "2969ce10c1cd5e50aff483c4d7394baa58012900",
+      "size": 13576
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r18-r2-research.yml",
+      "blob": "3625170d0434b69fb9cd78ce3307ae81161c1260",
+      "size": 7104
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r18-research.yml",
+      "blob": "931ffae2dcdf3b22d590f11749fae7d45086018a",
+      "size": 6238
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r19-research.yml",
+      "blob": "d918867b94f8b1e536a1d92d91e3385d31c443ac",
+      "size": 4610
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r20-independent.yml",
+      "blob": "27bea31ae07423afeb4d63a296f38b99861b7d8d",
+      "size": 11036
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r20-research.yml",
+      "blob": "bd5a58c466278eebd47f0a0cd4c6206384a8834e",
+      "size": 5892
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r21-independent.yml",
+      "blob": "568f744f0435a24167554fc80b6d086ec838df38",
+      "size": 14099
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r21-research.yml",
+      "blob": "79a56c4efc9e62be028819d535a92beeccfda93b",
+      "size": 7422
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r22-r2-independent.yml",
+      "blob": "16eb4c0ddf097263496cdffd51e213f95a243d45",
+      "size": 16662
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r22-r2-research.yml",
+      "blob": "11947f0739693be82f8b5870b46f2966b1e629db",
+      "size": 7106
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r22-research.yml",
+      "blob": "cf6efef4a66764d3fea1d05844b35a176d94d4ef",
+      "size": 6489
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r23-independent.yml",
+      "blob": "8b62dad90fdcc6e2abee6e876c55930376499bd3",
+      "size": 13632
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r23-research.yml",
+      "blob": "b169dc0d8da3db9dadab23c9fb3ec24d52a39be4",
+      "size": 7783
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r32-independent-replay.yml",
+      "blob": "d8208f80ee85175494dff907b9dcd4145d616229",
+      "size": 10909
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r32-recovered-replay.yml",
+      "blob": "7c5d1fd1578b07990ef0342e088bc03249735bfd",
+      "size": 7445
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r33-r3-independent.yml",
+      "blob": "a8e4988d5146421843fcf7ea9c0dc5537484760f",
+      "size": 9401
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r33-r3-research.yml",
+      "blob": "39d5f65029525244025a85c1e51ac2a9dd08c7f3",
+      "size": 4588
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r34-independent.yml",
+      "blob": "661b26395b83565d2de39da9441ac8d705b39368",
+      "size": 11153
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r34-research.yml",
+      "blob": "a8657afe13517d180c53b5a2c065614ac01ef647",
+      "size": 8022
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r35-independent.yml",
+      "blob": "fe246384be2c27cf15004a564507aaa661b63988",
+      "size": 13393
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r35-research.yml",
+      "blob": "53dde435d3ba0f113f58898dab8ceb85f39a0b87",
+      "size": 10243
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r36-independent.yml",
+      "blob": "93f5585ab74a966f8f4f4ed7c280c6148f610f82",
+      "size": 15506
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r36-research.yml",
+      "blob": "56f5bbaef899bfe7f25f10f61e27d477447f0725",
+      "size": 12381
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r37-independent.yml",
+      "blob": "dc3aec2ad0f5a1e9ccd1f48a21a0fec1b551a9fa",
+      "size": 17611
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r37-research.yml",
+      "blob": "9d653aff58d3ad5f29d987dc8244e3b8fc144dda",
+      "size": 14488
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r38-independent.yml",
+      "blob": "4d5d7668049c057fa5eb81438e2db7f7417c9319",
+      "size": 19891
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r38-research.yml",
+      "blob": "69205f37c5e675c00cab415e5c407afa49e95626",
+      "size": 16740
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r39-independent.yml",
+      "blob": "398ed7c845a8797e7a954eaef9264bcfdfd41b6f",
+      "size": 22684
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r39-research.yml",
+      "blob": "c70fb3ddc4fe400927aa1b246e0b3b1d56eeb73b",
+      "size": 19521
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r40-r2-independent.yml",
+      "blob": "a5f6d1741e1885f75c38b6ff2034d50738873f92",
+      "size": 29503
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r40-r2-research.yml",
+      "blob": "a8c7f97ca4dc64a6e6405acaa602d2e6971362aa",
+      "size": 25953
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r40-research.yml",
+      "blob": "7c904f4640168bc6adf9b762a87d0107df5436fe",
+      "size": 21935
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r41-independent.yml",
+      "blob": "daa757458c1c4ac3baf9a6278de67e4d88041a94",
+      "size": 32701
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r41-research.yml",
+      "blob": "2a6a79e3027117036b4e5a59052858e696d124e6",
+      "size": 29278
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r42-independent.yml",
+      "blob": "3332bf5ce30a5a474771d6aa2643bf007f97c588",
+      "size": 36456
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r42-research.yml",
+      "blob": "a7b63de317b3b1aaa6e2ac16a6a7dd64ee9d0072",
+      "size": 32380
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r43-independent.yml",
+      "blob": "5bd7a39342ebc08e087704fd113c2cadf68ad061",
+      "size": 37992
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r43-research.yml",
+      "blob": "18b34cde768d27ac7d28ddb7c0b045ff1529ed26",
+      "size": 34438
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r44-independent.yml",
+      "blob": "770c94b5a87c5113e691037fd3abde06de6a1651",
+      "size": 40690
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r44-research.yml",
+      "blob": "6608f5351d8f693c46cf281be62b81f1421e69b5",
+      "size": 37139
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r45-independent.yml",
+      "blob": "65a7499a591f42f5454b9e355c16b6fc886c030a",
+      "size": 45007
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r45-research.yml",
+      "blob": "0a2dcf6e4b79c7886f4a43ffa853ee07d779dc93",
+      "size": 40885
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r46-independent.yml",
+      "blob": "a2062828c0489fcceec84f9f2ea020077c9ea316",
+      "size": 49600
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r46-research.yml",
+      "blob": "c135c939730cd19ff8b9aeef2d962631f76c9154",
+      "size": 45525
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r47-independent.yml",
+      "blob": "225436a18c0f5bb0d1f6aaa652e7471f6008da76",
+      "size": 53955
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r47-research.yml",
+      "blob": "c1eb1759244931f0a4acbff213c28e1f7c29da9b",
+      "size": 49791
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r48-r2-independent.yml",
+      "blob": "2de611e15a532cdc7c90474ba2bd67432b4519f0",
+      "size": 59525
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r48-r2-research.yml",
+      "blob": "897ab61e49622fe8ccd706e11ca2dcd9b8ebb57e",
+      "size": 55477
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r48-research.yml",
+      "blob": "da8e2cf0d8ef1d7bdaf99ddded821c90f1a38e88",
+      "size": 52584
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r49-independent.yml",
+      "blob": "361e5fc0fcd0f8f6bda6ed9d3ee33bc2a2ef08ed",
+      "size": 64192
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r49-research.yml",
+      "blob": "16c053f877215be88468e3eafd5462bb0f26cad4",
+      "size": 60307
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r5-research.yml",
+      "blob": "6daf9d5e4ab6c6291ceab793b855b83e5c5b1f2e",
+      "size": 2949
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r50-independent.yml",
+      "blob": "5a54598ba41f013d776000232711db15c699c561",
+      "size": 69194
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r50-research.yml",
+      "blob": "3d21c3a65e04ce4adabb569b697a2784d4433ebd",
+      "size": 65307
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r51-independent.yml",
+      "blob": "8c88add0a7b8d264f2a993943b1d9aa528c3a8f1",
+      "size": 72985
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r51-research.yml",
+      "blob": "8e3561bcb756317de5a979628c279b545423d0b5",
+      "size": 69092
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r52-independent.yml",
+      "blob": "1ec36d1993a34491c8ae2de9f0585dfcfe9741f0",
+      "size": 77263
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r52-research.yml",
+      "blob": "452440359e6eca520b11ba1b8f16e5ef7a10a4a0",
+      "size": 73379
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r53-independent.yml",
+      "blob": "5b70c37814b4804ef7503f018f54e270f2b3364e",
+      "size": 80985
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r53-research.yml",
+      "blob": "97755443124ce5c0a27df59b64bb4ef47ea4ce3d",
+      "size": 76688
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r54-independent.yml",
+      "blob": "6a4ba913dda81db141b715b0bda8804e11ddbb17",
+      "size": 84596
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r54-research.yml",
+      "blob": "9b74b4f83f828cceaa4fc6970bc8ec34fbb65ac8",
+      "size": 79993
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r55-independent.yml",
+      "blob": "dc454a6aa017f49a9615dd042ce56be9a11bd407",
+      "size": 89679
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r55-research.yml",
+      "blob": "509b26b92ba6631ef8e2f56069085755ee85468f",
+      "size": 84699
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r56-independent.yml",
+      "blob": "8e0e208cab4fda905740e20c1e77809fc155effe",
+      "size": 95663
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r56-research.yml",
+      "blob": "a1c0d7ae6af9f2ea8c2d445d2691121d1842c597",
+      "size": 90105
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r6-research.yml",
+      "blob": "d809badb0f0b120db45f13a5f64b727ab68b3562",
+      "size": 4959
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r7-r2-research.yml",
+      "blob": "e8e4a61bdd30be0be9dfb65b069480ea639d7a66",
+      "size": 6195
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r7-research.yml",
+      "blob": "30111340d986e3a9047eab18cda0830df0e5d59b",
+      "size": 5896
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r8-r2-research.yml",
+      "blob": "49c11f3f05db6ad47b287830ce3761c7f7a9bdd7",
+      "size": 7240
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r8-research.yml",
+      "blob": "a96143d0ecabaa180ae7609c10a343ca7384e4d2",
+      "size": 6941
+    },
+    {
+      "path": ".github/workflows/kuuos-minimal-core-r9-research.yml",
+      "blob": "53ee281f6455c9a569a69e7fc736f7a52199deff",
+      "size": 8920
+    }
+  ],
+  "recovered_this_turn": [
+    {
+      "path": "research/minimal_core/recovered_local/r1_original/README.md",
+      "blob": "8bec6390baae58cc852ecce8ee83ae05c415d022",
+      "size": 5024,
+      "sha256": "e4ce247acceadfaa4088388206722770fc27b763f021a278346423df0f0f9948",
+      "observation": "R1 original archive exact bytes",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r1_original/initial_test_output.txt",
+      "blob": "c651bd005f0bb6a3bc6a54116033323fff073902",
+      "size": 2502,
+      "sha256": "a11843eefa561ea9fe6ff042d782f83fa79db82a8d6f85f3024980b068f72e9c",
+      "observation": "R1 original archive exact bytes",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r1_original/test_output.txt",
+      "blob": "935c41fd87e845bd42145ddad49ba00e2b7c6042",
+      "size": 2940,
+      "sha256": "ac530762f2db7ad0a66a95cec73740f2117724ec5f78ef476a76122174e18260",
+      "observation": "R1 original archive exact bytes",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r1_original/source_probe_output.json",
+      "blob": "50445aa11c684d72ba6c773019188ed85576749d",
+      "size": 167,
+      "sha256": "eea6dba4825fad647ccf6ad0eb24a1c485198fa48ffe0ba62b1566ce73cdf97b",
+      "observation": "R1 original archive exact bytes",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r1_original/SHA256SUMS",
+      "blob": "ff8fee9e323bf60f18cf371876e3f80d884854da",
+      "size": 682,
+      "sha256": null,
+      "observation": "R1 original archive exact Git blob from extracted bytes",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r26_local/closed_response.py",
+      "blob": "c525373917cc7ded7c455787cb8edbb74a02c80d",
+      "size": 12639,
+      "sha256": "ea04ad7a697e7e8bd1a3bd6ed10ff0845e4abdf846f4856fd32adeb46f8801fd",
+      "observation": "matches R27 R26_SOURCE pin",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r26_local/closed_result.json",
+      "blob": "9116b9121b5941238faa5690d4d131cd16167178",
+      "size": 2070,
+      "sha256": "f3d037d30173c90378629d437ce2a44f38d17482667a6217641cd98f9902e74b",
+      "observation": "original Library report; source digest and anchor match R27; report SHA not independently pinned",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r27_local/context_result.json",
+      "blob": "cae539372cc22cd528dae28eebc51ab32e2c6332",
+      "size": 3977,
+      "sha256": "3b36cf0fdc0d29e240cdfde50d0d5a7c2a1b8421db504e3a9d16492861bd6a4e",
+      "observation": "original Library report; anchor matches R28; report SHA not independently pinned",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r28_local/r28_result.json",
+      "blob": "490177a34b133c6baaf2327304c7b303178a85e7",
+      "size": 6896,
+      "sha256": "0e37a3e5adf62aca8652484ed757a31eadb6277fe793cbbdbcdb83c8174cb389",
+      "observation": "matches R29 R28 result SHA pin",
+      "mode": "100644"
+    },
+    {
+      "path": "research/minimal_core/recovered_local/r29_local/normal_r3/r29_result.json",
+      "blob": "364bf0c5635ded2a681fc971d01d05e1b064d336",
+      "size": 5714,
+      "sha256": "19ca0c5a69de96ea560286277790235c57b518483dd33de616a9398de969b1b2",
+      "observation": "matches R30 PINS result SHA",
+      "mode": "100644"
+    }
+  ],
+  "archive_observation": {
+    "r1": {
+      "sha256": "09bdd747e940d0d0afd09927ffc0e830a9cfb84ff1147af8b71084174b15a9eb",
+      "size": 17686,
+      "crc": "PASS",
+      "members": [
+        {
+          "name": "README.md",
+          "blob": "8bec6390baae58cc852ecce8ee83ae05c415d022",
+          "retained_path": "research/minimal_core/recovered_local/r1_original/README.md"
+        },
+        {
+          "name": "minimal_core.py",
+          "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb",
+          "retained_path": "research/minimal_core/r3/minimal_core.py"
+        },
+        {
+          "name": "test_minimal_core.py",
+          "blob": "53fdaf6b7c6aef28cd1f45fae1b7852821dcee04",
+          "retained_path": "research/minimal_core/r3/test_minimal_core.py"
+        },
+        {
+          "name": "source_probe.py",
+          "blob": "6c07e3cca7a42895ff4539cdc35ce356dba9f908",
+          "retained_path": "research/minimal_core/r3/source_probe.py"
+        },
+        {
+          "name": "MinimalCoreCandidate.lean",
+          "blob": "f81f9785b7046aef1757f40fc54e6042b13271e9",
+          "retained_path": "research/minimal_core/r3/MinimalCoreCandidate.lean"
+        },
+        {
+          "name": "initial_test_output.txt",
+          "blob": "c651bd005f0bb6a3bc6a54116033323fff073902",
+          "retained_path": "research/minimal_core/recovered_local/r1_original/initial_test_output.txt"
+        },
+        {
+          "name": "test_output.txt",
+          "blob": "935c41fd87e845bd42145ddad49ba00e2b7c6042",
+          "retained_path": "research/minimal_core/recovered_local/r1_original/test_output.txt"
+        },
+        {
+          "name": "source_probe_output.json",
+          "blob": "50445aa11c684d72ba6c773019188ed85576749d",
+          "retained_path": "research/minimal_core/recovered_local/r1_original/source_probe_output.json"
+        },
+        {
+          "name": "SHA256SUMS",
+          "blob": "ff8fee9e323bf60f18cf371876e3f80d884854da",
+          "retained_path": "research/minimal_core/recovered_local/r1_original/SHA256SUMS"
+        }
+      ]
+    },
+    "r2": {
+      "sha256": "65de52ef03c530821eea254ea895a2c5586a4714851f61f1d57df273e74c38b2",
+      "size": 33218,
+      "crc": "PASS",
+      "members": [
+        {
+          "name": "AdmissionFrontierCandidate.lean",
+          "blob": "9fbd38e5d81cf49c7de05af9dde4e16e25602b53",
+          "retained_path": "research/minimal_core/r3/AdmissionFrontierCandidate.lean"
+        },
+        {
+          "name": "MinimalCoreCandidate.lean",
+          "blob": "f81f9785b7046aef1757f40fc54e6042b13271e9",
+          "retained_path": "research/minimal_core/r3/MinimalCoreCandidate.lean"
+        },
+        {
+          "name": "README.md",
+          "blob": "b1b8769440a7e17e07fc306d061eb6fb76be421a",
+          "retained_path": "research/minimal_core/r3/README.md"
+        },
+        {
+          "name": "SHA256SUMS",
+          "blob": "cd389c864473fd9c7a621497c171c171617df43e",
+          "retained_path": "research/minimal_core/r3/SHA256SUMS"
+        },
+        {
+          "name": "admission_frontier.py",
+          "blob": "2a48d551c86af107c6058c7172f77e92638aa199",
+          "retained_path": "research/minimal_core/r3/admission_frontier.py"
+        },
+        {
+          "name": "durable_core.py",
+          "blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8",
+          "retained_path": "research/minimal_core/r3/durable_core.py"
+        },
+        {
+          "name": "first_r2_test_output.txt",
+          "blob": "0d057d2243bd8dbb5214fb58843845406ca8401d",
+          "retained_path": "research/minimal_core/r3/first_r2_test_output.txt"
+        },
+        {
+          "name": "minimal_core.py",
+          "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb",
+          "retained_path": "research/minimal_core/r3/minimal_core.py"
+        },
+        {
+          "name": "second_r2_test_output.txt",
+          "blob": "529208d7998651ea8f794782ad39aacb35996459",
+          "retained_path": "research/minimal_core/r3/second_r2_test_output.txt"
+        },
+        {
+          "name": "source_probe.py",
+          "blob": "6c07e3cca7a42895ff4539cdc35ce356dba9f908",
+          "retained_path": "research/minimal_core/r3/source_probe.py"
+        },
+        {
+          "name": "test_admission_frontier.py",
+          "blob": "cd9b587ed415b0752f9b2a0869547e9447f88f24",
+          "retained_path": "research/minimal_core/r3/test_admission_frontier.py"
+        },
+        {
+          "name": "test_durable_core.py",
+          "blob": "8564b6725af8b54aa7dd869c6965e5a6017efc2c",
+          "retained_path": "research/minimal_core/r3/test_durable_core.py"
+        },
+        {
+          "name": "test_minimal_core.py",
+          "blob": "53fdaf6b7c6aef28cd1f45fae1b7852821dcee04",
+          "retained_path": "research/minimal_core/r3/test_minimal_core.py"
+        },
+        {
+          "name": "test_output.txt",
+          "blob": "68857b76673bd24d9ec8c585e3f6a0b0e5c40dd9",
+          "retained_path": "research/minimal_core/r3/test_output.txt"
+        }
+      ]
+    },
+    "r3": {
+      "sha256": "df10f3a092eb9dd53754c9cde1a47a9169c4bfc8b0f8f4deddd2af1d9a24ff57",
+      "size": 62846,
+      "crc": "PASS",
+      "members": [
+        {
+          "name": "AdmissionFrontierCandidate.lean",
+          "blob": "9fbd38e5d81cf49c7de05af9dde4e16e25602b53",
+          "retained_path": "research/minimal_core/r3/AdmissionFrontierCandidate.lean"
+        },
+        {
+          "name": "MinimalCoreCandidate.lean",
+          "blob": "f81f9785b7046aef1757f40fc54e6042b13271e9",
+          "retained_path": "research/minimal_core/r3/MinimalCoreCandidate.lean"
+        },
+        {
+          "name": "README.md",
+          "blob": "b1b8769440a7e17e07fc306d061eb6fb76be421a",
+          "retained_path": "research/minimal_core/r3/README.md"
+        },
+        {
+          "name": "README_R3.md",
+          "blob": "7d8c12d33ae340abf467acfddd6879051c79cd50",
+          "retained_path": "research/minimal_core/r3/README_R3.md"
+        },
+        {
+          "name": "SHA256SUMS",
+          "blob": "cd389c864473fd9c7a621497c171c171617df43e",
+          "retained_path": "research/minimal_core/r3/SHA256SUMS"
+        },
+        {
+          "name": "SHA256SUMS_R3",
+          "blob": "6a58e64fe0582e59d15e23b87691c4641b67ac1d",
+          "retained_path": "research/minimal_core/r3/SHA256SUMS_R3"
+        },
+        {
+          "name": "admission_frontier.py",
+          "blob": "2a48d551c86af107c6058c7172f77e92638aa199",
+          "retained_path": "research/minimal_core/r3/admission_frontier.py"
+        },
+        {
+          "name": "durable_core.py",
+          "blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8",
+          "retained_path": "research/minimal_core/r3/durable_core.py"
+        },
+        {
+          "name": "first_r2_test_output.txt",
+          "blob": "0d057d2243bd8dbb5214fb58843845406ca8401d",
+          "retained_path": "research/minimal_core/r3/first_r2_test_output.txt"
+        },
+        {
+          "name": "first_runner_isolated_failure.txt",
+          "blob": "b64f6582323f3800a276dc2178643ef1cee9243c",
+          "retained_path": "research/minimal_core/r3/first_runner_isolated_failure.txt"
+        },
+        {
+          "name": "minimal_core.py",
+          "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb",
+          "retained_path": "research/minimal_core/r3/minimal_core.py"
+        },
+        {
+          "name": "original_runner_no_optin.txt",
+          "blob": "52d77d691e79005110b447217c6e7480be029087",
+          "retained_path": "research/minimal_core/r3/original_runner_no_optin.txt"
+        },
+        {
+          "name": "original_runner_preflight.txt",
+          "blob": "1a3d0c05d4dd8233826d99e52fdca0fe3014b595",
+          "retained_path": "research/minimal_core/r3/original_runner_preflight.txt"
+        },
+        {
+          "name": "r2_hash_recheck.txt",
+          "blob": "f97c3e0f409335fa9221c1af3d833e8c8110bddf",
+          "retained_path": "research/minimal_core/r3/r2_hash_recheck.txt"
+        },
+        {
+          "name": "r2_replay.log",
+          "blob": "059a7b916630276d964ed2025975d69100874199",
+          "retained_path": "research/minimal_core/r3/r2_replay.log"
+        },
+        {
+          "name": "r3_first_test_output.txt",
+          "blob": "2797e821b2de79e396a6290dba5d8f5d1179ed94",
+          "retained_path": "research/minimal_core/r3/r3_first_test_output.txt"
+        },
+        {
+          "name": "r3_test_output.txt",
+          "blob": "946430180505146cc559d68db4073047fc938bf0",
+          "retained_path": "research/minimal_core/r3/r3_test_output.txt"
+        },
+        {
+          "name": "run_original_integration.py",
+          "blob": "230d318528c427d47277375b4249393b7dd38979",
+          "retained_path": "research/minimal_core/r3/run_original_integration.py"
+        },
+        {
+          "name": "second_r2_test_output.txt",
+          "blob": "529208d7998651ea8f794782ad39aacb35996459",
+          "retained_path": "research/minimal_core/r3/second_r2_test_output.txt"
+        },
+        {
+          "name": "source_fragment_backend.py",
+          "blob": "73c8bc70a5ff51b4f69d146029f46af170c4fea3",
+          "retained_path": "research/minimal_core/r3/source_fragment_backend.py"
+        },
+        {
+          "name": "source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment",
+          "blob": "78935adcc9363e1a6ddac940207dfd4eda1769d5",
+          "retained_path": "research/minimal_core/r3/source_fragments/kuuos_observe_os_kernel_v0_1.py.fragment"
+        },
+        {
+          "name": "source_fragments/kuuos_observe_os_types_v0_1.py",
+          "blob": "2bed5ca44ad3de69daa0ac0d2cc3c462ea30c0c9",
+          "retained_path": "research/minimal_core/r3/source_fragments/kuuos_observe_os_types_v0_1.py"
+        },
+        {
+          "name": "source_fragments/observe_manifest.json",
+          "blob": "823351da70be1249eef36254dc6238b35d30af0d",
+          "retained_path": "research/minimal_core/r3/source_fragments/observe_manifest.json"
+        },
+        {
+          "name": "source_probe.py",
+          "blob": "6c07e3cca7a42895ff4539cdc35ce356dba9f908",
+          "retained_path": "research/minimal_core/r3/source_probe.py"
+        },
+        {
+          "name": "test_admission_frontier.py",
+          "blob": "cd9b587ed415b0752f9b2a0869547e9447f88f24",
+          "retained_path": "research/minimal_core/r3/test_admission_frontier.py"
+        },
+        {
+          "name": "test_durable_core.py",
+          "blob": "8564b6725af8b54aa7dd869c6965e5a6017efc2c",
+          "retained_path": "research/minimal_core/r3/test_durable_core.py"
+        },
+        {
+          "name": "test_minimal_core.py",
+          "blob": "53fdaf6b7c6aef28cd1f45fae1b7852821dcee04",
+          "retained_path": "research/minimal_core/r3/test_minimal_core.py"
+        },
+        {
+          "name": "test_original_fragment.py",
+          "blob": "db509aba37874b2685685afd1b8968cd2a832617",
+          "retained_path": "research/minimal_core/r3/test_original_fragment.py"
+        },
+        {
+          "name": "test_original_runner.py",
+          "blob": "195a6d3505d133038adb318697c288cfb30084de",
+          "retained_path": "research/minimal_core/r3/test_original_runner.py"
+        },
+        {
+          "name": "test_output.txt",
+          "blob": "68857b76673bd24d9ec8c585e3f6a0b0e5c40dd9",
+          "retained_path": "research/minimal_core/r3/test_output.txt"
+        },
+        {
+          "name": "test_typed_handoff_adapter.py",
+          "blob": "0e8067f4b6b8cdf9650fac1cc1b2a4eccd657bd3",
+          "retained_path": "research/minimal_core/r3/test_typed_handoff_adapter.py"
+        },
+        {
+          "name": "typed_handoff_adapter.py",
+          "blob": "2bb836f8c4970adc56c27d18b465452046af6093",
+          "retained_path": "research/minimal_core/r3/typed_handoff_adapter.py"
+        }
+      ]
+    },
+    "note": "Current container extracted original Library archive bytes and computed each member Git blob; R2/R3 observed exact current tree identities, R1 four existing plus five recovered. Not rerun; the two Lean candidates remain uncompiled according to historical record."
+  },
+  "prior_recovery_evidence": {
+    "path": "research/minimal_core/recovered_local/recovery-evidence.json",
+    "blob": "709fa68ec40a5f239dc8bd9e617956b8bc7af09a",
+    "original_missing": [
+      "R24 and R25 originals",
+      "R26 closed_response.py and finite image",
+      "R27 response_quotient.py, checkpoint_relative.py, context_image.json",
+      "R28 result",
+      "R29 result and 920 segment records",
+      "R30 shared_atlas.json original and full prior run outputs",
+      "R31 complete original run and inputs",
+      "R33 R1 generation bridge, transition fragment, normal artifacts including successor directory",
+      "R33 audit boundary_audit.json and read_race_audit.json"
+    ]
+  },
+  "remaining_obstructions": [
+    {
+      "stage": [
+        24,
+        25
+      ],
+      "missing": "original source, image, full results and reproducible inputs; retrieved historical reports only, no substitute"
+    },
+    {
+      "stage": [
+        26
+      ],
+      "missing": "closed_decision_image.json, authenticated shared store/witnesses and R24/R25 dependencies",
+      "expected_sha256": "4f38fd94e889fb45a12b15e86a1bd065800253d1a6a6bea9d5a4303829b20b5e"
+    },
+    {
+      "stage": [
+        26,
+        27
+      ],
+      "missing": "response_quotient.py",
+      "expected_sha256": "2ec3d71ab9fca0ce63efd0ae600bf94f96f9436d61ec5acb57b6f86e14597ffb"
+    },
+    {
+      "stage": [
+        25,
+        27
+      ],
+      "missing": "checkpoint_relative.py",
+      "expected_sha256": "88c0af1bf37f9450e4cb4c9bdfdb182d4372dce61b6edb38c87dc423183587a0"
+    },
+    {
+      "stage": [
+        27,
+        28
+      ],
+      "missing": "context_image.json and shared input store",
+      "expected_sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd"
+    },
+    {
+      "stage": [
+        29,
+        30,
+        31
+      ],
+      "missing": "r29_segments.jsonl original 920 records and full output inventory",
+      "expected_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13"
+    },
+    {
+      "stage": [
+        30,
+        31
+      ],
+      "missing": "original shared_atlas.json and full run outputs",
+      "expected_sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae"
+    },
+    {
+      "stage": [
+        31
+      ],
+      "missing": "complete original run and inputs"
+    },
+    {
+      "stage": [
+        33
+      ],
+      "missing": "R33 R1 generation bridge, transition fragment, successor directory and boundary/read race audits; R2 not equivalent to R3"
+    },
+    {
+      "stage": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "missing": "general native C60/F45/F54/F55 semantic binding and higher-cell/holonomy proof; finite candidate geometry not a Lean proof"
+    },
+    {
+      "stage": [
+        35,
+        37,
+        54,
+        55,
+        56
+      ],
+      "missing": "loss of entire retained trust domain, raw owner bypass, OS privilege isolation and ambiguous in-flight death recovery remain distinct"
+    }
+  ],
+  "r32_original_report": {
+    "observed_library_sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+    "observed_blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+    "identical_existing_path": "research/minimal_core/recovered_local/r32_local/replay-20261206/r32_result.json",
+    "note": "Exact bytes equal; not independent evidence of original execution."
+  },
+  "scope": "Source inventory, major implementation source inspection, exact original artifact member recovery and proposed grouping; not complete semantic audit, implementation integration, new Sandbox, Lean certification or authority. No historical source edited. Missing file inventory is non-exhaustive outside searched sources.",
+  "precommit_additions_observed": {
+    "head": "3deb50942b1ef2ebadf884bcfd0b8e1d2b828d64",
+    "tree": "8464dcf3193373835313b62d27de7c297a32a74f",
+    "ancestor": "b8b45e77f6061a6a1ab8b95639e305506c7bc335",
+    "added": [
+      {
+        "path": "research/minimal_core/evidence/integration/v0-2-sandbox-47652245860-job-146090721116.json",
+        "blob": "fb007256d0767528982f1c71c746129fd8be51b5"
+      }
+    ],
+    "modified": 0,
+    "deleted": 0,
+    "note": "Concurrent append preserved; v0.2 remains a partial integration candidate, not a replacement for R1-R56."
+  }
+}

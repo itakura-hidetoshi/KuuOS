@@ -1,0 +1,6 @@
+{
+  "act_validator_errors": [],
+  "outer_digest_matches": true,
+  "host_receipt_present": false,
+  "observe_constructor_prefix_error": "source_host_receipt_missing"
+}
