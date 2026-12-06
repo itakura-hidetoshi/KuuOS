@@ -1,0 +1,143 @@
+{
+  "status": "R54_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "1df8707b42c1ae3cc654f873848f742536946a74",
+  "source_tree": "3c56200195a9dd16bd9d50a39df57ac1917bcbfc",
+  "parent_head": "8a34f35353fd1aa7ea903eac68d8b3ec1cbde5f5",
+  "parent_tree": "fa48913e8a02a027d6d439698160d6b406fc045c",
+  "workflow_blob": "9b74b4f83f828cceaa4fc6970bc8ec34fbb65ac8",
+  "source_blobs": {
+    "launch_admission.py": "1795b80d8d9b0a97b8e08c02905da728f7996fc4",
+    "test_launch_admission.py": "e0762f4f7719f9a39505e525c1d172816fa452b5",
+    "README.md": "83b4123595ba3372931e69eea98f024feb9ce867"
+  },
+  "source_sha256": {
+    "launch_admission.py": "ff916f25041eb8c627640f7cb72e9978b8058a2c7a993a9b37a04b5ee44d6ede",
+    "test_launch_admission.py": "ceda91713f941de77facc67e8944305b246a7102673e84e0afb5edd4ea163b53"
+  },
+  "sandbox": {
+    "run": 47644043160,
+    "job": 146064771119,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446189",
+    "conclusion": "success",
+    "log_lines": 1265,
+    "artifact": {
+      "id": 15984774869,
+      "size": 7110,
+      "sha256": "c9fdb5e3289309f99abd7d9ffa56007f1e6fd93eee5ab40b3cda6e94dba49414",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "ee910a08bfbe827ec3153397920a56619db310ff168bab7627a8f7aaa9043450",
+        "normal-replay/boundary.json": "e5ff30c4123247af8e601151f9842a1bbdc75642cb84602f9fb51019e04376ba",
+        "normal-replay/transfer.json": "06747579f0f03d3f06763c50cbe42abe8e668de4fbd0251064a5ef694876e24c",
+        "normal-replay/comparisons.json": "4d5fd21351c2df3b3c0495b6abe8e63a7c3181c0623f723808e267d4af32cd6f",
+        "normal.json": "ff05bfdc83d54e7a6be6909c96ce7b5d41fb647b77a5b30485828d85b03673a5",
+        "optimized-replay/boundary.json": "e5ff30c4123247af8e601151f9842a1bbdc75642cb84602f9fb51019e04376ba",
+        "optimized-replay/comparisons.json": "4d5fd21351c2df3b3c0495b6abe8e63a7c3181c0623f723808e267d4af32cd6f",
+        "optimized-replay/transfer.json": "06747579f0f03d3f06763c50cbe42abe8e668de4fbd0251064a5ef694876e24c",
+        "optimized.json": "ff05bfdc83d54e7a6be6909c96ce7b5d41fb647b77a5b30485828d85b03673a5",
+        "reconciliation.json": "4f7ccf83ba7f9f8d96b949df0882c506ec3c2954d251b8414146b63de2ceaec2",
+        "source-sha256.txt": "d2e0fd5bc9235a9d1e88e415dcec1b576205c2ce332c9e3236f225876401567f"
+      }
+    }
+  },
+  "inputs": {
+    "r53_sandbox_artifact": 15983229814,
+    "r53_independent_artifact": 15983454521,
+    "r53_independent_evidence_blob": "7324355835e8c640d355ca4dc56c6b8cd195760d",
+    "input_member_pins": 378,
+    "fixed_source_blobs": 120
+  },
+  "result": {
+    "R53_terminal_tip": "8885848b7500c9f9c7e46afe3e77466778d1bfc463f51915674dc64012adb317",
+    "checks": [
+      "R53_actual_GRAVE_replay",
+      "failed_transfers_preserve_old_credential",
+      "actual_R37_transfer",
+      "reacquired_current_checkpoint",
+      "eight_actual_common_launches",
+      "fence_and_witness_state_retained",
+      "no_retired_entry_inside_gate",
+      "raw_owner_outside_gate_obstruction",
+      "R53_archive_unchanged"
+    ],
+    "common_launches": 8,
+    "execution_permission": false,
+    "fixture_new_fence_instance": true,
+    "formal_python_refinement": false,
+    "global_old_route_revocation": false,
+    "lean_executed": false,
+    "new_credential_registry": false,
+    "old_coordinator_credential_revoked": true,
+    "prior_nested_runtime_replayed": false,
+    "production_authority": false,
+    "raw_owner_outside_gate_obstruction": true,
+    "rejections": [
+      "before_transfer",
+      "bad_grave_tip",
+      "tampered_GRAVE",
+      "wrong_transfer_term",
+      "wrong_transfer_state",
+      "interrupted_transfer",
+      "old_checkpoint",
+      "old_read_port",
+      "old_transfer_replay",
+      "old_credential_sequential",
+      "old_credential_successor_sequential",
+      "new_credential_old_profile_sequential",
+      "old_credential_batch",
+      "old_credential_successor_batch",
+      "new_credential_old_profile_batch",
+      "old_credential_seed",
+      "old_credential_successor_seed",
+      "new_credential_old_profile_seed",
+      "old_credential_direct",
+      "old_credential_successor_direct",
+      "new_credential_old_profile_direct",
+      "stale_launch_term",
+      "unknown_mode",
+      "unbound_incarnation",
+      "retired_owner_identity",
+      "reacquired_credential_old_profile",
+      "closed_retained_fence"
+    ],
+    "replay_sha256": {
+      "boundary.json": "e5ff30c4123247af8e601151f9842a1bbdc75642cb84602f9fb51019e04376ba",
+      "comparisons.json": "4d5fd21351c2df3b3c0495b6abe8e63a7c3181c0623f723808e267d4af32cd6f",
+      "transfer.json": "06747579f0f03d3f06763c50cbe42abe8e668de4fbd0251064a5ef694876e24c"
+    },
+    "retired_entry_calls_inside_gate": 0,
+    "retired_modules": 0,
+    "retired_profiles": 4,
+    "roots": 25,
+    "scoped_launch_admission": true,
+    "source_retirement": false,
+    "status": "R54_SCOPED_LAUNCH_CREDENTIAL_PASS",
+    "successor_modes": [
+      "sequential",
+      "batch",
+      "seed",
+      "direct"
+    ],
+    "total_trust_reset_counterexample_retained": true,
+    "transfer_tip": "b757208b675dc8181319f5574a969551b5329da2e52a47d7dbbbce61d0fdb7a8",
+    "result_sha256": "ff05bfdc83d54e7a6be6909c96ce7b5d41fb647b77a5b30485828d85b03673a5",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true
+  },
+  "limits": {
+    "independent_ci": false,
+    "incremental_certification": true,
+    "prior_nested_runtime_replayed": false,
+    "fixture_new_fence_instance": true,
+    "raw_owner_outside_gate_obstruction": true,
+    "global_old_route_revocation": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "source_retirement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA"
+  },
+  "observation": "Observed actual completed successful Sandbox job, downloaded raw ZIP and checked its bytes, size, SHA-256, CRC, all 11 member digests, identity, normal/optimized results and three paired replay members. Recomputed both canonical term hashes and predecessor/state linkage in current container. Nine positive and 27 negative checks; eight actual common launches and zero old constructor calls inside the scoped gate. Trusted raw owner outside adapter still succeeds, no global revocation. No independent run yet."
+}
