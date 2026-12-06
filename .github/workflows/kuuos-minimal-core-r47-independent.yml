@@ -1,0 +1,724 @@
+name: KuuOS Minimal Core R47 independent historical prefix image
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - '.github/workflows/kuuos-minimal-core-r47-independent.yml'
+      - 'research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent-historical-prefix-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Exact immutable input and additive scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '9cf8169a2186cc24c4fe8cc9f473de8bfb828c98'
+          test "$(git rev-parse HEAD^^{tree})" = '3b89410092c9fec1a3efd7d7624f19e9b7ab62a1'
+          test "$GITHUB_RUN_ID" != '47626832047'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000446127'
+          test "$(git hash-object research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json)" = '64e91d5e617307c0559690247630354bd68a1f52'
+          test "$(git hash-object .github/workflows/kuuos-minimal-core-r47-research.yml)" = 'c1eb1759244931f0a4acbff213c28e1f7c29da9b'
+          test "$(git hash-object research/minimal_core/evidence/r40/r1-failure-47617637245-job-145981298508.json)" = '49ba6cc90e24fbdcf501ae4c7dfdee215798edec'
+          test "$(git hash-object .github/workflows/kuuos-minimal-core-r40-research.yml)" = '7c904f4640168bc6adf9b762a87d0107df5436fe'
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          base='research/minimal_core/'
+          pins={
+            'r22/lifecycle_common.py':'2724d61bf605936d6fed48715a5c9215791dc265',
+            'r22_r2/run_common.py':'92cdc9e519fd0faf306668328f030db86f12ecea',
+            'r3/typed_handoff_adapter.py':'2bb836f8c4970adc56c27d18b465452046af6093',
+            'r18_r2/lifecycle_r2.py':'831493cdcf1340bbadab4d596f66437d70a848d7',
+            'r18/recovery.py':'4cce98401537c66d48d67e5cdcb2bd527a9f1dc3',
+            'r23/memory_image.py':'558ea0c5707d87ec90b36b8e6944f6f909f1cfce',
+            'r33_r3/bound_archive.py':'d7d6f9d57e137c7df95295cef59a5a909a850bc2',
+            'r33_r3/test_bound_archive.py':'c99a8725ddcb7f749cfbce530dda041a572d6dcd',
+            'evidence/r21/independent-ci-47577910529-job-145855411775.json':'c2e9f1509c81f4b830ce0b8492982c3d5aff268c',
+            'evidence/r22/independent-ci-47579642728-job-145860902698.json':'48a6ebf150728966246d1aa4aaafb2e1234d97d6',
+            'evidence/r23/independent-ci-47580801634-job-145864556067.json':'603453a8fd2e7c673a9815a95665d4c85b7499a9',
+            'evidence/r33_r3/independent-ci-47608438700-job-145952352864.json':'169fd41636cca521094eb481af1c5f98d6c3d648',
+            'evidence/r32_recovered/independent-ci-47609909107-job-145956968915.json':'f57e015664132e06c6fe22706f2a43e94a3e3759',
+            'r34/terminal_read.py':'a98d3a45974c503e73422b000c701b77ae1f207c',
+            'r34/test_terminal_read.py':'2afcdbe02a75c46a955221153f827c413688a2cb',
+            'r34/README.md':'e3a9d9735a7a4d5147cdc047e7bdb1f36d75fba9',
+            'evidence/r34/independent-ci-47610849702-job-145959972172.json':'5707f5a9f2de2b9c9c00c31a8db6fb02911aa117',
+            'evidence/r34/sandbox-ci-47610658929-job-145959342868.json':'299639db9a265a9667c9e4ea98a1ce4e1aa9dc4d',
+            'r35/monotone_read.py':'c54738ecbd8490dd2c77a9e8419da982fe65f20c',
+            'r35/test_monotone_read.py':'c7965da9c7f774a7b2620e3f8930bc96650f85ee',
+            'r35/README.md':'164dd0ba41b4f55b7acd01b399b76a352d850a8d',
+            'evidence/r35/independent-ci-47611832859-job-145963028828.json':'c2a440e797321284a4c126a95a0f45a4d6e144de',
+            'evidence/r35/sandbox-ci-47611602266-job-145962308436.json':'b1edfdb880c5c149c3c845ae3f2ffb0323eadb05',
+            'r36/witness_handover.py':'5206bcdb7fa4b774336465a00ba4aa5be381c953',
+            'r36/test_witness_handover.py':'2c230e6875d1b546baa28e6badd7c6f86b0ed2f2',
+            'r36/README.md':'23431c6eaef39ea7526837a2c87c53be6ccd5ef9',
+            'evidence/r36/independent-ci-47613689629-job-145968890195.json':'30a923f90c3049b954ddf98f5e24e48474a41fe7',
+            'evidence/r36/sandbox-ci-47613463722-job-145968168041.json':'0feee0c4c54330d53bd19cc0a327dfb8736fd776',
+            'r37/coordinator_transfer.py':'a0eabf3d2d567d083b966a2c26db32f4af99f806',
+            'r37/test_coordinator_transfer.py':'bc37ae0833f674b19a4dd51e667c7eab919f0ccb',
+            'r37/README.md':'84d6e53dddf21a3c055fb8ab5c000abdaf5e75d9',
+            'evidence/r37/independent-ci-47614484147-job-145971400539.json':'77e509491487e37f586ddd394399400ec26ba48d',
+            'evidence/r37/sandbox-ci-47614286348-job-145970761791.json':'fc51ef441377b33897f8837260a9ea3707b2a3fa',
+            'r38/shared_read.py':'15a0748bf2625b2668a4675cadfe61bff7971632',
+            'r38/test_shared_read.py':'973a578233b6be6324b93b4050f20d4496560bd5',
+            'r38/README.md':'88a7f5452aad59e831adbea805132f19d2f8ad59',
+            'evidence/r38/independent-ci-47615460061-job-145974460505.json':'0cf5aad0b3bac73091e8d95ce767bb28d9e94002',
+            'evidence/r38/sandbox-ci-47615240498-job-145973769052.json':'6000c6694ca40214672fd96dc68548b86170cb68',
+            'r39/stream_read.py':'650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee',
+            'r39/test_stream_read.py':'26af16f1ad0ee60bd0c39fb2380ef69d4d547fcc',
+            'r39/README.md':'177a1c713f3687aeedd11f936724db3c5f9e4a05',
+            'evidence/r39/independent-ci-47616559215-job-145977906555.json':'1cd3b3a2843a6ed358a5ac579ab307133982989d',
+            'evidence/r39/sandbox-ci-47616274162-job-145977001010.json':'201b0c51aca2c446e3e7bd7f2b0da59b2ae5c978',
+            'r40/immediate_observation.py':'75c7e0cfd2ba21021fd1df79d4043d51f9c58e49',
+            'r40/test_immediate_observation.py':'edd0fb18e9ed2d167862646636a0aaece97bf457',
+            'r40/README.md':'c6601b962fe44069b9fd8e83f7b0501871d24eca',
+            'evidence/r40/r1-failure-47617637245-job-145981298508.json':'49ba6cc90e24fbdcf501ae4c7dfdee215798edec',
+            'evidence/r40/r2-sandbox-ci-47617897806-job-145982122685.json':'c4503a0b8a31c6e09090ceb736a6a6b9cde8a28b',
+            'evidence/r40/r2-independent-ci-47618223167-job-145983153001.json':'74ec07ca2cb6643bb69faa8d4c2ec63e6cd1f322',
+            'r41/read_kernel.py':'b26175cac21935887e04f1aacb13a91d722fb365',
+            'r41/test_read_kernel.py':'0b6808209af584ba9ad470cdcea26bb1eaae7c40',
+            'r41/README.md':'9faf7b8a9c89d047823ed60af3c56c3a62d0e1cc',
+            'evidence/r41/sandbox-ci-47619211691-job-145986224900.json':'137af5001fcf0015bdc4c87ec0024a13148c58b3',
+            'evidence/r41/independent-ci-47619595977-job-145987432423.json':'76e49eaedfb18e04ecb553647b943d6dac4b709b',
+            'r42/scoped_selector.py':'0b19f17f04d83b844f6b7ee4d604c6a86bde3661',
+            'r42/test_scoped_selector.py':'c76452307f077204c156ce3c06e3000ef5f08568',
+            'r42/README.md':'e45a011c5431471ddab6165a7721029bb1abff93',
+            'evidence/r42/sandbox-ci-47620481242-job-145990215914.json':'c1ed8fdeadbcc3a9fceb3977a7640406c14799c8',
+            'evidence/r42/independent-ci-47620844678-job-145991338734.json':'067b460d3d764646f5a47d1967b9244fc4a64d0c',
+            'r43/grave_transfer.py':'a29b643c676971f3a58417d63e52956ef729e7ac',
+            'r43/test_grave_transfer.py':'c22a285b1533363ea10bffb1397bd77ff8ae3ccc',
+            'r43/README.md':'43a674ef9d59e8a3d524f234456b5ebaea617b5c',
+            'evidence/r43/sandbox-ci-47621711299-job-145994042654.json':'a45daf0fce4ccc8a6e3112c794cd7dbc61083ce1',
+            'evidence/r43/independent-ci-47621935386-job-145994748481.json':'d05a183e03b2ac45aefc4754d3315f7c0c26c515',
+            'r44/bounded_service.py':'f9056422c9439f8e79f5badb2916118698f1f38c',
+            'r44/test_bounded_service.py':'c10caef8390d578f6983a7a3867811699ca9a9e0',
+            'r44/README.md':'bfd403b1b501fd7ca8a52ee318029f9c300b1f5a',
+            'evidence/r44/sandbox-ci-47622860260-job-145997634096.json':'1615313abd21d39b90552540451d8527c4544d15',
+            'evidence/r44/independent-ci-47623063701-job-145998308382.json':'78ca4ffe55fcde11991c84c717c22b1d945e571c',
+            'r45/restart_service.py':'31f6cb977b2730a1392fe4340975ea18f4976ad6',
+            'r45/test_restart_service.py':'b333d5c46bc18afa943295d87fa3cad9616118ce',
+            'r45/README.md':'cd8c3c56016da9feb5de32c5c9a5bbe6aa94b3c1',
+            'evidence/r45/sandbox-ci-47624113814-job-146001570532.json':'6c9174a870c7897211b7e6b5a27b0997b4ee7d0a',
+            'evidence/r45/independent-ci-47624355287-job-146002338156.json':'b6d3f5dda650b17725743df539fcf936ec11dcd5',
+            'r46/recovery_service.py':'bc32ecaf26f01ff159e78fe1a386da596df417d7',
+            'r46/test_recovery_service.py':'d94f3a3b55061ee43599c01a1dc11f6600ebd889',
+            'r46/README.md':'348d96d0afb63c5928699cfdc4bc4e2b78433cb3',
+            'evidence/r46/sandbox-ci-47625323508-job-146005380220.json':'89b98bfd773ce980ed57aedfab5a579f3dd927a9',
+            'evidence/r46/independent-ci-47625579687-job-146006198007.json':'95d5535df73008c3a1d7870ea84dc547595682f1',
+            'recovered_local/r32_local/r32_shared_anchor_r2.py':'68086a8925e8e612b9e84b8e7b711002bf102995',
+            'r47/historical_image.py':'9558c2266d4b5c4601c78bf932e8f1cd2cb555ab',
+            'r47/test_historical_image.py':'1cd99db49a444440d5cec6c9ff99ec52b9281c02',
+            'r47/README.md':'f74aa8b424b449debd4b6e1b23c31b53d2187385'
+          }
+          for p,sha in pins.items():
+              need(subprocess.check_output(['git','hash-object',base+p],text=True).strip()==sha,'blob '+p)
+          expected={'.github/workflows/kuuos-minimal-core-r47-independent.yml','research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json'}
+          rows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          need(len(rows)==2 and set(rows)=={'A\t'+p for p in expected},'append-only scope')
+          print('83 fixed blobs PASS; two additions, zero modifications/deletions')
+          PY
+          mkdir -p "$RUNNER_TEMP/r47-input" "$RUNNER_TEMP/r47-evidence"
+          printf 'head=%s\ntree=%s\nparent=%s\nrun=%s\nattempt=%s\nrunner=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$(git rev-parse HEAD^)" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_NAME" | tee "$RUNNER_TEMP/r47-evidence/identity.txt"
+          sha256sum research/minimal_core/r47/*.py > "$RUNNER_TEMP/r47-evidence/source-sha256.txt"
+      - name: Exact R21 and R23 raw artifact byte and member verification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          input="$RUNNER_TEMP/r47-input"
+          for id in 15956797678 15957991959; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$input/$id.zip"
+          done
+          python3 - "$input" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          p=Path(sys.argv[1])
+          base=Path('research/minimal_core/evidence')
+          cases=[
+             (15956797678,75121,'e1a17623850df153e4bbbb8a4a1c0eb722fa5fd784149e7b4420a679baf20a37','r21','r21/independent-ci-47577910529-job-145855411775.json',25),
+             (15957991959,39616,'ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05','r23','r23/independent-ci-47580801634-job-145864556067.json',12)
+          ]
+          for id,size,expected,dest,evidence,count in cases:
+              f=p/(str(id)+'.zip')
+              need(f.stat().st_size==size and sha(f.read_bytes())==expected,'ZIP '+str(id))
+              members=json.loads((base/evidence).read_bytes())['artifact']['member_sha256']
+              with zipfile.ZipFile(f) as z:
+                  need(z.testzip() is None and len(z.namelist())==len(members)==count and set(z.namelist())==set(members),'inventory/CRC')
+                  out=p/dest;out.mkdir()
+                  for name,h in members.items():
+                      raw=z.read(name)
+                      need(Path(name).name==name and sha(raw)==h,'member '+name)
+                      (out/name).write_bytes(raw)
+              print(id,expected,'CRC PASS',count,'members PASS')
+          PY
+      - name: Verify retained R34 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15971566072/zip" -o "$RUNNER_TEMP/r34-independent.zip"
+          python3 - "$RUNNER_TEMP/r34-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r34/independent-ci-47610849702-job-145959972172.json').read_bytes())
+          need(ev['status']=='R34_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c','prior result')
+          print('R34 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify retained R35 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15971363497/zip" -o "$RUNNER_TEMP/r35-independent.zip"
+          python3 - "$RUNNER_TEMP/r35-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r35/independent-ci-47611832859-job-145963028828.json').read_bytes())
+          need(ev['status']=='R35_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='9d1365dcec2bbeec77199a247f859c87a7276240b8478f6388ef7ef4334533fa','prior result')
+          print('R35 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify retained R36 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15972013347/zip" -o "$RUNNER_TEMP/r36-independent.zip"
+          python3 - "$RUNNER_TEMP/r36-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r36/independent-ci-47613689629-job-145968890195.json').read_bytes())
+          need(ev['status']=='R36_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='3a54e9bccc9acaeb3c10eae98ddc7bc10f0e5a6d6115aaf29b477fbb9f1532af','prior result')
+          print('R36 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify retained R37 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15972319290/zip" -o "$RUNNER_TEMP/r37-independent.zip"
+          python3 - "$RUNNER_TEMP/r37-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r37/independent-ci-47614484147-job-145971400539.json').read_bytes())
+          need(ev['status']=='R37_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='5c39ae01f69873be2307182eeb0d74871cc5dd80b09d7d81300254b84b9830cd','prior result')
+          print('R37 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify retained R38 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15973097250/zip" -o "$RUNNER_TEMP/r38-independent.zip"
+          python3 - "$RUNNER_TEMP/r38-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r38/independent-ci-47615460061-job-145974460505.json').read_bytes())
+          need(ev['status']=='R38_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00','prior result')
+          print('R38 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify retained R39 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15973159681/zip" -o "$RUNNER_TEMP/r39-independent.zip"
+          python3 - "$RUNNER_TEMP/r39-independent.zip" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          ev=json.loads(Path('research/minimal_core/evidence/r39/independent-ci-47616559215-job-145977906555.json').read_bytes())
+          need(ev['status']=='R39_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['independent']['conclusion']=='success','prior status')
+          a=ev['independent']['artifact'];p=Path(sys.argv[1])
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'prior ZIP bytes')
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'prior CRC/inventory')
+              for n,h in a['members'].items():need(sha(z.read(n))==h,'prior member '+n)
+              need(z.read('normal.json')==z.read('optimized.json'),'prior equality')
+              need(sha(z.read('normal.json'))=='2df0c145125e831f6bbca8789cc85ea07aa20b3076940e115705cd31bd679351','prior result')
+          print('R39 independent actual ZIP, CRC and 5/5 members PASS')
+          PY
+      - name: Verify exact failed R1 runtime outputs and preserve audit failure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15973983075/zip" -o "$RUNNER_TEMP/r40-r1.zip"
+          python3 - "$RUNNER_TEMP/r40-r1.zip" "$RUNNER_TEMP/r40-r1" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          p,dest=map(Path,sys.argv[1:])
+          ev=json.loads(Path('research/minimal_core/evidence/r40/r1-failure-47617637245-job-145981298508.json').read_bytes())
+          need(ev['status']=='R40_R1_AUDIT_COUNT_FAILURE_RUNTIME_COMPLETED' and ev['sandbox']['conclusion']=='failure','R1 status')
+          a=ev['sandbox']['artifact']
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R1 ZIP')
+          dest.mkdir()
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==4 and set(z.namelist())==set(a['members']),'R1 CRC/inventory')
+              for n,h in a['members'].items():
+                  raw=z.read(n)
+                  need(Path(n).name==n and sha(raw)==h,'R1 member '+n)
+                  (dest/n).write_bytes(raw)
+          ident=dict(x.split('=',1) for x in (dest/'identity.txt').read_text().splitlines())
+          need(ident==dict(head=ev['source_head'],tree=ev['source_tree'],parent=ev['parent_head'],run=str(ev['sandbox']['run']),attempt=str(ev['sandbox']['attempt']),runner=ev['sandbox']['runner']),'R1 identity')
+          need((dest/'normal.json').read_bytes()==(dest/'optimized.json').read_bytes(),'R1 mode equality')
+          x=json.loads((dest/'normal.json').read_bytes())
+          need(x['checks']==ev['result']['checks'] and x['rejections']==ev['result']['rejections'],'R1 ordered inventory')
+          need(len(x['checks'])==18 and len(x['rejections'])==10 and ev['failure']['expected_checks']==17,'R1 failure cause')
+          for name,h in ev['source_sha256'].items():
+              need(sha((Path('research/minimal_core/r40')/name).read_bytes())==h,'R1 source '+name)
+          print('R1 failure evidence exact: 4/4 members, CRC, identity, source SHA-256; 18 actual checks versus 17 erroneous audit expectation')
+          PY
+      - name: Verify R40 R2 sandbox and independent artifacts and preserved failure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15974201810 15974870433; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r40')
+          cases=[('r2-sandbox-ci-47617897806-job-145982122685.json','sandbox','R40_R2_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('r2-independent-ci-47618223167-job-145983153001.json','independent','R40_R2_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R40 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R40 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'R40 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R40 member '+n)
+                  for n in ('normal.json','optimized.json','source-sha256.txt'):
+                      need(z.read(n)==(root/'r40-r1'/n).read_bytes(),'R40 preserved result '+n)
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(z.read('normal.json')) and rec['r1_failure_preserved'] and rec['r1_runtime_outputs_exact'],'R40 reconciliation')
+                  need(sha(z.read('normal.json'))=='4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699','R40 result')
+              print('R40',kind,'5/5 members, CRC and exact R1 shared bytes PASS')
+          PY
+      - name: Verify R41 independently certified output and exact source identities
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15974294621 15974104637; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r41')
+          cases=[('sandbox-ci-47619211691-job-145986224900.json','sandbox','R41_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47619595977-job-145987432423.json','independent','R41_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R41 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R41 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'R41 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R41 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd','R41 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R41 reconciliation')
+                  need(len(rec['result']['cases'])==515 and rec['result']['shared_frame_count']==5,'R41 scope')
+                  shared.append(tuple(z.read(n) for n in ('normal.json','optimized.json','source-sha256.txt')))
+              for name,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r41')/name).read_bytes())==h,'R41 fixed source '+name)
+          need(shared[0]==shared[1],'R41 independent exact match')
+          print('R41 actual ZIPs, 10/10 members, CRC, sources and shared result bytes PASS')
+          PY
+      - name: Verify actual R42 independently certified GRAVE archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15974603897 15975537236; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r42')
+          cases=[('sandbox-ci-47620481242-job-145990215914.json','sandbox','R42_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47620844678-job-145991338734.json','independent','R42_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R42 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R42 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==15 and set(z.namelist())==set(a['members']),'R42 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R42 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='eb4043b103d2de97fe56b0f5cb2c5ba1c01020ab58dc2643f5b104f4b66bf54f','R42 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R42 reconciliation')
+                  need(rec['result']['lifecycle']['terminal_tip']=='74e2c97a8896b0eab10a6cb50dd1ce3ec171c19a7936bae9761f64f5c9a144b9','R42 terminal tip')
+                  names=('basis.json','journal.jsonl','memorial.json','probe.json','archive-identity.json')
+                  for n in names:need(z.read('normal-archive/'+n)==z.read('optimized-archive/'+n),'R42 paired archive')
+                  shared.append({n:z.read(n) for n in z.namelist() if n not in ('identity.txt','reconciliation.json')})
+                  if kind=='independent':
+                      d=root/'r47-input'/'r42';d.mkdir()
+                      for n in names:(d/n).write_bytes(z.read('normal-archive/'+n))
+              for n,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r42')/n).read_bytes())==h,'R42 fixed source '+n)
+          need(shared[0]==shared[1] and len(shared[0])==13,'R42 exact shared members')
+          print('R42 raw ZIPs, 30/30 members, CRC, sources and 13 identical members PASS')
+          PY
+      - name: Verify actual R43 sandbox and independently certified output
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15975323676 15975683360; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r43')
+          cases=[('sandbox-ci-47621711299-job-145994042654.json','sandbox','R43_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47621935386-job-145994748481.json','independent','R43_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R43 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R43 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'R43 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R43 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='c6356762f2e80c07e0925a0b3eb2a2692de72d9f982b54a5826cf801a4f0bcc2','R43 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R43 reconciliation')
+                  shared.append(tuple(z.read(n) for n in ('normal.json','optimized.json','source-sha256.txt')))
+              for n,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r43')/n).read_bytes())==h,'R43 source '+n)
+          need(shared[0]==shared[1],'R43 shared result')
+          print('R43 raw ZIPs, 10/10 members, CRC, sources and 3 identical members PASS')
+          PY
+      - name: Verify actual R44 sandbox and independently certified output
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15976426779 15975843388; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r44')
+          cases=[('sandbox-ci-47622860260-job-145997634096.json','sandbox','R44_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47623063701-job-145998308382.json','independent','R44_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R44 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R44 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==5 and set(z.namelist())==set(a['members']),'R44 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R44 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='3d6f24e10a1ce9b0412addfcd8c8baa4a63d45018849a3edeaa1d5a0c2455414','R44 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R44 reconciliation')
+                  shared.append(tuple(z.read(n) for n in ('normal.json','optimized.json','source-sha256.txt')))
+              for n,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r44')/n).read_bytes())==h,'R44 source '+n)
+          need(shared[0]==shared[1],'R44 shared result')
+          print('R44 raw ZIPs, 10/10 members, CRC, sources and 3 identical members PASS')
+          PY
+      - name: Verify actual R45 sandbox and independently certified transcript
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15976723154 15976723645; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r45')
+          cases=[('sandbox-ci-47624113814-job-146001570532.json','sandbox','R45_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47624355287-job-146002338156.json','independent','R45_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R45 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R45 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==9 and set(z.namelist())==set(a['members']),'R45 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R45 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='008a7922b43aa2ce0b5bb0976a809af146ef819121b0c0be311b0ed778618e3a','R45 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R45 reconciliation')
+                  names=('transcript.jsonl','restart-observations.json')
+                  for n in names:need(z.read('normal-replay/'+n)==z.read('optimized-replay/'+n),'R45 paired replay')
+                  t=z.read('normal-replay/transcript.jsonl')
+                  need(len(t.splitlines())==9 and sha(t.splitlines()[-1])=='c76adb176196fccd73076c13c78c47e24e322a0033a8394143bd4cad1ccd4673','R45 retained terminal tip')
+                  shared.append({n:z.read(n) for n in z.namelist() if n not in ('identity.txt','reconciliation.json')})
+                  if kind=='independent':
+                      d=root/'r47-input'/'r45';d.mkdir()
+                      for n in names:(d/n).write_bytes(z.read('normal-replay/'+n))
+              for n,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r45')/n).read_bytes())==h,'R45 source '+n)
+          need(shared[0]==shared[1] and len(shared[0])==7,'R45 shared result')
+          print('R45 raw ZIPs, 18/18 members, CRC, sources and 7 identical members PASS')
+          PY
+      - name: Verify actual R46 sandbox and independently certified output
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15977107425 15977437425; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          root=Path(sys.argv[1]);base=Path('research/minimal_core/evidence/r46')
+          cases=[('sandbox-ci-47625323508-job-146005380220.json','sandbox','R46_SANDBOX_MATCH_SCOPED_ONLY'),
+                 ('independent-ci-47625579687-job-146006198007.json','independent','R46_INDEPENDENT_MATCH_SCOPED_ONLY')]
+          shared=[]
+          for name,kind,status in cases:
+              ev=json.loads((base/name).read_bytes())
+              need(ev['status']==status and ev[kind]['conclusion']=='success','R46 status')
+              a=ev[kind]['artifact'];p=root/(str(a['id'])+'.zip')
+              need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'R46 ZIP')
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and len(z.namelist())==13 and set(z.namelist())==set(a['members']),'R46 CRC/inventory')
+                  for n,h in a['members'].items():need(sha(z.read(n))==h,'R46 member '+n)
+                  raw=z.read('normal.json')
+                  need(raw==z.read('optimized.json') and sha(raw)=='483ba5b0b44cd42065d1a73ed1aefe285113263c3b42971d16a132c3123c25e6','R46 result')
+                  rec=json.loads(z.read('reconciliation.json'))
+                  need(rec['status']==status and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'R46 reconciliation')
+                  names=('transcript.jsonl','crash-observations.json','death-observations.json','append-cuts.json')
+                  for n in names:
+                      b=z.read('normal-replay/'+n)
+                      need(b==z.read('optimized-replay/'+n) and sha(b)==rec['result']['output_member_sha256'][n],'R46 paired replay')
+                  t=z.read('normal-replay/transcript.jsonl')
+                  need(len(t.splitlines())==14 and sha(t.splitlines()[-1])=='52a563eb45ef3a1497f7096902b098188b246791a211c1f8276dcf00a5942c4c','R46 tip')
+                  shared.append({n:z.read(n) for n in z.namelist() if n not in ('identity.txt','reconciliation.json')})
+                  if kind=='independent':
+                      d=root/'r47-input'/'r46';d.mkdir()
+                      for n in names:(d/n).write_bytes(z.read('normal-replay/'+n))
+              for n,h in ev['source_sha256'].items():
+                  need(sha((Path('research/minimal_core/r46')/n).read_bytes())==h,'R46 source '+n)
+          need(shared[0]==shared[1] and len(shared[0])==11,'R46 shared result')
+          print('R46 raw ZIPs, 26/26 members, CRC, sources and 11 identical members PASS')
+          PY
+      - name: Verify initial R47 raw ZIP and exact reconstruction evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15977878122/zip" -o "$RUNNER_TEMP/r47-first.zip"
+          python3 - "$RUNNER_TEMP/r47-first.zip" "$RUNNER_TEMP/r47-first" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          p,dest=map(Path,sys.argv[1:])
+          ev=json.loads(Path('research/minimal_core/evidence/r47/sandbox-ci-47626832047-job-146010117392.json').read_bytes())
+          need(ev['status']=='R47_SANDBOX_MATCH_SCOPED_ONLY' and ev['sandbox']['conclusion']=='success','initial status')
+          a=ev['sandbox']['artifact']
+          need(p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256'],'initial ZIP')
+          dest.mkdir()
+          with zipfile.ZipFile(p) as z:
+              need(z.testzip() is None and len(z.namelist())==13 and set(z.namelist())==set(a['members']),'initial CRC/inventory')
+              for name,h in a['members'].items():
+                  raw=z.read(name)
+                  need(sha(raw)==h and not Path(name).is_absolute() and '..' not in Path(name).parts,'initial member '+name)
+                  f=dest/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(raw)
+          ident=dict(x.split('=',1) for x in (dest/'identity.txt').read_text().splitlines())
+          need(ident==dict(head=ev['source_head'],tree=ev['source_tree'],parent=ev['parent_head'],run=str(ev['sandbox']['run']),attempt=str(ev['sandbox']['attempt']),runner=ev['sandbox']['runner']),'initial identity')
+          raw=(dest/'normal.json').read_bytes()
+          need(raw==(dest/'optimized.json').read_bytes(),'initial result')
+          rec=json.loads((dest/'reconciliation.json').read_bytes())
+          need(rec['status']=='R47_SANDBOX_MATCH_SCOPED_ONLY' and rec['result']==json.loads(raw) and rec['result_sha256']==sha(raw),'initial reconciliation')
+          for n,h in rec['result']['output_member_sha256'].items():
+              t=(dest/'normal-replay'/n).read_bytes()
+              need(t==(dest/'optimized-replay'/n).read_bytes() and sha(t)==h,'replay member '+n)
+          need(rec['result']['source_bytes']==49763 and rec['result']['image_bytes']==17598 and rec['result']['reservation_only']==[8] and rec['result']['live_boot_replay_omitted'] is False,'initial scope')
+          for name,h in ev['source_sha256'].items():
+              need(sha((Path('research/minimal_core/r47')/name).read_bytes())==h,'source SHA-256 '+name)
+          print('Initial R47 raw ZIP, CRC, identity, reconciliation, 13 members, 4 paired replay files and 2 source pins PASS')
+          PY
+      - name: Offline exact historical image and selective reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r47-evidence"
+          input="$RUNNER_TEMP/r47-input"
+          src="$GITHUB_WORKSPACE/research/minimal_core/r47/test_historical_image.py"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" "$src" "$GITHUB_WORKSPACE" "$input/r21" "$input/r23" "$input/r42" "$input/r45" "$input/r46" "$out/$mode-replay" > "$out/$mode.json"
+          done
+          cmp "$out/normal.json" "$out/optimized.json"
+          diff -r "$out/normal-replay" "$out/optimized-replay"
+          cmp "$out/normal.json" "$RUNNER_TEMP/r47-first/normal.json"
+          cmp "$out/optimized.json" "$RUNNER_TEMP/r47-first/optimized.json"
+          cmp "$out/source-sha256.txt" "$RUNNER_TEMP/r47-first/source-sha256.txt"
+          diff -r "$out/normal-replay" "$RUNNER_TEMP/r47-first/normal-replay"
+          diff -r "$out/optimized-replay" "$RUNNER_TEMP/r47-first/optimized-replay"
+          python3 - "$out" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          out=Path(sys.argv[1]);raw=(out/'normal.json').read_bytes();x=json.loads(raw)
+          need(x['status']=='R47_SCOPED_HISTORICAL_IMAGE_PASS','result status')
+          need(tuple(x[k] for k in ('histories','journal_rows','roots','causal_nodes','original_documents','anchor_rows','actual_new_worker_incarnation','live_restart_allowed','live_restart_held'))==(7,92,25,99,6,14,10,0,25),'result counts')
+          need(x['checks']==["R46_exact_replay_and_four_outputs","six_original_documents_exact","complete_image_smaller_than_source_bytes","fixed_roster_eight_observations","reservation_only_not_observation","all_eight_selective_views_exact","same_policy_distinct_lineage","early_view_excludes_unrelated_suffix","unrelated_missing_anchor_preserves_early_view","source_identity_and_death_bindings_retained","new_worker_pure_history_matches_live","original_history_exact_prefix","all_25_revocations_preserved_on_live_restart","source_documents_unchanged"] and x['rejections']==["reservation_8_not_observed","unknown_incarnation","missing_manifest_pin","wrong_manifest_pin","wrong_profile","required_anchor_missing","incomplete_global_audit","content_address_cross_root","tampered_anchor_content","tampered_manifest","authority_promotion","unknown_source","historical_view_not_live_evidence"],'exact ordered cases')
+          need(x['observed_incarnations']==[1,2,3,4,5,6,7,9] and x['reservation_only']==[8],'observations')
+          need(x['selective_prefix_rows']==[2,3,5,7,9,10,12,14] and x['selective_policy_rows']==[1,1,2,3,4,4,5,5] and x['selective_term_rows']==[3,4,5,6,7,8,9,11],'selective rows')
+          need(x['source_bytes']==49763 and 0<x['image_bytes']<x['source_bytes'] and x['full_audit_root_decodes']==16 and x['codec_roots']==16,'compression and complete root audit')
+          need(all(x[k] is True for k in ('prior_r46_exact','original_bytes_preserved','existing_codec_reused','historical_derivation_not_observation','prior_obstructions_preserved','retained_manifest_pin_required')),'preservation')
+          need(all(x[k] is False for k in ('live_boot_replay_omitted','source_retirement','production_authority','execution_permission','all_input_refinement','formal_python_refinement','lean_executed')),'scope escalation')
+          for mode in ('normal','optimized'):
+              d=out/(mode+'-replay')
+              names={'image.json','restore-report.json','continuation.jsonl','continuation-observation.json'}
+              need({p.name for p in d.iterdir()}==names==set(x['output_member_sha256']),'replay inventory')
+              for n,h in x['output_member_sha256'].items():need(hashlib.sha256((d/n).read_bytes()).hexdigest()==h,'replay hash '+n)
+              image=json.loads((d/'image.json').read_bytes());m=image['manifest']
+              canonical=json.dumps(m,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+              need(hashlib.sha256(canonical).hexdigest()==x['manifest_sha256'] and (d/'image.json').stat().st_size==x['image_bytes'],'image manifest')
+              need(m['authority_granted'] is False and m['execution_permission'] is False and len(m['views'])==8 and m['reservation_only']==[8],'manifest scope')
+              report=json.loads((d/'restore-report.json').read_bytes())
+              need(report['manifest_sha256']==x['manifest_sha256'] and report['image_bytes']==x['image_bytes'] and [v['prefix_rows'] for v in report['views']]==x['selective_prefix_rows'],'restore report')
+              t=(d/'continuation.jsonl').read_bytes();rows=t.splitlines()
+              need(len(rows)==15 and hashlib.sha256(rows[13]).hexdigest()=='52a563eb45ef3a1497f7096902b098188b246791a211c1f8276dcf00a5942c4c','R46 exact prefix')
+              need(json.loads(rows[-1])['data']=={'incarnation':10},'new boot')
+              obs=json.loads((d/'continuation-observation.json').read_bytes())
+              need(obs['incarnations']==10 and obs['transcript_tip']==hashlib.sha256(rows[-1]).hexdigest() and len(obs['term_records'])==12 and len(obs['policy_history'])==5,'live restart observation')
+          rec=dict(status='R47_INDEPENDENT_MATCH_SCOPED_ONLY',source_head='9cf8169a2186cc24c4fe8cc9f473de8bfb828c98',source_tree='3b89410092c9fec1a3efd7d7624f19e9b7ab62a1',first_artifact=15977878122,first_members=13,first_crc_and_pins=True,runner_name_distinct=True,physical_runner_independence='NO_DATA',normal_optimized_first_byte_equal=True,replay_first_byte_equal=True,result_sha256=hashlib.sha256(raw).hexdigest(),normal_optimized_byte_equal=True,replay_byte_equal=True,inputs_member_pins=185,source_pins=83,result=x)
+          (out/'reconciliation.json').write_text(json.dumps(rec,sort_keys=True,separators=(',',':'))+'\n')
+          print(json.dumps(rec,sort_keys=True))
+          PY
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r47-independent-historical-image-evidence
+          path: ${{ runner.temp }}/r47-evidence/
+          if-no-files-found: error
