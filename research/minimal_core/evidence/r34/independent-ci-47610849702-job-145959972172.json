@@ -1,0 +1,83 @@
+{
+  "status": "R34_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "7d94b50d84edf24b3253564bade65697e6d334c8",
+  "source_tree": "aa37e8b6c11c62af2b12532fc4040a074895421a",
+  "submission_head": "6ed3c862e129980d72447b84d5604b4903e23c37",
+  "submission_tree": "db5784ee841ddb48ae1b872471d454b3b6a656b8",
+  "workflow_blob": "661b26395b83565d2de39da9441ac8d705b39368",
+  "sandbox_evidence_blob": "299639db9a265a9667c9e4ea98a1ce4e1aa9dc4d",
+  "source_blobs": {
+    "terminal_read.py": "a98d3a45974c503e73422b000c701b77ae1f207c",
+    "test_terminal_read.py": "2afcdbe02a75c46a955221153f827c413688a2cb",
+    "README.md": "e3a9d9735a7a4d5147cdc047e7bdb1f36d75fba9"
+  },
+  "source_sha256": {
+    "terminal_read.py": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25",
+    "test_terminal_read.py": "e1d9c4c37e1dbbaa58b722bfc9f7981ad856bf6377704f2854c59400825d0b99"
+  },
+  "independent": {
+    "run": 47610849702,
+    "job": 145959972172,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446032",
+    "prior_runner": "GitHub Actions 1000446031",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 343,
+    "artifact": {
+      "id": 15971566072,
+      "size": 3175,
+      "sha256": "2ac59a33789dbe05cad6e040d171a8d36ee76be025a5b1a287cda36c37b138f4",
+      "crc": "PASS",
+      "members": {
+        "normal.json": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+        "reconciliation.json": "232fa1876249f25b4b25869ac46a68aabe1a427c6bfbb2add7cdeaf77607a780",
+        "optimized.json": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+        "identity.txt": "208ab1935f7a36ea0b3bb685e0be7123e21244656fa5f79d7dd434a806bb476f",
+        "source-sha256.txt": "f1c6121cab128b1015507c068ad86f227fa957229c3c6dfb78a1d33514512772"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "initial_run": 47610658929,
+    "initial_artifact": 15971285779,
+    "initial_artifact_sha256": "7102bd88558c07ade437b89444542b57723074efc981c710809f178dce23961b",
+    "initial_artifact_members": 5,
+    "input_member_pins": 37,
+    "fixed_source_blobs": 16
+  },
+  "result": {
+    "result_sha256": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+    "normal_optimized_first_byte_equal": true,
+    "shared_members_exact": 3,
+    "histories": 7,
+    "journal_rows": 92,
+    "durable_rows": 48,
+    "roots": 25,
+    "durable_roots": 16,
+    "historical_roots": 9,
+    "causal_nodes": 99,
+    "prior_revocation_pairs": 2475,
+    "prior_r33_checks": 5,
+    "prior_r33_rejections": 19,
+    "checks": 8,
+    "rejections": 14,
+    "external_point_rollback_counterexample": true
+  },
+  "limits": {
+    "external_monotonicity_certified": false,
+    "atomic_external_delivery": false,
+    "r33_r1_original_recovered": false,
+    "r33_r2_reexecuted": false,
+    "r33_r2_integrated": false,
+    "r32_native_semantic_bridge": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "lean_executed": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful independent CI with 343 decoded log lines. Downloaded ZIP and checked actual SHA-256, CRC, five members, exact identity and reconciliation in container. Three shared members normal.json, optimized.json, source-sha256.txt byte-equal to initial Sandbox artifact. External rollback obstruction independently reproduced, not solved. This is finite fixture certification of the new R22-to-R33 R3 read-only bridge only."
+}
