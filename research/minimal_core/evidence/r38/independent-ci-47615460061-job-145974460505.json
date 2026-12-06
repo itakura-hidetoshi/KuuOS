@@ -1,0 +1,220 @@
+{
+  "status": "R38_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "f9cf51787a77f3d74badd83a7778ae23b7646db3",
+  "source_tree": "e1701e1c6b46d860d5ae27e260d752d0950feb28",
+  "submission_head": "4ab0e1e8a5545598038c65aaf4a734145151b28d",
+  "submission_tree": "5e9858c89c64a31a8eee95aea67fe362442dac21",
+  "workflow_blob": "4d5d7668049c057fa5eb81438e2db7f7417c9319",
+  "sandbox_evidence_blob": "6000c6694ca40214672fd96dc68548b86170cb68",
+  "source_blobs": {
+    "shared_read.py": "15a0748bf2625b2668a4675cadfe61bff7971632",
+    "test_shared_read.py": "973a578233b6be6324b93b4050f20d4496560bd5",
+    "README.md": "88a7f5452aad59e831adbea805132f19d2f8ad59"
+  },
+  "source_sha256": {
+    "shared_read.py": "84d87e41babce00c82c8ee98146ff8b709da84bb3c01845657ed5776a8f84e80",
+    "test_shared_read.py": "78fe974e3b44b12fb8a312037e11622a54001d168e3a56db4a871655bace3d09"
+  },
+  "independent": {
+    "run": 47615460061,
+    "job": 145974460505,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446064",
+    "prior_runner": "GitHub Actions 1000446063",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 467,
+    "artifact": {
+      "id": 15973097250,
+      "size": 3647,
+      "sha256": "cca3fc7304ff4322b47f724c28981542307aee0fdbbf4196cd1c2496941e9171",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "fa4525c87b01c8c96ab84c84f9180e0ef965c7f79f4d13a34f21443d59883aaf",
+        "normal.json": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+        "optimized.json": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+        "reconciliation.json": "f1f80d08efa7cc79121e5a4ea9ea1f231fae07c02c1d42b5d8b7afc28463c047",
+        "source-sha256.txt": "03cacf04ab178341e8a9ac17b866ce43bf257af261686ff7e2eb5b34838d8058"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r37_evidence_blob": "77e509491487e37f586ddd394399400ec26ba48d",
+    "initial_run": 47615240498,
+    "initial_artifact": 15973225938,
+    "initial_artifact_sha256": "59690c88f6832b9e1e41442a068c01cec6026f85889d60950d938f011b091888",
+    "initial_artifact_members": 5,
+    "input_member_pins": 57,
+    "fixed_source_blobs": 36
+  },
+  "result": {
+    "result_sha256": "82be794ead890898341b438025cc3bb0b8cc8157c6b828475bba66d83138fb00",
+    "normal_optimized_first_byte_equal": true,
+    "shared_members_exact": 3,
+    "prior_r37_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "checks": 16,
+    "rejections": 15,
+    "observations": [
+      {
+        "stage": "genesis",
+        "roots": 25,
+        "allowed": 25,
+        "held": 0,
+        "legacy_bytes": 13896,
+        "shared_bytes": 6024,
+        "legacy_scope": {
+          "pin": 50,
+          "projection": 50
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "revoked",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "context_narrowed",
+        "roots": 25,
+        "allowed": 15,
+        "held": 10,
+        "legacy_bytes": 8304,
+        "shared_bytes": 3662,
+        "legacy_scope": {
+          "pin": 40,
+          "projection": 40
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "context_restored",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "member_rotated",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "coordinator_transferred",
+        "roots": 25,
+        "allowed": 17,
+        "held": 8,
+        "legacy_bytes": 9410,
+        "shared_bytes": 4122,
+        "legacy_scope": {
+          "pin": 42,
+          "projection": 42
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "second_revocation",
+        "roots": 25,
+        "allowed": 3,
+        "held": 22,
+        "legacy_bytes": 1674,
+        "shared_bytes": 908,
+        "legacy_scope": {
+          "pin": 28,
+          "projection": 28
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      },
+      {
+        "stage": "reobservation",
+        "roots": 25,
+        "allowed": 3,
+        "held": 22,
+        "legacy_bytes": 1674,
+        "shared_bytes": 908,
+        "legacy_scope": {
+          "pin": 28,
+          "projection": 28
+        },
+        "shared_scope": {
+          "pin": 2,
+          "projection": 2
+        }
+      }
+    ],
+    "aggregate": {
+      "legacy_bytes": 63188,
+      "shared_bytes": 27990,
+      "legacy_group_pins": 314,
+      "shared_group_pins": 16,
+      "legacy_projection_checks": 314,
+      "shared_projection_checks": 16
+    },
+    "prior_routes_preserved": true,
+    "no_new_authority_layer": true,
+    "total_trust_reset_counterexample": true
+  },
+  "limits": {
+    "formal_python_refinement": false,
+    "global_atomic_delivery": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "old_routes_graved": false,
+    "lean_executed": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed successful independent job and decoded 467 log lines. Downloaded independent artifact and verified its raw SHA-256, CRC, all five member digests, identity, reconciliation status and byte-for-byte match to initial normal.json, optimized.json and source-sha256.txt in container. Finite shadow comparison only. Retained fence and exclusive raw endpoints remain assumptions; total trust reset counterexample remains. No claim of all-input equivalence, production authority or actual retirement."
+}
