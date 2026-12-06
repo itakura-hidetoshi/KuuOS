@@ -1,0 +1,33 @@
+{
+  "stage": "LOCAL_SCOPED_PASS",
+  "base": "362bc0e0ec7534cc4d362719b34bb843a1de85ef",
+  "artifact": {
+    "id": 15957991959,
+    "run": 47580801634,
+    "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "evidence_blob": "603453a8fd2e7c673a9815a95665d4c85b7499a9"
+  },
+  "source_sha256": {
+    "bound_archive.py": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d",
+    "test_bound_archive.py": "5480ca513957b5827b96db0ad123172210426a7e7125e90bbd4043915ad377c2"
+  },
+  "result_sha256": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+  "normal_optimized_equal": true,
+  "roots": 25,
+  "nodes": 99,
+  "pairs": 2475,
+  "held": 1155,
+  "unaffected": 1320,
+  "checks": 5,
+  "rejections": 19,
+  "local_r33_r2_inventory": {
+    "anchored_lifecycle_r2.py": "4160534c696737788d76fc4a920080db591a71f221d44a2ea1a76ef9b2aa4ab2",
+    "test_anchored_lifecycle_r2.py": "f7322e24cc6edfc1abb6f1a019ec54ea942f72e20936dc96471dcc393d8c47df",
+    "r33_r2_result.json": "0fcd0e3319c8809fc6a1fdad0163b760a847ee42d30c117a9fe53b005c76a879",
+    "scope_limits.json": "17969b17dd5838800c524e83f9294053da4c30de5d0eb40740a8344b61cc5b99"
+  },
+  "prior_local_inventory_scope": "digest observations only; not uploaded R2 source or R2 certification",
+  "production_authority": false,
+  "lean_executed": false,
+  "independent_ci": false
+}

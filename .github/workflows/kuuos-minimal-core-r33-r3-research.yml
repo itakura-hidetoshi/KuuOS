@@ -1,0 +1,80 @@
+name: KuuOS Minimal Core R33 R3 bound archive sandbox
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - 'research/minimal_core/r33_r3/**'
+      - '.github/workflows/kuuos-minimal-core-r33-r3-research.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bound-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Exact head, prior evidence and append-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '362bc0e0ec7534cc4d362719b34bb843a1de85ef'
+          test "$(git rev-parse HEAD^^{tree})" = '3fbf5aa37c61662d966295e450ffc0a37e58e111'
+          test "$(git hash-object research/minimal_core/r23/memory_image.py)" = '558ea0c5707d87ec90b36b8e6944f6f909f1cfce'
+          test "$(git hash-object research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json)" = '603453a8fd2e7c673a9815a95665d4c85b7499a9'
+          test "$(git hash-object research/minimal_core/r33_r3/bound_archive.py)" = 'd7d6f9d57e137c7df95295cef59a5a909a850bc2'
+          test "$(git hash-object research/minimal_core/r33_r3/test_bound_archive.py)" = 'c99a8725ddcb7f749cfbce530dda041a572d6dcd'
+          python3 - <<'PY'
+          import subprocess
+          rows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          expected={'research/minimal_core/r33_r3/bound_archive.py','research/minimal_core/r33_r3/test_bound_archive.py','research/minimal_core/r33_r3/README.md','research/minimal_core/r33_r3/local-evidence.json','.github/workflows/kuuos-minimal-core-r33-r3-research.yml'}
+          assert len(rows)==len(expected)
+          for row in rows:
+              status,path=row.split('\t',1)
+              assert status=='A' and path in expected,row
+          assert {row.split('\t',1)[1] for row in rows}==expected
+          PY
+          mkdir -p "$RUNNER_TEMP/r33-r3-evidence"
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\nrunner=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_NAME" | tee "$RUNNER_TEMP/r33-r3-evidence/identity.txt"
+          sha256sum research/minimal_core/r33_r3/*.py | tee "$RUNNER_TEMP/r33-r3-evidence/source-sha256.txt"
+      - name: Retrieve exact R23 independent artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47580801634
+          name: minimal-core-r23-independent-evidence
+          path: ${{ runner.temp }}/r23-artifact
+      - name: Offline regular and optimized scoped archive regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r33-r3-evidence"
+          source="$GITHUB_WORKSPACE/research/minimal_core/r33_r3/test_bound_archive.py"
+          codec="$GITHUB_WORKSPACE/research/minimal_core/r23"
+          prior="$GITHUB_WORKSPACE/research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" "$source" "$RUNNER_TEMP/r23-artifact" "$codec" "$prior" > "$out/$mode.json"
+          done
+          cmp "$out/normal.json" "$out/optimized.json"
+          printf '%s  %s\n' '3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a' "$out/normal.json" | sha256sum -c -
+          python3 - "$out/normal.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          assert (x['roots'],x['causal_nodes'],x['revocation_pairs'],x['blocked'],x['allowed'])==(25,99,2475,1155,1320)
+          assert len(x['checks'])==5 and len(x['rejections'])==19 and x['status']=='LOCAL_SCOPED_PASS'
+          assert x['production_authority'] is False and x['actual_revocation'] is False and x['lean_executed'] is False
+          print(json.dumps({k:v for k,v in x.items() if k!='bindings'},sort_keys=True))
+          PY
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r33-r3-scoped-evidence
+          path: ${{ runner.temp }}/r33-r3-evidence/
+          if-no-files-found: error
