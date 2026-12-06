@@ -1,0 +1,71 @@
+{
+  "status": "R48_R1_RUNTIME_FAIL_MISSING_ACTIVATE_TIP",
+  "source_head": "3e281bfc3144ba5c5e776b509a7f841cb2c0804e",
+  "source_tree": "4bee15a41d6935c069aafef9f0d848ed0b2d76c6",
+  "parent_head": "079096548c8e8a760ebe52e45c1a74284de3461b",
+  "parent_tree": "2eb8e555beb06c20426b1faa2b21c5caf7cc3f87",
+  "workflow_blob": "da8e2cf0d8ef1d7bdaf99ddded821c90f1a38e88",
+  "source_blobs": {
+    "compact_boot.py": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+    "test_compact_boot.py": "0048926c67356274c58f68760294e78101798daa",
+    "README.md": "de6633795f479826e1c21b395138337ae7185408"
+  },
+  "source_sha256": {
+    "compact_boot.py": "7532ba22276a3e2a9112674e1e43c5b665d437c33ee4a9c56aa6088f2965d0c7",
+    "test_compact_boot.py": "dbdc94de5698e988dd43b586a1507a10275c655144dd449dc72cffb78c2868be"
+  },
+  "sandbox": {
+    "run": 47628058331,
+    "job": 146013968523,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446131",
+    "conclusion": "failure",
+    "log_lines": 920,
+    "artifact": {
+      "id": 15978815701,
+      "size": 670,
+      "sha256": "d0cac4e986dcbe6a18f4259916ad7fb392f8481a2ef6a8cd9690392f8bb21d09",
+      "crc": "PASS",
+      "members": {
+        "normal.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity.txt": "e835d329047d5ba19401529c74156151d0e519038ba33a0c1024b27ea0be90fb",
+        "source-sha256.txt": "0bfcec80925768206645d2b1043e4cbffd95d123e55156f82226ddcd4abb5ef3"
+      }
+    }
+  },
+  "failure": {
+    "phase": "normal runtime negative overlap fixture",
+    "line": 88,
+    "error": "TypeError: activate() missing 1 required positional argument: 'expected_state'",
+    "cause": "R43 activate requires expected_tip between archive and auth; test call omitted TIP.",
+    "trace": [
+      "2026-12-06T08:29:09.8844017Z Traceback (most recent call last):",
+      "2026-12-06T08:29:09.8844959Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r48/test_compact_boot.py\", line 137, in <module>",
+      "2026-12-06T08:29:09.8847284Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/r48/test_compact_boot.py\", line 88, in run",
+      "2026-12-06T08:29:09.8848213Z     c,_=activate(repo,archive,auth,paths,p,c,term,state)",
+      "2026-12-06T08:29:09.8849500Z TypeError: activate() missing 1 required positional argument: 'expected_state'",
+      "2026-12-06T08:29:09.9091512Z ##[error]Process completed with exit code 1."
+    ],
+    "normal_json_bytes": 0,
+    "optimized_execution": "not reached",
+    "reconciliation": "not reached",
+    "prior_control_flow": "normal execution reached line 88 after five shadow comparisons; their result JSON was not persisted, so no R1 numerical result is certified."
+  },
+  "repair": {
+    "new_test_blob": "e4d324eb839361a4b2b36600348a1ea177dc68d9",
+    "changes": [
+      "new test location adds r48 import path",
+      "pass actual fixed TIP to R43 activate in negative overlap fixture"
+    ],
+    "implementation_changed": false,
+    "checks_removed": false
+  },
+  "limits": {
+    "sandbox_certified": false,
+    "independent_ci": false,
+    "formal_python_refinement": false,
+    "production_authority": false,
+    "lean_executed": false
+  },
+  "observation": "GitHub MCP failure and full 920-line log observed. Downloaded actual ZIP and container verified size, SHA-256, CRC, three members, exact identity, source digest list and empty normal.json. No success promoted from execution order. Preserve R1 source and failure, add R2 exact two-line test adaptation and full runtime reexecution."
+}
