@@ -1,0 +1,84 @@
+{
+  "status": "R37_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "7130e7c76eb1e21ba7dc0ce51ea209dd4dd9c51b",
+  "source_tree": "54cf3c57dd0fd64bb16ce043a6e9125a2e8c9a9d",
+  "parent_head": "5b15a3739b6dd3a1ec6a7b9cb402ad5ad8a53d5c",
+  "parent_tree": "b8a803eb9ab8bb9f58803b46f4b371b40846c3b3",
+  "workflow_blob": "9d653aff58d3ad5f29d987dc8244e3b8fc144dda",
+  "source_blobs": {
+    "coordinator_transfer.py": "a0eabf3d2d567d083b966a2c26db32f4af99f806",
+    "test_coordinator_transfer.py": "bc37ae0833f674b19a4dd51e667c7eab919f0ccb",
+    "README.md": "84d6e53dddf21a3c055fb8ab5c000abdaf5e75d9"
+  },
+  "source_sha256": {
+    "coordinator_transfer.py": "82a0733aa1057cd4e1689b4da075ce9ba34865e141350c46c75583196acf3c2b",
+    "test_coordinator_transfer.py": "f63539dae5b18936ec7959099a79008b3f4513fb66fc2dd7c89629114e619666"
+  },
+  "sandbox": {
+    "run": 47614286348,
+    "job": 145970761791,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446046",
+    "conclusion": "success",
+    "log_lines": 395,
+    "artifact": {
+      "id": 15972113800,
+      "size": 4089,
+      "sha256": "47b12f006371df0b44c5ef71bedffc00d5195b46f3c549495628bd13cf5f7e49",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "f69da544824edd79be75d7c0b77cd35b14e6962c36d453e931a46fbd8d50f3f8",
+        "normal.json": "5c39ae01f69873be2307182eeb0d74871cc5dd80b09d7d81300254b84b9830cd",
+        "optimized.json": "5c39ae01f69873be2307182eeb0d74871cc5dd80b09d7d81300254b84b9830cd",
+        "reconciliation.json": "472c031b8500c8d754c7cf1f3a61bd3656258bceeb63a3331a8f0a664776e257",
+        "source-sha256.txt": "c13c3c4a2918d90ea3734875ebd367ab3cacc65dd19b4dcb53ab58c3578a8ccb"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r36_evidence_blob": "30a923f90c3049b954ddf98f5e24e48474a41fe7",
+    "input_member_pins": 52,
+    "fixed_source_blobs": 31
+  },
+  "result": {
+    "result_sha256": "5c39ae01f69873be2307182eeb0d74871cc5dd80b09d7d81300254b84b9830cd",
+    "normal_optimized_byte_equal": true,
+    "prior_r36_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "coordinator_transfers": 3,
+    "witness_rotations": 3,
+    "transfer_records": 4,
+    "initial_global_allowed": 17,
+    "initial_global_held": 8,
+    "final_allowed": 3,
+    "final_held": 22,
+    "final_configuration_tip": "1050100ea8ab278bf370fe85af32b10e784c87535678c161c1b674595b4c269b",
+    "final_membership_tip": "917797e616b4077cec4b5fcb4ebc8d420a6fdfecf998d0d7dce6a3af1fa9e7ad",
+    "final_coordinator_tip": "32a9dbb862e8bf16c6041f0cd4771439c42047184eff747fcc8b47abf1c12772",
+    "checks": 20,
+    "rejections": 32,
+    "total_trust_reset_counterexample": true,
+    "retained_fence_required": true,
+    "exclusive_raw_endpoints_assumed": true
+  },
+  "limits": {
+    "distributed_fencing": false,
+    "durable_fence_authority": false,
+    "physical_host_independence": "NO_DATA",
+    "production_authority": false,
+    "actual_revocation": false,
+    "atomic_external_delivery": false,
+    "lean_executed": false,
+    "independent_ci": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful GitHub MCP job and 395 decoded log lines. Downloaded the actual ZIP and verified raw SHA-256, CRC, all five member digests, identity, normal/optimized byte equality and reconciliation status in container. Finite controlled logical coordinator transfer only; retained fence, trusted fixture and exclusive raw endpoints remain assumptions. Total trust reset counterexample reproduced, not solved."
+}
