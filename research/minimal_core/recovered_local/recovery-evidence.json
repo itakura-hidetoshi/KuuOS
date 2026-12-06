@@ -1,0 +1,88 @@
+{
+  "status": "RECOVERED_LOCAL_HISTORY_AND_R32_REPLAY_ONLY",
+  "parent_head": "7fb5ce744fc5e5a5dd89884074f36d4485965247",
+  "parent_tree": "f745cfe0686c674af7227433f4afd15653cf5da3",
+  "files": {
+    "r27_local/contextual_transport.py": {
+      "blob": "b83e7c709f432da1a4e7f77b0efb4b90dcd89bfd",
+      "sha256": "85f721c3eded344693a97acc8ef4d6841d3cbc96b8567254d317ac68b072b870",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r28_local/c60_memory_descent.py": {
+      "blob": "d5a0c71ba68c612b9f98db1b2e9691c4af2215a8",
+      "sha256": "fd8b0a13d8143731a74fbc2e32198a21190f2838eead403ac822d8d44edf254d",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r29_local/k5_memory_composition_r3.py": {
+      "blob": "8cc47d52ec3402255c6fa86d9f7546c98c934798",
+      "sha256": "ffc98bc4cb4692804fe834cdc13b58082f0321067736cd82a31818c43fd33079",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r30_local/k5_memory_holonomy_r3.py": {
+      "blob": "4a7d76c5c56bbc0969cafe244b9b49c213dd6703",
+      "sha256": "46476ca81a5b0e80fbb3eeccf2c5ad737890c0085b756b804069087b5d417767",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r30_local/normal_r3/r30_result.json": {
+      "blob": "0e9bdc9a1c1ba0d6ef141b1e9a0c7b271c73d517",
+      "sha256": "8c358d7dbb19af67795df8dc3b586ba80d927298e29f32489b8b11fe1c5e6b48",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r30_local/normal_r3/obstruction_evidence.json": {
+      "blob": "303c3f72b11dee066a5b35d3556a54a14d8a7d68",
+      "sha256": "992616cde191b9c24f61305f7ba4ec352190136d7ff1054f0f28a3dc15faaf73",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r31_local/r31_self_organizing_memory.py": {
+      "blob": "402f156e055efb4089c922df8112a07cb49c31fc",
+      "sha256": "a5c94f43fcba78cf5756f1a1c0bde1c45165c04a8e98aa13e5ddb072a73c3f05",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r31_local/r31_readout_view_r2.py": {
+      "blob": "6c8f96e4c01df7e945a61efd8add990124d8e73c",
+      "sha256": "e89cd2555618b6b3ceed0b6167f08cf39724fdd69dc651e12e2c1a1dec8eec0a",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r31_local/normal_r2/r31_r2_result.json": {
+      "blob": "f6bfb289f492ee72a395daf03007cad70d415c19",
+      "sha256": "e391e6a1457e916b90d5ef9f7bd44944d4ebb556c9ca3f0f7b3dc3b046ef094f",
+      "pinned_in_recovered_later_sources": true
+    },
+    "r32_local/r32_shared_anchor_r2.py": {
+      "blob": "68086a8925e8e612b9e84b8e7b711002bf102995",
+      "sha256": "056fe3e5906b9a5483f7054e251d2638ad668ecb3ed40e21e11d594eb55d890e",
+      "pinned_in_recovered_later_sources": false
+    }
+  },
+  "input_r23": {
+    "artifact": 15957991959,
+    "run": 47580801634,
+    "size": 39616,
+    "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "crc": "PASS",
+    "members": 12
+  },
+  "r33_r3_independent_evidence_blob": "169fd41636cca521094eb481af1c5f98d6c3d648",
+  "local_replay": {
+    "result_path": "r32_local/replay-20261206/r32_result.json",
+    "result_blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+    "result_sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+    "output_inventory_sha256": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+    "output_files": 21,
+    "normal_optimized_all_bytes_equal": true,
+    "prior_r32_result_original_recovered": false
+  },
+  "missing": [
+    "R24 and R25 originals",
+    "R26 closed_response.py and finite image",
+    "R27 response_quotient.py, checkpoint_relative.py, context_image.json",
+    "R28 result",
+    "R29 result and 920 segment records",
+    "R30 shared_atlas.json original and full prior run outputs",
+    "R31 complete original run and inputs",
+    "R33 R1 generation bridge, transition fragment, normal artifacts including successor directory",
+    "R33 audit boundary_audit.json and read_race_audit.json"
+  ],
+  "scope": "Recovered bytes are appended with their original relative paths. They are not retroactively certified Git ancestors. Only the R32 replay is executed against its exact pinned input set; other experiments not fully rerun. R32 comparison words and genuine R23 nodes remain distinct domains. No native F55 semantic bridge, R2/R3 durable integration, production authority, actual revocation, or new Lean proof.",
+  "decision": "Separate recovered_local subtree preserves original relative paths without altering any existing source; R32 original source pin derived from recovered bytes, not a recovered prior certified digest."
+}

@@ -1,0 +1,117 @@
+name: KuuOS Minimal Core recovered R32 exact replay
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - '.github/workflows/kuuos-minimal-core-r32-recovered-replay.yml'
+      - 'research/minimal_core/recovered_local/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovered-r32:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Verify exact recovery and append-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '7fb5ce744fc5e5a5dd89884074f36d4485965247'
+          test "$(git rev-parse HEAD^^{tree})" = 'f745cfe0686c674af7227433f4afd15653cf5da3'
+          test "$(git hash-object research/minimal_core/recovered_local/recovery-evidence.json)" = '709fa68ec40a5f239dc8bd9e617956b8bc7af09a'
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib,subprocess
+          def need(ok,reason):
+              if not ok: raise RuntimeError(reason)
+          root=Path('research/minimal_core/recovered_local')
+          m=json.loads((root/'recovery-evidence.json').read_bytes())
+          expected={str(root/k) for k in m['files']}
+          expected.update({str(root/m['local_replay']['result_path']),str(root/'recovery-evidence.json'),'.github/workflows/kuuos-minimal-core-r32-recovered-replay.yml'})
+          changes=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          need(len(changes)==13 and set(changes)=={'A\t'+x for x in expected},'scope')
+          for name,v in m['files'].items():
+              p=root/name
+              need(hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'],'file digest '+name)
+              need(subprocess.check_output(['git','hash-object',str(p)],text=True).strip()==v['blob'],'file blob '+name)
+          result=root/m['local_replay']['result_path']
+          need(hashlib.sha256(result.read_bytes()).hexdigest()==m['local_replay']['result_sha256'],'local result')
+          prior='research/minimal_core/evidence/r33_r3/independent-ci-47608438700-job-145952352864.json'
+          need(subprocess.check_output(['git','hash-object',prior],text=True).strip()==m['r33_r3_independent_evidence_blob'],'R33 independent pin')
+          print('10 recovered exact files, local result and previous independent evidence pinned; 13 additions only')
+          PY
+          mkdir -p "$RUNNER_TEMP/r32-replay" "$RUNNER_TEMP/r32-replay-evidence"
+          cp -R research/minimal_core/recovered_local/. "$RUNNER_TEMP/r32-replay/"
+          printf 'head=%s\ntree=%s\nparent=%s\nrun=%s\nattempt=%s\nrunner=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$(git rev-parse HEAD^)" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_NAME" | tee "$RUNNER_TEMP/r32-replay-evidence/identity.txt"
+      - name: Download fixed R23 artifact ZIP and verify bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/r32-replay/github-actions-artifact-15957991959.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15957991959/zip" -o "$f"
+          printf '%s  %s\n' 'ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05' "$f" | sha256sum -c -
+          python3 - "$f" <<'PY'
+          import hashlib,json,sys,zipfile
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          prior=json.load(open('research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json'))
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          need(p.stat().st_size==39616,'zip size')
+          with zipfile.ZipFile(p) as z:
+              pins=prior['artifact']['member_sha256']
+              need(z.testzip() is None and len(z.namelist())==12 and set(z.namelist())==set(pins),'zip inventory or CRC')
+              for n,v in pins.items():need(hashlib.sha256(z.read(n)).hexdigest()==v,'member '+n)
+          print('R23 raw ZIP, CRC and 12/12 member pins PASS')
+          PY
+      - name: Offline exact R32 replay under normal and optimized Python
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/r32-replay"
+          out="$RUNNER_TEMP/r32-replay-evidence"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" r32_local/r32_shared_anchor_r2.py "$mode" > "$out/$mode.log"
+            cmp "$mode/r32_result.json" r32_local/replay-20261206/r32_result.json
+          done
+          diff -qr normal optimized
+          python3 - "$out" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          out=Path(sys.argv[1])
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(raw):return hashlib.sha256(raw).hexdigest()
+          def seal(x):return (json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode()
+          for mode in ['normal','optimized']:
+              p=Path(mode)
+              members={x.relative_to(p).as_posix():sha(x.read_bytes()) for x in sorted(p.rglob('*')) if x.is_file()}
+              need(len(members)==21 and sha(seal(members))=='21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd','output inventory '+mode)
+              (out/(mode+'-members.json')).write_bytes(seal(members))
+              (out/(mode+'-result.json')).write_bytes((p/'r32_result.json').read_bytes())
+          raw=(out/'normal-result.json').read_bytes();x=json.loads(raw)
+          need(sha(raw)=='f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0','result')
+          need(x['status']=='LOCAL_R32_R2_SHARED_ANCHOR_PASS' and len(x['faults'])==16 and x['counts']['triple_coherence']==67797 and x['counts']['word_product_naturality']==77841 and x['counts']['revocation_pairs']==9801,'counts')
+          need(all(x[k] is False for k in ('original_deleted','authority_granted','canonical_memoryos_writeback','lean_executed','independent_ci','prior_full_r31_reexecution','prior_r29_920_records_available')),'scope escalation')
+          rec=dict(status='RECOVERED_R32_EXACT_REPLAY_MATCH_SCOPED_ONLY',normal_optimized_local_byte_equal=True,output_members=21,result_sha256=sha(raw),output_inventory_sha256='21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd',source_files=10,counts=x['counts'],faults=len(x['faults']),storage=x['storage'],full_r31_reexecution=False,native_f55_bridge=False,r33_durable_integration=False,production_authority=False,new_lean_proof=False)
+          (out/'reconciliation.json').write_bytes(seal(rec))
+          print(json.dumps(rec,sort_keys=True))
+          PY
+          cd "$GITHUB_WORKSPACE"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-r32-recovered-replay-evidence
+          path: ${{ runner.temp }}/r32-replay-evidence/
+          if-no-files-found: error
