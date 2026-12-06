@@ -1,0 +1,280 @@
+{
+  "status": "R39_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "9490326e375bf57c4579fbf7933e7ef4fa601014",
+  "source_tree": "ca8f8aa829add90d27c7cc63f252cac11a7d1cf9",
+  "parent_head": "f4dbce81bb4632741479f87e3fc7638a8aa7687c",
+  "parent_tree": "51f43a6c9857b4d677dcc20ba8511f87b11be9da",
+  "workflow_blob": "c70fb3ddc4fe400927aa1b246e0b3b1d56eeb73b",
+  "source_blobs": {
+    "stream_read.py": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee",
+    "test_stream_read.py": "26af16f1ad0ee60bd0c39fb2380ef69d4d547fcc",
+    "README.md": "177a1c713f3687aeedd11f936724db3c5f9e4a05"
+  },
+  "source_sha256": {
+    "stream_read.py": "d12e4a62916a78158c05edb56453fe9b0e4522bd891918cf6f00fd442d7663cf",
+    "test_stream_read.py": "82f72c835b4af38d0f4ce672873bee530367982b489ccf742f04d2401650940f"
+  },
+  "sandbox": {
+    "run": 47616274162,
+    "job": 145977001010,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446066",
+    "conclusion": "success",
+    "log_lines": 463,
+    "artifact": {
+      "id": 15973801522,
+      "size": 3878,
+      "sha256": "1424a095727d58ddb2c113b67b53bbb2d535091242dae9dbd8874e9504e17741",
+      "crc": "PASS",
+      "members": {
+        "normal.json": "2df0c145125e831f6bbca8789cc85ea07aa20b3076940e115705cd31bd679351",
+        "optimized.json": "2df0c145125e831f6bbca8789cc85ea07aa20b3076940e115705cd31bd679351",
+        "identity.txt": "5e53590387ff1095b0ae7b6f1140d3997b170a6efc33ac4dad1788a215885055",
+        "reconciliation.json": "1fd0decbe7c048963100b73a2248f258b74e8e9bdf4b5422c5d094afc620d0c7",
+        "source-sha256.txt": "77e015e24e83b3392e725435c5d142ba60763623b0a16b4fc9d2035013a84024"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r38_evidence_blob": "0cf5aad0b3bac73091e8d95ce767bb28d9e94002",
+    "input_member_pins": 62,
+    "fixed_source_blobs": 41
+  },
+  "result": {
+    "result_sha256": "2df0c145125e831f6bbca8789cc85ea07aa20b3076940e115705cd31bd679351",
+    "normal_optimized_byte_equal": true,
+    "prior_r38_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "checks": 18,
+    "rejections": 10,
+    "measured_states": 9,
+    "observations": [
+      {
+        "stage": "genesis",
+        "requested": 25,
+        "allowed": 25,
+        "refused": 0,
+        "old": {
+          "replays": 50,
+          "durable_transactions": 32
+        },
+        "new": {
+          "replays": 14,
+          "durable_transactions": 8
+        }
+      },
+      {
+        "stage": "interleaved",
+        "requested": 25,
+        "allowed": 25,
+        "refused": 0,
+        "old": {
+          "replays": 50,
+          "durable_transactions": 32
+        },
+        "new": {
+          "replays": 14,
+          "durable_transactions": 8
+        }
+      },
+      {
+        "stage": "unknown_local_root",
+        "requested": 3,
+        "allowed": 2,
+        "refused": 1,
+        "old": {
+          "replays": 4,
+          "durable_transactions": 2
+        },
+        "new": {
+          "replays": 4,
+          "durable_transactions": 2
+        }
+      },
+      {
+        "stage": "revoked",
+        "requested": 25,
+        "allowed": 17,
+        "refused": 8,
+        "old": {
+          "replays": 42,
+          "durable_transactions": 24
+        },
+        "new": {
+          "replays": 12,
+          "durable_transactions": 6
+        }
+      },
+      {
+        "stage": "narrowed",
+        "requested": 25,
+        "allowed": 15,
+        "refused": 10,
+        "old": {
+          "replays": 40,
+          "durable_transactions": 24
+        },
+        "new": {
+          "replays": 12,
+          "durable_transactions": 6
+        }
+      },
+      {
+        "stage": "restored",
+        "requested": 25,
+        "allowed": 17,
+        "refused": 8,
+        "old": {
+          "replays": 42,
+          "durable_transactions": 24
+        },
+        "new": {
+          "replays": 12,
+          "durable_transactions": 6
+        }
+      },
+      {
+        "stage": "member_rotated",
+        "requested": 25,
+        "allowed": 17,
+        "refused": 8,
+        "old": {
+          "replays": 42,
+          "durable_transactions": 24
+        },
+        "new": {
+          "replays": 12,
+          "durable_transactions": 6
+        }
+      },
+      {
+        "stage": "coordinator_transferred",
+        "requested": 25,
+        "allowed": 17,
+        "refused": 8,
+        "old": {
+          "replays": 42,
+          "durable_transactions": 24
+        },
+        "new": {
+          "replays": 12,
+          "durable_transactions": 6
+        }
+      },
+      {
+        "stage": "second_revocation",
+        "requested": 25,
+        "allowed": 3,
+        "refused": 22,
+        "old": {
+          "replays": 28,
+          "durable_transactions": 16
+        },
+        "new": {
+          "replays": 8,
+          "durable_transactions": 4
+        }
+      },
+      {
+        "stage": "missing_terminal",
+        "requested": 25,
+        "allowed": 3,
+        "refused": 22,
+        "old": {
+          "replays": 28,
+          "durable_transactions": 16
+        },
+        "new": {
+          "replays": 8,
+          "durable_transactions": 4
+        }
+      },
+      {
+        "stage": "truncated_terminal",
+        "requested": 25,
+        "allowed": 3,
+        "refused": 22,
+        "old": {
+          "replays": 28,
+          "durable_transactions": 16
+        },
+        "new": {
+          "replays": 8,
+          "durable_transactions": 4
+        }
+      },
+      {
+        "stage": "reobservation",
+        "requested": 25,
+        "allowed": 3,
+        "refused": 22,
+        "old": {
+          "replays": 28,
+          "durable_transactions": 16
+        },
+        "new": {
+          "replays": 8,
+          "durable_transactions": 4
+        }
+      }
+    ],
+    "totals": {
+      "old": {
+        "replays": 364,
+        "durable_transactions": 216
+      },
+      "new": {
+        "replays": 104,
+        "durable_transactions": 54
+      }
+    },
+    "obstructions": [
+      {
+        "case": "unknown_root_and_pending",
+        "scalar": [
+          "Missing",
+          "NO_DATA:unbound_object"
+        ],
+        "batch": [
+          "Held",
+          "HOLD:pending_witness_update"
+        ]
+      },
+      {
+        "case": "unknown_root_and_stale_projection",
+        "scalar": [
+          "Missing",
+          "NO_DATA:unbound_object"
+        ],
+        "batch": [
+          "Held",
+          "HOLD:projection_witness_mismatch"
+        ]
+      }
+    ],
+    "shared_stream_shadow_equivalent": true,
+    "scalar_general_retirement": "HOLD",
+    "shared_scope_source_retirement": "HOLD",
+    "total_trust_reset_counterexample": true
+  },
+  "limits": {
+    "formal_python_refinement": false,
+    "global_atomic_delivery": false,
+    "production_authority": false,
+    "old_routes_graved": false,
+    "lean_executed": false,
+    "independent_ci": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful GitHub MCP job and 463 decoded log lines. Container read actual downloaded ZIP, raw SHA-256 and CRC, all five member hashes, identity and source hash list, exact normal/optimized byte equality and reconciliation result equality. Recomputed nine-state aggregates from normal.json. Finite stable shadow comparison only; two observed mixed-fault error-priority obstructions and a retained shared-scope dependency prevent blanket retirement. No actual retirement or formal refinement."
+}
