@@ -1,0 +1,82 @@
+name: KuuOS Minimal Core v0.1 native store validation
+on:
+  push:
+    branches: ['integration/minimal-core-native-store-v0-1-20261206', 'main']
+    paths:
+      - 'runtime/kuuos_minimal_core_v0_1.py'
+      - 'tests/test_kuuos_minimal_core_v0_1.py'
+      - 'docs/KUUOS_MINIMAL_CORE_v0_1.md'
+      - 'ci/check_registry.d/minimal_core_v0_1.json'
+      - '.github/workflows/kuuos-minimal-core-v0-1-validation.yml'
+      - 'runtime/kuuos_*_os_store_v0_1.py'
+      - 'runtime/kuuos_lean_python_checked_transition_v0_10.py'
+      - 'runtime/kuuos_lean_python_lineage_handoff_v0_2.py'
+      - 'runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_lean_python_plan_act_admission_v0_4.py'
+      - 'runtime/kuuos_qi_world_native_full_cycle_v1_3.py'
+  pull_request:
+    paths:
+      - 'runtime/kuuos_minimal_core_v0_1.py'
+      - 'tests/test_kuuos_minimal_core_v0_1.py'
+      - 'docs/KUUOS_MINIMAL_CORE_v0_1.md'
+      - 'ci/check_registry.d/minimal_core_v0_1.json'
+      - '.github/workflows/kuuos-minimal-core-v0-1-validation.yml'
+      - 'runtime/kuuos_*_os_store_v0_1.py'
+      - 'runtime/kuuos_lean_python_checked_transition_v0_10.py'
+      - 'runtime/kuuos_lean_python_lineage_handoff_v0_2.py'
+      - 'runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_lean_python_plan_act_admission_v0_4.py'
+      - 'runtime/kuuos_qi_world_native_full_cycle_v1_3.py'
+permissions:
+  contents: read
+jobs:
+  native-store-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Prepare diagnostics and fixed sandbox inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/minimal-core
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\nrunner=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_NAME" | tee artifacts/minimal-core/identity.txt
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == 'integration/minimal-core-native-store-v0-1-20261206' ]]; then
+            test "$(git rev-parse HEAD^)" = '32d324059b1f9c940f5270617e77f83bba36fcc5'
+            test "$(git rev-parse HEAD^^{tree})" = '2f0d094d9eddc10990aa4eb997a8c8fa304cc100'
+            python3 - <<'PY'
+          import subprocess
+          def need(v,reason):
+              if not v: raise RuntimeError(reason)
+          pins={"runtime/kuuos_decision_os_store_v0_1.py":"7ddcc08cc7f3d4a6e274ff0406805ef632457931","runtime/kuuos_plan_os_store_v0_1.py":"106a4adae2750bc543786c1ff36cd746a4d838d4","runtime/kuuos_act_os_store_v0_1.py":"24ebc89667c493498926e8d03bb21f952f448cce","runtime/kuuos_observe_os_store_v0_1.py":"7c6433b04fe83da4ac669a93d85f447591117897","runtime/kuuos_verify_os_store_v0_1.py":"6f08033b55fdde4d36cf2cb491da48cc4c40d00d","runtime/kuuos_learn_os_store_v0_1.py":"1a462212f9488c2b3dc2ca2ec96efcd7a20e0713","runtime/kuuos_lean_python_checked_transition_v0_10.py":"5559bd9ca0e22ebc7809522e886188d9f61bc51b","runtime/kuuos_lean_python_lineage_handoff_v0_2.py":"7cfa1037b4316fa7c646da0b2e678ac3231a0d4c","runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py":"139afc7671c6c2b15a1f8bb7fc76569a616af7e9","runtime/kuuos_lean_python_plan_act_admission_v0_4.py":"8461d905eb22a45958a3cfe459b4e995eacf1585","runtime/kuuos_lean_python_os_path_composition_v0_6.py":"068158c2e4f90f5040f83504218e60752a5472ed","formal/KUOS/ActOS/AuthorityBoundInvocationV0_1.lean":"c08c8412d435553d9c2a20e309c7cdd4d649f360","formal/KUOS/DecisionOS/WaRelationalHarmonyV0_3.lean":"c278f21eb3459bef28df8f99c42e5f6cccedc22e"}
+          for path,h in pins.items():
+              need(subprocess.check_output(['git','hash-object',path],text=True).strip()==h,'pin '+path)
+          rows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          expected=["runtime/kuuos_minimal_core_v0_1.py","tests/test_kuuos_minimal_core_v0_1.py","docs/KUUOS_MINIMAL_CORE_v0_1.md","ci/check_registry.d/minimal_core_v0_1.json",".github/workflows/kuuos-minimal-core-v0-1-validation.yml"]
+          need(set(rows)=={'A\t'+p for p in expected} and len(rows)==len(expected),'append-only delta')
+          print('13 native/formal input pins PASS; five additive files; no original source changes')
+          PY
+          fi
+          sha256sum runtime/kuuos_minimal_core_v0_1.py tests/test_kuuos_minimal_core_v0_1.py | tee artifacts/minimal-core/source-sha256.txt
+      - name: Native store differential and existing boundary regressions
+        shell: bash
+        env:
+          PYTHONPATH: .
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_kuuos_minimal_core_v0_1 tests.test_kuuos_lean_python_checked_transition_v0_10 tests.test_kuuos_lean_python_lineage_handoff_v0_2 tests.test_kuuos_lean_python_decision_plan_handoff_v0_3 tests.test_kuuos_lean_python_plan_act_admission_v0_4 2>&1 | tee artifacts/minimal-core/normal.log
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python3 -OB -m unittest -v tests.test_kuuos_minimal_core_v0_1 2>&1 | tee artifacts/minimal-core/optimized.log
+          grep '^minimal_core_native_commit_counts=' artifacts/minimal-core/normal.log > artifacts/minimal-core/normal-counts.txt
+          grep '^minimal_core_native_commit_counts=' artifacts/minimal-core/optimized.log > artifacts/minimal-core/optimized-counts.txt
+          cmp artifacts/minimal-core/normal-counts.txt artifacts/minimal-core/optimized-counts.txt
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-native-store-v01-diagnostics
+          path: artifacts/minimal-core/
+          if-no-files-found: error

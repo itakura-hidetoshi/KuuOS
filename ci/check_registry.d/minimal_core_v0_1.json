@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.2",
+  "checks": {
+    "minimal-core-native-store-v01": {
+      "name": "Minimal Core native store integration v0.1",
+      "runner": "python",
+      "command": "python3 -m unittest -v tests.test_kuuos_minimal_core_v0_1 tests.test_kuuos_lean_python_checked_transition_v0_10 tests.test_kuuos_lean_python_lineage_handoff_v0_2 tests.test_kuuos_lean_python_decision_plan_handoff_v0_3 tests.test_kuuos_lean_python_plan_act_admission_v0_4",
+      "group": "runtime",
+      "tier": "integration",
+      "paths": [
+        "runtime/kuuos_minimal_core_v0_1.py",
+        "tests/test_kuuos_minimal_core_v0_1.py",
+        "docs/KUUOS_MINIMAL_CORE_v0_1.md",
+        "ci/check_registry.d/minimal_core_v0_1.json",
+        ".github/workflows/kuuos-minimal-core-v0-1-validation.yml",
+        "runtime/kuuos_*_os_store_v0_1.py",
+        "runtime/kuuos_lean_python_checked_transition_v0_10.py",
+        "runtime/kuuos_lean_python_lineage_handoff_v0_2.py",
+        "runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py",
+        "runtime/kuuos_lean_python_plan_act_admission_v0_4.py",
+        "runtime/kuuos_qi_world_native_full_cycle_v1_3.py"
+      ],
+      "depends_on": [],
+      "timeout_minutes": 15,
+      "pr_required": true,
+      "full_audit_member": true
+    }
+  }
+}
