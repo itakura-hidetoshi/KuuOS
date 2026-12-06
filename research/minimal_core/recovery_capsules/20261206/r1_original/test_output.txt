@@ -1,0 +1,40 @@
+test_blocked_attempt_not_state_transition (test_minimal_core.Tests.test_blocked_attempt_not_state_transition) ... ok
+test_bypass (test_minimal_core.Tests.test_bypass) ... ok
+test_conflict_holds_debt (test_minimal_core.Tests.test_conflict_holds_debt) ... ok
+test_divergent_repair (test_minimal_core.Tests.test_divergent_repair) ... ok
+test_exhaustive_verify_grid (test_minimal_core.Tests.test_exhaustive_verify_grid) ... ok
+test_exhaustive_wa_boolean_grid (test_minimal_core.Tests.test_exhaustive_wa_boolean_grid) ... ok
+test_expired_cap (test_minimal_core.Tests.test_expired_cap) ... ok
+test_failure_learning_kind (test_minimal_core.Tests.test_failure_learning_kind) ... ok
+test_falsifier (test_minimal_core.Tests.test_falsifier) ... ok
+test_forged_digest_absent (test_minimal_core.Tests.test_forged_digest_absent) ... ok
+test_free_candidate_outside_gate (test_minimal_core.Tests.test_free_candidate_outside_gate) ... ok
+test_full_matched (test_minimal_core.Tests.test_full_matched) ... ok
+test_learning_tamper (test_minimal_core.Tests.test_learning_tamper) ... ok
+test_matched_not_verified (test_minimal_core.Tests.test_matched_not_verified) ... ok
+test_missing (test_minimal_core.Tests.test_missing) ... ok
+test_no_data_retry_preserves_attempt (test_minimal_core.Tests.test_no_data_retry_preserves_attempt) ... ok
+test_non_effectful_observation_plan (test_minimal_core.Tests.test_non_effectful_observation_plan) ... ok
+test_original_source_fragment_witness (test_minimal_core.Tests.test_original_source_fragment_witness) ... ok
+test_parallel_capability_reserve (test_minimal_core.Tests.test_parallel_capability_reserve) ... ok
+test_rehashed_body_wrong_store_key (test_minimal_core.Tests.test_rehashed_body_wrong_store_key) ... ok
+test_replay_no_effect (test_minimal_core.Tests.test_replay_no_effect) ... ok
+test_restricted_effect (test_minimal_core.Tests.test_restricted_effect) ... ok
+test_same_assessor (test_minimal_core.Tests.test_same_assessor) ... ok
+test_scope (test_minimal_core.Tests.test_scope) ... ok
+test_silent_substitution (test_minimal_core.Tests.test_silent_substitution) ... ok
+test_stale_tip (test_minimal_core.Tests.test_stale_tip) ... ok
+test_unknown_effect (test_minimal_core.Tests.test_unknown_effect) ... ok
+test_wa_false_harmony (test_minimal_core.Tests.test_wa_false_harmony) ... ok
+test_wa_lost_alternative (test_minimal_core.Tests.test_wa_lost_alternative) ... ok
+test_wa_weak_floor (test_minimal_core.Tests.test_wa_weak_floor) ... ok
+test_wrong_activation (test_minimal_core.Tests.test_wrong_activation) ... ok
+test_wrong_invocation (test_minimal_core.Tests.test_wrong_invocation) ... ok
+test_wrong_issuer (test_minimal_core.Tests.test_wrong_issuer) ... ok
+test_wrong_observation (test_minimal_core.Tests.test_wrong_observation) ... ok
+test_wrong_operation (test_minimal_core.Tests.test_wrong_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.381s
+
+OK

@@ -1,0 +1,263 @@
+{
+  "status": "EXACT_RECOVERY_PARTIAL_NOT_FULL_REASSEMBLY",
+  "parent_head": "7c30951bed97af8bed62691642e3a51cd36466e2",
+  "parent_tree": "c1c3f9a13b7ba78b0ec41dabe9e0db387f10f068",
+  "inventory": {
+    "path": "research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json",
+    "blob": "4adcc9f10d172f940ffd0740ce0a79804b4bfe18"
+  },
+  "workflow_index": {
+    "path": "research/minimal_core/integration/r1-r56-workflow-index-20261206.json",
+    "blob": "b1e422526afda8cd93563cb16c72e913716548d8"
+  },
+  "r1_r2_r3": {
+    "original_archive_member_counts": [
+      9,
+      14,
+      32
+    ],
+    "manifest_rows_verified": [
+      8,
+      13,
+      44
+    ],
+    "archive_crc_all": true,
+    "r1_complete_layout": "research/minimal_core/recovery_capsules/20261206/r1_original",
+    "r2_r3_layout": "research/minimal_core/r3"
+  },
+  "r26_r29_originals": {
+    "source_inventory": "research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json",
+    "original_files_recovered": 5,
+    "exact_downstream_pin_matches": 3
+  },
+  "r30_atlas": {
+    "path": "research/minimal_core/recovery_capsules/20261206/r30_atlas_exact_object.json",
+    "sha256": "66e4c8ba5cc27fb30b231ee67cb5e472c341c7333c7f59e88229f9dd1b0262a7",
+    "blob": "0f62355a52ff71db93e0006ef1e264d5c23294b6",
+    "bytes": 9779,
+    "roots": 9,
+    "faces": 9,
+    "sections": 93,
+    "full_shared_atlas_recovered": false
+  },
+  "r32": {
+    "prior_independent_run": 47609909107,
+    "prior_artifact": 15970214872,
+    "prior_artifact_sha256": "a612b0ab4f6fe11278537a62924abdba678a52882784fd22bf83c4f60ae86462",
+    "prior_receipt": "f57e015664132e06c6fe22706f2a43e94a3e3759",
+    "input_artifact": 15957991959,
+    "input_artifact_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "normal_optimized_prior_independent_equal": true,
+    "member_count": 21,
+    "inventory_sha256": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+    "files": [
+      {
+        "path": "r32_result.json",
+        "blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+        "sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0"
+      },
+      {
+        "path": "views/manifests/033fe79f4eceb052bb16748bb7ce0ed7e10cce72ed5a0d3e120a09c671b2563e.json",
+        "blob": "a37b8ad77a159e9894abc582bbfceae1c60813a6",
+        "sha256": "a99d14eb6d5a7251baa47698fb43267db60daf32ff702174a540c5a2ac19aace"
+      },
+      {
+        "path": "views/manifests/0bdbcdfccdc9eb5cb0db8ad7abb1f9b7327e11784b1df7a0e4559075b266074d.json",
+        "blob": "41a389d18caf7386566eaa2ea7fa22b914d82a10",
+        "sha256": "f43cc9a86f4e9e4c5a5a68febebed8607c8f9441dc97aa8e4d93bd575b5801bf"
+      },
+      {
+        "path": "views/manifests/10f4622ba9254d921c1e58f5ca5a20efd7e700a36481f1fc25f15de4c5de7eb6.json",
+        "blob": "5d5197131c91d05d96e72c72ec3a0555a59a718d",
+        "sha256": "474530533fe954b8bae04a32a2582e87b00ceab6b862f3336e94b51b590f918b"
+      },
+      {
+        "path": "views/manifests/2f758ad8e480da03ef1b435785e5ae96ce68ea8d50d300fb75a6e67872f1cb6c.json",
+        "blob": "840fc637bcca24c0c3e8021317a03d223c0c1aa8",
+        "sha256": "f3c3433672b74ac80bcddc2dc301475cd7bd9ab12f39b49c987cd546844b4e87"
+      },
+      {
+        "path": "views/manifests/3be7088d4305718853aa772be33cc880eb53b11feee426ad41f528d18087b768.json",
+        "blob": "4525a2aa9eb82631bc4bb3c3ca6d4287d0ecf3e3",
+        "sha256": "de19377ddc6977c31ecddbcb5f20c32a83fcffe8cd4d20e812cae7cb2768bfb7"
+      },
+      {
+        "path": "views/manifests/51166cd8f06838735d1ee306a10f8a79f736486e46e5640a5ff38da37885344d.json",
+        "blob": "747c25ac08e36bd8c52c4e9dda90d80e0deceb81",
+        "sha256": "4fbab23c3d53eaae29a962a75659edfd7a69dc98e2608aad87a062950c0798e3"
+      },
+      {
+        "path": "views/manifests/55a4b4b7b923437a6188f1d338dc0d925463219755f7be1fe0e6afe6dd16ad3b.json",
+        "blob": "cca1e0ebe6fb765adfeeb6395b0a6b1e34c0cfcb",
+        "sha256": "0c7c1af4bdcd93f463527c6a21465776aabb3d68a2b3f52084be39ead5d55041"
+      },
+      {
+        "path": "views/manifests/5ab3cfc37f5c2f57374364c13d1f406c1bcd1a87a06b98d8962efe67c6188c8a.json",
+        "blob": "43a2ba2c446f7d6f49d6b95d2ade6488e8b57704",
+        "sha256": "187ec82b8d24c31849bdfda8ee2b7c24428d9f64fbea7d72b776bcba41ba0bcf"
+      },
+      {
+        "path": "views/manifests/5fa5a5f02d4973deeab1836ba51f84d9bcd119ab2964eb1f1e0b60913344dcc4.json",
+        "blob": "876db9575373b8fcdb10af8d82ceb3a947a4bf6c",
+        "sha256": "69abdd20a6d8231cb95cc00503e52e9f247ce7e0b6370cdb93be008ef69fcff3"
+      },
+      {
+        "path": "views/manifests/822df0152dd735aa8a53eda8f3d7ed42ca64593d393f667abe1ed3f0b6dc815f.json",
+        "blob": "fd2be6d861bcc0dd63127f56298a66e59dd97f6b",
+        "sha256": "c9bd86a8831fd0851301d624e98ad5046866c6347640488b8571915b0987f36c"
+      },
+      {
+        "path": "views/manifests/8a9fb317c586228fd857d25f32153097027ac42877eb14752fd1c08ff73fb802.json",
+        "blob": "bd414c5955e801b1c4ef6adf1136c6c7c4c1503b",
+        "sha256": "ed1b72c3bc2813ac0c4a4048b9c13de7989c9e2c030310cd258d6545494c4cf5"
+      },
+      {
+        "path": "views/manifests/9e1f9f93d624e7df6399dd7cc3ac53e78e3e1de539233dfe063ca66474d131e4.json",
+        "blob": "f8fabd6912f1b863771c6151c353e02bcb440ee3",
+        "sha256": "0bcb9b5ec8dfbe51845880b1d2eb6d7271beb9b7aba209583763e918c4a93364"
+      },
+      {
+        "path": "views/manifests/c33bd936c852905064dc71c9b324ba8230213e50c1a3b7a62803ea452603896b.json",
+        "blob": "48b3c6f56eb8fca6302d1da78e1bcabe9e38db4e",
+        "sha256": "953904ee76902d604ce5fbde44d708a44427441d9a652ab336a3b2d4db4ee04b"
+      },
+      {
+        "path": "views/manifests/cc237472f8e42b14973ff5bdbbfef074cc1da433d161c53e7bea8183b704bf8e.json",
+        "blob": "fb026531eaef14f1f15a81d7982a7286be4d033b",
+        "sha256": "d92a1a3a557e84d00f1b1c44139b109313cc1a637605dc1f461cc16d90d67558"
+      },
+      {
+        "path": "views/manifests/f0c5b5defb094b76cb2048c158907cf8ffdab36107fb72efe579851c3370fea6.json",
+        "blob": "ea6bfb21f4f9d97275946a10e99f0a10d3bd8ab0",
+        "sha256": "f96717b00c2bac693d02caee15afffe3bda1de8b052cece1049f086e044f335c"
+      },
+      {
+        "path": "views/manifests/fb981cb87611ea09971b910667a2e7b0372e9f0fc36da8d2f557a9242c44f8db.json",
+        "blob": "8cea63955520777421c2610809a9177d42f07f4f",
+        "sha256": "26c57044763ebd34b3b7cb17a53434188a7c775ab551e9f237704df9edf9abfa"
+      },
+      {
+        "path": "views/manifests/fe1ff8cdc3c27db5fd38fb8d16ab5103763e2a305e954fa32fb46235c44100a4.json",
+        "blob": "f5cb07cdbd3254e896a5abd6ffc8c597de39b74c",
+        "sha256": "ecc72d2dcf48f2683935b02d3ec2a44ed111184162b83f14e2902eb7f89cc017"
+      },
+      {
+        "path": "views/manifests/ff2c29faea745656cf054a147a0947b2c24c6a8345fe8be3df539d5e1b9c888c.json",
+        "blob": "20ab86916d6c635340d762bf48737992db648e39",
+        "sha256": "86cfe23bfcde5172487c02b86d9271fe28e01763e308c8b9ebdd72d23f4e9d40"
+      },
+      {
+        "path": "views/objects/399e3dbb988ffdf403674949ad3db57ad510ac0f5b62aa7b5cfcb037335dbc7b.json",
+        "blob": "b8a9e108e15cd1c1dbd397bc944cf642168d63c6",
+        "sha256": "c86e8df10aab103f3cd83d42dd2ea40c35368e6da7491ebec51d57731bb98fa2"
+      },
+      {
+        "path": "views/objects/ec63299631c3c5f157b4530299f8ef26c79f29d8b96d25eac282f82394d4e29c.json",
+        "blob": "268302ab2a853cdea8520efe2a3a1319cff1cf5d",
+        "sha256": "35b3ffbd091e4658bd671274604df3b801761645281b3ba798b1eac73d9f7b1b"
+      }
+    ],
+    "historical_original_r32_report_independence": "NO_DATA"
+  },
+  "missing": [
+    {
+      "stage": [
+        24,
+        25
+      ],
+      "missing": "original source, image, full results and reproducible inputs; retrieved historical reports only, no substitute"
+    },
+    {
+      "stage": [
+        26
+      ],
+      "missing": "closed_decision_image.json, authenticated shared store/witnesses and R24/R25 dependencies",
+      "expected_sha256": "4f38fd94e889fb45a12b15e86a1bd065800253d1a6a6bea9d5a4303829b20b5e"
+    },
+    {
+      "stage": [
+        26,
+        27
+      ],
+      "missing": "response_quotient.py",
+      "expected_sha256": "2ec3d71ab9fca0ce63efd0ae600bf94f96f9436d61ec5acb57b6f86e14597ffb"
+    },
+    {
+      "stage": [
+        25,
+        27
+      ],
+      "missing": "checkpoint_relative.py",
+      "expected_sha256": "88c0af1bf37f9450e4cb4c9bdfdb182d4372dce61b6edb38c87dc423183587a0"
+    },
+    {
+      "stage": [
+        27,
+        28
+      ],
+      "missing": "context_image.json and shared input store",
+      "expected_sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd"
+    },
+    {
+      "stage": [
+        29,
+        30,
+        31
+      ],
+      "missing": "r29_segments.jsonl original 920 records and full output inventory",
+      "expected_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13"
+    },
+    {
+      "stage": [
+        30,
+        31
+      ],
+      "missing": "original shared_atlas.json and full run outputs",
+      "expected_sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae"
+    },
+    {
+      "stage": [
+        31
+      ],
+      "missing": "complete original run and inputs"
+    },
+    {
+      "stage": [
+        33
+      ],
+      "missing": "R33 R1 generation bridge, transition fragment, successor directory and boundary/read race audits; R2 not equivalent to R3"
+    },
+    {
+      "stage": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "missing": "general native C60/F45/F54/F55 semantic binding and higher-cell/holonomy proof; finite candidate geometry not a Lean proof"
+    },
+    {
+      "stage": [
+        35,
+        37,
+        54,
+        55,
+        56
+      ],
+      "missing": "loss of entire retained trust domain, raw owner bypass, OS privilege isolation and ambiguous in-flight death recovery remain distinct"
+    }
+  ],
+  "limits": {
+    "main_changed": false,
+    "pr3721_merged": false,
+    "full_R1_R56_integration": false,
+    "original_R24_R25_recovered": false,
+    "original_R29_segments_recovered": false,
+    "full_R30_shared_atlas_recovered": false,
+    "original_R33_R1_recovered": false,
+    "lean_executed": false,
+    "authority_granted": false
+  },
+  "observation": "Actual R1-R3 original Library ZIPs read in current container; CRC and all stored manifest checks succeeded. Complete R1 archive file layout restored without changing historical source. Existing R2/R3 member blob inventory retained. Exact R29-R32 source files materialized and verified; R32 original program executed normal and optimized against downloaded R23 independent artifact. All 21 actual generated files hash-identical to each other and the downloaded prior R32 independent inventory. R30 inner atlas canonical bytes reconstructed and matched separately recorded original R30 hash. All Git blobs for reconstructed bytes matched actual local Git blob hashes. These are exact reconstructed bytes, not fabricated R24/R25 source, historical original 920 segment records, full shared_atlas.json, or main integration."
+}
