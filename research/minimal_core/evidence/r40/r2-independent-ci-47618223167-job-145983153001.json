@@ -1,0 +1,134 @@
+{
+  "status": "R40_R2_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "06e53de6cdbe3310c5bac2c223af2201967273df",
+  "source_tree": "32ded41a5a96a79013cfaec7d35b9923021ec7b8",
+  "r2_sandbox_head": "9bf60bdc97426e5d9f7d11d1415281e3a8575d03",
+  "r2_sandbox_tree": "a8b2c1738ef21af07596be0e2378d2f9c7178563",
+  "submission_head": "8ffaf51b779e48f030ba2239ab882d4ce6767451",
+  "submission_tree": "e1b790de74196e811098e425e7a248c03db5895f",
+  "workflow_blob": "a5f6d1741e1885f75c38b6ff2034d50738873f92",
+  "r1_failure_blob": "49ba6cc90e24fbdcf501ae4c7dfdee215798edec",
+  "r2_sandbox_evidence_blob": "c4503a0b8a31c6e09090ceb736a6a6b9cde8a28b",
+  "source_blobs": {
+    "immediate_observation.py": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49",
+    "test_immediate_observation.py": "edd0fb18e9ed2d167862646636a0aaece97bf457",
+    "README.md": "c6601b962fe44069b9fd8e83f7b0501871d24eca"
+  },
+  "source_sha256": {
+    "immediate_observation.py": "323fb9266ea7a83984012030628db71d0c60ae6c26eb8df1603e90566bac7e35",
+    "test_immediate_observation.py": "f030d85e027ffa632d1fd42424ee6f51bb5a796873b8d4909ab696670193c8cb"
+  },
+  "independent": {
+    "run": 47618223167,
+    "job": 145983153001,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446071",
+    "prior_runner": "GitHub Actions 1000446069",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 580,
+    "artifact": {
+      "id": 15974870433,
+      "size": 4716,
+      "sha256": "cd8f03b38f0c02df24bfe99f561406dc4a6a45ee114beaa3e69aa01f047f4e92",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "e137e50548d58ef03c28c32ae6f0cfcd58cc2162c0fad669d92caa4133f0a514",
+        "normal.json": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+        "optimized.json": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+        "reconciliation.json": "4f1618d275dbeb9b568794158258a509d69c327f08c2c83f9d97975725bc4ac5",
+        "source-sha256.txt": "29daa4c2374269b8595818475a73b70cb3fb17e3244c58c348d29fc01fa84a3c"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r39_independent_artifact": 15973159681,
+    "r1_failed_artifact": 15973983075,
+    "r1_members": 4,
+    "r2_artifact": 15974201810,
+    "r2_members": 5,
+    "input_member_pins": 67,
+    "fixed_source_blobs": 46
+  },
+  "result": {
+    "result_sha256": "4f9ad9b65fe6937bdb7a9dba18705d1c804f3a46737beaa40894935e16d7b699",
+    "normal_optimized_r1_r2_independent_byte_equal": true,
+    "shared_members_exact": 3,
+    "r1_failure_preserved": true,
+    "checks": 18,
+    "rejections": 10,
+    "observations": 14,
+    "measured_states": 9,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "totals": {
+      "old": {
+        "pins": 18,
+        "projection_checks": 18,
+        "terminal_contexts": 104,
+        "durable_contexts": 54
+      },
+      "new": {
+        "pins": 9,
+        "projection_checks": 9,
+        "terminal_contexts": 63,
+        "durable_contexts": 36
+      }
+    },
+    "obstructions": [
+      {
+        "case": "unknown_root_and_pending",
+        "scalar": [
+          "Missing",
+          "NO_DATA:unbound_object"
+        ],
+        "immediate": [
+          "Held",
+          "HOLD:pending_witness_update"
+        ]
+      },
+      {
+        "case": "unknown_root_and_projection",
+        "scalar": [
+          "Missing",
+          "NO_DATA:unbound_object"
+        ],
+        "immediate": [
+          "Held",
+          "HOLD:projection_witness_mismatch"
+        ]
+      },
+      {
+        "case": "update_between_validation_and_read",
+        "delayed_read": [
+          "Held",
+          "HOLD:stale_checkpoint_evidence"
+        ],
+        "earlier_immediate_read_count": 25,
+        "later_delivery_authorized": false
+      }
+    ],
+    "total_trust_reset_counterexample": true,
+    "general_two_pass_retirement": "HOLD",
+    "scalar_general_retirement": "HOLD"
+  },
+  "limits": {
+    "formal_python_refinement": false,
+    "global_atomic_delivery": false,
+    "production_authority": false,
+    "old_routes_graved": false,
+    "lean_executed": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "GitHub MCP completed SUCCESS, 580 decoded log lines. Container verified independent raw ZIP size, SHA-256, CRC, five member digests, exact identity, reconciliation, normal/optimized equality and all three shared members byte-for-byte with failed R1 and certified R2 artifacts. R1 failed audit count preserved; R2 exact ordered inventory required; all remaining reconciliation predicates retained. Finite stable-fixture comparison only, no new authority, no blanket retirement."
+}
