@@ -1,0 +1,71 @@
+{
+  "status": "SANDBOX_SUCCESS_SCOPED_ARCHIVAL_PROVENANCE_ONLY",
+  "source_head": "dbb8a5c2ecab640b7ef8a1f4b8fd4f78298ac1d1",
+  "source_tree": "fad75a8cf5eee7249f0a49855cc1928c809d635b",
+  "parent_head": "362bc0e0ec7534cc4d362719b34bb843a1de85ef",
+  "parent_tree": "3fbf5aa37c61662d966295e450ffc0a37e58e111",
+  "source_blobs": {
+    "research/minimal_core/r33_r3/bound_archive.py": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+    "research/minimal_core/r33_r3/test_bound_archive.py": "c99a8725ddcb7f749cfbce530dda041a572d6dcd",
+    "research/minimal_core/r33_r3/local-evidence.json": "1efa6088a0b4915e6809a58bf2970a0f2ccb06be",
+    "research/minimal_core/r33_r3/README.md": "672e7cd31e2f1c67f23e425f03f6d6b18210e19b",
+    ".github/workflows/kuuos-minimal-core-r33-r3-research.yml": "39d5f65029525244025a85c1e51ac2a9dd08c7f3",
+    "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+    "research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json": "603453a8fd2e7c673a9815a95665d4c85b7499a9"
+  },
+  "sandbox": {
+    "run": 47605656750,
+    "job": 145943534101,
+    "attempt": 1,
+    "runner_name": "GitHub Actions 1000445992",
+    "job_conclusion": "success",
+    "log_lines": 269,
+    "artifact": {
+      "id": 15969057048,
+      "size": 6452,
+      "sha256": "1be730daf4f97706a0c55420711b61b5adf55c367dda92a1fa25eead906ecf1b",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "b850fb8f8fda8ea3c122d66a5330909c8b94f59a3c3d0afdd386586c1f487d71",
+        "normal.json": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+        "optimized.json": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+        "source-sha256.txt": "b1cc5f1a5447a31167d85d78a5e09e7e0ab95c8a7b26f2789b4012bc726d565e"
+      }
+    },
+    "source_sha256": {
+      "bound_archive.py": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d",
+      "test_bound_archive.py": "5480ca513957b5827b96db0ad123172210426a7e7125e90bbd4043915ad377c2"
+    }
+  },
+  "prior": {
+    "run": 47580801634,
+    "job": 145864556067,
+    "artifact": 15957991959,
+    "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "size": 39616,
+    "crc": "PASS",
+    "members": 12
+  },
+  "result": {
+    "roots": 25,
+    "causal_nodes": 99,
+    "revocation_pairs": 2475,
+    "blocked": 1155,
+    "allowed": 1320,
+    "checks": 5,
+    "rejections": 19,
+    "normal_optimized_byte_equal": true,
+    "production_authority": false,
+    "actual_revocation": false,
+    "lean_executed": false
+  },
+  "limits": [
+    "R33 R2 durable integration not executed",
+    "external checkpoint fixture only; simultaneous rollback not solved",
+    "physical runner independence NO_DATA",
+    "no production authority or new Lean proof",
+    "R24-R33 R2 local historical experiments not certified GitHub ancestors",
+    "Node.js 20 action deprecation warning observed"
+  ],
+  "observation": "GitHub MCP job logs, commit comparison, source blob metadata, both downloaded ZIP byte hashes and CRCs verified in this turn; independent execution not yet observed."
+}
