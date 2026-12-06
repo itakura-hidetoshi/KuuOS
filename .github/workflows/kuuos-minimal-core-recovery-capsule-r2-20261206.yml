@@ -1,0 +1,137 @@
+name: KuuOS Minimal Core retained original recovery capsule R2
+on:
+  push:
+    branches: ['research/minimal-core-r3-20261205']
+    paths:
+      - '.github/workflows/kuuos-minimal-core-recovery-capsule-r2-20261206.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check retained source inventory and exact restored members
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '98e57465b0c48f2bd8131d32a648ebf7c885f6ac'
+          test "$(git rev-parse HEAD^^{tree})" = '5d77b46374daf832243236bc7bb9ff889985e922'
+          test "$(git hash-object .github/workflows/kuuos-minimal-core-recovery-capsule-20261206.yml)" = '61a5cd76eafc6ced9768e439e2e0e415abd5df84'
+          test "$(git hash-object research/minimal_core/evidence/recovery_capsule/r1-failure-47654725033-job-146098402241.json)" = '2114d6508de473a4f743a543f7696e7816e87783'
+          test "$(git hash-object research/minimal_core/evidence/recovery_capsule/r1-failure-47654725033-job-146098402241.log)" = '3f6b437f63f1ab6f03b2ffa714fbf7759ed25ea1'
+          test "$(git hash-object research/minimal_core/recovery_capsules/20261206/recovery-receipt.json)" = 'c1e26b94c40f6eacef3025e2a44508e6051d6caf'
+          test "$(git hash-object research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json)" = '4adcc9f10d172f940ffd0740ce0a79804b4bfe18'
+          test "$(git hash-object research/minimal_core/integration/r1-r56-workflow-index-20261206.json)" = 'b1e422526afda8cd93563cb16c72e913716548d8'
+          mkdir -p "$RUNNER_TEMP/recovery"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib,subprocess
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          root=Path('research/minimal_core/recovery_capsules/20261206/')
+          i=json.loads(Path('research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json').read_bytes())
+          r=json.loads(Path('research/minimal_core/recovery_capsules/20261206/recovery-receipt.json').read_bytes())
+          need(len(i['stages'])==56 and {x['stage'] for x in i['stages']}==set(range(1,57)) and all(x['allow_omit'] is False for x in i['stages']),'all stages retained')
+          need(len(i['original_inventory'])==344 and len(i['historical_workflows'])==82,'inventory')
+          for row in i['original_inventory']+i['historical_workflows']:
+              b=Path(row['path']).read_bytes();need(blob(b)==row['blob'] and len(b)==row['size'],'historical '+row['path'])
+          for row in i['recovered_this_turn']:
+              b=Path(row['path']).read_bytes();need(blob(b)==row['blob'] and len(b)==row['size'] and (row['sha256'] is None or sha(b)==row['sha256']),'recovered '+row['path'])
+          for tag,count in [('r1',9),('r2',14),('r3',32)]:
+              a=i['archive_observation'][tag]['members'];need(len(a)==count,'archive inventory')
+              data={x['name']:Path(x['retained_path']).read_bytes() for x in a}
+              for x in a:
+                  need(blob(data[x['name']])==x['blob'],'archive member '+tag+'/'+x['name'])
+                  if tag=='r1':need((root/'r1_original'/x['name']).read_bytes()==data[x['name']],'complete R1 layout')
+              for n in ('SHA256SUMS','SHA256SUMS_R3'):
+                  if n in data:
+                      for line in data[n].decode().splitlines():
+                          h,p=line.split(maxsplit=1);p=p.lstrip('* ').removeprefix('./');need(sha(data[p])==h,'archive manifest '+tag+'/'+p)
+          for x in r['r32']['files']:
+              b=(root/'r32_replay'/x['path']).read_bytes();need(blob(b)==x['blob'] and sha(b)==x['sha256'],'R32 retained '+x['path'])
+          b=(root/'r30_atlas_exact_object.json').read_bytes();need(blob(b)==r['r30_atlas']['blob'] and sha(b)==r['r30_atlas']['sha256'],'exact atlas')
+          expected=["research/minimal_core/evidence/recovery_capsule/r1-failure-47654725033-job-146098402241.json","research/minimal_core/evidence/recovery_capsule/r1-failure-47654725033-job-146098402241.log",".github/workflows/kuuos-minimal-core-recovery-capsule-r2-20261206.yml"]
+          rows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          need(len(rows)==len(expected) and set(rows)=={'A\t'+p for p in expected},'additive scope')
+          print('344 historical files, 82 workflows, 10 recovered originals, all 56 stage obligations, 55 archive member references, R30 exact object and 21 R32 files PASS')
+          PY
+      - name: Fetch exact historical input and independent replay artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 15957991959 15970214872; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/recovery/$id.zip"
+          done
+          python3 - "$RUNNER_TEMP/recovery" <<'PY'
+          from pathlib import Path
+          import json,hashlib,zipfile,sys
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          d=Path(sys.argv[1])
+          for id,ev,expected in [(15957991959,'research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json','603453a8fd2e7c673a9815a95665d4c85b7499a9'),(15970214872,'research/minimal_core/evidence/r32_recovered/independent-ci-47609909107-job-145956968915.json','f57e015664132e06c6fe22706f2a43e94a3e3759')]:
+              b=Path(ev).read_bytes();need(hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==expected,'prior receipt');e=json.loads(b)
+              a=e['artifact'] if id==15957991959 else e['ci']['artifact'];p=d/f'{id}.zip'
+              expected_hash=a['sha256'] if id!=15957991959 else a['locally_computed_sha256']
+              if id==15957991959:need(a['reported_sha256']==expected_hash,'R23 independent reported vs locally computed hash')
+              need(sha(p.read_bytes())==expected_hash and p.stat().st_size==a['size'],'actual ZIP')
+              pins=a['member_sha256'] if id==15957991959 else a['members']
+              with zipfile.ZipFile(p) as z:
+                  need(z.testzip() is None and set(z.namelist())==set(pins) and len(z.namelist())==len(pins),'CRC inventory')
+                  for n,h in pins.items():need(sha(z.read(n))==h,'member '+n)
+                  if id==15970214872:
+                      need(z.read('normal-members.json')==z.read('optimized-members.json'),'historical equality')
+                      (d/'prior-members.json').write_bytes(z.read('normal-members.json'))
+          print('R23 12/12 and R32 independent 8/8 actual ZIP member checks PASS')
+          PY
+      - name: Reexecute original R32 and verify exact R30 object
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/recovery"
+          mkdir -p "$d/input" "$d/evidence"
+          cp -R research/minimal_core/recovered_local/. "$d/input/"
+          cp "$d/15957991959.zip" "$d/input/github-actions-artifact-15957991959.zip"
+          cp -R research/minimal_core/recovery_capsules/20261206/r32_replay "$d/retained"
+          cp research/minimal_core/recovery_capsules/20261206/r30_atlas_exact_object.json "$d/atlas.json"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" "$d/input/r32_local/r32_shared_anchor_r2.py" "$d/$mode" > "$d/evidence/$mode.log"
+            diff -qr "$d/$mode" "$d/retained"
+          done
+          python3 - "$d" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys,importlib.util
+          def need(ok,msg):
+              if not ok:raise RuntimeError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          d=Path(sys.argv[1]);prior=json.loads((d/'prior-members.json').read_bytes())
+          for mode in ('normal','optimized','retained'):
+              p=d/mode;got={x.relative_to(p).as_posix():sha(x.read_bytes()) for x in p.rglob('*') if x.is_file()}
+              need(got==prior and len(got)==21,'prior independent inventory '+mode)
+          spec=importlib.util.spec_from_file_location('r32_original',d/'input/r32_local/r32_shared_anchor_r2.py');m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
+          e=m.build();atlas=m.seal(e.atlas)
+          need(atlas==(d/'atlas.json').read_bytes() and sha(atlas)=='66e4c8ba5cc27fb30b231ee67cb5e472c341c7333c7f59e88229f9dd1b0262a7','atlas exact')
+          rec=dict(status='EXACT_RECOVERED_BYTES_PASS_SCOPED_ONLY',original_inventory=344,workflow_inventory=82,stage_obligations=56,archive_member_references=55,atlas_sections=93,r32_files=21,prior_independent_match=True,full_reassembly=False,original_R24_R25_recovered=False,full_R30_shared_atlas_recovered=False,original_R33_R1_recovered=False,authority_granted=False)
+          (d/'evidence/reconciliation.json').write_text(json.dumps(rec,sort_keys=True)+'\n');print(json.dumps(rec,sort_keys=True))
+          PY
+          cp "$d/prior-members.json" "$d/evidence/"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-original-recovery-capsule-r2-evidence
+          path: ${{ runner.temp }}/recovery/evidence/
+          if-no-files-found: warn

@@ -1,0 +1,256 @@
+﻿2026-12-06T13:23:45.2260903Z Current runner version: '2.338.2'
+2026-12-06T13:23:45.2290282Z ##[group]Runner Image Provisioner
+2026-12-06T13:23:45.2291397Z Hosted Compute Agent
+2026-12-06T13:23:45.2292113Z Version: 20261111.635
+2026-12-06T13:23:45.2292909Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T13:23:45.2293817Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T13:23:45.2294650Z Worker ID: {1c101ef3-bb7b-4078-9c3a-7ec8df362034}
+2026-12-06T13:23:45.2296451Z Region: eastus2
+2026-12-06T13:23:45.2297192Z Cloud: Azure
+2026-12-06T13:23:45.2297870Z ##[endgroup]
+2026-12-06T13:23:45.2299672Z ##[group]Operating System
+2026-12-06T13:23:45.2300457Z Ubuntu
+2026-12-06T13:23:45.2301213Z 24.04.5
+2026-12-06T13:23:45.2301849Z LTS
+2026-12-06T13:23:45.2302463Z ##[endgroup]
+2026-12-06T13:23:45.2303274Z ##[group]Runner Image
+2026-12-06T13:23:45.2304040Z Image: ubuntu-24.04
+2026-12-06T13:23:45.2304884Z Version: 20261129.29.1
+2026-12-06T13:23:45.2306678Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-06T13:23:45.2308834Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-06T13:23:45.2310078Z ##[endgroup]
+2026-12-06T13:23:45.2311758Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T13:23:45.2314015Z Actions: read
+2026-12-06T13:23:45.2314837Z Contents: read
+2026-12-06T13:23:45.2315623Z Metadata: read
+2026-12-06T13:23:45.2316500Z ##[endgroup]
+2026-12-06T13:23:45.2318761Z Secret source: Actions
+2026-12-06T13:23:45.2319939Z Cache mode: write
+2026-12-06T13:23:45.2321292Z Prepare workflow directory
+2026-12-06T13:23:45.2691528Z Prepare all required actions
+2026-12-06T13:23:45.2771580Z Getting action download info
+2026-12-06T13:23:45.4748911Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-06T13:23:45.6280142Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T13:23:45.8993614Z Complete job name: recovery
+2026-12-06T13:23:45.9685265Z ##[group]Run actions/checkout@v6
+2026-12-06T13:23:45.9685921Z with:
+2026-12-06T13:23:45.9686413Z   fetch-depth: 2
+2026-12-06T13:23:45.9686782Z   persist-credentials: false
+2026-12-06T13:23:45.9687208Z   repository: itakura-hidetoshi/KuuOS
+2026-12-06T13:23:45.9690138Z   token: ***
+2026-12-06T13:23:45.9690481Z   ssh-strict: true
+2026-12-06T13:23:45.9690830Z   ssh-user: git
+2026-12-06T13:23:45.9691163Z   clean: true
+2026-12-06T13:23:45.9691513Z   sparse-checkout-cone-mode: true
+2026-12-06T13:23:45.9691925Z   fetch-tags: false
+2026-12-06T13:23:45.9692272Z   show-progress: true
+2026-12-06T13:23:45.9692624Z   lfs: false
+2026-12-06T13:23:45.9693016Z   submodules: false
+2026-12-06T13:23:45.9693564Z   set-safe-directory: true
+2026-12-06T13:23:45.9694129Z   allow-unsafe-pr-checkout: false
+2026-12-06T13:23:45.9695563Z ##[endgroup]
+2026-12-06T13:23:46.2575904Z Syncing repository: itakura-hidetoshi/KuuOS
+2026-12-06T13:23:46.2578349Z ##[group]Getting Git version info
+2026-12-06T13:23:46.2579427Z Working directory is '/home/runner/work/KuuOS/KuuOS'
+2026-12-06T13:23:46.2580922Z [command]/usr/bin/git version
+2026-12-06T13:23:46.2673401Z git version 2.56.1
+2026-12-06T13:23:46.2692125Z ##[endgroup]
+2026-12-06T13:23:46.2708231Z Temporarily overriding HOME='/home/runner/work/_temp/cd5d3665-bbad-4fb7-93c7-70c26279ff96' before making global git config changes
+2026-12-06T13:23:46.2710264Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T13:23:46.2712811Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/KuuOS/KuuOS
+2026-12-06T13:23:46.2761686Z Deleting the contents of '/home/runner/work/KuuOS/KuuOS'
+2026-12-06T13:23:46.2766330Z ##[group]Determining repository object format
+2026-12-06T13:23:46.2768457Z ##[endgroup]
+2026-12-06T13:23:46.2769707Z ##[group]Initializing the repository
+2026-12-06T13:23:46.2781752Z [command]/usr/bin/git init /home/runner/work/KuuOS/KuuOS
+2026-12-06T13:23:46.2897094Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T13:23:46.2898983Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T13:23:46.2900161Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T13:23:46.2900841Z hint: call:
+2026-12-06T13:23:46.2901263Z hint:
+2026-12-06T13:23:46.2901941Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T13:23:46.2902878Z hint:
+2026-12-06T13:23:46.2903773Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T13:23:46.2905133Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T13:23:46.2906452Z hint:
+2026-12-06T13:23:46.2907167Z hint: 	git branch -m <name>
+2026-12-06T13:23:46.2907915Z hint:
+2026-12-06T13:23:46.2908853Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T13:23:46.2910308Z Initialized empty Git repository in /home/runner/work/KuuOS/KuuOS/.git/
+2026-12-06T13:23:46.2917270Z [command]/usr/bin/git remote add origin https://github.com/itakura-hidetoshi/KuuOS
+2026-12-06T13:23:46.2975384Z ##[endgroup]
+2026-12-06T13:23:46.2976397Z ##[group]Disabling automatic garbage collection
+2026-12-06T13:23:46.2978933Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T13:23:46.3049577Z ##[endgroup]
+2026-12-06T13:23:46.3050330Z ##[group]Setting up auth
+2026-12-06T13:23:46.3050997Z Removing SSH command configuration
+2026-12-06T13:23:46.3067802Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:23:46.3138932Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T13:23:46.3491740Z Removing HTTP extra header
+2026-12-06T13:23:46.3497586Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:23:46.3535851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T13:23:46.3735026Z Removing includeIf entries pointing to credentials config files
+2026-12-06T13:23:46.3740966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:23:46.3779163Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T13:23:46.3983571Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T13:23:46.4023741Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/KuuOS/KuuOS/.git.path /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:46.4059078Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/KuuOS/KuuOS/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:46.4098901Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:46.4135978Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:46.4168821Z ##[endgroup]
+2026-12-06T13:23:46.4169475Z ##[group]Fetching the repository
+2026-12-06T13:23:46.4175200Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +98e57465b0c48f2bd8131d32a648ebf7c885f6ac:refs/remotes/origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:47.9890889Z From https://github.com/itakura-hidetoshi/KuuOS
+2026-12-06T13:23:47.9893320Z  * [new ref]         98e57465b0c48f2bd8131d32a648ebf7c885f6ac -> origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:47.9898226Z [command]/usr/bin/git branch --list --remote origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:47.9938203Z   origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:47.9946547Z [command]/usr/bin/git rev-parse refs/remotes/origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:47.9975969Z 98e57465b0c48f2bd8131d32a648ebf7c885f6ac
+2026-12-06T13:23:47.9981189Z ##[endgroup]
+2026-12-06T13:23:47.9982556Z ##[group]Determining the checkout info
+2026-12-06T13:23:47.9984195Z ##[endgroup]
+2026-12-06T13:23:47.9985539Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T13:23:48.0044302Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T13:23:48.0080132Z ##[group]Checking out the ref
+2026-12-06T13:23:48.0083907Z [command]/usr/bin/git checkout --progress --force -B research/minimal-core-r3-20261205 refs/remotes/origin/research/minimal-core-r3-20261205
+2026-12-06T13:23:48.6707827Z Switched to a new branch 'research/minimal-core-r3-20261205'
+2026-12-06T13:23:48.6711101Z branch 'research/minimal-core-r3-20261205' set up to track 'origin/research/minimal-core-r3-20261205'.
+2026-12-06T13:23:48.6739127Z ##[endgroup]
+2026-12-06T13:23:48.6797124Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T13:23:48.6833058Z 98e57465b0c48f2bd8131d32a648ebf7c885f6ac
+2026-12-06T13:23:48.6848989Z ##[group]Removing auth
+2026-12-06T13:23:48.6849258Z Removing SSH command configuration
+2026-12-06T13:23:48.6856845Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:23:48.6890657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T13:23:48.7124682Z Removing HTTP extra header
+2026-12-06T13:23:48.7128985Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:23:48.7169562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T13:23:48.7396865Z Removing includeIf entries pointing to credentials config files
+2026-12-06T13:23:48.7399846Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:23:48.7441992Z includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git.path
+2026-12-06T13:23:48.7442580Z includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git/worktrees/*.path
+2026-12-06T13:23:48.7443093Z includeif.gitdir:/github/workspace/.git.path
+2026-12-06T13:23:48.7443437Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-06T13:23:48.7452497Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git.path
+2026-12-06T13:23:48.7482712Z /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7493382Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git.path /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7535988Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git/worktrees/*.path
+2026-12-06T13:23:48.7565549Z /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7574303Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/KuuOS/KuuOS/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7625307Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-06T13:23:48.7656549Z /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7664381Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7704751Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-06T13:23:48.7734003Z /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7741595Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config
+2026-12-06T13:23:48.7783084Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T13:23:48.8011144Z Removing credentials config '/home/runner/work/_temp/git-credentials-e92100f9-2189-4260-b544-f92b639dcf28.config'
+2026-12-06T13:23:48.8020588Z ##[endgroup]
+2026-12-06T13:23:48.8214709Z ##[group]Run set -euo pipefail
+2026-12-06T13:23:48.8215123Z [36;1mset -euo pipefail[0m
+2026-12-06T13:23:48.8215405Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-06T13:23:48.8215748Z [36;1mtest "$(git rev-parse HEAD^)" = '7c30951bed97af8bed62691642e3a51cd36466e2'[0m
+2026-12-06T13:23:48.8216412Z [36;1mtest "$(git rev-parse HEAD^^{tree})" = 'c1c3f9a13b7ba78b0ec41dabe9e0db387f10f068'[0m
+2026-12-06T13:23:48.8217028Z [36;1mtest "$(git hash-object research/minimal_core/recovery_capsules/20261206/recovery-receipt.json)" = 'c1e26b94c40f6eacef3025e2a44508e6051d6caf'[0m
+2026-12-06T13:23:48.8217805Z [36;1mtest "$(git hash-object research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json)" = '4adcc9f10d172f940ffd0740ce0a79804b4bfe18'[0m
+2026-12-06T13:23:48.8218559Z [36;1mtest "$(git hash-object research/minimal_core/integration/r1-r56-workflow-index-20261206.json)" = 'b1e422526afda8cd93563cb16c72e913716548d8'[0m
+2026-12-06T13:23:48.8219087Z [36;1mmkdir -p "$RUNNER_TEMP/recovery"[0m
+2026-12-06T13:23:48.8219319Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T13:23:48.8219519Z [36;1mfrom pathlib import Path[0m
+2026-12-06T13:23:48.8219754Z [36;1mimport json,hashlib,subprocess[0m
+2026-12-06T13:23:48.8219974Z [36;1mdef need(ok,msg):[0m
+2026-12-06T13:23:48.8220182Z [36;1m    if not ok:raise RuntimeError(msg)[0m
+2026-12-06T13:23:48.8220447Z [36;1mdef sha(b):return hashlib.sha256(b).hexdigest()[0m
+2026-12-06T13:23:48.8220810Z [36;1mdef blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()[0m
+2026-12-06T13:23:48.8221199Z [36;1mroot=Path('research/minimal_core/recovery_capsules/20261206/')[0m
+2026-12-06T13:23:48.8221681Z [36;1mi=json.loads(Path('research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json').read_bytes())[0m
+2026-12-06T13:23:48.8222254Z [36;1mr=json.loads(Path('research/minimal_core/recovery_capsules/20261206/recovery-receipt.json').read_bytes())[0m
+2026-12-06T13:23:48.8222882Z [36;1mneed(len(i['stages'])==56 and {x['stage'] for x in i['stages']}==set(range(1,57)) and all(x['allow_omit'] is False for x in i['stages']),'all stages retained')[0m
+2026-12-06T13:23:48.8223455Z [36;1mneed(len(i['original_inventory'])==344 and len(i['historical_workflows'])==82,'inventory')[0m
+2026-12-06T13:23:48.8223856Z [36;1mfor row in i['original_inventory']+i['historical_workflows']:[0m
+2026-12-06T13:23:48.8224288Z [36;1m    b=Path(row['path']).read_bytes();need(blob(b)==row['blob'] and len(b)==row['size'],'historical '+row['path'])[0m
+2026-12-06T13:23:48.8224675Z [36;1mfor row in i['recovered_this_turn']:[0m
+2026-12-06T13:23:48.8225143Z [36;1m    b=Path(row['path']).read_bytes();need(blob(b)==row['blob'] and len(b)==row['size'] and (row['sha256'] is None or sha(b)==row['sha256']),'recovered '+row['path'])[0m
+2026-12-06T13:23:48.8225619Z [36;1mfor tag,count in [('r1',9),('r2',14),('r3',32)]:[0m
+2026-12-06T13:23:48.8225979Z [36;1m    a=i['archive_observation'][tag]['members'];need(len(a)==count,'archive inventory')[0m
+2026-12-06T13:23:48.8226596Z [36;1m    data={x['name']:Path(x['retained_path']).read_bytes() for x in a}[0m
+2026-12-06T13:23:48.8227049Z [36;1m    for x in a:[0m
+2026-12-06T13:23:48.8227317Z [36;1m        need(blob(data[x['name']])==x['blob'],'archive member '+tag+'/'+x['name'])[0m
+2026-12-06T13:23:48.8227749Z [36;1m        if tag=='r1':need((root/'r1_original'/x['name']).read_bytes()==data[x['name']],'complete R1 layout')[0m
+2026-12-06T13:23:48.8228122Z [36;1m    for n in ('SHA256SUMS','SHA256SUMS_R3'):[0m
+2026-12-06T13:23:48.8228354Z [36;1m        if n in data:[0m
+2026-12-06T13:23:48.8228584Z [36;1m            for line in data[n].decode().splitlines():[0m
+2026-12-06T13:23:48.8229034Z [36;1m                h,p=line.split(maxsplit=1);p=p.lstrip('* ').removeprefix('./');need(sha(data[p])==h,'archive manifest '+tag+'/'+p)[0m
+2026-12-06T13:23:48.8229435Z [36;1mfor x in r['r32']['files']:[0m
+2026-12-06T13:23:48.8229968Z [36;1m    b=(root/'r32_replay'/x['path']).read_bytes();need(blob(b)==x['blob'] and sha(b)==x['sha256'],'R32 retained '+x['path'])[0m
+2026-12-06T13:23:48.8230567Z [36;1mb=(root/'r30_atlas_exact_object.json').read_bytes();need(blob(b)==r['r30_atlas']['blob'] and sha(b)==r['r30_atlas']['sha256'],'exact atlas')[0m
+2026-12-06T13:23:48.8241621Z [36;1mexpected=["research/minimal_core/recovery_capsules/20261206/r1_original/README.md","research/minimal_core/recovery_capsules/20261206/r1_original/minimal_core.py","research/minimal_core/recovery_capsules/20261206/r1_original/test_minimal_core.py","research/minimal_core/recovery_capsules/20261206/r1_original/source_probe.py","research/minimal_core/recovery_capsules/20261206/r1_original/MinimalCoreCandidate.lean","research/minimal_core/recovery_capsules/20261206/r1_original/initial_test_output.txt","research/minimal_core/recovery_capsules/20261206/r1_original/test_output.txt","research/minimal_core/recovery_capsules/20261206/r1_original/source_probe_output.json","research/minimal_core/recovery_capsules/20261206/r1_original/SHA256SUMS","research/minimal_core/recovery_capsules/20261206/r32_replay/r32_result.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/033fe79f4eceb052bb16748bb7ce0ed7e10cce72ed5a0d3e120a09c671b2563e.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/0bdbcdfccdc9eb5cb0db8ad7abb1f9b7327e11784b1df7a0e4559075b266074d.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/10f4622ba9254d921c1e58f5ca5a20efd7e700a36481f1fc25f15de4c5de7eb6.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/2f758ad8e480da03ef1b435785e5ae96ce68ea8d50d300fb75a6e67872f1cb6c.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/3be7088d4305718853aa772be33cc880eb53b11feee426ad41f528d18087b768.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/51166cd8f06838735d1ee306a10f8a79f736486e46e5640a5ff38da37885344d.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/55a4b4b7b923437a6188f1d338dc0d925463219755f7be1fe0e6afe6dd16ad3b.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/5ab3cfc37f5c2f57374364c13d1f406c1bcd1a87a06b98d8962efe67c6188c8a.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/5fa5a5f02d4973deeab1836ba51f84d9bcd119ab2964eb1f1e0b60913344dcc4.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/822df0152dd735aa8a53eda8f3d7ed42ca64593d393f667abe1ed3f0b6dc815f.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/8a9fb317c586228fd857d25f32153097027ac42877eb14752fd1c08ff73fb802.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/9e1f9f93d624e7df6399dd7cc3ac53e78e3e1de539233dfe063ca66474d131e4.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/c33bd936c852905064dc71c9b324ba8230213e50c1a3b7a62803ea452603896b.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/cc237472f8e42b14973ff5bdbbfef074cc1da433d161c53e7bea8183b704bf8e.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/f0c5b5defb094b76cb2048c158907cf8ffdab36107fb72efe579851c3370fea6.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/fb981cb87611ea09971b910667a2e7b0372e9f0fc36da8d2f557a9242c44f8db.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/fe1ff8cdc3c27db5fd38fb8d16ab5103763e2a305e954fa32fb46235c44100a4.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/manifests/ff2c29faea745656cf054a147a0947b2c24c6a8345fe8be3df539d5e1b9c888c.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/objects/399e3dbb988ffdf403674949ad3db57ad510ac0f5b62aa7b5cfcb037335dbc7b.json","research/minimal_core/recovery_capsules/20261206/r32_replay/views/objects/ec63299631c3c5f157b4530299f8ef26c79f29d8b96d25eac282f82394d4e29c.json","research/minimal_core/recovery_capsules/20261206/r30_atlas_exact_object.json","research/minimal_core/recovery_capsules/20261206/recovery-receipt.json",".github/workflows/kuuos-minimal-core-recovery-capsule-20261206.yml"][0m
+2026-12-06T13:23:48.8252686Z [36;1mrows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()[0m
+2026-12-06T13:23:48.8253256Z [36;1mneed(len(rows)==len(expected) and set(rows)=={'A\t'+p for p in expected},'additive scope')[0m
+2026-12-06T13:23:48.8253978Z [36;1mprint('344 historical files, 82 workflows, 10 recovered originals, all 56 stage obligations, 55 archive member references, R30 exact object and 21 R32 files PASS')[0m
+2026-12-06T13:23:48.8254475Z [36;1mPY[0m
+2026-12-06T13:23:48.8300625Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T13:23:48.8300954Z ##[endgroup]
+2026-12-06T13:23:48.9041984Z 344 historical files, 82 workflows, 10 recovered originals, all 56 stage obligations, 55 archive member references, R30 exact object and 21 R32 files PASS
+2026-12-06T13:23:48.9137779Z ##[group]Run set -euo pipefail
+2026-12-06T13:23:48.9138077Z [36;1mset -euo pipefail[0m
+2026-12-06T13:23:48.9138314Z [36;1mfor id in 15957991959 15970214872; do[0m
+2026-12-06T13:23:48.9139218Z [36;1m  curl -fsSL --retry 2 -H "Authorization: ***" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/recovery/$id.zip"[0m
+2026-12-06T13:23:48.9139850Z [36;1mdone[0m
+2026-12-06T13:23:48.9140059Z [36;1mpython3 - "$RUNNER_TEMP/recovery" <<'PY'[0m
+2026-12-06T13:23:48.9140317Z [36;1mfrom pathlib import Path[0m
+2026-12-06T13:23:48.9140547Z [36;1mimport json,hashlib,zipfile,sys[0m
+2026-12-06T13:23:48.9140778Z [36;1mdef need(ok,msg):[0m
+2026-12-06T13:23:48.9140998Z [36;1m    if not ok:raise RuntimeError(msg)[0m
+2026-12-06T13:23:48.9141274Z [36;1mdef sha(b):return hashlib.sha256(b).hexdigest()[0m
+2026-12-06T13:23:48.9141536Z [36;1md=Path(sys.argv[1])[0m
+2026-12-06T13:23:48.9142523Z [36;1mfor id,ev,expected in [(15957991959,'research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json','603453a8fd2e7c673a9815a95665d4c85b7499a9'),(15970214872,'research/minimal_core/evidence/r32_recovered/independent-ci-47609909107-job-145956968915.json','f57e015664132e06c6fe22706f2a43e94a3e3759')]:[0m
+2026-12-06T13:23:48.9143713Z [36;1m    b=Path(ev).read_bytes();need(hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==expected,'prior receipt');e=json.loads(b)[0m
+2026-12-06T13:23:48.9144233Z [36;1m    a=e['artifact'] if id==15957991959 else e['ci']['artifact'];p=d/f'{id}.zip'[0m
+2026-12-06T13:23:48.9144643Z [36;1m    need(sha(p.read_bytes())==a['sha256'] and p.stat().st_size==a['size'],'actual ZIP')[0m
+2026-12-06T13:23:48.9145018Z [36;1m    pins=a['member_sha256'] if id==15957991959 else a['members'][0m
+2026-12-06T13:23:48.9145311Z [36;1m    with zipfile.ZipFile(p) as z:[0m
+2026-12-06T13:23:48.9145717Z [36;1m        need(z.testzip() is None and set(z.namelist())==set(pins) and len(z.namelist())==len(pins),'CRC inventory')[0m
+2026-12-06T13:23:48.9146370Z [36;1m        for n,h in pins.items():need(sha(z.read(n))==h,'member '+n)[0m
+2026-12-06T13:23:48.9146813Z [36;1m        if id==15970214872:[0m
+2026-12-06T13:23:48.9147180Z [36;1m            need(z.read('normal-members.json')==z.read('optimized-members.json'),'historical equality')[0m
+2026-12-06T13:23:48.9147636Z [36;1m            (d/'prior-members.json').write_bytes(z.read('normal-members.json'))[0m
+2026-12-06T13:23:48.9148043Z [36;1mprint('R23 12/12 and R32 independent 8/8 actual ZIP member checks PASS')[0m
+2026-12-06T13:23:48.9148343Z [36;1mPY[0m
+2026-12-06T13:23:48.9188646Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T13:23:48.9188923Z env:
+2026-12-06T13:23:48.9190820Z   GH_TOKEN: ***
+2026-12-06T13:23:48.9191002Z ##[endgroup]
+2026-12-06T13:23:49.9178686Z Traceback (most recent call last):
+2026-12-06T13:23:49.9179079Z   File "<stdin>", line 10, in <module>
+2026-12-06T13:23:49.9179421Z KeyError: 'sha256'
+2026-12-06T13:23:49.9305438Z ##[error]Process completed with exit code 1.
+2026-12-06T13:23:49.9394309Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T13:23:49.9394554Z with:
+2026-12-06T13:23:49.9394788Z   name: minimal-core-original-recovery-capsule-evidence
+2026-12-06T13:23:49.9395088Z   path: /home/runner/work/_temp/recovery/evidence/
+2026-12-06T13:23:49.9395333Z   if-no-files-found: warn
+2026-12-06T13:23:49.9395522Z   compression-level: 6
+2026-12-06T13:23:49.9395697Z   overwrite: false
+2026-12-06T13:23:49.9395868Z   include-hidden-files: false
+2026-12-06T13:23:49.9396215Z ##[endgroup]
+2026-12-06T13:23:50.0768582Z (node:2252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T13:23:50.0769472Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T13:23:50.0796279Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/recovery/evidence/. No artifacts will be uploaded.
+2026-12-06T13:23:50.1024264Z Post job cleanup.
+2026-12-06T13:23:50.1776723Z [command]/usr/bin/git version
+2026-12-06T13:23:50.1811675Z git version 2.56.1
+2026-12-06T13:23:50.1846453Z Temporarily overriding HOME='/home/runner/work/_temp/748d9e07-ba2d-4a8b-8b89-35a37e5afdb3' before making global git config changes
+2026-12-06T13:23:50.1847589Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T13:23:50.1851768Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/KuuOS/KuuOS
+2026-12-06T13:23:50.1882257Z Removing SSH command configuration
+2026-12-06T13:23:50.1888804Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:23:50.1921617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T13:23:50.2172852Z Removing HTTP extra header
+2026-12-06T13:23:50.2173594Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:23:50.2205960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T13:23:50.2455534Z Removing includeIf entries pointing to credentials config files
+2026-12-06T13:23:50.2468173Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:23:50.2508238Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T13:23:50.2908957Z Cleaning up orphan processes
+2026-12-06T13:23:50.3233472Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,40 @@
+{
+  "status": "R1_RECOVERY_CI_INPUT_SCHEMA_FAILURE",
+  "source_head": "98e57465b0c48f2bd8131d32a648ebf7c885f6ac",
+  "source_tree": "5d77b46374daf832243236bc7bb9ff889985e922",
+  "workflow_blob": "61a5cd76eafc6ced9768e439e2e0e415abd5df84",
+  "run": 47654725033,
+  "job": 146098402241,
+  "log_lines": 257,
+  "raw_decoded_log": {
+    "path": "research/minimal_core/evidence/recovery_capsule/r1-failure-47654725033-job-146098402241.log",
+    "blob": "3f6b437f63f1ab6f03b2ffa714fbf7759ed25ea1"
+  },
+  "static_checks": {
+    "historical_files": 344,
+    "workflows": 82,
+    "recovered_originals": 10,
+    "stage_obligations": 56,
+    "archive_member_refs": 55,
+    "exact_atlas": true,
+    "r32_files": 21,
+    "result": "SUCCESS"
+  },
+  "failure": {
+    "step": "Fetch exact historical input and independent replay artifacts",
+    "exception": "KeyError: 'sha256'",
+    "reason": "The R23 independent receipt uses reported_sha256 and locally_computed_sha256; R32 uses sha256.",
+    "excerpt": [
+      "2026-12-06T13:23:48.9190820Z   GH_TOKEN: ***",
+      "2026-12-06T13:23:48.9191002Z ##[endgroup]",
+      "2026-12-06T13:23:49.9178686Z Traceback (most recent call last):",
+      "2026-12-06T13:23:49.9179079Z   File \"<stdin>\", line 10, in <module>",
+      "2026-12-06T13:23:49.9179421Z KeyError: 'sha256'",
+      "2026-12-06T13:23:49.9305438Z ##[error]Process completed with exit code 1.",
+      "2026-12-06T13:23:49.9394309Z ##[group]Run actions/upload-artifact@v4"
+    ]
+  },
+  "artifact": null,
+  "execution_of_R32_in_ci": "NOT_RUN",
+  "repair": "Read both original R23 hash fields and require equality; retain R32 sha256 handling. No recovered data changes."
+}
