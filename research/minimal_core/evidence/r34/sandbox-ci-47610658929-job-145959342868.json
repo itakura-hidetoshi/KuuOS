@@ -1,0 +1,114 @@
+{
+  "status": "R34_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "7d94b50d84edf24b3253564bade65697e6d334c8",
+  "source_tree": "aa37e8b6c11c62af2b12532fc4040a074895421a",
+  "parent_head": "7d2a5537b55aee3a222fa672dd3bd7928c8c6dea",
+  "parent_tree": "88cacb483eb4bcda94b9a35a29024ea3cd29511f",
+  "workflow_blob": "a8657afe13517d180c53b5a2c065614ac01ef647",
+  "source_blobs": {
+    "terminal_read.py": "a98d3a45974c503e73422b000c701b77ae1f207c",
+    "test_terminal_read.py": "2afcdbe02a75c46a955221153f827c413688a2cb",
+    "README.md": "e3a9d9735a7a4d5147cdc047e7bdb1f36d75fba9"
+  },
+  "source_sha256": {
+    "terminal_read.py": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25",
+    "test_terminal_read.py": "e1d9c4c37e1dbbaa58b722bfc9f7981ad856bf6377704f2854c59400825d0b99"
+  },
+  "sandbox": {
+    "run": 47610658929,
+    "job": 145959342868,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446031",
+    "conclusion": "success",
+    "log_lines": 304,
+    "artifact": {
+      "id": 15971285779,
+      "size": 3027,
+      "sha256": "7102bd88558c07ade437b89444542b57723074efc981c710809f178dce23961b",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "c06ce4ce846bdf65111e990ea93ced8b30be3e01b47079219e3b2b9818dc539c",
+        "optimized.json": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+        "normal.json": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+        "reconciliation.json": "e593d013fadf0603e45bb46431861a0c1b87a24af6cf916e53642d0379c74884",
+        "source-sha256.txt": "f1c6121cab128b1015507c068ad86f227fa957229c3c6dfb78a1d33514512772"
+      }
+    }
+  },
+  "inputs": {
+    "r21": {
+      "artifact": 15956797678,
+      "size": 75121,
+      "sha256": "e1a17623850df153e4bbbb8a4a1c0eb722fa5fd784149e7b4420a679baf20a37",
+      "members": 25,
+      "evidence_blob": "c2e9f1509c81f4b830ce0b8492982c3d5aff268c"
+    },
+    "r23": {
+      "artifact": 15957991959,
+      "size": 39616,
+      "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+      "members": 12,
+      "evidence_blob": "603453a8fd2e7c673a9815a95665d4c85b7499a9"
+    },
+    "r22_engine_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+    "r33_r3_independent_evidence_blob": "169fd41636cca521094eb481af1c5f98d6c3d648",
+    "r32_independent_evidence_blob": "f57e015664132e06c6fe22706f2a43e94a3e3759",
+    "fixed_blob_count": 16,
+    "member_pins": 37
+  },
+  "result": {
+    "result_sha256": "8171dd61edb1a78b6fd3c05c0524fd51a2401d0a69c5a324a678bff8d3327b6c",
+    "normal_optimized_byte_equal": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "durable_rows": 48,
+    "roots": 25,
+    "durable_roots": 16,
+    "historical_roots": 9,
+    "causal_nodes": 99,
+    "prior_revocation_pairs": 2475,
+    "prior_r33_checks": 5,
+    "prior_r33_rejections": 19,
+    "checks": [
+      "r33_r3_exact_regression",
+      "seven_authenticated_histories",
+      "all_25_bound_roots",
+      "post_grave_revalidation",
+      "writer_excluded_inside_read",
+      "lock_released_after_read",
+      "missing_database_not_provisioned",
+      "original_durable_bytes_unchanged"
+    ],
+    "rejections": [
+      "content_equal_cross_stream",
+      "synthetic_root",
+      "historical_admission",
+      "stale_external_point",
+      "stale_read_receipt",
+      "excluded_context",
+      "persistent_origin_guard",
+      "external_point_missing",
+      "external_point_changes_during_read",
+      "forged_authority",
+      "valid_prefix_rollback",
+      "forged_signed_receipt",
+      "distinct_authenticated_race_branch",
+      "missing_database"
+    ],
+    "external_point_rollback_counterexample": true
+  },
+  "limits": {
+    "r33_r1_original_recovered": false,
+    "r33_r2_reexecuted": false,
+    "r33_r2_integrated": false,
+    "r32_native_semantic_bridge": false,
+    "external_monotonicity_certified": false,
+    "atomic_external_delivery": false,
+    "production_authority": false,
+    "actual_revocation": false,
+    "lean_executed": false,
+    "independent_ci": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed 304-line GitHub MCP job log and completed SUCCESS; downloaded R34 artifact and checked actual SHA-256, CRC, 5 member digests, identity, source hashes, reconciliation and normal/optimized equality in container. R21 and R23 raw ZIP SHA-256/CRC also independently rechecked. R34 is a new scoped connection to existing R22, not reconstruction of missing R33 R1 or certification of R33 R2. The provider rollback counterexample remains."
+}
