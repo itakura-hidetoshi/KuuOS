@@ -1,0 +1,89 @@
+{
+  "status": "R35_INDEPENDENT_MATCH_SCOPED_ONLY",
+  "source_head": "80aababc64289c17316f0da27156b0fd1963539c",
+  "source_tree": "519eddbd65211e6cd06caec60bc016e33ad1cc87",
+  "submission_head": "017d6d31278b95225770685c20ea65ea757b2770",
+  "submission_tree": "4f0874ff72c6b98d00faf3404961d55ac67d72e0",
+  "workflow_blob": "fe246384be2c27cf15004a564507aaa661b63988",
+  "sandbox_evidence_blob": "b1edfdb880c5c149c3c845ae3f2ffb0323eadb05",
+  "source_blobs": {
+    "monotone_read.py": "c54738ecbd8490dd2c77a9e8419da982fe65f20c",
+    "test_monotone_read.py": "c7965da9c7f774a7b2620e3f8930bc96650f85ee",
+    "README.md": "164dd0ba41b4f55b7acd01b399b76a352d850a8d"
+  },
+  "source_sha256": {
+    "monotone_read.py": "fb0560de41d1ab0a14876c41fbe14255c96b25d0876481b213304ebd52a44bfb",
+    "test_monotone_read.py": "03e8a6896cad9c012b28bc4af31078d48128237d61c08fe49cf09a975b3fc2b1"
+  },
+  "independent": {
+    "run": 47611832859,
+    "job": 145963028828,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446036",
+    "prior_runner": "GitHub Actions 1000446035",
+    "runner_name_distinct": true,
+    "physical_runner_independence": "NO_DATA",
+    "conclusion": "success",
+    "log_lines": 374,
+    "artifact": {
+      "id": 15971363497,
+      "size": 3840,
+      "sha256": "6d74eeb29fa6f9c0afeaedaef46833622eb99cf7e0066210c838f3eaecd57c02",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "c13404b964150b9eca28935003e62b9b442dbb1cb678e9de9fedffc00b010bc5",
+        "normal.json": "9d1365dcec2bbeec77199a247f859c87a7276240b8478f6388ef7ef4334533fa",
+        "optimized.json": "9d1365dcec2bbeec77199a247f859c87a7276240b8478f6388ef7ef4334533fa",
+        "reconciliation.json": "ebdb85784fd46f6120075f95901d1859627bd5612b2e01d70afb7b6ca6fdd234",
+        "source-sha256.txt": "3be97dc050ad3cb359fdd7fabca88375a1ab621d6da05743dbbb29b90ee36880"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r34_evidence_blob": "5707f5a9f2de2b9c9c00c31a8db6fb02911aa117",
+    "initial_run": 47611602266,
+    "initial_artifact": 15970759899,
+    "initial_artifact_sha256": "40aa8befc972292632c2c5d6e67d5dac2121641a55e67e10719c05f9d6496687",
+    "initial_artifact_members": 5,
+    "input_member_pins": 42,
+    "fixed_source_blobs": 21
+  },
+  "result": {
+    "result_sha256": "9d1365dcec2bbeec77199a247f859c87a7276240b8478f6388ef7ef4334533fa",
+    "normal_optimized_first_byte_equal": true,
+    "shared_members_exact": 3,
+    "prior_r34_exact": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "roots": 25,
+    "causal_nodes": 99,
+    "global_read_allowed": 17,
+    "global_read_held": 8,
+    "cumulative_pairs": 2475,
+    "cumulative_allowed": 62,
+    "cumulative_held": 2413,
+    "witness_generations": 103,
+    "projection_rows": 104,
+    "final_tip": "ec872d6cd47842e4cd45c13af06513f32a56a619f984b7de243f7db172296c9d",
+    "checks": 16,
+    "rejections": 27,
+    "total_trust_loss_counterexample": true,
+    "separate_process_fixture": true,
+    "retained_witness_required": true
+  },
+  "limits": {
+    "durable_external_authority": false,
+    "physical_host_independence": "NO_DATA",
+    "atomic_external_delivery": false,
+    "actual_revocation": false,
+    "production_authority": false,
+    "r33_r2_integrated": false,
+    "r32_native_semantic_bridge": false,
+    "lean_executed": false,
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful independent CI with 374 decoded log lines. Downloaded both R35 ZIPs; verified raw SHA-256, CRC, five member digests, exact identity and reconciliation in container. Three shared members normal.json, optimized.json, source-sha256.txt byte-equal to initial Sandbox artifact. Retained separate process fixture prevents local rollback; loss of all trust domains remains a reproduced counterexample. No production persistence, real external authority or new Lean theorem claimed."
+}
