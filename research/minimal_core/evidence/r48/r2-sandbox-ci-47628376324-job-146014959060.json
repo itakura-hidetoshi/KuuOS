@@ -1,0 +1,208 @@
+{
+  "status": "R48_R2_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "3e281bfc3144ba5c5e776b509a7f841cb2c0804e",
+  "source_tree": "4bee15a41d6935c069aafef9f0d848ed0b2d76c6",
+  "submission_head": "c17eff78f2c5add65f3075d1021648097db804b3",
+  "submission_tree": "40672287e6cdb53117b43e7398a8383e92614607",
+  "workflow_blob": "897ab61e49622fe8ccd706e11ca2dcd9b8ebb57e",
+  "r1_failure_blob": "ae60f6d92c1ef33cdbce6c261ce1f088535555df",
+  "source_blobs": {
+    "r48/compact_boot.py": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+    "r48/test_compact_boot.py": "0048926c67356274c58f68760294e78101798daa",
+    "r48/README.md": "de6633795f479826e1c21b395138337ae7185408",
+    "r48_r2/test_compact_boot.py": "e4d324eb839361a4b2b36600348a1ea177dc68d9"
+  },
+  "source_sha256": {
+    "r48/compact_boot.py": "7532ba22276a3e2a9112674e1e43c5b665d437c33ee4a9c56aa6088f2965d0c7",
+    "r48/test_compact_boot.py": "dbdc94de5698e988dd43b586a1507a10275c655144dd449dc72cffb78c2868be",
+    "r48_r2/test_compact_boot.py": "b108d30fc0e419879ea996c5e2c51bc5d0fd6bdd3957b7eac8f3c53b5444cb26"
+  },
+  "sandbox": {
+    "run": 47628376324,
+    "job": 146014959060,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446132",
+    "conclusion": "success",
+    "log_lines": 943,
+    "artifact": {
+      "id": 15978174602,
+      "size": 13515,
+      "sha256": "7767d41c7b37669202f8d2c167b9dd05274c1f78a2628a7aa6b85b15a8067324",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "47c48b1048a24d2d7cc98fea045ae758ea5966ff9fc0a891441ca4536c32750f",
+        "normal.json": "61e8d2e09886d48eb5d3e19ec29c645d11b3ac493742a2264c2a0e4c6cdcc2af",
+        "optimized.json": "61e8d2e09886d48eb5d3e19ec29c645d11b3ac493742a2264c2a0e4c6cdcc2af",
+        "reconciliation.json": "db2028778fa1e4b58b6bbf5165b6716517476d15f2fa98cecfe94729ef50194f",
+        "source-sha256.txt": "3d156bcedf614539da06a5963dc24e48d64a4f4c9a2602f4d0484e29a5949a7c",
+        "normal-replay/comparisons.json": "9f9d67d422939597fd5d54c0ccb937e9b2e3735e910a1ce6bc76f67b65699d5c",
+        "normal-replay/continuation-observation.json": "ca03283b5a138ed938e7a2068fcd80fd5ef0bed48372aa86d17d35aab07163b4",
+        "normal-replay/continuation.jsonl": "8f14c63062a5cf0fd915e8a201c5b1cf48ea105c2f96dee00f2939c5b820e01b",
+        "optimized-replay/comparisons.json": "9f9d67d422939597fd5d54c0ccb937e9b2e3735e910a1ce6bc76f67b65699d5c",
+        "optimized-replay/continuation-observation.json": "ca03283b5a138ed938e7a2068fcd80fd5ef0bed48372aa86d17d35aab07163b4",
+        "optimized-replay/continuation.jsonl": "8f14c63062a5cf0fd915e8a201c5b1cf48ea105c2f96dee00f2939c5b820e01b"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r39_independent_artifact": 15973159681,
+    "r40_r1_failed_artifact": 15973983075,
+    "r40_r2_sandbox_artifact": 15974201810,
+    "r40_r2_independent_artifact": 15974870433,
+    "r41_sandbox_artifact": 15974294621,
+    "r41_independent_artifact": 15974104637,
+    "r42_sandbox_artifact": 15974603897,
+    "r42_independent_artifact": 15975537236,
+    "r42_independent_evidence_blob": "067b460d3d764646f5a47d1967b9244fc4a64d0c",
+    "input_member_pins": 214,
+    "fixed_source_blobs": 90,
+    "initial_run": 47626832047,
+    "initial_artifact": 15977878122,
+    "initial_artifact_sha256": "ff8bed10e77cb6b331179138f02e6f86e22a30ebd4ce50315bfb2473da4a6843",
+    "initial_artifact_members": 13,
+    "r43_sandbox_artifact": 15975323676,
+    "r43_independent_artifact": 15975683360,
+    "r43_independent_evidence_blob": "d05a183e03b2ac45aefc4754d3315f7c0c26c515",
+    "r44_sandbox_artifact": 15976426779,
+    "r44_independent_artifact": 15975843388,
+    "r44_independent_evidence_blob": "78ca4ffe55fcde11991c84c717c22b1d945e571c",
+    "r45_sandbox_artifact": 15976723154,
+    "r45_independent_artifact": 15976723645,
+    "r45_independent_evidence_blob": "b6d3f5dda650b17725743df539fcf936ec11dcd5",
+    "r46_sandbox_artifact": 15977107425,
+    "r46_independent_artifact": 15977437425,
+    "r46_independent_evidence_blob": "95d5535df73008c3a1d7870ea84dc547595682f1",
+    "r32_design_source_blob": "68086a8925e8e612b9e84b8e7b711002bf102995",
+    "r47_sandbox_artifact": 15977878122,
+    "r47_independent_artifact": 15978161734,
+    "r47_independent_evidence_blob": "90729b75c7ae8a85ffc9f3665692027c7caabce1",
+    "r48_r1_failed_artifact": 15978815701,
+    "r48_r1_failed_members": 3
+  },
+  "result": {
+    "actual_continuation_handovers": [
+      2,
+      2
+    ],
+    "actual_continuation_incarnations": [
+      11,
+      12
+    ],
+    "all_input_refinement": false,
+    "all_transfer_images_preserved": true,
+    "allowed": [
+      25,
+      17,
+      15,
+      3,
+      0
+    ],
+    "causal_nodes": 99,
+    "checks": [
+      "R47_exact_replay_and_four_outputs",
+      "actual_R47_generation_ten",
+      "five_shadow_states_exact",
+      "real_historical_handover_calls_reduced",
+      "all_historical_transfer_images_preserved",
+      "failed_install_no_fence_change",
+      "actual_continuation_exact",
+      "all_25_revocations_retained",
+      "new_term_same_policy",
+      "original_sources_and_reservation_preserved"
+    ],
+    "compact_handovers": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "comparison_incarnations": [
+      1,
+      3,
+      4,
+      5,
+      11
+    ],
+    "current_handover_executed": true,
+    "execution_permission": false,
+    "formal_python_refinement": false,
+    "full_handovers": [
+      2,
+      4,
+      5,
+      6,
+      12
+    ],
+    "historical_records_reconstructed": true,
+    "histories": 7,
+    "journal_rows": 92,
+    "lean_executed": false,
+    "live_policy_replay_preserved": true,
+    "new_trust_layer": false,
+    "output_member_sha256": {
+      "comparisons.json": "9f9d67d422939597fd5d54c0ccb937e9b2e3735e910a1ce6bc76f67b65699d5c",
+      "continuation-observation.json": "ca03283b5a138ed938e7a2068fcd80fd5ef0bed48372aa86d17d35aab07163b4",
+      "continuation.jsonl": "8f14c63062a5cf0fd915e8a201c5b1cf48ea105c2f96dee00f2939c5b820e01b"
+    },
+    "policy_updates": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "prior_r47_exact": true,
+    "production_authority": false,
+    "rejections": [
+      "missing_retained_tip",
+      "rolled_back_transcript",
+      "wrong_profile",
+      "derived_history_not_live_overlap",
+      "reader_no_bootstrap",
+      "admin_no_install",
+      "historical_view_not_authority",
+      "overlapping_start",
+      "closed_port",
+      "old_bundle_after_compact_restart"
+    ],
+    "reservation_only": [
+      8
+    ],
+    "roots": 25,
+    "source_retirement": false,
+    "status": "R48_SCOPED_COMPACT_BOOT_PASS",
+    "total_trust_reset_counterexample": true,
+    "unpublished_bootstrap_only": true,
+    "result_sha256": "61e8d2e09886d48eb5d3e19ec29c645d11b3ac493742a2264c2a0e4c6cdcc2af",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true,
+    "r1_failure_preserved": true,
+    "exact_test_adaptation": true,
+    "final_transcript_tip": "469d102b865936c001a54abcac745d03e969361fac2bfbef06785eaaa96c7b0b",
+    "full_handover_calls_total": 29,
+    "compact_handover_calls_total": 10
+  },
+  "limits": {
+    "independent_ci": false,
+    "unpublished_bootstrap_only": true,
+    "live_policy_replay_preserved": true,
+    "retained_external_tip_required": true,
+    "source_retirement": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "all_input_refinement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA",
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed completed successful R2 job and 943 decoded log lines. Container verified actual R2 raw ZIP size, SHA-256, CRC, all eleven member hashes, identity and source digest list, normal/optimized equality, three paired replay files, exact R47 transcript prefix and all 17 row parent links. Independently computed final tip agrees. R1 failure ZIP has empty normal result; no R1 comparison promoted. R2 preserves implementation, adds import path and missing GRAVE TIP in test only. Five shadow states full versus compact equality, actual handover counts 29 versus 10 total, 12 versus 2 at incarnation 11. Real policy updates and projection syncs unchanged, all transfer images retained, actual continuation 11 and 12. No timing or general security claims. No independent execution yet, no production authority, formal proof or source retirement."
+}
