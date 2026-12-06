@@ -1,0 +1,242 @@
+{
+  "status": "R49_SANDBOX_MATCH_SCOPED_ONLY",
+  "source_head": "464dde842273a520ae56e5d2368e183b8b11f58c",
+  "source_tree": "be381bf285701e73f1fab2764e7e8178f92a225f",
+  "parent_head": "3fb2f068ecb3960981a547a51ce8d597b31606e8",
+  "parent_tree": "7501544825560769e3fb95010d13daf3de176a47",
+  "workflow_blob": "16c053f877215be88468e3eafd5462bb0f26cad4",
+  "source_blobs": {
+    "batch_boot.py": "ad49329bfc9e323a379351420b00d8d67815f532",
+    "test_batch_boot.py": "4a7970637705879dece621775134bcc72ecbd4a3",
+    "README.md": "2bc39c12fbac51dfe22609d8bb5c8494a34d9109"
+  },
+  "source_sha256": {
+    "batch_boot.py": "3cd6f7ccb477b31532411b14a99df2725f4f81204a6d7a7020feedbf41718617",
+    "test_batch_boot.py": "fddb8f9ee1f825594e025a6dd0be8ab5b95656ec79e35b34ea0855821413c1f1"
+  },
+  "sandbox": {
+    "run": 47630782024,
+    "job": 146022606199,
+    "attempt": 1,
+    "runner": "GitHub Actions 1000446141",
+    "conclusion": "success",
+    "log_lines": 1002,
+    "artifact": {
+      "id": 15980065733,
+      "size": 15214,
+      "sha256": "f760c1f74a2bcf73261339b85a3d4578888bc5ecc7e8b097002a45dd600c3206",
+      "crc": "PASS",
+      "members": {
+        "identity.txt": "ea049f74ec529450f09fb6fe20555d9fbdb28bc9b8f4e763a88f2f1d9c9b3531",
+        "normal.json": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+        "optimized.json": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+        "reconciliation.json": "33ab628b7c77a7225564c96167c847cd61f3025e0be8687b2173c01005617a85",
+        "source-sha256.txt": "78c2a35d6bac4e1982bd01d0ed40f7c4f29f3712884d6dfd6c45063ba02c31ca",
+        "normal-replay/comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+        "normal-replay/continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+        "normal-replay/continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+        "normal-replay/interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee",
+        "optimized-replay/comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+        "optimized-replay/continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+        "optimized-replay/continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+        "optimized-replay/interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee"
+      }
+    }
+  },
+  "inputs": {
+    "r21_artifact": 15956797678,
+    "r23_artifact": 15957991959,
+    "r34_independent_artifact": 15971566072,
+    "r35_independent_artifact": 15971363497,
+    "r36_independent_artifact": 15972013347,
+    "r37_independent_artifact": 15972319290,
+    "r38_independent_artifact": 15973097250,
+    "r39_independent_artifact": 15973159681,
+    "r40_r1_failed_artifact": 15973983075,
+    "r40_r2_sandbox_artifact": 15974201810,
+    "r40_r2_independent_artifact": 15974870433,
+    "r41_sandbox_artifact": 15974294621,
+    "r41_independent_artifact": 15974104637,
+    "r42_sandbox_artifact": 15974603897,
+    "r42_independent_artifact": 15975537236,
+    "r42_independent_evidence_blob": "067b460d3d764646f5a47d1967b9244fc4a64d0c",
+    "input_member_pins": 236,
+    "fixed_source_blobs": 95,
+    "initial_run": 47626832047,
+    "initial_artifact": 15977878122,
+    "initial_artifact_sha256": "ff8bed10e77cb6b331179138f02e6f86e22a30ebd4ce50315bfb2473da4a6843",
+    "initial_artifact_members": 13,
+    "r43_sandbox_artifact": 15975323676,
+    "r43_independent_artifact": 15975683360,
+    "r43_independent_evidence_blob": "d05a183e03b2ac45aefc4754d3315f7c0c26c515",
+    "r44_sandbox_artifact": 15976426779,
+    "r44_independent_artifact": 15975843388,
+    "r44_independent_evidence_blob": "78ca4ffe55fcde11991c84c717c22b1d945e571c",
+    "r45_sandbox_artifact": 15976723154,
+    "r45_independent_artifact": 15976723645,
+    "r45_independent_evidence_blob": "b6d3f5dda650b17725743df539fcf936ec11dcd5",
+    "r46_sandbox_artifact": 15977107425,
+    "r46_independent_artifact": 15977437425,
+    "r46_independent_evidence_blob": "95d5535df73008c3a1d7870ea84dc547595682f1",
+    "r32_design_source_blob": "68086a8925e8e612b9e84b8e7b711002bf102995",
+    "r47_sandbox_artifact": 15977878122,
+    "r47_independent_artifact": 15978161734,
+    "r47_independent_evidence_blob": "90729b75c7ae8a85ffc9f3665692027c7caabce1",
+    "r48_r1_failed_artifact": 15978815701,
+    "r48_r1_failed_members": 3,
+    "r2_artifact": 15978174602,
+    "r2_artifact_sha256": "7767d41c7b37669202f8d2c167b9dd05274c1f78a2628a7aa6b85b15a8067324",
+    "r2_artifact_members": 11,
+    "r48_r2_sandbox_artifact": 15978174602,
+    "r48_r2_independent_artifact": 15978747673,
+    "r48_r2_independent_evidence_blob": "b8070beac54b78fd3541c3114371302e3fc2975c"
+  },
+  "result": {
+    "actual_counts": [
+      {
+        "group_updates": 0,
+        "handovers": 2,
+        "projection_syncs": 1,
+        "witness_updates": 12
+      },
+      {
+        "group_updates": 0,
+        "handovers": 2,
+        "projection_syncs": 1,
+        "witness_updates": 12
+      }
+    ],
+    "actual_incarnations": [
+      13,
+      14
+    ],
+    "all_input_refinement": false,
+    "allowed": [
+      25,
+      17,
+      15,
+      3,
+      0
+    ],
+    "batch_group_updates": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "batch_interruption_requires_discard": true,
+    "batch_projection_syncs": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "causal_nodes": 99,
+    "checks": [
+      "R48_exact_replay_and_three_outputs",
+      "actual_R48_generation_twelve",
+      "five_shadow_states_exact",
+      "all_real_witness_updates_preserved",
+      "intermediate_group_and_projection_rounds_reduced",
+      "all_twelve_partial_batches_hold_and_discard",
+      "preflight_refusals_no_change",
+      "complete_history_and_projection_exact",
+      "actual_generation_thirteen",
+      "same_policy_new_term",
+      "source_and_exact_prefix_preserved"
+    ],
+    "comparison_incarnations": [
+      1,
+      3,
+      4,
+      5,
+      13
+    ],
+    "execution_permission": false,
+    "formal_python_refinement": false,
+    "full_witness_history_validated": true,
+    "histories": 7,
+    "interruption_cuts": 12,
+    "journal_rows": 92,
+    "lean_executed": false,
+    "live_general_batch_update": false,
+    "live_witness_successors_preserved": true,
+    "new_trust_layer": false,
+    "output_member_sha256": {
+      "comparisons.json": "2f098a27d75a48e7c1a7e8670dfa107fcce3f7fd307d0ed3190df133ca3e55f3",
+      "continuation-observation.json": "39aaf9c2d63d26f4aa4245a9e0347f51689cb877c450ca1b5efa3c01bb10f7e8",
+      "continuation.jsonl": "9291e65c73721e8334e19fe84fce0dbde91760362200c65780626868b50389a3",
+      "interruption-cuts.json": "347b50d0e4fe2553af189eb9eb226cc9301a8f7b8a5bb5eeab0116bc0df9adee"
+    },
+    "prior_r48_exact": true,
+    "production_authority": false,
+    "rejections": [
+      "missing_tip",
+      "wrong_tip",
+      "wrong_profile",
+      "invalid_cut",
+      "cannot_reapply_to_non_genesis",
+      "reader_no_batch_install",
+      "admin_no_batch_update",
+      "overlapping_start",
+      "closed_port",
+      "old_term_bundle"
+    ],
+    "reservation_only": [
+      8
+    ],
+    "roots": 25,
+    "sequential_group_updates": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sequential_projection_syncs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "source_retirement": false,
+    "status": "R49_SCOPED_BATCH_BOOT_PASS",
+    "total_trust_reset_counterexample": true,
+    "unpublished_bootstrap_only": true,
+    "witness_updates": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "result_sha256": "f77a7b34d7bbf9e0910b043218c203fdd79db3b1a9eb304f6e55488b9c9b2d9e",
+    "normal_optimized_byte_equal": true,
+    "replay_byte_equal": true,
+    "final_transcript_tip": "92af30a0542d16925fd195eaeeb309877cf7bd4505a35a1f449015029866c962",
+    "total_sequential_group_updates": 10,
+    "total_batch_group_updates": 0,
+    "total_sequential_projection_syncs": 10,
+    "total_batch_projection_syncs": 4,
+    "total_witness_updates_each": 30
+  },
+  "limits": {
+    "independent_ci": false,
+    "unpublished_bootstrap_only": true,
+    "interruption_fixture_scope": "four updates across three witnesses; all twelve append positions",
+    "live_general_batch_update": false,
+    "retained_external_tip_required": true,
+    "source_retirement": false,
+    "production_authority": false,
+    "execution_permission": false,
+    "all_input_refinement": false,
+    "formal_python_refinement": false,
+    "lean_executed": false,
+    "physical_runner_independence": "NO_DATA",
+    "node20_action_deprecation_warning": true
+  },
+  "observation": "Observed successful Sandbox job and 1002 decoded log lines. Container inspected both actual R48 R2 ZIPs, nine shared member bytes, and R49 actual ZIP size, SHA-256, CRC, thirteen member hashes, identity, source digest list, normal/optimized equality, four paired replay files and reconciliation. Independently recomputed the 19-row transcript extension from the certified R48 17-row prefix, both new term digests, final state image and twelve interruption prefix lengths, all matching. Five isolated paired comparisons; actual R35 witness successor calls unchanged at 30 per route in the five-state comparison; group.advance calls 10 versus zero, projection sync calls 10 versus four. Zero group.advance calls is not absence of policy updates: the explicit unpublished batch performs them through existing witness writers. Twelve four-update partial-batch cases refuse read and ordinary R36 recovery, then discard fixture. Not a general proof of all batch lengths or crash recovery. Actual incarnations 13 and 14 use 12 witness calls, one projection synchronization and two handovers each. No latency measurement, source retirement, production authority or formal proof."
+}
