@@ -1,0 +1,78 @@
+{
+  "status": "MAIN_INTEGRATION_V01_MERGED_AND_FOCUSED_MAIN_REPLAY_PASS",
+  "pr": 3720,
+  "source_head": "a79325f898a5103fc8c57d4fa1bcfa5a5bfae3e4",
+  "parent_main": "32d324059b1f9c940f5270617e77f83bba36fcc5",
+  "test_merge": "c5b6f65a0caf573f2602ea504bbf2603be66a1e8",
+  "merged_main": "e29b3e3d614c5fdbaebd4a9f74a78253fc1f4d88",
+  "tree": "9a40c116bbec177fd82521695676d4cf478bd824",
+  "merged_at": "2026-12-06T12:49:02Z",
+  "prior_independent_evidence_blob": "f2a54fc2564d7b6d33f04e9575fd538c12deb105",
+  "governance": {
+    "run": 47649629919,
+    "attempt": 1,
+    "total_jobs": 168,
+    "successful_jobs": 168,
+    "gate_job": 146087709400,
+    "gate_log_lines": 1468,
+    "strict_lean": "success",
+    "exact_head_terminal": "success",
+    "conclusion": "success"
+  },
+  "postmerge": {
+    "focused": {
+      "run": 47651386952,
+      "job": 146088015193,
+      "conclusion": "success",
+      "artifact": {
+        "id": 15988836102,
+        "size": 5007,
+        "sha256": "a01b68ba6d4857f982dfbec373534edbe35efa6ae3abd9d1bcf653ea95da24cf",
+        "crc": "PASS",
+        "members": {
+          "normal-counts.txt": "4959985ab2df48017ecc5ac8b335b7898434194b00117436eeedacec296845b4",
+          "normal.log": "48396c755a65179b5fc3d3c3017ea3b1953d1d2f289a55f469851ec72f7bc68e",
+          "identity.txt": "c984ee91767c3d348c3a6bf4336ecd7ac8502797999fb41b9d15ac7f3238d004",
+          "optimized-counts.txt": "4959985ab2df48017ecc5ac8b335b7898434194b00117436eeedacec296845b4",
+          "optimized.log": "7ea610cdb3fabca94e5bfd79fc4b008a8bca061fc239fa83ce8dfa28a0532d35",
+          "source-sha256.txt": "de4ecb845d89d469386378768fa37ee3137ded6664138f8348c731df33c8391e"
+        }
+      }
+    },
+    "cache": {
+      "run": 47651386896,
+      "job": 146088015224,
+      "conclusion": "success"
+    },
+    "sharded_audit": {
+      "run": 47651386864,
+      "conclusion": "success"
+    },
+    "runtime_full": {
+      "run": 47651386872,
+      "status": "in_progress"
+    }
+  },
+  "observed_comparisons": {
+    "source_test_merge_integrated_tree_equal": true,
+    "all_three_zip_crc": true,
+    "all_three_test_name_and_outcome_equal": {
+      "normal": 116,
+      "optimized": 13
+    },
+    "all_three_source_and_count_files_byte_equal": true,
+    "native_commits": 38
+  },
+  "limits": {
+    "default_routing_changed": false,
+    "external_effects": false,
+    "global_revocation": false,
+    "formal_python_refinement": false,
+    "physical_runner_independence": "NO_DATA"
+  },
+  "protected_pr_1558": {
+    "draft": true,
+    "state": "open",
+    "merged": false
+  }
+}
