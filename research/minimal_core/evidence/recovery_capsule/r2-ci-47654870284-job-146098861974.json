@@ -1,0 +1,53 @@
+{
+  "status": "EXACT_RECOVERED_BYTES_PASS_SCOPED_ONLY",
+  "source_head": "ed0e3af1802f824b6f11e1c92f3e60a6438e2f90",
+  "source_tree": "ee177a610fa018953875e7dd81e78a680a26cf10",
+  "capsule_head": "98e57465b0c48f2bd8131d32a648ebf7c885f6ac",
+  "capsule_tree": "5d77b46374daf832243236bc7bb9ff889985e922",
+  "capsule_receipt_blob": "c1e26b94c40f6eacef3025e2a44508e6051d6caf",
+  "workflow_blob": "297cfed17d9f131cc139ba9d3eda8d4a6f1f6cbf",
+  "r1_failure_blob": "2114d6508de473a4f743a543f7696e7816e87783",
+  "r1_failure_log_blob": "3f6b437f63f1ab6f03b2ffa714fbf7759ed25ea1",
+  "ci": {
+    "run": 47654870284,
+    "job": 146098861974,
+    "conclusion": "success",
+    "log_lines": 305,
+    "artifact": {
+      "id": 15990210635,
+      "size": 4560,
+      "sha256": "c7919db17a0a5b62079406c9dd3d330caf831c776bd6fa389c4c7dc06c31bc8c",
+      "crc": "PASS",
+      "members": {
+        "normal.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "optimized.log": "b936823b8ad124be9499e9e6cb61136b8994c2b4b11818c00214b39bb858d0a9",
+        "prior-members.json": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+        "reconciliation.json": "49d84e15455266dedb0dccbb8f481010f23c4fa25ea829730b64a09fad06a2bc"
+      }
+    }
+  },
+  "checks": {
+    "historical_files": 344,
+    "historical_workflows": 82,
+    "stage_obligations": 56,
+    "recovered_original_files": 10,
+    "original_archive_member_references": 55,
+    "r30_inner_atlas_sections": 93,
+    "r32_full_replayed_and_retained_files": 21,
+    "normal_optimized_prior_independent_equal": true,
+    "verified_original_r23_artifact_members": 12,
+    "verified_prior_r32_independent_artifact_members": 8
+  },
+  "limits": {
+    "full_reassembly": false,
+    "original_R24_R25_recovered": false,
+    "original_R29_segment_records_recovered": false,
+    "full_R30_shared_atlas_recovered": false,
+    "original_R33_R1_recovered": false,
+    "production_authority": false,
+    "lean_executed": false,
+    "main_modified_in_recovery": false,
+    "original_R32_historical_generation_certified": false
+  },
+  "observation": "MCP completed R2 job success. 305 decoded lines retrieved. Actual artifact ZIP downloaded and checked in current container, exact size, SHA-256, CRC, four member hashes, normal/optimized logs identical, prior-member inventory digest matched. R1 schema failure and exact original decoded log remain preserved. Only historical file recovery and scoped deterministic R32/R30 reconstruction certified; missing originals and integration remain HOLD."
+}
