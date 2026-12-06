@@ -1,0 +1,692 @@
+{
+  "status": "ADDITIVE_INDEX_CORRECTION_NOT_CERTIFICATION",
+  "inventory": {
+    "path": "research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json",
+    "blob": "4adcc9f10d172f940ffd0740ce0a79804b4bfe18",
+    "head": "6a2ab0f28d3f55f96d240872179f98563768eb29"
+  },
+  "reason": "The full 82-workflow inventory was retained, but per-stage historical_workflow_paths were empty due to matching the stage directory pattern against workflow filenames. This additive supplement supplies those associations without overwriting the original inventory. Unassigned records remain explicit.",
+  "stages": [
+    {
+      "stage": 1,
+      "workflows": []
+    },
+    {
+      "stage": 2,
+      "workflows": []
+    },
+    {
+      "stage": 3,
+      "workflows": []
+    },
+    {
+      "stage": 4,
+      "workflows": []
+    },
+    {
+      "stage": 5,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r5-research.yml",
+          "blob": "6daf9d5e4ab6c6291ceab793b855b83e5c5b1f2e",
+          "size": 2949
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r6-research.yml",
+          "blob": "d809badb0f0b120db45f13a5f64b727ab68b3562",
+          "size": 4959
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r7-r2-research.yml",
+          "blob": "e8e4a61bdd30be0be9dfb65b069480ea639d7a66",
+          "size": 6195
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r7-research.yml",
+          "blob": "30111340d986e3a9047eab18cda0830df0e5d59b",
+          "size": 5896
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r8-r2-research.yml",
+          "blob": "49c11f3f05db6ad47b287830ce3761c7f7a9bdd7",
+          "size": 7240
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r8-research.yml",
+          "blob": "a96143d0ecabaa180ae7609c10a343ca7384e4d2",
+          "size": 6941
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r9-research.yml",
+          "blob": "53ee281f6455c9a569a69e7fc736f7a52199deff",
+          "size": 8920
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r10-research.yml",
+          "blob": "b4ec001477319aea1cc5c4251dfe8608d5db6f5d",
+          "size": 3998
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r11-research.yml",
+          "blob": "c9954749c86e0b4b10dd367bea9e3418dacafaaf",
+          "size": 4378
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r11-scope-research.yml",
+          "blob": "8968b8dba9caa0eae00faf84bf11259f7f0a4a96",
+          "size": 4379
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r12-research.yml",
+          "blob": "97f4e011c0bbbfd60f1db32af72c1b6d4f4f0868",
+          "size": 3761
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r13-research.yml",
+          "blob": "ffb80430ad932bf09f400a192e034da151b6dee9",
+          "size": 4625
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r14-research.yml",
+          "blob": "a33dc7064df9d347815ef2bfc80710e5a4a856e4",
+          "size": 5052
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r15-independent.yml",
+          "blob": "92d845552accb9bea9d31a319d48430c9059abc6",
+          "size": 9933
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r15-research.yml",
+          "blob": "b6b1330d5ce86aa770947111274d6fbcae4b1390",
+          "size": 5330
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r16-research.yml",
+          "blob": "5440689eff1af98d9118c5ebb4c60e7096f12a04",
+          "size": 4931
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r17-research.yml",
+          "blob": "f36e8981ea168612da83bd8d30af8f2705cdbfa5",
+          "size": 4749
+        }
+      ]
+    },
+    {
+      "stage": 18,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r18-r2-independent.yml",
+          "blob": "2969ce10c1cd5e50aff483c4d7394baa58012900",
+          "size": 13576
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r18-r2-research.yml",
+          "blob": "3625170d0434b69fb9cd78ce3307ae81161c1260",
+          "size": 7104
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r18-research.yml",
+          "blob": "931ffae2dcdf3b22d590f11749fae7d45086018a",
+          "size": 6238
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r19-research.yml",
+          "blob": "d918867b94f8b1e536a1d92d91e3385d31c443ac",
+          "size": 4610
+        }
+      ]
+    },
+    {
+      "stage": 20,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r20-independent.yml",
+          "blob": "27bea31ae07423afeb4d63a296f38b99861b7d8d",
+          "size": 11036
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r20-research.yml",
+          "blob": "bd5a58c466278eebd47f0a0cd4c6206384a8834e",
+          "size": 5892
+        }
+      ]
+    },
+    {
+      "stage": 21,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r21-independent.yml",
+          "blob": "568f744f0435a24167554fc80b6d086ec838df38",
+          "size": 14099
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r21-research.yml",
+          "blob": "79a56c4efc9e62be028819d535a92beeccfda93b",
+          "size": 7422
+        }
+      ]
+    },
+    {
+      "stage": 22,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r22-r2-independent.yml",
+          "blob": "16eb4c0ddf097263496cdffd51e213f95a243d45",
+          "size": 16662
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r22-r2-research.yml",
+          "blob": "11947f0739693be82f8b5870b46f2966b1e629db",
+          "size": 7106
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r22-research.yml",
+          "blob": "cf6efef4a66764d3fea1d05844b35a176d94d4ef",
+          "size": 6489
+        }
+      ]
+    },
+    {
+      "stage": 23,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r23-independent.yml",
+          "blob": "8b62dad90fdcc6e2abee6e876c55930376499bd3",
+          "size": 13632
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r23-research.yml",
+          "blob": "b169dc0d8da3db9dadab23c9fb3ec24d52a39be4",
+          "size": 7783
+        }
+      ]
+    },
+    {
+      "stage": 24,
+      "workflows": []
+    },
+    {
+      "stage": 25,
+      "workflows": []
+    },
+    {
+      "stage": 26,
+      "workflows": []
+    },
+    {
+      "stage": 27,
+      "workflows": []
+    },
+    {
+      "stage": 28,
+      "workflows": []
+    },
+    {
+      "stage": 29,
+      "workflows": []
+    },
+    {
+      "stage": 30,
+      "workflows": []
+    },
+    {
+      "stage": 31,
+      "workflows": []
+    },
+    {
+      "stage": 32,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r32-independent-replay.yml",
+          "blob": "d8208f80ee85175494dff907b9dcd4145d616229",
+          "size": 10909
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r32-recovered-replay.yml",
+          "blob": "7c5d1fd1578b07990ef0342e088bc03249735bfd",
+          "size": 7445
+        }
+      ]
+    },
+    {
+      "stage": 33,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r33-r3-independent.yml",
+          "blob": "a8e4988d5146421843fcf7ea9c0dc5537484760f",
+          "size": 9401
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r33-r3-research.yml",
+          "blob": "39d5f65029525244025a85c1e51ac2a9dd08c7f3",
+          "size": 4588
+        }
+      ]
+    },
+    {
+      "stage": 34,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r34-independent.yml",
+          "blob": "661b26395b83565d2de39da9441ac8d705b39368",
+          "size": 11153
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r34-research.yml",
+          "blob": "a8657afe13517d180c53b5a2c065614ac01ef647",
+          "size": 8022
+        }
+      ]
+    },
+    {
+      "stage": 35,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r35-independent.yml",
+          "blob": "fe246384be2c27cf15004a564507aaa661b63988",
+          "size": 13393
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r35-research.yml",
+          "blob": "53dde435d3ba0f113f58898dab8ceb85f39a0b87",
+          "size": 10243
+        }
+      ]
+    },
+    {
+      "stage": 36,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r36-independent.yml",
+          "blob": "93f5585ab74a966f8f4f4ed7c280c6148f610f82",
+          "size": 15506
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r36-research.yml",
+          "blob": "56f5bbaef899bfe7f25f10f61e27d477447f0725",
+          "size": 12381
+        }
+      ]
+    },
+    {
+      "stage": 37,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r37-independent.yml",
+          "blob": "dc3aec2ad0f5a1e9ccd1f48a21a0fec1b551a9fa",
+          "size": 17611
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r37-research.yml",
+          "blob": "9d653aff58d3ad5f29d987dc8244e3b8fc144dda",
+          "size": 14488
+        }
+      ]
+    },
+    {
+      "stage": 38,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r38-independent.yml",
+          "blob": "4d5d7668049c057fa5eb81438e2db7f7417c9319",
+          "size": 19891
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r38-research.yml",
+          "blob": "69205f37c5e675c00cab415e5c407afa49e95626",
+          "size": 16740
+        }
+      ]
+    },
+    {
+      "stage": 39,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r39-independent.yml",
+          "blob": "398ed7c845a8797e7a954eaef9264bcfdfd41b6f",
+          "size": 22684
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r39-research.yml",
+          "blob": "c70fb3ddc4fe400927aa1b246e0b3b1d56eeb73b",
+          "size": 19521
+        }
+      ]
+    },
+    {
+      "stage": 40,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r40-r2-independent.yml",
+          "blob": "a5f6d1741e1885f75c38b6ff2034d50738873f92",
+          "size": 29503
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r40-r2-research.yml",
+          "blob": "a8c7f97ca4dc64a6e6405acaa602d2e6971362aa",
+          "size": 25953
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r40-research.yml",
+          "blob": "7c904f4640168bc6adf9b762a87d0107df5436fe",
+          "size": 21935
+        }
+      ]
+    },
+    {
+      "stage": 41,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r41-independent.yml",
+          "blob": "daa757458c1c4ac3baf9a6278de67e4d88041a94",
+          "size": 32701
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r41-research.yml",
+          "blob": "2a6a79e3027117036b4e5a59052858e696d124e6",
+          "size": 29278
+        }
+      ]
+    },
+    {
+      "stage": 42,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r42-independent.yml",
+          "blob": "3332bf5ce30a5a474771d6aa2643bf007f97c588",
+          "size": 36456
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r42-research.yml",
+          "blob": "a7b63de317b3b1aaa6e2ac16a6a7dd64ee9d0072",
+          "size": 32380
+        }
+      ]
+    },
+    {
+      "stage": 43,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r43-independent.yml",
+          "blob": "5bd7a39342ebc08e087704fd113c2cadf68ad061",
+          "size": 37992
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r43-research.yml",
+          "blob": "18b34cde768d27ac7d28ddb7c0b045ff1529ed26",
+          "size": 34438
+        }
+      ]
+    },
+    {
+      "stage": 44,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r44-independent.yml",
+          "blob": "770c94b5a87c5113e691037fd3abde06de6a1651",
+          "size": 40690
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r44-research.yml",
+          "blob": "6608f5351d8f693c46cf281be62b81f1421e69b5",
+          "size": 37139
+        }
+      ]
+    },
+    {
+      "stage": 45,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r45-independent.yml",
+          "blob": "65a7499a591f42f5454b9e355c16b6fc886c030a",
+          "size": 45007
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r45-research.yml",
+          "blob": "0a2dcf6e4b79c7886f4a43ffa853ee07d779dc93",
+          "size": 40885
+        }
+      ]
+    },
+    {
+      "stage": 46,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r46-independent.yml",
+          "blob": "a2062828c0489fcceec84f9f2ea020077c9ea316",
+          "size": 49600
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r46-research.yml",
+          "blob": "c135c939730cd19ff8b9aeef2d962631f76c9154",
+          "size": 45525
+        }
+      ]
+    },
+    {
+      "stage": 47,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r47-independent.yml",
+          "blob": "225436a18c0f5bb0d1f6aaa652e7471f6008da76",
+          "size": 53955
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r47-research.yml",
+          "blob": "c1eb1759244931f0a4acbff213c28e1f7c29da9b",
+          "size": 49791
+        }
+      ]
+    },
+    {
+      "stage": 48,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r48-r2-independent.yml",
+          "blob": "2de611e15a532cdc7c90474ba2bd67432b4519f0",
+          "size": 59525
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r48-r2-research.yml",
+          "blob": "897ab61e49622fe8ccd706e11ca2dcd9b8ebb57e",
+          "size": 55477
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r48-research.yml",
+          "blob": "da8e2cf0d8ef1d7bdaf99ddded821c90f1a38e88",
+          "size": 52584
+        }
+      ]
+    },
+    {
+      "stage": 49,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r49-independent.yml",
+          "blob": "361e5fc0fcd0f8f6bda6ed9d3ee33bc2a2ef08ed",
+          "size": 64192
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r49-research.yml",
+          "blob": "16c053f877215be88468e3eafd5462bb0f26cad4",
+          "size": 60307
+        }
+      ]
+    },
+    {
+      "stage": 50,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r50-independent.yml",
+          "blob": "5a54598ba41f013d776000232711db15c699c561",
+          "size": 69194
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r50-research.yml",
+          "blob": "3d21c3a65e04ce4adabb569b697a2784d4433ebd",
+          "size": 65307
+        }
+      ]
+    },
+    {
+      "stage": 51,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r51-independent.yml",
+          "blob": "8c88add0a7b8d264f2a993943b1d9aa528c3a8f1",
+          "size": 72985
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r51-research.yml",
+          "blob": "8e3561bcb756317de5a979628c279b545423d0b5",
+          "size": 69092
+        }
+      ]
+    },
+    {
+      "stage": 52,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r52-independent.yml",
+          "blob": "1ec36d1993a34491c8ae2de9f0585dfcfe9741f0",
+          "size": 77263
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r52-research.yml",
+          "blob": "452440359e6eca520b11ba1b8f16e5ef7a10a4a0",
+          "size": 73379
+        }
+      ]
+    },
+    {
+      "stage": 53,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r53-independent.yml",
+          "blob": "5b70c37814b4804ef7503f018f54e270f2b3364e",
+          "size": 80985
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r53-research.yml",
+          "blob": "97755443124ce5c0a27df59b64bb4ef47ea4ce3d",
+          "size": 76688
+        }
+      ]
+    },
+    {
+      "stage": 54,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r54-independent.yml",
+          "blob": "6a4ba913dda81db141b715b0bda8804e11ddbb17",
+          "size": 84596
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r54-research.yml",
+          "blob": "9b74b4f83f828cceaa4fc6970bc8ec34fbb65ac8",
+          "size": 79993
+        }
+      ]
+    },
+    {
+      "stage": 55,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r55-independent.yml",
+          "blob": "dc454a6aa017f49a9615dd042ce56be9a11bd407",
+          "size": 89679
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r55-research.yml",
+          "blob": "509b26b92ba6631ef8e2f56069085755ee85468f",
+          "size": 84699
+        }
+      ]
+    },
+    {
+      "stage": 56,
+      "workflows": [
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r56-independent.yml",
+          "blob": "8e0e208cab4fda905740e20c1e77809fc155effe",
+          "size": 95663
+        },
+        {
+          "path": ".github/workflows/kuuos-minimal-core-r56-research.yml",
+          "blob": "a1c0d7ae6af9f2ea8c2d445d2691121d1842c597",
+          "size": 90105
+        }
+      ]
+    }
+  ],
+  "unassigned": [],
+  "workflow_count": 82,
+  "assigned": 82
+}
