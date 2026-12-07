@@ -1,0 +1,25 @@
+MANIFEST_OBSERVATION {"byte_equal": true, "current_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "exists": true, "expected_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "is_file": true, "is_symlink": false, "object_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "object_bytes": 36699, "object_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076", "old_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "regular": true, "relative_path": "research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "worktree_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "worktree_bytes": 36699, "worktree_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076"}
+R32_FIXTURE_SITE_COUNT 1
+MANIFEST_OBSERVATION {"byte_equal": true, "current_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "exists": true, "expected_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "is_file": true, "is_symlink": false, "object_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "object_bytes": 36699, "object_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076", "old_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "regular": true, "relative_path": "research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "worktree_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "worktree_bytes": 36699, "worktree_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076"}
+MANIFEST_PIN_DISPATCH {"expected": "4dc49808cccd1003e7abf773203283081aa75c15", "original_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "path": "research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "requested": "4dc49808cccd1003e7abf773203081aa75c15"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4c.py", line 121, in <module>
+    run(None if sys.argv[1]=='verify' else Path(sys.argv[1]))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4c.py", line 104, in run
+    verify_prior()
+    ~~~~~~~~~~~~^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4c.py", line 56, in verify_prior
+    rec=original.verify_prior()
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4.py", line 42, in verify_prior
+    r3.pin(CAP/'restart_manifest.json','4dc49808cccd1003e7abf773203081aa75c15')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4c.py", line 51, in route
+    need(oid==MANIFEST,'manifest_requested_pin')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/memoryos/inputs.py", line 21, in need
+    if not ok:raise ValueError(reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: manifest_requested_pin
