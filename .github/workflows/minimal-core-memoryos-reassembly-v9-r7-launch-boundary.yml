@@ -1,0 +1,108 @@
+name: Minimal Core reassembly v9 R7 R53-R56 launch boundary sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r7-launch-boundary.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r7-launch-boundary
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R6 independent and original V8 R3 launch inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'd514db09f3c983cd7034a172ddb01361fffe8c01'
+            test "$(git rev-parse HEAD^{tree})" != "$(git rev-parse HEAD^^{tree})"
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_launch_boundary_v9_r7 verify
+            python3 -B -O -m research.minimal_core.integration.reassemble_launch_boundary_v9_r7 verify
+          } 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-preflight.log"
+      - name: Observe original admitted launch workers through R6 mixed readout and recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_launch_boundary_v9_r7 "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode" > "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode.log"
+          done
+          diff -qr -x timing.json -x reuse-timing.json "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-normal" "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-optimized"
+          echo 'PASS deterministic evidence equal'
+      - name: Preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r7-launch-boundary'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-normal" "$D"
+          cp "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-preflight.log" "$D/preflight.log"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'result.json').read_bytes())
+          if r['status']!='SCOPED_REASSEMBLY_V9_R7_LAUNCH_BOUNDARY_PASS' or r['actual_nested_workers']!=21 or r['synthetic_immediate_refusals']!=19320 or r['synthetic_batch_refusals']!=19320 or r['extra_denied_launches']!=8 or r['extra_denied_nested_workers']!=0 or r['original_v8_result_exact'] is not True or r['full_R6_scope_launch_authorized'] is not False or r['full_integration'] is not False or r['production_authority'] is not False or r['execution_permission'] is not False:raise ValueError('scope')
+          src=Path(os.environ['RUNNER_TEMP'])/'reassembly-v9-r7-launch-boundary-optimized'
+          for x in (p for p in src.rglob('*.json') if p.name in ('timing.json','reuse-timing.json')):
+              dst=p/'optimized-timings'/x.relative_to(src);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,dst)
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_deterministic_equal=True,timing_equality_claimed=False,files=files,scope=r['scope'],full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R7 R53-R56 launch boundary sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed ordinary observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r7-launch-boundary-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode" "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          if [ -f "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-preflight.log" ]; then cp "$RUNNER_TEMP/reassembly-v9-r7-launch-boundary-preflight.log" "$D/preflight.log"; fi
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve reassembly v9 R7 failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reassembly-v9-r7-launch-boundary-failure
+          path: |
+            ${{ runner.temp }}/reassembly-v9-r7-launch-boundary-normal/
+            ${{ runner.temp }}/reassembly-v9-r7-launch-boundary-optimized/
+            ${{ runner.temp }}/reassembly-v9-r7-launch-boundary-normal.log
+            ${{ runner.temp }}/reassembly-v9-r7-launch-boundary-optimized.log
+            ${{ runner.temp }}/reassembly-v9-r7-launch-boundary-preflight.log
+          if-no-files-found: error
