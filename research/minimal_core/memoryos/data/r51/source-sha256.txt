@@ -1,0 +1,2 @@
+0c3dd56e7ee9ae9f70fe716385ef305653a71757df5d615eb3354e5393718b32  research/minimal_core/r51/direct_boot.py
+cbf7d5ffdcd21404a86fb20309ea7b9500fd457158a4729ff40b52fc06894974  research/minimal_core/r51/test_direct_boot.py

@@ -1,0 +1,21 @@
+{"detail": {"histories": {"independent": {"evidence_blob": "27116c2c7626612919d37250f9f782e966533d2d", "journal_sha256": "4f61fe15a9d2227f0c50d60ccc26d56d14ef870dfcdc073dad7af01b4f2ae465", "memorial_sha256": "d209388e6153ef3078a7b98650b820415004826549407588c59868207c5ca1c8", "terminal_tip": "47fc7dff18e02b09156f3f8d9a8ca0e371e5639f4ce9d62abfbbecc15d26ef4f"}, "initial": {"evidence_blob": "05d35a9da8730048e48deb14a19aaa8009702615", "journal_sha256": "44a73c23b40fc5e3e719f6298ba14687e23048edb7bb073118f68ebbecfcc68b", "memorial_sha256": "aaea6388cbb5f1baa2e1f75cf399e0fd0181d1ce38fe53d0c7968b23c74d6c1a", "terminal_tip": "094341adc6a366d543e12057fafa45a5e4e3ac023b1187b603de6ac1e876448c"}}}, "name": "two-exact-ancestor-journals-and-memorials", "ok": true}
+{"detail": {"reason": "receipt_scope"}, "name": "ancestor-receipt-cannot-authorize-new-generation", "ok": true}
+{"detail": {"reason": "old_ingress_closed"}, "name": "ancestor-r9-identity-not-admitted-even-while-active", "ok": true}
+{"detail": {"reason": "successor_not_selected"}, "name": "new-generation-candidate-not-yet-selected", "ok": true}
+{"detail": {"leases": {"r16-work": {"commit": "3bbbe177c465c2dc7a41efd119032932b6b94de7", "git_blob": "009750d9ca0a463eedfd828c629656a42b1200b3", "path": "research/minimal_core/r16/generation_base_r16.py", "sha256": "f0ec1e2ea6396691be977acafd19456114c5ee89422ad2f290092e6730aa5020"}}}, "name": "old-r16-work-lease", "ok": true}
+{"detail": {"phase": "FADE"}, "name": "fade-stops-new-r16-ingress", "ok": true}
+{"detail": {"reason": "old_ingress_closed"}, "name": "late-old-r16-work-refused", "ok": true}
+{"detail": {"reason": "dependency_or_quiescence_unresolved"}, "name": "unfinished-work-blocks-review", "ok": true}
+{"detail": {"leases": {}}, "name": "drain-old-r16-work", "ok": true}
+{"detail": {"reason": "autophagy_not_complete"}, "name": "incomplete-recovery-blocks-review", "ok": true}
+{"detail": {"authority_granted": false, "recovered": 7}, "name": "seven-declarations-harvested-without-authority", "ok": true}
+{"detail": {"reason": "authorization_or_quiescence_missing"}, "name": "close-without-authorization-refused", "ok": true}
+{"detail": {"no_execution_license": true, "phase": "QUARANTINE"}, "name": "separate-review-authorization-and-closure", "ok": true}
+{"detail": {"reason": "stable_observation_required"}, "name": "grave-before-reobservation-refused", "ok": true}
+{"detail": {"old_identities_not_reactivated": true, "phase": "ALERT"}, "name": "alert-suspends-successor-without-resurrecting-ancestors", "ok": true}
+{"detail": {"cases": 59, "diagnostics": {"generation": {"cases": 23, "sha256": "62f29de394b4387457624363fee6b8c13516dec2f8c58300f976638cb953beb7"}, "legacy": {"cases": 5, "sha256": "f32ead19427d780095f06eebe863317b3faa8bbba11f956fafbf36d2ffb4547e"}, "partial": {"cases": 31, "sha256": "b2e4d2b497b721e416128ce3acd5d083ad01e4dc48103b95c114dda701600044"}}, "phase": "OBSERVED"}, "name": "actual-post-close-generation-partial-and-legacy-replay", "ok": true}
+{"detail": {"ancestor_retired_paths": 4, "phase": "GRAVE", "recovered": 7, "scoped_retired_paths": 2}, "name": "second-scoped-grave-preserves-entire-selected-ancestor-memorial", "ok": true}
+{"detail": {"denied_identities": 6, "same_tip": true}, "name": "both-generations-stay-nonresurrectable", "ok": true}
+{"detail": {"phase": "GRAVE", "replayed": 3, "tip": "84f389bc7a2d4b18e4e907e60eb2b426983f5ab6e4e5ced55897a7112a6d38ff"}, "name": "restart-and-exact-replay-preserve-second-memorial", "ok": true}
+{"detail": {"reason": "external_checkpoint_mismatch"}, "name": "external-tip-detects-second-generation-tail-rollback", "ok": true}
+{"ancestor_branches": 2, "ancestor_retired_paths": 4, "canonical_grave_paths_added": 0, "cases": 20, "dependency_boundary": {"forbidden_import_attempts": 0, "old_module_imports": 0, "old_search_paths": 0}, "failed_cases": [], "final_phase": "GRAVE", "formal_refinement": "NO_DATA", "new_scoped_retired_paths": 2, "post_close_cases": 59, "production_authority": false, "production_retirement": false, "recovered_components": 7, "repository_deletion": false, "scope": "isolated R21 second-generation research selector only", "selected_ancestor": "independent", "status": "RUNTIME_CHECK_PASSED", "terminal_tip": "84f389bc7a2d4b18e4e907e60eb2b426983f5ab6e4e5ced55897a7112a6d38ff", "version": "r21_second_lifecycle_summary_v1"}

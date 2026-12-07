@@ -1,0 +1,2 @@
+2914561cc2066ca77361c76e5c422ea44cd62fe3a3f4193932a13ee9cfd79208  research/minimal_core/r42/scoped_selector.py
+fb4c19489591b5cbfcf507587321ef7aeb4dbd8c804ad69caa2e4697410188d3  research/minimal_core/r42/test_scoped_selector.py
