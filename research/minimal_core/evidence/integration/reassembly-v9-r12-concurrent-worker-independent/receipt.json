@@ -1,0 +1,461 @@
+{
+  "actual_inflight_death_recovered": false,
+  "authority": false,
+  "complete_runtime_dependency_proof": false,
+  "deterministic_files": 31,
+  "execution_permission": false,
+  "files": {
+    "independent-comparison.json": "c042a153089cfadfda4b1737039ac61f41cbf10ff9d2f70179c695009883079f",
+    "normal/cross-scope.json": "3c1b4b11d1cd21dc3ef49611d96bb162ef3f56d645ebba903f76caf926677d2f",
+    "normal/group-1.json": "c98b61d9e845558b77e8ab0c9582b9a9f01a60f325e005b8963555e3ad7a3c3f",
+    "normal/group-3.json": "4d8f3b0f5a1f7ec9b2d6413816be1ea3efcfa200a0ea3ed5bf5047b5df5bc596",
+    "normal/original-overlap.json": "527e68bf45ab9db0a30869241e3bd5b841942c9926361268f408e6ebb3904ab5",
+    "normal/result.json": "d924a3f142925f03e98008ccc01369744913863ce3b9da42dd611f1ad074922f",
+    "normal/stopped-ports.json": "134a15ddf28276c54c9df9e04fc577de5c78f0855f8d3bdb399113883d200971",
+    "normal/survivors.json": "bacf3a4b8466abf384230bdc0c1e2e297cc91e75eb04a43460643078ba9bc2e2",
+    "normal/workers/1/boot.json": "9161c2457808da778b45f3bcb0500cdddd1b4aa8914f5bbbaa23dc6ab569f089",
+    "normal/workers/1/cost-planning.json": "93b4712455b5548f1ea90b183a63e2f355caa7233b0455a388690e1a0f74211e",
+    "normal/workers/1/hierarchy.json": "78f82ae8abe3a94fa6f92652f6bb00cbdc47f375b84be2596ea577aa7f7c0826",
+    "normal/workers/1/stop.json": "bd7063f710d8cdf36e2bfacb48d11f37b963cb0416b39c9c7c20a629611db6fe",
+    "normal/workers/1/timing.json": "c1b7c5bb95f659540d7ca208375ff3d57d4c456e72de1a286421f1d7becddd55",
+    "normal/workers/2/boot.json": "947449b1ad62900b02282ba716560e1cb443f662b5ba435e7aa6b3eb80518b1f",
+    "normal/workers/2/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "normal/workers/2/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "normal/workers/2/stop.json": "a74457b854f83db888b990ca31766220f3a7eb87cbef11a3cb0f504e5cebda8b",
+    "normal/workers/2/timing.json": "c396ca62f9ac7119dc8001ec63cc4e8d488c32ff83c7c9f9c35d280979a84c1b",
+    "normal/workers/3/boot.json": "a65a77007590caf780fea82e7c78f09208efe276da0c39f1852478416fd40f3a",
+    "normal/workers/3/cost-planning.json": "f2f8abceb968fbfa2c805222e7b721bad92e8f8885b0ce9899e2709fdda727f1",
+    "normal/workers/3/hierarchy.json": "f349fd509b5c33880129d2d57df6681a426f524e1b87526faa00faec58deeded",
+    "normal/workers/3/stop.json": "a96162562cf6473bdb0a0615f485c19c3864751ffdbd30fba4b4a540c0b9e324",
+    "normal/workers/3/timing.json": "0549d6a219ebaa87d620502aea9dd4a20f0b27191384a4851e1f17dd917289d9",
+    "normal/workers/4/boot.json": "36d78e749f4340a1251dff986f4397c09db49d0f86723816b53f3a1afb2cb3f8",
+    "normal/workers/4/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "normal/workers/4/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "normal/workers/4/stop.json": "5e0fd58d9c350a91963ee93b092dc7819fd30f69199f80bfd52584d42fb0a690",
+    "normal/workers/4/timing.json": "1affe1fc726969e00726aaea625f2777233671d9af3597b211c467fd9a5a2bef",
+    "normal/workers/5/boot.json": "386e081628eb0253ba56f26b28c025cb1b2c80f108688c892396f81b1eaf9ba4",
+    "normal/workers/5/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "normal/workers/5/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "normal/workers/5/stop.json": "d27a5606c93169d2444a913e1d304a89925c93abb2ba5651ae7df6abbae0bed8",
+    "normal/workers/5/timing.json": "f5dc5eecdbc48da11e10a7806eff3aaa85f09c41c5100cad0a5fb79898e150de",
+    "normal/workers/6/boot.json": "89528841d6e716794c5a94aa7dc4156404267fea350ee1ad363eee9ea8234ded",
+    "normal/workers/6/cost-planning.json": "276bcd4942640007f91dcddcda810dcb7941b832ebd330703ed3f3dc9945f18e",
+    "normal/workers/6/hierarchy.json": "c1b3daab9372dbc0dc361c5f3a3fc34a0a9bd6fdfa26d026ef279b8e348760e5",
+    "normal/workers/6/stop.json": "a4f59e86cccd2f9418b85ab00bc23cece0df4b26afd9de71bee1a0e7e45a3e06",
+    "normal/workers/6/timing.json": "f7e9654a325bf4895cf6df01e7126be27fb4b39f6e4f7f5a32f9d5ad7642b46d",
+    "optimized/cross-scope.json": "3c1b4b11d1cd21dc3ef49611d96bb162ef3f56d645ebba903f76caf926677d2f",
+    "optimized/group-1.json": "c98b61d9e845558b77e8ab0c9582b9a9f01a60f325e005b8963555e3ad7a3c3f",
+    "optimized/group-3.json": "4d8f3b0f5a1f7ec9b2d6413816be1ea3efcfa200a0ea3ed5bf5047b5df5bc596",
+    "optimized/original-overlap.json": "527e68bf45ab9db0a30869241e3bd5b841942c9926361268f408e6ebb3904ab5",
+    "optimized/result.json": "d924a3f142925f03e98008ccc01369744913863ce3b9da42dd611f1ad074922f",
+    "optimized/stopped-ports.json": "134a15ddf28276c54c9df9e04fc577de5c78f0855f8d3bdb399113883d200971",
+    "optimized/survivors.json": "bacf3a4b8466abf384230bdc0c1e2e297cc91e75eb04a43460643078ba9bc2e2",
+    "optimized/workers/1/boot.json": "9161c2457808da778b45f3bcb0500cdddd1b4aa8914f5bbbaa23dc6ab569f089",
+    "optimized/workers/1/cost-planning.json": "93b4712455b5548f1ea90b183a63e2f355caa7233b0455a388690e1a0f74211e",
+    "optimized/workers/1/hierarchy.json": "78f82ae8abe3a94fa6f92652f6bb00cbdc47f375b84be2596ea577aa7f7c0826",
+    "optimized/workers/1/stop.json": "bd7063f710d8cdf36e2bfacb48d11f37b963cb0416b39c9c7c20a629611db6fe",
+    "optimized/workers/1/timing.json": "1190249f940b332a862649064cb2600484b733c8c30323ec7d3328dc5a4b4679",
+    "optimized/workers/2/boot.json": "947449b1ad62900b02282ba716560e1cb443f662b5ba435e7aa6b3eb80518b1f",
+    "optimized/workers/2/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "optimized/workers/2/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "optimized/workers/2/stop.json": "a74457b854f83db888b990ca31766220f3a7eb87cbef11a3cb0f504e5cebda8b",
+    "optimized/workers/2/timing.json": "e3c44fa3dc57c1fdf8526a2c3b797b194c2fe890b3a7fb2a536484e827b4d326",
+    "optimized/workers/3/boot.json": "a65a77007590caf780fea82e7c78f09208efe276da0c39f1852478416fd40f3a",
+    "optimized/workers/3/cost-planning.json": "f2f8abceb968fbfa2c805222e7b721bad92e8f8885b0ce9899e2709fdda727f1",
+    "optimized/workers/3/hierarchy.json": "f349fd509b5c33880129d2d57df6681a426f524e1b87526faa00faec58deeded",
+    "optimized/workers/3/stop.json": "a96162562cf6473bdb0a0615f485c19c3864751ffdbd30fba4b4a540c0b9e324",
+    "optimized/workers/3/timing.json": "1a5a064eee7b2aa5f060fc2a8314cef85553f00c1efa5c97bbb5eb1fa2f67fb6",
+    "optimized/workers/4/boot.json": "36d78e749f4340a1251dff986f4397c09db49d0f86723816b53f3a1afb2cb3f8",
+    "optimized/workers/4/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "optimized/workers/4/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "optimized/workers/4/stop.json": "5e0fd58d9c350a91963ee93b092dc7819fd30f69199f80bfd52584d42fb0a690",
+    "optimized/workers/4/timing.json": "14318db0eb29f75946c4a456caa19fc1e2ce8aab37cfadbc12892a597c1148df",
+    "optimized/workers/5/boot.json": "386e081628eb0253ba56f26b28c025cb1b2c80f108688c892396f81b1eaf9ba4",
+    "optimized/workers/5/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "optimized/workers/5/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "optimized/workers/5/stop.json": "d27a5606c93169d2444a913e1d304a89925c93abb2ba5651ae7df6abbae0bed8",
+    "optimized/workers/5/timing.json": "394223f0abda2ad4cf8646015f848176e3a28715e00263fb41b5a780db3ab8fa",
+    "optimized/workers/6/boot.json": "89528841d6e716794c5a94aa7dc4156404267fea350ee1ad363eee9ea8234ded",
+    "optimized/workers/6/cost-planning.json": "276bcd4942640007f91dcddcda810dcb7941b832ebd330703ed3f3dc9945f18e",
+    "optimized/workers/6/hierarchy.json": "c1b3daab9372dbc0dc361c5f3a3fc34a0a9bd6fdfa26d026ef279b8e348760e5",
+    "optimized/workers/6/stop.json": "a4f59e86cccd2f9418b85ab00bc23cece0df4b26afd9de71bee1a0e7e45a3e06",
+    "optimized/workers/6/timing.json": "7e88df9ef95cec2d3c6ce1c6fc42aeab801749bfedd8482d762dd948e869c787",
+    "prior-reconciled/bound-transitions.json": "a5e8c6d56dea7c0f69d7cdc26e21f44f26e1d67e5c66056efc1a10b9ff94f5c4",
+    "prior-reconciled/gate-observations.json": "7741ee568e5f670c4b025349cd7f03378e84d155f7570ac6f3711fac7d2b76b8",
+    "prior-reconciled/independent-comparison.json": "4a4cb8257e3ec32867456492b75b1fe4c96dbac9809ff548531d1c1e469fa9aa",
+    "prior-reconciled/joint-observations.json": "071ef9c44f0967179043bed8a45732ffc0062970ec4bf57325507ef8153ebe3e",
+    "prior-reconciled/native-cycles.json": "bf80053de5e0823ee2bb475c57f7ed4d19400c9da314b73fbb63b95eab8af635",
+    "prior-reconciled/optimized-timings/workers/1/timing.json": "45f5981e48257629a96c274ac0c765b7327f65b39bcf1f15403190b012eaf11c",
+    "prior-reconciled/optimized-timings/workers/2/timing.json": "bfbcba91b51375daf181dade93f6f42be929b0565445e89cb6f095e264b75c3a",
+    "prior-reconciled/optimized-timings/workers/3/timing.json": "9132a41438b1319de9fb1818190bc95e53e0141f3cd77f8d6693e9782ab91d72",
+    "prior-reconciled/optimized-timings/workers/4/timing.json": "4b07bcca5e208fe0b167003098e4d7c076b5bdc39cffb108fcd6eb04a4bafc1c",
+    "prior-reconciled/optimized-timings/workers/5/timing.json": "3018f4d6e3ca96cefeeb1a6d963b78e688648acd271094698ff13ca863dae626",
+    "prior-reconciled/optimized-timings/workers/6/timing.json": "fae4499f1dad326e71a5ca2f9f7cb685d586bac2c618348c4ac5a6d1a5cfbc58",
+    "prior-reconciled/probe-result.json": "c83e8a15c39429d678055ed471b17668ec2b71f2a03861e5eade0ed6eaaff5df",
+    "prior-reconciled/refusals.json": "e5072edec2ea72dfc9b1a9224087e56f4dc1bbc10e8ddcd95f578b5884a96fcf",
+    "prior-reconciled/repair-reconciliation.json": "cbf18b6bdd6dd16650fa6de071084cd0946c28e6225f83bedf066f77439b4d9e",
+    "prior-reconciled/result.json": "6d393e698f48e343e50f5a541e39133f54a55d7b38114c3f6274ffd69935ef0d",
+    "prior-reconciled/stage-evidence/1.json": "cfb354bcd9e50151ca826f2c4fab37bacab73ae26c9754946e2c1e55cd9aed25",
+    "prior-reconciled/stage-evidence/2.json": "dcedcd5c47a823d0c639884578452aefcf0370221c3cf6ba281427012a86e4ee",
+    "prior-reconciled/stage-evidence/3.json": "8c3466dd40230bf95d32ff0dc05697d7d1d3a13d491ae5352ca98d28fd90d219",
+    "prior-reconciled/stage-evidence/4.json": "92e572404c6010456e465516d1d267954a501a9873040b41a3c496772fa6f761",
+    "prior-reconciled/stage-evidence/5.json": "8e46a753410e3796b8888c753667e7cd239c519f8ed4f4947893f0fde21a2373",
+    "prior-reconciled/stage-evidence/6.json": "20191ad98a9b1ec3429de51f9c8baaa592b2ba66964f49912324c096665f7128",
+    "prior-reconciled/stages.json": "e88e0ebaa06230db798ce208e4603c7b783603db5064eeddd18b2f1ca14731b6",
+    "prior-reconciled/structural-reconciliation.json": "7384d4f82487217a5e0a6bf0c41f60d5a2eae05fd5bccdab00c60d4cf71592be",
+    "prior-reconciled/workers/1/boot.json": "9161c2457808da778b45f3bcb0500cdddd1b4aa8914f5bbbaa23dc6ab569f089",
+    "prior-reconciled/workers/1/cost-planning.json": "93b4712455b5548f1ea90b183a63e2f355caa7233b0455a388690e1a0f74211e",
+    "prior-reconciled/workers/1/hierarchy.json": "78f82ae8abe3a94fa6f92652f6bb00cbdc47f375b84be2596ea577aa7f7c0826",
+    "prior-reconciled/workers/1/stop.json": "8050822378beb649869f0d3e7f66d035f947abe68097ea0e6603ce44d2175063",
+    "prior-reconciled/workers/1/timing.json": "b77708db0272cd6d2e14d89845551f361c3911e6bc378a9f1fb1eba4ede218c3",
+    "prior-reconciled/workers/2/boot.json": "947449b1ad62900b02282ba716560e1cb443f662b5ba435e7aa6b3eb80518b1f",
+    "prior-reconciled/workers/2/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "prior-reconciled/workers/2/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "prior-reconciled/workers/2/stop.json": "02272a5fb3b857fdfd26a5b9e88665a346c673c0046b9722f3eaeb1dede9ef8a",
+    "prior-reconciled/workers/2/timing.json": "9160a9d06af2451b4ce0cb202c61052d91d75c96c69b0b845ee01adf265253a9",
+    "prior-reconciled/workers/3/boot.json": "a65a77007590caf780fea82e7c78f09208efe276da0c39f1852478416fd40f3a",
+    "prior-reconciled/workers/3/cost-planning.json": "f2f8abceb968fbfa2c805222e7b721bad92e8f8885b0ce9899e2709fdda727f1",
+    "prior-reconciled/workers/3/hierarchy.json": "f349fd509b5c33880129d2d57df6681a426f524e1b87526faa00faec58deeded",
+    "prior-reconciled/workers/3/stop.json": "e7fc8252038070a85629729f7d7f6d1a21ef6bd14e42f0f0e6ec3d38d4127764",
+    "prior-reconciled/workers/3/timing.json": "4e3a1ea6136cf262b529074cc64133814d6cd130ceff0444d3e956d7a5acfc60",
+    "prior-reconciled/workers/4/boot.json": "36d78e749f4340a1251dff986f4397c09db49d0f86723816b53f3a1afb2cb3f8",
+    "prior-reconciled/workers/4/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "prior-reconciled/workers/4/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "prior-reconciled/workers/4/stop.json": "eccc55533a522b12cde151632857e8384d5f043e854201ab3d8f0c966e7dd2c9",
+    "prior-reconciled/workers/4/timing.json": "9ebc7c89d144f78ea016ea98a9aedeb890bfb9f508eb56442282774c384d0a0c",
+    "prior-reconciled/workers/5/boot.json": "386e081628eb0253ba56f26b28c025cb1b2c80f108688c892396f81b1eaf9ba4",
+    "prior-reconciled/workers/5/cost-planning.json": "312d1b023ca46b8ce3bf2a16ec0498670e2fe0847746f8f0b8d1b6f1d5c928b3",
+    "prior-reconciled/workers/5/hierarchy.json": "f126e3fd706d67b1619c8f97074486033501b413f7e600c6dbb9fcfb467a5cb0",
+    "prior-reconciled/workers/5/stop.json": "ae2fd3e2bc394f4524fb9bf1d7a7962a18b0548e57b9fa9b746c3a9a6cf85ab7",
+    "prior-reconciled/workers/5/timing.json": "c27899d7e460bac2db534926b878fd41397e0188301b57aac3baac7a1229342a",
+    "prior-reconciled/workers/6/boot.json": "89528841d6e716794c5a94aa7dc4156404267fea350ee1ad363eee9ea8234ded",
+    "prior-reconciled/workers/6/cost-planning.json": "276bcd4942640007f91dcddcda810dcb7941b832ebd330703ed3f3dc9945f18e",
+    "prior-reconciled/workers/6/hierarchy.json": "c1b3daab9372dbc0dc361c5f3a3fc34a0a9bd6fdfa26d026ef279b8e348760e5",
+    "prior-reconciled/workers/6/stop.json": "a4f59e86cccd2f9418b85ab00bc23cece0df4b26afd9de71bee1a0e7e45a3e06",
+    "prior-reconciled/workers/6/timing.json": "4deacdb045bbda66d9db94dee958eb97fa1451d6b65f95eda682713ddfad32ef",
+    "r12-independent-candidate-normal.log": "a2a6d1e55e859c5125a4308d34fb0baa773ccc649d8497d121e59a2c33a610f5",
+    "r12-independent-candidate-optimized.log": "a2a6d1e55e859c5125a4308d34fb0baa773ccc649d8497d121e59a2c33a610f5",
+    "r12-independent-compare.log": "fd031043d46039f7187f7fbec8fe74d49f4fd42b3e9ac074b9870aa16e71e26c",
+    "r12-independent-preflight.log": "27e216939808e144a1f305c6e102f9b494c4d6e01d3f7adb4e694e038f2e008f",
+    "r12-independent-prior-compare.log": "4c6c25bf4b5845e83b069efd431c893d660fb681127cede780a154aeb9aee4fa",
+    "r12-independent-prior-normal.log": "8fc944a8c0c7b6d32de7d96934abc41dbde2041b19b5283c41c05d10ebd53671",
+    "r12-independent-prior-optimized.log": "8fc944a8c0c7b6d32de7d96934abc41dbde2041b19b5283c41c05d10ebd53671",
+    "structural-reconciliation.json": "0df9b72d1bb2216b014ea57591151378f29addfd73606ab8405def53c43fb35e"
+  },
+  "full_integration": false,
+  "global_old_route_revocation": false,
+  "lean_executed": false,
+  "new_concurrent_adoption_certified": false,
+  "normal_optimized_sandbox_equal": true,
+  "prior_binding_checks": 5520,
+  "prior_deterministic_files": 39,
+  "prior_gates": 37,
+  "production_authority": false,
+  "relation": {
+    "authority": false,
+    "controlled_overlap": {
+      "authority": false,
+      "intercepted_constructor": true,
+      "observations": [
+        [
+          "A_inside",
+          true
+        ],
+        [
+          "B_inside",
+          true
+        ],
+        [
+          "B_after_A",
+          false
+        ],
+        [
+          "after_both",
+          true
+        ]
+      ],
+      "old_real_worker_failure_claimed": false,
+      "restored": true
+    },
+    "cross_scope_refusals": [
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 1,
+        "target": 2
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 1,
+        "target": 6
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 2,
+        "target": 1
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 2,
+        "target": 6
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 3,
+        "target": 4
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 3,
+        "target": 5
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 4,
+        "target": 3
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 4,
+        "target": 5
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 5,
+        "target": 3
+      },
+      {
+        "result": [
+          "error",
+          "Held",
+          "HOLD:stale_coordinator_evidence"
+        ],
+        "source": 5,
+        "target": 4
+      }
+    ],
+    "full_integration": false,
+    "groups": [
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "residency": [
+      {
+        "budget": 16384,
+        "read_work": {
+          "decoded_template_bytes": 1508051,
+          "root_requests": 125,
+          "template_decodes": 1535,
+          "template_hits": 1735
+        },
+        "resident_bytes": 16326,
+        "stage": 1
+      },
+      {
+        "budget": 16384,
+        "read_work": {
+          "decoded_template_bytes": 1917776,
+          "root_requests": 170,
+          "template_decodes": 1920,
+          "template_hits": 2340
+        },
+        "resident_bytes": 16326,
+        "stage": 2
+      },
+      {
+        "budget": 16384,
+        "read_work": {
+          "decoded_template_bytes": 886966,
+          "root_requests": 75,
+          "template_decodes": 875,
+          "template_hits": 1080
+        },
+        "resident_bytes": 16326,
+        "stage": 3
+      },
+      {
+        "budget": 16384,
+        "read_work": {
+          "decoded_template_bytes": 1917776,
+          "root_requests": 170,
+          "template_decodes": 1920,
+          "template_hits": 2340
+        },
+        "resident_bytes": 16326,
+        "stage": 4
+      },
+      {
+        "budget": 16384,
+        "read_work": {
+          "decoded_template_bytes": 1917776,
+          "root_requests": 170,
+          "template_decodes": 1920,
+          "template_hits": 2340
+        },
+        "resident_bytes": 16326,
+        "stage": 5
+      },
+      {
+        "budget": 0,
+        "read_work": {
+          "decoded_template_bytes": 0,
+          "root_requests": 0,
+          "template_decodes": 0,
+          "template_hits": 0
+        },
+        "resident_bytes": 0,
+        "stage": 6
+      }
+    ],
+    "stopped_ports": [
+      {
+        "result": [
+          "error",
+          "Missing",
+          "NO_DATA:worker_unavailable"
+        ],
+        "stage": 1
+      },
+      {
+        "result": [
+          "error",
+          "Missing",
+          "NO_DATA:worker_unavailable"
+        ],
+        "stage": 3
+      }
+    ],
+    "survivors": [
+      {
+        "scope_unchanged": true,
+        "stopped": 1,
+        "survivor": 2
+      },
+      {
+        "scope_unchanged": true,
+        "stopped": 1,
+        "survivor": 6
+      },
+      {
+        "scope_unchanged": true,
+        "stopped": 3,
+        "survivor": 4
+      },
+      {
+        "scope_unchanged": true,
+        "stopped": 3,
+        "survivor": 5
+      }
+    ],
+    "workers": [
+      {
+        "archive_roots": 25,
+        "authority": false,
+        "readout_sha256": "29cc20074230a666b0063cda7d1aa0bbd5513f0abd1e67d03bbe04cf303fe38f",
+        "ready_sha256": "181eb58225b54d4093c00b59efb618d4aa530b7e949be593f8ba64f2ed282909",
+        "stage": 1,
+        "stopped": true,
+        "synthetic_refusals": 920
+      },
+      {
+        "archive_roots": 17,
+        "authority": false,
+        "readout_sha256": "2e1ae265256cdad36596dcbcf26b462799b6802c54e98b2aaaef09700a8355f8",
+        "ready_sha256": "37802d5224b6ba2e5b1f28ce50ce98f09778f1ae4fb2a530f52413932fa1bd7d",
+        "stage": 2,
+        "stopped": true,
+        "synthetic_refusals": 920
+      },
+      {
+        "archive_roots": 15,
+        "authority": false,
+        "readout_sha256": "5c6e32935a02f0469a5c80738afde49597f6541b4fe8dfba87107e62eead297c",
+        "ready_sha256": "771e567f7dc72dd6a68db04faf6d3d965f4745414252fc4741d025eb764744e2",
+        "stage": 3,
+        "stopped": true,
+        "synthetic_refusals": 920
+      },
+      {
+        "archive_roots": 17,
+        "authority": false,
+        "readout_sha256": "51f7e2b563932958addc11ae462ca47f2f51870f7601fc6126c5a9721eedc48c",
+        "ready_sha256": "6c81ae40f7448d829470c78b08d8b316cdbe299b49ef9d8d85e2a2e9ed92fbfa",
+        "stage": 4,
+        "stopped": true,
+        "synthetic_refusals": 920
+      },
+      {
+        "archive_roots": 17,
+        "authority": false,
+        "readout_sha256": "424090ce965ac252d2eea3251339926732cc899411c2b5dc4372535bd5760154",
+        "ready_sha256": "e98cdd629c33c9c340cf2ab45886b4ea205707d63eed9640948ad4b1af60cf98",
+        "stage": 5,
+        "stopped": true,
+        "synthetic_refusals": 920
+      },
+      {
+        "archive_roots": 0,
+        "authority": false,
+        "readout_sha256": "e27b7ce8a0ba67db46940b8f7c6c7368486ac3a434521f5fb4f8cd0e4e6fe9f4",
+        "ready_sha256": "1e19344a1034cb0ba16a8f9e9162c8860fd980bc99377e004dbf5c65451e737c",
+        "stage": 6,
+        "stopped": true,
+        "synthetic_refusals": 920
+      }
+    ]
+  },
+  "run_id": "47926580753",
+  "same_owner_thread_safety": false,
+  "sandbox_evidence_files": 133,
+  "sandbox_head": "df19864124510afd7d872347cbf2929bf6c61e9c",
+  "sandbox_receipt_blob": "f1238661d63c2fd2d200e9d0e387ffd888d00927",
+  "sandbox_run": "47921584253",
+  "sandbox_saved_head": "d54e32863317f92349c6b0841d72fc516a01e7a1",
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R12_INDEPENDENT_PASS",
+  "tested_head": "231b8940b401ee4ef6b560744a9620c680b068db",
+  "timing_equality_claimed": false
+}
