@@ -1,0 +1,7 @@
+# Reassembly v9 R8 — shared native entry and lossless retained catalog
+
+Fixed R7 independent parent a2c93d8b84412da7375aff92a42f45e666a131d8; receipt 649e25953ad63e03f1e919ec22b89402d83cc55c. Verify all 383 R1–R7 independent evidence file hashes, the original 56-stage map (344 original files, 82 workflows, 11 historical obstructions), all original parent subtree bytes, and R7 structural reconciliation.
+
+Build a lossless content index for every ordinary retained research file and the historical/new Minimal Core workflows, preserving every distinct path, mode, content hash and Git blob. No copied source payload or deletion; equal-content paths retain distinct provenance, missing aliases stay NO_DATA. Retain exact recovered R27/R29/R30 output paths separately without claiming full original replay.
+
+Add a prospective runtime entry that delegates native observe/commit to the actual main v0.1 API and restores historical R23 roots through the existing lazy History implementation only on request. Verify 38 native commits in six actual native stores against exact ledger/snapshot bytes on the pinned main runtime in an isolated copy, 25 historical roots, selective activation, dormancy/reactivation, and refusal to treat historical evidence as a NativeTip. No execution capability from evidence, no automatic retry, no source or main retirement. This is a new shared entry candidate, not proof all 56 stages are operationally connected. Store normal/optimized exact evidence as ordinary Git files.
