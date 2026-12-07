@@ -1,0 +1,139 @@
+{
+  "authority": false,
+  "default_heldout_deltas": [
+    {
+      "configuration_checks": 0,
+      "decode_bytes": 0,
+      "decode_calls": 0,
+      "peak_payload": 0,
+      "roots": 0
+    },
+    {
+      "configuration_checks": 0,
+      "decode_bytes": 0,
+      "decode_calls": 0,
+      "peak_payload": 0,
+      "roots": 3
+    },
+    {
+      "configuration_checks": -6,
+      "decode_bytes": -32968,
+      "decode_calls": 22,
+      "peak_payload": -32,
+      "roots": 15
+    },
+    {
+      "configuration_checks": -7,
+      "decode_bytes": -22402,
+      "decode_calls": 37,
+      "peak_payload": 2,
+      "roots": 17
+    },
+    {
+      "configuration_checks": -12,
+      "decode_bytes": -78657,
+      "decode_calls": 40,
+      "peak_payload": -9,
+      "roots": 25
+    }
+  ],
+  "scope": "modeled comparisons, not calibrated timing; baseline excludes its own planning; no universal improvement",
+  "total_exceeds_cold_workload": [
+    {
+      "cold": 51120,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 5136,
+      "profile": "short_memory",
+      "roots": 3,
+      "total": 56256
+    },
+    {
+      "cold": 153360,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 349000000,
+      "profile": "search_expensive",
+      "roots": 3,
+      "total": 349153360
+    },
+    {
+      "cold": 153360,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 2792,
+      "profile": "zero_capacity",
+      "roots": 3,
+      "total": 156152
+    },
+    {
+      "cold": 406137,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 34656,
+      "profile": "short_memory",
+      "roots": 15,
+      "total": 440793
+    },
+    {
+      "cold": 1218411,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 2445000000,
+      "profile": "search_expensive",
+      "roots": 15,
+      "total": 2446218411
+    },
+    {
+      "cold": 1218411,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 19560,
+      "profile": "zero_capacity",
+      "roots": 15,
+      "total": 1237971
+    },
+    {
+      "cold": 442379,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 38064,
+      "profile": "short_memory",
+      "roots": 17,
+      "total": 480443
+    },
+    {
+      "cold": 1327137,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 2657000000,
+      "profile": "search_expensive",
+      "roots": 17,
+      "total": 2658327137
+    },
+    {
+      "cold": 1327137,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 21256,
+      "profile": "zero_capacity",
+      "roots": 17,
+      "total": 1348393
+    },
+    {
+      "cold": 673891,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 57184,
+      "profile": "short_memory",
+      "roots": 25,
+      "total": 731075
+    },
+    {
+      "cold": 2021673,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 4042000000,
+      "profile": "search_expensive",
+      "roots": 25,
+      "total": 4044021673
+    },
+    {
+      "cold": 2021673,
+      "comparison": "cold_workload_without_planning_not_equal_total_baseline",
+      "excess": 32336,
+      "profile": "zero_capacity",
+      "roots": 25,
+      "total": 2054009
+    }
+  ]
+}
