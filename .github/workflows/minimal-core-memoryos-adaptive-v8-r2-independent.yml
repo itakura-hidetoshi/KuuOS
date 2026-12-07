@@ -1,0 +1,106 @@
+name: Minimal Core adaptive v8 R2 independent generation 7 successor profile certification
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v8-r2-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v8-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed Sandbox candidate and all retained evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '0a09ccad6561e004f042362e8ae47544c40c035e'
+          test "$(git rev-parse 0a09ccad6561e004f042362e8ae47544c40c035e^)" = '6f556900dff742ecad1bebb4d9df5670b4a4bcfb'
+          test "$(git rev-parse 0a09ccad6561e004f042362e8ae47544c40c035e^{tree})" = '10810553b92bb588d656a0a112434b12cdbc8d0e'
+          test "$(git diff --name-status 0a09ccad6561e004f042362e8ae47544c40c035e HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only 0a09ccad6561e004f042362e8ae47544c40c035e HEAD | wc -l)" = 2
+          test "$(git diff --name-status 6f556900dff742ecad1bebb4d9df5670b4a4bcfb 0a09ccad6561e004f042362e8ae47544c40c035e | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only 6f556900dff742ecad1bebb4d9df5670b4a4bcfb 0a09ccad6561e004f042362e8ae47544c40c035e | wc -l)" = 105
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 -B -m research.minimal_core.memoryos.verify_successor_v8_r2_independent verify
+      - name: Independent normal and optimized actual worker execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.memoryos.verify_successor_v8_r2 "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode" > "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode.log"
+          done
+          python3 -B -m research.minimal_core.memoryos.verify_successor_v8_r2_independent compare "$RUNNER_TEMP/adaptive-v8-r2-independent-normal" "$RUNNER_TEMP/adaptive-v8-r2-independent-optimized" "$RUNNER_TEMP/adaptive-v8-r2-independent-evidence"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v8-r2-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/adaptive-v8-r2-independent-evidence" "$D"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          summary=json.loads((p/'independent-comparison.json').read_bytes())
+          if summary['status']!='SCOPED_ADAPTIVE_V8_R2_INDEPENDENT_PASS':raise ValueError('status')
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(summary,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],sandbox_saved_head='0a09ccad6561e004f042362e8ae47544c40c035e',files=files)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v8 R2 independent ordinary evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure ordinary files
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/memoryos/evidence/adaptive-v8-r2-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode" "$RUNNER_TEMP/adaptive-v8-r2-independent-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v8 R2 independent failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v8-r2-independent-failure
+          path: |
+            ${{ runner.temp }}/adaptive-v8-r2-independent-normal/
+            ${{ runner.temp }}/adaptive-v8-r2-independent-optimized/
+            ${{ runner.temp }}/adaptive-v8-r2-independent-normal.log
+            ${{ runner.temp }}/adaptive-v8-r2-independent-optimized.log
+          if-no-files-found: warn
