@@ -1,0 +1,27 @@
+{
+  "deterministic_files": 89,
+  "full_integration": false,
+  "lean_executed": false,
+  "local_cases": 24,
+  "new_fault_refusals": 11,
+  "normal_optimized_sandbox_equal": true,
+  "production_authority": false,
+  "result_sha256": "023aacf76481dd70dc6fa058fae6edeb0f33a9e5d68b71786c8b9188e261e6a7",
+  "retained_cost_objections": 12,
+  "sandbox_evidence_files": 157,
+  "sandbox_head": "b2be4dea2b0588b0edfcc740d546eee634f256fa",
+  "sandbox_receipt_blob": "d076e355aeb76d49264440d014a605c919f129e4",
+  "status": "SCOPED_ADAPTIVE_V7_INDEPENDENT_PASS",
+  "timing_equality_claimed": false,
+  "v6_deterministic_files": 45,
+  "worker_measured_calls": {
+    "atlas_opens": 6,
+    "fresh_calls": 1,
+    "trace_opens": 7
+  },
+  "worker_routes": {
+    "atlas_reuse": 6,
+    "empty_dormant": 3,
+    "indexed_fresh": 1
+  }
+}
