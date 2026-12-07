@@ -1,0 +1,29 @@
+name: Minimal Core R32 exact restart and distillation
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-restart-v1-r32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Exact R32 cold restart and candidate distillation
+        run: |
+          set -euo pipefail
+          python3 'research/minimal_core/recovery_capsules/20261207_restart_v1/replay_r32.py' "$RUNNER_TEMP/r32-replay"
+      - name: Preserve replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimal-core-r32-restart-distillation
+          path: ${{ runner.temp }}/r32-replay/
+          if-no-files-found: warn
