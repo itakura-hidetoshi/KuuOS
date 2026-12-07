@@ -1,0 +1,111 @@
+name: Minimal Core reassembly v9 R11 R2 byte input and stage evidence sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r11-bound-organization-r2.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r11-bound-organization-r2
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R11 R1 failure and all retained evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = '0a0b21a5f94711b246a114eac0587883ef13a49f'
+            test "$(git rev-parse HEAD^{tree})" != "$(git rev-parse HEAD^^{tree})"
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 4
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_bound_organization_v9_r11_r2 verify
+            python3 -B -O -m research.minimal_core.integration.reassemble_bound_organization_v9_r11_r2 verify
+          } 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-preflight.log"
+      - name: R11 R2 full original bound organization replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_bound_organization_v9_r11_r2 "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode" > "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode.log"
+          done
+          diff -qr -x timing.json "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-normal" "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-optimized"
+          echo 'PASS deterministic evidence equal'
+      - name: Preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r11-bound-organization-r2'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-normal" "$D"
+          cp "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-preflight.log" "$D/preflight.log"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'result.json').read_bytes())
+          if r['status']!='SCOPED_REASSEMBLY_V9_R11_BOUND_ORGANIZATION_PASS' or r['stage_obligations']!=56 or r['workers']!=6 or r['bindings']!=920 or r['stage_binding_checks']!=5520 or r['original_native_cycles']!=11 or r['all_original_cycles_equal'] is not True or r['empty_scope_no_payload'] is not True or r['view_is_read_credential'] is not False or r['complete_runtime_dependency_proof'] is not False or r['all_stage_operational_connections_certified'] is not False or r['full_integration'] is not False or r['production_authority'] is not False or r['execution_permission'] is not False:raise ValueError('scope')
+          src=Path(os.environ['RUNNER_TEMP'])/'reassembly-v9-r11-bound-organization-r2-optimized'
+          for x in (p for p in src.rglob('*.json') if p.name in ('timing.json',)):
+              dst=p/'optimized-timings'/x.relative_to(src);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,dst)
+          repair=json.loads((p/'repair-reconciliation.json').read_bytes())
+          if repair['status']!='SCOPED_REASSEMBLY_V9_R11_R2_BOUND_ORGANIZATION_PASS' or repair['original_type_error_reproduced'] is not True or repair['corrected_byte_call_sites']!=2 or repair['verified_source_hashes']!=4 or repair['original_runtime_unchanged'] is not True or repair['completed_stage_checkpoints']!=6 or repair['whole_empty_stage_no_view_payload'] is not True or repair['full_integration'] is not False or repair['production_authority'] is not False or repair['execution_permission'] is not False:raise ValueError('repair_scope')
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          if sum(Path(k).name=='timing.json' for k in files)!=12:raise ValueError('exact_timing_inventory')
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_deterministic_equal=True,timing_equality_claimed=False,files=files,scope=r['scope'],full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R11 live bound organization sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed ordinary observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r11-bound-organization-r2-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode" "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          if [ -f "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-preflight.log" ]; then cp "$RUNNER_TEMP/reassembly-v9-r11-bound-organization-r2-preflight.log" "$D/preflight.log"; fi
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve reassembly v9 R11 R2 failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reassembly-v9-r11-bound-organization-r2-failure
+          path: |
+            ${{ runner.temp }}/reassembly-v9-r11-bound-organization-r2-normal/
+            ${{ runner.temp }}/reassembly-v9-r11-bound-organization-r2-optimized/
+            ${{ runner.temp }}/reassembly-v9-r11-bound-organization-r2-normal.log
+            ${{ runner.temp }}/reassembly-v9-r11-bound-organization-r2-optimized.log
+            ${{ runner.temp }}/reassembly-v9-r11-bound-organization-r2-preflight.log
+          if-no-files-found: error
