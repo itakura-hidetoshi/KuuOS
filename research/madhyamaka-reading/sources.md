@@ -20,3 +20,7 @@
 ## 第三回の照合
 
 - `T1564-01-03` の[固定PDF印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)に、反論側の問い、漢訳第三偈、四縁の説明が連続する。説明の終端は SAT 2c05 の「答曰」直前。GRETIL MMK 1.2 では縁縁に対応する ārambaṇam が次第縁に対応する anantaram より先で、「四緣生諸法」に独立して対応する句を持たない。
+
+## 第四回の照合
+
+- `T1564-01-04`「果為從緣生」：[固定PDF印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。[SAT](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?mode=detail&useid=1564_) は「答曰」2c05末、偈2c06–07、青目釈2c08–10の「何以故」まで。[CBETA HTML](https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T30/T30n1564.htm) では第四偈に付く行ラベルは2c07–08。[GRETIL](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) MMK 1.4 は kriyā（作用・働き）を中心とする。漢訳の「果」と同一の対象を指すとは仮定しない。
