@@ -1,0 +1,17 @@
+{
+  "files": {
+    "catalog-audit.json": "1ef15d80559be0bb1a3ef1974e84fd25743b504442eea7227cf4d179ab26e1c0",
+    "catalog.json": "5957b3ad8bf7da7b9eaca921330680114d74072231ffbd8c1ac4d1563d128e5a",
+    "entry-result.json": "e0b224253b3a9155e4258f9da46641b42e90a5d90174218ed919708cea4f5f0d",
+    "frontier-reconciliation.json": "1baaf42bc3fca36d4892937b357f30dc8d7236d4a1f53f43bc43665edb64059d",
+    "preflight.log": "415b84a40e0b2d18400acefbe87975f5b452e26a64b71ab3ac4464db546c6877",
+    "result.json": "71318e2e4d56926622fe9651fe6190a464eb707455c53236964f077ef204f6db"
+  },
+  "full_integration": false,
+  "normal_optimized_deterministic_equal": true,
+  "production_authority": false,
+  "run_id": "47824818375",
+  "scope": "fixed whole retained research tree and workflow catalog; actual six native main store commits and original selective historical root recovery through one additive runtime entry; no automatic authority or complete operational integration",
+  "tested_head": "1b6f49901eca2dee470e8a78adedc37b853e06a8",
+  "timing_equality_claimed": false
+}

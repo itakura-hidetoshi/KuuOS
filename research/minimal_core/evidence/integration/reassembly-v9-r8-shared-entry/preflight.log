@@ -1,0 +1,16 @@
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
