@@ -1,0 +1,43 @@
+{
+  "deterministic_files": 65,
+  "execution_permission": false,
+  "full_integration": false,
+  "lean_executed": false,
+  "normal_optimized_sandbox_equal": true,
+  "original_r24_r25_authentication": false,
+  "original_r26_full_replay": false,
+  "original_r31_full_replay": false,
+  "production_authority": false,
+  "r26": {
+    "decision_nodes": 32,
+    "distinct_witnesses": 9249,
+    "exact_nodes": 183,
+    "missing_original_values": 1,
+    "new_R27_short_word_comparisons": 81081,
+    "original_context_recovered": false,
+    "original_merkle_recovered": false,
+    "partial_values": 131,
+    "response_edges": 4626
+  },
+  "r31": {
+    "adapter_cycle_receipts": 23,
+    "binding_count": 920,
+    "coarse_classes": 74,
+    "coarse_view_bytes": 6955,
+    "decoded_rows": 744,
+    "exact_classes": 76,
+    "exact_view_bytes": 4068,
+    "native_calibration_receipts": 2,
+    "original_results": 2,
+    "original_upstream_authentication_restored": false,
+    "r1_revocation_relation_checks": 182160,
+    "r2_revocation_guards": 182160,
+    "valid_views": 8
+  },
+  "result_sha256": "023e72e6baaaa599181c6f06ad05defcce065f261ab1a1d612e3565129f34436",
+  "sandbox_evidence_files": 65,
+  "sandbox_head": "0eaca0861f87b6732c225227b4c986709c4f4036",
+  "sandbox_receipt_blob": "0a101ca7beaf85e5d48bf66b931897f4ef063749",
+  "status": "SCOPED_REASSEMBLY_V9_R3_INDEPENDENT_PASS",
+  "timing_equality_claimed": false
+}
