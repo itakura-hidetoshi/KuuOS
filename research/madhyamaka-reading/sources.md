@@ -5,3 +5,9 @@
 - `KUU-SCOPED-GLUING`：[ScopedGluing.lean](https://github.com/itakura-hidetoshi/KuuOS/blob/afb1f178a94e2d9dda13730bb18b1288685148f8/formal/Kuu/LivingEngi/ScopedGluing.lean)、固定コミット `afb1f178a94e2d9dda13730bb18b1288685148f8`、blob `089624693fadee9d7e592db7d04ce9a6f55b55b2`。観測射影の繊維上で一定でなければ因子化できないという、数学上の参照先。仏教文献の解釈を裏づける出典ではない。
 
 転記より版・位置への直接参照を優先する。漢訳の異読、梵文・蔵訳や別解を追加する場合は、使用した版・位置を別項目として記録する。
+
+## 第一回後の位置照合と第二回
+
+- [SAT本文](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?mode=detail&useid=1564_) と [行付きCBETA HTML](https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T30/T30n1564.htm) を対照。両者では同じ偈に異なる行ラベルが付く。以後は照合先を明記し、両番号を混ぜない。
+- `T1564-01-01`：第一偈は SAT 2b06–07／CBETA HTML 2b07–08。第一偈直後の青目釈は SAT 2b08–17。固定PDFは [印刷頁6・ビューア7枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=7)。上の初期登録の `#page=8` を訂正。
+- `T1564-01-02`：第二偈は SAT 2b18–19／CBETA HTML 2b19–20。同じ固定PDF印刷頁6。直後の青目釈は SAT 2b20–27の次の問答の直前まで。固定PDF [印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。阿毘曇人の問いは次の論点として分離する。
