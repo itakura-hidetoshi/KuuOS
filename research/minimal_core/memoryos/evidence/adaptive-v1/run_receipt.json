@@ -1,0 +1,13 @@
+{
+  "files": {
+    "catalog/coarse.json": "ea681fd9b4fb545ffabde53ca92051a133e8de055fa1067b1a3491e11dd6ea9c",
+    "catalog/exact.json": "184a3e6522be6ab11055b53ec061d3408027c5753f934f53559a168444857eeb",
+    "catalog/index.json": "ce5e24d74e4111bef67425ecb83ffc47da225f05c6d179a6f4eae1383ee0dc4a",
+    "history.json": "e5d655cae58dbc2813087659b9c13f2559340d33b0ce9bdbde8af79622239b1a",
+    "result.json": "7019997812da322fa4aa46b025fd97f8696d3f1e7764af536ece4114d9c60bfa"
+  },
+  "normal_optimized_equal": true,
+  "run_id": "47747279988",
+  "scope": "scoped fixture, not full integration",
+  "tested_head": "1c9a882959006668bf555e0dc6a45041b3f092e2"
+}
