@@ -1,0 +1,104 @@
+name: Minimal Core adaptive v5 cost-aware residency sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v5.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v5
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed v4 independent inputs and syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '7b3e76fba6a41cc5bfa88f055d02c5e9cab0f6a7'
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 6
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 -B -m research.minimal_core.memoryos.verify_cost_residency_v5 verify
+      - name: Actual codec and cost planner, real workers and recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.memoryos.verify_cost_residency_v5 "$RUNNER_TEMP/adaptive-v5-$mode" > "$RUNNER_TEMP/adaptive-v5-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/adaptive-v5-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/adaptive-v5-$mode.log"
+          done
+          diff -qr -x timing.json "$RUNNER_TEMP/adaptive-v5-normal" "$RUNNER_TEMP/adaptive-v5-optimized"
+          echo 'PASS deterministic evidence equal'
+      - name: Preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v5'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/adaptive-v5-normal" "$D"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'result.json').read_bytes())
+          if r['status']!='SCOPED_ADAPTIVE_V5_COST_PASS' or r['worker_pairs']!=8 or len(r['profile_comparisons'])!=25:raise ValueError('scope')
+          src=Path(os.environ['RUNNER_TEMP'])/'adaptive-v5-optimized'
+          for x in src.rglob('timing.json'):
+              dst=p/'optimized-timings'/x.relative_to(src);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,dst)
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_deterministic_equal=True,timing_equality_claimed=False,files=files,scope=r['scope'],full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v5 cost-aware sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed ordinary observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/memoryos/evidence/adaptive-v5-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/adaptive-v5-$mode" "$RUNNER_TEMP/adaptive-v5-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve adaptive v5 failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v5-failure
+          path: |
+            ${{ runner.temp }}/adaptive-v5-normal/
+            ${{ runner.temp }}/adaptive-v5-optimized/
+            ${{ runner.temp }}/adaptive-v5-normal.log
+            ${{ runner.temp }}/adaptive-v5-optimized.log
+          if-no-files-found: warn
