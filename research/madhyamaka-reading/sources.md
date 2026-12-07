@@ -11,3 +11,8 @@
 - [SAT本文](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?mode=detail&useid=1564_) と [行付きCBETA HTML](https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T30/T30n1564.htm) を対照。両者では同じ偈に異なる行ラベルが付く。以後は照合先を明記し、両番号を混ぜない。
 - `T1564-01-01`：第一偈は SAT 2b06–07／CBETA HTML 2b07–08。第一偈直後の青目釈は SAT 2b08–17。固定PDFは [印刷頁6・ビューア7枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=7)。上の初期登録の `#page=8` を訂正。
 - `T1564-01-02`：第二偈は SAT 2b18–19／CBETA HTML 2b19–20。同じ固定PDF印刷頁6。直後の青目釈は SAT 2b20–27の次の問答の直前まで。固定PDF [印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。阿毘曇人の問いは次の論点として分離する。
+
+## 漢訳と梵文の偈順の照合
+
+- `T1564-01-02`「如諸法自性」：漢訳第二偈、[固定PDF本文（印刷頁6）](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=7)／[青目釈（印刷頁7）](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。「名字」と、他性は当の他にとって自性だという説明は注釈。対応は [GRETIL梵文](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) MMK 1.3（na hi svabhāvo bhāvānāṃ…）。
+- `T1564-01-03`「因緣次第緣」：漢訳第三偈、SAT 2b29–2c01／CBETA HTML 2c01–02。対応するGRETIL梵文は MMK 1.2（catvāraḥ pratyayā…）。漢訳では直前に阿毘曇人の問い（SAT 2b27–28）、偈後に四縁の説明（2c02–05の答曰直前）がある。偈順・語句・発話の役割はそれぞれ区別する。

@@ -11,3 +11,8 @@
 | [台帳 JSON Lines](verification/index.jsonl) | 機械可読の追記記録 |
 
 新規の回は `readings/章-偈.md` を追加し、必要な場合だけ対応するLeanファイルを `lean/` に置く。原典の増補、反論、訂正や検証後の状態は来歴を残して追記する。読解の訂正を、証明の変更や検証のやり直しと混同しない。議論は公開内容だけを要約し、私的なチャット全文や内部リンクは記録しない。
+
+## 更新された読解
+
+- 01.01：[改訂](readings/01-01-r1.md)・[Lean単体検査](verification/01-01-lean-web-01.md)
+- 01.02：[自性と他性](readings/01-02.md)・[Leanソース](lean/Ch01V02RelativeOther.lean)・[検査と修正履歴](verification/01-02-lean-web-01.md)
