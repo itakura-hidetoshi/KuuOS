@@ -1,0 +1,13 @@
+{
+  "deterministic_files": 33,
+  "full_integration": false,
+  "lean_executed": false,
+  "normal_optimized_sandbox_equal": true,
+  "production_authority": false,
+  "result_sha256": "3d85c875b208e143652269278c10a6d30387f6af49a036d76fd11cb2172ad62a",
+  "sandbox_evidence_files": 75,
+  "sandbox_head": "8e629a00b982ffc801e1c79bd280d1156b8d507d",
+  "sandbox_receipt_blob": "f29a95d4013adbd54f743656a70e3611117c1aec",
+  "status": "SCOPED_ADAPTIVE_V4_INDEPENDENT_PASS",
+  "timing_equality_claimed": false
+}
