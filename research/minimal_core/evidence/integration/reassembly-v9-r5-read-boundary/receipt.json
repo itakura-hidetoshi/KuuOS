@@ -1,0 +1,17 @@
+{
+  "files": {
+    "binding-root-relations.json": "3df877f0730e95f7f2d219eea83761308d26b5d6aef541eec28e0b1af34c73e0",
+    "boundary-refusals.json": "596e724ddf68c852e05567a9ed9bba78b1ff071e99a6619e8b8fe120563e9d34",
+    "preflight.log": "1219db818d25a6d9374632860b1b16a88abf40e69ca2e306d5e20e95d754f1fd",
+    "r33-original-regressions.json": "3a3d6a59656ffafd6b98bf75494793d0c687773b5ea84b55eb9233971907162a",
+    "read-boundary-stages.json": "3a347c9d6635cbb6c8910b720abe9764b300eb924f8b56257c0793d871b15cd8",
+    "result.json": "cde4ca54b55ec3276cedc8903737f5bbf37454233410c8a76e50935a83ae38a5"
+  },
+  "full_integration": false,
+  "normal_optimized_deterministic_equal": true,
+  "production_authority": false,
+  "run_id": "47811229263",
+  "scope": "finite original R33 R3/R34-R41 read boundary on authenticated full versus selectively restored R23 roots; R32 candidate views share causal graph but do not resolve roots or authorize reads; no live authority",
+  "tested_head": "64e02ede12c4f76a91905fd322a62018ef39e748",
+  "timing_equality_claimed": false
+}
