@@ -1,0 +1,9 @@
+{
+  "full_integration": false,
+  "normal_optimized_equal": true,
+  "production_authority": false,
+  "result_sha256": "b235d6f453dd6206cf268335e2b15b95df71c5941b823af4bab1f9d00c68720f",
+  "run_id": "47749038865",
+  "scope": "finite actual R41 fixture only",
+  "tested_head": "bc5e634b14ad8afc6e94c6555f8180b658c280de"
+}

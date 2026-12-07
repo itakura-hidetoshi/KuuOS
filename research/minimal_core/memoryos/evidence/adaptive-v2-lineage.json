@@ -1,0 +1,63 @@
+{
+  "schema": "ADAPTIVE_V2_RESEARCH_LINEAGE_V1",
+  "common_ancestor": "4debdfc05718601842be662435389919fac21771",
+  "r1": {
+    "head": "66a003addacac7927499b27ac4490693ed0e6d0e",
+    "run": 47748579833,
+    "receipt_blob": "10574520319642166964716aa1c81d6d3a586f34"
+  },
+  "r2": {
+    "head": "a9311baf4b87d7e200ad6e0b4857416abd4ca733",
+    "sandbox_run": 47749038865,
+    "independent_run": 47749286137,
+    "receipt_blob": "92dcc498a02131015493a978aef14be77107c401",
+    "result_blob": "64416982b2d75316935d8aec7e07b12be3d978fb"
+  },
+  "r2_additions": [
+    {
+      "path": ".github/workflows/minimal-core-memoryos-adaptive-v2-r2-independent.yml",
+      "blob": "1065e87ecd918ee830dd5491a7871441c4daaecf"
+    },
+    {
+      "path": ".github/workflows/minimal-core-memoryos-adaptive-v2-r2.yml",
+      "blob": "2a96618a6c3640e9b1e904a75fff03ffc0de76ee"
+    },
+    {
+      "path": "research/minimal_core/memoryos/ADAPTIVE_V2_R2.md",
+      "blob": "bde1ead33fe71bb0ecd5d2df479f49f7b07d7396"
+    },
+    {
+      "path": "research/minimal_core/memoryos/adaptive_residency.py",
+      "blob": "214e1fafd66d3aa3540badaf22586ccf160810b2"
+    },
+    {
+      "path": "research/minimal_core/memoryos/evidence/adaptive-v2-r2-independent/receipt.json",
+      "blob": "92dcc498a02131015493a978aef14be77107c401"
+    },
+    {
+      "path": "research/minimal_core/memoryos/evidence/adaptive-v2-r2-independent/result.json",
+      "blob": "64416982b2d75316935d8aec7e07b12be3d978fb"
+    },
+    {
+      "path": "research/minimal_core/memoryos/evidence/adaptive-v2-r2/receipt.json",
+      "blob": "72e56cace96142b3f84585885700d47a9b56b863"
+    },
+    {
+      "path": "research/minimal_core/memoryos/evidence/adaptive-v2-r2/result.json",
+      "blob": "64416982b2d75316935d8aec7e07b12be3d978fb"
+    },
+    {
+      "path": "research/minimal_core/memoryos/verify_residency.py",
+      "blob": "5e3b69b177591d2979c558a2fc1d2d6f62f179e4"
+    }
+  ],
+  "r1_legacy_closure_obstruction_retained": true,
+  "r2_archive_collection_observed": true,
+  "full_R41_R52_restored_input_replay": true,
+  "R52_lazy_worker": false,
+  "all_56_obligations_retained": true,
+  "full_integration": false,
+  "lean_executed": false,
+  "production_authority": false,
+  "scope": "additive two-parent research convergence only; not canonical main integration"
+}

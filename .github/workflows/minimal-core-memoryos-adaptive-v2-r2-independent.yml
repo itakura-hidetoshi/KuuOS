@@ -1,0 +1,84 @@
+name: Minimal Core adaptive v2 R2 independent residency
+on:
+  push:
+    branches: [research/minimal-core-adaptive-v2-residency-r2-20261207]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v2-r2-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v2-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-adaptive-v2-residency-r2-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Validate fixed candidate and prior result
+        run: |
+          set -euo pipefail
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          def check(p,pin):
+              b=Path(p).read_bytes()
+              if hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()!=pin:raise ValueError(p)
+              return b
+          p='research/minimal_core/memoryos/'
+          for n,h in [('lazy_history.py','a73a88d9d6f903c9b5265b49eaa284440d904eb0'),('adaptive_residency.py','214e1fafd66d3aa3540badaf22586ccf160810b2'),('verify_residency.py','5e3b69b177591d2979c558a2fc1d2d6f62f179e4')]:check(p+n,h)
+          r=json.loads(check(p+'evidence/adaptive-v2-r2/receipt.json','72e56cace96142b3f84585885700d47a9b56b863'))
+          b=check(p+'evidence/adaptive-v2-r2/result.json','64416982b2d75316935d8aec7e07b12be3d978fb')
+          if r['tested_head']!='bc5e634b14ad8afc6e94c6555f8180b658c280de' or not r['normal_optimized_equal'] or hashlib.sha256(b).hexdigest()!=r['result_sha256']:raise ValueError('prior result')
+          print('PASS fixed source and sandbox bytes')
+          PY
+      - name: Independent cold adoption and exact result replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          python3 -B -m research.minimal_core.memoryos.verify_residency "$RUNNER_TEMP/independent-normal"
+          python3 -B -O -m research.minimal_core.memoryos.verify_residency "$RUNNER_TEMP/independent-optimized"
+          cmp "$RUNNER_TEMP/independent-normal/result.json" "$RUNNER_TEMP/independent-optimized/result.json"
+          cmp "$RUNNER_TEMP/independent-normal/result.json" 'research/minimal_core/memoryos/evidence/adaptive-v2-r2/result.json'
+          echo 'PASS independent normal, optimized and sandbox byte equality'
+      - name: Retain independent evidence on research branch
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-adaptive-v2-residency-r2-20261207'
+          D='research/minimal_core/memoryos/evidence/adaptive-v2-r2-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp "$RUNNER_TEMP/independent-normal/result.json" "$D/result.json"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);b=(p/'result.json').read_bytes();r=json.loads(b)
+          if not r['legacy_archive_collected'] or not r['r1_closure_obstruction_reproduced']:raise ValueError('scope')
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],sandbox_head='bc5e634b14ad8afc6e94c6555f8180b658c280de',sandbox_saved_head='cff8972af3bf33d0738340fa4b559f9e34db7749',result_sha256=hashlib.sha256(b).hexdigest(),normal_optimized_sandbox_equal=True,scope='finite actual R41, resident template payload only',full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v2 R2 independent exact replay'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v2-r2-independent-failure
+          path: |
+            ${{ runner.temp }}/independent-normal/
+            ${{ runner.temp }}/independent-optimized/
+          if-no-files-found: warn
