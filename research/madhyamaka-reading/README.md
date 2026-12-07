@@ -31,3 +31,5 @@
 - [読解 01.11 略広の因縁と果](readings/01-11.md)・[Lean](lean/Ch01V11ContainmentAndAssembly.lean)・[検査記録](verification/01-11-lean-web-01.md)
 
 - [読解 01.12 縁と非縁](readings/01-12.md)・[Lean](lean/Ch01V12ContrastiveSupport.lean)・[検査記録](verification/01-12-lean-web-01.md)
+
+- [読解 01.13 無自性の縁から生じる果](readings/01-13.md)・[Lean](lean/Ch01V13ContextualEfficacy.lean)・[検査記録](verification/01-13-lean-web-01.md)
