@@ -1,0 +1,21 @@
+{
+  "R52_lazy_runtime": false,
+  "files": {
+    "r41.json": "a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd",
+    "r52-replay/comparisons.json": "ce0adba66b25bf5bc9be7b949b1d67ffdc267358f61bf840f418ad0e39dfffd4",
+    "r52-replay/continuation-observation.json": "89fd24f643b02957e1bad41f3f4a995221e01ed309301bcaa64b811f8fb55ff7",
+    "r52-replay/continuation.jsonl": "94bb86c88b97911331b964371f45e647e3ce771b14ab6d46865ff2af618d6149",
+    "r52-replay/death-observation.json": "c83dc7d37ab8ab8ba683234b4515a72f8d61c9a381ee09e6826df0374a980a5c",
+    "r52-replay/legacy-matches.json": "3a00ee59ebfed535c483a1de88fe9ce68947159bfd8b70d34f897fdbe2594101",
+    "r52.json": "b6cc5fb3d39aab37c9bc6711ef04eacb6892a79f6eaaca4843a1f2bf773eddcb",
+    "selective.json": "4a4a0a168961338e93217700dc079e9b130de790fa17540f26ffc7aa68f51201"
+  },
+  "full_R41_R52_legacy_report_equal": true,
+  "full_integration": false,
+  "lean_executed": false,
+  "normal_optimized_equal": true,
+  "production_authority": false,
+  "run_id": "47748579833",
+  "source_head": "9e815cec4a89a2fd1d1ff42954bf9b58167d785e",
+  "tested_head": "4debdfc05718601842be662435389919fac21771"
+}
