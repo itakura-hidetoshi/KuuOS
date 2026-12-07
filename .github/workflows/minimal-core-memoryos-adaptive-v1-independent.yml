@@ -1,0 +1,79 @@
+name: Minimal Core adaptive v1 independent cold restore
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v1-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v1-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Restore original roots from retained distilled memory only
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-memory-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-memory-image.json" "$P"' EXIT
+          python3 -m research.minimal_core.memoryos.verify_adaptive_retained history "$RUNNER_TEMP/history.json"
+          python3 -O -m research.minimal_core.memoryos.verify_adaptive_retained history "$RUNNER_TEMP/history-opt.json"
+          cmp "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/history-opt.json"
+          echo 'PASS cold R23 restoration, 25/25 roots'
+      - name: Cold open persisted mode-local R32 files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m research.minimal_core.memoryos.verify_adaptive_retained catalog "$RUNNER_TEMP/catalog.json"
+          python3 -O -m research.minimal_core.memoryos.verify_adaptive_retained catalog "$RUNNER_TEMP/catalog-opt.json"
+          cmp "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/catalog-opt.json"
+          echo 'PASS cold R32 readout and lineage replay'
+      - name: Independently reproduce adaptive source and compare saved data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m research.minimal_core.memoryos.adaptive_verify "$RUNNER_TEMP/replay"
+          python3 - "$RUNNER_TEMP/replay" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          q=Path(sys.argv[1]);d=Path('research/minimal_core/memoryos/evidence/adaptive-v1')
+          files=json.loads((d/'run_receipt.json').read_bytes())['files']
+          actual={str(x.relative_to(q)):hashlib.sha256(x.read_bytes()).hexdigest() for x in q.rglob('*') if x.is_file()}
+          if files!=actual or any((q/k).read_bytes()!=(d/k).read_bytes() for k in files):raise ValueError('replay mismatch')
+          print('PASS independent replay 5/5 persisted files byte equal')
+          PY
+      - name: Retain independent evidence as ordinary files
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v1-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp "$RUNNER_TEMP/history.json" "$D/history.json"
+          cp "$RUNNER_TEMP/catalog.json" "$D/catalog.json"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);files={x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.iterdir() if x.is_file()}
+          r=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],prior_sandbox_head='1c9a882959006668bf555e0dc6a45041b3f092e2',prior_saved_head='e96387f4346824f42645e802dccf0bec8a68ccd2',cold_normal_optimized_equal=True,independent_replay_files=5,files=files,full_integration=False,production_authority=False,lean_executed=False)
+          (p/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain independent cold restore evidence for adaptive v1'
+          git push origin "HEAD:refs/heads/$B"
