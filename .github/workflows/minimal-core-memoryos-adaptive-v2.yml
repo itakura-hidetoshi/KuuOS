@@ -1,0 +1,122 @@
+name: Minimal Core adaptive v2 selective restoration and common kernels
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v2.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: minimal-core-memoryos-adaptive-v2
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Retain certified common-kernel fixtures as ordinary files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          for id in 15956797678 15975537236 15980608827; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          python3 -m research.minimal_core.memoryos.migrate_common_inputs "$RUNNER_TEMP"
+          git add -- 'research/minimal_core/memoryos/data/r21' 'research/minimal_core/memoryos/data/r42' 'research/minimal_core/memoryos/data/r51'
+          test "$(git diff --cached --name-only | wc -l)" -eq 53
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve all 53 certified R21 R42 R51 fixture members'
+          git push origin "HEAD:refs/heads/$B"
+          git rev-parse HEAD
+      - name: Selective R23 and real R41 normal and optimized tests without legacy image
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m research.minimal_core.memoryos.migrate_common_inputs verify
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          python3 -B -m research.minimal_core.memoryos.verify_selective run "$RUNNER_TEMP/selective-normal"
+          python3 -B -O -m research.minimal_core.memoryos.verify_selective run "$RUNNER_TEMP/selective-optimized"
+          diff -qr "$RUNNER_TEMP/selective-normal" "$RUNNER_TEMP/selective-optimized"
+          python3 -B -m research.minimal_core.memoryos.verify_selective prepare "$RUNNER_TEMP/restored-r23"
+          echo 'PASS selective and actual R41; ordinary restored directory ready'
+      - name: Replay unchanged R41 and R52 on distilled-restored R23 inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/research/minimal_core/memoryos/data"
+          O="$RUNNER_TEMP/common"
+          mkdir -p "$O"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" "$GITHUB_WORKSPACE/research/minimal_core/r41/test_read_kernel.py" "$GITHUB_WORKSPACE" "$D/r21" "$RUNNER_TEMP/restored-r23" > "$O/r41-$mode.json"
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" "$GITHUB_WORKSPACE/research/minimal_core/r52/test_common_service.py" "$GITHUB_WORKSPACE" "$D/r21" "$RUNNER_TEMP/restored-r23" "$D/r42/normal-archive" "$D/r51/normal-replay" "$O/r52-$mode-replay" > "$O/r52-$mode.json"
+          done
+          cmp "$O/r41-normal.json" "$O/r41-optimized.json"
+          cmp "$O/r52-normal.json" "$O/r52-optimized.json"
+          diff -qr "$O/r52-normal-replay" "$O/r52-optimized-replay"
+          python3 - "$O" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def need(ok,label):
+              if not ok:raise ValueError(label)
+          need(sha((p/'r41-normal.json').read_bytes())=='a66c4f2318bb97bdcc69395f7fecd96f338bd0503966f06e471219c8893b97fd','R41 independent report mismatch')
+          need(sha((p/'r52-normal.json').read_bytes())=='b6cc5fb3d39aab37c9bc6711ef04eacb6892a79f6eaaca4843a1f2bf773eddcb','R52 independent report mismatch')
+          r=json.loads(Path('research/minimal_core/evidence/r52/independent-ci-47637699199-job-146044597961.json').read_bytes())
+          q=p/'r52-normal-replay'
+          need({x.name:sha(x.read_bytes()) for x in q.iterdir()}==r['result']['output_member_sha256'],'R52 independent replay mismatch')
+          print('PASS R41 full 515 cases and R52 full historical report + 5 replay members exact')
+          PY
+      - name: Retain verification data and report in Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v2'
+          H="$(git rev-parse HEAD)"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$H"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp "$RUNNER_TEMP/selective-normal/result.json" "$D/selective.json"
+          cp "$RUNNER_TEMP/common/r41-normal.json" "$D/r41.json"
+          cp "$RUNNER_TEMP/common/r52-normal.json" "$D/r52.json"
+          cp -r "$RUNNER_TEMP/common/r52-normal-replay" "$D/r52-replay"
+          python3 - "$D" "$H" <<'PY'
+          import json,sys,os,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()}
+          if len(files)!=8:raise ValueError('receipt inventory')
+          r=dict(tested_head=sys.argv[2],source_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_equal=True,files=files,full_R41_R52_legacy_report_equal=True,R52_lazy_runtime=False,full_integration=False,production_authority=False,lean_executed=False)
+          (p/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: preserve selective memory and common kernel exact replay'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failure or success evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimal-core-adaptive-v2-evidence
+          path: |
+            ${{ runner.temp }}/selective-normal/
+            ${{ runner.temp }}/selective-optimized/
+            ${{ runner.temp }}/common/
+          if-no-files-found: warn

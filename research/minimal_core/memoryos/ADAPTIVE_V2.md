@@ -1,0 +1,7 @@
+# Adaptive v2: selective activation and common kernels
+Reuse the original R23 unpacker and R33/R34 authenticated metadata. A bounded local cache retains only decoded templates, never read permissions, evidence or root values. Every root restore invokes the original object and root digest checks. Select a residency budget by measured exact decode work on a fixed finite trace (experimental upper bound 16 KiB canonical template bytes), then retire/reactivate without deleting source. Actual Python memory and latency are not implied by that payload metric.
+Connect the selected representation to R41 by constructing the original AuthenticatedArchive, keeping its admitted metadata and using a local adapter that supplies exact bytes from the selective decoder. No modification of ReadKernel, R33 Gate, R34/R35/R36/R37 guards or R52 source. A separate full R41 and R52 replay uses an exact transient R23 directory reconstructed from the compact image. This verifies compatibility with existing R52, not operation of the lazy adapter inside its worker.
+R21/R42/R51 legacy fixtures are imported once after exact archive/member checks and committed as all 53 individual files. Normal execution uses ordinary files. Preserve all 56 obligations, old counterexamples and authority limits. No main write, no source deletion, no Lean claim, no full R31 or native F55 claim.
+Run from repo root after fixture migration:
+`python3 -m research.minimal_core.memoryos.verify_selective run /tmp/selective`
+`python3 -m research.minimal_core.memoryos.verify_selective prepare /tmp/restored-r23`
