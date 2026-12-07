@@ -1,0 +1,101 @@
+name: Minimal Core reassembly v9 R2 exact historical output recomputation sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r2-recompute.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r2-recompute
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed v9 independent evidence and historical output pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '2030868fe90caba2b1400ab84f501134a062989c'
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 -B -m research.minimal_core.integration.recompute_geometry_v9_r2 verify
+      - name: Recompute R27 R29 R30 original ordinary outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.recompute_geometry_v9_r2 "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode" > "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode.log"
+          done
+          diff -qr -x timing.json -x reuse-timing.json "$RUNNER_TEMP/reassembly-v9-r2-recompute-normal" "$RUNNER_TEMP/reassembly-v9-r2-recompute-optimized"
+          echo 'PASS deterministic evidence equal'
+      - name: Preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r2-recompute'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/reassembly-v9-r2-recompute-normal" "$D"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'result.json').read_bytes())
+          if r['status']!='SCOPED_R27_R29_R30_EXACT_OUTPUT_RECOMPUTATION_PASS' or r['original_output_matches']!=3 or r['total_bytes']!=1512795 or r['full_integration'] is not False:raise ValueError('scope')
+          src=Path(os.environ['RUNNER_TEMP'])/'reassembly-v9-r2-recompute-optimized'
+          for x in (p for p in src.rglob('*.json') if p.name in ('timing.json','reuse-timing.json')):
+              dst=p/'optimized-timings'/x.relative_to(src);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,dst)
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_deterministic_equal=True,timing_equality_claimed=False,files=files,scope=r['scope'],full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R2 exact historical output recomputation sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed ordinary observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r2-recompute-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode" "$RUNNER_TEMP/reassembly-v9-r2-recompute-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve reassembly v9 R2 failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reassembly-v9-r2-recompute-failure
+          path: |
+            ${{ runner.temp }}/reassembly-v9-r2-recompute-normal/
+            ${{ runner.temp }}/reassembly-v9-r2-recompute-optimized/
+            ${{ runner.temp }}/reassembly-v9-r2-recompute-normal.log
+            ${{ runner.temp }}/reassembly-v9-r2-recompute-optimized.log
+          if-no-files-found: warn
