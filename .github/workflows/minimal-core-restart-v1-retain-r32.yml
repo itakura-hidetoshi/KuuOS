@@ -1,0 +1,65 @@
+name: Minimal Core retain R32 restart evidence
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-restart-v1-retain-r32.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: minimal-core-restart-v1-retain-r32
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Pin exact evidence archive and retain actual members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          D='research/minimal_core/recovery_capsules/20261207_restart_v1/evidence/r32'
+          test ! -e "$D"
+          mkdir -p "$D"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16027063962/zip" -o "$D/artifact.zip"
+          python3 - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          d=Path('research/minimal_core/recovery_capsules/20261207_restart_v1/evidence/r32')
+          m=json.loads(Path('research/minimal_core/recovery_capsules/20261207_restart_v1/r32_ci_receipt.json').read_bytes())
+          raw=(d/'artifact.zip').read_bytes()
+          if len(raw)!=m['artifact']['size'] or hashlib.sha256(raw).hexdigest()!=m['artifact']['sha256']:raise ValueError('archive_pin')
+          with zipfile.ZipFile(d/'artifact.zip') as z:
+              if z.testzip() is not None or len(z.namelist())!=49 or len(set(z.namelist()))!=49:raise ValueError('archive_members')
+              for name,pin in m['checked_members'].items():
+                  b=z.read(name)
+                  if hashlib.sha256(b).hexdigest()!=pin:raise ValueError('member_pin:'+name)
+                  (d/name).write_bytes(b)
+              inventory={name:hashlib.sha256(z.read(name)).hexdigest() for name in z.namelist()}
+              (d/'member_inventory.json').write_text(json.dumps(inventory,sort_keys=True,separators=(',',':'))+'\n')
+          print('PASS exact artifact, CRC, 49 members, three pinned extracted receipts')
+          PY
+      - name: Retain only new evidence paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/recovery_capsules/20261207_restart_v1/evidence/r32'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: permanently retain scoped R32 cold restart CI evidence'
+          git push origin "HEAD:refs/heads/$B"
+          git rev-parse HEAD

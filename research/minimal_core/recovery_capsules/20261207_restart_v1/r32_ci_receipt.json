@@ -1,0 +1,85 @@
+{
+  "status": "SCOPED_R32_COLD_RESTART_CI_SUCCESS",
+  "tested_head": "82438ae338fd0361002e20733b9d5118888d7896",
+  "tested_tree": "5b2d5c5f0a3596d8bd99deb4715de04e69ae4fef",
+  "run": 47745666120,
+  "job": 146386755176,
+  "artifact": {
+    "id": 16027063962,
+    "size": 42196,
+    "sha256": "824e45484246699ffc324771e6bff8ce9170113ab21b912757b01672103bfede",
+    "git_blob": "87c7face991456935ab5385ce76f18409a02c42c",
+    "crc": "PASS",
+    "members": 49
+  },
+  "decoded_log": {
+    "lines": 486,
+    "blob": "44737cb825ca3d70ea1137c0f817b4bfda27808c"
+  },
+  "checked_members": {
+    "receipt.json": "d273976ffe1007349abecfb60334538746cca4009ff35e51802c011d13831e57",
+    "native_self_organization.json": "cdd5f8f69ecc78639ea867b68592178066239ebb27a2498a68a5d6bdf1962a55",
+    "support_audit.json": "1a68c614f5db8e1b1bcd70221c3a9d136eb1da4b5c2753f1c3f9f57a3c2f5c56"
+  },
+  "r32": {
+    "normal_optimized_original_pins_equal": 21,
+    "distilled_catalog_original_files_restored": 20,
+    "source_bytes": 19124,
+    "distilled_bytes": 7360,
+    "distilled_sha256": "d05602dd78936d175a48c9ab417b032ebe872fd73f621b71d274c88ff8149c87",
+    "faults_rejected": 6
+  },
+  "self_organization": {
+    "native_v078": true,
+    "stages": [
+      {
+        "mode": "coarse",
+        "support": [
+          "abelian",
+          "trace"
+        ],
+        "cycles": 2
+      },
+      {
+        "mode": "exact",
+        "support": [
+          "word"
+        ],
+        "cycles": 3
+      },
+      {
+        "mode": "coarse",
+        "support": [
+          "abelian",
+          "trace"
+        ],
+        "cycles": 3
+      },
+      {
+        "mode": "exact",
+        "support": [
+          "word"
+        ],
+        "cycles": 3
+      }
+    ],
+    "receipts": 11,
+    "context_change_rollback": true,
+    "finite_support_candidates": 18,
+    "accepted": 8,
+    "rejected": 10,
+    "sections": 93,
+    "provenance_nodes": 99,
+    "obstruction_witnesses": 144,
+    "r29_bindings_verified_here": 0
+  },
+  "limits": {
+    "full_R1_R56_integration": false,
+    "original_R31_full_replay": false,
+    "prior_R27_R29_R30_output_bytes_not_yet_retained": true,
+    "lean_executed": false,
+    "production_authority": false,
+    "independent_CI": false
+  },
+  "observation": "MCP job SUCCESS and log, actual downloaded ZIP SHA-256/CRC/49 members and selected member bytes checked locally. Native receipt has four stage sequence and explicit rollback. This is separate runner CI relative to local replay, not formal independent certification."
+}
