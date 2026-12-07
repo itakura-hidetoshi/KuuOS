@@ -1,0 +1,151 @@
+name: Minimal Core reassembly v9 R16 host checkpoint recovery sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r16-host-checkpoint.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r16-host-checkpoint
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed append-only R16 inputs and R15 independent evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = '1230bf33ed74ba7802e0dc4ec54018ba12ad22a6'
+            test "$(git rev-parse HEAD^^{tree})" = '7733516c4d6f46565999b9673251ada370d85b3e'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 5
+            test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r16.py)" = '6b303bd11fc80d44c106da664204677c442d54d4'
+            test "$(git hash-object research/minimal_core/integration/probe_host_checkpoint_v9_r16.py)" = '94bb0446609ab455c1f854374beb9490b6133759'
+            test "$(git hash-object research/minimal_core/integration/reassemble_host_checkpoint_v9_r16.py)" = '35a35dda27d528623e15e2ab3e1a503f4d217d8c'
+            python3 -B - <<'PY'
+          from pathlib import Path
+          for p in ('runtime/kuuos_minimal_core_reassembly_v9_r16.py','research/minimal_core/integration/probe_host_checkpoint_v9_r16.py','research/minimal_core/integration/reassemble_host_checkpoint_v9_r16.py'):
+              compile(Path(p).read_bytes(),p,'exec')
+          PY
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_host_checkpoint_v9_r16 verify
+          } 2>&1 | tee "$RUNNER_TEMP/r16-preflight.log"
+      - name: Unchanged R15 normal and optimized actual worker death regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15 "$RUNNER_TEMP/r16-prior-$mode" > "$RUNNER_TEMP/r16-prior-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r16-prior-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r16-prior-$mode.log"
+          done
+          python3 -B - "$RUNNER_TEMP" <<'PY'
+          import sys
+          from pathlib import Path
+          from research.minimal_core.integration import reassemble_inflight_recovery_v9_r15_independent as r
+          from research.minimal_core.integration import reassemble_concurrent_worker_v9_r12_independent as r12
+          t=Path(sys.argv[1]);a=t/'r16-prior-normal';b=t/'r16-prior-optimized'
+          relation,previous=r.verify();o=r.expected()
+          if r12.det(a)!=r12.det(b) or r12.det(a)!=r12.det(r.PRE/'normal') or len(r12.det(a))!=26 or r.reconcile(a,o,previous)!=relation or r.reconcile(b,o,previous)!=relation:raise ValueError('R15_regression')
+          print('PASS unchanged R15 all 26 deterministic outputs, two in-flight death recoveries and 5520 rows')
+          PY
+      - name: Actual host death before and after external acceptance and fresh process restoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_host_checkpoint_v9_r16 "$RUNNER_TEMP/r16-candidate-$mode" > "$RUNNER_TEMP/r16-candidate-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r16-candidate-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r16-candidate-$mode.log"
+          done
+      - name: Compare deterministic evidence and preserve actual host-loss recovery records
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r16-host-checkpoint'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir "$D"
+          cp -r "$RUNNER_TEMP/r16-candidate-normal" "$D/normal"
+          cp -r "$RUNNER_TEMP/r16-candidate-optimized" "$D/optimized"
+          cp -r "$RUNNER_TEMP/r16-prior-normal" "$D/prior-normal"
+          cp -r "$RUNNER_TEMP/r16-prior-optimized" "$D/prior-optimized"
+          cp "$RUNNER_TEMP"/r16-*.log "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def need(ok,msg):
+              if not ok:raise ValueError(msg)
+          def inv(root,det=False):
+              return {x.relative_to(root).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(root.rglob('*')) if x.is_file() and (not det or x.name!='timing.json')}
+          a=inv(p/'normal',True);b=inv(p/'optimized',True)
+          need(a==b and len(a)==31,'R16_deterministic_outputs')
+          need(inv(p/'prior-normal',True)==inv(p/'prior-optimized',True) and len(inv(p/'prior-normal',True))==26,'R15_regression')
+          for n in ('normal','optimized','prior-normal','prior-optimized'):
+              times=list((p/n).rglob('timing.json'))
+              need(len(times)==4 and all(type(json.loads(x.read_bytes())['cost_plan_ns']) is int and json.loads(x.read_bytes())['cost_plan_ns']>0 for x in times),'measured_times')
+          r=json.loads((p/'normal/result.json').read_bytes())
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R16_HOST_CHECKPOINT_RECOVERY_PASS' and r['actual_host_deaths']==r['fresh_host_recoveries']==2,'R16_scope')
+          need(r['restored_binding_checks']==r['fresh_binding_checks']==1840 and r['checkpoint_refusals']==14,'R16_state_checks')
+          need(all(r[k] is True for k in ('accepted_state_not_reapplied','external_pin_required','worker_stopped_before_host_death','host_crash_recovery_finite_fixture','actual_inflight_death_recovered_finite_fixture')),'R16_fixture_scope')
+          for i,name in enumerate(('before_anchor_accept','after_anchor_accept')):
+              c=p/'normal'/name
+              x=json.loads((c/'host-death.json').read_bytes());q=json.loads((c/'recovered.json').read_bytes())
+              old=x['genesis_pin'];new=x['candidate_pin'];anchor=new if i else old
+              need(x['exitcode']==-9 and x['host_observed_alive'] is True and x['worker_stopped_before_death'] is True and x['acknowledgment_sent'] is False and x['accepted_sequence']==i and x['retained_external_pin']==anchor,'actual_host_boundary')
+              need({z.name for z in (c/'objects').iterdir()}=={old+'.json',new+'.json'},'immutable_object_inventory')
+              for pin in (old,new):
+                  need(hashlib.sha256((c/'objects'/(pin+'.json')).read_bytes()).hexdigest()==pin,'checkpoint_bytes')
+              o=json.loads((c/'objects'/(old+'.json')).read_bytes());n=json.loads((c/'objects'/(new+'.json')).read_bytes())
+              need(o['sequence']==0 and o['parent'] is None and n['sequence']==1 and n['parent']==old and o['scope']==n['scope'],'checkpoint_chain')
+              need((c/'anchor-successor.json').exists()==bool(i) and q['anchor']==anchor and q['sequence']==i and q['restored_state']==(n if i else o)['state'] and q['final_state']==n['state'],'external_selection_and_restoration')
+              need(len(q['restored_state']['views'])==len(q['fresh_rows'])==920 and q['pending_ticket_restored'] is False and q['worker_stopped'] is True and q['fresh_observation']['scope']!=n['scope']['scope'],'fresh_reobservation')
+              need(q['fresh_counts']=={'NO_CHANGE' if i else 'ADOPTED_LOCAL_VIEW':580,'HOLD:revoked_dependency':340} and len(json.loads((c/'refusals.json').read_bytes()))==7,'finite_adoption_and_refusals')
+          need(all(r[k] is False for k in ('arbitrary_host_crash_recovery_certified','live_worker_host_loss_certified','external_anchor_loss_recovered','power_loss_certified','external_atomicity_certified','global_revocation_certified','full_integration','authority','production_authority','execution_permission','source_retirement','complete_runtime_dependency_proof','all_stage_operational_connections_certified','original_R31_full_run','same_owner_thread_safety_certified','lean_executed')),'R16_nonpromotion')
+          receipt=dict(r,deterministic_files=len(a),R15_replay_deterministic_files=26,normal_optimized_equal=True,timing_equality_claimed=False,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=inv(p))
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R16 host checkpoint recovery sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed R16 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r16-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/r16-*; do if [ -e "$x" ]; then cp -r "$x" "$D/"; fi; done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R16 sandbox failure observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failed observation artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-host-checkpoint-failure
+          path: ${{ runner.temp }}/r16-*
+          if-no-files-found: warn
