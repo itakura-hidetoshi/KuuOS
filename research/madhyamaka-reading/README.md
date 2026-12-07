@@ -23,3 +23,5 @@
 - 01.07：[有無と因縁](readings/01-07.md)・[Leanソース](lean/Ch01V07IndexedMixture.lean)・[検査と改訂履歴](verification/01-07-lean-web-01.md)
 
 - [読解 01.08 次第縁](readings/01-08.md)・[Lean](lean/Ch01V08SuccessorCondition.lean)・[検査記録](verification/01-08-lean-web-01.md)
+
+- [読解 01.09 縁縁](readings/01-09.md)・[Lean](lean/Ch01V09ObjectAndPresentation.lean)・[検査記録](verification/01-09-lean-web-01.md)
