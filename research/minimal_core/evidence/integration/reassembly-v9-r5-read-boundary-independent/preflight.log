@@ -1,0 +1,4 @@
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS independent R5 source-derived reconciliation
