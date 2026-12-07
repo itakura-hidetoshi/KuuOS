@@ -1,0 +1,173 @@
+PASS R14 all 155 saved hashes and fixed source/tree identities
+PASS all 153 R13 saved hashes and fixed candidate identities
+PASS R12 all 133 saved hashes and fixed source/tree identities
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS independent R12 original six scopes, ten cross refusals, four survivor observations and two stopped ports; R11 retained
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS all 136 R12 independent hashes, 133 sandbox hashes, 31 R12 and 39 R11 outputs
+PASS independent original 920 identities, 99 provenance nodes, 5520 local transitions, 920 stale and 920 fresh rows
+PASS all 156 R13 independent hashes, 153 sandbox hashes, 7360 rows and predecessor relations
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS independent R14 20 native receipts, 57 gate values, 7360 local/stale/fresh rows
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS all 158 R14 independent hashes, 155 sandbox hashes, 20 native receipts, 57 gates and 7360 rows
+PASS R15 actual in-flight death and explicit recovery native_gate
+PASS R15 actual in-flight death and explicit recovery final_reobservation
+PASS R14 all 155 saved hashes and fixed source/tree identities
+PASS all 153 R13 saved hashes and fixed candidate identities
+PASS R12 all 133 saved hashes and fixed source/tree identities
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS independent R12 original six scopes, ten cross refusals, four survivor observations and two stopped ports; R11 retained
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS all 136 R12 independent hashes, 133 sandbox hashes, 31 R12 and 39 R11 outputs
+PASS independent original 920 identities, 99 provenance nodes, 5520 local transitions, 920 stale and 920 fresh rows
+PASS all 156 R13 independent hashes, 153 sandbox hashes, 7360 rows and predecessor relations
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS independent R14 20 native receipts, 57 gate values, 7360 local/stale/fresh rows
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+PASS R11 R1 three ordinary failure files, exact TypeError reproduced, all four source byte pins and R10 independent evidence
+PASS R11 R2 all 52 sandbox hashes, 39 deterministic files, original R1 failure and R10 independent evidence
+PASS all 158 R14 independent hashes, 155 sandbox hashes, 20 native receipts, 57 gates and 7360 rows
+SCOPED_REASSEMBLY_V9_R15_INFLIGHT_RECOVERY_PASS
