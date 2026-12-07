@@ -21,3 +21,5 @@
 - 01.05：[縁という規定](readings/01-05.md)・[Leanソース](lean/Ch01V05NamingAndEffect.lean)・[検査と改訂履歴](verification/01-05-lean-web-01.md)
 - 01.06：[果の先在](readings/01-06.md)・[Leanソース](lean/Ch01V06PriorExistence.lean)・[検査と改訂履歴](verification/01-06-lean-web-01.md)
 - 01.07：[有無と因縁](readings/01-07.md)・[Leanソース](lean/Ch01V07IndexedMixture.lean)・[検査と改訂履歴](verification/01-07-lean-web-01.md)
+
+- [読解 01.08 次第縁](readings/01-08.md)・[Lean](lean/Ch01V08SuccessorCondition.lean)・[検査記録](verification/01-08-lean-web-01.md)
