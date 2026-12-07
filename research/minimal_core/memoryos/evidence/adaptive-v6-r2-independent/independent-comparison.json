@@ -1,0 +1,18 @@
+{
+  "actual_spawn_hits": 10,
+  "alias_counterexamples": 5,
+  "deterministic_files": 45,
+  "full_integration": false,
+  "lean_executed": false,
+  "new_fault_refusals": 7,
+  "normal_optimized_sandbox_equal": true,
+  "production_authority": false,
+  "r1_deterministic_files": 44,
+  "result_sha256": "bc35627ad1c9345298c009bac84eb2a2d12b8f09ec39a8f66a5a5a1ff864fe2b",
+  "retained_cost_objections": 12,
+  "sandbox_evidence_files": 89,
+  "sandbox_head": "04f6c3f8393318eaacfaac1ebf924313871996bc",
+  "sandbox_receipt_blob": "76e06b5cc90dee85fb9a25b2960340268fcaa1b5",
+  "status": "SCOPED_ADAPTIVE_V6_R2_INDEPENDENT_PASS",
+  "timing_equality_claimed": false
+}
