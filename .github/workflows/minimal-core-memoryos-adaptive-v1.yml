@@ -1,0 +1,55 @@
+name: Minimal Core adaptive exact memory distillation v1
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v1
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Run inherited regressions and adaptive distillation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m research.minimal_core.memoryos.adaptive_verify "$RUNNER_TEMP/adaptive-normal"
+          python3 -O -m research.minimal_core.memoryos.adaptive_verify "$RUNNER_TEMP/adaptive-optimized"
+          diff -qr "$RUNNER_TEMP/adaptive-normal" "$RUNNER_TEMP/adaptive-optimized"
+          echo 'PASS normal and optimized outputs identical'
+      - name: Retain exact ordinary data and receipt without archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v1'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp -r "$RUNNER_TEMP/adaptive-normal/." "$D/"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          if len(files)!=5:raise ValueError('output_inventory')
+          r=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_equal=True,files=files,scope='scoped fixture, not full integration')
+          (p/'run_receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 6
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v1 ordinary data and exact scoped verification'
+          git push origin "HEAD:refs/heads/$B"
