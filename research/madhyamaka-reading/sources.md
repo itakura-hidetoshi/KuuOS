@@ -28,3 +28,7 @@
 ## 第五回の照合
 
 - `T1564-01-05`「因是法生果」：[固定PDF印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。[SAT](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?mode=detail&useid=1564_) 第五偈2c11–12、青目釈2c13–19「諸縁無決定」から「縁尚不生。何況非縁」まで（「復次」直前）。[CBETA HTML](https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T30/T30n1564.htm) の偈末行ラベルは2c12–13。[GRETIL](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) MMK 1.5 は、依存して生じることと縁という規定を接続する。漢訳の命名表現と青目釈の瓶の例を梵文本文の文言と混同しない。
+
+## 第六回の照合
+
+- `T1564-01-06`「果先於緣中」：[固定PDF印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)、抽出行171–174。[SAT](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?mode=detail&useid=1564_) 第六偈2c20–21、青目釈2c22–24の「不生餘物故」まで（同じ行の「問曰」直前）。[CBETA HTML](https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T30/T30n1564.htm) の偈末行ラベルは2c21–22。[GRETIL](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) MMK 1.6（naivāsato naiva sataḥ…）は存在・非存在を対比し、漢訳の「先」「緣中」に当たる語句を明示しない。
