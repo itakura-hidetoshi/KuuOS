@@ -1,0 +1,46 @@
+{
+  "actual_inflight_death_recovered": false,
+  "actual_outer_generations": 5,
+  "actual_workers": 21,
+  "checks": 18,
+  "consumer_refusals": 30,
+  "deterministic_files": 110,
+  "execution_permission": false,
+  "fixture_only": true,
+  "full_integration": false,
+  "global_old_route_revocation": false,
+  "grave_tip": "056a6738070568230243f3ec2189f5b42c8c6e6c90d7b2daee801c50e69b24d2",
+  "idle_deaths": 1,
+  "lean_executed": false,
+  "normal_optimized_sandbox_equal": true,
+  "old_credential_revoked": true,
+  "operational_successor_authorized": false,
+  "pending_request_recovery_blocked": true,
+  "port_blob": "4eefa0c914d76cfded636563b0ae8830a7f225de",
+  "production_authority": false,
+  "profile_sha256": "23cee19a77ce9f26fef8360d6c48fa03f94faeed19a56e3af6170d12be742b4b",
+  "r55_r56_new_profile_connected": true,
+  "raw_host_obstruction": true,
+  "recovery_generations": [
+    1,
+    3,
+    4
+  ],
+  "recovery_reservations": 4,
+  "refusals": 36,
+  "result_sha256": "677e8b07a782d8e70c615882de13d0c386178789366afdbce3795eed733fb1a8",
+  "retained_cost_objections": 12,
+  "sandbox_evidence_files": 152,
+  "sandbox_head": "dfbc89f07e2552420dbfd2599d982500a13ac511",
+  "sandbox_receipt_blob": "4eaeb56d474980f745e5dd2310752161838b83a5",
+  "status": "SCOPED_ADAPTIVE_V8_R3_INDEPENDENT_PASS",
+  "timing_equality_claimed": false,
+  "unlaunched_reservations": [
+    2
+  ],
+  "withheld_reply_fixture": true,
+  "worker_routes": {
+    "atlas_reuse": 8,
+    "empty_dormant": 13
+  }
+}
