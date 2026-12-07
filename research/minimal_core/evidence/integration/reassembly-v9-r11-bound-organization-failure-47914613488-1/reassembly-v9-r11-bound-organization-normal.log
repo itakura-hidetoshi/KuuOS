@@ -1,0 +1,47 @@
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+PASS R1 all 39 ordinary hashes match downloaded artifact member inventory plus tested head; 29 deterministic outputs retained
+PASS R10 R2 all 48 sandbox hashes, 33 deterministic outputs and 29 original failure outputs
+PASS all 54 R10 independent files, 33 common outputs, retained startup failures and fixed main identity
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.path.insert(0,sys.argv[2]);sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/r11-main-runtime-j9evhky_/r11_probe.py", line 191, in <module>
+    if __name__=='__main__':run(*sys.argv[1:])
+                            ~~~^^^^^^^^^^^^^^^
+  File "/tmp/r11-main-runtime-j9evhky_/r11_probe.py", line 54, in run
+    need(blob(Path(lc.__file__))=='2724d61bf605936d6fed48715a5c9215791dc265','original_lifecycle_engine')
+         ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r11-main-runtime-j9evhky_/runtime/kuuos_minimal_core_reassembly_v9.py", line 28, in blob
+    def blob(b):return sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+                                         ~~~^^^
+TypeError: object of type 'PosixPath' has no len()
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reassemble_bound_organization_v9_r11.py", line 57, in <module>
+    else:run(Path(sys.argv[1]))
+         ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reassemble_bound_organization_v9_r11.py", line 48, in run
+    sys.stdout.buffer.write(p.stdout);sys.stderr.buffer.write(p.stderr);need(p.returncode==0,'R11_probe_failure')
+                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/memoryos/inputs.py", line 21, in need
+    if not ok:raise ValueError(reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: R11_probe_failure
