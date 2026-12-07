@@ -1,0 +1,145 @@
+name: Minimal Core reassembly v9 R15 actual in-flight recovery sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r15-inflight-recovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r15-inflight-recovery
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed append-only R15 inputs and R14 independent evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'dee6cc813c54dea1cab4c22ef0fee0157a2e1761'
+            test "$(git rev-parse HEAD^^{tree})" = '2b1f1b260b6bac25a5f09bd8cb397b1f8d5a1742'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 5
+            test "$(git hash-object research/minimal_core/memoryos/inflight_worker_v9_r15.py)" = '56508839e642af0d3590822d77fb568e515b53d0'
+            test "$(git hash-object research/minimal_core/integration/probe_inflight_recovery_v9_r15.py)" = '3a537d2baedcbbd63a29131f867331af382af704'
+            test "$(git hash-object research/minimal_core/integration/reassemble_inflight_recovery_v9_r15.py)" = '899cdb093c6841897f45951e6d9da77506cf36d1'
+            python3 -B - <<'PY'
+          from pathlib import Path
+          for p in ('research/minimal_core/memoryos/inflight_worker_v9_r15.py','research/minimal_core/integration/probe_inflight_recovery_v9_r15.py','research/minimal_core/integration/reassemble_inflight_recovery_v9_r15.py'):
+              compile(Path(p).read_bytes(),p,'exec')
+          PY
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15 verify
+          } 2>&1 | tee "$RUNNER_TEMP/r15-preflight.log"
+      - name: Unchanged R14 parallel native organization normal and optimized regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_native_scoped_organization_v9_r14 "$RUNNER_TEMP/r15-prior-$mode" > "$RUNNER_TEMP/r15-prior-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r15-prior-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r15-prior-$mode.log"
+          done
+          python3 -B - "$RUNNER_TEMP" <<'PY'
+          import sys
+          from pathlib import Path
+          from research.minimal_core.integration import reassemble_native_scoped_organization_v9_r14_independent as r
+          from research.minimal_core.integration import reassemble_concurrent_worker_v9_r12_independent as r12
+          t=Path(sys.argv[1]);a=t/'r15-prior-normal';b=t/'r15-prior-optimized'
+          relation,previous=r.verify();o=r.expected()
+          if r12.det(a)!=r12.det(b) or r12.det(a)!=r12.det(r.PRE/'normal') or len(r12.det(a))!=32 or r.reconcile(a,o,previous)!=relation or r.reconcile(b,o,previous)!=relation:raise ValueError('R14_regression')
+          print('PASS unchanged R14 all 32 deterministic outputs, 20 receipts, 57 gates and 7360 rows')
+          PY
+      - name: Actual in-flight wire deaths and explicit scoped recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15 "$RUNNER_TEMP/r15-candidate-$mode" > "$RUNNER_TEMP/r15-candidate-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r15-candidate-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r15-candidate-$mode.log"
+          done
+      - name: Compare deterministic evidence and preserve actual failure and recovery records
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r15-inflight-recovery'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir "$D"
+          cp -r "$RUNNER_TEMP/r15-candidate-normal" "$D/normal"
+          cp -r "$RUNNER_TEMP/r15-candidate-optimized" "$D/optimized"
+          cp -r "$RUNNER_TEMP/r15-prior-normal" "$D/prior-normal"
+          cp -r "$RUNNER_TEMP/r15-prior-optimized" "$D/prior-optimized"
+          cp "$RUNNER_TEMP"/r15-*.log "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def need(ok,msg):
+              if not ok:raise ValueError(msg)
+          def inv(root,det=False):
+              return {x.relative_to(root).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(root.rglob('*')) if x.is_file() and (not det or x.name!='timing.json')}
+          a=inv(p/'normal',True);b=inv(p/'optimized',True)
+          need(a==b and len(a)==26,'R15_deterministic_outputs')
+          need(inv(p/'prior-normal',True)==inv(p/'prior-optimized',True) and len(inv(p/'prior-normal',True))==32,'R14_regression')
+          for n in ('normal','optimized','prior-normal','prior-optimized'):
+              times=list((p/n).rglob('timing.json'));count=4 if n in ('normal','optimized') else 6
+              need(len(times)==count and all(type(json.loads(x.read_bytes())['cost_plan_ns']) is int and json.loads(x.read_bytes())['cost_plan_ns']>0 for x in times),'measured_times')
+          r=json.loads((p/'normal/result.json').read_bytes())
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R15_INFLIGHT_RECOVERY_PASS' and r['actual_inflight_deaths']==r['explicit_recoveries']==2,'R15_scope')
+          need(r['old_binding_state_checks']==r['fresh_binding_checks']==1840 and r['stale_proposal_checks']==r['staged_before_death']==920 and r['actual_inflight_death_recovered_finite_fixture'] is True and r['old_state_unchanged'] is True and r['original_archive_unchanged'] is True,'R15_actual_recovery')
+          for i,name in enumerate(('native_gate','final_reobservation')):
+              c=p/'normal'/name
+              x=json.loads((c/'interruption.json').read_bytes());q=json.loads((c/'recovery.json').read_bytes());m=json.loads((c/'workers/1/request-boundary.json').read_bytes())
+              raw=(c/'workers/1/received-request.bin').read_bytes()
+              need(m['request_sha256']==hashlib.sha256(raw).hexdigest() and m['received'] is True and m['response_not_started'] is True and m['request_bytes']==len(raw) and x['received']==m,'actual_wire_request')
+              need(x['actual_error']==['error','Missing','NO_DATA:worker_unavailable'] and x['premature_recovery']==['error','Held','HOLD:worker_death_unconfirmed'] and x['exitcode']==-9 and x['group_nonrunning'] is True and x['source']==x['retained'] and len(set(x['source']['binding_digests']))==920,'death_and_source_retention')
+              need(not (c/'workers/1/stop.json').exists() and (c/'workers/2/stop.json').is_file() and q['explicit_recovery'] is True and q['stopped'] is True,'actual_stop_boundary')
+              need(len(x['staged_rows'])==920*i and len(q['old_proposals'])==920*i and len(q['fresh_rows'])==920 and q['fresh_counts']=={'ADOPTED_LOCAL_VIEW':580,'HOLD:revoked_dependency':340},'finite_partition')
+          need(all(r[k] is False for k in ('host_crash_recovery_certified','external_atomicity_certified','global_revocation_certified','full_integration','authority','production_authority','execution_permission','source_retirement','complete_runtime_dependency_proof','all_stage_operational_connections_certified','original_R31_full_run','same_owner_thread_safety_certified','lean_executed')),'R15_nonpromotion')
+          receipt=dict(r,deterministic_files=len(a),R14_replay_deterministic_files=32,normal_optimized_equal=True,timing_equality_claimed=False,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=inv(p))
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R15 in-flight death and recovery sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed R15 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r15-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/r15-*; do if [ -e "$x" ]; then cp -r "$x" "$D/"; fi; done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R15 sandbox failure observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failed observation artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r15-inflight-recovery-failure
+          path: ${{ runner.temp }}/r15-*
+          if-no-files-found: warn
