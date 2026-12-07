@@ -1,0 +1,104 @@
+name: Minimal Core adaptive v8 R2 distinct successor profile sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v8-r2.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v8-r2
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed v8 R1 independent and new successor manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'a75b2867a4b9956ee8b9848db114ee4c4d640893'
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 5
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 -B -m research.minimal_core.memoryos.verify_successor_v8_r2 verify
+      - name: New generation 7 lifecycle and distinct R37 fixture transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.memoryos.verify_successor_v8_r2 "$RUNNER_TEMP/adaptive-v8-r2-$mode" > "$RUNNER_TEMP/adaptive-v8-r2-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/adaptive-v8-r2-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/adaptive-v8-r2-$mode.log"
+          done
+          diff -qr -x timing.json -x reuse-timing.json "$RUNNER_TEMP/adaptive-v8-r2-normal" "$RUNNER_TEMP/adaptive-v8-r2-optimized"
+          echo 'PASS deterministic evidence equal'
+      - name: Preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v8-r2'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/adaptive-v8-r2-normal" "$D"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'result.json').read_bytes())
+          if r['status']!='SCOPED_ADAPTIVE_V8_R2_NEW_PROFILE_PASS' or len(r['actual_workers'])!=16 or r['operational_successor_authorized'] is not False or r['lifecycle_generation']!=7:raise ValueError('scope')
+          src=Path(os.environ['RUNNER_TEMP'])/'adaptive-v8-r2-optimized'
+          for x in (p for p in src.rglob('*.json') if p.name in ('timing.json','reuse-timing.json')):
+              dst=p/'optimized-timings'/x.relative_to(src);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,dst)
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_deterministic_equal=True,timing_equality_claimed=False,files=files,scope=r['scope'],full_integration=False,production_authority=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v8 R2 distinct successor profile sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed ordinary observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/memoryos/evidence/adaptive-v8-r2-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/adaptive-v8-r2-$mode" "$RUNNER_TEMP/adaptive-v8-r2-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: preserve adaptive v8 R2 failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v8-r2-failure
+          path: |
+            ${{ runner.temp }}/adaptive-v8-r2-normal/
+            ${{ runner.temp }}/adaptive-v8-r2-optimized/
+            ${{ runner.temp }}/adaptive-v8-r2-normal.log
+            ${{ runner.temp }}/adaptive-v8-r2-optimized.log
+          if-no-files-found: warn
