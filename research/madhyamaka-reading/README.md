@@ -18,3 +18,4 @@
 - 01.02：[自性と他性](readings/01-02.md)・[Leanソース](lean/Ch01V02RelativeOther.lean)・[検査と修正履歴](verification/01-02-lean-web-01.md)
 - 01.03：[四縁の提示](readings/01-03.md)・[Leanソース](lean/Ch01V03FourConditionCoverage.lean)・[検査と修正履歴](verification/01-03-lean-web-01.md)
 - 01.04：[果と縁](readings/01-04.md)・[Leanソース](lean/Ch01V04PairedAttribution.lean)・[検査記録](verification/01-04-lean-web-01.md)
+- 01.05：[縁という規定](readings/01-05.md)・[Leanソース](lean/Ch01V05NamingAndEffect.lean)・[検査と改訂履歴](verification/01-05-lean-web-01.md)
