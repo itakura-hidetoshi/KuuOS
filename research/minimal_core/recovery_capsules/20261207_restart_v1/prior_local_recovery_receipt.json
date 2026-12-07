@@ -1,0 +1,396 @@
+{
+  "canonical_main_observed": "e29b3e3d614c5fdbaebd4a9f74a78253fc1f4d88",
+  "entries": [
+    {
+      "bytes": 580555,
+      "exact_original_hash_match": true,
+      "expected_original_sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+      "git_blob": "b68934a83ecb2624f6f2a6b400d3c872c6be58cf",
+      "normal_optimized_equal": true,
+      "path": "context_image.json",
+      "report": {
+        "bytes": 580555,
+        "classes": {
+          "A": {
+            "dag_nodes": 76,
+            "pairs": {
+              "distinct": 4563,
+              "same": 288
+            },
+            "root_classes": 20
+          },
+          "B": {
+            "dag_nodes": 78,
+            "pairs": {
+              "distinct": 4563,
+              "same": 288
+            },
+            "root_classes": 20
+          },
+          "C": {
+            "dag_nodes": 94,
+            "pairs": {
+              "distinct": 4611,
+              "same": 240
+            },
+            "root_classes": 23
+          },
+          "D": {
+            "dag_nodes": 97,
+            "pairs": {
+              "distinct": 4611,
+              "same": 240
+            },
+            "root_classes": 23
+          }
+        },
+        "counts": {
+          "A": {
+            "blocked_edges": 4211,
+            "candidate_edges": 415,
+            "native_edges": 4626
+          },
+          "B": {
+            "blocked_edges": 11264,
+            "candidate_edges": 1047,
+            "native_edges": 12311,
+            "open_frontier": 199
+          },
+          "C": {
+            "blocked_edges": 7248,
+            "candidate_edges": 612,
+            "native_edges": 7860,
+            "open_frontier": 56
+          },
+          "D": {
+            "blocked_edges": 31817,
+            "candidate_edges": 3543,
+            "native_edges": 35360,
+            "open_frontier": 1432
+          }
+        },
+        "expected_sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+        "limits": [
+          "original R24/R25 authentication and R26 baseline not executed",
+          "original Merkle packet/shared object store and fault tests not executed",
+          "both finite response inputs derived from same direct replay, not independent checkpoint reconstruction",
+          "context metadata copied from original result and pinned",
+          "no authority or new Lean proof"
+        ],
+        "local_to_global": {
+          "globally_equal": 240,
+          "locally_equal": 240,
+          "original_equivalence_split": 48
+        },
+        "naturality": {
+          "commutative_nodes": 82,
+          "restriction_edges": 4380,
+          "transition_squares": 4380
+        },
+        "open_example": {
+          "history": [
+            "r18-independent",
+            6
+          ],
+          "trace": [
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            },
+            {
+              "status": "CANDIDATE_TRANSITION"
+            }
+          ],
+          "word": [
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY",
+            "REVIEW_DELAY"
+          ]
+        },
+        "original_counts_match": true,
+        "sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+        "status": "EXACT_R27_IMAGE_BYTES",
+        "values": 742,
+        "witness_count": 18348
+      },
+      "sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+      "stage": 27
+    },
+    {
+      "bytes": 528143,
+      "exact_original_hash_match": true,
+      "expected_original_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+      "git_blob": "851242657ac241657e3b3796bbb2d33089a56435",
+      "normal_optimized_equal": true,
+      "path": "r29_segments.jsonl",
+      "report": {
+        "authority_granted": false,
+        "candidate": {
+          "blocked_edges": 19553,
+          "candidate_edges": 2111,
+          "edge_comparisons": 17976,
+          "face_comparisons": 7704,
+          "five_step_words": 856,
+          "global_routes": 7704,
+          "native_edge_checks": 21664,
+          "tree_evaluations": 11984
+        },
+        "expected_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+        "first": {
+          "actual_next": 92,
+          "first_candidates": 891,
+          "prefixes": 99,
+          "r23_digest": 7
+        },
+        "full_reassembly": false,
+        "historical": {
+          "actual_replay_steps": 320,
+          "edge_comparisons": 1344,
+          "face_comparisons": 576,
+          "global_routes": 576,
+          "tree_evaluations": 896,
+          "tree_native_steps": 4480,
+          "windows": 64
+        },
+        "history_per_label": {
+          "r18-independent": {
+            "prefixes": 15,
+            "windows": 10
+          },
+          "r18-initial": {
+            "prefixes": 15,
+            "windows": 10
+          },
+          "r21": {
+            "prefixes": 17,
+            "windows": 12
+          },
+          "r22-first-g3": {
+            "prefixes": 13,
+            "windows": 8
+          },
+          "r22-first-g4": {
+            "prefixes": 13,
+            "windows": 8
+          },
+          "r22-independent-g3": {
+            "prefixes": 13,
+            "windows": 8
+          },
+          "r22-independent-g4": {
+            "prefixes": 13,
+            "windows": 8
+          }
+        },
+        "original_hash_match": true,
+        "output_bytes": 528143,
+        "output_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+        "r23_response_hashes": {
+          "r18-independent": "ccc59d11766ecda9e4e6825cfd0d3af065a1260ef69da88411907f3d957abf11",
+          "r18-initial": "b30557ed07347b7b9b4a6876149ff8058a0c34afcc61ce9ed9d905f91f3e3815",
+          "r21": "e3814899ee61f118447c6cf8e0216b57b329f41746a3889b027cb1b836e7ab13",
+          "r22-first-g3": "74f20f0db50085601d68fbee6edc6e1c64931cce586739b8770412149c7163bc",
+          "r22-first-g4": "b9eaae496952589018c1d7e587ea628817d44dc3967bac062bcbbe45a09ffcb2",
+          "r22-independent-g3": "6376ee37dea23e922e21dd94de4438ce482804905ceba24ec7023615e6ad62a6",
+          "r22-independent-g4": "3d0837978b102ebfbf0b6e1e5f6cfb3bbe8ef941c33bc24866c699d567c1cae6"
+        },
+        "record_count": 920,
+        "root_bytes": 510799,
+        "roots_recovered": 25,
+        "scope": "Local recomputation through fixed R22/R23 and exact R29/R27 AST subset; original R24/R25/R26/R27 authentication images not recovered or validated",
+        "source_git_blobs": {
+          "contextual_transport.py": "b83e7c709f432da1a4e7f77b0efb4b90dcd89bfd",
+          "k5_memory_composition_r3.py": "8cc47d52ec3402255c6fa86d9f7546c98c934798",
+          "lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+          "memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+          "typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093"
+        },
+        "status": "EXACT_ORIGINAL_R29_OUTPUT_BYTES_RECOVERED"
+      },
+      "sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+      "stage": 29
+    },
+    {
+      "bytes": 404097,
+      "exact_original_hash_match": true,
+      "expected_original_sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae",
+      "git_blob": "1fc1e1e8d1514f028d6da3a190f4c786d5468ac6",
+      "normal_optimized_equal": true,
+      "path": "shared_atlas.json",
+      "report": {
+        "all_observed_counts_match": true,
+        "authority_granted": false,
+        "counts": {
+          "anchor_reconstructions": 837,
+          "compatible_overlaps": 7533,
+          "expanded_records_recovered": 920,
+          "generator_composition": 6561,
+          "invisible_nonzero_mismatches": 144,
+          "mismatch_cocycle": 6561,
+          "oriented_face_checks": 9,
+          "r29_witness_reconstruction": 920,
+          "revocation_pairs": 91080,
+          "root_evaluations": 837,
+          "root_roundtrip": 729,
+          "route_pair_identity_checks": 81,
+          "signed_generator_evaluation": 1458
+        },
+        "fault_tests": [
+          "tampered_root_0",
+          "tampered_root_1",
+          "tampered_root_2",
+          "tampered_root_3",
+          "tampered_root_4",
+          "tampered_root_5",
+          "tampered_root_6",
+          "tampered_root_7",
+          "tampered_root_8",
+          "missing_atlas",
+          "altered_atlas",
+          "untrusted_root",
+          "cross_history_record",
+          "scope_changed",
+          "execution_authority_injected",
+          "revoked_source",
+          "invalid_path",
+          "deleted_root_generator",
+          "missing_binding",
+          "missing_record",
+          "unknown_revocation",
+          "negative_binding_index",
+          "boolean_binding_index",
+          "revocation_wrong_type"
+        ],
+        "full_reassembly": false,
+        "not_rerun": [
+          "gauge_checks"
+        ],
+        "original_hash_match": true,
+        "scope": "Exact R30 source AST geometry, bindings and resolve. Fixed R23 DAG read directly, not R24 authenticated image. Original stored inner atlas sensor tag pair reused, native S3 fragment and 558 gauge comparisons not rerun",
+        "status": "EXACT_ORIGINAL_R30_OUTPUT_BYTES_RECOVERED",
+        "storage": {
+          "atlas_sha256": "66e4c8ba5cc27fb30b231ee67cb5e472c341c7333c7f59e88229f9dd1b0262a7",
+          "expanded_bytes": 9410191,
+          "expanded_sha256": "4a1f08d9ed25e575da5b32c28e3b5998e4f7a2b7331ac3b82096f8c0fd30a485",
+          "recovered_sha256": "4a1f08d9ed25e575da5b32c28e3b5998e4f7a2b7331ac3b82096f8c0fd30a485",
+          "shared_bytes": 404097,
+          "shared_sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae"
+        }
+      },
+      "sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae",
+      "stage": 30
+    },
+    {
+      "bytes": 76265,
+      "exact_original_hash_match": false,
+      "expected_original_sha256": null,
+      "git_blob": "4bf47173378af5e52be719317b11afbf8cf352d0",
+      "normal_optimized_equal": true,
+      "path": "r26_131_values_candidate.json",
+      "report": {
+        "bytes": 76265,
+        "classes": {
+          "decision": {
+            "count": 20,
+            "pairs": {
+              "distinct": 4563,
+              "same": 288
+            }
+          },
+          "exact": {
+            "count": 55,
+            "pairs": {
+              "distinct": 4686,
+              "same": 165
+            }
+          }
+        },
+        "counts": {
+          "blocked_edges": 4211,
+          "candidate_edges": 415,
+          "depth_1": 891,
+          "depth_2": 864,
+          "depth_3": 909,
+          "depth_4": 954,
+          "depth_5": 720,
+          "depth_6": 288,
+          "edges": 4626
+        },
+        "decision_dag_nodes": 32,
+        "exact_dag_nodes": 183,
+        "limits": [
+          "missing original rq.context and original R24/R25 checkpoint authentication",
+          "R26 prior R2 regressions and Merkle faults not executed",
+          "no independent CI or Lean or authority"
+        ],
+        "missing_context": true,
+        "original_hash_match": false,
+        "r27_A_edges_match": 4626,
+        "sha256": "315525aec3b44572507ad4d79f17735b9a38b1862ebff7d52a95563c5b0bbf5b",
+        "status": "CANDIDATE_131_VALUES_NOT_ORIGINAL_IMAGE",
+        "values": 131,
+        "witness_count": 9249
+      },
+      "sha256": "315525aec3b44572507ad4d79f17735b9a38b1862ebff7d52a95563c5b0bbf5b",
+      "stage": 26
+    }
+  ],
+  "lean_executed": false,
+  "new_ci": false,
+  "new_github_commit": false,
+  "probe_repair": "R27 initial local probe NameError: Counter missing from AST execution environment; added original imported Counter, reran normal/optimized; original source untouched",
+  "probes": {
+    "R26": "probe_r26_candidate.py",
+    "R27": "probe_r27_recovery.py",
+    "R29": "probe_r29_recovery.py",
+    "R30": "probe_r30_recovery.py"
+  },
+  "production_authority": false,
+  "remaining": [
+    "R24 original selective readout and Merkle image",
+    "R25 original checkpoint code and authenticated image",
+    "response_quotient.py original",
+    "checkpoint_relative.py original",
+    "R26 full exact original image including context and authenticated store",
+    "R27 authenticated packet/shared stores and fault tests",
+    "R28 full input-dependent run",
+    "R30 original S3 gauge 558 tests",
+    "R31 full original execution and views",
+    "R33 R1 original source and transition evidence",
+    "full R1-R56 integration and independent CI"
+  ],
+  "research_head_observed": "459af3151c57ae25a34072b1ceaea366da353426",
+  "source_artifact_id": 15957991959,
+  "source_artifact_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+  "status": "LOCAL_EXACT_DATA_RECOVERY_PARTIAL_NOT_INTEGRATION"
+}

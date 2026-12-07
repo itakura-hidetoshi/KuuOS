@@ -1,0 +1,916 @@
+{
+  "schema": "KUUOS_MINIMAL_CORE_RESTART_V1",
+  "status": "RESTART_STRUCTURE_RECORDED_OUTPUT_RECOVERY_AND_FULL_INTEGRATION_PENDING",
+  "parent_head": "459af3151c57ae25a34072b1ceaea366da353426",
+  "parent_tree": "156837f43fc487f475794f8bc89bb75d0d702f57",
+  "canonical_main_observed": "fd5bfbd62ec4fe5055b8c4018c48c12bb2c74eae",
+  "branch": "research/minimal-core-r3-20261205",
+  "inventory": {
+    "path": "research/minimal_core/integration/r1-r56-reassembly-inventory-20261206.json",
+    "blob": "4adcc9f10d172f940ffd0740ce0a79804b4bfe18"
+  },
+  "workflow_index": {
+    "path": "research/minimal_core/integration/r1-r56-workflow-index-20261206.json",
+    "blob": "b1e422526afda8cd93563cb16c72e913716548d8"
+  },
+  "stage_obligations": [
+    {
+      "stage": 1,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r3/minimal_core.py",
+        "blob": "8ed66e216b809ddbaff1cd5b16ca9a72cf8ecdcb"
+      },
+      "role": "Reference monitor: scoped receipts, Wa/Verify checks and no-effect replay; free candidate generation outside gate",
+      "required": "Preserve R1 decision/Verify finite grids, refusal and missing evidence, observation debt and no invented effect.",
+      "allow_omit": false
+    },
+    {
+      "stage": 2,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r3/durable_core.py",
+        "blob": "ea59f998f55423d9d095972c9fe6c1208ffc68b8"
+      },
+      "role": "Authenticated envelopes, SQLite CAS, durable accepted/attempt histories, global local nonce/invocation reservation; admission_frontier.py finite checks",
+      "required": "Preserve R1 rules, HMAC role distinction, old signatures and revocation, partial evidence frontier, late contradiction.",
+      "allow_omit": false
+    },
+    {
+      "stage": 3,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+        "blob": "2bb836f8c4970adc56c27d18b465452046af6093"
+      },
+      "role": "Typed constructor image for six supported initial edges and distinct activation evidence",
+      "required": "Reconstruct native initial bytes; no direct Decision to Plan, no signer or global authority.",
+      "allow_omit": false
+    },
+    {
+      "stage": 4,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r4/transition_replay.py",
+        "blob": "c00ad1719c680112ae449b0431b9688a920ceaf7"
+      },
+      "role": "ObserveOS transition trace replay",
+      "required": "Replay actual phase history; preserve missing host receipt and source limitations.",
+      "allow_omit": false
+    },
+    {
+      "stage": 5,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r5/store_replay.py",
+        "blob": "b7c9efb1dd343bcb2a7c4e394d66bd3720ed96c4"
+      },
+      "role": "Original Observe/Verify/Learn commit-chain audit",
+      "required": "Exact commit and state replay with source obligations; native store bytes unchanged.",
+      "allow_omit": false
+    },
+    {
+      "stage": 6,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r6/upper_replay.py",
+        "blob": "e724c0b27401dadd2426f7162ef7f93b5e3ef919"
+      },
+      "role": "Upper Decision/Plural/Wa/Plan native replay and replan witness",
+      "required": "Preserve upstream provenance, alternatives, activation checks and explicit missing Mission linkage.",
+      "allow_omit": false
+    },
+    {
+      "stage": 7,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r7_r2/closed_loop_replay.py",
+        "blob": "d3a87ccc9c8be8d420d25d7f810dd138bce08c24"
+      },
+      "role": "Closed-loop replay and mission tail/debt",
+      "required": "Keep R7 first failure and R2 repair; distinguish native fixture effect from evidence-only replay.",
+      "allow_omit": false
+    },
+    {
+      "stage": 8,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r8_r2/next_cycle_replay.py",
+        "blob": "9d456b20f67e5a5a515fc479a3487ee56981d80e"
+      },
+      "role": "Next-cycle replan compiler and carry-over",
+      "required": "Keep old same-Wa compiler obstruction, typed debt and non-authority; R1 failure and R2 revision.",
+      "allow_omit": false
+    },
+    {
+      "stage": 9,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r9/redeliberation.py",
+        "blob": "e875bb2bb21a2d74ba8ee93281957de6391b76b2"
+      },
+      "role": "Fresh deliberation and GRAVE registry",
+      "required": "Retain old plan, new Wa lineage and selection obstruction; no source removal.",
+      "allow_omit": false
+    },
+    {
+      "stage": 10,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r10/generation.py",
+        "blob": "c7e618712dc1c924e1499277ccb99bb4739c9b4d"
+      },
+      "role": "Learn-prefix fork and native pre-selection successor compiler",
+      "required": "Old vs new branch histories, explicit candidate construction and non-authority.",
+      "allow_omit": false
+    },
+    {
+      "stage": 11,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r11/authenticated_admission.py",
+        "blob": "3aa3e1b7ca572e07c55243bd1cc8af64e3785460"
+      },
+      "role": "Authenticated single-use admission plus dissent transport and scope succession",
+      "required": "Preserve nonempty veto/appeal identity, unmatched obstruction, separate keys, replay reservation; r11_scope successor.",
+      "allow_omit": false
+    },
+    {
+      "stage": 12,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r12/migration.py",
+        "blob": "71960d8bc773fb4ca1678cb07bf1fdc26bf850cc"
+      },
+      "role": "Old R2 to scope successor checkpoint migration rehearsal",
+      "required": "Exact original archive, no re-signing historical events as new authority; distinct domains and externally held hash.",
+      "allow_omit": false
+    },
+    {
+      "stage": 13,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r13/native_anchor.py",
+        "blob": "c54314881f6e55d91089038b3c65a40440f7fb20"
+      },
+      "role": "Native anchor admitted once into successor monitor",
+      "required": "Exact native history, no synthetic R2 receipts, no migration into occupied abstract mission.",
+      "allow_omit": false
+    },
+    {
+      "stage": 14,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r14/review_cycle.py",
+        "blob": "0195ff8ccf8035fc634a48bc2c0f4712b4dde0b5"
+      },
+      "role": "Non-effect review cycle with distinct observation and verification constructors",
+      "required": "Retain native Act debt and review branch distinction; no pretend real effect.",
+      "allow_omit": false
+    },
+    {
+      "stage": 15,
+      "group": "native_lineage",
+      "source": {
+        "path": "research/minimal_core/r15/typed_mission.py",
+        "blob": "152e92b1c43b85fe41a72b2301333208f0cefe69"
+      },
+      "role": "Typed mission successor materialization in same acceptance transaction",
+      "required": "Both native and review constructors retained, explicit replan obligations; no canonical mission equivalence claim.",
+      "allow_omit": false
+    },
+    {
+      "stage": 16,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r16/durable_core_r16.py",
+        "blob": "65d60df9b62b66eee3682b0f8d13d9aacbdbecf4"
+      },
+      "role": "Detached integrated generation: native binding, typed mission, dissent, historical lifecycle and dependency guard",
+      "required": "Preserve all R16 source files and old policy-dependent identity comparisons, no silent digest substitution.",
+      "allow_omit": false
+    },
+    {
+      "stage": 17,
+      "group": "admission",
+      "source": {
+        "path": "research/minimal_core/r17/partial_evidence.py",
+        "blob": "0a8dd9f0a9d1f6bccdfd79e0e81117bb431706a8"
+      },
+      "role": "Partial evidence vs contradiction, complete native image audit",
+      "required": "NO_DATA distinct from BLOCKED; preserve full-image check and mismatch.",
+      "allow_omit": false
+    },
+    {
+      "stage": 18,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r18_r2/lifecycle_r2.py",
+        "blob": "831493cdcf1340bbadab4d596f66437d70a848d7"
+      },
+      "role": "Apoptosis, signed lifecycle and provenance-preserving reuse",
+      "required": "Preserve failed R1, two branches and recovery; leases, quiescence, review, quarantine and scoped GRAVE.",
+      "allow_omit": false
+    },
+    {
+      "stage": 19,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r19/self_organization.py",
+        "blob": "e53d50637e6462a291b98b2ffea72416e6d88309"
+      },
+      "role": "Original self-organization candidate-only review seeds",
+      "required": "Preserve both race outcomes, native proposals do not grant retirement authority.",
+      "allow_omit": false
+    },
+    {
+      "stage": 20,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r20/reconcile_successor.py",
+        "blob": "268564777d030d72a4a6d5a66ed4e487c2f55d4d"
+      },
+      "role": "Generated shadow successor reconciliation with R16",
+      "required": "Separate policy identities and preserve all predicates; keep generated source/CI receipts.",
+      "allow_omit": false
+    },
+    {
+      "stage": 21,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r21/stage.py",
+        "blob": "f1d5a718a17cb634d6c78a4348960c05236d81b9"
+      },
+      "role": "Selected staged second-generation lifecycle successor",
+      "required": "Preserve exact certified R20 image, R17/R18 connections and ancestor archive.",
+      "allow_omit": false
+    },
+    {
+      "stage": 22,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r22/lifecycle_common.py",
+        "blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+      },
+      "role": "Common lifecycle transition, new vs historical policy domains",
+      "required": "Reuse R22 actual common engine; immutable replay, diagnostic quarantine, observation before selection, all prior identities and race outcomes.",
+      "allow_omit": false
+    },
+    {
+      "stage": 23,
+      "group": "memory",
+      "source": {
+        "path": "research/minimal_core/r23/memory_image.py",
+        "blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+      },
+      "role": "Reversible compact memory image and explicit causal overlay",
+      "required": "99 prefix, 92 next, 891 candidate comparisons in stated fixture; retain seven histories, branch identity, signatures and causal revocation.",
+      "allow_omit": false
+    },
+    {
+      "stage": 24,
+      "group": "memory",
+      "source": null,
+      "role": "Selective History Activation; Merkle partial proof and selective recovery (historical report only)",
+      "required": "HOLD original source and proof inventory recovery; do not replace with R23 whole-image replay or declare equivalent.",
+      "allow_omit": false
+    },
+    {
+      "stage": 25,
+      "group": "memory",
+      "source": null,
+      "role": "Authenticated History Checkpoint; exact checkpoint/suffix replay (historical report only)",
+      "required": "HOLD original checkpoint implementation, parameters, results and trust roots; preserve exact replay distinction.",
+      "allow_omit": false
+    },
+    {
+      "stage": 26,
+      "group": "memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r26_local/closed_response.py",
+        "blob": "c525373917cc7ded7c455787cb8edbb74a02c80d"
+      },
+      "role": "Finite closed symbolic response DAG; exact/decision quotients and shortest distinguishing words",
+      "required": "Recovered pinned R3 source and local result; preserve all reachable candidate edges, blocked termination, open frontier HOLD; missing image/dependencies.",
+      "allow_omit": false
+    },
+    {
+      "stage": 27,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r27_local/contextual_transport.py",
+        "blob": "b83e7c709f432da1a4e7f77b0efb4b90dcd89bfd"
+      },
+      "role": "Nonlinear history-relative contextual transport and bounded open horizons",
+      "required": "Exact context-specific roots and restriction, no unsupported linearization; missing response_quotient/checkpoint_relative/context image.",
+      "allow_omit": false
+    },
+    {
+      "stage": 28,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r28_local/c60_memory_descent.py",
+        "blob": "d5a0c71ba68c612b9f98db1b2e9691c4af2215a8"
+      },
+      "role": "Genuine C60 combinatorial incidence and synthetic memory placement",
+      "required": "Keep all overlaps, local substitution/obstruction; result recovered, native Lean dependent map and full input replay pending.",
+      "allow_omit": false
+    },
+    {
+      "stage": 29,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r29_local/k5_memory_composition_r3.py",
+        "blob": "8cc47d52ec3402255c6fa86d9f7546c98c934798"
+      },
+      "role": "Typed segment composition over genuine K5 routes and noncommuting examples",
+      "required": "Result recovered; retain 920 ordered receipts as missing originals, exact endpoint and rotation addresses; no inferred F45/F54/F55 map.",
+      "allow_omit": false
+    },
+    {
+      "stage": 30,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r30_local/k5_memory_holonomy_r3.py",
+        "blob": "4a7d76c5c56bbc0969cafe244b9b49c213dd6703"
+      },
+      "role": "Nine-root free-word transport, Cech descent, holonomy and abelian/coarse counterexample",
+      "required": "Preserve exact word and obstruction, no abelianization as equality; shared atlas original still missing.",
+      "allow_omit": false
+    },
+    {
+      "stage": 31,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r31_local/r31_self_organizing_memory.py",
+        "blob": "402f156e055efb4089c922df8112a07cb49c31fc"
+      },
+      "role": "Native v0.78 proposals + exact memory admissibility and readout view R2",
+      "required": "Preserve independent scoring versus admissibility, sensor selection, 93 sections, decoder and protected distinctions; full original run missing.",
+      "allow_omit": false
+    },
+    {
+      "stage": 32,
+      "group": "geometry_memory",
+      "source": {
+        "path": "research/minimal_core/recovered_local/r32_local/r32_shared_anchor_r2.py",
+        "blob": "68086a8925e8e612b9e84b8e7b711002bf102995"
+      },
+      "role": "Shared exact/coarse payloads, distinct root/chart view lineage and transactional scoped view",
+      "required": "Preserve recovered independent finite replay and 99 provenance-node fixture; no full prior R29/R31 certification.",
+      "allow_omit": false
+    },
+    {
+      "stage": 33,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r33_r3/bound_archive.py",
+        "blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+      },
+      "role": "R33 R2 anchored lifecycle and R3 scoped archive provenance, post-GRAVE read evidence",
+      "required": "Retain separate R2 scope limits and missing R1 original; R3 independent scoped result does not supersede or certify R2.",
+      "allow_omit": false
+    },
+    {
+      "stage": 34,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r34/terminal_read.py",
+        "blob": "a98d3a45974c503e73422b000c701b77ae1f207c"
+      },
+      "role": "Authenticated terminal journal replay and locked archival reads",
+      "required": "Retain R22/R33 scope, four disposable copies and read-only distinction.",
+      "allow_omit": false
+    },
+    {
+      "stage": 35,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r35/monotone_read.py",
+        "blob": "c54738ecbd8490dd2c77a9e8419da982fe65f20c"
+      },
+      "role": "External retained witness, monotone revocation and projection",
+      "required": "No rollback of revocation under retained witness, projection not issuer; total trust reset unresolved.",
+      "allow_omit": false
+    },
+    {
+      "stage": 36,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r36/witness_handover.py",
+        "blob": "5206bcdb7fa4b774336465a00ba4aa5be381c953"
+      },
+      "role": "Finite unanimous witness handover",
+      "required": "No distributed consensus promotion, preserve split/interrupted witness recovery and joint pins.",
+      "allow_omit": false
+    },
+    {
+      "stage": 37,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r37/coordinator_transfer.py",
+        "blob": "a0eabf3d2d567d083b966a2c26db32f4af99f806"
+      },
+      "role": "Retained coordinator fence and credential transfer",
+      "required": "Exact state/term and old-token invalidation, exclusive raw witness endpoints assumption.",
+      "allow_omit": false
+    },
+    {
+      "stage": 38,
+      "group": "readout",
+      "source": {
+        "path": "research/minimal_core/r38/shared_read.py",
+        "blob": "15a0748bf2625b2668a4675cadfe61bff7971632"
+      },
+      "role": "Shared scope and batch root-specific readout",
+      "required": "Retain distinct root decisions and scalar result semantics, no bulk authority.",
+      "allow_omit": false
+    },
+    {
+      "stage": 39,
+      "group": "readout",
+      "source": {
+        "path": "research/minimal_core/r39/stream_read.py",
+        "blob": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee"
+      },
+      "role": "Per-stream terminal replay sharing",
+      "required": "Exact root results, one transaction per stream, no global atomicity.",
+      "allow_omit": false
+    },
+    {
+      "stage": 40,
+      "group": "readout",
+      "source": {
+        "path": "research/minimal_core/r40/immediate_observation.py",
+        "blob": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49"
+      },
+      "role": "Immediate observation vs externally timed two-pass read",
+      "required": "Retain R1 audit failure and R2 repair; different observation and refusal contracts.",
+      "allow_omit": false
+    },
+    {
+      "stage": 41,
+      "group": "readout",
+      "source": {
+        "path": "research/minimal_core/r41/read_kernel.py",
+        "blob": "b26175cac21935887e04f1aacb13a91d722fb365"
+      },
+      "role": "One read kernel, distinct scalar/batch/immediate contracts",
+      "required": "Keep failure precedence, root/stream distinctions and original pins.",
+      "allow_omit": false
+    },
+    {
+      "stage": 42,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r42/scoped_selector.py",
+        "blob": "0b19f17f04d83b844f6b7ee4d604c6a86bde3661"
+      },
+      "role": "Scoped profile retirement using R22",
+      "required": "Logical retired profiles distinct from source modules; no physical deletion.",
+      "allow_omit": false
+    },
+    {
+      "stage": 43,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r43/grave_transfer.py",
+        "blob": "a29b643c676971f3a58417d63e52956ef729e7ac"
+      },
+      "role": "GRAVE evidence bound to actual existing R37 handover",
+      "required": "No archive-as-authority, successor credential requires retained owner.",
+      "allow_omit": false
+    },
+    {
+      "stage": 44,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r44/bounded_service.py",
+        "blob": "f9056422c9439f8e79f5badb2916118698f1f38c"
+      },
+      "role": "Bounded JSON wire read/admin channels with private worker",
+      "required": "Separate capability holder and reader, no arbitrary callable/import; same-host limitation.",
+      "allow_omit": false
+    },
+    {
+      "stage": 45,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r45/restart_service.py",
+        "blob": "31f6cb977b2730a1392fe4340975ea18f4976ad6"
+      },
+      "role": "Stopped service restart with retained transcript tip",
+      "required": "Exact history, old policy and term replay; no recovery of lost host trust.",
+      "allow_omit": false
+    },
+    {
+      "stage": 46,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r46/recovery_service.py",
+        "blob": "bc32ecaf26f01ff159e78fe1a386da596df417d7"
+      },
+      "role": "Exact-prefix append recovery and observed worker-group death",
+      "required": "No truncation, no restart on ambiguous process identity or live survivor.",
+      "allow_omit": false
+    },
+    {
+      "stage": 47,
+      "group": "memory",
+      "source": {
+        "path": "research/minimal_core/r47/historical_image.py",
+        "blob": "9558c2266d4b5c4601c78bf932e8f1cd2cb555ab"
+      },
+      "role": "Historical prefix images and exact policy/term reconstruction",
+      "required": "No new historical observation or authority; retain original bytes and lineage.",
+      "allow_omit": false
+    },
+    {
+      "stage": 48,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r48/compact_boot.py",
+        "blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8"
+      },
+      "role": "Unpublished compact bootstrap with exact history",
+      "required": "Preserve failed initial run and R2 repair; reconstructed vs live terms.",
+      "allow_omit": false
+    },
+    {
+      "stage": 49,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r49/batch_boot.py",
+        "blob": "ad49329bfc9e323a379351420b00d8d67815f532"
+      },
+      "role": "Checked unpublished batch policy bootstrap",
+      "required": "Every witness successor preserved, interrupted batch discarded; no active fence use.",
+      "allow_omit": false
+    },
+    {
+      "stage": 50,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r50/seeded_boot.py",
+        "blob": "2d73d8289ad2eefc5eb444c2f8422768d3d09945"
+      },
+      "role": "Verified history seeded read-only witnesses",
+      "required": "Independent child verification, no mutable import API; retain proof of source history.",
+      "allow_omit": false
+    },
+    {
+      "stage": 51,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r51/direct_boot.py",
+        "blob": "ccc3b5ee77f4d042635eea6748be19bbca178ede"
+      },
+      "role": "Direct unpublished bootstrap and current exposed handover",
+      "required": "Historical terms reconstructed not falsely executed, retain current credential and witness checks.",
+      "allow_omit": false
+    },
+    {
+      "stage": 52,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r52/common_service.py",
+        "blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a"
+      },
+      "role": "Unified stopped-service boot/read/stop kernel across four modes",
+      "required": "Use actual R52 CommonWorker/CommonOwner, R41 and R46, not replacement by v0.1.",
+      "allow_omit": false
+    },
+    {
+      "stage": 53,
+      "group": "lifecycle",
+      "source": {
+        "path": "research/minimal_core/r53/launch_selector.py",
+        "blob": "a56fe7cc206b48432b875fdc8b09f9a0bfd4ab88"
+      },
+      "role": "Scoped GRAVE of four old launch profiles",
+      "required": "Preserve all eight comparisons, old algorithm source dependencies and raw-owner counterexample.",
+      "allow_omit": false
+    },
+    {
+      "stage": 54,
+      "group": "authority_read",
+      "source": {
+        "path": "research/minimal_core/r54/launch_admission.py",
+        "blob": "1795b80d8d9b0a97b8e08c02905da728f7996fc4"
+      },
+      "role": "R37 credential revocation connected to R53 retirement",
+      "required": "Exact transfer and new launch admission; raw owner bypass and total reset held.",
+      "allow_omit": false
+    },
+    {
+      "stage": 55,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r55/launch_port.py",
+        "blob": "5475eb0b9ce382da5c49398e3e28eca1b9783563"
+      },
+      "role": "Separate requester and credential-bearing worker, restricted byte port",
+      "required": "All 27 rejections and eight actual cases, no OS-level security claim.",
+      "allow_omit": false
+    },
+    {
+      "stage": 56,
+      "group": "execution",
+      "source": {
+        "path": "research/minimal_core/r56/launch_recovery.py",
+        "blob": "8e7b1cea9abd986bb1e64a6c70fad2a342299c40"
+      },
+      "role": "Retained launch reservations, interrupted append and observed idle recovery",
+      "required": "Preserve generations 1/3/4 vs unlaunched 2, no ambiguous in-flight recovery, 12 actual comparisons.",
+      "allow_omit": false
+    }
+  ],
+  "prior_recovery_receipt_blob": "c1e26b94c40f6eacef3025e2a44508e6051d6caf",
+  "prior_local_receipt": {
+    "path": "prior_local_recovery_receipt.json",
+    "blob": "003db35074e0d769fb488e20428202c07d45176f",
+    "sha256": "5aa2e8bcca57191aa8b2eca1683fcd35af47756874cfceea4ebae0ea3631f5db",
+    "scope": "historical observation, not current replay proof"
+  },
+  "input_archives": [
+    {
+      "name": "r23-fixed-input.zip",
+      "artifact_id": 15957991959,
+      "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+      "bytes": 39616
+    },
+    {
+      "name": "recovery-r2-evidence.zip",
+      "artifact_id": 15990210635,
+      "sha256": "c7919db17a0a5b62079406c9dd3d330caf831c776bd6fa389c4c7dc06c31bc8c",
+      "bytes": 4560
+    }
+  ],
+  "expected_recovered_outputs": [
+    {
+      "stage": 27,
+      "path": "context_image.json",
+      "sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+      "blob": "b68934a83ecb2624f6f2a6b400d3c872c6be58cf",
+      "exact_original": true,
+      "bytes": 580555
+    },
+    {
+      "stage": 29,
+      "path": "r29_segments.jsonl",
+      "sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+      "blob": "851242657ac241657e3b3796bbb2d33089a56435",
+      "exact_original": true,
+      "bytes": 528143
+    },
+    {
+      "stage": 30,
+      "path": "shared_atlas.json",
+      "sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae",
+      "blob": "1fc1e1e8d1514f028d6da3a190f4c786d5468ac6",
+      "exact_original": true,
+      "bytes": 404097
+    },
+    {
+      "stage": 26,
+      "path": "r26_131_values_candidate.json",
+      "sha256": "315525aec3b44572507ad4d79f17735b9a38b1862ebff7d52a95563c5b0bbf5b",
+      "blob": "4bf47173378af5e52be719317b11afbf8cf352d0",
+      "exact_original": false,
+      "bytes": 76265
+    }
+  ],
+  "r32": {
+    "prior_independent_run": 47609909107,
+    "prior_artifact": 15970214872,
+    "prior_artifact_sha256": "a612b0ab4f6fe11278537a62924abdba678a52882784fd22bf83c4f60ae86462",
+    "prior_receipt": "f57e015664132e06c6fe22706f2a43e94a3e3759",
+    "input_artifact": 15957991959,
+    "input_artifact_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "normal_optimized_prior_independent_equal": true,
+    "member_count": 21,
+    "inventory_sha256": "21b83bf9e56a42f6fdf2e29766af12099284915a22c1aac51c2c9ad6f16757cd",
+    "files": [
+      {
+        "path": "r32_result.json",
+        "blob": "9a809c910c8ea76adaa6a33e9c1689f8c922b14f",
+        "sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0"
+      },
+      {
+        "path": "views/manifests/033fe79f4eceb052bb16748bb7ce0ed7e10cce72ed5a0d3e120a09c671b2563e.json",
+        "blob": "a37b8ad77a159e9894abc582bbfceae1c60813a6",
+        "sha256": "a99d14eb6d5a7251baa47698fb43267db60daf32ff702174a540c5a2ac19aace"
+      },
+      {
+        "path": "views/manifests/0bdbcdfccdc9eb5cb0db8ad7abb1f9b7327e11784b1df7a0e4559075b266074d.json",
+        "blob": "41a389d18caf7386566eaa2ea7fa22b914d82a10",
+        "sha256": "f43cc9a86f4e9e4c5a5a68febebed8607c8f9441dc97aa8e4d93bd575b5801bf"
+      },
+      {
+        "path": "views/manifests/10f4622ba9254d921c1e58f5ca5a20efd7e700a36481f1fc25f15de4c5de7eb6.json",
+        "blob": "5d5197131c91d05d96e72c72ec3a0555a59a718d",
+        "sha256": "474530533fe954b8bae04a32a2582e87b00ceab6b862f3336e94b51b590f918b"
+      },
+      {
+        "path": "views/manifests/2f758ad8e480da03ef1b435785e5ae96ce68ea8d50d300fb75a6e67872f1cb6c.json",
+        "blob": "840fc637bcca24c0c3e8021317a03d223c0c1aa8",
+        "sha256": "f3c3433672b74ac80bcddc2dc301475cd7bd9ab12f39b49c987cd546844b4e87"
+      },
+      {
+        "path": "views/manifests/3be7088d4305718853aa772be33cc880eb53b11feee426ad41f528d18087b768.json",
+        "blob": "4525a2aa9eb82631bc4bb3c3ca6d4287d0ecf3e3",
+        "sha256": "de19377ddc6977c31ecddbcb5f20c32a83fcffe8cd4d20e812cae7cb2768bfb7"
+      },
+      {
+        "path": "views/manifests/51166cd8f06838735d1ee306a10f8a79f736486e46e5640a5ff38da37885344d.json",
+        "blob": "747c25ac08e36bd8c52c4e9dda90d80e0deceb81",
+        "sha256": "4fbab23c3d53eaae29a962a75659edfd7a69dc98e2608aad87a062950c0798e3"
+      },
+      {
+        "path": "views/manifests/55a4b4b7b923437a6188f1d338dc0d925463219755f7be1fe0e6afe6dd16ad3b.json",
+        "blob": "cca1e0ebe6fb765adfeeb6395b0a6b1e34c0cfcb",
+        "sha256": "0c7c1af4bdcd93f463527c6a21465776aabb3d68a2b3f52084be39ead5d55041"
+      },
+      {
+        "path": "views/manifests/5ab3cfc37f5c2f57374364c13d1f406c1bcd1a87a06b98d8962efe67c6188c8a.json",
+        "blob": "43a2ba2c446f7d6f49d6b95d2ade6488e8b57704",
+        "sha256": "187ec82b8d24c31849bdfda8ee2b7c24428d9f64fbea7d72b776bcba41ba0bcf"
+      },
+      {
+        "path": "views/manifests/5fa5a5f02d4973deeab1836ba51f84d9bcd119ab2964eb1f1e0b60913344dcc4.json",
+        "blob": "876db9575373b8fcdb10af8d82ceb3a947a4bf6c",
+        "sha256": "69abdd20a6d8231cb95cc00503e52e9f247ce7e0b6370cdb93be008ef69fcff3"
+      },
+      {
+        "path": "views/manifests/822df0152dd735aa8a53eda8f3d7ed42ca64593d393f667abe1ed3f0b6dc815f.json",
+        "blob": "fd2be6d861bcc0dd63127f56298a66e59dd97f6b",
+        "sha256": "c9bd86a8831fd0851301d624e98ad5046866c6347640488b8571915b0987f36c"
+      },
+      {
+        "path": "views/manifests/8a9fb317c586228fd857d25f32153097027ac42877eb14752fd1c08ff73fb802.json",
+        "blob": "bd414c5955e801b1c4ef6adf1136c6c7c4c1503b",
+        "sha256": "ed1b72c3bc2813ac0c4a4048b9c13de7989c9e2c030310cd258d6545494c4cf5"
+      },
+      {
+        "path": "views/manifests/9e1f9f93d624e7df6399dd7cc3ac53e78e3e1de539233dfe063ca66474d131e4.json",
+        "blob": "f8fabd6912f1b863771c6151c353e02bcb440ee3",
+        "sha256": "0bcb9b5ec8dfbe51845880b1d2eb6d7271beb9b7aba209583763e918c4a93364"
+      },
+      {
+        "path": "views/manifests/c33bd936c852905064dc71c9b324ba8230213e50c1a3b7a62803ea452603896b.json",
+        "blob": "48b3c6f56eb8fca6302d1da78e1bcabe9e38db4e",
+        "sha256": "953904ee76902d604ce5fbde44d708a44427441d9a652ab336a3b2d4db4ee04b"
+      },
+      {
+        "path": "views/manifests/cc237472f8e42b14973ff5bdbbfef074cc1da433d161c53e7bea8183b704bf8e.json",
+        "blob": "fb026531eaef14f1f15a81d7982a7286be4d033b",
+        "sha256": "d92a1a3a557e84d00f1b1c44139b109313cc1a637605dc1f461cc16d90d67558"
+      },
+      {
+        "path": "views/manifests/f0c5b5defb094b76cb2048c158907cf8ffdab36107fb72efe579851c3370fea6.json",
+        "blob": "ea6bfb21f4f9d97275946a10e99f0a10d3bd8ab0",
+        "sha256": "f96717b00c2bac693d02caee15afffe3bda1de8b052cece1049f086e044f335c"
+      },
+      {
+        "path": "views/manifests/fb981cb87611ea09971b910667a2e7b0372e9f0fc36da8d2f557a9242c44f8db.json",
+        "blob": "8cea63955520777421c2610809a9177d42f07f4f",
+        "sha256": "26c57044763ebd34b3b7cb17a53434188a7c775ab551e9f237704df9edf9abfa"
+      },
+      {
+        "path": "views/manifests/fe1ff8cdc3c27db5fd38fb8d16ab5103763e2a305e954fa32fb46235c44100a4.json",
+        "blob": "f5cb07cdbd3254e896a5abd6ffc8c597de39b74c",
+        "sha256": "ecc72d2dcf48f2683935b02d3ec2a44ed111184162b83f14e2902eb7f89cc017"
+      },
+      {
+        "path": "views/manifests/ff2c29faea745656cf054a147a0947b2c24c6a8345fe8be3df539d5e1b9c888c.json",
+        "blob": "20ab86916d6c635340d762bf48737992db648e39",
+        "sha256": "86cfe23bfcde5172487c02b86d9271fe28e01763e308c8b9ebdd72d23f4e9d40"
+      },
+      {
+        "path": "views/objects/399e3dbb988ffdf403674949ad3db57ad510ac0f5b62aa7b5cfcb037335dbc7b.json",
+        "blob": "b8a9e108e15cd1c1dbd397bc944cf642168d63c6",
+        "sha256": "c86e8df10aab103f3cd83d42dd2ea40c35368e6da7491ebec51d57731bb98fa2"
+      },
+      {
+        "path": "views/objects/ec63299631c3c5f157b4530299f8ef26c79f29d8b96d25eac282f82394d4e29c.json",
+        "blob": "268302ab2a853cdea8520efe2a3a1319cff1cf5d",
+        "sha256": "35b3ffbd091e4658bd671274604df3b801761645281b3ba798b1eac73d9f7b1b"
+      }
+    ],
+    "historical_original_r32_report_independence": "NO_DATA"
+  },
+  "local_observation": {
+    "r32_normal_optimized_21_files_equal": true,
+    "r32_result_sha256": "f82f1ad37e954597a2f6db5480eaa69faec5bf25df31d15e5017f8ee48812cb0",
+    "distillation": {
+      "scope": "R32 20-file view catalog only",
+      "candidate_bytes": {
+        "original_objects": 17631,
+        "shared_labels": 16632,
+        "shared_labels_interned": 16143
+      },
+      "source_bytes": 19124,
+      "selected": "shared_labels_interned",
+      "sha256": "09d4907c4787dae9fc88d7d3432749ab4983bb3ccc47e63c3c24005a3a712fab",
+      "faults": 4,
+      "normal_optimized_equal": true
+    }
+  },
+  "remaining": [
+    {
+      "stage": [
+        24,
+        25
+      ],
+      "missing": "original source, image, full results and reproducible inputs; retrieved historical reports only, no substitute"
+    },
+    {
+      "stage": [
+        26
+      ],
+      "missing": "closed_decision_image.json, authenticated shared store/witnesses and R24/R25 dependencies",
+      "expected_sha256": "4f38fd94e889fb45a12b15e86a1bd065800253d1a6a6bea9d5a4303829b20b5e"
+    },
+    {
+      "stage": [
+        26,
+        27
+      ],
+      "missing": "response_quotient.py",
+      "expected_sha256": "2ec3d71ab9fca0ce63efd0ae600bf94f96f9436d61ec5acb57b6f86e14597ffb"
+    },
+    {
+      "stage": [
+        25,
+        27
+      ],
+      "missing": "checkpoint_relative.py",
+      "expected_sha256": "88c0af1bf37f9450e4cb4c9bdfdb182d4372dce61b6edb38c87dc423183587a0"
+    },
+    {
+      "stage": [
+        27,
+        28
+      ],
+      "missing": "context_image.json and shared input store",
+      "expected_sha256": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd"
+    },
+    {
+      "stage": [
+        29,
+        30,
+        31
+      ],
+      "missing": "r29_segments.jsonl original 920 records and full output inventory",
+      "expected_sha256": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13"
+    },
+    {
+      "stage": [
+        30,
+        31
+      ],
+      "missing": "original shared_atlas.json and full run outputs",
+      "expected_sha256": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae"
+    },
+    {
+      "stage": [
+        31
+      ],
+      "missing": "complete original run and inputs"
+    },
+    {
+      "stage": [
+        33
+      ],
+      "missing": "R33 R1 generation bridge, transition fragment, successor directory and boundary/read race audits; R2 not equivalent to R3"
+    },
+    {
+      "stage": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "missing": "general native C60/F45/F54/F55 semantic binding and higher-cell/holonomy proof; finite candidate geometry not a Lean proof"
+    },
+    {
+      "stage": [
+        35,
+        37,
+        54,
+        55,
+        56
+      ],
+      "missing": "loss of entire retained trust domain, raw owner bypass, OS privilege isolation and ambiguous in-flight death recovery remain distinct"
+    }
+  ],
+  "requirements": [
+    "Keep actual input bytes and deterministic code in Git, not only time-limited Actions artifacts or conversation receipts.",
+    "Preserve original content, ordered words, exact/coarse distinction, ancestry, revocation, negative evidence and all 56 stage obligations.",
+    "Never delete, overwrite, merge main or promote local fixture success to whole-system authority.",
+    "Distill storage representation only after exact roundtrip; retain missing originals as obligations; no native F55 or Lean claim."
+  ],
+  "production_authority": false,
+  "full_reassembly": false
+}

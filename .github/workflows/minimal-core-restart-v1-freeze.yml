@@ -1,0 +1,66 @@
+name: Minimal Core restart v1 freeze inputs
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-restart-v1-freeze.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: minimal-core-restart-v1-freeze
+  cancel-in-progress: false
+jobs:
+  freeze:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Retrieve exact archived fixture inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          D='research/minimal_core/recovery_capsules/20261207_restart_v1/inputs'
+          test ! -e "$D"
+          mkdir -p "$D"
+          for pair in '15957991959 r23-fixed-input.zip' '15990210635 recovery-r2-evidence.zip'; do
+            read -r id name <<< "$pair"
+            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$D/$name"
+          done
+          python3 - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          root=Path('research/minimal_core/recovery_capsules/20261207_restart_v1')
+          manifest=json.loads((root/'restart_manifest.json').read_bytes())
+          for item in manifest['input_archives']:
+              p=root/'inputs'/item['name']
+              b=p.read_bytes()
+              if len(b)!=item['bytes'] or hashlib.sha256(b).hexdigest()!=item['sha256']:
+                  raise ValueError('input bytes mismatch: '+p.name)
+              with zipfile.ZipFile(p) as z:
+                  if z.testzip() is not None or len(set(z.namelist()))!=len(z.namelist()):
+                      raise ValueError('ZIP CRC or member identity')
+              print('PASS',p.name,len(b),item['sha256'],flush=True)
+          PY
+      - name: Retain exact input bytes by append-only research commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/recovery_capsules/20261207_restart_v1/inputs'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          git add -- "$D/r23-fixed-input.zip" "$D/recovery-r2-evidence.zip"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain immutable Minimal Core restart v1 fixture inputs'
+          git push origin "HEAD:refs/heads/$B"
+          git rev-parse HEAD
