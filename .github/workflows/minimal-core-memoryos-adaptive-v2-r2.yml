@@ -1,0 +1,68 @@
+name: Minimal Core adaptive v2 R2 observed residency
+on:
+  push:
+    branches: [research/minimal-core-adaptive-v2-residency-r2-20261207]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v2-r2.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v2-r2
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-adaptive-v2-residency-r2-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify all retained ordinary fixture inputs
+        run: python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+      - name: Verify old object release, real R41-driven selection and revocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          python3 -B -m research.minimal_core.memoryos.verify_residency "$RUNNER_TEMP/residency-normal"
+          python3 -B -O -m research.minimal_core.memoryos.verify_residency "$RUNNER_TEMP/residency-optimized"
+          diff -qr "$RUNNER_TEMP/residency-normal" "$RUNNER_TEMP/residency-optimized"
+          echo 'PASS normal and optimized result byte identical'
+      - name: Retain ordinary evidence on exact research head
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-adaptive-v2-residency-r2-20261207'
+          D='research/minimal_core/memoryos/evidence/adaptive-v2-r2'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp "$RUNNER_TEMP/residency-normal/result.json" "$D/result.json"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);b=(p/'result.json').read_bytes();r=json.loads(b)
+          if r['status']!='SCOPED_R41_OBSERVED_RESIDENCY_R2_PASS' or not r['legacy_archive_collected'] or not r['r1_closure_obstruction_reproduced']:raise ValueError('scope')
+          receipt=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],normal_optimized_equal=True,result_sha256=hashlib.sha256(b).hexdigest(),scope='finite actual R41 fixture only',production_authority=False,full_integration=False)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v2 R2 actual residency evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v2-r2-failure
+          path: |
+            ${{ runner.temp }}/residency-normal/
+            ${{ runner.temp }}/residency-optimized/
+          if-no-files-found: warn
