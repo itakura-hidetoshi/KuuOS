@@ -16,3 +16,7 @@
 
 - `T1564-01-02`「如諸法自性」：漢訳第二偈、[固定PDF本文（印刷頁6）](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=7)／[青目釈（印刷頁7）](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)。「名字」と、他性は当の他にとって自性だという説明は注釈。対応は [GRETIL梵文](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) MMK 1.3（na hi svabhāvo bhāvānāṃ…）。
 - `T1564-01-03`「因緣次第緣」：漢訳第三偈、SAT 2b29–2c01／CBETA HTML 2c01–02。対応するGRETIL梵文は MMK 1.2（catvāraḥ pratyayā…）。漢訳では直前に阿毘曇人の問い（SAT 2b27–28）、偈後に四縁の説明（2c02–05の答曰直前）がある。偈順・語句・発話の役割はそれぞれ区別する。
+
+## 第三回の照合
+
+- `T1564-01-03` の[固定PDF印刷頁7・ビューア8枚目](https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra13/T30n1564.pdf#page=8)に、反論側の問い、漢訳第三偈、四縁の説明が連続する。説明の終端は SAT 2c05 の「答曰」直前。GRETIL MMK 1.2 では縁縁に対応する ārambaṇam が次第縁に対応する anantaram より先で、「四緣生諸法」に独立して対応する句を持たない。
