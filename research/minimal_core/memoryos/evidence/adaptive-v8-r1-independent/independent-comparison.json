@@ -1,0 +1,30 @@
+{
+  "actual_inflight_death_recovered": false,
+  "actual_launches": 40,
+  "deterministic_files": 197,
+  "execution_permission": false,
+  "fixture_substitution": true,
+  "full_integration": false,
+  "global_old_route_revocation": false,
+  "historical_checks": 39,
+  "historical_refusals": 107,
+  "historical_stages": 4,
+  "lean_executed": false,
+  "normal_optimized_sandbox_equal": true,
+  "operational_successor_authorized": false,
+  "ordinary_replay_members": 14,
+  "pending_request_recovery_blocked": true,
+  "production_authority": false,
+  "raw_host_obstruction": true,
+  "result_sha256": "aa6970ed2c1cd8efd93add4286402044ed58886b31865bb9d300c79340a33703",
+  "retained_cost_objections": 12,
+  "sandbox_evidence_files": 277,
+  "sandbox_head": "a4954707154b80f74fadd3bcda6c34063e4fa402",
+  "sandbox_receipt_blob": "cc3138d68b705efeda5a1fe88f35e95c6a80200a",
+  "status": "SCOPED_ADAPTIVE_V8_R1_INDEPENDENT_PASS",
+  "timing_equality_claimed": false,
+  "worker_routes": {
+    "atlas_reuse": 16,
+    "empty_dormant": 24
+  }
+}
