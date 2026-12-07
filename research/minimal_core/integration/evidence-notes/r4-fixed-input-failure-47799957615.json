@@ -1,0 +1,33 @@
+{
+  "schema": "R4_FIXED_INPUT_FAILURE_OBSERVATION_V1",
+  "run": 47799957615,
+  "job": 146563155864,
+  "head": "4739807a423a88308d82bd991a8d51cb89a83763",
+  "saved_head": "2f03d5ecd51b51f98bccf2bbaf29a3c38f1a8a19",
+  "log_lines": 4400,
+  "failed_step": "Fixed R3 independent and original geometry/view inputs",
+  "calculation_executed": false,
+  "selected_log_lines": [
+    "2026-12-07T10:25:28.7201655Z Traceback (most recent call last):",
+    "2026-12-07T10:25:28.7211670Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4.py\", line 42, in verify_prior",
+    "2026-12-07T10:25:28.7213090Z     r3.pin(CAP/'restart_manifest.json','4dc49808cccd1003e7abf773203081aa75c15')",
+    "2026-12-07T10:25:28.7215065Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_closed_and_r31_v9_r3.py\", line 33, in pin",
+    "2026-12-07T10:25:28.7216514Z     need(Path(p).is_file() and not Path(p).is_symlink() and blob(p)==oid,'source_pin:'+str(p));return Path(p)",
+    "2026-12-07T10:25:28.7222205Z ValueError: source_pin:/home/runner/work/KuuOS/KuuOS/research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json",
+    "2026-12-07T10:25:28.7395132Z ##[error]Process completed with exit code 1.",
+    "2026-12-07T10:25:32.1873533Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/reassembly-v9-r4-c60-and-bound-views-normal/"
+  ],
+  "git_tree_observation": {
+    "mode": "100644",
+    "blob": "4dc49808cccd1003e7abf773203283081aa75c15",
+    "bytes": 36699
+  },
+  "runtime_reason": "UNCONFIRMED: original log does not separate file-type and byte mismatch",
+  "additional_static_observations": {
+    "r32_reader_requires_original_R23_members": true,
+    "first_record_origin_unique": true,
+    "shared_origin_groups": 49
+  },
+  "artifact": "NO_DATA: no output before preflight failure",
+  "authority": false
+}

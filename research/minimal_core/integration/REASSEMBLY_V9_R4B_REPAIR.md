@@ -1,0 +1,5 @@
+# Reassembly v9 R4B — narrow append-only repair
+
+The R4 preflight failed at the restart manifest pin. The fixed tree contains the expected regular blob. The runtime reason is still unconfirmed. R4B checks and records the original/current tree entries, regular file, independent raw Git object/worktree identities and exact byte equality, with the same historical pin and intact predecessor verification.
+
+R32 must consume all twelve original R23 members, not the previously distilled image as if it were original. Supply the exact existing temporary reconstruction by a scoped directory reader binding, keeping all member pins. The same-origin test now chooses an actual repeated origin, not the unique origin of record zero. Its 49 repeated-origin groups and chosen record pair are checked. The two function-level AST repairs are constrained to the exact retained source. Other geometry/readout/gate functions are unchanged; prior evidence remains append-only. No new authority or integration claim. Save failed preflight log and successful ordinary evidence.
