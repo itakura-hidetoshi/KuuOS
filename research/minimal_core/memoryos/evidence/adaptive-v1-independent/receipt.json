@@ -1,0 +1,15 @@
+{
+  "cold_normal_optimized_equal": true,
+  "files": {
+    "catalog.json": "d5bb257da7863a6addede482c4eac8005908f66013a432a10a1f7f6dd71e889a",
+    "history.json": "b8a3ee76f6a53049afe930e8402c29bab5652bc166b1c9a6705263dbdfda4ffa"
+  },
+  "full_integration": false,
+  "independent_replay_files": 5,
+  "lean_executed": false,
+  "prior_sandbox_head": "1c9a882959006668bf555e0dc6a45041b3f092e2",
+  "prior_saved_head": "e96387f4346824f42645e802dccf0bec8a68ccd2",
+  "production_authority": false,
+  "run_id": "47747595649",
+  "tested_head": "8f49b84c1d7911a5ceb4d0f973191d0880770026"
+}
