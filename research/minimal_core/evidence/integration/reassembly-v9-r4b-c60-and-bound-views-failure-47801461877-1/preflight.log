@@ -1,0 +1,14 @@
+MANIFEST_OBSERVATION {"byte_equal": true, "current_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "exists": true, "expected_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "is_file": true, "is_symlink": false, "object_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "object_bytes": 36699, "object_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076", "old_tree": "100644 blob 4dc49808cccd1003e7abf773203283081aa75c15\tresearch/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "regular": true, "relative_path": "research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json", "worktree_blob": "4dc49808cccd1003e7abf773203283081aa75c15", "worktree_bytes": 36699, "worktree_sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4b.py", line 106, in <module>
+    observe_manifest();verify,_=load_repaired()
+                                ~~~~~~~~~~~~~^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/recompute_c60_and_bound_views_v9_r4b.py", line 58, in load_repaired
+    need(len(found)==1,'original_manifest_pin_site')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/memoryos/inputs.py", line 21, in need
+    if not ok:raise ValueError(reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: original_manifest_pin_site
