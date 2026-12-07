@@ -1,0 +1,1 @@
+{"authority":false,"native_targets":{"coarse":["abelian","trace"],"exact":["word"]},"native_types":{"coarse":"tuple","exact":"tuple"},"ordered_elements_equal":true,"original_list_tuple_equality":false,"original_runtime_changed":false,"selection":{"coarse":["abelian","trace"],"exact":["word"]},"selection_types":{"coarse":"list","exact":"list"}}
