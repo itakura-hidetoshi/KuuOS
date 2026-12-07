@@ -1,0 +1,102 @@
+name: Minimal Core adaptive v3 independent common worker
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v3-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v3-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check immutable candidate, predecessor, and complete retained evidence
+        run: |
+          set -euo pipefail
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          def need(ok,why):
+              if not ok:raise ValueError(why)
+          def blob(p):
+              b=p.read_bytes()
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          root=Path('research/minimal_core')
+          for n,pin in [('r52/common_service.py','9a216e8f28d2151c8b9d5dca890e29ade78d952a'),('r41/read_kernel.py','b26175cac21935887e04f1aacb13a91d722fb365'),('memoryos/dependency_residency.py','0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a'),('memoryos/common_worker.py','88f35ab06fbdb535a6ba2e383cfe2abca230de41'),('memoryos/verify_common_worker.py','e3abbcd8829714a631a15d49ed4372f08eeee30c')]:
+              need(blob(root/n)==pin,n)
+          d=root/'memoryos/evidence/adaptive-v3';p=d/'receipt.json'
+          need(blob(p)=='be6102d8e4f4efd81d23d5ac5bc0c0db89454cbc','receipt_blob')
+          r=json.loads(p.read_bytes())
+          need(r['tested_head']=='e3e85772bd443ae513f2843245205ee96a486ad9' and r['normal_optimized_equal'],'sandbox_identity')
+          files={str(x.relative_to(d)):hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file() and x!=p}
+          need(files==r['files'] and len(files)==22,'sandbox_file_inventory')
+          need(blob(d/'result.json')=='83cf68e2181d938d38554762dc7b18908a221c6d','result_blob')
+          print('PASS fixed candidate and all sandbox evidence files')
+          PY
+      - name: Independent execution of original and adaptive worker, held-out workload and recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.memoryos.verify_common_worker "$RUNNER_TEMP/adaptive-v3-independent-$mode" > "$RUNNER_TEMP/adaptive-v3-independent-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/adaptive-v3-independent-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/adaptive-v3-independent-$mode.log"
+          done
+          diff -qr "$RUNNER_TEMP/adaptive-v3-independent-normal" "$RUNNER_TEMP/adaptive-v3-independent-optimized"
+          python3 - "$RUNNER_TEMP/adaptive-v3-independent-normal" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);d=Path('research/minimal_core/memoryos/evidence/adaptive-v3')
+          files=json.loads((d/'receipt.json').read_bytes())['files']
+          got={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()}
+          if got!=files or any((p/k).read_bytes()!=(d/k).read_bytes() for k in files):raise ValueError('independent byte mismatch')
+          print('PASS all',len(files),'ordinary result files independently identical')
+          PY
+      - name: Retain independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v3-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp -r "$RUNNER_TEMP/adaptive-v3-independent-normal/." "$D/"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          r=dict(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],sandbox_head='e3e85772bd443ae513f2843245205ee96a486ad9',sandbox_saved_head='04943acb248f7ff0476add0735291c07a3733659',normal_optimized_sandbox_equal=True,files=files,scope='finite eight worker comparisons, recovery and observed dependency residency; no production or complete reassembly',full_integration=False,production_authority=False,lean_executed=False)
+          (p/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v3 independent exact ordinary evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v3-independent-failure
+          path: |
+            ${{ runner.temp }}/adaptive-v3-independent-normal/
+            ${{ runner.temp }}/adaptive-v3-independent-optimized/
+            ${{ runner.temp }}/adaptive-v3-independent-normal.log
+            ${{ runner.temp }}/adaptive-v3-independent-optimized.log
+          if-no-files-found: warn
