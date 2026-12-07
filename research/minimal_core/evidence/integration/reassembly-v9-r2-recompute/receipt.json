@@ -1,0 +1,21 @@
+{
+  "files": {
+    "context_image.json": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+    "context_witnesses_recomputed.jsonl": "3c3319eafd6e83cf30bd63bd6468410aee3142a53ab18222e1331c2c25aebe1a",
+    "r27-attempts.json": "e34e91d5f811e6fd0449b862afb44d1d43c495224836b5947ba93eed8b23983f",
+    "r27-first-candidate.json": "0c96c904ad2a7a0331445f23bc3527c10fa4109ce410fdd3e734eb25a452e7dd",
+    "r27-recompute.json": "17a31622535f362361f5cd35bdae16688b355c0b187d83b9e9a9386ee0fc6bad",
+    "r29-recompute.json": "6618e357bc13700ceaa723abe01faa90b3914bd33b3e89b810ad3cd286f6785d",
+    "r29_segments.jsonl": "15677f5cc35e6c870a2678d93c48b9aa5d2292731b4c47975f6f0b809fda6d13",
+    "r30-recompute.json": "debf9c2a1276bbb01ad88486f9dde3c3afc0f8b175ce77039ff6358e80c4f920",
+    "result.json": "3d25bb2420823ae6e1fdda0c10f3ed609e91f1edc82b29a4e43d38b17a66193c",
+    "shared_atlas.json": "5eae70f36d48b587fb386536a4ea0b3542a7ca4f683fa643550d1839a826f7ae"
+  },
+  "full_integration": false,
+  "normal_optimized_deterministic_equal": true,
+  "production_authority": false,
+  "run_id": "47794836038",
+  "scope": "exact original R27/R29/R30 output bytes from retained R34/R22 history and original pure AST slices; missing historical helpers reconstructed as hypotheses; no original authentication-store or full original fault/gauge certification",
+  "tested_head": "6530edace8ee076cab48c8a09b27212a6d391881",
+  "timing_equality_claimed": false
+}
