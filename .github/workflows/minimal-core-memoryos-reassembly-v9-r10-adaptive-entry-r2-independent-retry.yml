@@ -1,0 +1,111 @@
+name: Minimal Core reassembly v9 R10 R2 independent startup retry
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r10-adaptive-entry-r2-independent-retry.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r10-adaptive-entry-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R10 R2 sandbox candidate and all retained evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'b2a69e41054e75c78290230046c217342fdea225'
+            test "$(git rev-parse HEAD^^)" = '1ff8cc97f1945c3cc0b1748a5ca9cdef18246228'
+            test "$(git rev-parse HEAD^^^)" = 'efb7ce81365ee2338df556efc61403477afb9338'
+            test "$(git rev-parse b2a69e41054e75c78290230046c217342fdea225^{tree})" = '6139f44a84d1c9566cff806d5aabab86fd6ec72c'
+            test "$(git rev-parse 1ff8cc97f1945c3cc0b1748a5ca9cdef18246228^{tree})" = '4d35bc27a138f2ce3e337d55020efe01a034381a'
+            test "$(git rev-parse efb7ce81365ee2338df556efc61403477afb9338^{tree})" = '8ab853d7b8603ebe893386d8e65b3bb792352d34'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 2
+            test "$(git diff --name-status HEAD^^ HEAD^ | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^^ HEAD^ | wc -l)" = 3
+            test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r10-adaptive-entry-r2-independent.yml')" = 'f599e6c965a131c9566d7a1b724e2225d8f0e8c7'
+            test "$(git hash-object 'research/minimal_core/integration/reassemble_adaptive_entry_v9_r10_r2_independent.py')" = 'a0fd329eef84930c70bd32fa1d27dc188e21892a'
+            test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r10-r2-independent-retry-startup-failure-47899804084/observation.json')" = '3392fec1ffdb1a4a5a2740c8f05b67eda5fc82af'
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_adaptive_entry_v9_r10_r2_independent verify
+          } 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-preflight.log"
+      - name: Independent normal and optimized full recomputation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_adaptive_entry_v9_r10_r2 "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-$mode" > "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-$mode.log"
+          done
+          python3 -B -m research.minimal_core.integration.reassemble_adaptive_entry_v9_r10_r2_independent compare "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-normal" "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-optimized" "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-evidence" 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-compare.log"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r10-adaptive-entry-r2-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-evidence" "$D"
+          cp "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-preflight.log" "$D/preflight.log"
+          cp "$RUNNER_TEMP/reassembly-v9-r10-r2-independent-retry-compare.log" "$D/compare.log"
+          cp 'research/minimal_core/evidence/integration/reassembly-v9-r10-r2-independent-startup-failure-47899804084/observation.json' "$D/startup-failure-observation.json"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          summary=json.loads((p/'independent-comparison.json').read_bytes())
+          if summary['status']!='SCOPED_REASSEMBLY_V9_R10_R2_INDEPENDENT_PASS' or summary['deterministic_files']!=33 or summary['relation']['workers']!=6 or summary['relation']['decisions']!=13 or summary['relation']['synthetic_refusals']!=5520 or summary['relation']['organization_candidates']!=18 or summary['relation']['organization_receipts']!=11 or summary['relation']['failed_R1_outputs_recomputed']!=29 or summary['relation']['alias_removed'] is not False or summary['complete_runtime_dependency_proof'] is not False or summary['all_stage_operational_connections_certified'] is not False or summary['full_integration'] is not False or summary['production_authority'] is not False or summary['execution_permission'] is not False:raise ValueError('scope')
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          startup=json.loads((p/'startup-failure-observation.json').read_bytes())
+          if startup['run_id']!=47899804084 or startup['head_sha']!='b2a69e41054e75c78290230046c217342fdea225' or startup['conclusion']!='startup_failure' or startup['observed_job_count']!=0 or startup['observed_artifact_count']!=0 or startup['startup_cause']!='NO_DATA' or startup['independent_certified'] is not False:raise ValueError('startup_failure_scope')
+          receipt=dict(summary,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=files,previous_startup_failure_run=47899804084,previous_startup_failure_observation_blob='3392fec1ffdb1a4a5a2740c8f05b67eda5fc82af',independent_verifier_blob='a0fd329eef84930c70bd32fa1d27dc188e21892a')
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R10 R2 independent ordinary evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure ordinary files
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r10-r2-independent-retry-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/reassembly-v9-r10-r2-independent-retry-*; do
+            if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R10 R2 independent failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reassembly-v9-r10-r2-independent-retry-failure
+          path: |
+            ${{ runner.temp }}/reassembly-v9-r10-r2-independent-retry-*
+          if-no-files-found: error
