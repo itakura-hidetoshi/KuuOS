@@ -1,0 +1,22 @@
+{
+  "schema": "reassembly_v9_r4c_failure_binding_v1",
+  "r4b_head": "aa189f38ba316f07a6e47c47e643038823dad4b0",
+  "run_id": 47801461877,
+  "job_id": 146568319923,
+  "observed_lines": 4396,
+  "failure": "original_manifest_pin_site",
+  "saved_head": "47bb989c54b3766faf673070ce656620e6a0fb2f",
+  "preflight_blob": "dd2c59b91ecad1c12ea785f01e77217460ef234d",
+  "tested_head_blob": "ed3a5b1be6ad8f08bf9427ad243a36e7f33c2a75",
+  "manifest": {
+    "blob": "4dc49808cccd1003e7abf773203283081aa75c15",
+    "sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076",
+    "bytes": 36699,
+    "byte_equal": true
+  },
+  "r28_r29_executed": false,
+  "r32_executed": false,
+  "supplemental_zip_exists": false,
+  "full_integration": false,
+  "production_authority": false
+}
