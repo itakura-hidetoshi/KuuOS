@@ -1,0 +1,22 @@
+test_active_profile (test_redeliberation.LifecycleTests.test_active_profile) ... ok
+test_deletion_not_permitted (test_redeliberation.LifecycleTests.test_deletion_not_permitted) ... ok
+test_fade_precedes_grave (test_redeliberation.LifecycleTests.test_fade_precedes_grave) ... ok
+test_grave_reentry_rejected (test_redeliberation.LifecycleTests.test_grave_reentry_rejected) ... ok
+test_missing_old_case_rejected (test_redeliberation.LifecycleTests.test_missing_old_case_rejected) ... ok
+test_r7_failure_evidence_retained (test_redeliberation.LifecycleTests.test_r7_failure_evidence_retained) ... ok
+test_r8_failure_evidence_retained (test_redeliberation.LifecycleTests.test_r8_failure_evidence_retained) ... ok
+test_replacement_must_resolve_failure (test_redeliberation.LifecycleTests.test_replacement_must_resolve_failure) ... ok
+test_retained_shared_not_grave (test_redeliberation.LifecycleTests.test_retained_shared_not_grave) ... ok
+test_retirement_scope (test_redeliberation.LifecycleTests.test_retirement_scope) ... ok
+test_frozen (test_redeliberation.RedeliberationTests.test_frozen) ... ok
+test_hold_not_materialized (test_redeliberation.RedeliberationTests.test_hold_not_materialized) ... ok
+test_hold_withheld (test_redeliberation.RedeliberationTests.test_hold_withheld) ... ok
+test_restricted_effect_rejected (test_redeliberation.RedeliberationTests.test_restricted_effect_rejected) ... ok
+test_source_mapping_preserves_step (test_redeliberation.RedeliberationTests.test_source_mapping_preserves_step) ... ok
+test_wrong_candidate_rejected (test_redeliberation.RedeliberationTests.test_wrong_candidate_rejected) ... ok
+test_wrong_witness (test_redeliberation.RedeliberationTests.test_wrong_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in <measured>s
+
+OK
