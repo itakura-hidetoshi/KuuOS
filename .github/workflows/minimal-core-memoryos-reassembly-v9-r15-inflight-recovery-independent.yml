@@ -1,0 +1,113 @@
+name: Minimal Core reassembly v9 R15 independent in-flight recovery certification
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r15-inflight-recovery-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r15-inflight-recovery-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R15 source and all 141 saved evidence hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'afd1ce8f10aedb8ffda8427d5885cedf0744b800'
+            test "$(git rev-parse HEAD^^)" = 'f51c0b81e38be984b0cd95e343d0f4b6cacb8d55'
+            test "$(git rev-parse HEAD^^{tree})" = '84924d3e6e9dd400fb5e8a6518eb93b05b4bb400'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+            test "$(git hash-object research/minimal_core/integration/reassemble_inflight_recovery_v9_r15_independent.py)" = '47dc0739c54fa29688b346f5b2322c84ef910293'
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15_independent verify
+          } 2>&1 | tee "$RUNNER_TEMP/r15-independent-preflight.log"
+      - name: Independent unchanged R14 normal and optimized regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_native_scoped_organization_v9_r14 "$RUNNER_TEMP/r15-independent-prior-$mode" > "$RUNNER_TEMP/r15-independent-prior-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r15-independent-prior-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r15-independent-prior-$mode.log"
+          done
+      - name: Independent actual in-flight worker death and reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15 "$RUNNER_TEMP/r15-independent-candidate-$mode" > "$RUNNER_TEMP/r15-independent-candidate-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r15-independent-candidate-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r15-independent-candidate-$mode.log"
+          done
+          python3 -B -m research.minimal_core.integration.reassemble_inflight_recovery_v9_r15_independent compare "$RUNNER_TEMP/r15-independent-candidate-normal" "$RUNNER_TEMP/r15-independent-candidate-optimized" "$RUNNER_TEMP/r15-independent-prior-normal" "$RUNNER_TEMP/r15-independent-prior-optimized" "$RUNNER_TEMP/r15-independent-evidence" 2>&1 | tee "$RUNNER_TEMP/r15-independent-compare.log"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r15-inflight-recovery-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/r15-independent-evidence" "$D"
+          cp "$RUNNER_TEMP"/r15-independent-*.log "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          r=json.loads((p/'independent-comparison.json').read_bytes());q=r['relation']
+          def need(ok,msg):
+              if not ok:raise ValueError(msg)
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R15_INDEPENDENT_PASS' and r['sandbox_evidence_files']==141 and r['deterministic_files']==26 and r['R14_replay_deterministic_files']==32,'independent_result')
+          need(q['cases']==['native_gate','final_reobservation'] and q['actual_inflight_deaths']==q['explicit_recoveries']==2 and q['original_binding_identities']==920 and q['provenance_nodes']==99,'death_and_recovery_scope')
+          need(q['old_binding_state_checks']==q['fresh_binding_checks']==1840 and q['staged_before_death']==q['stale_proposal_checks']==920 and q['all_5520_state_and_transition_rows_reconciled'] is True,'all_state_checks')
+          need(q['request_bytes']==73304 and q['request_sha256']=='258bfbfcbc7f697593fa83626ff715068e264ca9d47579160d12831e14038d8e' and q['fresh_counts']=={'ADOPTED_LOCAL_VIEW':580,'HOLD:revoked_dependency':340},'actual_request_and_partition')
+          need(r['normal_optimized_sandbox_equal'] is True and r['timing_equality_claimed'] is False and r['actual_inflight_death_recovered'] is True and r['actual_inflight_death_recovered_finite_fixture'] is True and all(r[k] is False for k in ('host_crash_recovery_certified','external_atomicity_certified','global_revocation_certified','full_integration','authority','production_authority','execution_permission','source_retirement','complete_runtime_dependency_proof','all_stage_operational_connections_certified','original_R31_full_run','same_owner_thread_safety_certified','lean_executed')),'scope')
+          files={x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(r,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=files)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R15 independent in-flight recovery evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r15-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/r15-independent-*; do if [ -e "$x" ]; then cp -r "$x" "$D/"; fi; done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R15 independent failure observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental independent failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r15-inflight-recovery-independent-failure
+          path: ${{ runner.temp }}/r15-independent-*
+          if-no-files-found: warn
