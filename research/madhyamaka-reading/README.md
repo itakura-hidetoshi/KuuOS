@@ -27,3 +27,5 @@
 - [読解 01.09 縁縁](readings/01-09.md)・[Lean](lean/Ch01V09ObjectAndPresentation.lean)・[検査記録](verification/01-09-lean-web-01.md)
 
 - [読解 01.10 増上縁](readings/01-10.md)・[Lean](lean/Ch01V10ScopedCondition.lean)・[検査記録](verification/01-10-lean-web-01.md)
+
+- [読解 01.11 略広の因縁と果](readings/01-11.md)・[Lean](lean/Ch01V11ContainmentAndAssembly.lean)・[検査記録](verification/01-11-lean-web-01.md)
