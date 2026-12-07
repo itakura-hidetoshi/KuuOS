@@ -1,0 +1,121 @@
+name: Minimal Core reassembly v9 R12 concurrent worker isolation sandbox
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r12-concurrent-worker.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r12-concurrent-worker
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed append-only inputs and all R11 independent evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'dff0ec5d51bc25e7a031fb706fe4edf0bcbc9738'
+            test "$(git rev-parse HEAD^^{tree})" = '4bcca3fecf897bf108398d7e958b46d626d32e14'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 4
+            test "$(git hash-object research/minimal_core/memoryos/isolated_worker_v9_r12.py)" = '2b70cd4b9b399e8800450bc1fb918f123aab8004'
+            test "$(git hash-object research/minimal_core/integration/reassemble_concurrent_worker_v9_r12.py)" = '6c876e796535f93a4b934fe64bb14fefcb406aee'
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_concurrent_worker_v9_r12 verify
+          } 2>&1 | tee "$RUNNER_TEMP/r12-preflight.log"
+      - name: Unchanged R11 ordinary and optimized replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_bound_organization_v9_r11_r2 "$RUNNER_TEMP/r12-prior-$mode" > "$RUNNER_TEMP/r12-prior-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r12-prior-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r12-prior-$mode.log"
+          done
+          python3 -B -m research.minimal_core.integration.reassemble_bound_organization_v9_r11_r2_independent compare "$RUNNER_TEMP/r12-prior-normal" "$RUNNER_TEMP/r12-prior-optimized" "$RUNNER_TEMP/r12-prior-reconciled" 2>&1 | tee "$RUNNER_TEMP/r12-prior-compare.log"
+      - name: Actual overlapping launch and six live worker scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_concurrent_worker_v9_r12 "$RUNNER_TEMP/r12-candidate-$mode" > "$RUNNER_TEMP/r12-candidate-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r12-candidate-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r12-candidate-$mode.log"
+          done
+      - name: Compare deterministic outputs and preserve ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r12-concurrent-worker'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir "$D"
+          cp -r "$RUNNER_TEMP/r12-candidate-normal" "$D/normal"
+          cp -r "$RUNNER_TEMP/r12-candidate-optimized" "$D/optimized"
+          cp -r "$RUNNER_TEMP/r12-prior-reconciled" "$D/prior-reconciled"
+          cp "$RUNNER_TEMP"/r12-*.log "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def inventory(root,det=False):
+              return {x.relative_to(root).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(root.rglob('*')) if x.is_file() and (not det or x.name!='timing.json')}
+          def need(ok,msg):
+              if not ok:raise ValueError(msg)
+          a=inventory(p/'normal',True);b=inventory(p/'optimized',True)
+          need(a==b and len(a)>0,'R12_deterministic_bytes')
+          for mode in ('normal','optimized'):
+              t=list((p/mode).rglob('timing.json'));need(len(t)==6,'six_timing_files')
+              need(all(type(json.loads(x.read_bytes())['cost_plan_ns']) is int and json.loads(x.read_bytes())['cost_plan_ns']>0 for x in t),'measured_times')
+          r=json.loads((p/'normal/result.json').read_bytes())
+          q=json.loads((p/'prior-reconciled/independent-comparison.json').read_bytes())
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R12_CONCURRENT_LAUNCH_PASS' and r['peak_confirmed_workers']==3 and r['cross_scope_refusals']==10 and r['survivor_reobservations']==4 and r['stopped_port_refusals']==2 and r['synthetic_refusals']==5520 and r['parent_module_unchanged'] is True and r['prior_binding_checks']==5520 and r['prior_gates']==37,'R12_scope')
+          need(all(r[k] is False for k in ('new_concurrent_adoption_certified','actual_inflight_death_recovered','same_owner_thread_safety','global_old_route_revocation','full_integration','production_authority','execution_permission','authority','lean_executed')),'R12_nonpromotion')
+          need(q['status']=='SCOPED_REASSEMBLY_V9_R11_R2_INDEPENDENT_PASS' and q['deterministic_files']==39 and q['relation']['stage_binding_checks']==5520,'R11_regression')
+          receipt=dict(r,prior_replay_deterministic_files=39,deterministic_files=len(a),normal_optimized_equal=True,timing_equality_claimed=False,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=inventory(p))
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R12 concurrent worker sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r12-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/r12-*; do if [ -e "$x" ]; then cp -r "$x" "$D/"; fi; done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R12 sandbox failure observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failed observation artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r12-concurrent-worker-failure
+          path: ${{ runner.temp }}/r12-*
+          if-no-files-found: warn
