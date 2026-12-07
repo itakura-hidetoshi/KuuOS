@@ -1,0 +1,106 @@
+name: Minimal Core adaptive v5 independent cost-aware certification
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-adaptive-v5-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-adaptive-v5-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed Sandbox candidate and all retained evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'd06b5f8b78d6937396ca16e15bbe873e6f758a9a'
+          test "$(git rev-parse d06b5f8b78d6937396ca16e15bbe873e6f758a9a^)" = '923d1c4a8dfc0bf9523d70c6ed8a22dd9c3ef053'
+          test "$(git rev-parse d06b5f8b78d6937396ca16e15bbe873e6f758a9a^{tree})" = 'f5c520eebdd235f65a8cc6ad6a2f8a443340fcb6'
+          test "$(git diff --name-status d06b5f8b78d6937396ca16e15bbe873e6f758a9a HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only d06b5f8b78d6937396ca16e15bbe873e6f758a9a HEAD | wc -l)" = 2
+          test "$(git diff --name-status 923d1c4a8dfc0bf9523d70c6ed8a22dd9c3ef053 d06b5f8b78d6937396ca16e15bbe873e6f758a9a | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only 923d1c4a8dfc0bf9523d70c6ed8a22dd9c3ef053 d06b5f8b78d6937396ca16e15bbe873e6f758a9a | wc -l)" = 56
+          python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+          python3 -B -m research.minimal_core.memoryos.verify_cost_residency_v5_independent verify
+      - name: Independent normal and optimized actual worker execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/memoryos/data/r23/memory-image.json'
+          mv "$P" "$RUNNER_TEMP/legacy-r23-image.json"
+          trap 'mv "$RUNNER_TEMP/legacy-r23-image.json" "$P"' EXIT
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.memoryos.verify_cost_residency_v5 "$RUNNER_TEMP/adaptive-v5-independent-$mode" > "$RUNNER_TEMP/adaptive-v5-independent-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/adaptive-v5-independent-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/adaptive-v5-independent-$mode.log"
+          done
+          python3 -B -m research.minimal_core.memoryos.verify_cost_residency_v5_independent compare "$RUNNER_TEMP/adaptive-v5-independent-normal" "$RUNNER_TEMP/adaptive-v5-independent-optimized" "$RUNNER_TEMP/adaptive-v5-independent-evidence"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/memoryos/evidence/adaptive-v5-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/adaptive-v5-independent-evidence" "$D"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          summary=json.loads((p/'independent-comparison.json').read_bytes())
+          if summary['status']!='SCOPED_ADAPTIVE_V5_INDEPENDENT_PASS':raise ValueError('status')
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(summary,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],sandbox_saved_head='d06b5f8b78d6937396ca16e15bbe873e6f758a9a',files=files)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v5 independent ordinary evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure ordinary files
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/memoryos/evidence/adaptive-v5-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for mode in normal optimized; do
+            for x in "$RUNNER_TEMP/adaptive-v5-independent-$mode" "$RUNNER_TEMP/adaptive-v5-independent-$mode.log"; do
+              if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain adaptive v5 independent failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-v5-independent-failure
+          path: |
+            ${{ runner.temp }}/adaptive-v5-independent-normal/
+            ${{ runner.temp }}/adaptive-v5-independent-optimized/
+            ${{ runner.temp }}/adaptive-v5-independent-normal.log
+            ${{ runner.temp }}/adaptive-v5-independent-optimized.log
+          if-no-files-found: warn
