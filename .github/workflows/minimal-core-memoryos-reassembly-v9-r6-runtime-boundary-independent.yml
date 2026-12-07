@@ -1,0 +1,104 @@
+name: Minimal Core reassembly v9 R6 independent common-runtime and recovery certification
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r6-runtime-boundary-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r6-runtime-boundary-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R6 sandbox candidate and all retained evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'a0cd690e285b04eddd801bf83931971d30241bf9'
+            test "$(git rev-parse HEAD^^)" = '1410df15e62c37527e89abce8199e80dcef2ac4d'
+            test "$(git rev-parse 1410df15e62c37527e89abce8199e80dcef2ac4d^{tree})" = 'c6b9f54eea16b551cc3cbe8386533fb34e15411b'
+            test "$(git rev-parse a0cd690e285b04eddd801bf83931971d30241bf9^{tree})" = 'e2b48fa74c666f935b07ea3f8c17471f6f670227'
+            test "$(git rev-parse HEAD^^^)" = 'f0d8e551020a98d900547f53b44f9334022f764b'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 2
+            test "$(git diff --name-status HEAD^^ HEAD^ | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^^ HEAD^ | wc -l)" = 56
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_runtime_boundary_v9_r6_independent verify
+          } 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r6-independent-preflight.log"
+      - name: Independent normal and optimized full recomputation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_runtime_boundary_v9_r6 "$RUNNER_TEMP/reassembly-v9-r6-independent-$mode" > "$RUNNER_TEMP/reassembly-v9-r6-independent-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/reassembly-v9-r6-independent-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/reassembly-v9-r6-independent-$mode.log"
+          done
+          python3 -B -m research.minimal_core.integration.reassemble_runtime_boundary_v9_r6_independent compare "$RUNNER_TEMP/reassembly-v9-r6-independent-normal" "$RUNNER_TEMP/reassembly-v9-r6-independent-optimized" "$RUNNER_TEMP/reassembly-v9-r6-independent-evidence" 2>&1 | tee "$RUNNER_TEMP/reassembly-v9-r6-independent-compare.log"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r6-runtime-boundary-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/reassembly-v9-r6-independent-evidence" "$D"
+          cp "$RUNNER_TEMP/reassembly-v9-r6-independent-preflight.log" "$D/preflight.log"
+          cp "$RUNNER_TEMP/reassembly-v9-r6-independent-compare.log" "$D/compare.log"
+          python3 - "$D" <<'PY'
+          import os,sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          summary=json.loads((p/'independent-comparison.json').read_bytes())
+          if summary['status']!='SCOPED_REASSEMBLY_V9_R6_INDEPENDENT_PASS' or summary['deterministic_files']!=38 or summary['relation']['actual_workers']!=16 or summary['relation']['synthetic_refusals_immediate']!=14720 or summary['relation']['observed_idle_deaths']!=2 or summary['full_integration'] is not False or summary['production_authority'] is not False or summary['execution_permission'] is not False:raise ValueError('scope')
+          files={str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(summary,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=files)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R6 independent ordinary evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure ordinary files
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r6-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/reassembly-v9-r6-independent-*; do
+            if [ -e "$x" ]; then cp -r "$x" "$D/"; fi
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain reassembly v9 R6 independent failed observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reassembly-v9-r6-independent-failure
+          path: |
+            ${{ runner.temp }}/reassembly-v9-r6-independent-*
+          if-no-files-found: error
