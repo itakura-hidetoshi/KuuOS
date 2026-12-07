@@ -1,0 +1,7 @@
+# R13 — concurrent scoped representation adoption (candidate R1)
+
+Parent R12 independent certificate b35ad17caabda29e238a65cdca29691a64c10f92. Recheck all 136 independently saved members, 133 prior Sandbox members, 31 deterministic R12 outputs and 39 retained R11 outputs. Use the unchanged R12 launch path and R11 live observation, with a separate session, compact model, state tuple and lock for each trusted host scope.
+
+Six original worker contexts in two groups of three. Prepare and commit local representation candidates concurrently across distinct contexts; reobserve actual scope before and after computing the staged states. Compare all 5,520 transition digests against a primitive recurrence from original records, provenance and catalog view pins. Reject foreign and consumed tickets. Prepare all 920 proposals in the original unrestricted scope, explicitly transfer the host transaction to the actual observed forward scope, reject the old ticket, and check all 920 old proposals against the new original revocation guard (340 revoked, 580 epoch-changed). Fresh preparation and adoption in the new scope must retain 340 and adopt 580, without affecting the other host-local state. Retain zero payload reads in the empty context.
+
+This is not a production credential or host writeback. Transfer is not global revocation of another live worker. No external atomicity, concurrent native R31 cycle, in-flight death recovery, same-owner thread safety, full operational dependency proof or full integration is certified. Original sources are not retired.
