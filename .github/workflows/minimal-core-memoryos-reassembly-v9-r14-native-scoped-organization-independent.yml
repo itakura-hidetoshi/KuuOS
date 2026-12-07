@@ -1,0 +1,113 @@
+name: Minimal Core reassembly v9 R14 independent native scoped organization certification
+on:
+  push:
+    branches: [research/minimal-core-r3-20261205]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r14-native-scoped-organization-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-memoryos-reassembly-v9-r14-native-scoped-organization-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-r3-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R14 sources and all 155 saved evidence hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD^)" = 'f06f056b041923e426e455aa4efb3737d97f0b60'
+            test "$(git rev-parse HEAD^^)" = 'f6bc03a41676e7a5b54e2a49ab99ed2c8df13233'
+            test "$(git rev-parse HEAD^^{tree})" = 'dcf7d87878f73bae8401e8257a3015af53752225'
+            test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+            test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+            test "$(git hash-object research/minimal_core/integration/reassemble_native_scoped_organization_v9_r14_independent.py)" = 'fd1407aa928fcb6bd881ff55b905984637504b21'
+            python3 -B -m research.minimal_core.memoryos.migrate_common_inputs verify
+            python3 -B -m research.minimal_core.integration.reassemble_native_scoped_organization_v9_r14_independent verify
+          } 2>&1 | tee "$RUNNER_TEMP/r14-independent-preflight.log"
+      - name: Independent unchanged R13 normal and optimized regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_scoped_adoption_v9_r13 "$RUNNER_TEMP/r14-independent-prior-$mode" > "$RUNNER_TEMP/r14-independent-prior-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r14-independent-prior-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r14-independent-prior-$mode.log"
+          done
+      - name: Independent actual native scoped organization and gate reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B "${opts[@]}" -m research.minimal_core.integration.reassemble_native_scoped_organization_v9_r14 "$RUNNER_TEMP/r14-independent-candidate-$mode" > "$RUNNER_TEMP/r14-independent-candidate-$mode.log" 2>&1 || { cat "$RUNNER_TEMP/r14-independent-candidate-$mode.log"; exit 1; }
+            cat "$RUNNER_TEMP/r14-independent-candidate-$mode.log"
+          done
+          python3 -B -m research.minimal_core.integration.reassemble_native_scoped_organization_v9_r14_independent compare "$RUNNER_TEMP/r14-independent-candidate-normal" "$RUNNER_TEMP/r14-independent-candidate-optimized" "$RUNNER_TEMP/r14-independent-prior-normal" "$RUNNER_TEMP/r14-independent-prior-optimized" "$RUNNER_TEMP/r14-independent-evidence" 2>&1 | tee "$RUNNER_TEMP/r14-independent-compare.log"
+      - name: Preserve independent ordinary evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r14-native-scoped-organization-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cp -r "$RUNNER_TEMP/r14-independent-evidence" "$D"
+          cp "$RUNNER_TEMP"/r14-independent-*.log "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          r=json.loads((p/'independent-comparison.json').read_bytes());q=r['relation']
+          def need(ok,msg):
+              if not ok:raise ValueError(msg)
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R14_INDEPENDENT_PASS' and r['sandbox_evidence_files']==155 and r['deterministic_files']==32 and r['R13_replay_deterministic_files']==31,'independent_result')
+          need(q['workers']==6 and q['original_binding_identities']==920 and q['provenance_nodes']==99 and q['native_cycle_receipts']==20 and q['native_gate_checks']==57 and q['original_gate_checks']==37 and q['extra_transfer_gate_checks']==20 and q['original_joint_observations']==6,'native_and_scope')
+          need(q['all_7360_rows_reconciled'] is True and q['local_binding_checks']==5520 and q['stale_proposal_checks']==q['fresh_transfer_checks']==920 and q['distinct_transfer_observations'] is True,'independent_rows')
+          need(q['counts']=={'ADOPTED_LOCAL_VIEW':2320,'NO_CHANGE':920,'HOLD:revoked_dependency':2280} and q['stale_counts']=={'HOLD:revocation_epoch_changed':580,'HOLD:revoked_dependency':340} and q['fresh_transfer_counts']=={'ADOPTED_LOCAL_VIEW':580,'HOLD:revoked_dependency':340},'partitions')
+          need(r['normal_optimized_sandbox_equal'] is True and r['timing_equality_claimed'] is False and r['parallel_native_cycle_finite_fixture'] is True and all(r[k] is False for k in ('external_atomicity_certified','global_revocation_certified','full_integration','authority','production_authority','execution_permission','source_retirement','complete_runtime_dependency_proof','all_stage_operational_connections_certified','original_R31_full_run','actual_inflight_death_recovered','same_owner_thread_safety_certified','lean_executed')),'scope')
+          files={x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.rglob('*')) if x.is_file()}
+          receipt=dict(r,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=files)
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R14 independent native scoped organization evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve independent failure observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-r3-20261205'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r14-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          mkdir -p "$D"
+          for x in "$RUNNER_TEMP"/r14-independent-*; do if [ -e "$x" ]; then cp -r "$x" "$D/"; fi; done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R14 independent failure observations'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Supplemental independent failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r14-native-scoped-organization-independent-failure
+          path: ${{ runner.temp }}/r14-independent-*
+          if-no-files-found: warn
