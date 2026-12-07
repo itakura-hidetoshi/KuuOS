@@ -1,0 +1,44 @@
+PASS retained R4D source, receipt and all 13 sandbox file hashes
+PASS R4D 13 sandbox and 16 independent files, 12 deterministic common files, 56 stage obligations
+PASS R5 fixed candidate tree, all six sandbox bytes and R4D independent predecessor
+PASS R5 nine independent files, five common outputs, 15 original execution-stage sources, V8 R3 153 files
+PASS all 55 R6 sandbox file hashes, 38 deterministic outputs and retained R5/V8
+PASS R6 58 independent files, 38 common outputs, V8 R3 152 sandbox and 153 independent files
+PASS all 183 R7 sandbox hashes, 140 deterministic outputs and fixed R6/V8
+PASS R1-R7 all 383 independent evidence hashes and 56-stage original frontier
+PASS six R8 sandbox hashes and all fixed R1-R7 predecessor evidence
+PASS R8 nine independent files, five common outputs and all original 56 stage obligations
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 37 R9 sandbox hashes, 26 deterministic outputs and R8 independent predecessor
+PASS retained original failure reproduced; 117/59 module names, 117/58 source paths, one exact alias retained
+PASS all 42 R9 R2 independent files, 26 common outputs and original failure evidence
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.path.insert(0,sys.argv[2]);sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/r10-main-runtime-ge19oyir/r10_probe.py", line 161, in <module>
+    if __name__=='__main__':main(*sys.argv[1:])
+                            ~~~~^^^^^^^^^^^^^^^
+  File "/tmp/r10-main-runtime-ge19oyir/r10_probe.py", line 159, in main
+    elif route=='organization':organization(repo,session,out)
+                               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/r10-main-runtime-ge19oyir/r10_probe.py", line 149, in organization
+    need(a['selected']=={'coarse':['abelian','trace'],'exact':['word']} and z['targets']==a['selected'],'original_supports')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r10-main-runtime-ge19oyir/r10_probe.py", line 15, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: original_supports
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reassemble_adaptive_entry_v9_r10.py", line 67, in <module>
+    else:run(Path(sys.argv[1]))
+         ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reassemble_adaptive_entry_v9_r10.py", line 56, in run
+    sys.stdout.buffer.write(p.stdout);sys.stderr.buffer.write(p.stderr);raise ValueError('R10_route_failed:'+route+':'+str(p.returncode))
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: R10_route_failed:organization:1
