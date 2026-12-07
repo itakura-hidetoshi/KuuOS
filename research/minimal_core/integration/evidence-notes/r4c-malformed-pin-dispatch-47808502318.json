@@ -1,0 +1,47 @@
+{
+  "schema": "REASSEMBLY_V9_R4D_R4C_FAILURE_OBSERVATION_V1",
+  "r4": {
+    "source_blob": "7ea0a957a7e3fa51008f00446ce3bc367c079451",
+    "line": 42,
+    "malformed_literal": "4dc49808cccd1003e7abf773203081aa75c15",
+    "literal_length": 37
+  },
+  "r4c": {
+    "head": "3ed36396b5970936e4e4510fcfe10a7aad5e5bca",
+    "run": 47808502318,
+    "job": 146592533279,
+    "source_blob": "1191c047cc3597ccb5f9283049b394f99dc66dc3",
+    "saved_head": "9f3bd29014f864bf6f525b09d5ed59f9a37a1ca5",
+    "log_lines": 4420,
+    "preflight_blob": "90e9cab17d8391f383cc98b0c8eb3c0a8b7238b7",
+    "tested_head_blob": "865c65928f1cce163fa35ce928acaaa3a4ff5777",
+    "failed_step": "Fixed R3 independent and original geometry/view inputs",
+    "error": "manifest_requested_pin",
+    "dispatch": {
+      "expected": "4dc49808cccd1003e7abf773203283081aa75c15",
+      "original_blob": "4dc49808cccd1003e7abf773203283081aa75c15",
+      "path": "research/minimal_core/recovery_capsules/20261207_restart_v1/restart_manifest.json",
+      "requested": "4dc49808cccd1003e7abf773203081aa75c15"
+    },
+    "fixture_site_count": 1,
+    "computation_executed": false,
+    "artifact": {
+      "id": 16054593305,
+      "bytes": 995,
+      "sha256": "cc346dff7878f697915d23ceecb49cd9874ed8a6c2ae6c8c3c8d6aadaa271949",
+      "crc_ok": true,
+      "member": "reassembly-v9-r4c-c60-and-bound-views-preflight.log",
+      "member_bytes": 3635,
+      "member_sha256": "a85a40035fd46e13251ad1b381ed76ad70676c12c8321606c3770829709e6d96",
+      "member_git_blob": "90e9cab17d8391f383cc98b0c8eb3c0a8b7238b7"
+    }
+  },
+  "manifest": {
+    "blob": "4dc49808cccd1003e7abf773203283081aa75c15",
+    "sha256": "c93c2a1e7ae01a553e26d94f3ab5c521e4a06587a1e4f0d0274100af6e77e076",
+    "bytes": 36699
+  },
+  "scope": "Only exact known erroneous literal for the direct R4 manifest call can route to the original strict verifier using the independently fixed correct literal. Preserve all other pins, exact R23 inputs and full finite checks.",
+  "authority": false,
+  "full_integration": false
+}
