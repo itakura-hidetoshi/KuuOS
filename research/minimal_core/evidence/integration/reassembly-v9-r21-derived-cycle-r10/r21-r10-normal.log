@@ -1,0 +1,18 @@
+PASS R21 R10 sequential initial
+PASS R21 R10 sequential shrunk
+PASS R21 R10 sequential revoked
+PASS R21 R10 sequential recovered
+PASS R21 R10 batch initial
+PASS R21 R10 batch shrunk
+PASS R21 R10 batch revoked
+PASS R21 R10 batch recovered
+PASS R21 R10 seed initial
+PASS R21 R10 seed shrunk
+PASS R21 R10 seed revoked
+PASS R21 R10 seed recovered
+PASS R21 R10 direct initial
+PASS R21 R10 direct shrunk
+PASS R21 R10 direct revoked
+PASS R21 R10 direct recovered
+SCOPED_REASSEMBLY_V9_R21_R9_INDEPENDENT_PASS 10 3648 400 192
+SCOPED_REASSEMBLY_V9_R21_R10_DERIVED_CYCLE_PASS
