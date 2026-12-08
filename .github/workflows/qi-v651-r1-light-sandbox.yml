@@ -1,0 +1,83 @@
+name: Qi v6.51 R1 localization light sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v651-r1-localization-20261208
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Draft-release read access requires collaborator-level credentials.
+    # Only the archive-read step uses this token; no release modification.
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reobserve archived parent from draft assets without replay
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/qi_ci_parent_reuse_r5.py scripts/qi_v651_r1_light_sandbox.py
+          python3 -O scripts/qi_ci_parent_reuse_r5.py --out "$RUNNER_TEMP/qi-parent"
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: 71066616290d7a926e33456c62f42e02c3350be4
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-71066616290d7a926e33456c62f42e02c3350be4
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=71066616290d7a926e33456c62f42e02c3350be4 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 71066616290d7a926e33456c62f42e02c3350be4 2>&1 | tee "$RUNNER_TEMP/qi-cache.log"
+      - name: Fail closed on missing certified cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          command -v rg
+      - name: Evaluate entire v6.51 source through actual MCP before direct Lean
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_v651_r1_light_sandbox.py --root canonical --parent "$RUNNER_TEMP/qi-parent" --out "$RUNNER_TEMP/qi-v651"
+      - name: Retain all new observations including failures without reuploading originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v651-r1-light-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-parent
+            ${{ runner.temp }}/qi-v651
+            ${{ runner.temp }}/qi-cache.log
+          if-no-files-found: warn
+          retention-days: 14
