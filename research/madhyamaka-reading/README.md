@@ -37,3 +37,5 @@
 - [読解 01.14 果と縁・非縁の相互依存](readings/01-14.md)・[Lean](lean/Ch01V14ScopedNegation.lean)・[検査記録](verification/01-14-lean-web-01.md)
 
 - [読解 02.01 観去来品第二 第一偈・去とその観測](readings/02-01.md)・[Lean](lean/Ch02V01ScopedTraversal.lean)・[検査記録](verification/02-01-lean-web-01.md)
+
+- [読解 02.02 観去来品第二 第二偈・動処と去時](readings/02-02.md)・[Lean](lean/Ch02V02ObservationAndActivity.lean)・[検査記録](verification/02-02-lean-web-01.md)
