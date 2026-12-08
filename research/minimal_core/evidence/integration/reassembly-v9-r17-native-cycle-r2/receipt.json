@@ -1,0 +1,246 @@
+{
+  "R16_independent_pending": true,
+  "R1_failure_retained": true,
+  "R1_seven_edge_observations_equal": true,
+  "actual_initializations": [
+    "DecisionOS->DecisionOSPlural",
+    "DecisionOSPlural->DecisionOSWa",
+    "DecisionOSWa->PlanOS",
+    "PlanOS->ActOS",
+    "ActOS->ObserveOS",
+    "ObserveOS->VerifyOS",
+    "VerifyOS->LearnOS"
+  ],
+  "all_stage_operational_connections_certified": false,
+  "authority": false,
+  "belief_decision_link": true,
+  "compact_bytes": 269815,
+  "controls": [
+    [
+      "missing_tip",
+      "NO_DATA",
+      "NO_DATA"
+    ],
+    [
+      "wrong_tip",
+      "BLOCKED",
+      "BLOCKED"
+    ],
+    [
+      "missing_activation",
+      "NO_DATA",
+      "NO_DATA"
+    ],
+    [
+      "empty_activation",
+      "NO_DATA",
+      "NO_DATA"
+    ],
+    [
+      "contradictory_activation",
+      "BLOCKED",
+      "BLOCKED"
+    ]
+  ],
+  "deterministic_files": 4,
+  "exact_restored_roots": 26,
+  "execution_permission": false,
+  "explicit_causal_closure": {
+    "ActOS": [
+      "ActOS",
+      "LearnOS",
+      "ObserveOS",
+      "VerifyOS"
+    ],
+    "BeliefOS": [
+      "ActOS",
+      "BeliefOS",
+      "DecisionOS",
+      "DecisionOSPlural",
+      "DecisionOSWa",
+      "LearnOS",
+      "ObserveOS",
+      "PlanOS",
+      "VerifyOS"
+    ],
+    "DecisionOS": [
+      "ActOS",
+      "DecisionOS",
+      "DecisionOSPlural",
+      "DecisionOSWa",
+      "LearnOS",
+      "ObserveOS",
+      "PlanOS",
+      "VerifyOS"
+    ],
+    "DecisionOSPlural": [
+      "ActOS",
+      "DecisionOSPlural",
+      "DecisionOSWa",
+      "LearnOS",
+      "ObserveOS",
+      "PlanOS",
+      "VerifyOS"
+    ],
+    "DecisionOSWa": [
+      "ActOS",
+      "DecisionOSWa",
+      "LearnOS",
+      "ObserveOS",
+      "PlanOS",
+      "VerifyOS"
+    ],
+    "LearnOS": [
+      "LearnOS"
+    ],
+    "ObserveOS": [
+      "LearnOS",
+      "ObserveOS",
+      "VerifyOS"
+    ],
+    "PlanOS": [
+      "ActOS",
+      "LearnOS",
+      "ObserveOS",
+      "PlanOS",
+      "VerifyOS"
+    ],
+    "VerifyOS": [
+      "LearnOS",
+      "VerifyOS"
+    ]
+  },
+  "files": {
+    "normal/edges.json": "481fe0b58407fa927e707aee126940ece85492eaa319c0f61ccc779caab073f9",
+    "normal/memory-image.json": "4aced629236d52ca44cd6f93eb009d71dfd768e4ee9ce93c27f7541c41f0c91e",
+    "normal/native-cycle-receipt.json": "f096878f1dc38e488d844b84fb98f8fabe651e8b74ab560236041e5def8364f8",
+    "normal/result.json": "537c5b0590417f493281a10a1320fdbf8e422221d4dddcd98ebd22dca9293445",
+    "optimized/edges.json": "481fe0b58407fa927e707aee126940ece85492eaa319c0f61ccc779caab073f9",
+    "optimized/memory-image.json": "4aced629236d52ca44cd6f93eb009d71dfd768e4ee9ce93c27f7541c41f0c91e",
+    "optimized/native-cycle-receipt.json": "f096878f1dc38e488d844b84fb98f8fabe651e8b74ab560236041e5def8364f8",
+    "optimized/result.json": "537c5b0590417f493281a10a1320fdbf8e422221d4dddcd98ebd22dca9293445",
+    "r17-normal.log": "fb8315f17c2745479459c2063c389c58b58ba4c33db5fd660ebcb814717c42d7",
+    "r17-optimized.log": "fb8315f17c2745479459c2063c389c58b58ba4c33db5fd660ebcb814717c42d7",
+    "r17-v02-regression.log": "264215c02063f93203323b31d1932db55719321a20aaa3f22e02db42d6d3e0c4"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "global_atomicity": false,
+  "global_revocation_certified": false,
+  "learn_next_cycle_connected": false,
+  "memoryos_live_read_authority_connected": false,
+  "native_event_counts": {
+    "ActOS": 6,
+    "DecisionOS": 9,
+    "DecisionOSPlural": 8,
+    "DecisionOSWa": 6,
+    "LearnOS": 5,
+    "ObserveOS": 6,
+    "PlanOS": 7,
+    "VerifyOS": 5
+  },
+  "native_events": 52,
+  "native_replay_and_rejection": [
+    [
+      "DecisionOS",
+      "REPLAYED"
+    ],
+    [
+      "DecisionOS",
+      "REJECTED"
+    ],
+    [
+      "DecisionOSPlural",
+      "REPLAYED"
+    ],
+    [
+      "DecisionOSPlural",
+      "REJECTED"
+    ],
+    [
+      "DecisionOSWa",
+      "REPLAYED"
+    ],
+    [
+      "DecisionOSWa",
+      "REJECTED"
+    ],
+    [
+      "PlanOS",
+      "REPLAYED"
+    ],
+    [
+      "PlanOS",
+      "REJECTED"
+    ],
+    [
+      "ActOS",
+      "REPLAYED"
+    ],
+    [
+      "ActOS",
+      "REJECTED"
+    ],
+    [
+      "ObserveOS",
+      "REPLAYED"
+    ],
+    [
+      "ObserveOS",
+      "REJECTED"
+    ],
+    [
+      "VerifyOS",
+      "REPLAYED"
+    ],
+    [
+      "VerifyOS",
+      "REJECTED"
+    ],
+    [
+      "LearnOS",
+      "REPLAYED"
+    ],
+    [
+      "LearnOS",
+      "REJECTED"
+    ]
+  ],
+  "native_stores": 8,
+  "original_bytes": 429661,
+  "root_sha256": {
+    "ActOS/genesis.json": "0aefd9bdc30aa12212f3d9ff359906d63eb27f7841c4cd9cb47f478586ceb335",
+    "ActOS/ledger.jsonl": "ce2c6da2f744aa6a2b7493c8cd77ce080914ee23f5fdd07022a8495b4be88459",
+    "ActOS/snapshot.json": "21a403cf04c04cccc2e8940348d6839251d9a9eaf58e2bbe7a89d6cbfe40922c",
+    "BeliefOS/receipt.json": "b2c1864f46ce1cead3fac1405704285df0a97613be57b7488cef74d00d5acf57",
+    "DecisionOS/genesis.json": "06b9fe71b33b2f61dfe39fc91aeb809126052980e8c0e694ee177be91d4b0498",
+    "DecisionOS/ledger.jsonl": "cebf1bf4e0955869777467e8f1c06fd5c8cf2e422eb3661f206c25cb7aaf74a6",
+    "DecisionOS/snapshot.json": "d325e6838d81a75e33e657383e497b5e52517eea72a32cba8b2841a7e95c21b3",
+    "DecisionOSPlural/genesis.json": "d25e118bb829b7977bcc9f48d6228c87a38a51d8787e7ade81a2efd742c48e45",
+    "DecisionOSPlural/ledger.jsonl": "8102b0876d166d42dced277d2253500b877782632ed0da44e4ec94c6ed863b84",
+    "DecisionOSPlural/snapshot.json": "b0f9e86d572db269ef9033c87918d180f266d8261a4473ffa380e4e9faf75746",
+    "DecisionOSWa/genesis.json": "d09b0394196acc2d9217e2ce05876fcd30f1a38522f31aea3224b9b54e55b381",
+    "DecisionOSWa/ledger.jsonl": "c151f0d411c924751fea66e76cbffe23ae983d9886e8a12fa7bb60065ecb9e1a",
+    "DecisionOSWa/snapshot.json": "9bca0cfd38724db922a061da703643965da1fdbbb381a8c03ecfad6ca549fe1a",
+    "LearnOS/genesis.json": "d6217411c8b296029815bb732a3655f87826f76aafcb2a855d67ae0f161bd76d",
+    "LearnOS/ledger.jsonl": "6d8162b3ce1ae94fd8807939de6d43c31cd55c6f939d444837b53c7ade7e0555",
+    "LearnOS/snapshot.json": "31742e18fd30ef798ad52071cece359905d64b32a74d5a2165aa23411f498b17",
+    "ObserveOS/genesis.json": "6ad690cec661b19387193ee09f4b1d97eadbc4f8d1d304548aa79cba483ad6d2",
+    "ObserveOS/ledger.jsonl": "9c46fd0322e3ced54841a800b6c6c9e43ceb518a886852cf02f96513f509bca4",
+    "ObserveOS/snapshot.json": "425040be2d82319acb042402c326b9a0ba2175d69bd28d837de79933a5fb6501",
+    "PlanOS/genesis.json": "8fb0bb220b06caf26e81fc294142749b96d42b91c75597bac89031b7ad84d8ae",
+    "PlanOS/ledger.jsonl": "99bc028fefacf9925b8f095a59b3057d5358e54955f0b8c6e99e465acc0bc081",
+    "PlanOS/snapshot.json": "2a88e0dc24d14dd42a4fcebe18001b321dbdd09005026b277db5a34b666374aa",
+    "VerifyOS/genesis.json": "7f67d61c9ff669e1e8eac3c7485a5c1d50f11ccdb2337c493318750ba75f95f6",
+    "VerifyOS/ledger.jsonl": "a32df5a84bc1f57ea84cfb3bdd0394f15d4c64458b077d7525ea47277a12110a",
+    "VerifyOS/snapshot.json": "448093310b542561af4fdf56ff68a27bc36a3138b766592b33c007f3dd0c4eb2",
+    "native-cycle/receipt.json": "f096878f1dc38e488d844b84fb98f8fabe651e8b74ab560236041e5def8364f8"
+  },
+  "run_id": "47958141161",
+  "self_organization_connected": false,
+  "shared_objects": 99,
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R17_NATIVE_CYCLE_PASS",
+  "tested_head": "9edb9e481dd1e9accd5896c34024b7d1af9e4cb6",
+  "typed_edges": 7
+}
