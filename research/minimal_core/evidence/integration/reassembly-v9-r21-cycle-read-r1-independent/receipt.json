@@ -1,0 +1,148 @@
+{
+  "R52_boot_connected": false,
+  "actual_legacy_R41_scalar_connected": true,
+  "cross_thread_refused": true,
+  "cycle_reads": 517,
+  "execution_permission": false,
+  "external_host_fixture": true,
+  "files": {
+    "r21-independent-normal.json": "471058918285e4c34f46691eeda6baf8f4b09acd30d7c8792e97a2bb1c913a88",
+    "r21-independent-normal.log": "a1978cc77f271331389c3d580bcccaecf1f01ba406814efdbd38527387e82228",
+    "r21-independent-optimized.json": "471058918285e4c34f46691eeda6baf8f4b09acd30d7c8792e97a2bb1c913a88",
+    "r21-independent-optimized.log": "a1978cc77f271331389c3d580bcccaecf1f01ba406814efdbd38527387e82228",
+    "r21-normal.json": "1cfd4153505b508694ad5c52f352c3df6a2586eda4b5a2693367d44daa9015c7",
+    "r21-normal.log": "863a1353c26f8a0e05fb660d2342c425c4bcaf715a726513ba571acf351da74c",
+    "r21-optimized.json": "1cfd4153505b508694ad5c52f352c3df6a2586eda4b5a2693367d44daa9015c7",
+    "r21-optimized.log": "863a1353c26f8a0e05fb660d2342c425c4bcaf715a726513ba571acf351da74c"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "global_revocation_certified": false,
+  "independent_mac_checks": 517,
+  "legacy_reads": 50,
+  "legacy_roots": 25,
+  "objects": 897,
+  "production_authority": false,
+  "refusals": [
+    "legacy_ticket_to_cycle",
+    "cycle_ticket_to_legacy",
+    "wrapped_legacy_ticket",
+    "changed_point",
+    "changed_address",
+    "changed_content",
+    "changed_mac",
+    "changed_domain",
+    "changed_execution_permission",
+    "old_epoch_after_reactivation"
+  ],
+  "revocations": [
+    {
+      "held": 61,
+      "reads": 167,
+      "seed": "source-conflicted"
+    },
+    {
+      "held": 122,
+      "reads": 106,
+      "seed": "source-divergent"
+    },
+    {
+      "held": 183,
+      "reads": 45,
+      "seed": "source-inconclusive"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "source-matched"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-conflicted-hold"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-conflicted-reobserve"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-divergent-hold"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-divergent-repair"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-inconclusive-hold"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-inconclusive-reobserve"
+    },
+    {
+      "held": 228,
+      "reads": 0,
+      "seed": "next-matched-hold"
+    }
+  ],
+  "root_decisions": 4104,
+  "roots": 228,
+  "run_id": "47976970086",
+  "sandbox_head": "44f8601ba35759a88e5dc97d0f8392dfc3c32874",
+  "sandbox_result_exact": true,
+  "sandbox_saved_head": "32824f3af09fca6d6244423fe4394bce7556f500",
+  "source_retirement": false,
+  "stages": [
+    {
+      "context": "divergent",
+      "inactive": 167,
+      "reads": 61,
+      "stage": 0
+    },
+    {
+      "context": "inconclusive",
+      "inactive": 167,
+      "reads": 61,
+      "stage": 1
+    },
+    {
+      "context": "conflicted",
+      "inactive": 167,
+      "reads": 61,
+      "stage": 2
+    },
+    {
+      "context": "matched",
+      "inactive": 183,
+      "reads": 45,
+      "stage": 3
+    },
+    {
+      "context": "empty",
+      "inactive": 228,
+      "reads": 0,
+      "stage": 4
+    },
+    {
+      "context": "divergent",
+      "inactive": 167,
+      "reads": 61,
+      "stage": 5
+    },
+    {
+      "context": "all",
+      "inactive": 0,
+      "reads": 228,
+      "stage": 6
+    }
+  ],
+  "status": "SCOPED_REASSEMBLY_V9_R21_R1_INDEPENDENT_PASS",
+  "tested_head": "942fe46bb862dee6e407ff255b373194e5870c22"
+}
