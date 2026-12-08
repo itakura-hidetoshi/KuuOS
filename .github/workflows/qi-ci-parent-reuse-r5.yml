@@ -1,0 +1,33 @@
+name: Qi R5 cross-run archived parent audit
+on:
+  push:
+    branches:
+      - validation/qi-ci-parent-reuse-r5-20261208
+permissions:
+  contents: read
+jobs:
+  parent-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # GitHub requires collaborator-level access for draft release assets.
+    # The implementation only issues GET requests, and never changes releases.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify syntax and restore three original archives across runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/qi_ci_parent_reuse_r5.py research/qi-ci/r5/r1_original.py
+          python3 -O scripts/qi_ci_parent_reuse_r5.py --out "$RUNNER_TEMP/qi-r5"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qi-r5-parent-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-r5
+          if-no-files-found: warn
+          retention-days: 14
