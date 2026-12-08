@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/probe_endpoint_recovery_v9_r21_r19.py", line 245, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]))
+                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/probe_endpoint_recovery_v9_r21_r19.py", line 49, in run
+    need(h(source['mission/contract.json'])==r19.CONTRACT_PIN and h(source['mission/state.json'])==r19.MISSION_PIN,'r19_source_pins')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent_r2.py", line 13, in need
+    if not ok:raise ValueError(k)
+              ^^^^^^^^^^^^^^^^^^^
+ValueError: r19_source_pins
