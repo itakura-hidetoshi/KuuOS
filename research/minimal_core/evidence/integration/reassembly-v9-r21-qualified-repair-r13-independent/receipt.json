@@ -1,0 +1,3781 @@
+{
+  "R13_sandbox_run_id": "48059428195",
+  "R13_sandbox_saved_head": "a17f8fadc73661601b0fe767069bbb83f3b43b13",
+  "R9_oracle_exact": true,
+  "actual_R9_worker_deaths": 4,
+  "additional_refusals": [
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f:wrong_creation_pin",
+      "r13_creation_lineage"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:missing_ancestor",
+      "bridge_manifest_object"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:corrupt_ancestor",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:missing_parent",
+      "bridge_manifest_object"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:corrupt_parent",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:wrong_parent_root",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b:wrong_creation_pin",
+      "r13_creation_lineage"
+    ]
+  ],
+  "audits": [
+    {
+      "ancestor_product": "12e161f80ed9c103ccdd7a6295d88da13e9e637a730a8a30b21cfa9add361d56",
+      "manifest": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "mode": "sequential",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "458f39805723034fac108053bd8021a633fdd56b530d341ad93e87f1ceb4e350",
+      "product_pin": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "12e161f80ed9c103ccdd7a6295d88da13e9e637a730a8a30b21cfa9add361d56",
+      "manifest": "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "mode": "sequential",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "458f39805723034fac108053bd8021a633fdd56b530d341ad93e87f1ceb4e350",
+      "product_pin": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "2f94926978db98f92adf464aba502c8269282289c0c52156ea0e929994b06398",
+      "manifest": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "mode": "batch",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "716262ad33d491bfb8e8a901779c9f68f99769db77698b126c784faf4c18fc6b",
+      "product_pin": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "2f94926978db98f92adf464aba502c8269282289c0c52156ea0e929994b06398",
+      "manifest": "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "mode": "batch",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "716262ad33d491bfb8e8a901779c9f68f99769db77698b126c784faf4c18fc6b",
+      "product_pin": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "eec0a8126b764af525515f05e4c6ca9e44fe46e795acfbf33030129ed03b3512",
+      "manifest": "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+      "mode": "seed",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "5e1a1bc4d02c346a127457de63cc207a8e3dacba0036e1689b8c2a19d898e67e",
+      "product_pin": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "eec0a8126b764af525515f05e4c6ca9e44fe46e795acfbf33030129ed03b3512",
+      "manifest": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "mode": "seed",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "5e1a1bc4d02c346a127457de63cc207a8e3dacba0036e1689b8c2a19d898e67e",
+      "product_pin": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "bebb6be7a98d01dde31863c9af53575e772868800321ff5635774a5e059b4657",
+      "manifest": "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+      "mode": "direct",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "0cb96cfda4b5d9fa826e047976cc83914e30477bbf70811c4dd1d921cee060b8",
+      "product_pin": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    },
+    {
+      "ancestor_product": "bebb6be7a98d01dde31863c9af53575e772868800321ff5635774a5e059b4657",
+      "manifest": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "mode": "direct",
+      "native": {
+        "compiler_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "genesis_sha256": "f5975ffb6f992a7019b409c87dade49d3960e5568372b82f1e839d2d1b81bfc3",
+        "ledger_sha256": "a590acd6fdb2794b9f0971fcf5fa758be8ee420c5456e511e81e98c9ab7e1c75",
+        "native_plan_commits": 7,
+        "new_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302",
+        "old_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "snapshot_sha256": "cba804f20aa46315e91556f5ae91087e4d6d500b9c14c958db21ca3100bac359",
+        "validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      },
+      "parent_product": "0cb96cfda4b5d9fa826e047976cc83914e30477bbf70811c4dd1d921cee060b8",
+      "product_pin": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+      "roots": {
+        "compiler": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "reobservation": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "validation": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8"
+      }
+    }
+  ],
+  "canonical_compiler_receipt_issued": false,
+  "canonical_compiler_repaired": false,
+  "cold_record_copies": 4,
+  "execution_permission": false,
+  "external_supervisor_loss_recovered": false,
+  "failed_validation_refusals": 4,
+  "files": {
+    "r21-r13-independent-normal.log": "d244949515586a970fcc632f6a96ea23afc18e8c706d73f95c28ced22a363f44",
+    "r21-r13-independent-normal.seconds": "a737da4882749cf1706e40662641df964aeb7fb3311242782663c76ad8fb3593",
+    "r21-r13-independent-normal/live/batch-recovered/b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91.json": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+    "r21-r13-independent-normal/live/batch/b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91.json": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+    "r21-r13-independent-normal/live/direct-recovered/75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283.json": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+    "r21-r13-independent-normal/live/direct/75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283.json": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+    "r21-r13-independent-normal/live/result.json": "79fc2c0cf7464d9a0e6bc8e68449ddccd9194774a7d17212c92f71859bf9e560",
+    "r21-r13-independent-normal/live/seed-recovered/10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b.json": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+    "r21-r13-independent-normal/live/seed/10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b.json": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+    "r21-r13-independent-normal/live/sequential-recovered/1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d.json": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+    "r21-r13-independent-normal/live/sequential/1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d.json": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+    "r21-r13-independent-normal/result.json": "ca56139552512515378bd77fb81c73e88ed00c03de36c37df993a8cf7ac08656",
+    "r21-r13-independent-optimized.log": "d244949515586a970fcc632f6a96ea23afc18e8c706d73f95c28ced22a363f44",
+    "r21-r13-independent-optimized.seconds": "85a0e6eb5530a682fa88345a5e7a144248f49e5b71b3eb587a9db5cd2957495a",
+    "r21-r13-independent-optimized/live/batch-recovered/b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91.json": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+    "r21-r13-independent-optimized/live/batch/b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91.json": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+    "r21-r13-independent-optimized/live/direct-recovered/75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283.json": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+    "r21-r13-independent-optimized/live/direct/75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283.json": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+    "r21-r13-independent-optimized/live/result.json": "79fc2c0cf7464d9a0e6bc8e68449ddccd9194774a7d17212c92f71859bf9e560",
+    "r21-r13-independent-optimized/live/seed-recovered/10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b.json": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+    "r21-r13-independent-optimized/live/seed/10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b.json": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+    "r21-r13-independent-optimized/live/sequential-recovered/1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d.json": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+    "r21-r13-independent-optimized/live/sequential/1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d.json": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+    "r21-r13-independent-optimized/result.json": "ca56139552512515378bd77fb81c73e88ed00c03de36c37df993a8cf7ac08656"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "independent_binding_audits": 8,
+  "independent_decoded_objects": 152,
+  "independent_decoded_roots": 24,
+  "independent_plan_commits": 56,
+  "independent_plan_store_replays": 8,
+  "independent_runner_certified": true,
+  "lifecycle_decisions": 32,
+  "lifecycle_refusals": 20,
+  "native_new_mission_cycle_completed": false,
+  "new_act_receipt_issued": false,
+  "new_verify_verdict_issued": false,
+  "original_refusals": [
+    [
+      "sequential:unmodified",
+      "HOLD:unmodified_compiler_retry"
+    ],
+    [
+      "sequential:unknown",
+      "HOLD:unvalidated_compiler_identity"
+    ],
+    [
+      "sequential:wrong_rule",
+      "r13_learned_gate"
+    ],
+    [
+      "sequential:failed_validation",
+      "r13_separate_source_validation"
+    ],
+    [
+      "sequential:wrong_compiler",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:missing",
+      "bridge_manifest_object"
+    ],
+    [
+      "sequential:corrupt",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "sequential:swapped",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:parent",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:ancestor",
+      "r13_entry_binding"
+    ],
+    [
+      "sequential:frozen:sequential:shrink:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:frozen:sequential:shrink:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:frozen:sequential:dual:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:frozen:sequential:dual:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:frozen:sequential:committed:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:frozen:sequential:committed:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "live_policy_frozen"
+    ],
+    [
+      "sequential:dead:27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "inactive_generation"
+    ],
+    [
+      "sequential:dead:df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "inactive_generation"
+    ],
+    [
+      "batch:unmodified",
+      "HOLD:unmodified_compiler_retry"
+    ],
+    [
+      "batch:unknown",
+      "HOLD:unvalidated_compiler_identity"
+    ],
+    [
+      "batch:wrong_rule",
+      "r13_learned_gate"
+    ],
+    [
+      "batch:failed_validation",
+      "r13_separate_source_validation"
+    ],
+    [
+      "batch:wrong_compiler",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:missing",
+      "bridge_manifest_object"
+    ],
+    [
+      "batch:corrupt",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "batch:swapped",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:parent",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:ancestor",
+      "r13_entry_binding"
+    ],
+    [
+      "batch:frozen:batch:shrink:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:frozen:batch:shrink:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:frozen:batch:dual:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:frozen:batch:dual:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:frozen:batch:committed:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:frozen:batch:committed:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "live_policy_frozen"
+    ],
+    [
+      "batch:dead:76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "inactive_generation"
+    ],
+    [
+      "batch:dead:f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "inactive_generation"
+    ],
+    [
+      "seed:unmodified",
+      "HOLD:unmodified_compiler_retry"
+    ],
+    [
+      "seed:unknown",
+      "HOLD:unvalidated_compiler_identity"
+    ],
+    [
+      "seed:wrong_rule",
+      "r13_learned_gate"
+    ],
+    [
+      "seed:failed_validation",
+      "r13_separate_source_validation"
+    ],
+    [
+      "seed:wrong_compiler",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:missing",
+      "bridge_manifest_object"
+    ],
+    [
+      "seed:corrupt",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "seed:swapped",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:parent",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:ancestor",
+      "r13_entry_binding"
+    ],
+    [
+      "seed:frozen:seed:shrink:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "live_policy_frozen"
+    ],
+    [
+      "seed:frozen:seed:shrink:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+      "live_policy_frozen"
+    ],
+    [
+      "seed:dead:d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "inactive_generation"
+    ],
+    [
+      "seed:dead:1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+      "inactive_generation"
+    ],
+    [
+      "direct:unmodified",
+      "HOLD:unmodified_compiler_retry"
+    ],
+    [
+      "direct:unknown",
+      "HOLD:unvalidated_compiler_identity"
+    ],
+    [
+      "direct:wrong_rule",
+      "r13_learned_gate"
+    ],
+    [
+      "direct:failed_validation",
+      "r13_separate_source_validation"
+    ],
+    [
+      "direct:wrong_compiler",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:missing",
+      "bridge_manifest_object"
+    ],
+    [
+      "direct:corrupt",
+      "bridge_manifest_bytes"
+    ],
+    [
+      "direct:swapped",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:parent",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:ancestor",
+      "r13_entry_binding"
+    ],
+    [
+      "direct:frozen:direct:shrink:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "live_policy_frozen"
+    ],
+    [
+      "direct:frozen:direct:shrink:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+      "live_policy_frozen"
+    ],
+    [
+      "direct:dead:7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "inactive_generation"
+    ],
+    [
+      "direct:dead:76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+      "inactive_generation"
+    ]
+  ],
+  "production_authority": false,
+  "qualified_reads": 12,
+  "rows": [
+    {
+      "ancestor_product": "12e161f80ed9c103ccdd7a6295d88da13e9e637a730a8a30b21cfa9add361d56",
+      "archive_bytes": 30678,
+      "cold_copy_exact": true,
+      "mode": "sequential",
+      "observation": {
+        "actual_reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "compiler_result_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "historical_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "local_validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8",
+        "native_plan_commits": 7,
+        "new_plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "new_plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "successor_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302"
+      },
+      "parent_product": "458f39805723034fac108053bd8021a633fdd56b530d341ad93e87f1ceb4e350",
+      "product_pin": "1306eeb71daf70cda52b194b738e56c6a4ebf2fec8a82062bd997d4ef64e667d",
+      "record_bytes": 35734,
+      "source_bytes": 85012,
+      "stages": [
+        {
+          "decisions": [
+            [
+              "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+              "OBSERVED_R13_COMPATIBILITY"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/sequential/initial",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/sequential/initial/cycle-0000",
+                "diagnosis_digest": "27a318c24c1c999628347f3c8d932ab16d3f70bf5da134a9ed79ddf526587dbb",
+                "external_approval_required": false,
+                "final_revision": 0,
+                "final_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "8c61f456af6238288c87f63d5f26ec284e7688c2d20fbc3ccb545c705c726e77",
+                "provisional_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "receipt_digest": "38ccdb9daeef982b1594497226e17f511d203297fd6541c1d6575aff2a668402",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "38ccdb9daeef982b1594497226e17f511d203297fd6541c1d6575aff2a668402"
+              ],
+              "external_approval_required": false,
+              "final_revision": 0,
+              "final_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+              "max_cycles": 16,
+              "receipt_digest": "0d614b4fccf47f280e4fbf9731b8e6bd9e1bcc95540cb7160611d2eca53ad8e9",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/sequential/initial",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "initial"
+        },
+        {
+          "decisions": [
+            [
+              "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+              "HOLD:inactive_context"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/sequential/shrunk",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "a1a1db00eec3da2a547b7672b3fb50fdca359f1cbe2ef394fc81517eb79d31fd"
+                ],
+                "cycle_id": "r21-r13/sequential/shrunk/cycle-0000",
+                "diagnosis_digest": "b75d0e289fc414d5c9490281d759b645915ca8e1c1185d82df876f29af9dd3b1",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "508777611eae510760f217489ba901b9f7810d4ef2b1f0871e13f53f33389611",
+                "provisional_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "receipt_digest": "fbfcc3e7e217917c47326d2bf0ce4cdc2441f7399408260efeb93a6d2d7c236b",
+                "reobservation_digest": "c643dc644fd4680965f000b8d5c94311ad4f97bc75180d91ed39cc638acdf59f",
+                "rollback_performed": false,
+                "selected_candidate_digest": "a1a1db00eec3da2a547b7672b3fb50fdca359f1cbe2ef394fc81517eb79d31fd",
+                "shadow_assessment_digests": [
+                  "964a0b370baaedb60f848c246cffb458950b7dc36fe57cacfa7f55b0e648eeb7"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/sequential/shrunk/cycle-0001",
+                "diagnosis_digest": "5496b9e694f95867341bddd9148656f006d5108e63168708e203e89e37ffcec6",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "f2c3be312fc328dcb769251c7427d17ad3420b42725bd89327458b6862e2d120",
+                "provisional_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "receipt_digest": "4d94b9e3581b59fb5e46fd4dd26df5a7ffaaa3af14cbd58825f334d6b6a57a77",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "fbfcc3e7e217917c47326d2bf0ce4cdc2441f7399408260efeb93a6d2d7c236b",
+                "4d94b9e3581b59fb5e46fd4dd26df5a7ffaaa3af14cbd58825f334d6b6a57a77"
+              ],
+              "external_approval_required": false,
+              "final_revision": 1,
+              "final_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+              "max_cycles": 16,
+              "receipt_digest": "bf900d995e938b374487c7006ec353ead4969bc97aca8f7a020b326b8ae0e491",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/sequential/shrunk",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "shrunk"
+        },
+        {
+          "decisions": [
+            [
+              "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/sequential/revoked",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  0.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "ba980080450e8fc2d4cc6b91f1f01602d1abdeb4ddf72829f9d631c6a4ddcd0a"
+                ],
+                "cycle_id": "r21-r13/sequential/revoked/cycle-0000",
+                "diagnosis_digest": "874fb35387a2b9f5c5db364a0b7f0a18c1e27e478fd9be3766bb9a025acd2f74",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "5479f6f65b26fe8b8619555b4b86cd908c402e5d89517653a00c1b4608b347a8",
+                "provisional_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "receipt_digest": "5fb383cdfc93ee6906cb08297d6f0e43e334ad4d6637e8aca6a2a6f12089fb19",
+                "reobservation_digest": "bbc13cff013013d6040f59755f4a5635813a30df45d4c5b9b2250db2ee829ee9",
+                "rollback_performed": false,
+                "selected_candidate_digest": "ba980080450e8fc2d4cc6b91f1f01602d1abdeb4ddf72829f9d631c6a4ddcd0a",
+                "shadow_assessment_digests": [
+                  "1fa4be7b583e881e622389c27567dccb36377481183ec6bbbaf0f96fd79cb964"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/sequential/revoked/cycle-0001",
+                "diagnosis_digest": "04d922d83cc17883472672842c50cdda1f102496ac53e5646d03729bee154cfd",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "e0308239510f390d017f9a2f383065e17d99dda9d7e4891df00254588b3f8b5f",
+                "provisional_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "receipt_digest": "22f2ec26d44c6c253046547ae3a1caac9d7e7286fd5a1cf584b11a86b805d16c",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  0.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "5fb383cdfc93ee6906cb08297d6f0e43e334ad4d6637e8aca6a2a6f12089fb19",
+                "22f2ec26d44c6c253046547ae3a1caac9d7e7286fd5a1cf584b11a86b805d16c"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+              "host_state_write_performed": false,
+              "initial_revision": 1,
+              "initial_state_digest": "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6",
+              "max_cycles": 16,
+              "receipt_digest": "c4f90116820302ddec34c2bf0c9ab67c0295d65f7f1d0d9531d6276f0138e49e",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/sequential/revoked",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "revoked"
+        },
+        {
+          "decisions": [
+            [
+              "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/sequential/recovered",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  0.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  1.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/sequential/recovered/cycle-0000",
+                "diagnosis_digest": "7b22f649394f6f2704723b182de9c39dc83f909297ab89e41b8c0d33274fd0a3",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "466c7e227270114496e77947be47f8f2391845a25af5a3ddf883e60fb73a5567",
+                "provisional_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "receipt_digest": "420dfc36aa78f1d8d403c64fa6ed22a41123219836bb4f1ffc638dc232d53718",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  0.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+                  0.0
+                ],
+                [
+                  "binding/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "168b0c668b81f458463956c7fd9bedee335b751d724703472698c16008e3a771",
+                "338995e3255d785c3054d23384f079de406fee163b893bb94d251103da1cf5a6"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "420dfc36aa78f1d8d403c64fa6ed22a41123219836bb4f1ffc638dc232d53718"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+              "host_state_write_performed": false,
+              "initial_revision": 2,
+              "initial_state_digest": "cbc5aae4bd2b9ec84f35af2b26ecbbe468c4472372a2f7c887765aa808c89464",
+              "max_cycles": 16,
+              "receipt_digest": "0e823d7c95f11163681cbaf2d83de9b2bf4b109f8636beb1487968583b605d39",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/sequential/recovered",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "recovered"
+        }
+      ]
+    },
+    {
+      "ancestor_product": "2f94926978db98f92adf464aba502c8269282289c0c52156ea0e929994b06398",
+      "archive_bytes": 30678,
+      "cold_copy_exact": true,
+      "mode": "batch",
+      "observation": {
+        "actual_reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "compiler_result_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "historical_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "local_validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8",
+        "native_plan_commits": 7,
+        "new_plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "new_plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "successor_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302"
+      },
+      "parent_product": "716262ad33d491bfb8e8a901779c9f68f99769db77698b126c784faf4c18fc6b",
+      "product_pin": "b518268fbde841c1953466f462ecfc5451aa2d0d62ff78e48ddd66b8a79edd91",
+      "record_bytes": 35734,
+      "source_bytes": 85012,
+      "stages": [
+        {
+          "decisions": [
+            [
+              "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+              "OBSERVED_R13_COMPATIBILITY"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/batch/initial",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/batch/initial/cycle-0000",
+                "diagnosis_digest": "baf4915b9ca571652171fcfee8f7e024708e9f6f17a5636d0ad4815ea8489923",
+                "external_approval_required": false,
+                "final_revision": 0,
+                "final_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "a819021bdcd7ce543636e540fcac3f252ff341217fbdee25a14e2691dbf5ceae",
+                "provisional_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "receipt_digest": "3187d4097b6171c9080f8e43ed0d7a5c569f8c433bd228f33bf2311fe637aca0",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "3187d4097b6171c9080f8e43ed0d7a5c569f8c433bd228f33bf2311fe637aca0"
+              ],
+              "external_approval_required": false,
+              "final_revision": 0,
+              "final_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+              "max_cycles": 16,
+              "receipt_digest": "e17ecfc5b5d712defb868d752ad03e68946d540c98c1f3a0b022f5a0061386dd",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/batch/initial",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "initial"
+        },
+        {
+          "decisions": [
+            [
+              "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+              "HOLD:inactive_context"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/batch/shrunk",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "917b10c49285941d4d0612fb4cd24daf097489b77e079fe62055eff4a8993668"
+                ],
+                "cycle_id": "r21-r13/batch/shrunk/cycle-0000",
+                "diagnosis_digest": "31b5f52608a7c30bebc8c103c186cac0ae1b9d309b4a3612057f39fb9dc326dd",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "69694606159cfb0178379de72c1499149f9ec1c7f58d02804c33e57b08371c39",
+                "provisional_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "receipt_digest": "c880e6eedb2c93431255b762f454bd7a77e1009275b3749dceebd2428ae73e69",
+                "reobservation_digest": "c2b0561dac28c90212f9361a070d773d97175b23dbc5112abbb1a851a5cc6066",
+                "rollback_performed": false,
+                "selected_candidate_digest": "917b10c49285941d4d0612fb4cd24daf097489b77e079fe62055eff4a8993668",
+                "shadow_assessment_digests": [
+                  "f28dd1b51212999d58d01738c6b6bc5242e7c9aa4bd772d2ce5cb97a0a786df3"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/batch/shrunk/cycle-0001",
+                "diagnosis_digest": "07ec3683fc572096fda0d741672addfc0e1bf055e2ad274ff9a0915cd307c509",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "cf4d5e36181d693b1b96ad67c7746fdf4c5a37ed446f38868853a4b6c293d7aa",
+                "provisional_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "receipt_digest": "11aebd8436546153763b1c3ac99910240c0b221fae687dfb03ce6a80bbad269f",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "c880e6eedb2c93431255b762f454bd7a77e1009275b3749dceebd2428ae73e69",
+                "11aebd8436546153763b1c3ac99910240c0b221fae687dfb03ce6a80bbad269f"
+              ],
+              "external_approval_required": false,
+              "final_revision": 1,
+              "final_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+              "max_cycles": 16,
+              "receipt_digest": "c6500d001275bde71c5eef0fd1a2547e5f048650140e4527d8caa89a4675b452",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/batch/shrunk",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "shrunk"
+        },
+        {
+          "decisions": [
+            [
+              "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/batch/revoked",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  0.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "96e8d7f049f950bef11b3c529d76bd5a9de2e72a48d753d1f4117fd1e4d35d14"
+                ],
+                "cycle_id": "r21-r13/batch/revoked/cycle-0000",
+                "diagnosis_digest": "b1083734672e59c7ba9d74f9f4131db5a017de8002bbc35827934d6fff40f022",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "7c841a1464500b5e517d4e8def2100ced0916d0999a0dba351087ac6c370a53c",
+                "provisional_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "receipt_digest": "7b5e9600366be78bc7178b1b92d6c5927feac1b01c9b29172646aac68e9443ec",
+                "reobservation_digest": "0b0097f0403c716ba39a764af649334674f9f1e734b174fc00e7cad0ac8f3829",
+                "rollback_performed": false,
+                "selected_candidate_digest": "96e8d7f049f950bef11b3c529d76bd5a9de2e72a48d753d1f4117fd1e4d35d14",
+                "shadow_assessment_digests": [
+                  "2c93910d8600a0953271686191b4450eca3e2762cc4504eb9d0687b03b317437"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/batch/revoked/cycle-0001",
+                "diagnosis_digest": "84664a7ca4c7d2910b9b7b956af2993c1d5f02a111f414f1168ef782c53c7d8c",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "3adbe88699b1d5229a74829094dc0570a2cbf359c904c5e0706833fb58691c41",
+                "provisional_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "receipt_digest": "1a07f12cc5061b930c6971b6b79ec5bcac1bf03dfcea7336f6c31b27290c9933",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  0.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "7b5e9600366be78bc7178b1b92d6c5927feac1b01c9b29172646aac68e9443ec",
+                "1a07f12cc5061b930c6971b6b79ec5bcac1bf03dfcea7336f6c31b27290c9933"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+              "host_state_write_performed": false,
+              "initial_revision": 1,
+              "initial_state_digest": "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7",
+              "max_cycles": 16,
+              "receipt_digest": "8ad8e8c10ed54ee1da4d3fea71bc098452a5b08fd5863ea7ba4f99b624dc283f",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/batch/revoked",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "revoked"
+        },
+        {
+          "decisions": [
+            [
+              "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/batch/recovered",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  0.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  1.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/batch/recovered/cycle-0000",
+                "diagnosis_digest": "a9133459ad6584a3668a0186ec7c3496b19121ef798eefaaa940fb93b6268ae8",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "78926d3b88fcd0d3dca451806ee016ac87bc71c584ecb79d9e35b6799772d9d1",
+                "provisional_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "receipt_digest": "19c609aa4182a75158b6c34ace148149fec59494ee03815f644a6aff323f1dd2",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  0.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+                  0.0
+                ],
+                [
+                  "binding/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "a494a51c002192d8fabf4c6077867888e2c02d6463ea7978802c02c186cef6df",
+                "1ee9f742ca33f96b22acbdf3b1fd680c1f36b216dd39dfa791900460c9951cb7"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "19c609aa4182a75158b6c34ace148149fec59494ee03815f644a6aff323f1dd2"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+              "host_state_write_performed": false,
+              "initial_revision": 2,
+              "initial_state_digest": "abbd4b142d48cd9530a7162010607a25196b2e94f77424f155d28f60ea28dc52",
+              "max_cycles": 16,
+              "receipt_digest": "2353512992a9d12b80d9e847c878e4aa8e5eea7835764b617c62079ae7a683ce",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/batch/recovered",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "recovered"
+        }
+      ]
+    },
+    {
+      "ancestor_product": "eec0a8126b764af525515f05e4c6ca9e44fe46e795acfbf33030129ed03b3512",
+      "archive_bytes": 30678,
+      "cold_copy_exact": true,
+      "mode": "seed",
+      "observation": {
+        "actual_reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "compiler_result_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "historical_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "local_validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8",
+        "native_plan_commits": 7,
+        "new_plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "new_plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "successor_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302"
+      },
+      "parent_product": "5e1a1bc4d02c346a127457de63cc207a8e3dacba0036e1689b8c2a19d898e67e",
+      "product_pin": "10ea0909bb12a148ac9a182e81ee232a71a6c295ebc82c9a23923cbc321a429b",
+      "record_bytes": 35734,
+      "source_bytes": 85012,
+      "stages": [
+        {
+          "decisions": [
+            [
+              "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+              "OBSERVED_R13_COMPATIBILITY"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/seed/initial",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/seed/initial/cycle-0000",
+                "diagnosis_digest": "abc5e8d9e99348d9b9731c38ae53ae4b41d9da6dae90241b41178b5ac1b4a437",
+                "external_approval_required": false,
+                "final_revision": 0,
+                "final_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "d3b2c832aa198b5ec5e6b393dacae5e5853d8158b09828b2bf0d118a7e9deb8e",
+                "provisional_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "receipt_digest": "abb205ae866c05d89370c665a14e9d3ade44ea561965c7610460ef984b50e310",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "abb205ae866c05d89370c665a14e9d3ade44ea561965c7610460ef984b50e310"
+              ],
+              "external_approval_required": false,
+              "final_revision": 0,
+              "final_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+              "max_cycles": 16,
+              "receipt_digest": "4a2037c1ac7042fa8ceb7edbbc290184d0cdb5d790bdb7375d3b7f516cdd7423",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/seed/initial",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "initial"
+        },
+        {
+          "decisions": [
+            [
+              "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+              "HOLD:inactive_context"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/seed/shrunk",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "a62f054eeaff418a1a401fc050bef61be6c8fb0e31267791e257a6675ab9537a"
+                ],
+                "cycle_id": "r21-r13/seed/shrunk/cycle-0000",
+                "diagnosis_digest": "d9ac67d83a0e548921d86e96b10a3d36722788947d0edde2f476726a044a0eb4",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "97c2cbca181e9bb914ee599e91412b43505ca30d7c604831c401b5e58318e59f",
+                "provisional_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "receipt_digest": "db687028ebffa5751a362b621492b891adcb2d9da88a6c3f6d3800f73cde6597",
+                "reobservation_digest": "fa1feab2670d0c7f63ab3b36b18e4401a3b91ce4f25e6a1988c8050abbc4d1ca",
+                "rollback_performed": false,
+                "selected_candidate_digest": "a62f054eeaff418a1a401fc050bef61be6c8fb0e31267791e257a6675ab9537a",
+                "shadow_assessment_digests": [
+                  "e2337d146171fab9dda5a4e7bbe1370c618e7d945224da6435058a7bf5016eb7"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/seed/shrunk/cycle-0001",
+                "diagnosis_digest": "03b52a506c720e5902e766212560f0c483c03143e9f98b1afc4e9b3f3b855785",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "22a49330ec1334aa3b616c225a035f70406c4b85b0828a2472d7876e174ad5ba",
+                "provisional_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "receipt_digest": "e146343fb1f809f6cf4ee0a484650bad3e52b1b17a7ca301e0c4fb79007b0976",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "db687028ebffa5751a362b621492b891adcb2d9da88a6c3f6d3800f73cde6597",
+                "e146343fb1f809f6cf4ee0a484650bad3e52b1b17a7ca301e0c4fb79007b0976"
+              ],
+              "external_approval_required": false,
+              "final_revision": 1,
+              "final_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+              "max_cycles": 16,
+              "receipt_digest": "c32bb2fda2607a49ec38028511124eb89aff659990eeb8723db7ff0c4c9632f4",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/seed/shrunk",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "shrunk"
+        },
+        {
+          "decisions": [
+            [
+              "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/seed/revoked",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "d6650cb4be24b36f5df9b3ad666ab1f2766369b29cea9ff23c1b09da53a8725f"
+                ],
+                "cycle_id": "r21-r13/seed/revoked/cycle-0000",
+                "diagnosis_digest": "bda5fce6cbaeb8b27a93c8b9de5aad5088b7fd8805f74933e28fe6b674aa40ab",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "a2cf9179c13dddc6e31c12ed8f4fc8f1538d6d46e78ae6112eca1eaaae2ae337",
+                "provisional_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "receipt_digest": "131392b918d72249a7167318c02e56d8bd6303eff454e6e87347d59692f63e3d",
+                "reobservation_digest": "b5ea135e781428a98c24b8030f4c80726866cd626e2ade2ffcd0e27bd0c3ce93",
+                "rollback_performed": false,
+                "selected_candidate_digest": "d6650cb4be24b36f5df9b3ad666ab1f2766369b29cea9ff23c1b09da53a8725f",
+                "shadow_assessment_digests": [
+                  "bb055cc85fb26b3fedddffdd9c23f489b4a33e97b308247a190a47013feecd4f"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/seed/revoked/cycle-0001",
+                "diagnosis_digest": "ce7b773b313687bacdb1f60307f534d3618fdbd86b91501a7afa5fa5c94fe61d",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "8f7df8134f9d38c58e7e2a92720f6a33f84d79ada28e7d046a969211977c97c1",
+                "provisional_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "receipt_digest": "2c21a9ba08f29611bb30cac46116d9d85c940e229052923f2542ee52c71e295f",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "131392b918d72249a7167318c02e56d8bd6303eff454e6e87347d59692f63e3d",
+                "2c21a9ba08f29611bb30cac46116d9d85c940e229052923f2542ee52c71e295f"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+              "host_state_write_performed": false,
+              "initial_revision": 1,
+              "initial_state_digest": "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8",
+              "max_cycles": 16,
+              "receipt_digest": "ab5d8896b80cca457e6428c4a5bdd74cc2436762070ca7db7fed6eeb57efa071",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/seed/revoked",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "revoked"
+        },
+        {
+          "decisions": [
+            [
+              "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/seed/recovered",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  1.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/seed/recovered/cycle-0000",
+                "diagnosis_digest": "99875be502e254930617787c577f987856cee0d29a569be9fc7a62d8098ce8a9",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "6cdc7a78c5337431c21189beb5b169d7f93470559820cdd61cc96c8c011d155d",
+                "provisional_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "receipt_digest": "35b158e0a27fe047868994b5552eb6d89d394207e220a8e1478add92ad37dca3",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+                  0.0
+                ],
+                [
+                  "binding/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "bddffab4753bfae39e6d0aa722632602282580b93cd875270c2117090194d7b9",
+                "777d88132438fd2440310052f218f59a1210632f76c27f6dfe7d1decb99bb5c8"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "35b158e0a27fe047868994b5552eb6d89d394207e220a8e1478add92ad37dca3"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+              "host_state_write_performed": false,
+              "initial_revision": 2,
+              "initial_state_digest": "dab3987ca24c1946621cbcd52659608a403065b1ec80fc30ef4e4c248a9d5406",
+              "max_cycles": 16,
+              "receipt_digest": "55d6db2e4c362c3aadef51fcebbf0e26a0880ec5d7047ddf9480eb676b57538c",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/seed/recovered",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "recovered"
+        }
+      ]
+    },
+    {
+      "ancestor_product": "bebb6be7a98d01dde31863c9af53575e772868800321ff5635774a5e059b4657",
+      "archive_bytes": 30678,
+      "cold_copy_exact": true,
+      "mode": "direct",
+      "observation": {
+        "actual_reobservation_pin": "6e4edf1b00dbe490781a7392663d86803a7e3a25aae4f33af3ee2cdfe6aa20c9",
+        "compiler_result_pin": "0bd725325e8ffc2a9ba6b6c9c112a287f418b5eece0402130e47638134d536a0",
+        "historical_wa": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "local_validation_pin": "691bf099a893d6c8725099cae08da55eec3a491e89b9860d3fde62c38a06a0f8",
+        "native_plan_commits": 7,
+        "new_plan_basis": "d333dbfd01f18c1c85e6bb865d5b0ce9075676fab0f1ffab2ffeba0b6a5bee67",
+        "new_plan_digest": "b73a3363114fd77fe0b95dcef7b69b8555b5984a7e00d30de01537c07f50da3c",
+        "replan_basis": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "successor_wa": "92ae01eb17a35c5ac2884bc6b9330c131b00b00b8ed6649b81e408a10e19f302"
+      },
+      "parent_product": "0cb96cfda4b5d9fa826e047976cc83914e30477bbf70811c4dd1d921cee060b8",
+      "product_pin": "75470e4309b4c86f21de1dfbcb47f490734b8d0e2b7a62ca6da43db594656283",
+      "record_bytes": 35734,
+      "source_bytes": 85012,
+      "stages": [
+        {
+          "decisions": [
+            [
+              "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+              "OBSERVED_R13_COMPATIBILITY"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/direct/initial",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/direct/initial/cycle-0000",
+                "diagnosis_digest": "13e02547fcd38d83f418b08e66b747dada2304c7d57cb06b7d21565424aa8e82",
+                "external_approval_required": false,
+                "final_revision": 0,
+                "final_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "15857843645a05a532dc3cb371ec6f949456aaa1328cd9f94c48fb3fb3170b97",
+                "provisional_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "receipt_digest": "832cc372c1f899f4c5d0b021a8086ac3c5b6af5a90963cfa171340cd156a3292",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "832cc372c1f899f4c5d0b021a8086ac3c5b6af5a90963cfa171340cd156a3292"
+              ],
+              "external_approval_required": false,
+              "final_revision": 0,
+              "final_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+              "max_cycles": 16,
+              "receipt_digest": "e69867793a1c62134dc0d65f2ecc6ff12d2deaa56cd43171d9d12909f58f915f",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/direct/initial",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "initial"
+        },
+        {
+          "decisions": [
+            [
+              "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+              "OBSERVED_R13_COMPATIBILITY"
+            ],
+            [
+              "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+              "HOLD:inactive_context"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/direct/shrunk",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "bc43a90d56886bc30cad64ecf4e14dcc633bf1cc1ade6956c0d341d36a26a3f4"
+                ],
+                "cycle_id": "r21-r13/direct/shrunk/cycle-0000",
+                "diagnosis_digest": "21c6588645182c3709e3257309fcb32c1824f6f8616898d19036c0518987d3b8",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "c549d9ef13a28aabbfd631166dc197b8ea90be85ef204c1a9d1a9434d343f5ea",
+                "provisional_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "receipt_digest": "43a14e7cbbac5b1107df67c65157e6b0fc882578da244b3e468677c6988cb464",
+                "reobservation_digest": "36f21a80c7cddc25bfcae406e4203802c99c74945de962d56db2a3d3562a17ba",
+                "rollback_performed": false,
+                "selected_candidate_digest": "bc43a90d56886bc30cad64ecf4e14dcc633bf1cc1ade6956c0d341d36a26a3f4",
+                "shadow_assessment_digests": [
+                  "54b7fcb57fd047cb4cfaa4ebc7cafc24826b5fa297094bad7e4d30cf6c72c65a"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 0,
+                "source_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/direct/shrunk/cycle-0001",
+                "diagnosis_digest": "be115558567978b7819ff51e96c60c0b96983b7d4bc71a8b6dc62ec68509fcfe",
+                "external_approval_required": false,
+                "final_revision": 1,
+                "final_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "e3c0e1103c108b7bb1c5dfc7b963eca0c13388dbb264f696474ae4d36b44659f",
+                "provisional_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "receipt_digest": "b806ee3a3a657ccfcaac181d6fb8947df647895592a2d2cc9c4d6347e9d9edc1",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 0,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "43a14e7cbbac5b1107df67c65157e6b0fc882578da244b3e468677c6988cb464",
+                "b806ee3a3a657ccfcaac181d6fb8947df647895592a2d2cc9c4d6347e9d9edc1"
+              ],
+              "external_approval_required": false,
+              "final_revision": 1,
+              "final_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+              "host_state_write_performed": false,
+              "initial_revision": 0,
+              "initial_state_digest": "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+              "max_cycles": 16,
+              "receipt_digest": "bc8b766a193390c867867418cc61be5394f9bc10d26a673196ff8e0fc69fec1a",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/direct/shrunk",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "shrunk"
+        },
+        {
+          "decisions": [
+            [
+              "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/direct/revoked",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [
+                  "8f929d75c163dcd7fe217335d3fb78349f1ebbd807253c6166024f33a42b080a"
+                ],
+                "cycle_id": "r21-r13/direct/revoked/cycle-0000",
+                "diagnosis_digest": "9c8b9b201cd4ea128cf73ac25d55726ff9835dc2c8c0b57cdf119d1c31fad4f2",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "47e9dbdb8ada8ccff7b2cc1f8c2760780f92f8c60539896303089e158c2a223a",
+                "provisional_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "receipt_digest": "b37751a98672457461e5f39415559829dcf0e3ab57d36c009a045daf14f771aa",
+                "reobservation_digest": "eeb47abbf46a0de280a766b2877b45f8abac821d56189690efa6ba436d1af687",
+                "rollback_performed": false,
+                "selected_candidate_digest": "8f929d75c163dcd7fe217335d3fb78349f1ebbd807253c6166024f33a42b080a",
+                "shadow_assessment_digests": [
+                  "1658ca85a3baa50c341711cfc61619d2060e0df8666df390d0473dee301dc1f6"
+                ],
+                "source_restored_on_failure": false,
+                "source_revision": 1,
+                "source_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+                "status": "SELF_ORGANIZATION_ADOPTED",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              },
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/direct/revoked/cycle-0001",
+                "diagnosis_digest": "7ffe43d1f1d60a7fbb5faa5f366d76d8ddb285bd5069432da45bcbc3057e541e",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "27b512129f35264ab2b49908684b7fb1a66e69cbb0f914fe24fcf0d4f5fb959c",
+                "provisional_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "receipt_digest": "0b4c76aa0f02478fc652b3d5da63673732150cf9003daf4363da35e59e6f744e",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 1,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 2,
+              "cycle_receipt_digests": [
+                "b37751a98672457461e5f39415559829dcf0e3ab57d36c009a045daf14f771aa",
+                "0b4c76aa0f02478fc652b3d5da63673732150cf9003daf4363da35e59e6f744e"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+              "host_state_write_performed": false,
+              "initial_revision": 1,
+              "initial_state_digest": "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9",
+              "max_cycles": 16,
+              "receipt_digest": "534062aad0e02aba0092ea0476d37da37b787f13a11d9d7c15e60a14dc73fee7",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/direct/revoked",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "revoked"
+        },
+        {
+          "decisions": [
+            [
+              "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+              "HOLD:bridge_revoked_dependency"
+            ],
+            [
+              "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+              "HOLD:bridge_revoked_dependency"
+            ]
+          ],
+          "organization": {
+            "context": {
+              "context_id": "r21-r13/direct/recovered",
+              "targets": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "weights": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  1.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  1.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  1.0
+                ],
+                [
+                  "root_count",
+                  1.0
+                ]
+              ]
+            },
+            "cycles": [
+              {
+                "authority_widening_performed": false,
+                "candidate_digests": [],
+                "cycle_id": "r21-r13/direct/recovered/cycle-0000",
+                "diagnosis_digest": "9648d67993e8cec8261e28ce0df2f9ea66a95762803b260085dd42701a87cac7",
+                "external_approval_required": false,
+                "final_revision": 2,
+                "final_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "finite_candidate_generation": true,
+                "host_state_write_performed": false,
+                "initial_observation_digest": "883517919a7796ef74c29114f9d90f1707b398d8ecdf9d3f51cef4ad7486816d",
+                "provisional_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "receipt_digest": "4f41f73e1e5279a2d54bea806c5b3dfd578844df693d3b5a11d8f65a3753b9f4",
+                "reobservation_digest": "",
+                "rollback_performed": false,
+                "selected_candidate_digest": "",
+                "shadow_assessment_digests": [],
+                "source_restored_on_failure": false,
+                "source_revision": 2,
+                "source_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+                "status": "SELF_ORGANIZATION_NO_CHANGE",
+                "version": "kuuos_self_organizing_improvement_loop_v0_78"
+              }
+            ],
+            "final": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "source": {
+              "coordinates": [
+                [
+                  "archive_retained",
+                  1.0
+                ],
+                [
+                  "authority_granted",
+                  0.0
+                ],
+                [
+                  "binding/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+                  0.0
+                ],
+                [
+                  "binding/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+                  0.0
+                ],
+                [
+                  "root_count",
+                  6.0
+                ]
+              ],
+              "lineage": [
+                "08b844414a5e1b37a0d66f1be8885378a16dddf7c7659ce4f89613afb3e531dd",
+                "9dcf761539f9354aef8c84acc205d97bff01f927a49d0134e4869448687070e9"
+              ],
+              "protected_coordinates": [
+                "archive_retained",
+                "authority_granted",
+                "root_count"
+              ],
+              "revision": 2,
+              "version": "kuuos_self_organizing_improvement_loop_v0_78"
+            },
+            "supervisor": {
+              "cycle_count": 1,
+              "cycle_receipt_digests": [
+                "4f41f73e1e5279a2d54bea806c5b3dfd578844df693d3b5a11d8f65a3753b9f4"
+              ],
+              "external_approval_required": false,
+              "final_revision": 2,
+              "final_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+              "host_state_write_performed": false,
+              "initial_revision": 2,
+              "initial_state_digest": "cfabf1f16794cee6d26c3aa91eb53fb5e7667cd5df82b75f6d7984afaf60be36",
+              "max_cycles": 16,
+              "receipt_digest": "b28bdab7a78b12f9a775c333f00b4e2401a357bbefff89031337884db0b1c680",
+              "stop_reason": "STOP_NO_CHANGE",
+              "supervisor_id": "r21-r13/direct/recovered",
+              "unbounded_execution_allowed": false
+            }
+          },
+          "phase": "recovered"
+        }
+      ]
+    }
+  ],
+  "run_id": "48063582101",
+  "sandbox_members": 22,
+  "sandbox_product_bytes_exact": true,
+  "single_use_consumption_certified": false,
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R21_R13_INDEPENDENT_PASS",
+  "tested_head": "bc514c87acbf9fa03283481b07c2010c90797fb0",
+  "unmodified_retry_refusals": 4
+}
