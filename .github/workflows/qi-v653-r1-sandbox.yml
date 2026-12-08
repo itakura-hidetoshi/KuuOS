@@ -1,0 +1,116 @@
+name: Qi v6.53 R1 arbitrary exact-compatible non-strict Hom descent sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v653-r1-arbitrary-nonstrict-hom-20261209
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed v6.52 independent original and historical verification code
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48162208063" > "$RUNNER_TEMP/v653-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48162208063/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/v653-parent-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16217129086" > "$RUNNER_TEMP/v653-parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16217129086/zip" > "$RUNNER_TEMP/v653-parent-independent.zip"
+          test "$(wc -c < "$RUNNER_TEMP/v653-parent-independent.zip")" = 19821904
+          echo "96e33388afbb5b450ecfe64473860ba28472ea9648f399e9d7a391577e597adb  $RUNNER_TEMP/v653-parent-independent.zip" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v652-fixed-helpers"
+          git show 518e29c0ddd6b30d900476ffdc0af14730d8aa3a:scripts/qi_v652_r1_sandbox.py > "$RUNNER_TEMP/qi-v652-fixed-helpers/qi_v652_r1_sandbox.py"
+          git show 4f8aa0920723706b85eefa1d5bab4efba8eb868c:scripts/qi_v652_r1_independent.py > "$RUNNER_TEMP/qi-v652-fixed-helpers/qi_v652_r1_independent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v652-fixed-helpers/qi_v652_r1_sandbox.py")" = 43f99b9725b584ec7bd90ad139275e73a41e1bcc
+          test "$(git hash-object "$RUNNER_TEMP/qi-v652-fixed-helpers/qi_v652_r1_independent.py")" = 844384f30087f85b9cc945bc2d337adb7685fbe2
+          python3 -m py_compile scripts/qi_v653_r1_sandbox.py "$RUNNER_TEMP/qi-v652-fixed-helpers/"*.py
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: b3e883f1024f6d5411b75cada825e1894a39c8bd
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind exact one-file certified parent before cache restoration
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = b3e883f1024f6d5411b75cada825e1894a39c8bd
+          test "$(git rev-parse HEAD^1)" = a6f69c2e4bc0fe80a9c6dcce43cc413ad96bb066
+          test "$(git rev-parse HEAD^2)" = eb4c5eb6cbc5440d132f088f851b0d30137096d7
+          test "$(git diff --no-renames --name-status HEAD^1 HEAD)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60SharedEdgeNonStrictIsomorphismV6_52.lean')"
+          git checkout --detach a6f69c2e4bc0fe80a9c6dcce43cc413ad96bb066
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-a6f69c2e4bc0fe80a9c6dcce43cc413ad96bb066
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=a6f69c2e4bc0fe80a9c6dcce43cc413ad96bb066 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base a6f69c2e4bc0fe80a9c6dcce43cc413ad96bb066 2>&1 | tee "$RUNNER_TEMP/qi-cache.log"
+      - name: Fail closed on missing certified cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Advance checked-out source to exact certified new canonical tree
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          git checkout --detach b3e883f1024f6d5411b75cada825e1894a39c8bd
+          test "$(git rev-parse HEAD^{tree})" = 73a1383c3f3f4ec91af7b026e554f71e449c8661
+          test "$(git hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictIsomorphismV6_52.lean)" = 714c5aa43db9416e2443cb1a791d86eef101be31
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          uvx --version
+          rg --version
+      - name: Reobserve exact parent evidence restore 48 dependencies then evaluate all v6.53 declarations through actual MCP
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_v653_r1_sandbox.py --root canonical --out "$RUNNER_TEMP/qi-v653"
+      - name: Preserve every observation including failure without duplicating the dependency capsule
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v653-r1-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v653
+            ${{ runner.temp }}/qi-cache.log
+            ${{ runner.temp }}/v653-parent-independent.zip
+            ${{ runner.temp }}/v653-parent-run.json
+            ${{ runner.temp }}/v653-parent-jobs.json
+            ${{ runner.temp }}/v653-parent-artifact.json
+          if-no-files-found: warn
+          retention-days: 14
