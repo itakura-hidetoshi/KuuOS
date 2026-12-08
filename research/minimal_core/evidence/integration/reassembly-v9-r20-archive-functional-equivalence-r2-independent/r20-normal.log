@@ -1,0 +1,6 @@
+PASS R20 archive functional stage 0 divergent
+PASS R20 archive functional stage 1 inconclusive
+PASS R20 archive functional stage 2 conflicted
+PASS R20 archive functional stage 3 matched
+PASS R20 archive functional stage 5 divergent
+SCOPED_REASSEMBLY_V9_R20_ARCHIVE_FUNCTIONAL_EQUIVALENCE_PASS

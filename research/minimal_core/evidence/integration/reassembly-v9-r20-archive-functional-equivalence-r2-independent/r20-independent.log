@@ -1,0 +1,5 @@
+PASS R20 independent fixture reference divergent
+PASS R20 independent fixture reference inconclusive
+PASS R20 independent fixture reference conflicted
+PASS R20 independent fixture reference matched
+SCOPED_REASSEMBLY_V9_R20_INDEPENDENT_PASS
