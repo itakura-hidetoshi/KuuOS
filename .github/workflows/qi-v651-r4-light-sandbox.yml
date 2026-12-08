@@ -1,0 +1,133 @@
+name: Qi v6.51 R4 exact unused-simp repair sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v651-r4-localization-20261208
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # Draft-release read access requires collaborator-level credentials.
+    # Only the archive-read step uses this token; no release modification.
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact R3 failure and verify the three repairs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48064544540" > "$RUNNER_TEMP/qi-r3-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16168699807" > "$RUNNER_TEMP/qi-r3-artifact.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); a=json.load(open(sys.argv[2])); assert r["head_sha"]=="abcf6282b2e0bde436845491f2581e0082704a6c" and r["status"]=="completed" and r["conclusion"]=="failure" and r["run_attempt"]==1 and a["id"]==16168699807 and a["digest"]=="sha256:22ce0c3db97a1b6194ae3bc697e3ef6b7d1fc3f7ab361f5fdbfa73014dfa47ac" and a["size_in_bytes"]==3293949 and a["workflow_run"]["id"]==48064544540 and a["workflow_run"]["head_sha"]==r["head_sha"]' "$RUNNER_TEMP/qi-r3-run.json" "$RUNNER_TEMP/qi-r3-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16168699807/zip" > "$RUNNER_TEMP/qi-v651-r3-original.zip"
+          test "$(wc -c < "$RUNNER_TEMP/qi-v651-r3-original.zip")" = 3293949
+          echo "22ce0c3db97a1b6194ae3bc697e3ef6b7d1fc3f7ab361f5fdbfa73014dfa47ac  $RUNNER_TEMP/qi-v651-r3-original.zip" | sha256sum --check
+          python3 -m py_compile scripts/qi_v651_r4_replay.py scripts/qi_v651_r4_light_sandbox.py
+          python3 scripts/qi_v651_r4_replay.py --stage
+      - name: Retrieve and verify exact R2 failure before dependency recovery
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48061093348" > "$RUNNER_TEMP/qi-r2-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16167418287" > "$RUNNER_TEMP/qi-r2-artifact.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); a=json.load(open(sys.argv[2])); assert r["head_sha"]=="32ca8166ac4d264f90b22aeeb16891dfcf7a67a3" and r["conclusion"]=="failure" and r["status"]=="completed" and r["run_attempt"]==1 and a["id"]==16167418287 and a["digest"]=="sha256:8b65f3cc03d6900054e9fc21225435c9352ea1bf610426e91de495676e0f0b09" and a["size_in_bytes"]==1134508 and a["workflow_run"]["id"]==48061093348 and a["workflow_run"]["head_sha"]==r["head_sha"]' "$RUNNER_TEMP/qi-r2-run.json" "$RUNNER_TEMP/qi-r2-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16167418287/zip" > "$RUNNER_TEMP/qi-v651-r2-original.zip"
+          test "$(wc -c < "$RUNNER_TEMP/qi-v651-r2-original.zip")" = 1134508
+          echo "8b65f3cc03d6900054e9fc21225435c9352ea1bf610426e91de495676e0f0b09  $RUNNER_TEMP/qi-v651-r2-original.zip" | sha256sum --check
+      - name: Reobserve archived parent without repeating R3 archive scan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/qi_ci_parent_reuse_r5.py scripts/qi_v651_r3_light_sandbox.py scripts/qi_v651_r3_recovery.py
+          python3 -O scripts/qi_ci_parent_reuse_r5.py --out "$RUNNER_TEMP/qi-parent"
+      - name: Retrieve exact R1 failed archive for re-evaluation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48059564067" > "$RUNNER_TEMP/qi-r1-run.json"
+          python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); assert j["head_sha"]=="5095e5800f1fbb20b7567ce40e8d319f0e10dc42" and j["conclusion"]=="failure" and j["run_attempt"]==1' "$RUNNER_TEMP/qi-r1-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16167232186/zip" > "$RUNNER_TEMP/qi-v651-r1-original.zip"
+          test "$(wc -c < "$RUNNER_TEMP/qi-v651-r1-original.zip")" = 495326
+          echo "158ea587ee1b58590d2b19279278a64137b713dd727ea2659537fd8222657604  $RUNNER_TEMP/qi-v651-r1-original.zip" | sha256sum --check
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: 71066616290d7a926e33456c62f42e02c3350be4
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-71066616290d7a926e33456c62f42e02c3350be4
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=71066616290d7a926e33456c62f42e02c3350be4 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 71066616290d7a926e33456c62f42e02c3350be4 2>&1 | tee "$RUNNER_TEMP/qi-cache.log"
+      - name: Fail closed on missing certified cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          uvx --version
+          rg --version
+      - name: Recover exact missing dependencies then evaluate entire v6.51 source through actual MCP before direct Lean
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_v651_r4_light_sandbox.py --root canonical --parent "$RUNNER_TEMP/qi-parent" --out "$RUNNER_TEMP/qi-v651"
+      - name: Retain all new observations including failures without reuploading originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v651-r4-light-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-parent
+            ${{ runner.temp }}/qi-v651
+            ${{ runner.temp }}/qi-cache.log
+            ${{ runner.temp }}/qi-r1-run.json
+            ${{ runner.temp }}/qi-v651-r1-original.zip
+            ${{ runner.temp }}/qi-v651-r2-original.zip
+            ${{ runner.temp }}/qi-r2-run.json
+            ${{ runner.temp }}/qi-r2-artifact.json
+            ${{ runner.temp }}/qi-olean-stage
+            ${{ runner.temp }}/qi-v651-r3-original.zip
+            ${{ runner.temp }}/qi-r3-run.json
+            ${{ runner.temp }}/qi-r3-artifact.json
+          if-no-files-found: warn
+          retention-days: 14
