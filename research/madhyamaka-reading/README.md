@@ -61,3 +61,5 @@
 - [読解案 02.12 観去来品第二 第十二偈・発と境界](readings/02-12.md)・[Lean](lean/Ch02V12OnsetBoundary.lean)・[検査記録](verification/02-12-lean-web-01.md)（対話講評待ち）
 
 - [02.12 共同読解後の補訂](readings/02-12-review-01.md)：開始点・境界・独立した出来事を区別。
+
+- [読解 02.13 観去来品第二 第十三偈・発以前と同時成立](readings/02-13.md)・[Lean](lean/Ch02V13OnsetGrounding.lean)・[検査記録](verification/02-13-lean-web-01.md)。
