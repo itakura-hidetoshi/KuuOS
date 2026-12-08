@@ -1,0 +1,178 @@
+name: Minimal Core reassembly v9 R21 R19 R2 endpoint-bound recovery independent
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-endpoint-recovery-r19-r2-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r19-endpoint-recovery-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed R19 R2 sandbox parent and append-only independent verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=580312c511142d68cbecc543adbfc786d86b6d8f
+          C=c0aa59e75cd4decc0685a6b5064c6b352ca184f2
+          S=92514bd802e131a1c4f463130a86b92f1cbfd5ec
+          F=b2bb57edf50957770a1fcc3047f8c17e383e5755
+          R=02d07cf7f39b89d6c723e4d0a076d3b0eadf7c64
+          test "$(git rev-parse HEAD^)" = "$S"
+          test "$(git rev-parse "$S^")" = "$C"
+          test "$(git rev-parse "$C^")" = "$F"
+          test "$(git rev-parse "$F^")" = "$R"
+          test "$(git rev-parse "$R^")" = "$P"
+          test "$(git rev-parse "$S^{tree}")" = 'd99b57be9abb5afb4a55012013e1769d969df7f5'
+          test "$(git rev-parse "$C^{tree}")" = 'c5aa9814e301d95d97a21f715a6c712d78e4d554'
+          test "$(git rev-parse "$F^{tree}")" = '56a0d23335322482b46067e928eaba97e46cfbb9'
+          test "$(git rev-parse "$R^{tree}")" = '0823d5d889cec6d3cfa7bac06ef0acaa9b2d3e1f'
+          test "$(git rev-parse "$P^{tree}")" = '2eeeb6af6818a4ea104482c107dcb13b6f119fab'
+          test "$(git diff --name-status "$S" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$S" HEAD | wc -l)" -eq 2
+          test "$GITHUB_RUN_ID" != '48175517182'
+          test "$GITHUB_RUN_ID" != '48171420106'
+          test "$GITHUB_RUN_ID" != '48169184587'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r19.py)" = '9948c9d75d30bd310f3728f0296092ce36fb7f58'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py)" = 'eb94134d45a1403461e99b516174ee0657941646'
+          test "$(git hash-object research/minimal_core/integration/probe_endpoint_recovery_v9_r21_r19_r2.py)" = 'b7a8a0ebf32c0a6efb0acc42aebe41fae11e02dd'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-endpoint-recovery-r19-r2.yml)" = '26b5c3bce1caddd309a358ca7131b6baf171bd37'
+          test "$(git hash-object research/minimal_core/integration/reconcile_endpoint_recovery_v9_r21_r19_r2_independent.py)" = 'f69b5a4d3029e5ecfeac342145273718b01b1600'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py)" = 'a95ab62fd111da58196ae41789fa59d1049446fe'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py)" = '0d26101dd9e271e9b24ea33cb4174c605dcfb19b'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py)" = '93bb231dd534d9302264acf775f5b4c219ecc4c4'
+          test "$(git hash-object research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent_r2.py)" = '7b965c5b37a0ffc937154d23d98a0add20e7d0d2'
+          test "$(git hash-object research/minimal_core/evidence/integration/reassembly-v9-r21-endpoint-recovery-r19-r2/receipt.json)" = '2a189ed99ca86f05ec1834a4d3da0ac715347442'
+          FDIR=research/minimal_core/evidence/integration/reassembly-v9-r21-r19-sandbox-failure-48171420106-1
+          test "$(git hash-object "$FDIR/r21-r19-normal.log")" = '8d8ae792b7348555ad592635865e6fac4cd435db'
+          test "$(git hash-object "$FDIR/tested-head.txt")" = 'bc2a018e849861fc6a048461a6045445fe4c206a'
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' research/minimal_core/integration/reconcile_endpoint_recovery_v9_r21_r19_r2_independent.py
+      - name: Restore historical runtime without replacing any historical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=580312c511142d68cbecc543adbfc786d86b6d8f
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py kuuos_minimal_core_reassembly_v9_r21_r4.py kuuos_minimal_core_reassembly_v9_r21_r5.py kuuos_minimal_core_reassembly_v9_r21_r6.py kuuos_minimal_core_reassembly_v9_r21_r7.py kuuos_minimal_core_reassembly_v9_r21_r8.py kuuos_minimal_core_reassembly_v9_r21_r9.py kuuos_minimal_core_reassembly_v9_r21_r10.py kuuos_minimal_core_reassembly_v9_r21_r11.py kuuos_minimal_core_reassembly_v9_r21_r12.py kuuos_minimal_core_reassembly_v9_r21_r13.py kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py kuuos_minimal_core_reassembly_v9_r21_r14.py kuuos_minimal_core_reassembly_v9_r21_r15.py kuuos_minimal_core_reassembly_v9_r21_r16.py; do
+            test ! -e "$T/runtime/$n"
+            test "$(git hash-object "runtime/$n")" = "$(git rev-parse "$P:runtime/$n")"
+            cp "runtime/$n" "$T/runtime/"
+          done
+          N=kuuos_minimal_core_reassembly_v9_r21_r17.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r18.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py")" = '3fb7f458be375fda91550d75a75de59c560ef9b7'
+          test "$(git hash-object "$T/runtime/kuuos_observation_belief_state_kernel_v0_21.py")" = 'bd28f7f98ef0bafc767603b96ce2a893a09268bc'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_store_v0_3.py")" = '471977d4308688a9068b713450bd5abe0c2a8811'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_types_v0_3.py")" = 'dd2baa516d2465136aa646a7d87e46c5a66a5d2a'
+          test "$(git hash-object "$T/runtime/kuuos_belief_os_types_v0_1.py")" = '32eac0fa0b1cb52a999f0a17e67015905a541ba7'
+      - name: Independent endpoint oracle, parent-initiated worker death and learning reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_endpoint_recovery_v9_r21_r19_r2_independent.py"
+          cd "$T"
+          for mode in normal optimized; do
+            OPT=
+            if [ "$mode" = optimized ]; then OPT=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $OPT -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r19-r2-independent-$mode" 2>&1 | tee "$RUNNER_TEMP/r21-r19-r2-independent-$mode.log"
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r19-r2-independent-$mode.seconds"
+          done
+          diff -r "$RUNNER_TEMP/r21-r19-r2-independent-normal" "$RUNNER_TEMP/r21-r19-r2-independent-optimized"
+          cmp "$RUNNER_TEMP/r21-r19-r2-independent-normal.log" "$RUNNER_TEMP/r21-r19-r2-independent-optimized.log"
+      - name: Preserve independent recovery and observation-interface counterexamples
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-endpoint-recovery-r19-r2-independent'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r19-r2-independent-$mode" "$RUNNER_TEMP/r21-r19-r2-independent-$mode.log" "$RUNNER_TEMP/r21-r19-r2-independent-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r21-r19-r2-independent-normal/result.json').read_bytes())
+          expected=dict(parent_files_rehashed=417,sandbox_members_rehashed=102,independent_binding_audits=8,
+            independent_decoded_objects=84,independent_decoded_roots=32,
+            independent_candidate_recoveries=288,independent_selected_gate_recoveries=96,
+            independent_append_attempts=96,independent_append_accepts=40,independent_append_refusals=56,
+            independent_same_count_counterexamples=8,independent_actual_worker_deaths=24,
+            independent_partial_resumes=16,independent_post_fsync_replays=8,independent_concurrent_repairs=8,
+            independent_explicit_refusals=48,independent_source_root_refusals=48,
+            independent_native_epistemic_updates=24,independent_future_learning_candidates=8,
+            observation_input_metadata_counterexamples=8,active_from_cycle=4)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R19_R2_INDEPENDENT_PASS' or any(r[k]!=v for k,v in expected.items()) or len(r['bindings'])!=8:
+              raise ValueError('R19_independent_scope')
+          if r['sandbox_result_sha256']!='76efedac6553f97d68b78a2ccc6028d55682c544c238e62cde413933f824702e' or not all(r[k] is True for k in ('R1_failure_reproduced','sandbox_assessments_repairs_learning_exact','independent_runner_certified','future_only')):
+              raise ValueError('R19_independent_reconciliation')
+          if r['actual_mission_sha256']!='fa2d64712cde56ed80d20eb5f840e15512618b19d9e7397b6f91a21c265ff0fb' or any(r[k] is not False for k in ('active_now','global_latest_endpoint_proven',
+              'observation_input_authenticity_enforced_by_candidate','authority','execution_permission','host_invoked',
+              'native_mission_event','production_activation','parent_regressions_reexecuted','canonical_mission_kernel_repaired',
+              'new_native_mission_event_issued','new_native_learn_receipt_issued','formal_descent','full_integration','source_retirement')):
+              raise ValueError('R19_independent_nonpromotion')
+          for q in r['bindings']:
+              a=q['interface_counterexample']
+              if len(q['crash_boundaries'])!=3 or any(x['worker_death']!='SIGKILL' or not x['replayed_exact'] for x in q['crash_boundaries']) or len(q['source_root_refusals'])!=6 or len(q['explicit_refusals'])!=6:
+                  raise ValueError('R19_independent_recovery')
+              if not all(q[k] is True for k in ('concurrent_repair_exact','sandbox_members_exact','old_counterexample_retained')) or a['test_only'] is not True or a['fabricated_metadata_not_observed'] is not True or a['candidate_returned'] is not True or a['source_metadata_verified_by_candidate'] is not False or a['active_now'] is not False or a['authority'] is not False:
+                  raise ValueError('R19_independent_counterexample_boundary')
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+                   R19_R2_sandbox_saved_head='92514bd802e131a1c4f463130a86b92f1cbfd5ec',
+                   R19_R2_sandbox_run_id='48175517182',
+                   R1_failure_saved_head='b2bb57edf50957770a1fcc3047f8c17e383e5755',
+                   files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          if len(r['files'])!=118:raise ValueError('R19_independent_file_domain')
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R19 R2 independent endpoint recovery and observation interface evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain R19 R2 failed independent observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-r19-r2-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for mode in normal optimized; do
+            for n in "r21-r19-r2-independent-$mode" "r21-r19-r2-independent-$mode.log" "r21-r19-r2-independent-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R19 R2 failed independent observations'
+          git push origin "HEAD:refs/heads/$B"
