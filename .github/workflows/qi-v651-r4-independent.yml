@@ -1,0 +1,107 @@
+name: Qi v6.51 R4 independent actual Lean and dependency capsule reuse
+on:
+  push:
+    branches:
+      - validation/qi-v651-r4-independent-20261208
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind distinct runner and validate R4 original plus nested failures and 46 dependency bytes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48071098444" > "$RUNNER_TEMP/r4-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48071098444/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/r4-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16172543923" > "$RUNNER_TEMP/r4-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/independent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/independent-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16172543923/zip" > "$RUNNER_TEMP/qi-v651-r4-original.zip"
+          python3 -m py_compile scripts/qi_v651_r4_independent.py
+          python3 scripts/qi_v651_r4_independent.py --stage --out "$RUNNER_TEMP/qi-v651-independent"
+      - name: Reobserve archived parent without repeating R3 archive scan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/qi_ci_parent_reuse_r5.py scripts/qi_v651_r3_light_sandbox.py scripts/qi_v651_r3_recovery.py
+          python3 -O scripts/qi_ci_parent_reuse_r5.py --out "$RUNNER_TEMP/qi-parent"
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: 71066616290d7a926e33456c62f42e02c3350be4
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-71066616290d7a926e33456c62f42e02c3350be4
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=71066616290d7a926e33456c62f42e02c3350be4 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 71066616290d7a926e33456c62f42e02c3350be4 2>&1 | tee "$RUNNER_TEMP/qi-cache.log"
+      - name: Fail closed on missing certified cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          uvx --version
+          rg --version
+      - name: Fresh actual MCP then direct Lean and Lake import with exact capsule reuse
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_v651_r4_independent.py --root canonical --parent "$RUNNER_TEMP/qi-parent" --out "$RUNNER_TEMP/qi-v651-independent"
+      - name: Preserve independent raw observations and exact source archive including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v651-r4-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v651-independent
+            ${{ runner.temp }}/qi-parent
+            ${{ runner.temp }}/qi-cache.log
+            ${{ runner.temp }}/qi-v651-r4-original.zip
+            ${{ runner.temp }}/r4-run.json
+            ${{ runner.temp }}/r4-jobs.json
+            ${{ runner.temp }}/r4-artifact.json
+            ${{ runner.temp }}/independent-run.json
+            ${{ runner.temp }}/independent-jobs.json
+          if-no-files-found: warn
+          retention-days: 14
