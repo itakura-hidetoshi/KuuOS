@@ -69,3 +69,5 @@
 - [読解 02.15 観去来品第二 第十五偈・静止と停止](readings/02-15.md)・[Lean](lean/Ch02V15CessationHistory.lean)・[検査記録](verification/02-15-lean-web-01.md)。
 
 - [読解 02.16 観去来品第二 第十六偈・同じ人と同じ役割](readings/02-16.md)・[Lean](lean/Ch02V16ScopedRoles.lean)・[検査記録](verification/02-16-lean-web-01.md)。
+
+- [読解 02.17 観去来品第二 第十七偈・相続と断絶](readings/02-17.md)・[Lean](lean/Ch02V17Succession.lean)・[検査記録](verification/02-17-lean-web-01.md)。
