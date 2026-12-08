@@ -1,0 +1,105 @@
+{
+  "R16_independent_run_id": "48155587163",
+  "R16_independent_saved_head": "001fa06c8de7761bafd35747af36462cf8b0f745",
+  "active_from_cycle": 3,
+  "active_now": false,
+  "binding_count": 8,
+  "candidate_assessments": 32,
+  "canonical_compiler_repaired": false,
+  "decoded_objects": 84,
+  "decoded_roots": 32,
+  "execution_permission": false,
+  "external_supervisor_loss_recovered": false,
+  "files": {
+    "r21-r17-normal.log": "5cfaaed3f6366fec639cf892792264910c776bafea4090748bb6d437ad8aa3c6",
+    "r21-r17-normal.seconds": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r21-r17-normal/result.json": "e467f90350b2277a7652684b47ee2c458015b8be142923edca7c84bfbbc82901",
+    "r21-r17-optimized.log": "5cfaaed3f6366fec639cf892792264910c776bafea4090748bb6d437ad8aa3c6",
+    "r21-r17-optimized.seconds": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r21-r17-optimized/result.json": "e467f90350b2277a7652684b47ee2c458015b8be142923edca7c84bfbbc82901"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "isolated_repairs": 8,
+  "native_replays": 8,
+  "new_mission_event_issued": false,
+  "new_native_learn_receipt_issued": false,
+  "new_native_verify_receipt_issued": false,
+  "parent_certificates": [
+    {
+      "files_rehashed": 29,
+      "fresh_parent_execution": false,
+      "name": "R18",
+      "receipt_blob": "0c05f3d562713f1ec0df6a431592dc7a495557ca",
+      "run_id": "47960422793"
+    },
+    {
+      "files_rehashed": 52,
+      "fresh_parent_execution": false,
+      "name": "R9",
+      "receipt_blob": "69b6ab6a8d50ad3d9c448065435a9a50af85ea0e",
+      "run_id": "48039902850"
+    },
+    {
+      "files_rehashed": 22,
+      "fresh_parent_execution": false,
+      "name": "R10",
+      "receipt_blob": "e073b88a3641e4561a8b489ab72519ca22b7abff",
+      "run_id": "48049933239"
+    },
+    {
+      "files_rehashed": 22,
+      "fresh_parent_execution": false,
+      "name": "R11",
+      "receipt_blob": "6a54ba8fa7e43b67a1382569f9ff92af21d0c916",
+      "run_id": "48053022699"
+    },
+    {
+      "files_rehashed": 38,
+      "fresh_parent_execution": false,
+      "name": "R12",
+      "receipt_blob": "d2d344a0217d2545ae6537ad9ddb3aa252c0e992",
+      "run_id": "48056843869"
+    },
+    {
+      "files_rehashed": 24,
+      "fresh_parent_execution": false,
+      "name": "R13",
+      "receipt_blob": "cea68fd7acb9792339ecb574d6f736a4620fca44",
+      "run_id": "48063582101"
+    },
+    {
+      "files_rehashed": 26,
+      "fresh_parent_execution": false,
+      "name": "R14",
+      "receipt_blob": "dca84e6405ea8ca2a66a197cbf76cb4007900ebf",
+      "run_id": "48071526704"
+    },
+    {
+      "files_rehashed": 26,
+      "fresh_parent_execution": false,
+      "name": "R15",
+      "receipt_blob": "5eb7d169954041741b8566826c4e82cfa571dd95",
+      "run_id": "48082468763"
+    },
+    {
+      "files_rehashed": 26,
+      "fresh_parent_execution": false,
+      "name": "R16",
+      "receipt_blob": "56d20c8106a5f11c060d02ce070fb18333f9dcc5",
+      "run_id": "48155587163"
+    }
+  ],
+  "parent_files_rehashed": 265,
+  "parent_regressions_reexecuted": false,
+  "production_activation": false,
+  "production_authority": false,
+  "real_recovery_experiments": 448,
+  "run_id": "48164435821",
+  "single_lock_observations": 8,
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R21_R17_STRICT_RECOVERY_SANDBOX_PASS",
+  "tested_head": "33877098e4c626e1e2603b4f1452ca96a92c34e7"
+}
