@@ -1,0 +1,7 @@
+# Reassembly v9 R21 R2 — independent checkpoint reconciliation
+
+Fixed R2 Sandbox source 3d1f364a78df9a89b127709f09a125cfaab88db9, evidence 7a5bdef4f1f6557bff0dbb8e8de0da540f62308d, run 47977926654. Retain all 12 saved members, R1 independent evidence and original R1-R56 obligations. Re-execute the unchanged R1/R2 probes normal/optimized and compare exact saved output.
+
+Separate independent reference constructs the R16 checkpoint record images and R45 boot reservation chain without calling their candidate constructors. Compare actual stored bytes and independent digest identities against both externally selected recovery states. Use actual controlled read-host death, R46 prefix recovery at different cut positions, fresh boots, eager R19 root reference and an independently traversed revocation closure. Required: 912 root decisions, 851 exact allowed reads, 61 revoked roots refused, four checkpoint byte comparisons, two actual deaths, two independent reservation chains, 16 named refusals including a same-term different-secret foreign ticket. Persist both actual immutable checkpoint images, actual reservation chains and selected external anchor images, not only summaries. No key or ticket bytes in evidence.
+
+Scope remains finite, trusted retained supervisor, idle read-host loss, no production authority, no supervisor loss recovery, no R52 unified boot claim, no main merge. R52 common service and unified policy boundary remain the next stage after independent success.
