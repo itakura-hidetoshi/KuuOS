@@ -1,0 +1,239 @@
+name: Minimal Core reassembly v9 R21 R3 common service sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-common-service-r3.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-common-service-r3
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Fixed evidence, R16 closure and original obligations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'ead25da916001cae7f7b11b2ab721222a7f22f80'
+          test "$(git rev-parse HEAD^^)" = '19badb371df4163a6229b819e060b872905f0cb7'
+          test "$GITHUB_RUN_ID" != '47979078846'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-cycle-checkpoint-r2-independent.yml)" = '13597ce79500e53c44f78d2679162eac58ebb19b'
+          test "$(git hash-object research/minimal_core/integration/reconcile_cycle_checkpoint_v9_r21_r2_independent.py)" = '2d98a2670617e3a4671d36769a6c3425f314b91c'
+          test "$(git hash-object research/minimal_core/r52/common_service.py)" = '9a216e8f28d2151c8b9d5dca890e29ade78d952a'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-cycle-checkpoint-r2.yml)" = '938d926c681cc01925ed9eb04e66c86a5ef20035'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py)" = '35e8e39b928e90feea07fa715146895b54ed171d'
+          test "$(git hash-object research/minimal_core/integration/probe_cycle_checkpoint_v9_r21_r2.py)" = '5335eb194b9fb52509e2d82303e6e5cc22b4b578'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-cycle-read-r1-independent.yml)" = 'd1724295683ba13e7933a50f5a4654ed63b93101'
+          test "$(git hash-object research/minimal_core/integration/reconcile_cycle_read_v9_r21_independent.py)" = '94ab014073873be115cabf607531b5db88bac205'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-cycle-read-r1.yml)" = '1195b1ee834cb09adc5f7e0522a954b2339d3440'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21.py)" = '1b4e315b3525397d425311cdf740a44ba4f5fb75'
+          test "$(git hash-object research/minimal_core/integration/probe_cycle_read_v9_r21.py)" = 'fad1215dd3078ea077ac409bea72e2edf72f9272'
+          test "$(git hash-object research/minimal_core/r41/read_kernel.py)" = 'b26175cac21935887e04f1aacb13a91d722fb365'
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 4
+          python3 -B - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          def need(x,k):
+              if not x:raise ValueError(k)
+          def h(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          c=Path('research/minimal_core')
+          inv=(c/'integration/r1-r56-reassembly-inventory-20261206.json').read_bytes()
+          need(blob(inv)=='4adcc9f10d172f940ffd0740ce0a79804b4bfe18','original_inventory_pin')
+          v=json.loads(inv)
+          need([x['stage'] for x in v['stages']]==list(range(1,57)) and all(x['allow_omit'] is False and x['integrated'] is False for x in v['stages']),'56_obligations')
+          need(len(v['original_inventory'])==344 and len(v['historical_workflows'])==82,'inventory_domain')
+          for x in v['original_inventory']+v['historical_workflows']:
+              p=Path(x['path']);need(p.is_file() and not p.is_symlink() and blob(p.read_bytes())==x['blob'],'original:'+str(p))
+          for name,pin,count,status in [
+              ('reassembly-v9-r19-whole-cycle-organization-independent-r2','fd8d91489911bdafa4ac3e15039ea34b98bba84e',12,'SCOPED_REASSEMBLY_V9_R19_INDEPENDENT_PASS'),
+              ('reassembly-v9-r20-archive-functional-equivalence-r2-independent','543f6a29a0d2e394f1b3acad19e2efdd13b1d9f6',8,'SCOPED_REASSEMBLY_V9_R20_INDEPENDENT_PASS')]:
+              d=c/'evidence/integration'/name;p=d/'receipt.json';raw=p.read_bytes()
+              need(blob(raw)==pin,'receipt_pin:'+name);rec=json.loads(raw)
+              actual={x.relative_to(d).as_posix():h(x.read_bytes()) for x in d.rglob('*') if x.is_file() and x!=p}
+              need(rec['status']==status and len(actual)==count and actual==rec['files'],'saved_evidence:'+name)
+          d=c/'evidence/integration/reassembly-v9-r21-cycle-read-r1';p=d/'receipt.json';raw=p.read_bytes()
+          need(blob(raw)=='595255ff3cfc279d5b3c8aa2687f953dde846038','R21_sandbox_receipt')
+          rec=json.loads(raw)
+          need(rec['tested_head']=='44f8601ba35759a88e5dc97d0f8392dfc3c32874' and rec['status']=='SCOPED_REASSEMBLY_V9_R21_R1_CYCLE_READ_PASS','R21_sandbox_scope')
+          actual={x.name:h(x.read_bytes()) for x in d.iterdir() if x.is_file() and x!=p}
+          need(actual==rec['files'] and len(actual)==4,'R21_saved_bytes')
+          for name,fn,pin,count in [('r21','independent-ci-47577910529-job-145855411775.json','c2e9f1509c81f4b830ce0b8492982c3d5aff268c',25),('r23','independent-ci-47580801634-job-145864556067.json','603453a8fd2e7c673a9815a95665d4c85b7499a9',12)]:
+              raw=(c/'evidence'/name/fn).read_bytes();need(blob(raw)==pin,'legacy_receipt:'+name)
+              members=json.loads(raw)['artifact']['member_sha256'];q=c/'memoryos/data'/name
+              actual={x.name:h(x.read_bytes()) for x in q.iterdir() if x.is_file()}
+              need(actual==members and len(actual)==count,'legacy_saved_members:'+name)
+          d=c/'evidence/integration/reassembly-v9-r21-cycle-read-r1-independent';p=d/'receipt.json';raw=p.read_bytes()
+          need(blob(raw)=='cd35daa3fb18d87cf6dfb8ec0412d7d983e26e4b','R21_R1_independent_receipt')
+          rec=json.loads(raw)
+          need(rec['status']=='SCOPED_REASSEMBLY_V9_R21_R1_INDEPENDENT_PASS' and rec['root_decisions']==4104 and rec['actual_legacy_R41_scalar_connected'],'R21_R1_independent_scope')
+          actual={x.name:h(x.read_bytes()) for x in d.iterdir() if x.is_file() and x!=p}
+          need(actual==rec['files'] and len(actual)==8,'R21_R1_independent_members')
+          d=c/'evidence/integration/reassembly-v9-r21-cycle-checkpoint-r2';p=d/'receipt.json';raw=p.read_bytes()
+          need(blob(raw)=='9201e36973652ac5acfc6d0be88d89670596d708','R21_R2_sandbox_receipt')
+          rec=json.loads(raw)
+          need(rec['status']=='SCOPED_REASSEMBLY_V9_R21_R2_CYCLE_CHECKPOINT_PASS' and rec['root_decisions']==912 and rec['actual_read_host_deaths']==2,'R21_R2_scope')
+          actual={x.name:h(x.read_bytes()) for x in d.iterdir() if x.is_file() and x!=p}
+          need(actual==rec['files'] and len(actual)==12,'R21_R2_sandbox_members')
+          d=c/'evidence/integration/reassembly-v9-r21-cycle-checkpoint-r2-independent';p=d/'receipt.json';raw=p.read_bytes()
+          need(blob(raw)=='cdf39146b67bbcafc2f30943ad6c4575f158b6c7','R2_independent_receipt')
+          rec=json.loads(raw)
+          actual={x.relative_to(d).as_posix():h(x.read_bytes()) for x in d.rglob('*') if x.is_file() and x!=p}
+          need(rec['status']=='SCOPED_REASSEMBLY_V9_R21_R2_INDEPENDENT_PASS' and actual==rec['files'] and len(actual)==32,'R2_independent_members')
+          raw=(c/'evidence/r52/independent-ci-47637699199-job-146044597961.json').read_bytes()
+          need(blob(raw)=='e71e3d7873aa6cc31684911859d40a1fa6f3b9c3','R52_receipt')
+          ev=json.loads(raw)
+          need(ev['status']=='R52_INDEPENDENT_MATCH_SCOPED_ONLY' and ev['result']['common_boots']==20 and ev['result']['legacy_comparisons']==8,'R52_scope')
+          d=c/'memoryos/evidence/adaptive-v2/r52-replay'
+          actual={x.name:h(x.read_bytes()) for x in d.iterdir() if x.is_file()}
+          need(actual==ev['result']['output_member_sha256'] and len(actual)==5,'R52_replay_members')
+          fixed='8cb0c9a7c4d5fd55305fc23e513439f744afa07d'
+          d='research/minimal_core/evidence/integration/reassembly-v9-r16-host-checkpoint-independent/'
+          def show(p):return subprocess.check_output(['git','show',fixed+':'+d+p])
+          raw=show('receipt.json');need(blob(raw)=='03b2e67d493e48c2a0bbbabdd56032d08a6e8a88','R16_receipt')
+          rec=json.loads(raw)
+          need(rec['status']=='SCOPED_REASSEMBLY_V9_R16_INDEPENDENT_PASS' and rec['restored_binding_checks']==1840 and rec['fresh_binding_checks']==1840 and len(rec['files'])==137,'R16_scope')
+          for p,pin in rec['files'].items():need(h(show(p))==pin,'R16_member:'+p)
+          print('PASS R16 137 members, R19/R20 retained evidence and 56 original obligations')
+          PY
+      - name: Restore fixed historical runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r16.py)" = '6b303bd11fc80d44c106da664204677c442d54d4'
+          test "$(git hash-object research/minimal_core/r46/recovery_service.py)" = 'bc32ecaf26f01ff159e78fe1a386da596df417d7'
+          test "$(git hash-object research/minimal_core/r45/restart_service.py)" = '31f6cb977b2730a1392fe4340975ea18f4976ad6'
+          test "$(git hash-object research/minimal_core/r44/bounded_service.py)" = 'f9056422c9439f8e79f5badb2916118698f1f38c'
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py; do
+            test ! -e "$T/runtime/$n"; cp "runtime/$n" "$T/runtime/"
+          done
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r20.py)" = '392206ff8913e4c0e98ab80d0e16b4bd101ce356'
+          test "$(git hash-object research/minimal_core/integration/probe_archive_functional_equivalence_v9_r20.py)" = 'ecd4af5f876f82f9feb9a114e00e13306b44da25'
+      - name: Actual guarded archive reads and original next-cycle replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_cycle_read_v9_r21.py"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-$mode.json" 2>&1 | tee "$RUNNER_TEMP/r21-$mode.log"
+          done
+      - name: Independent eager-image, HMAC, revocation and actual R41 scalar reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_cycle_read_v9_r21_independent.py"
+          D="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/reassembly-v9-r21-cycle-read-r1"
+          cmp "$RUNNER_TEMP/r21-normal.json" "$D/r21-normal.json"
+          cmp "$RUNNER_TEMP/r21-optimized.json" "$D/r21-optimized.json"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-independent-$mode.json" 2>&1 | tee "$RUNNER_TEMP/r21-independent-$mode.log"
+          done
+      - name: Actual cycle read-host abnormal death and external-anchor recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_cycle_checkpoint_v9_r21_r2.py"
+          D="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/reassembly-v9-r21-cycle-read-r1-independent"
+          cmp "$RUNNER_TEMP/r21-independent-normal.json" "$D/r21-independent-normal.json"
+          cmp "$RUNNER_TEMP/r21-independent-optimized.json" "$D/r21-independent-optimized.json"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r2-$mode.json" 2>&1 | tee "$RUNNER_TEMP/r21-r2-$mode.log"
+          done
+      - name: Independent checkpoint byte and reservation reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_cycle_checkpoint_v9_r21_r2_independent.py"
+          D="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/reassembly-v9-r21-cycle-checkpoint-r2"
+          cmp "$RUNNER_TEMP/r21-r2-normal.json" "$D/r21-r2-normal.json"
+          cmp "$RUNNER_TEMP/r21-r2-optimized.json" "$D/r21-r2-optimized.json"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r2-independent-$mode" 2>&1 | tee "$RUNNER_TEMP/r21-r2-independent-$mode.log"
+          done
+      - name: Actual combined R52 four-mode service and dual-domain recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_common_cycle_service_v9_r21_r3.py"
+          D="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/reassembly-v9-r21-cycle-checkpoint-r2-independent"
+          diff -r "$RUNNER_TEMP/r21-r2-independent-normal" "$D/r21-r2-independent-normal"
+          diff -r "$RUNNER_TEMP/r21-r2-independent-optimized" "$D/r21-r2-independent-optimized"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r3-$mode.json" 2>&1 | tee "$RUNNER_TEMP/r21-r3-$mode.log"
+          done
+      - name: Preserve scoped R3 evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-common-service-r3'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          cmp "$RUNNER_TEMP/r21-r3-normal.json" "$RUNNER_TEMP/r21-r3-optimized.json"
+          test ! -e "$D"; mkdir "$D"
+          cp "$RUNNER_TEMP"/r21-r3-{normal,optimized}.{json,log} "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r21-r3-normal.json').read_bytes())
+          if not (r['status']=='SCOPED_REASSEMBLY_V9_R21_R3_COMMON_SERVICE_PASS' and r['combined_initial_boots']==8 and r['actual_recovery_boots']==2 and r['actual_group_deaths']==2 and r['legacy_shadow_comparisons']==10 and r['cycle_root_decisions']==2280 and r['cycle_exact_reads']==1975 and r['cycle_revoked_refusals']==305 and len(r['refusals'])==20 and r['R52_boot_connected']):raise ValueError('R3_scope')
+          if any(r[k] for k in ('global_revocation_certified','unified_durable_policy','live_cycle_policy_update','external_supervisor_loss_recovered','formal_descent','full_integration','production_authority','execution_permission','source_retirement')):raise ValueError('promotion')
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],R2_independent_saved_head='ead25da916001cae7f7b11b2ab721222a7f22f80',R2_independent_exact=True,files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R3 combined R52 service sandbox evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed R3 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-r3-common-service-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for n in r21-normal.json r21-optimized.json r21-normal.log r21-optimized.log r21-independent-normal.json r21-independent-optimized.json r21-independent-normal.log r21-independent-optimized.log r21-r2-normal.json r21-r2-optimized.json r21-r2-normal.log r21-r2-optimized.log r21-r2-independent-normal r21-r2-independent-optimized r21-r2-independent-normal.log r21-r2-independent-optimized.log r21-r3-normal.json r21-r3-optimized.json r21-r3-normal.log r21-r3-optimized.log; do
+            if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R3 sandbox failure observations'
+          git push origin "HEAD:refs/heads/$B"
