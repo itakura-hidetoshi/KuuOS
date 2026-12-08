@@ -1,0 +1,1635 @@
+{
+  "R19_independent_run_id": "48183757042",
+  "R19_independent_saved_head": "45444e1b7f6857183ce6bf06f546c84b9b2478b1",
+  "active_from_cycle": 4,
+  "active_now": false,
+  "actual_recovery_observations": 24,
+  "append_and_cold_recoveries": 8,
+  "arbitrary_live_observation_authenticity_proven": false,
+  "authority": false,
+  "binding_count": 8,
+  "bindings": [
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "baccb8b453a1ae36a1dcab0233206b449191db2fa4426ca877e960567aa83271",
+      "authority": false,
+      "belief_pin": "8124043f9976b8893cc3e53bf75e120c0f25cf9a6d8723ad0768ebd8f6ffdbcf",
+      "execution_permission": false,
+      "historical_belief_pin": "a2bbf79e9e82ac73dfcdd180c47a32d127284ce5ed7985ff1f6a2179a0710dec",
+      "historical_learning_pin": "34ca1f353c820b9a94a90bf128cbd167b2e2df17b9c74cbac94dedd3b56e1999",
+      "historical_observation_pin": "347c5ca81aaeaa6fa2b2ad190ee731f53ab3f11bb925c8c4935978aacb4eee70",
+      "host_invoked": false,
+      "learning_pin": "9262e9e02acaca79ddb508abe990a83aeb1c5471c3d330526f83491c1b8a04d1",
+      "manifest": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "mode": "batch",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "bc09cd5ed2685fa46b5e78bc564368f059cdc795729e2c71e05adce8d8a85b94",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "635604acf5e48ad5d2d264f2ceb0907d4100897384077c13ae3de4f629881cc0",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "2830d7fb1929516024c836354d6d1455598f5622a2cc38438b312d85cffa730b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "924eb3c6440a37c66178da01ae98553f7a1aa6274c7ec6e5e6c2c2779598edb8",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "b5c644b34118d20a23f8094b3aa495dc2ce79f43af6eabf283c4631b5de70a94",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "610ae1903571b97d51e492e6f67aca8bd69f5ddb6f5ffe6010a5c3a52362c512",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "48ffa8efe555be0a90944fb43ebe170c9214c7118b204c580b2c9d6116d3eb53",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "a3cf0d474b0d1b10e17f0f56190baf447f1d5cff40299e71179526a6f6bc2c32",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "37247c2b3999b842d03f3754f0c871ae4e8e90e7284e4deeb281779176d0b252",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "233575b9ecb21133b99731c7d0ddf3a19cc6217cd4243c0ef45bbe401b1ca335",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "c7a3f7e3f9032e0e70a58e836216fbdb847bf60a8d9fc6932f7b4266a96f674b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "103e196282dfd21eb878feb4891f63c321fdfb06c121867071f920790e5d6ffc",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "218b6abe504de479b62d58fe95049b470944eee09d36b0a73754c6494eaf577a",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "0512e2219e458598188b58eedfb68a32cf73bfbabe0d40a1cf3cf35ebad9c838",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "c7a3f7e3f9032e0e70a58e836216fbdb847bf60a8d9fc6932f7b4266a96f674b",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "80d7c146200b816cba98279db93886315682c081408265a8701ccd20c960f001",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "16238134f3cdef334df87c25319bc226d4d0e83fcb64342bb5628bf0c9084d9a",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "1040b82b69b8919ba80a59b23b35afcee32ef7eb2680b04f5de19a73fa395974",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "5dffa05a6d84a7da75b18b0fa154f4addd02c68ad9fff7daa9d9e627949ceab5",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "2b79905d58e9ff886f21371766d44df786ce80a68486335006d959c3691d9e28",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "8a26fba2dfc89162965c7f19ef7bca8f8d49b66a440c162046180f787e13f458",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "cef42824013ead3a76b7c7bbe99b7da81d8a29deb261b0895f494524c8e6b1ad"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "e420c7d8443c39dc2459be587b1a9b72183bb4b049275c2512fa55637fef856b",
+      "authority": false,
+      "belief_pin": "bc70a11b94eac27d1be9e6d887577ff565a9a64e067e3a3e8dfb18fea60c6f73",
+      "execution_permission": false,
+      "historical_belief_pin": "726aa5725157626d3329b8e8e95022da3323c30535d95a676d27f5475886e99e",
+      "historical_learning_pin": "2b65eda5b0a5ee8bdffe01e2417014a7205be1d4f2ba68953b8948afd6597175",
+      "historical_observation_pin": "233575b9ecb21133b99731c7d0ddf3a19cc6217cd4243c0ef45bbe401b1ca335",
+      "host_invoked": false,
+      "learning_pin": "519f07478c821d095071e6982311b50a32658c18fad38cea38b5e6aa2404dd37",
+      "manifest": "f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00",
+      "mode": "batch",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "648a5b47bae08bdeacd0182ad7f2e364abfebb73043d05472230ad3e0d9799af",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "5d9d6eaed0adfc1a088c23664fdea9eb7e057bf462544687b3d8e294c637f495",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "19d913000c2177e381b65da7f7635b6558c9d198023e9a53658e2d46c6b60a58",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "b7a9dec38101e1b97bc37a4af45ebcfc843881ab18f784549238860d8c43eabc",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "505cf8f59ae77cfc9e68de539d7168827040fc05256b7d56f2b028035c5d767b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "b5d41ac56d011fc58c58c3f9e7fdf36ad562f511f18c9ddb3ccb49dc0a2c25f0",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "2be1ff52a586e35994dc4634a7b2ec39ff31523fe3b1f5cd8b7701d312a62a01",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "07e8c4059e66bacb7f897e31c63ace76a3c6e6ad831e78df0d50c8e3be863ea0",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "80eed714875a18ff2b44a3cc272dbf8b91f28a43ad874d984f854e4e002a3efd",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "347c5ca81aaeaa6fa2b2ad190ee731f53ab3f11bb925c8c4935978aacb4eee70",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "b36301c576c5a330cad5d2628452f97c3ce85a050c0f194432d273df52e9a703",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "2ca7522d25344532d2a63f91516a26e6298af24a2db376f31984aab6810ea393",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "eb27c9c08f835ad92a1460e9f9005cabfa37a9f1d0128855aa9a12e3af651d7c",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "32f0920417076bfb0de877cdacbfb4cf037da617aadecdf0a0ec0e7a56ccb6b5",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "b36301c576c5a330cad5d2628452f97c3ce85a050c0f194432d273df52e9a703",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "9253e193c7e0a030644ecc1dd364a45b5f3822179f78930b3dee8b300fcf6cd4",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "01e88f807d0bf8f7090cd2b852246f7e9b62a1567d2f68c270f7ab4a881f18d2",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "60455e7dc40f055c4b68b0170e28e2c09454b912ca83c7ad537e275e3c9db8e8",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "d370eb3c422fa91c8d57c7cb8fe3cb68c3a87889c433388b5fb1a2dad9a406fd",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "2b79905d58e9ff886f21371766d44df786ce80a68486335006d959c3691d9e28",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "efb14ea699893287f016a73557b663ed8e0eaeaae9ae35208a81c4b4c58ce4ca",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "48839c6c8ca6bfc35c6eaace1c50c57373c2c30da7133c27b9b650d533154851"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "5d93683327d72c9a950060baa4c33da3b9bdd728ed71204691397995b2dd0ea9",
+      "authority": false,
+      "belief_pin": "c97202bf914ee7bec469bc1f20571ad8756a98e4fee7eebf005bd3679bfe2985",
+      "execution_permission": false,
+      "historical_belief_pin": "ec7d3c7b42d35e6532fd78d8ff8b03b72ff6dba76259e2d1ef6cb01475566c65",
+      "historical_learning_pin": "92e94173db8abcff24bb1ce032aa64925335b566bb2c085691bb19dfa4bb1086",
+      "historical_observation_pin": "a36fa8e2cc0fe3e5dd63a1b9d20f7a1225de21fb8c19c83e0648b968a6e13e75",
+      "host_invoked": false,
+      "learning_pin": "80a227a792b74351f55605999cb4c35f2dbef6893e72a12ffa9cf84bacada380",
+      "manifest": "76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b",
+      "mode": "direct",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "48934d158e07d64661e8098501054b750df92bb94cb681bb3db3e75246adbe4a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "fb4c25cdcf1e0bbc6e6b9de3ff0a97336652b333af95114b5359df525a9d756a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "0202b56a7f158bcfc7b9c98b774623745fffdaf52a47facf07f15e4e4cf5508f",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "aa0726f19e604499f68fa23fe5f9394b939d7d46d665902d0468ec7c23f6a141",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "5e2f96f32927388ffb47bdcf2310db2657b963cfc5dfab29974da999ddc2f1ec",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "6d6b6b1c52651207712fcfaf80cccf32a17bda5ca4b8786b4a7d3419c9a1a1c0",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "b0f55eb165ed6c7a6ec20df7de7414efe82ead2269c957f2aebea15108a5192a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "8a02ec0c1f975e0357bbead5a723a9a8edc14d8979f0c30ce3c447acebb2053a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "947c707e158b37e5bd360ea5301718bc9576c18d5f8ddd5e5089f38cb754d85b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "8f0e7c754582dba633209e141473ec67def2ec7fab7c8d84f78753abda3b2b0b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "85b54d12268aee8dd7622d073f753e43551ead4fc3ca59518a4c74808ae0dd9b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "a0fcc4f8e85bab2dbd9b6fe4a34c3fc72d98cf0bf54f6ac6c8f7c9fc3daf98b5",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "02f028b6fc81008a58e683628a41ea9a4dbb5e7cd2af7fa86cb4c50c2751a5e5",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "8e3eea6ccf91533cc6f695869f1c7c0ab31c4efeae042d75e90f1864a33bb5f4",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "85b54d12268aee8dd7622d073f753e43551ead4fc3ca59518a4c74808ae0dd9b",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "39e9aace94a9c7b2e5b8ee127ac8e75a1ce1eb5de323dad6c6dec62d5377cc8f",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "6db86225af7410a739543b23eefbc670cee4ef8aa6bf1f590a0e3d5d8fbae84e",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "0b48dc31fdab729dd6fac11a18cad23a05aa6c8f4fa76971b96911566583d373",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "96b9f2d3ff33f3f73b489693045704604d6be5991cf528ddb9b7c52f3b37059d",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "7cfec978778c87cc1bc6d8983110c6f285390fcd2a4bc946c8fe04d1b824e54a",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "689036fb8732781a5f3eabfaad6fa1c10ab6286c67116bcb75563ed65cebb4df",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "fd7c558d81821a7413552e16fd5e6960340ce7a6bba59638cea726da87ad3877"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "7b68ddacdd7bc74e95380c87d688be895504a009e452f7ca3f91c8d1b2cbadcc",
+      "authority": false,
+      "belief_pin": "6cae22a47d577e0edb57c9ec17c4c72ac4b9c408d7741403a40d6054b9a8dc9a",
+      "execution_permission": false,
+      "historical_belief_pin": "c817f8e4296307687173b604f6f1c0bfd39ebc57211cda34c1cc5c5ed8a006a6",
+      "historical_learning_pin": "3fc683c41c83fb2bdb9bac3d92a2fc23e09405dfddcc9faba76eebf6c3f9ca69",
+      "historical_observation_pin": "8f0e7c754582dba633209e141473ec67def2ec7fab7c8d84f78753abda3b2b0b",
+      "host_invoked": false,
+      "learning_pin": "312d6cf7d14e4cc7993bbaed0a1bec261e70867e5d5064f9cfa36d60b796d84c",
+      "manifest": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "mode": "direct",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "062f33e92df25408e33f639f2512b1f81bf3f56e8a209a21602953519989af6c",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "d76f8457c34c78f2483a2d51ca22b11712da8d3fdcc5435688854e927bc73d26",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "887674297a8e3b4e291b1e51e472d97822a5dbe8905eb5289182bcd33a909e89",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "76331b47853ba737790a7fb76f254d3fcaa44779521b8d6773b0e56077d82b9b",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "2a65fefd22147932de61e5d55832a12f000481494411fe3482340d5ca67d1ee4",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "7f85d7419077162b81e1355f5e1b23616b2fe17d32b1a38e531e12e07871c9c4",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "093f30c0a57751bd4fc0845364b0df9b4f10f624b045f170f43bb41d24ee602a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "6149896252b585517c593f99888083ce2121b8d920a65f955cdc1787bc19679a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "f6b0e22fdba40d3906287079ec3b2cdd8f2da1f652d0c5b67437b08a736d42c3",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "a36fa8e2cc0fe3e5dd63a1b9d20f7a1225de21fb8c19c83e0648b968a6e13e75",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "757f8f8b6b50baa9c6140de8240cb586fcc6dee5a9018082808f1841ea16a34e",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "2cc3f17db3bcd079af25a8890a5dae28e5b9eb0c536321af8d33ee7a70edbc9f",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "9ed77fd1191a932ac951fc9ffb58be91ce153d315a723c9f25ce6aa2632f8c36",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "123d16eb526ca3825060573b33928a4d9df00df1a4b7d0c91f4be223aa5726c5",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "757f8f8b6b50baa9c6140de8240cb586fcc6dee5a9018082808f1841ea16a34e",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "fad8604401c9ac15ce7c0bcac8f4781fe97fccafba4c6c60c67a3e22ac7a2f43",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "f5e73b9bdf67c4a747b878e614e11d3b18e7e97cfe5edf833f08cdef12681c4e",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "410dd5fe2ad66322b1b4f9e81535ae921099b4c33ad4e177d339dbccd541afe7",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "3ee96af9957f6ca2b665fb138547998bdc50b863dead18bba4129da5350cae19",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "7cfec978778c87cc1bc6d8983110c6f285390fcd2a4bc946c8fe04d1b824e54a",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "9cb0c23729c4f0cb1da969144d2b845f561b4a6435bfb19dad51a511493ac7f6",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "8b9f19ee173c89ecbfa04e7a94dcae9eb0fdd5bc3b4717568d8249e2f95416bf"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "997f5f31378546f6c797e967ca0d57434c0b5e8549b21db46e354b20a3071325",
+      "authority": false,
+      "belief_pin": "706bc2523c210706b1f817a98b06fc8843cb241231feacfb72a5dac11e8007f8",
+      "execution_permission": false,
+      "historical_belief_pin": "3d28e7b56c7f31a4fcf90dd418bc00d021bc321753cca4f3a2b93ad4df36699e",
+      "historical_learning_pin": "d84d32c48a9f7c95c4346d99e71a51d9dc108cf1f157eb658dce28bde841ed84",
+      "historical_observation_pin": "71bceb7e6a8bf2129be5a55099271d17b487a3a3b671b1a9577f644266cc1d56",
+      "host_invoked": false,
+      "learning_pin": "950d7e1a4609853d5179e9229ce1494cdaa8fa41e72540b4479775b27e413665",
+      "manifest": "1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1",
+      "mode": "seed",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "97952fdbb8914cd0f990a8af1518b4ec6b214c8279c863f34a81cd3f1ff98521",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "762a33a732545f9b5bbd03799dcf5ed3cb3e4411d8a88589ee8dc2a5970324fb",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "0b26609f31d6dadaeb4e94fb9fb0496c09bc64ab323d082cc065e486676cdd93",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "02710ba5f71559c90ff52ecb27474b72483df2a83a700ec421f5845c469210b6",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "45a9b629fafcaac931db86d109e1d0105ddcbac3f6156bb9f8409bebd28984ea",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "b9fc25623b9d83cc27064877de7cb29d465feb772a1027653e2fa49d10ebc33e",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "7924932b62d9194ffdfb7c9dd3c46fc800011b40080d561680807c25410c9e48",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "581bc275e88349b42143ac74e6c07a4c05ff046bb94ccc3eb0671e220f7ceff1",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "55d6bc567fe15d0d87c40ee01a2beb52401ce393fb45f7a30b14564257634939",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "934ccf0704312338cdda9abd3d2c954bf5048adb68a948433d0b04b5f7043a66",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "83aa2824aeb11090ed0532b378174180e566c1ec4be600a5e397e2e9f098a3f8",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "31e3737362620453e150d7c74370d1f48e1aa467a13e802c58effa6b2336cfad",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "3f9168a78ac785d1d3018d3ca887d39fddc950eade2e46186408339abeed8019",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "d453065af0cd982aafe96981ed57cfea9751a978bce8f6a2e9b6ec6e0e491a96",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "83aa2824aeb11090ed0532b378174180e566c1ec4be600a5e397e2e9f098a3f8",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "48fb2bd5fef5568c3708f38771fee1b03ee67aa0d6e09de69548b449c316a4a5",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "ac2776ec665221cae56d502c68f6062c572e809ae207051afbaeb90650a17cbd",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "1e3a9f35ce2a64471034262ca3fe01561ca80901aead7bd2149140247017fe18",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "e24d5fe9751553b697adb9e83f2b8cf154e1c65ce6d0e041ebb3370341f5ce75",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "abc650bbf8a1a4d523dee7aca43be4040916acebe320cf4f393ceb12c3840826",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "750b3154a893a6729639b1fd660d11bc65aca04a82adcf562a4730cd26e05814",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "dde14d7361760005f65fd05169e42a8de18c473525efa73c097e66abf2c743c2"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "922270a46baf5838dc863dc6fa267a564f04d3eb97d01465277f1807cd1415e1",
+      "authority": false,
+      "belief_pin": "ee29477cd1ffe8e4bf21b522b2c271883e635586809a6d4e4f143ac0b027ab22",
+      "execution_permission": false,
+      "historical_belief_pin": "8c04c0f6ff8c23d68c752500b8a591d5282575487555f02b594c8bd459288cee",
+      "historical_learning_pin": "e9587c9e9c7212b20888e9c004f8fa75f304776f13ff7b6cb629cecc893a512f",
+      "historical_observation_pin": "934ccf0704312338cdda9abd3d2c954bf5048adb68a948433d0b04b5f7043a66",
+      "host_invoked": false,
+      "learning_pin": "725338d625322a9436910a0a74967411073c31d982a53a410a862a14a36934c4",
+      "manifest": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "mode": "seed",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "8e66bef9d9f57b32cd05c5977e420a578aaed1716050f6169daf4ab68ae3381e",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "aba00cbf091975ffa0189c7ae96a0371bc3a055c18703f49c2d9ebe000375421",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "56485f4ebb1403db53532f2cdcf1b11f40b1bf24e8665b9cfc69f92373ce0417",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "a0bc110605a7f56d0eb7f6d9ce7784d47ef91a41a5308c7d7cef47a0625233f1",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "07994ad9eb77e8c7ab2ba2e949a8eac71bde187b6c6efcd397c2c2d438352ad5",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "81b64c1724e7f3fdbb7c095d57d60f749c04d5813ee90ed18854c51983cb6b66",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "7d8b5cac292054f07cfe01c2f7dffe6b4daca3aeb2850b336ed8c845469f2104",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "8e74238479ef716e91ea964f9d0d2c67205d20b8f5847f5584e8d5a88a159b36",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "bbbd43fb968bd49a3887946c493335481a3b18bd6195162e567b3aa1581bce8c",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "71bceb7e6a8bf2129be5a55099271d17b487a3a3b671b1a9577f644266cc1d56",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "57c2650efd4376975fa8a4a6b4be80a4a4fce1aed31ae9a8a7c18080aa90c37d",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "9c30596fe12ddef20eeea5e5164db36baa0ce10d57b281bab3b0675bbdf61584",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "77d88198c611d5770c9e8301dce51f2ebb4fb9f54d6d9daf941bab57a493a1b1",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "a68238ade22dbcd4e0afb27d3356842f052b87336742e299efbd1943ac87dcac",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "57c2650efd4376975fa8a4a6b4be80a4a4fce1aed31ae9a8a7c18080aa90c37d",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "e0e430ededa729d9cc69d4be5a58f462d9c13b932163aed040fbbf5c122f84fd",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "9f9b66db4fad3a2bdf69a64b5eeb662efed47c96fe08389691d722ae8285548e",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "94ec9b12d55f99f0c000dcfc0c89552476eb9c946ca92fa130bcae8562830438",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "5af2e66c8f37c0fd31e14be49ae3681faa8d01f97e472b1789b044eaa013b00f",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "abc650bbf8a1a4d523dee7aca43be4040916acebe320cf4f393ceb12c3840826",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "f8012915ef9bf71e18775ab0967b187d0c45ddf8c0508a5129f4cc741d01c39f",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "c8717bf390c5ff2328d367ada537ae97c8e982831fcd23cc7574a368df45ab5b"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "dee1057cbab0ea5b38204bfd31a0b270e8c6023aaf127a8453abbe5749fce1b2",
+      "authority": false,
+      "belief_pin": "f8626752f7c84d392d2aa4890135c58672d39afc795936377cbe8eec583bacba",
+      "execution_permission": false,
+      "historical_belief_pin": "2c33483650c2cc6101a9de25c9c4d9723b8b8eddeabd85bcba037bac08cf636c",
+      "historical_learning_pin": "0ed44bbc6265f6d38a0eaed59b04e222e07cec69fb9fbf10c425e5693ef34d2d",
+      "historical_observation_pin": "7b581e3bc3ca536dcfc1bf786051b321eef287f975d370d7851ddd8c9c18650a",
+      "host_invoked": false,
+      "learning_pin": "d7a3bf6a802b5fdad0086474ba868cf5d95734130827be0e2b5fcd216302ca98",
+      "manifest": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "mode": "sequential",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "a40a699530912dffad15b21048a172e30e373cb0de797e63e5562de4287ba847",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "fa607dc8c5d5aa58828bf0f257342542b2b30825b14abc366f73bc2a4b06f224",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "e710e73e3904b92015fb02ce31dad10dab3f9cb47983ab9a4c10bb6a3b46f334",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "b855891082adc0a74cb3c64b79e8b46130ad240216725ef8327e30450b422ca4",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "f7951cf09599616b2c90407c5bbfbf32ae98fb4e929516bb382cc924b001c813",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "83dd5709eb5766cc210bc40d6e36a7600f51e194ba6cfa11ae8e9547adc9fd43",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "265eb7d547f796fcb43911131d2e3cca3e83419f4461e6d0e638ea86a99ca76f",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "bb47950b1f6de9f23cf0663f7a838703f1005c54ed27b09d452c168b458907d8",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "a9c76f242079bb537dbf69ea17411d4f5e89c05479180980bbb04033e70d88e6",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "738476d2abdf27daf8752d1f88641b9a541b3be5478a628c001df607f19f3af3",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "2f52ec8f3d660ec6df91ba28503596130740368d48a8feb29a67554cd5323a73",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "30e85a3a8f5acca8ad589d9c6b000c84516aa2b5c0d0153d0cbb67aaaedc404d",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "e5da3fd06eec29fc97eb9698217aa3e64a6d37f5f1ff6948e7ceb40319d1b3fd",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "7c8442f236663d0e708f22693b4d3de9ee6d98fb324331c48d5effa347293f06",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "2f52ec8f3d660ec6df91ba28503596130740368d48a8feb29a67554cd5323a73",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "833f8fa73480234991917712123e91734c327c128cd37023b84d5db02e55446e",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "f9648b0bf4bc9d811e30b0b936373a6b31cf4b56877d8a9501c6416444d228dd",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "7f0e11012e2a70e9fecc3b3a00130a030e01e6ac665cc142d2088bb7ca87ccbb",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "bfdd5c7ebf9942ce58ceec86c32fba595b9a6005142de26a00c35d9388f254b0",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "7a8d5b0412bd364b810841b483b70e98ab8e06f512c6068fb56f24b732c89d43",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "978425c268db3729216215b13ac26b69a8077240d87efde24099d27920bcf95c",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "816150e981e21badda647210d7bd39caaac811c59f82cd359abd1ce722e087a1"
+    },
+    {
+      "actual_recovery_observations": 3,
+      "admission_pin": "3a5c1f92bfd7756e3b2802c43d3a15a69a5ce4ccfe4c6b24791fb5048801bf62",
+      "authority": false,
+      "belief_pin": "6d67051ec8b5fa2df0d29f5d9f80702c09ea2544adee019b7d82fc5523439f44",
+      "execution_permission": false,
+      "historical_belief_pin": "1b30775e251bc0ba9ab11cf22008347c2f95310de05e94ed899d6485501ebe93",
+      "historical_learning_pin": "fc00126ab31a9e94315b48e7254ae179c6b665936a38426301c625f89d7e69b8",
+      "historical_observation_pin": "738476d2abdf27daf8752d1f88641b9a541b3be5478a628c001df607f19f3af3",
+      "host_invoked": false,
+      "learning_pin": "5c4d4078c43b85c1d5deec91590051c244477036e438285748d36c2a621911d6",
+      "manifest": "df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e",
+      "mode": "sequential",
+      "native_mission_event": false,
+      "new_native_epistemic_updates": 3,
+      "production_activation": false,
+      "reexecution_exact": true,
+      "refusals": [
+        {
+          "case": "retained_challenge",
+          "input_sha256": "ab0feed7e00357071f6af1edd5b54c86df5262b7514161656ccb67d2e9187630",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_event_count",
+          "input_sha256": "9cf421b25f0ae569b22332d224e930fd5d7c3f428198eee67f78911e67ca933f",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_reason",
+          "input_sha256": "b0208e8f7a7c0c0fdb56a1a859444aeef1f9ad8003c11622eecbdc9095940d28",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_immutability",
+          "input_sha256": "2ee71d2d41fe30103ca5ef060cc13944686b5f73c2741135cc97608a8b5a29c1",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_state",
+          "input_sha256": "90956474cfd346d220aada49f637216160dc5688585b1cc59f3653a36c020752",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "bool_as_integer",
+          "input_sha256": "0a616662d4c5024cddf82277e5871e1b52fc31a340f4463a7bb1cdb21e33e78f",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "extra_field",
+          "input_sha256": "98d00ff842c6c3f8d3bb4b46c1f927692731420dd48cd76cc0706976321a2e05",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "reordered",
+          "input_sha256": "c327e3b2a2c6a5b6ecb7e27b9ef119c90830843d7a6981f27bc8d62f4eea2516",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "missing_row",
+          "input_sha256": "4755e26897c635888c2bc92003de8631944bba4f6e1307b396f211bf460f90fc",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "cross_binding",
+          "input_sha256": "7b581e3bc3ca536dcfc1bf786051b321eef287f975d370d7851ddd8c9c18650a",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "noncanonical_whitespace",
+          "input_sha256": "09ff09aff6ace8ac4a7e3add39a22239f9fb1cf4371148117e7feb1bdd706704",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "duplicate_key",
+          "input_sha256": "5cfcbbe2ae1729de0ea326c53041ea969921db5bbdde77018d1a474dd30c56cd",
+          "native_learning_called": false,
+          "reason": "r20_offered_observation_bytes",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_receipt",
+          "input_sha256": "f20fd1ab6afaf6d5537bbccf8c38c8f562e436dc6cce71221698abec991673d8",
+          "native_learning_called": false,
+          "reason": "r20_independent_receipt_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_selection",
+          "input_sha256": "44ffb68ae6972face2410737f2cdf0ade750bd25a5e6f22fc5e2a59949102d50",
+          "native_learning_called": false,
+          "reason": "r20_selection_pin",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_context",
+          "input_sha256": "5c93fc64c29c6794f7713be032325436167406258e9c0fcc04918260bccc2693",
+          "native_learning_called": false,
+          "reason": "r20_member:context.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_observations",
+          "input_sha256": "09ff09aff6ace8ac4a7e3add39a22239f9fb1cf4371148117e7feb1bdd706704",
+          "native_learning_called": false,
+          "reason": "r20_member:observations.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_belief",
+          "input_sha256": "6a37bc441f9e0d6cd183027d4fbd1054cfecdb87d3712cc07f6a0fd9973c8f7d",
+          "native_learning_called": false,
+          "reason": "r20_member:belief.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_learning",
+          "input_sha256": "dfdbf732e159e53de093ee84566920d82399f389e4211608bfde283d24d29110",
+          "native_learning_called": false,
+          "reason": "r20_member:learning.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_counterexample",
+          "input_sha256": "c28a5b4d9d7c65dd529b9d70819eecf5bc1cebe9eb4eaf0650f4c934272fea8e",
+          "native_learning_called": false,
+          "reason": "r20_member:observation-interface-counterexample.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "tamper_challenged",
+          "input_sha256": "85e4ad8dae6028e3ade72a12e46275940c319991bb7f621e5e6a8c751d834dea",
+          "native_learning_called": false,
+          "reason": "r20_member:challenged-input.json",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_belief",
+          "input_sha256": "7a8d5b0412bd364b810841b483b70e98ab8e06f512c6068fb56f24b732c89d43",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_contract",
+          "input_sha256": "0b3f74fb12ef65b786cd67feacea46c24c987c6d5e31ac988613e7caf421462f",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        },
+        {
+          "case": "wrong_root_mission",
+          "input_sha256": "6965be0ba7ce5b39dd4242c95ea18ff90261499dad43b3c81f99483934533211",
+          "native_learning_called": false,
+          "reason": "r20_source_roots",
+          "reobservation_called": false
+        }
+      ],
+      "retained_counterexample_pin": "b0df84d532ac2a1e50f729f4f1ca71c4c65bd94186e60e8d428db33ac0decebf",
+      "source_receipt_pin": "ceafb284a9d8d9909bf4bf92efb0c4492ca511d85725d7d748c50615e03b7b08",
+      "verification_pin": "63e00b6871ccbe69d796378d9be45d44acdc411f6d44fa88beb448c3220903c2"
+    }
+  ],
+  "canonical_mission_kernel_repaired": false,
+  "decoded_objects": 84,
+  "decoded_roots": 32,
+  "execution_permission": false,
+  "files": {
+    "r21-r20-normal.log": "4669c2b6fa9d8f03766004873080246f0462e32c1a0d5e2e4d8761a35ccd62ee",
+    "r21-r20-normal.seconds": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/actual-observations.json": "347c5ca81aaeaa6fa2b2ad190ee731f53ab3f11bb925c8c4935978aacb4eee70",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/admission.json": "baccb8b453a1ae36a1dcab0233206b449191db2fa4426ca877e960567aa83271",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/belief.json": "8124043f9976b8893cc3e53bf75e120c0f25cf9a6d8723ad0768ebd8f6ffdbcf",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/learning.json": "9262e9e02acaca79ddb508abe990a83aeb1c5471c3d330526f83491c1b8a04d1",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/refusals.json": "223a36ee3c66e43d231ce40077b8847c49288cf311245b2a191b68a99e8e29bd",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/retained-counterexample.json": "8a26fba2dfc89162965c7f19ef7bca8f8d49b66a440c162046180f787e13f458",
+    "r21-r20-normal/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/verification.json": "cef42824013ead3a76b7c7bbe99b7da81d8a29deb261b0895f494524c8e6b1ad",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/actual-observations.json": "233575b9ecb21133b99731c7d0ddf3a19cc6217cd4243c0ef45bbe401b1ca335",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/admission.json": "e420c7d8443c39dc2459be587b1a9b72183bb4b049275c2512fa55637fef856b",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/belief.json": "bc70a11b94eac27d1be9e6d887577ff565a9a64e067e3a3e8dfb18fea60c6f73",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/learning.json": "519f07478c821d095071e6982311b50a32658c18fad38cea38b5e6aa2404dd37",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/refusals.json": "9a433eb65caf651f49c8b6e2e7aea0837d567fb78a9892d8cc3c4e38ad37772a",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/retained-counterexample.json": "efb14ea699893287f016a73557b663ed8e0eaeaae9ae35208a81c4b4c58ce4ca",
+    "r21-r20-normal/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/verification.json": "48839c6c8ca6bfc35c6eaace1c50c57373c2c30da7133c27b9b650d533154851",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/actual-observations.json": "a36fa8e2cc0fe3e5dd63a1b9d20f7a1225de21fb8c19c83e0648b968a6e13e75",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/admission.json": "5d93683327d72c9a950060baa4c33da3b9bdd728ed71204691397995b2dd0ea9",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/belief.json": "c97202bf914ee7bec469bc1f20571ad8756a98e4fee7eebf005bd3679bfe2985",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/learning.json": "80a227a792b74351f55605999cb4c35f2dbef6893e72a12ffa9cf84bacada380",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/refusals.json": "809b4463e40d58b3de0889ac9de8344b01d0b3d172048166e938c7bd83030834",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/retained-counterexample.json": "689036fb8732781a5f3eabfaad6fa1c10ab6286c67116bcb75563ed65cebb4df",
+    "r21-r20-normal/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/verification.json": "fd7c558d81821a7413552e16fd5e6960340ce7a6bba59638cea726da87ad3877",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/actual-observations.json": "8f0e7c754582dba633209e141473ec67def2ec7fab7c8d84f78753abda3b2b0b",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/admission.json": "7b68ddacdd7bc74e95380c87d688be895504a009e452f7ca3f91c8d1b2cbadcc",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/belief.json": "6cae22a47d577e0edb57c9ec17c4c72ac4b9c408d7741403a40d6054b9a8dc9a",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/learning.json": "312d6cf7d14e4cc7993bbaed0a1bec261e70867e5d5064f9cfa36d60b796d84c",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/refusals.json": "977414ece3ab6bf3cbbe818ec9e902d26ef5cb5fbe8c4d4fb96ed7b7f6af390c",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/retained-counterexample.json": "9cb0c23729c4f0cb1da969144d2b845f561b4a6435bfb19dad51a511493ac7f6",
+    "r21-r20-normal/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/verification.json": "8b9f19ee173c89ecbfa04e7a94dcae9eb0fdd5bc3b4717568d8249e2f95416bf",
+    "r21-r20-normal/result.json": "977e490e3035a4d43c4ce29c43c0c3f32bdd4e45b4702745e02b91099840bf2a",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/actual-observations.json": "71bceb7e6a8bf2129be5a55099271d17b487a3a3b671b1a9577f644266cc1d56",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/admission.json": "997f5f31378546f6c797e967ca0d57434c0b5e8549b21db46e354b20a3071325",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/belief.json": "706bc2523c210706b1f817a98b06fc8843cb241231feacfb72a5dac11e8007f8",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/learning.json": "950d7e1a4609853d5179e9229ce1494cdaa8fa41e72540b4479775b27e413665",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/refusals.json": "1a094802c414f00ffee0265dd325ca35a2b91a91bd11c943c049f14207747998",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/retained-counterexample.json": "750b3154a893a6729639b1fd660d11bc65aca04a82adcf562a4730cd26e05814",
+    "r21-r20-normal/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/verification.json": "dde14d7361760005f65fd05169e42a8de18c473525efa73c097e66abf2c743c2",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/actual-observations.json": "934ccf0704312338cdda9abd3d2c954bf5048adb68a948433d0b04b5f7043a66",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/admission.json": "922270a46baf5838dc863dc6fa267a564f04d3eb97d01465277f1807cd1415e1",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/belief.json": "ee29477cd1ffe8e4bf21b522b2c271883e635586809a6d4e4f143ac0b027ab22",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/learning.json": "725338d625322a9436910a0a74967411073c31d982a53a410a862a14a36934c4",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/refusals.json": "8ebab9d96c56637b404158dedf1d10a2b273a90553a8648ec184a52c4527e578",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/retained-counterexample.json": "f8012915ef9bf71e18775ab0967b187d0c45ddf8c0508a5129f4cc741d01c39f",
+    "r21-r20-normal/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/verification.json": "c8717bf390c5ff2328d367ada537ae97c8e982831fcd23cc7574a368df45ab5b",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/actual-observations.json": "7b581e3bc3ca536dcfc1bf786051b321eef287f975d370d7851ddd8c9c18650a",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/admission.json": "dee1057cbab0ea5b38204bfd31a0b270e8c6023aaf127a8453abbe5749fce1b2",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/belief.json": "f8626752f7c84d392d2aa4890135c58672d39afc795936377cbe8eec583bacba",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/learning.json": "d7a3bf6a802b5fdad0086474ba868cf5d95734130827be0e2b5fcd216302ca98",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/refusals.json": "a637e30fd1538080e25f9d60e79baeb6cb4f623e6f408883690645cacf80183b",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/retained-counterexample.json": "978425c268db3729216215b13ac26b69a8077240d87efde24099d27920bcf95c",
+    "r21-r20-normal/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/verification.json": "816150e981e21badda647210d7bd39caaac811c59f82cd359abd1ce722e087a1",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/actual-observations.json": "738476d2abdf27daf8752d1f88641b9a541b3be5478a628c001df607f19f3af3",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/admission.json": "3a5c1f92bfd7756e3b2802c43d3a15a69a5ce4ccfe4c6b24791fb5048801bf62",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/belief.json": "6d67051ec8b5fa2df0d29f5d9f80702c09ea2544adee019b7d82fc5523439f44",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/learning.json": "5c4d4078c43b85c1d5deec91590051c244477036e438285748d36c2a621911d6",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/refusals.json": "1e8a4a618acb34444aceb720c373064f721e3e44cab766ad43a78f3afd5998fe",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/retained-counterexample.json": "b0df84d532ac2a1e50f729f4f1ca71c4c65bd94186e60e8d428db33ac0decebf",
+    "r21-r20-normal/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/verification.json": "63e00b6871ccbe69d796378d9be45d44acdc411f6d44fa88beb448c3220903c2",
+    "r21-r20-optimized.log": "4669c2b6fa9d8f03766004873080246f0462e32c1a0d5e2e4d8761a35ccd62ee",
+    "r21-r20-optimized.seconds": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/actual-observations.json": "347c5ca81aaeaa6fa2b2ad190ee731f53ab3f11bb925c8c4935978aacb4eee70",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/admission.json": "baccb8b453a1ae36a1dcab0233206b449191db2fa4426ca877e960567aa83271",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/belief.json": "8124043f9976b8893cc3e53bf75e120c0f25cf9a6d8723ad0768ebd8f6ffdbcf",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/learning.json": "9262e9e02acaca79ddb508abe990a83aeb1c5471c3d330526f83491c1b8a04d1",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/refusals.json": "223a36ee3c66e43d231ce40077b8847c49288cf311245b2a191b68a99e8e29bd",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/retained-counterexample.json": "8a26fba2dfc89162965c7f19ef7bca8f8d49b66a440c162046180f787e13f458",
+    "r21-r20-optimized/batch/76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb/verification.json": "cef42824013ead3a76b7c7bbe99b7da81d8a29deb261b0895f494524c8e6b1ad",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/actual-observations.json": "233575b9ecb21133b99731c7d0ddf3a19cc6217cd4243c0ef45bbe401b1ca335",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/admission.json": "e420c7d8443c39dc2459be587b1a9b72183bb4b049275c2512fa55637fef856b",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/belief.json": "bc70a11b94eac27d1be9e6d887577ff565a9a64e067e3a3e8dfb18fea60c6f73",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/learning.json": "519f07478c821d095071e6982311b50a32658c18fad38cea38b5e6aa2404dd37",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/refusals.json": "9a433eb65caf651f49c8b6e2e7aea0837d567fb78a9892d8cc3c4e38ad37772a",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/retained-counterexample.json": "efb14ea699893287f016a73557b663ed8e0eaeaae9ae35208a81c4b4c58ce4ca",
+    "r21-r20-optimized/batch/f6bbedf3f1e2e98c78c1fcd86283360b85ba7a418a717146ca9399957a359a00/verification.json": "48839c6c8ca6bfc35c6eaace1c50c57373c2c30da7133c27b9b650d533154851",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/actual-observations.json": "a36fa8e2cc0fe3e5dd63a1b9d20f7a1225de21fb8c19c83e0648b968a6e13e75",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/admission.json": "5d93683327d72c9a950060baa4c33da3b9bdd728ed71204691397995b2dd0ea9",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/belief.json": "c97202bf914ee7bec469bc1f20571ad8756a98e4fee7eebf005bd3679bfe2985",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/learning.json": "80a227a792b74351f55605999cb4c35f2dbef6893e72a12ffa9cf84bacada380",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/refusals.json": "809b4463e40d58b3de0889ac9de8344b01d0b3d172048166e938c7bd83030834",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/retained-counterexample.json": "689036fb8732781a5f3eabfaad6fa1c10ab6286c67116bcb75563ed65cebb4df",
+    "r21-r20-optimized/direct/76649dc6fbcaebaff75174be3a30dd2bebcd15e8c1cf1f319afafecc539a2e8b/verification.json": "fd7c558d81821a7413552e16fd5e6960340ce7a6bba59638cea726da87ad3877",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/actual-observations.json": "8f0e7c754582dba633209e141473ec67def2ec7fab7c8d84f78753abda3b2b0b",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/admission.json": "7b68ddacdd7bc74e95380c87d688be895504a009e452f7ca3f91c8d1b2cbadcc",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/belief.json": "6cae22a47d577e0edb57c9ec17c4c72ac4b9c408d7741403a40d6054b9a8dc9a",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/learning.json": "312d6cf7d14e4cc7993bbaed0a1bec261e70867e5d5064f9cfa36d60b796d84c",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/refusals.json": "977414ece3ab6bf3cbbe818ec9e902d26ef5cb5fbe8c4d4fb96ed7b7f6af390c",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/retained-counterexample.json": "9cb0c23729c4f0cb1da969144d2b845f561b4a6435bfb19dad51a511493ac7f6",
+    "r21-r20-optimized/direct/7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f/verification.json": "8b9f19ee173c89ecbfa04e7a94dcae9eb0fdd5bc3b4717568d8249e2f95416bf",
+    "r21-r20-optimized/result.json": "977e490e3035a4d43c4ce29c43c0c3f32bdd4e45b4702745e02b91099840bf2a",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/actual-observations.json": "71bceb7e6a8bf2129be5a55099271d17b487a3a3b671b1a9577f644266cc1d56",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/admission.json": "997f5f31378546f6c797e967ca0d57434c0b5e8549b21db46e354b20a3071325",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/belief.json": "706bc2523c210706b1f817a98b06fc8843cb241231feacfb72a5dac11e8007f8",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/learning.json": "950d7e1a4609853d5179e9229ce1494cdaa8fa41e72540b4479775b27e413665",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/refusals.json": "1a094802c414f00ffee0265dd325ca35a2b91a91bd11c943c049f14207747998",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/retained-counterexample.json": "750b3154a893a6729639b1fd660d11bc65aca04a82adcf562a4730cd26e05814",
+    "r21-r20-optimized/seed/1e1a126039952fb9f12122b7eefe35ac504c104931153b4026fe18dfd4e8dac1/verification.json": "dde14d7361760005f65fd05169e42a8de18c473525efa73c097e66abf2c743c2",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/actual-observations.json": "934ccf0704312338cdda9abd3d2c954bf5048adb68a948433d0b04b5f7043a66",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/admission.json": "922270a46baf5838dc863dc6fa267a564f04d3eb97d01465277f1807cd1415e1",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/belief.json": "ee29477cd1ffe8e4bf21b522b2c271883e635586809a6d4e4f143ac0b027ab22",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/learning.json": "725338d625322a9436910a0a74967411073c31d982a53a410a862a14a36934c4",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/refusals.json": "8ebab9d96c56637b404158dedf1d10a2b273a90553a8648ec184a52c4527e578",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/retained-counterexample.json": "f8012915ef9bf71e18775ab0967b187d0c45ddf8c0508a5129f4cc741d01c39f",
+    "r21-r20-optimized/seed/d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2/verification.json": "c8717bf390c5ff2328d367ada537ae97c8e982831fcd23cc7574a368df45ab5b",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/actual-observations.json": "7b581e3bc3ca536dcfc1bf786051b321eef287f975d370d7851ddd8c9c18650a",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/admission.json": "dee1057cbab0ea5b38204bfd31a0b270e8c6023aaf127a8453abbe5749fce1b2",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/belief.json": "f8626752f7c84d392d2aa4890135c58672d39afc795936377cbe8eec583bacba",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/learning.json": "d7a3bf6a802b5fdad0086474ba868cf5d95734130827be0e2b5fcd216302ca98",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/refusals.json": "a637e30fd1538080e25f9d60e79baeb6cb4f623e6f408883690645cacf80183b",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/retained-counterexample.json": "978425c268db3729216215b13ac26b69a8077240d87efde24099d27920bcf95c",
+    "r21-r20-optimized/sequential/27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d/verification.json": "816150e981e21badda647210d7bd39caaac811c59f82cd359abd1ce722e087a1",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/actual-observations.json": "738476d2abdf27daf8752d1f88641b9a541b3be5478a628c001df607f19f3af3",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/admission.json": "3a5c1f92bfd7756e3b2802c43d3a15a69a5ce4ccfe4c6b24791fb5048801bf62",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/belief.json": "6d67051ec8b5fa2df0d29f5d9f80702c09ea2544adee019b7d82fc5523439f44",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/learning.json": "5c4d4078c43b85c1d5deec91590051c244477036e438285748d36c2a621911d6",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/refusals.json": "1e8a4a618acb34444aceb720c373064f721e3e44cab766ad43a78f3afd5998fe",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/retained-counterexample.json": "b0df84d532ac2a1e50f729f4f1ca71c4c65bd94186e60e8d428db33ac0decebf",
+    "r21-r20-optimized/sequential/df0b122e65eeb23da127350a5ddaff2517bdba6d5102d4bfc2253da879504c5e/verification.json": "63e00b6871ccbe69d796378d9be45d44acdc411f6d44fa88beb448c3220903c2"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "future_learning_candidates": 8,
+  "future_only": true,
+  "global_latest_endpoint_proven": false,
+  "historical_learning_replays": 8,
+  "host_invoked": false,
+  "independent_runner_certified": false,
+  "native_mission_event": false,
+  "new_native_epistemic_updates": 24,
+  "new_native_learn_receipt_issued": false,
+  "new_native_mission_event_issued": false,
+  "no_kernel_calls_on_refusal": true,
+  "parent_files_rehashed": 637,
+  "parent_regressions_reexecuted": false,
+  "production_activation": false,
+  "reexecutions_exact": 8,
+  "refused_fixed_evidence_inputs": 64,
+  "refused_observation_inputs": 96,
+  "refused_source_roots": 24,
+  "retained_counterexamples_reproduced": 8,
+  "run_id": "48185025604",
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R21_R20_EVIDENCE_BOUND_LEARNING_SANDBOX_PASS",
+  "tested_head": "fabd5a921abfe2879ae3b17ae9f3c6cb1af9ae69",
+  "total_refusals": 184
+}
