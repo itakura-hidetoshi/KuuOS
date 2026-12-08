@@ -1,0 +1,27 @@
+{
+  "status": "FIXED_INVENTORY_ROOT_CANDIDATE",
+  "old_root": "7a8d959d1c291a8c9143da924d0f3b60ebf73f50e7268091ef65d80c45a42eb0",
+  "corrected_root": "ec2cff2fcdd797b93708ddcf6a39b2d39ee67205939db7d6db44bba1cda23910",
+  "previous_head": "37fce7d1b9321c74c83a26e0987013ac38e4daf1",
+  "previous_run": 48051517339,
+  "previous_job": 147426142070,
+  "first_failed_check": "INVENTORY_ROOT",
+  "failure_excerpt": "2026-12-08T11:37:21.2966302Z Traceback (most recent call last):\n2026-12-08T11:37:21.2972230Z   File \"/home/runner/work/KuuOS/KuuOS/scripts/qi_ci_remote_archive_r4.py\", line 317, in <module>\n2026-12-08T11:37:21.2973947Z   File \"/home/runner/work/KuuOS/KuuOS/scripts/qi_ci_remote_archive_r4.py\", line 307, in main\n2026-12-08T11:37:21.2975653Z   File \"/home/runner/work/KuuOS/KuuOS/scripts/qi_ci_remote_archive_r4.py\", line 269, in self_test\n2026-12-08T11:37:21.2977093Z   File \"/home/runner/work/KuuOS/KuuOS/scripts/qi_ci_remote_archive_r4.py\", line 79, in inventory\n2026-12-08T11:37:21.2977864Z     need(bytes_digest(raw) == ROOT, \"INVENTORY_ROOT\")\n2026-12-08T11:37:21.2979304Z   File \"/home/runner/work/KuuOS/KuuOS/scripts/qi_ci_remote_archive_r4.py\", line 26, in need\n2026-12-08T11:37:21.2980408Z RuntimeError: INVENTORY_ROOT\n2026-12-08T11:37:21.3173794Z ##[error]Process completed with exit code 1.",
+  "scope_count": 28,
+  "unchanged_rows": 27,
+  "changed_row": {
+    "artifact_id": 16156029007,
+    "run_id": 48026256151,
+    "head": "4e8ef6f43c6ec71ca7f9d9a5929943fb25d6d833",
+    "bytes": 28312978,
+    "old_sha256": "d8a5a729dc6c689be44363c78bd72bd4762ae3daccaa849cdc9892eb86a2950a",
+    "actual_sha256": "d8a5a729dc6c689be44363c78bd72bd4762ae3daccaa849cdc9892eb86a2950b",
+    "actual_crc": "PASS",
+    "actual_zip_entries": 12,
+    "source": "GitHub MCP download, local file SHA-256 and zipfile.testzip; two GitHub metadata reads agree"
+  },
+  "inventory_blob": "980fda565f0511ff23032ff77235fbc70b9af1f1",
+  "original_r4_files_retained": true,
+  "lean_certification": false,
+  "merge_authority": false
+}
