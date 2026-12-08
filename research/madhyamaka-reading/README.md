@@ -45,3 +45,5 @@
 - [読解 02.04 観去来品第二 第四偈・述定と独立性](readings/02-04.md)・[Lean](lean/Ch02V04ScopedRetention.lean)・[検査記録](verification/02-04-lean-web-01.md)
 
 - [読解 02.05 観去来品第二 第五偈・二つの役割と二つの去](readings/02-05.md)・[Lean](lean/Ch02V05DistinctWitnesses.lean)・[検査記録](verification/02-05-lean-web-01.md)
+
+- [読解 02.06 観去来品第二 第六偈・作用と担い手](readings/02-06.md)・[Lean](lean/Ch02V06ActorAndRole.lean)・[検査記録](verification/02-06-lean-web-01.md)
