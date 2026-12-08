@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent.py", line 271, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
+                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent.py", line 254, in run
+    d=Path(tmp)/'r9';scope['run'](repo,d)
+                     ~~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_bridge_v9_r21_r9_independent.py", line 306, in run
+    other=Bridge(owner,port,mstore,mpin)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent.py", line 222, in hook
+    need(org.values==wanted and evidence==fixed['organization'],'independent_organization')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent.py", line 13, in need
+    if not ok:raise ValueError(k)
+              ^^^^^^^^^^^^^^^^^^^
+ValueError: independent_organization
