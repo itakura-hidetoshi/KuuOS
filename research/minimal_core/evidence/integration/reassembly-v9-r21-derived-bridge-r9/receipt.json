@@ -1,0 +1,1476 @@
+{
+  "R8_independent_exact": true,
+  "R8_independent_saved_head": "b72d902167e82c42d25f2266166eba97f90dbc4a",
+  "actual_deaths": 8,
+  "boots": 20,
+  "bridge_decisions": 192,
+  "bridge_reads": 64,
+  "bridge_refusals": 128,
+  "cross_domain_equal_content_hashes": 0,
+  "cycle_reads": 540,
+  "cycle_refusals": 6756,
+  "cycle_root_decisions": 7296,
+  "deaths": [
+    {
+      "mode": "sequential",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 14,
+        "ready_observed": true,
+        "reserved_tip": "c6937c1b3ec2fbee3006b79f4f0af7e47c908a027cf656aa19401b3c05a5e3e5",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "unified_tip": "9befe4c77b82f52158ecf080a170c4eaab9d5f9e4f207c3a1104ade652567644"
+      },
+      "route": "legacy_first"
+    },
+    {
+      "mode": "sequential",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 14,
+        "ready_observed": true,
+        "reserved_tip": "c6937c1b3ec2fbee3006b79f4f0af7e47c908a027cf656aa19401b3c05a5e3e5",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "unified_tip": "a93db250f86303e7d0d1407ecb04cf52fa9efd7095e9bd83c5871374a22f579c"
+      },
+      "route": "cycle_first"
+    },
+    {
+      "mode": "batch",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 14,
+        "ready_observed": true,
+        "reserved_tip": "c6937c1b3ec2fbee3006b79f4f0af7e47c908a027cf656aa19401b3c05a5e3e5",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "unified_tip": "e3d3e4704cfee983ef0ebc854405043eb6be0766fc27ab0c7756a244dd703f0b"
+      },
+      "route": "legacy_first"
+    },
+    {
+      "mode": "batch",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 14,
+        "ready_observed": true,
+        "reserved_tip": "c6937c1b3ec2fbee3006b79f4f0af7e47c908a027cf656aa19401b3c05a5e3e5",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "unified_tip": "13839296b12bfec5722629453324da5da85f9dfa57e09ddd6a09dcbd968136f1"
+      },
+      "route": "cycle_first"
+    },
+    {
+      "mode": "seed",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 13,
+        "ready_observed": true,
+        "reserved_tip": "b95f317df25888cc9481c77329acea23fc5b9dcfc579cbcee536b9da0f3ec083",
+        "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+        "unified_tip": "9809cdd7dba0340ca2e39f92bd6964cb2746740ae2f283d037a9424363c7bb43"
+      },
+      "route": "legacy_first"
+    },
+    {
+      "mode": "seed",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 13,
+        "ready_observed": true,
+        "reserved_tip": "b95f317df25888cc9481c77329acea23fc5b9dcfc579cbcee536b9da0f3ec083",
+        "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+        "unified_tip": "42ef95f5c9a8b156a6bb37d4017ab8a33123356fcd22279c9d6f035fa30907c3"
+      },
+      "route": "cycle_first"
+    },
+    {
+      "mode": "direct",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 13,
+        "ready_observed": true,
+        "reserved_tip": "b95f317df25888cc9481c77329acea23fc5b9dcfc579cbcee536b9da0f3ec083",
+        "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+        "unified_tip": "b7eed074025d64e8e8c2bd2386f5b3ee0c2f039208458e6fbe75c6aea8620465"
+      },
+      "route": "legacy_first"
+    },
+    {
+      "mode": "direct",
+      "record": {
+        "exitcode": -9,
+        "group_nonrunning": true,
+        "incarnation": 13,
+        "ready_observed": true,
+        "reserved_tip": "b95f317df25888cc9481c77329acea23fc5b9dcfc579cbcee536b9da0f3ec083",
+        "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+        "unified_tip": "2cbba8ed601d8bef099ba42ac4913953531d3e1a20bd17a947b97bba65319fbc"
+      },
+      "route": "cycle_first"
+    }
+  ],
+  "derived_views_per_manifest": 6,
+  "equal_content_distinct_bindings": true,
+  "execution_permission": false,
+  "external_supervisor_loss_recovered": false,
+  "files": {
+    "r21-r9-normal.log": "15fc8e9f13ac18d2f0ae053e8d88cfe3a7b381263f89de015e746824a01afffc",
+    "r21-r9-normal/batch-cycle_first-fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb.json": "fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb",
+    "r21-r9-normal/batch-cycle_first-manifest.json": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+    "r21-r9-normal/batch-cycle_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-normal/batch-cycle_first-rejected-edge.json": "b773b41e7cbee6ed69ac2292d4a9f7514363020c5828ab93722457c277724884",
+    "r21-r9-normal/batch-cycle_first-unified.jsonl": "0a7ac5bfbcb12968eab6180362b60871a180cc1c0c0ba4e690c0e3c1af15da03",
+    "r21-r9-normal/batch-legacy_first-556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28.json": "556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28",
+    "r21-r9-normal/batch-legacy_first-manifest.json": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+    "r21-r9-normal/batch-legacy_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-normal/batch-legacy_first-rejected-edge.json": "b773b41e7cbee6ed69ac2292d4a9f7514363020c5828ab93722457c277724884",
+    "r21-r9-normal/batch-legacy_first-unified.jsonl": "8def1aa3755251650511f6b41940fc493f5fdba208e7445ddd96b650e064a4a2",
+    "r21-r9-normal/direct-cycle_first-b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2.json": "b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2",
+    "r21-r9-normal/direct-cycle_first-manifest.json": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+    "r21-r9-normal/direct-cycle_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-normal/direct-cycle_first-rejected-edge.json": "01e6d63e89ac365f159f38cf0186d1506b43bdceedeb5e5c475d2c99ff95cd75",
+    "r21-r9-normal/direct-cycle_first-unified.jsonl": "b459aef40db5dbcf245590fa566610fc04721da2595ab18536a391583cf81f96",
+    "r21-r9-normal/direct-legacy_first-031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b.json": "031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b",
+    "r21-r9-normal/direct-legacy_first-manifest.json": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+    "r21-r9-normal/direct-legacy_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-normal/direct-legacy_first-rejected-edge.json": "01e6d63e89ac365f159f38cf0186d1506b43bdceedeb5e5c475d2c99ff95cd75",
+    "r21-r9-normal/direct-legacy_first-unified.jsonl": "66c9a817328858c8fceede8ece0d2c4c4c2163d968e28094ae1f683ce6219792",
+    "r21-r9-normal/result.json": "a17b705099911b195b0f21ebc4bd0988ee3cae7f48ea7a6c888c7de3701b9762",
+    "r21-r9-normal/seed-cycle_first-3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4.json": "3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4",
+    "r21-r9-normal/seed-cycle_first-manifest.json": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+    "r21-r9-normal/seed-cycle_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-normal/seed-cycle_first-rejected-edge.json": "daccff975c95e2adf9dbc7d738026c8bff3832444c0cab89e1dafec334ce4a15",
+    "r21-r9-normal/seed-cycle_first-unified.jsonl": "c214554075d3632ff3f412b9cce4d275ef4df2f61aa0fa243864f048cb556f53",
+    "r21-r9-normal/seed-legacy_first-76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72.json": "76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72",
+    "r21-r9-normal/seed-legacy_first-manifest.json": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+    "r21-r9-normal/seed-legacy_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-normal/seed-legacy_first-rejected-edge.json": "daccff975c95e2adf9dbc7d738026c8bff3832444c0cab89e1dafec334ce4a15",
+    "r21-r9-normal/seed-legacy_first-unified.jsonl": "f046bf63cd59680917d01e2a3481c161999473919558ac3e19f0c1942fc1df79",
+    "r21-r9-normal/sequential-cycle_first-f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3.json": "f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3",
+    "r21-r9-normal/sequential-cycle_first-manifest.json": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+    "r21-r9-normal/sequential-cycle_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-normal/sequential-cycle_first-rejected-edge.json": "7636d387deec376f06adff38e9f4d12ce545ae57f018130b8d40cc7bcf4744a3",
+    "r21-r9-normal/sequential-cycle_first-unified.jsonl": "3f5ac6a39ed8869881ce1905a6de72850928f8b0b9462222822afdc84d1ee62f",
+    "r21-r9-normal/sequential-legacy_first-e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76.json": "e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76",
+    "r21-r9-normal/sequential-legacy_first-manifest.json": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+    "r21-r9-normal/sequential-legacy_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-normal/sequential-legacy_first-rejected-edge.json": "7636d387deec376f06adff38e9f4d12ce545ae57f018130b8d40cc7bcf4744a3",
+    "r21-r9-normal/sequential-legacy_first-unified.jsonl": "ff24f53753c0f7772458e49029c3dd9a8fafe87fd3e0095db531dd1fc88e7f6b",
+    "r21-r9-optimized.log": "15fc8e9f13ac18d2f0ae053e8d88cfe3a7b381263f89de015e746824a01afffc",
+    "r21-r9-optimized/batch-cycle_first-fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb.json": "fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb",
+    "r21-r9-optimized/batch-cycle_first-manifest.json": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+    "r21-r9-optimized/batch-cycle_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-optimized/batch-cycle_first-rejected-edge.json": "b773b41e7cbee6ed69ac2292d4a9f7514363020c5828ab93722457c277724884",
+    "r21-r9-optimized/batch-cycle_first-unified.jsonl": "0a7ac5bfbcb12968eab6180362b60871a180cc1c0c0ba4e690c0e3c1af15da03",
+    "r21-r9-optimized/batch-legacy_first-556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28.json": "556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28",
+    "r21-r9-optimized/batch-legacy_first-manifest.json": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+    "r21-r9-optimized/batch-legacy_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-optimized/batch-legacy_first-rejected-edge.json": "b773b41e7cbee6ed69ac2292d4a9f7514363020c5828ab93722457c277724884",
+    "r21-r9-optimized/batch-legacy_first-unified.jsonl": "8def1aa3755251650511f6b41940fc493f5fdba208e7445ddd96b650e064a4a2",
+    "r21-r9-optimized/direct-cycle_first-b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2.json": "b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2",
+    "r21-r9-optimized/direct-cycle_first-manifest.json": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+    "r21-r9-optimized/direct-cycle_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-optimized/direct-cycle_first-rejected-edge.json": "01e6d63e89ac365f159f38cf0186d1506b43bdceedeb5e5c475d2c99ff95cd75",
+    "r21-r9-optimized/direct-cycle_first-unified.jsonl": "b459aef40db5dbcf245590fa566610fc04721da2595ab18536a391583cf81f96",
+    "r21-r9-optimized/direct-legacy_first-031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b.json": "031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b",
+    "r21-r9-optimized/direct-legacy_first-manifest.json": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+    "r21-r9-optimized/direct-legacy_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-optimized/direct-legacy_first-rejected-edge.json": "01e6d63e89ac365f159f38cf0186d1506b43bdceedeb5e5c475d2c99ff95cd75",
+    "r21-r9-optimized/direct-legacy_first-unified.jsonl": "66c9a817328858c8fceede8ece0d2c4c4c2163d968e28094ae1f683ce6219792",
+    "r21-r9-optimized/result.json": "a17b705099911b195b0f21ebc4bd0988ee3cae7f48ea7a6c888c7de3701b9762",
+    "r21-r9-optimized/seed-cycle_first-3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4.json": "3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4",
+    "r21-r9-optimized/seed-cycle_first-manifest.json": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+    "r21-r9-optimized/seed-cycle_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-optimized/seed-cycle_first-rejected-edge.json": "daccff975c95e2adf9dbc7d738026c8bff3832444c0cab89e1dafec334ce4a15",
+    "r21-r9-optimized/seed-cycle_first-unified.jsonl": "c214554075d3632ff3f412b9cce4d275ef4df2f61aa0fa243864f048cb556f53",
+    "r21-r9-optimized/seed-legacy_first-76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72.json": "76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72",
+    "r21-r9-optimized/seed-legacy_first-manifest.json": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+    "r21-r9-optimized/seed-legacy_first-projection.jsonl": "c7b87d2654f9687a95ee3c7ffbf5ab74c2a4fbaac04ecd412814726590337630",
+    "r21-r9-optimized/seed-legacy_first-rejected-edge.json": "daccff975c95e2adf9dbc7d738026c8bff3832444c0cab89e1dafec334ce4a15",
+    "r21-r9-optimized/seed-legacy_first-unified.jsonl": "f046bf63cd59680917d01e2a3481c161999473919558ac3e19f0c1942fc1df79",
+    "r21-r9-optimized/sequential-cycle_first-f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3.json": "f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3",
+    "r21-r9-optimized/sequential-cycle_first-manifest.json": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+    "r21-r9-optimized/sequential-cycle_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-optimized/sequential-cycle_first-rejected-edge.json": "7636d387deec376f06adff38e9f4d12ce545ae57f018130b8d40cc7bcf4744a3",
+    "r21-r9-optimized/sequential-cycle_first-unified.jsonl": "3f5ac6a39ed8869881ce1905a6de72850928f8b0b9462222822afdc84d1ee62f",
+    "r21-r9-optimized/sequential-legacy_first-e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76.json": "e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76",
+    "r21-r9-optimized/sequential-legacy_first-manifest.json": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+    "r21-r9-optimized/sequential-legacy_first-projection.jsonl": "9312e5840750b76a6ba9faf5a06ac7b9866ac9359da7706bc9bd31c7ed94a567",
+    "r21-r9-optimized/sequential-legacy_first-rejected-edge.json": "7636d387deec376f06adff38e9f4d12ce545ae57f018130b8d40cc7bcf4744a3",
+    "r21-r9-optimized/sequential-legacy_first-unified.jsonl": "ff24f53753c0f7772458e49029c3dd9a8fafe87fd3e0095db531dd1fc88e7f6b"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "global_revocation_certified": false,
+  "graph_nodes": 118,
+  "historical_cross_domain_edges_certified": false,
+  "legacy_reads": 12,
+  "legacy_refusals": 788,
+  "legacy_root_decisions": 800,
+  "live_cycle_publications": 8,
+  "live_legacy_publications": 4,
+  "manifest_cases": 8,
+  "production_authority": false,
+  "refusals": [
+    "sequential-legacy_first:missing_pin",
+    "sequential-legacy_first:missing_object",
+    "sequential-legacy_first:corrupt_object",
+    "sequential-legacy_first:invented_edge",
+    "sequential-legacy_first:unknown_view",
+    "sequential-legacy_first:wrong_ticket",
+    "sequential-legacy_first:legacy:gate",
+    "sequential-legacy_first:legacy:worker_cycle",
+    "sequential-legacy_first:legacy:worker_legacy",
+    "sequential-legacy_first:legacy:bridge_frozen",
+    "sequential-legacy_first:legacy:stale_surviving_ticket",
+    "sequential-legacy_first:legacy:cross_domain_blocked",
+    "sequential-legacy_first:legacy:revoked_source_generate",
+    "sequential-legacy_first:cycle:gate",
+    "sequential-legacy_first:cycle:worker_cycle",
+    "sequential-legacy_first:cycle:worker_legacy",
+    "sequential-legacy_first:cycle:bridge_frozen",
+    "sequential-legacy_first:dead_bridge",
+    "sequential-cycle_first:missing_pin",
+    "sequential-cycle_first:missing_object",
+    "sequential-cycle_first:corrupt_object",
+    "sequential-cycle_first:invented_edge",
+    "sequential-cycle_first:unknown_view",
+    "sequential-cycle_first:wrong_ticket",
+    "sequential-cycle_first:cycle:gate",
+    "sequential-cycle_first:cycle:worker_cycle",
+    "sequential-cycle_first:cycle:worker_legacy",
+    "sequential-cycle_first:cycle:bridge_frozen",
+    "sequential-cycle_first:cycle:stale_surviving_ticket",
+    "sequential-cycle_first:cycle:cross_domain_blocked",
+    "sequential-cycle_first:cycle:revoked_source_generate",
+    "sequential-cycle_first:legacy:gate",
+    "sequential-cycle_first:legacy:worker_cycle",
+    "sequential-cycle_first:legacy:worker_legacy",
+    "sequential-cycle_first:legacy:bridge_frozen",
+    "sequential-cycle_first:dead_bridge",
+    "batch-legacy_first:missing_pin",
+    "batch-legacy_first:missing_object",
+    "batch-legacy_first:corrupt_object",
+    "batch-legacy_first:invented_edge",
+    "batch-legacy_first:unknown_view",
+    "batch-legacy_first:wrong_ticket",
+    "batch-legacy_first:legacy:gate",
+    "batch-legacy_first:legacy:worker_cycle",
+    "batch-legacy_first:legacy:worker_legacy",
+    "batch-legacy_first:legacy:bridge_frozen",
+    "batch-legacy_first:legacy:stale_surviving_ticket",
+    "batch-legacy_first:legacy:cross_domain_blocked",
+    "batch-legacy_first:legacy:revoked_source_generate",
+    "batch-legacy_first:cycle:gate",
+    "batch-legacy_first:cycle:worker_cycle",
+    "batch-legacy_first:cycle:worker_legacy",
+    "batch-legacy_first:cycle:bridge_frozen",
+    "batch-legacy_first:dead_bridge",
+    "batch-cycle_first:missing_pin",
+    "batch-cycle_first:missing_object",
+    "batch-cycle_first:corrupt_object",
+    "batch-cycle_first:invented_edge",
+    "batch-cycle_first:unknown_view",
+    "batch-cycle_first:wrong_ticket",
+    "batch-cycle_first:cycle:gate",
+    "batch-cycle_first:cycle:worker_cycle",
+    "batch-cycle_first:cycle:worker_legacy",
+    "batch-cycle_first:cycle:bridge_frozen",
+    "batch-cycle_first:cycle:stale_surviving_ticket",
+    "batch-cycle_first:cycle:cross_domain_blocked",
+    "batch-cycle_first:cycle:revoked_source_generate",
+    "batch-cycle_first:legacy:gate",
+    "batch-cycle_first:legacy:worker_cycle",
+    "batch-cycle_first:legacy:worker_legacy",
+    "batch-cycle_first:legacy:bridge_frozen",
+    "batch-cycle_first:dead_bridge",
+    "seed-legacy_first:missing_pin",
+    "seed-legacy_first:missing_object",
+    "seed-legacy_first:corrupt_object",
+    "seed-legacy_first:invented_edge",
+    "seed-legacy_first:unknown_view",
+    "seed-legacy_first:wrong_ticket",
+    "seed-legacy_first:legacy:read_only_owner",
+    "seed-legacy_first:legacy:read_only_worker",
+    "seed-legacy_first:legacy:stopped_bridge",
+    "seed-legacy_first:legacy:stale_surviving_ticket",
+    "seed-legacy_first:legacy:cross_domain_blocked",
+    "seed-legacy_first:legacy:revoked_source_generate",
+    "seed-legacy_first:cycle:gate",
+    "seed-legacy_first:cycle:worker_cycle",
+    "seed-legacy_first:cycle:worker_legacy",
+    "seed-legacy_first:cycle:bridge_frozen",
+    "seed-legacy_first:dead_bridge",
+    "seed-cycle_first:missing_pin",
+    "seed-cycle_first:missing_object",
+    "seed-cycle_first:corrupt_object",
+    "seed-cycle_first:invented_edge",
+    "seed-cycle_first:unknown_view",
+    "seed-cycle_first:wrong_ticket",
+    "seed-cycle_first:cycle:gate",
+    "seed-cycle_first:cycle:worker_cycle",
+    "seed-cycle_first:cycle:worker_legacy",
+    "seed-cycle_first:cycle:bridge_frozen",
+    "seed-cycle_first:cycle:stale_surviving_ticket",
+    "seed-cycle_first:cycle:cross_domain_blocked",
+    "seed-cycle_first:cycle:revoked_source_generate",
+    "seed-cycle_first:legacy:read_only_owner",
+    "seed-cycle_first:legacy:read_only_worker",
+    "seed-cycle_first:legacy:stopped_bridge",
+    "seed-cycle_first:dead_bridge",
+    "direct-legacy_first:missing_pin",
+    "direct-legacy_first:missing_object",
+    "direct-legacy_first:corrupt_object",
+    "direct-legacy_first:invented_edge",
+    "direct-legacy_first:unknown_view",
+    "direct-legacy_first:wrong_ticket",
+    "direct-legacy_first:legacy:read_only_owner",
+    "direct-legacy_first:legacy:read_only_worker",
+    "direct-legacy_first:legacy:stopped_bridge",
+    "direct-legacy_first:legacy:stale_surviving_ticket",
+    "direct-legacy_first:legacy:cross_domain_blocked",
+    "direct-legacy_first:legacy:revoked_source_generate",
+    "direct-legacy_first:cycle:gate",
+    "direct-legacy_first:cycle:worker_cycle",
+    "direct-legacy_first:cycle:worker_legacy",
+    "direct-legacy_first:cycle:bridge_frozen",
+    "direct-legacy_first:dead_bridge",
+    "direct-cycle_first:missing_pin",
+    "direct-cycle_first:missing_object",
+    "direct-cycle_first:corrupt_object",
+    "direct-cycle_first:invented_edge",
+    "direct-cycle_first:unknown_view",
+    "direct-cycle_first:wrong_ticket",
+    "direct-cycle_first:cycle:gate",
+    "direct-cycle_first:cycle:worker_cycle",
+    "direct-cycle_first:cycle:worker_legacy",
+    "direct-cycle_first:cycle:bridge_frozen",
+    "direct-cycle_first:cycle:stale_surviving_ticket",
+    "direct-cycle_first:cycle:cross_domain_blocked",
+    "direct-cycle_first:cycle:revoked_source_generate",
+    "direct-cycle_first:legacy:read_only_owner",
+    "direct-cycle_first:legacy:read_only_worker",
+    "direct-cycle_first:legacy:stopped_bridge",
+    "direct-cycle_first:dead_bridge"
+  ],
+  "rows": [
+    {
+      "final_sha256": "ff24f53753c0f7772458e49029c3dd9a8fafe87fd3e0095db531dd1fc88e7f6b",
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "80718c0ea502225da248a27e48e045896f09d9c5e385a9069dc71e3f2de7c89c",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "tip": "98288a5e3e8c3c5aa51b9adf0f072f32cf0db2b3d95c71d83b3e05959bdb59e0"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "mode": "sequential",
+      "phases": [
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+            "cycle": [
+              45,
+              183,
+              "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "87cf89e3572c8ba0b6a425a1140788922f60a4de5e1f95eb9be21bd032378fa6",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "00adf20246da60232fd86e48ef9f6fa93f5f86726b3445165e8f4e624cfce7c4"
+          },
+          "views": {
+            "allowed": [
+              "view/cycle-local",
+              "view/grave-from-cycle"
+            ],
+            "content_sha256": {
+              "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+              "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d"
+            },
+            "denied": [
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "d034136d8dbd3cbe9590c752ba7eb1132ab4eb812054243870ccffd95802d1d1",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "9befe4c77b82f52158ecf080a170c4eaab9d5f9e4f207c3a1104ade652567644"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "e2cb54d762f329f8f8f0161d1bdf10bec5841b1338802b7692c3536648a04b5d",
+      "recovered": {
+        "anchor": "e252003f5ab838c16b13e6ea2f926ee57658ca88a1b7018786c16ed618077d76",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "8583780ab12bb855d4bc12982d4f774feecc760d2f4c90785a304b23c107a6bb",
+        "term": "4e85166eaf11f8bfb933a8a155262a6a567f5e42d88a3d35f1e01a8d9fefe3f8",
+        "tip": "ed067b47277d8bedd66d5a241db3a34e87f22f7619e153df049f3001d504c498"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "legacy_first"
+    },
+    {
+      "final_sha256": "3f5ac6a39ed8869881ce1905a6de72850928f8b0b9462222822afdc84d1ee62f",
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "80718c0ea502225da248a27e48e045896f09d9c5e385a9069dc71e3f2de7c89c",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "tip": "98288a5e3e8c3c5aa51b9adf0f072f32cf0db2b3d95c71d83b3e05959bdb59e0"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "27d733b0fd5b36e1e62d712ab181c96deaf88f539df98dc4ef8a1c4b7cba723d",
+      "mode": "sequential",
+      "phases": [
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              1,
+              24,
+              "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+            ],
+            "point": "3083c96c4103bb6255101848d7cccaa50e3918d94b58c1ffa1b309d7a24a21ea",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "ae2f72edadfe00c60f06b7573e8aff237e4e5245dcfc21a5a514b08e71418ba0"
+          },
+          "views": {
+            "allowed": [
+              "view/grave-local",
+              "view/cycle-from-grave"
+            ],
+            "content_sha256": {
+              "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+              "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+            },
+            "denied": [
+              "view/cycle-local",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "946701e37f2df9526b1cf12a65af2fc6a4bc40a37406c22a103cad69d125345a",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "a93db250f86303e7d0d1407ecb04cf52fa9efd7095e9bd83c5871374a22f579c"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "e2cb54d762f329f8f8f0161d1bdf10bec5841b1338802b7692c3536648a04b5d",
+      "recovered": {
+        "anchor": "f5cad39e942935d96b4483cfc0ffd4dce11d17e7225c82b66032e0ef7ba607b3",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "fa0f7893adc15fc97d079b10db1e0f80cde5f857c796277b072af97955783cac",
+        "term": "4e85166eaf11f8bfb933a8a155262a6a567f5e42d88a3d35f1e01a8d9fefe3f8",
+        "tip": "3f611033689aee5fee361769a45c7572026fa2e2e37409a1acf23d585c6570e1"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "cycle_first"
+    },
+    {
+      "final_sha256": "8def1aa3755251650511f6b41940fc493f5fdba208e7445ddd96b650e064a4a2",
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "8e164618c8abccb33f67f5d85f1318fe470d771872dc9bdad9287443c9ac278f",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "tip": "09120c2209075dc4c9da99fb7d846497abf7e2958bd0dbd75599bbd25b670d49"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "mode": "batch",
+      "phases": [
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+            "cycle": [
+              45,
+              183,
+              "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "35e72d44d3ec52bfa025c6da061a23e99306794ffc58531a0a202956d719b887",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "3d082d264f9aeded50b931cddf536a8f8056a6e4c333e679b7cb15aa44cdefa9"
+          },
+          "views": {
+            "allowed": [
+              "view/cycle-local",
+              "view/grave-from-cycle"
+            ],
+            "content_sha256": {
+              "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+              "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d"
+            },
+            "denied": [
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "1ab7a65340d50e63e61e89cbe01bc83319362383b05cf76772ff746f5bbbbd58",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "e3d3e4704cfee983ef0ebc854405043eb6be0766fc27ab0c7756a244dd703f0b"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "250eab77580cb7929c5f990e19d0bedcc142490a0dc9a8696841e3e01c2f2228",
+      "recovered": {
+        "anchor": "556ba920b5a31b8c2a9a3a6973e74d647f0e623d38dafe8d3f05c8ed507e1f28",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "907f0b1eefc0bba5e51ac591f790232cc47670aa6aa8a61b7928ab038ed97613",
+        "term": "4e85166eaf11f8bfb933a8a155262a6a567f5e42d88a3d35f1e01a8d9fefe3f8",
+        "tip": "4a98d1488844d46668b62b2ebb66916ede7559b53785d4127eeb02f73e88cb12"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "legacy_first"
+    },
+    {
+      "final_sha256": "0a7ac5bfbcb12968eab6180362b60871a180cc1c0c0ba4e690c0e3c1af15da03",
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "8e164618c8abccb33f67f5d85f1318fe470d771872dc9bdad9287443c9ac278f",
+        "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+        "tip": "09120c2209075dc4c9da99fb7d846497abf7e2958bd0dbd75599bbd25b670d49"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "76a8be58ade235682b5b53a0aae5223def9847b6bd2aa3e7e7a79c207ed0b9bb",
+      "mode": "batch",
+      "phases": [
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              1,
+              24,
+              "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+            ],
+            "point": "6024564c3ed97b58e7b07324e0f82e5ff49afaf4027b543a38eb993f1d7543e8",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "a271a1a0b69372490a164d62f241fe66cff7bf61bac548b187d5862aecea40a9"
+          },
+          "views": {
+            "allowed": [
+              "view/grave-local",
+              "view/cycle-from-grave"
+            ],
+            "content_sha256": {
+              "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+              "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+            },
+            "denied": [
+              "view/cycle-local",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "1507043e1f4d31ce416761429611252b5eaf49b21aca199f5217f916cf16f093",
+            "term": "3634cff40a0adbbdbc70582f272e3138db6f1bd572cb617ca87c26a2e6ca0626",
+            "tip": "13839296b12bfec5722629453324da5da85f9dfa57e09ddd6a09dcbd968136f1"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "250eab77580cb7929c5f990e19d0bedcc142490a0dc9a8696841e3e01c2f2228",
+      "recovered": {
+        "anchor": "fdcfef20be235dc684fd00fc25734bf7703f1dcf2265b9f65997377470353fdb",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "a78b316c8e593aa4050792a36a5dd8aafa9c2c19248d2a1e06ffadcae26cc4a0",
+        "term": "4e85166eaf11f8bfb933a8a155262a6a567f5e42d88a3d35f1e01a8d9fefe3f8",
+        "tip": "25763d2fe6aba0527f9573bf524729ec064bcd9f02cd1dcc9123ecff23ef7672"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "cycle_first"
+    },
+    {
+      "final_sha256": "f046bf63cd59680917d01e2a3481c161999473919558ac3e19f0c1942fc1df79",
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "9f56a3169f3150a8fc4232cc747b21aec094f7bbe9e0ff3bc93c38765c9935be",
+        "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+        "tip": "eb631e61b914437a733a96a18f2e1c2b6fa1eea65b81554febe11b96fca649e1"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "mode": "seed",
+      "phases": [
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+            "cycle": [
+              45,
+              183,
+              "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "becf9821b449357187a8982f236dedd634ba8fa1b00af515735e86fcf9f27f29",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "f065e373204d51755f3bbefb85b251006831744af453f19a272d71d73de2e23a"
+          },
+          "views": {
+            "allowed": [
+              "view/cycle-local",
+              "view/grave-from-cycle"
+            ],
+            "content_sha256": {
+              "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+              "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d"
+            },
+            "denied": [
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "55c389896a5ee61c11cf8e7fa572ad3655f77e6792a9cdf71bf38785f25c855b",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "9809cdd7dba0340ca2e39f92bd6964cb2746740ae2f283d037a9424363c7bb43"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "64092597dafdd565210c4275d04749d08918931666dc0bd42464ac99b2e159e9",
+      "recovered": {
+        "anchor": "76bbf80e0520bcd9286b131e6cd3907d0d2903740981513cedf27bbd6f739e72",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "141f45ba24dadeb6ad77548acd3228e428b5fb012b3bc000364fa5e371abddfd",
+        "term": "cb85a2e1ef08d22ede190a7cce653eafedd40260ae9e118548e2fedb4144af38",
+        "tip": "9e49769f5a639461dc89e272c587b213551c36bcac6ceb3dd4c3fc0eaf0aaf26"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "legacy_first"
+    },
+    {
+      "final_sha256": "c214554075d3632ff3f412b9cce4d275ef4df2f61aa0fa243864f048cb556f53",
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "9f56a3169f3150a8fc4232cc747b21aec094f7bbe9e0ff3bc93c38765c9935be",
+        "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+        "tip": "eb631e61b914437a733a96a18f2e1c2b6fa1eea65b81554febe11b96fca649e1"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "d35cbf4c16de2884ab1c6b871e5564b4589d8b0113df3563d90bf007f5a21ab2",
+      "mode": "seed",
+      "phases": [
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              1,
+              24,
+              "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+            ],
+            "point": "767ac2dfa0164a9951d2f19fdae13a90ebce1788d31a603841e84df7b24c582e",
+            "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+            "tip": "ab294ffc201c8f60b07c670a08bf8734feb46ae7d870e074afd4fd23798beaeb"
+          },
+          "views": {
+            "allowed": [
+              "view/grave-local",
+              "view/cycle-from-grave"
+            ],
+            "content_sha256": {
+              "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+              "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+            },
+            "denied": [
+              "view/cycle-local",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "9b957392fab0ec0cd49eb7b96379cabea0962b5dca94ee308d826935b9ebd041",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "42ef95f5c9a8b156a6bb37d4017ab8a33123356fcd22279c9d6f035fa30907c3"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "64092597dafdd565210c4275d04749d08918931666dc0bd42464ac99b2e159e9",
+      "recovered": {
+        "anchor": "3f5b4b333de53abc1b260d4fe9d7e7c3d9c64bd551e04d5539afa74f17313ce4",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "0cdc3a461273a41b1e7919694717656bf6245d5eac98c2d13acd6040e45ce38f",
+        "term": "cb85a2e1ef08d22ede190a7cce653eafedd40260ae9e118548e2fedb4144af38",
+        "tip": "c3b5b00dcce48acf55961ba67b50ec9842b4cd4f26d747d305a6de18da54f4f3"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "cycle_first"
+    },
+    {
+      "final_sha256": "66c9a817328858c8fceede8ece0d2c4c4c2163d968e28094ae1f683ce6219792",
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "30d3fc1d37d1a72723ce8ca3cffd8728597774015add35f539785f532157eba6",
+        "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+        "tip": "c709764b584f88e65ed0091cbca5270a8015f10368212847c45ee3f86953a5e8"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "mode": "direct",
+      "phases": [
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+            "cycle": [
+              45,
+              183,
+              "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "804a223ca1f2c88ebf3b529165defffecc9382e294012f878c180529df7f56f2",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "0a12543e5075d466ebe28120123a9133f0da1338e883330b034710b59909fa37"
+          },
+          "views": {
+            "allowed": [
+              "view/cycle-local",
+              "view/grave-from-cycle"
+            ],
+            "content_sha256": {
+              "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+              "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d"
+            },
+            "denied": [
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "e1c9e02776c87f8c909c6a0834c609659f0a26c59db3590a9c94f4c754afc64e",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "b7eed074025d64e8e8c2bd2386f5b3ee0c2f039208458e6fbe75c6aea8620465"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "003af63cc0ced567daf1076c079fb509dfdde1528ba1c7edd119bc8fd0150ef6",
+      "recovered": {
+        "anchor": "031dc614bef49c721c0a7026e0dd982e37deaf88813587e99524e028875d136b",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "096c08f9abc4c432a8f5ae08f62b6d460411678c8be21538d54e9e35d77c2bf9",
+        "term": "cb85a2e1ef08d22ede190a7cce653eafedd40260ae9e118548e2fedb4144af38",
+        "tip": "e89c1875e87c2539bf8febffb1654f862992226ab1fc19e33dc9e3b8164733f4"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "legacy_first"
+    },
+    {
+      "final_sha256": "b459aef40db5dbcf245590fa566610fc04721da2595ab18536a391583cf81f96",
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          1,
+          24,
+          "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+        ],
+        "point": "30d3fc1d37d1a72723ce8ca3cffd8728597774015add35f539785f532157eba6",
+        "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+        "tip": "c709764b584f88e65ed0091cbca5270a8015f10368212847c45ee3f86953a5e8"
+      },
+      "initial_views": {
+        "allowed": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ],
+        "content_sha256": {
+          "view/cycle-combined": "b51b96aae43702368e28a4935f8c6de2b2ebcbd12a5b80074719c13fb4f8f024",
+          "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+          "view/cycle-local": "f8bc902cdfa155f11be323a36bda8388cbef743b894fe7c00876f7a6a9fb67e1",
+          "view/grave-combined": "7308a60a968965fec2f04ad7b5991bc42cf7d4cd5337b93a705fe7599744ebc2",
+          "view/grave-from-cycle": "8b107ed6600a337c96867db57b0ea12a98dca68b67a2a2fe71e50361b0a1e54d",
+          "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+        },
+        "denied": []
+      },
+      "manifest": "7a1619a3656b3e8708bb497b0ab1bbc4c3ecb9718c1e3001a7649d3264cd5b0f",
+      "mode": "direct",
+      "phases": [
+        {
+          "domain": "cycle",
+          "native": {
+            "anchor": "b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              1,
+              24,
+              "affde0b1406445aadc0b49159be891e19e2f0d25ef6e0db2a2e5109e4cab53ca"
+            ],
+            "point": "5e585b80fe2dc34a042112092a719bc75ce78b7d3aaca4a3bb2a46a6f2454700",
+            "term": "cbae983d7e635437bd70e6de0b4c0fcadfce01f6280d0fad0716b68f288c95f4",
+            "tip": "56199e40999a05784a9d3a7d128a1b44da700f1bd9c8f8fdfe8d47b04ccce13c"
+          },
+          "views": {
+            "allowed": [
+              "view/grave-local",
+              "view/cycle-from-grave"
+            ],
+            "content_sha256": {
+              "view/cycle-from-grave": "fa0ba3546f582a718a8759d9a7c7696cb8b64a569be1862f4200bd0696fb738e",
+              "view/grave-local": "861a95a3430d7e5ec1792f44513a8438040e5d38a191e5b095a31bcf4df0951f"
+            },
+            "denied": [
+              "view/cycle-local",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        },
+        {
+          "domain": "legacy",
+          "native": {
+            "anchor": "b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2",
+            "cycle": [
+              0,
+              228,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "legacy": [
+              0,
+              25,
+              "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            ],
+            "point": "dbfefff0e546ae322bf423f0db4d3927651785fcca008751f5451d0d7e926057",
+            "term": "acdd8490c42a91ff3454ad705c7e7c7a51c30ed855f60f6af38eb49df049fb32",
+            "tip": "2cbba8ed601d8bef099ba42ac4913953531d3e1a20bd17a947b97bba65319fbc"
+          },
+          "views": {
+            "allowed": [],
+            "content_sha256": {},
+            "denied": [
+              "view/cycle-local",
+              "view/grave-local",
+              "view/cycle-from-grave",
+              "view/grave-from-cycle",
+              "view/cycle-combined",
+              "view/grave-combined"
+            ]
+          }
+        }
+      ],
+      "prefix_sha256": "003af63cc0ced567daf1076c079fb509dfdde1528ba1c7edd119bc8fd0150ef6",
+      "recovered": {
+        "anchor": "b14c7ceccd8c1ed5fc9e0612e28f8287e631ac8a3f5011c449a0348ba37af3d2",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          0,
+          25,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "point": "82f323f86c0b8e36098fa1aa94ee820f1faba641ea2adb5ec7ae7a1f80f3d358",
+        "term": "cb85a2e1ef08d22ede190a7cce653eafedd40260ae9e118548e2fedb4144af38",
+        "tip": "91021a4ab03a085df8de916a98f61c5e4a028645e005a4c6a9180f982b57b9f7"
+      },
+      "recovered_views": {
+        "allowed": [],
+        "content_sha256": {},
+        "denied": [
+          "view/cycle-local",
+          "view/grave-local",
+          "view/cycle-from-grave",
+          "view/grave-from-cycle",
+          "view/cycle-combined",
+          "view/grave-combined"
+        ]
+      },
+      "route": "cycle_first"
+    }
+  ],
+  "run_id": "48032325297",
+  "scoped_derived_revocation": true,
+  "single_authority_log": true,
+  "source_retirement": false,
+  "status": "SCOPED_REASSEMBLY_V9_R21_R9_DERIVED_BRIDGE_PASS",
+  "stopped_legacy_updates": 4,
+  "tested_head": "7665d9fc9c888bf5691064cb878e545d47685652"
+}
