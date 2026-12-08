@@ -33,3 +33,5 @@
 - [読解 01.12 縁と非縁](readings/01-12.md)・[Lean](lean/Ch01V12ContrastiveSupport.lean)・[検査記録](verification/01-12-lean-web-01.md)
 
 - [読解 01.13 無自性の縁から生じる果](readings/01-13.md)・[Lean](lean/Ch01V13ContextualEfficacy.lean)・[検査記録](verification/01-13-lean-web-01.md)
+
+- [読解 01.14 果と縁・非縁の相互依存](readings/01-14.md)・[Lean](lean/Ch01V14ScopedNegation.lean)・[検査記録](verification/01-14-lean-web-01.md)
