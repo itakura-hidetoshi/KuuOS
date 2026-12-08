@@ -1,0 +1,7 @@
+# R21 R4 — independent stopped authority reconciliation
+
+Fixed sandbox tested head 2ecd9cd651d33da9789dbb5c94288eb6fb304920, saved head ef9fa63ec1ed4685b072dd7389eefe2457293bb3, run 47983205188, receipt blob 6592d1db77794c41faeaefe9a644e3d9ba9d0b52. Preserve exact R4 and all previous obligations. Re-run all prior probes plus R4 normal/optimized and compare all saved bytes. No candidate modification.
+
+Additional actual tests: four R52 modes times two typed policy routes (atomic and cycle-first); two boots per route, 16 unchanged R52 shadows, separate construction of typed/projected transcript bytes and worker point, reversed-order scalar/batch/eager reference. The intermediate cycle-only revocation must leave old reads unchanged (25 old, 167 cycle); final state must be 15 old, 167 cycle in every route. Different typed histories may yield the same read semantics, not the same authority history. Fresh worker tickets must not cross same-semantic-point owners. Four exact-prefix cuts (zero, one, length minus one, full suffix), pending refusal and exact completion; rejected rollback and stale tickets. 3648 cycle decisions (2916/732), 400 old decisions (320/80), 32 explicit refusals.
+
+Scope: single retained trusted host, fixed R2 successor, stopped changes only. No cryptographic worker attestation of unified tip, arbitrary cycle-policy generation, global revocation, live policy update, supervisor loss, formal descent, production authority, full integration, or source retirement. Main and protected PR #1558 untouched.
