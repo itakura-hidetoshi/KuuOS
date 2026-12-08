@@ -1,0 +1,637 @@
+name: Qi v6.50 R1 intrinsic non-strict bicategory Sandbox
+on:
+  push:
+    branches: [validation/qi-v650-r1-sandbox-20261208]
+    paths:
+      - '.github/workflows/qi-v650-r1-sandbox.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  QI_V643_CACHE_EXPECTED: '{"artifact_id":15982471092,"artifact_digest":"8d93f719b96c62c4939e88b9512cd08e97b2a176944920e9114507a38d5dc89c","artifact_size":940783252,"source_head":"b5047886b602a5934ef08cda414eb32168873f7e","run_id":47636543638,"run_attempt":1,"job_id":146040930808,"scope_digest":"6d347edd7753cc01e7480f96db60a4b90e27c4a99275771fe8f2fab7b68c903c"}'
+  QI_V642_CACHE_EXPECTED: '{"artifact_id":15976934431,"artifact_digest":"d247d07dd4156be8787d0f2688bd25a9a818c2e050f5ed8d26bab8f175eb5192","artifact_size":940783074,"source_head":"b43655b5d778c06b202a47ca809a9a3e7b27a867","run_id":47624931476,"run_attempt":1,"job_id":146004138577,"scope_digest":"8d7d1e4be4dd6abe7d5d4d5620a500d9de053df2725776ab2dbbd94db399813c"}'
+  QI_V626_BASE: 'b8068b32d0ea51a04953990ed4cace1a35e0843e'
+  QI_V626_CACHE_EXPECTED: '{"artifact_id":15904505054,"artifact_digest":"be21755acd4dcf9a6562e5c9f8fe885e79798c32451a1d74156e793474b8aba0","artifact_size":940783078,"source_head":"b8068b32d0ea51a04953990ed4cace1a35e0843e","run_id":47452786550,"run_attempt":1,"job_id":145458568699,"scope_digest":"4586af927a4da234d874363d8d2b1629b2d531da8143042a7d7ab1dc1239cfb6"}'
+  QI_V627_CACHE_EXPECTED: '{"artifact_id":15910768260,"artifact_digest":"80500199a292c6cb6443f0d35a93afd06960847dd9eacf561d8c1b633fb9ea37","artifact_size":940783252,"source_head":"4a6dcdfbc520ee37b3dc280f39f40ea2092cd427","run_id":47468957839,"run_attempt":1,"job_id":145512589552,"scope_digest":"2e5ce8aed4a219a8727c46c2a09acaa31e4d1f9b2b91a01b48d33e138d0a02a1"}'
+  QI_V634_CACHE_EXPECTED: '{"artifact_id":15941493658,"artifact_digest":"4f31487ea4febfd2a0db3046b613925a8226c06e6aab6449c292613f47d733c2","artifact_size":940783177,"source_head":"12a3082198d8c390725e25fc4213dd62d42a567c","run_id":47542088926,"run_attempt":1,"job_id":145742408324,"scope_digest":"7ee0c6a77a5cc0fb0d6356aeacb46c36c73b5a32c4f95b92f752598d18a9cfca"}'
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+  QI_V635_CACHE_EXPECTED: '{"artifact_id":15956451004,"artifact_digest":"997f2115ebbcddf3b0becae87ecf121bc083fb50f0f274363549c2728e99feee","artifact_size":940783174,"source_head":"883abe3a665b86ab8e636e85a68efb3d865fa23c","run_id":47575288498,"run_attempt":1,"job_id":145847103861,"scope_digest":"3b4bceda4ef8dc0102d820440998ceb530e92608bc91a282cd25ec3548b27a41"}'
+  QI_V636_CACHE_EXPECTED: '{"artifact_id":15958441213,"artifact_digest":"32dbcfdfd640690dc331b62d7ecc31905de7be5031e8648d41bbb55bce780b2e","artifact_size":940783153,"source_head":"37ec1b132a134bc220148e51ad8c8b49e5e6d8b0","run_id":47580221631,"run_attempt":1,"job_id":145862730122,"scope_digest":"6ee19d50aa033ec57c3363ed8a67a469b1c7d034149999988bb30273d9686359"}'
+  QI_V637_CACHE_EXPECTED: '{"artifact_id":15963085381,"artifact_digest":"36a154b13cb29752f85f4a8c34ea128fc77ac669ed2a931d52f34498fbcc35ba","artifact_size":940783259,"source_head":"1b7cfe8264011fdd6964020caea19437d6ee52c2","run_id":47590704376,"run_attempt":1,"job_id":145896171697,"scope_digest":"9b0788685a3233e101d194c9922dc91742c6a9164c06bf572bedfa5807e24a87"}'
+  QI_V638_CACHE_EXPECTED: '{"artifact_id":15963899484,"artifact_digest":"7eb958074c09a745c6a3fcfc01352b87d9f79413811bf3fc9295c0f2ede74fd2","artifact_size":940783146,"source_head":"c5a3f34a8161f192ca7ad0e8fcbee8dacd2c4b6c","run_id":47594381168,"run_attempt":1,"job_id":145907834616,"scope_digest":"2f03af383b86d04336907f6f5a0738a50d1db928c1a972e1916588f24d3cb737"}'
+  QI_V639_CACHE_EXPECTED: '{"artifact_id":15966969060,"artifact_digest":"e20e3b5b5fd96bac2e6626587bb6b71cb97449cbb3fbc59826984c55f5d111fa","artifact_size":940783239,"source_head":"3d4b9492a1703bee003b67a64989811c8dd66e2a","run_id":47601606052,"run_attempt":1,"job_id":145930854322,"scope_digest":"f336ad16f491c007c402fed23be7e345f8d320409fea44337874007bd28ab0f2"}'
+  QI_V640_CACHE_EXPECTED: '{"artifact_id":15969641095,"artifact_digest":"98b300bee55f72a76770ee5a1ec9fe3fc2fc6f06c1e02944b2da90c6e5efa22b","artifact_size":940783146,"source_head":"ffa52d07440764bd484de98a987e9940b22780f2","run_id":47606222382,"run_attempt":1,"job_id":145945298479,"scope_digest":"b99fd259ccf5bd92238f6abdc44e58c43c9e1a3aeb6fae16be1f47762618e105"}'
+  QI_V641_CACHE_EXPECTED: '{"artifact_id":15972603580,"artifact_digest":"8263ebb07bd302d16f100c37b43bcaf195bae554bf549912b75aeaf7fbf26a4e","artifact_size":940783246,"source_head":"c3d8e46e37cd6237ce67d696988a4dae680a9ee1","run_id":47614462688,"run_attempt":1,"job_id":145971330573,"scope_digest":"7ab46e813d03620c61f3eec68bcbb3a195d9e564969d440433f73ff91423a1ad"}'
+  QI_V644_CACHE_EXPECTED: '{"artifact_id":15986849047,"artifact_digest":"f1252065d4dd2916379723d7f96c2f5e4a0962da4b239183e7dea29c68a45399","artifact_size":940783240,"source_head":"32d324059b1f9c940f5270617e77f83bba36fcc5","run_id":47649048579,"run_attempt":1,"job_id":146080633330,"scope_digest":"5ef166f4ffa4605f39f9ab4df9d7f5d178fb1075ce9e76d603f0872683300073"}'
+  BASE: '32d324059b1f9c940f5270617e77f83bba36fcc5'
+  BASE_TREE: '2f0d094d9eddc10990aa4eb997a8c8fa304cc100'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - name: Allocate isolated evidence and check disk capacity
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -Pk . | awk 'NR==2{print $4}')
+          if (( available < 70*1024*1024 )); then
+            for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+              if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+            done
+          fi
+          df -h .
+          mkdir -p "$RUNNER_TEMP/qi-v645-r3-evidence"
+          printf '%s\n' '0132bf54dfb7e171693b9460a3499626a8909faa' > "$RUNNER_TEMP/qi-v645-r3-evidence/research-head.txt"
+          mkdir -p "$RUNNER_TEMP/qi-v648-r1c-evidence"
+          printf '%s\n' 'e9d6d71a93812dc4d4883b0aaf6dd018275360a3' > "$RUNNER_TEMP/qi-v648-r1c-evidence/research-head.txt"
+          mkdir -p "$RUNNER_TEMP/qi-v649-r1-evidence"
+          printf '%s\n' "0fa60e5524b617b5fa2ca20d6e740004748e7880" > "$RUNNER_TEMP/qi-v649-r1-evidence/research-head.txt"
+      - name: Exact canonical snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '32d324059b1f9c940f5270617e77f83bba36fcc5'
+          fetch-depth: 4
+          path: canonical
+          persist-credentials: false
+      - name: Exact candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '27bc6d5d2668fd45207ab306eed4b0ae1d299519'
+          fetch-depth: 2
+          path: candidate
+          persist-credentials: false
+      - name: Exact historical independent snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '15278075a31f07a8a7a7a6177e0db02b3e64a126'
+          fetch-depth: 4
+          path: history
+          persist-credentials: false
+      - name: Exact failed R1 snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '5592a41382994441551405e5a1dbef28ca8af505'
+          fetch-depth: 2
+          path: failed
+          persist-credentials: false
+      - name: Exact independent snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'e82c6e580e39e185a25b6f5d9e354db401cf9326'
+          fetch-depth: 3
+          path: independent
+          persist-credentials: false
+      - name: Exact v6.45 candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'dc71493d32b1f521595791d7a2745b54f0dcc998'
+          fetch-depth: 2
+          path: submission
+          persist-credentials: false
+      - name: Exact new independent snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '7f38f499fb68704835c37902f94b29c6d82e630c'
+          fetch-depth: 2
+          path: independent_current
+          persist-credentials: false
+      - name: Exact v6.46 research snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '2d665091068ab81cf396df0529d78a6bbd82dcd3'
+          fetch-depth: 2
+          path: v646
+          persist-credentials: false
+      - name: Exact v6.46 independent snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '391c58b0773b1750155895020400ab1b181649b9'
+          fetch-depth: 2
+          path: current646
+          persist-credentials: false
+      - name: Exact v6.47 research snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'db7d669c54be50458faaa26f24a37e97f97a69bb'
+          fetch-depth: 3
+          path: v647
+          persist-credentials: false
+      - name: Exact v6.47 R3 research snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'e0e16d9dd83ca2b7d75aa0e3f641fa6ae7edaadf'
+          fetch-depth: 2
+          path: v647r3
+          persist-credentials: false
+      - name: Exact independent submission snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '0132bf54dfb7e171693b9460a3499626a8909faa'
+          fetch-depth: 3
+          path: independent647
+          persist-credentials: false
+      - name: Exact v6.48 candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '542a5e556a0c16e81ddee83a3045d0d5b3839d20'
+          fetch-depth: 4
+          path: v648
+          persist-credentials: false
+      - name: Exact new independent submission snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'e9d6d71a93812dc4d4883b0aaf6dd018275360a3'
+          fetch-depth: 5
+          path: independent648
+          persist-credentials: false
+      - name: Exact v6.49 R1 candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: '0fa60e5524b617b5fa2ca20d6e740004748e7880'
+          fetch-depth: 3
+          path: v649
+          persist-credentials: false
+      - name: Exact independent v6.49 submission snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: 'a11fbc51f2fe89de80675610bd31ab55b8d8d506'
+          fetch-depth: 3
+          path: independent649
+          persist-credentials: false
+      - name: Exact v6.50 research candidate snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          path: v650
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify v6.50 fixed inputs and original v6.49 independent archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile v650/scripts/qi_v650_r1_sandbox.py
+          python3 v650/scripts/qi_v650_r1_sandbox.py preflight
+      - name: Bind original v6.49 Sandbox and retained evidence before new Lean
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile independent649/scripts/qi_v649_r1_independent.py
+          GITHUB_SHA=a11fbc51f2fe89de80675610bd31ab55b8d8d506 python3 independent649/scripts/qi_v649_r1_independent.py preflight
+      - name: Verify new fixed inputs and original independent v6.48 archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile v649/scripts/qi_v649_r1_sandbox.py
+          GITHUB_SHA=0fa60e5524b617b5fa2ca20d6e740004748e7880 python3 v649/scripts/qi_v649_r1_sandbox.py preflight 2>&1 | tee "$RUNNER_TEMP/qi-v649-r1-evidence/preflight.log"
+      - name: Bind original successful R1C archive before new Lean and MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile independent648/scripts/qi_v648_r1c_independent.py
+          GITHUB_SHA=e9d6d71a93812dc4d4883b0aaf6dd018275360a3 python3 independent648/scripts/qi_v648_r1c_independent.py preflight
+      - name: Diagnostic preflight of every fixed input and retained R1B failure archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile v648/scripts/qi_v648_r1c_sandbox.py
+          GITHUB_SHA=542a5e556a0c16e81ddee83a3045d0d5b3839d20 python3 v648/scripts/qi_v648_r1c_sandbox.py preflight 2>&1 | tee "$RUNNER_TEMP/qi-v648-r1c-evidence/preflight.log"
+      - name: Verify fixed input blobs and syntax of harness
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$BASE_TREE"
+          test "$(git -C failed rev-parse HEAD)" = 5592a41382994441551405e5a1dbef28ca8af505
+          test "$(git -C failed rev-parse 'HEAD^{tree}')" = 866d8fcb4f8885dbeaae1e1599e3b976ed2e2acc
+          test "$(git -C failed hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.lean)" = 056e895b5f872fda3b1806d36a44af0e1ddbeede
+          test "$(git -C failed hash-object scripts/qi_v644_r1_sandbox.py)" = 368f209a8793c5203fc55aebd913e4623900ceba
+          test "$(git -C failed hash-object .github/workflows/qi-v644-r1-sandbox.yml)" = 857063f23ee82abbbf06211a51c1b2c0803d381a
+          test "$(git -C independent rev-parse HEAD)" = e82c6e580e39e185a25b6f5d9e354db401cf9326
+          test "$(git -C independent rev-parse HEAD^)" = 27bc6d5d2668fd45207ab306eed4b0ae1d299519
+          test "$(git -C independent rev-parse 'HEAD^^{tree}')" = 5464cf90057528a13d09111c16eb1c4667916f34
+          test "$(git -C candidate rev-parse HEAD)" = 27bc6d5d2668fd45207ab306eed4b0ae1d299519
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = 5464cf90057528a13d09111c16eb1c4667916f34
+          test "$(git -C candidate hash-object .github/workflows/qi-v644-r2-sandbox.yml)" = 6d6a1f6e9fcf3ba8d8a7da4f78cd5d70874ac6f6
+          python3 -m py_compile independent/scripts/qi_v644_r2_independent.py
+          test "$(git -C candidate cat-file commit HEAD | sed -n '/^$/q; s/^parent //p')" = "$BASE"
+          test "$(git -C history rev-parse HEAD)" = 15278075a31f07a8a7a7a6177e0db02b3e64a126
+          test "$(git -C history rev-parse 'HEAD^{tree}')" = 4039b71fa531658cb611f970e04e403d850c80a9
+          test "$(git -C history cat-file commit HEAD | sed -n '/^$/q; s/^parent //p')" = 98ce1506888c8549553e4664bb6875bd76769487
+          test "$(git -C history rev-parse '98ce1506888c8549553e4664bb6875bd76769487^{tree}')" = c674cb4e14c12a85e20030907ad89008902f9639
+          test "$(git -C history cat-file commit 98ce1506888c8549553e4664bb6875bd76769487 | sed -n '/^$/q; s/^parent //p')" = 5e3809f3456c718caec3544c87c419d957eaae25
+          test "$(git -C history rev-parse '5e3809f3456c718caec3544c87c419d957eaae25^{tree}')" = 1d4da039d4aec50fe91ef4506d54cae88831381e
+          test "$(git -C history cat-file commit 5e3809f3456c718caec3544c87c419d957eaae25 | sed -n '/^$/q; s/^parent //p')" = b5047886b602a5934ef08cda414eb32168873f7e
+          test "$(git -C canonical rev-parse 'b5047886b602a5934ef08cda414eb32168873f7e^{tree}')" = b0e095466394d77a43acd9b2363faa858b9ff153
+          test "$(git -C canonical rev-parse 'b43655b5d778c06b202a47ca809a9a3e7b27a867^{tree}')" = a9ebdac9932285abdf2763dbf607fc679b1b5910
+          git -C history fetch --no-tags --depth=2 origin e139f4e67de9abc8e9f797fa4bcdafc323be12f3
+          test "$(git -C history rev-parse 'e139f4e67de9abc8e9f797fa4bcdafc323be12f3^{tree}')" = ec6e091eb0f32959d4e56efb32eb20b65041276b
+          test "$(git -C history rev-parse 'e139f4e67de9abc8e9f797fa4bcdafc323be12f3^')" = b43655b5d778c06b202a47ca809a9a3e7b27a867
+          test "$(git -C history rev-parse 'e139f4e67de9abc8e9f797fa4bcdafc323be12f3:formal/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.lean')" = ed35d88a971d6de635b7b1ad9382bc938db7df3a
+          git -C history fetch --no-tags --depth=3 origin c17d98574561ebb87e590b2332f2ff3810eb0c65
+          test "$(git -C history rev-parse 'c17d98574561ebb87e590b2332f2ff3810eb0c65^')" = 49ed06af3414ebb1bb792a652ecaf1195378793e
+          test "$(git -C history rev-parse 'c17d98574561ebb87e590b2332f2ff3810eb0c65~2')" = c3d8e46e37cd6237ce67d696988a4dae680a9ee1
+          test "$(git -C history rev-parse '49ed06af3414ebb1bb792a652ecaf1195378793e^{tree}')" = 1030f94edce60068b54ace05540cf426358f29dd
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.lean)" = 23ebd1e9e731eae21eb2255eedaad972d3f1056a
+          test "$(git -C history hash-object formal/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.lean)" = 0b057433f7372ff3f30e61cb3868e484760d0196
+          test "$(git -C history hash-object scripts/qi_v642_r2_sandbox.py)" = 33410076f3033e8a7eb87c739b6d5c0b0d63eae8
+          git -C history fetch --no-tags --depth=2 origin 76fac9557284fcd087c3d38222f3dca61f38667c
+          test "$(git -C history rev-parse '76fac9557284fcd087c3d38222f3dca61f38667c^{tree}')" = 15b29603913a47b5f08b254c10019826f31b0d3b
+          test "$(git -C history rev-parse '76fac9557284fcd087c3d38222f3dca61f38667c~1')" = d8b55d93e54fc60205d6e391438d09eb1c7d812b
+          git -C history fetch --no-tags --depth=4 origin fcb8bb5f544ee04b263341e27cc37cf92a0e92f0
+          test "$(git -C history rev-parse 'fcb8bb5f544ee04b263341e27cc37cf92a0e92f0^{tree}')" = 9353824dd285991218d13dfbbd3c2b8f5f87e3a9
+          test "$(git -C history rev-parse 'fcb8bb5f544ee04b263341e27cc37cf92a0e92f0~1')" = 0b80ca283f514c28a48e23d759bb0709f0e0408c
+          test "$(git -C history rev-parse 'fcb8bb5f544ee04b263341e27cc37cf92a0e92f0~2')" = cc5bcedc6235e08395b39b88ea6a9b4d184de4b4
+          test "$(git -C history rev-parse 'fcb8bb5f544ee04b263341e27cc37cf92a0e92f0~3')" = 7ff7c66c43ae233f9df35ce4e95a4966c7865dc7
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeArbitraryEndpointHomDescentV6_39.lean)" = 7c07e29cf37475afe5656abe6f930943f51183bd
+          test "$(git -C history hash-object formal/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictIsomorphismV6_40.lean)" = 6b60fecfb11a683af3704de26f879e0c380442e5
+          git -C history fetch --no-tags --depth=3 origin 537b972f039e20e12e324b396f251f63828668df
+          test "$(git -C history rev-parse '537b972f039e20e12e324b396f251f63828668df^{tree}')" = 57b02db9312c11f14600de13690a8bed59f41e06
+          test "$(git -C history rev-parse '537b972f039e20e12e324b396f251f63828668df^')" = 3d3423ac80d9d83e0cbbe054dd9f1bb3ccef5e01
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictIsomorphismV6_40.lean)" = 6b60fecfb11a683af3704de26f879e0c380442e5
+          test "$(git -C canonical hash-object formal/KUOS/DependentOriginationStrongTransModificationPrecompositionV5_61.lean)" = 2f5fc2cda780527ba59a57acf1172a3d2bbce61a
+          git -C history fetch --no-tags --depth=2 origin 436b92a5e46caffd779d1bb11b90e14a0db55b97
+          test "$(git -C history rev-parse '436b92a5e46caffd779d1bb11b90e14a0db55b97^{tree}')" = 041395553dddbcc150ec3d1cb06d3b45681e118c
+          test "$(git -C history rev-parse '436b92a5e46caffd779d1bb11b90e14a0db55b97^')" = c3d8e46e37cd6237ce67d696988a4dae680a9ee1
+          test "$(git -C history rev-parse '436b92a5e46caffd779d1bb11b90e14a0db55b97:formal/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.lean')" = bc8604465cccbd2a423f27699770621cfe47c056
+          test "$(git -C history hash-object formal/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.lean)" = 23ebd1e9e731eae21eb2255eedaad972d3f1056a
+          test "$(git -C history hash-object scripts/qi_v641_r2_sandbox.py)" = 36996f82f13ca6d4ae682435aa8cbfc9418dac18
+          test "$(git -C history hash-object scripts/qi_v640_r1_independent.py)" = ad7766ad195ec97559cfdcd660e08220b3cb8f21
+          test "$(git -C history hash-object scripts/qi_v640_r1_sandbox.py)" = 542e6b46c2e5bf350cbfada56fabf7cebaa097da
+          test "$(git -C history hash-object scripts/qi_v639_r1_sandbox.py)" = 52c08ab39f156ae6dfa76ca415cd6cc3ae8e168f
+          test "$(git -C history hash-object scripts/qi_v638_r2b_independent.py)" = 9c81a7e8436a1b94bed149f7ac2ecc1ecea92b88
+          test "$(git -C history hash-object scripts/qi_v638_r2b_sandbox.py)" = 2d3a698b3c4b0982b71642966387b86fee78bc80
+          test "$(git -C history hash-object scripts/qi_v638_r2_sandbox.py)" = c6a48e76b3f9a2f0f5d8cbd732439992d8b792bb
+          test "$(git -C history hash-object scripts/qi_v638_r1_sandbox.py)" = 2a86ea089ab2fd7eaaf42d035c00368e6b9cd430
+          test "$(git -C history hash-object scripts/qi_v637_r1_sandbox.py)" = c71e61b69c28a5a929f31f7520b49e5b6dfd0420
+          test "$(git -C history hash-object scripts/qi_v637_r1_independent.py)" = 81065ed6bc1a5e4fc59bcaa24f97573461d8143f
+          test "$(git -C history hash-object scripts/qi_v636_r3_independent.py)" = 4966bbedd194615d0d5c584ab9f41a2caffeb1e4
+          test "$(git -C history hash-object scripts/qi_v636_r3_sandbox.py)" = e9764ce725d44948aa9f99c9c5a45e1943b1d917
+          test "$(git -C history hash-object scripts/qi_v636_r2_sandbox.py)" = 601d4e9fbd1e96fe4659932d28e13539047e1601
+          test "$(git -C history hash-object scripts/qi_v635_r1_independent.py)" = 4974cf308f8662618e9d3cf679ca57abccc42859
+          test "$(git -C history hash-object scripts/qi_v635_r1_sandbox.py)" = 4d9a0b5ecb10676c8317000d9149cedf7578681d
+          test "$(git -C history hash-object scripts/qi_v626_r2_sandbox.py)" = 697eeb93a13febcc472c646d9cdf1f808d1c5d6c
+          test "$(git -C history hash-object scripts/qi_v627_r2_sandbox.py)" = 3ee980991007bd4b10a890aa40b1d0f6ae3e5d0e
+          test "$(git -C history hash-object scripts/qi_v634_r2_sandbox.py)" = ecaba09ca8667a852f50a8209a412c77626d3079
+          test "$(git -C history hash-object scripts/qi_v634_r2_independent.py)" = 589e42f4d8a4ae029b3256d79bf26fd2d73f3022
+          test "$(git -C history hash-object scripts/qi_v639_r1_independent.py)" = 4f196459cb6172cb187f12dae52138400c1bd70e
+          test "$(git -C canonical hash-object scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git -C history hash-object scripts/qi_v641_r2_independent.py)" = 7373eaa1fa4e859edc28c7ddb181f05b141451cf
+          git -C history fetch --no-tags --depth=3 origin 0da2539f52c834c69ee24e439cf504e0f5e1f981
+          git -C history fetch --no-tags --depth=2 origin 3d8e8ce013ab7c1934d546a12254165a8b1a34fa
+          test "$(git -C history rev-parse '0da2539f52c834c69ee24e439cf504e0f5e1f981^')" = b7e21d65c52d8a99c02c246e6817a2960f001c70
+          test "$(git -C history rev-parse 'b7e21d65c52d8a99c02c246e6817a2960f001c70^{tree}')" = 20ee34d048a836a1e65d0abe9e377d42da70e6eb
+          test "$(git -C history cat-file commit 'b7e21d65c52d8a99c02c246e6817a2960f001c70' | sed -n '/^$/q; s/^parent //p')" = b43655b5d778c06b202a47ca809a9a3e7b27a867
+          test "$(git -C history rev-parse '3d8e8ce013ab7c1934d546a12254165a8b1a34fa^{tree}')" = e021f0d02fd6cae137cb316479e21cb6b04c39f3
+          test "$(git -C history rev-parse '3d8e8ce013ab7c1934d546a12254165a8b1a34fa^')" = b7e21d65c52d8a99c02c246e6817a2960f001c70
+          test "$(git -C history hash-object scripts/qi_v642_r2_independent_r2.py)" = dd9559417bd92631ffa097d87e5c35b91c23a789
+          test "$(git -C history hash-object scripts/qi_v643_r1_sandbox.py)" = 50c94b9ab05e30c3092118ae72b6f76b144a2dce
+          test "$(git -C history hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43.lean)" = 67160db5658ae80b201d03b2f28b936a85bc16fd
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.lean)" = 0b057433f7372ff3f30e61cb3868e484760d0196
+          test "$(git -C history hash-object .github/workflows/qi-v643-r1-sandbox.yml)" = 5774ece29e411805d372642a11a86f8b529f04f6
+          test "$(git -C history hash-object scripts/qi_v643_r1b_sandbox.py)" = 547112668b0facd3cefa74008575927ccccacbe9
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43.lean)" = 67160db5658ae80b201d03b2f28b936a85bc16fd
+          test "$(git -C history hash-object scripts/qi_v643_r1b_independent.py)" = fda7841b95988a04efb8d7ca3b877cc8534a8276
+          test "$(git -C candidate hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.lean)" = 6756b7c8899f1fe7cd02b8905ec9a7df895b2f4b
+          test "$(sha256sum candidate/formal/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.lean | cut -d' ' -f1)" = 5df1128e81faf0cbb0629097b24b68fc86743a9c1f9f72f14a7e7ed3fb555fc0
+          test "$(git -C candidate hash-object scripts/qi_v644_r2_sandbox.py)" = c85f7717fb6f9bfb240e728d5b1091dd7f26b5a9
+          python3 -m py_compile candidate/scripts/qi_v644_r2_sandbox.py history/scripts/qi_v643_r1b_independent.py history/scripts/qi_v643_r1b_sandbox.py history/scripts/qi_v642_r2_independent_r2.py history/scripts/qi_v642_r2_sandbox.py history/scripts/qi_v641_r2_sandbox.py history/scripts/qi_v640_r1_sandbox.py history/scripts/qi_v639_r1_sandbox.py history/scripts/qi_v638_r2b_sandbox.py history/scripts/qi_v638_r2_sandbox.py
+      - name: Verify v6.45 exact candidate and unchanged parent harnesses
+        run: |
+          set -euo pipefail
+          test "$(git -C submission rev-parse HEAD)" = dc71493d32b1f521595791d7a2745b54f0dcc998
+          test "$(git -C submission rev-parse HEAD^)" = fd5bfbd62ec4fe5055b8c4018c48c12bb2c74eae
+          test "$(git -C submission rev-parse 'HEAD^^{tree}')" = 539f94e5119e0d42b1a89d32822f7ccbce0f7e1b
+          test "$(git -C submission hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictStrongTransformationDescentV6_45.lean)" = b7d6aabfc3399063fbd91956243e2d9a9b49f608
+          test "$(git -C submission hash-object scripts/qi_v645_r3_sandbox.py)" = c0ac32ebdd95981e83dcfbb58079862c6a8f6f57
+          test "$(git -C independent rev-parse 'HEAD^{tree}')" = eb003776fb351477dc655d72a0ffb02e14aa8bec
+          test "$(git -C independent hash-object scripts/qi_v644_r2_independent.py)" = 08adfbb09740ddaa2c2710c9db8ce3e405ae9288
+          test "$(git -C canonical hash-object formal/KUOS/Architecture/QiC60SharedEdgeStrongTransformationDescentV6_31.lean)" = 3c8babfc8d5e3b90e5c1155b863a678c9c8d76d6
+          python3 -m py_compile submission/scripts/qi_v645_r3_sandbox.py independent/scripts/qi_v644_r2_independent.py
+      - name: Reject undefined names and exercise actual tempfile binding before dependency restoration
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check ruff==0.11.13
+          python3 -m py_compile submission/scripts/qi_v645_r3_sandbox.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 submission/scripts/qi_v645_r3_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v645-r3-evidence/ruff-undefined-names.log"
+          python3 - <<'PY'
+          import json, os, runpy
+          from pathlib import Path
+          harness = Path("submission/scripts/qi_v645_r3_sandbox.py")
+          ns = runpy.run_path(str(harness))
+          tmp = ns["tempfile"]
+          with tmp.TemporaryDirectory(prefix="qi-v645-r3-preflight-", dir=os.environ["RUNNER_TEMP"]) as d:
+              p = Path(d)
+              marker = p / "probe"
+              marker.write_bytes(b"tempfile-r3")
+              assert marker.read_bytes() == b"tempfile-r3"
+          assert not p.exists()
+          receipt = {"py_compile": True, "ruff_undefined_names": True, "actual_harness_tempfile_binding": True, "temporary_directory_cleanup": True, "harness": str(harness)}
+          (Path(os.environ["RUNNER_TEMP"]) / "qi-v645-r3-evidence" / "preflight.json").write_text(json.dumps(receipt, sort_keys=True) + "\n")
+          print("QI_V645_R3_PREFLIGHT", json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Verify v6.46 fixed candidate and harness syntax
+        run: |
+          set -euo pipefail
+          test "$(git -C v646 rev-parse HEAD)" = 2d665091068ab81cf396df0529d78a6bbd82dcd3
+          test "$(git -C v646 rev-parse HEAD^)" = a7447977fd2c19797d43197bffc04ffdffe40566
+          test "$(git -C v646 rev-parse 'HEAD^^{tree}')" = 15bba2481cb7a47d03bd205787bd6d15f11de637
+          test "$(git -C v646 hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictModificationDescentV6_46.lean)" = 9f87a5b36453f0349bdd91c5f742cd6361f7fba2
+          mkdir -p "$RUNNER_TEMP/qi-v646-r1-evidence"
+          printf '%s\n' "2d665091068ab81cf396df0529d78a6bbd82dcd3" > "$RUNNER_TEMP/qi-v646-r1-evidence/research-head.txt"
+          python3 -m py_compile v646/scripts/qi_v646_r1_sandbox.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 v646/scripts/qi_v646_r1_sandbox.py
+      - name: Verify v6.47 fixed source and replay harness
+        run: |
+          set -euo pipefail
+          test "$(git -C current646 rev-parse HEAD)" = 391c58b0773b1750155895020400ab1b181649b9
+          test "$(git -C current646 rev-parse 'HEAD^{tree}')" = 146fad6a8792d01851143d6aaa68e6b942bc7e42
+          test "$(git -C current646 hash-object scripts/qi_v646_r2_independent.py)" = 31616fd7de63373fb65787283c6bba07afb413da
+          test "$(git -C current646 hash-object .github/workflows/qi-v646-r2-independent.yml)" = 034b9589736c19f7520539236c0445f1a9d35931
+          test "$(git -C v647 rev-parse HEAD)" = db7d669c54be50458faaa26f24a37e97f97a69bb
+          test "$(git -C v647 rev-parse HEAD^)" = dce57c3ac431a4d6b27ebcad2e156bc770198515
+          test "$(git -C v647 rev-parse 'HEAD^^{tree}')" = 66ad849656591a8b396ddf22c6d30a584d8ba5da
+          test "$(git -C v647 hash-object formal/KUOS/Architecture/QiC60SharedEdgeNonStrictHomCategoryEquivalenceV6_47.lean)" = 77663509744e4b9979e0bac24064ab3534ad5e3c
+          python3 -m py_compile v647/scripts/qi_v647_r1_sandbox.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 v647/scripts/qi_v647_r1_sandbox.py
+          mkdir -p "$RUNNER_TEMP/qi-v647-r1-evidence"
+          printf '%s\n' "db7d669c54be50458faaa26f24a37e97f97a69bb" > "$RUNNER_TEMP/qi-v647-r1-evidence/research-head.txt"
+      - name: Independently bind the exact successful sandbox and all prior failed attempts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile independent647/scripts/qi_v647_r3_independent.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 independent647/scripts/qi_v647_r3_independent.py
+          GITHUB_SHA=0132bf54dfb7e171693b9460a3499626a8909faa python3 independent647/scripts/qi_v647_r3_independent.py preflight
+      - name: Verify exact R1 and R2 failure archives and unchanged Lean candidate before Lean
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile v647r3/scripts/qi_v647_r3_sandbox.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 v647r3/scripts/qi_v647_r3_sandbox.py
+          GITHUB_SHA=e0e16d9dd83ca2b7d75aa0e3f641fa6ae7edaadf python3 v647r3/scripts/qi_v647_r3_sandbox.py preflight
+      - name: Verify exact v6.46 R1 archived bytes and all raw Lean and MCP evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile current646/scripts/qi_v646_r2_independent.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 current646/scripts/qi_v646_r2_independent.py
+          GITHUB_SHA=391c58b0773b1750155895020400ab1b181649b9 python3 current646/scripts/qi_v646_r2_independent.py preflight
+      - name: Verify exact archived R3 and retained R2 bytes before fresh Lean
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile independent_current/scripts/qi_v645_r3_independent.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 independent_current/scripts/qi_v645_r3_independent.py
+          GITHUB_SHA=7f38f499fb68704835c37902f94b29c6d82e630c python3 independent_current/scripts/qi_v645_r3_independent.py preflight --proof "$RUNNER_TEMP/qi-v645-r3-independent-proof" --fresh "$RUNNER_TEMP/qi-v645-r3-evidence/v645"
+      - name: Install exact pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore trusted pinned dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-${{ env.BASE }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore exact certified main project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/qi-v645-r3-evidence/canonical-cache.log"
+      - name: Reject missing verified cache rather than cold project recomputation
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+      - name: Resolve exact external dependency pins only
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Install exact actual Lean MCP launcher
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            test -f /etc/apt/sources.list.d/ubuntu.sources
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+          uv --version
+          rg --version
+      - name: Replay v6.44 R1 failures and v6.43 independent evidence, recover eight bounded stages and evaluate repaired factorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=27bc6d5d2668fd45207ab306eed4b0ae1d299519 python3 candidate/scripts/qi_v644_r2_sandbox.py --root canonical --candidate candidate --history history --failed failed --cache-log "$RUNNER_TEMP/qi-v645-r3-evidence/canonical-cache.log" --out "$RUNNER_TEMP/qi-v645-r3-evidence/validation" 2>&1 | tee "$RUNNER_TEMP/qi-v645-r3-evidence/sandbox-execution.log"
+      - name: Compare exact archived Sandbox bytes and fresh independent Lean and MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=e82c6e580e39e185a25b6f5d9e354db401cf9326 python3 independent/scripts/qi_v644_r2_independent.py --root canonical --candidate candidate --history history --independent independent --fresh "$RUNNER_TEMP/qi-v645-r3-evidence/validation" --out "$RUNNER_TEMP/qi-v645-r3-evidence/independent" 2>&1 | tee "$RUNNER_TEMP/qi-v645-r3-evidence/independent-execution.log"
+      - name: Replay fixed v6.44 and v6.45 R1 and R2 failure archives and evaluate all declarations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=dc71493d32b1f521595791d7a2745b54f0dcc998 python3 submission/scripts/qi_v645_r3_sandbox.py --root canonical --submission submission --candidate candidate --history history --fresh "$RUNNER_TEMP/qi-v645-r3-evidence/validation" --repeat "$RUNNER_TEMP/qi-v645-r3-evidence/independent" --out "$RUNNER_TEMP/qi-v645-r3-evidence/v645" 2>&1 | tee "$RUNNER_TEMP/qi-v645-r3-evidence/v645-execution.log"
+      - name: Verify separate retained R2 evidence exists on success
+        if: success()
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/qi-v645-r3-r2-retained/v645-r2-retained.zip"
+          test -f "$file"
+          test "$(stat -c %s "$file")" = 4182177671
+          test "$(sha256sum "$file" | cut -d' ' -f1)" = 1f17a0c209642e82f9ae2d496c490a5bf0fb68b7b7d8c3c33ea015e8954e766e
+      - name: Compare archived raw evidence and fresh independent Lean and MCP
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=7f38f499fb68704835c37902f94b29c6d82e630c python3 independent_current/scripts/qi_v645_r3_independent.py compare --proof "$RUNNER_TEMP/qi-v645-r3-independent-proof" --fresh "$RUNNER_TEMP/qi-v645-r3-evidence/v645"
+      - name: Verify archived v6.45 independent evidence and evaluate all v6.46 declarations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=2d665091068ab81cf396df0529d78a6bbd82dcd3 python3 v646/scripts/qi_v646_r1_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v646-r1-evidence/v646-execution.log"
+      - name: Compare exact v6.46 archived evidence and fresh independent Lean and MCP
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=391c58b0773b1750155895020400ab1b181649b9 python3 current646/scripts/qi_v646_r2_independent.py compare
+      - name: Verify archived v6.46 independent evidence and evaluate every v6.47 declaration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +e
+          GITHUB_SHA=db7d669c54be50458faaa26f24a37e97f97a69bb python3 v647/scripts/qi_v647_r1_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v647-r1-evidence/v647-execution.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          test "${codes[0]}" = 2
+          test "${codes[1]}" = 0
+      - name: Compare R1 and R2 failure evidence, restore parser and evaluate every R3 declaration
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=e0e16d9dd83ca2b7d75aa0e3f641fa6ae7edaadf python3 v647r3/scripts/qi_v647_r3_sandbox.py evaluate 2>&1 | tee "$RUNNER_TEMP/qi-v647-r3-evidence/v647-r3-execution.log"
+      - name: Compare independently rebuilt v6.47 declarations and actual MCP evidence
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=0132bf54dfb7e171693b9460a3499626a8909faa python3 independent647/scripts/qi_v647_r3_independent.py compare
+      - name: Check v6.48 harness syntax and evaluate every new declaration with actual Lean and MCP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile v648/scripts/qi_v648_r1c_sandbox.py
+          python3 -m ruff check --no-cache --select F821,F822,F823 v648/scripts/qi_v648_r1c_sandbox.py
+          GITHUB_SHA=542a5e556a0c16e81ddee83a3045d0d5b3839d20 python3 v648/scripts/qi_v648_r1c_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v648-r1c-evidence/execution.log"
+      - name: Compare independent v6.48 complete Lean and raw MCP evidence
+        run: |
+          set -euo pipefail
+          python3 -m ruff check --no-cache --select F821,F822,F823 independent648/scripts/qi_v648_r1c_independent.py
+          GITHUB_SHA=e9d6d71a93812dc4d4883b0aaf6dd018275360a3 python3 independent648/scripts/qi_v648_r1c_independent.py compare
+      - name: Verify v6.48 independent replay and evaluate all v6.49 coherence declarations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m ruff check --no-cache --select F821,F822,F823 v649/scripts/qi_v649_r1_sandbox.py
+          GITHUB_SHA=0fa60e5524b617b5fa2ca20d6e740004748e7880 python3 v649/scripts/qi_v649_r1_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v649-r1-evidence/execution.log"
+      - name: Compare exact archived v6.49 Sandbox and fresh independent Lean and MCP
+        run: |
+          set -euo pipefail
+          python3 -m ruff check --no-cache --select F821,F822,F823 independent649/scripts/qi_v649_r1_independent.py
+          GITHUB_SHA=a11fbc51f2fe89de80675610bd31ab55b8d8d506 python3 independent649/scripts/qi_v649_r1_independent.py compare
+      - name: Evaluate v6.50 actual intrinsic bicategory and every new declaration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m ruff check --no-cache --select F821,F822,F823 v650/scripts/qi_v650_r1_sandbox.py
+          python3 v650/scripts/qi_v650_r1_sandbox.py 2>&1 | tee "$RUNNER_TEMP/qi-v650-r1-evidence/execution.log"
+      - name: Preserve every v6.50 raw observation including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v650-r1-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v650-r1-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain v6.49 independent proof and original archive including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v649-r1-independent-proof/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve all v6.49 candidate evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v649-r1-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain v6.48 independent proof and original archive including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v648-r1c-independent-proof/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain v6.48 R1C evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v648-r1c-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain v6.47 R3 candidate evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v647-r3-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain v6.47 candidate evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-retained-r1-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v647-r1-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain independent v6.46 proof including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-parent646-replay-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v646-r1-independent-proof/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain v6.46 evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-parent646-replay-fresh-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v646-r1-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain compact independent proof including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-parent646-replay-parent-replay-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v645-r3-independent-proof/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain evidence including all failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-parent646-replay-parent-replay-full-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v645-r3-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain exact R2 archive as separate bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-parent646-replay-parent-replay-r2-retained-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v645-r3-r2-retained/v645-r2-retained.zip
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+      - name: Retain independent v6.47 exact archive and comparison proof including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v649-r1-independent-parent648-replay-parent647-replay-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v647-r3-independent-proof/
+          if-no-files-found: warn
+          retention-days: 14
