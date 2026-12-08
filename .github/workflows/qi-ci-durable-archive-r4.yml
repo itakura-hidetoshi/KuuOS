@@ -1,0 +1,190 @@
+name: Qi R4 restricted remote evidence archive and independent restore
+on:
+  push:
+    branches:
+      - validation/qi-ci-durable-archive-r4-20261208
+permissions:
+  contents: read
+concurrency:
+  group: qi-r4-archive
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fixed inventory, ordinary and optimized self-tests
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/qi_ci_remote_archive_r4.py
+          python3 scripts/qi_ci_remote_archive_r4.py self-test --out "$RUNNER_TEMP/normal"
+          python3 -O scripts/qi_ci_remote_archive_r4.py self-test --out "$RUNNER_TEMP/optimized"
+          cmp "$RUNNER_TEMP/normal/self-test.json" "$RUNNER_TEMP/optimized/self-test.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qi-r4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/normal
+            ${{ runner.temp }}/optimized
+          if-no-files-found: error
+          retention-days: 14
+  archive-pilot:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      release_id: ${{ steps.archive.outputs.release_id }}
+      manifest_asset: ${{ steps.archive.outputs.manifest_asset }}
+      manifest_bytes: ${{ steps.archive.outputs.manifest_bytes }}
+      manifest_sha: ${{ steps.archive.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Store seven pinned actual originals in a restricted draft release
+        id: archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/qi_ci_remote_archive_r4.py archive --stage pilot --out "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qi-r4-pilot-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 14
+  restore-pilot:
+    needs: archive-pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Draft releases require collaborator-level access; this job performs GET only.
+    permissions:
+      contents: write
+    outputs:
+      verified_count: ${{ steps.restore.outputs.verified_count }}
+      verified_bytes: ${{ steps.restore.outputs.verified_bytes }}
+      release_id: ${{ steps.restore.outputs.release_id }}
+      manifest_sha: ${{ steps.restore.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently restore without downloading the original Actions artifacts
+        id: restore
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_ID: ${{ needs.archive-pilot.outputs.release_id }}
+          MANIFEST_ASSET: ${{ needs.archive-pilot.outputs.manifest_asset }}
+          MANIFEST_BYTES: ${{ needs.archive-pilot.outputs.manifest_bytes }}
+          MANIFEST_SHA: ${{ needs.archive-pilot.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_ci_remote_archive_r4.py restore --stage pilot --out "$RUNNER_TEMP/receipt" \
+            --release-id "$RELEASE_ID" --manifest-asset "$MANIFEST_ASSET" --manifest-bytes "$MANIFEST_BYTES" --manifest-sha "$MANIFEST_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qi-r4-pilot-restore-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 14
+  archive-full:
+    needs: restore-pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      release_id: ${{ steps.archive.outputs.release_id }}
+      manifest_asset: ${{ steps.archive.outputs.manifest_asset }}
+      manifest_bytes: ${{ steps.archive.outputs.manifest_bytes }}
+      manifest_sha: ${{ steps.archive.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive remaining twenty-one pinned originals only after pilot restore
+        id: archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/qi_ci_remote_archive_r4.py archive --stage full --out "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qi-r4-full-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 14
+  restore-full:
+    needs: archive-full
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    outputs:
+      verified_count: ${{ steps.restore.outputs.verified_count }}
+      verified_bytes: ${{ steps.restore.outputs.verified_bytes }}
+      release_id: ${{ steps.restore.outputs.release_id }}
+      manifest_sha: ${{ steps.restore.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently restore every remaining original from the restricted draft
+        id: restore
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_ID: ${{ needs.archive-full.outputs.release_id }}
+          MANIFEST_ASSET: ${{ needs.archive-full.outputs.manifest_asset }}
+          MANIFEST_BYTES: ${{ needs.archive-full.outputs.manifest_bytes }}
+          MANIFEST_SHA: ${{ needs.archive-full.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/qi_ci_remote_archive_r4.py restore --stage full --out "$RUNNER_TEMP/receipt" \
+            --release-id "$RELEASE_ID" --manifest-asset "$MANIFEST_ASSET" --manifest-bytes "$MANIFEST_BYTES" --manifest-sha "$MANIFEST_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qi-r4-full-restore-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 14
+  coverage:
+    needs: [restore-pilot, restore-full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PILOT_COUNT: ${{ needs.restore-pilot.outputs.verified_count }}
+      PILOT_BYTES: ${{ needs.restore-pilot.outputs.verified_bytes }}
+      PILOT_RELEASE: ${{ needs.restore-pilot.outputs.release_id }}
+      PILOT_ROOT: ${{ needs.restore-pilot.outputs.manifest_sha }}
+      FULL_COUNT: ${{ needs.restore-full.outputs.verified_count }}
+      FULL_BYTES: ${{ needs.restore-full.outputs.verified_bytes }}
+      FULL_RELEASE: ${{ needs.restore-full.outputs.release_id }}
+      FULL_ROOT: ${{ needs.restore-full.outputs.manifest_sha }}
+    steps:
+      - name: Bind exact disjoint coverage
+        run: |
+          set -euo pipefail
+          test "$PILOT_COUNT" = 7
+          test "$FULL_COUNT" = 21
+          test "$((PILOT_BYTES + FULL_BYTES))" = 18353894042
+          test "$PILOT_RELEASE" != "$FULL_RELEASE"
+          test -n "$PILOT_ROOT"
+          test -n "$FULL_ROOT"
+          printf '%s\n' "QI_R4_RESTRICTED_REMOTE_RESTORE_SCOPE_GREEN: 28/28; 18353894042 bytes" \
+            "pilot=$PILOT_RELEASE $PILOT_ROOT" "full=$FULL_RELEASE $FULL_ROOT" \
+            "No immutable-storage, Lean certification or merge authority." | tee "$RUNNER_TEMP/scope.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qi-r4-complete-scope-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scope.txt
+          if-no-files-found: error
+          retention-days: 14
