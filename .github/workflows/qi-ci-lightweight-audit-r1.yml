@@ -1,0 +1,50 @@
+name: Qi CI lightweight content-addressed audit R1
+on:
+  push:
+    branches:
+      - validation/qi-ci-lightweight-audit-r1-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  equivalence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts/qi_ci_content_addressed_audit_r1.py
+          sparse-checkout-cone-mode: false
+      - name: Download only the two exact v6.50 artifacts and metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/qi-ci-light-inputs"
+          mkdir "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48026256151" > "$d/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/147339542012" > "$d/job.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16156732728" > "$d/proof.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16156846555" > "$d/fresh.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16156732728/zip" > "$d/proof.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16156846555/zip" > "$d/fresh.zip"
+      - name: Compare all 595 paths and unique CRCs against original archived scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/qi-ci-light-inputs"
+          python3 scripts/qi_ci_content_addressed_audit_r1.py \
+            --proof "$d/proof.zip" --fresh "$d/fresh.zip" \
+            --proof-meta "$d/proof.json" --fresh-meta "$d/fresh.json" \
+            --run-meta "$d/run.json" --job-meta "$d/job.json" \
+            --out "$RUNNER_TEMP/qi-ci-light-receipt"
+      - name: Retain only new audit receipt and complete path inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-ci-lightweight-audit-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-ci-light-receipt
+          if-no-files-found: error
+          retention-days: 14
