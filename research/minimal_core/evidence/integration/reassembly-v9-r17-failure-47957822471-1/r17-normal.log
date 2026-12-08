@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/probe_native_cycle_v9_r17.py", line 156, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]))
+                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/probe_native_cycle_v9_r17.py", line 121, in run
+    need(all(got==want for _,got,want in controls),'control_results:'+str(controls))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/probe_native_cycle_v9_r17.py", line 33, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: control_results:[('missing_tip', 'NO_DATA', 'NO_DATA'), ('wrong_tip', 'BLOCKED', 'BLOCKED'), ('missing_activation', 'NO_DATA', 'NO_DATA'), ('wrong_activation', 'NO_DATA', 'BLOCKED')]
