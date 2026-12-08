@@ -1,0 +1,12 @@
+{"domain":"49b27e61ef9333dd7ecddcb635915052cfdc8d6098137b020ff19a8febc0bcac","grave":"74e2c97a8896b0eab10a6cb50dd1ce3ec171c19a7936bae9761f64f5c9a144b9","profile":"b2cf5c2c11c9d7f727f28fcf08d8540a2049bdbb24262e046aacfe263131fe43","version":"r45_stopped_transcript_v1"}
+{"data":{"incarnation":1},"kind":"boot","parent":"f5c473eba0712587318a800a7c54d6d73416f82c8a0a65185a415d526bd053a1","seq":1}
+{"data":{"contexts":{"r18-independent":"all","r18-initial":"memorial","r21":"all","r22-first-g3":"all","r22-first-g4":"all","r22-independent-g3":"all","r22-independent-g4":"all"},"revoked":["r22-independent-g3:0"]},"kind":"configure","parent":"ffc386dc418183a043e1fb6a4c7ea5eb5f4f0246a8f618f486a0d811fd309904","seq":2}
+{"data":{"incarnation":2},"kind":"boot","parent":"0544ee7aad4ddf6f33bb70bee99a0380205f98b19bbf4ca312f83cfb5809f70a","seq":3}
+{"data":{"incarnation":3},"kind":"boot","parent":"f4f2f8304bca05d6bcdc657a35ea55d577b353c9b89576e559a2d3d53518e2b1","seq":4}
+{"data":{"incarnation":4},"kind":"boot","parent":"fc0d0afd19ae22f057c24cad96c967f9eac6c3fa3486ff186f43b7dbd69c8e1a","seq":5}
+{"data":{"incarnation":5},"kind":"boot","parent":"148257b85715772112d0c4d369417287cd9a12c0672f083eb570b57e18f83c33","seq":6}
+{"data":{"incarnation":6},"kind":"boot","parent":"1760dd091c149b3005e3dae206db950ea5fada7f7489f923b0490385d0ef5a55","seq":7}
+{"data":{"incarnation":7},"kind":"boot","parent":"734d7b91c50b11b07dc1ac4437e4650e49b7ccf99436cab5eadb4a17e89357d8","seq":8}
+{"data":{"incarnation":8},"kind":"boot","parent":"99f6a2c8b82646a7a15e2cf24aece8ad78433696e73ac8def7f8949df41a5840","seq":9}
+{"data":{"incarnation":9},"kind":"boot","parent":"1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9","seq":10}
+{"data":{"incarnation":10},"kind":"boot","parent":"fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403","seq":11}

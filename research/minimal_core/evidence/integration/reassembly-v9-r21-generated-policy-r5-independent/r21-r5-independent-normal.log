@@ -1,0 +1,69 @@
+Process SpawnProcess-7:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 168, in serve
+    s=verify(unified,domain,profile,base,unified_tip)
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 78, in verify
+    need(sha(lines[-1])==tip,'unified_tip_mismatch')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/r33_r3/bound_archive.py", line 33, in need
+    if not ok: raise Conflict(reason)
+               ^^^^^^^^^^^^^^^^^^^^^^
+bound_archive.Conflict: unified_tip_mismatch
+Process SpawnProcess-20:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 168, in serve
+    s=verify(unified,domain,profile,base,unified_tip)
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 78, in verify
+    need(sha(lines[-1])==tip,'unified_tip_mismatch')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/r33_r3/bound_archive.py", line 33, in need
+    if not ok: raise Conflict(reason)
+               ^^^^^^^^^^^^^^^^^^^^^^
+bound_archive.Conflict: unified_tip_mismatch
+Process SpawnProcess-33:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 168, in serve
+    s=verify(unified,domain,profile,base,unified_tip)
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 78, in verify
+    need(sha(lines[-1])==tip,'unified_tip_mismatch')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/r33_r3/bound_archive.py", line 33, in need
+    if not ok: raise Conflict(reason)
+               ^^^^^^^^^^^^^^^^^^^^^^
+bound_archive.Conflict: unified_tip_mismatch
+Process SpawnProcess-46:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 168, in serve
+    s=verify(unified,domain,profile,base,unified_tip)
+  File "/home/runner/work/_temp/r21-runtime/runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py", line 78, in verify
+    need(sha(lines[-1])==tip,'unified_tip_mismatch')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/r33_r3/bound_archive.py", line 33, in need
+    if not ok: raise Conflict(reason)
+               ^^^^^^^^^^^^^^^^^^^^^^
+bound_archive.Conflict: unified_tip_mismatch
+SCOPED_REASSEMBLY_V9_R21_R5_INDEPENDENT_PASS 24 5472 600

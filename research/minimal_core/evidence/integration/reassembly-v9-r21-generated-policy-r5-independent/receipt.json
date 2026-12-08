@@ -1,0 +1,776 @@
+{
+  "adoptions": 16,
+  "boots": 24,
+  "cold_checks": [
+    {
+      "mode": "sequential",
+      "orphan_present": false,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "context_first",
+      "selected": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb"
+    },
+    {
+      "mode": "sequential",
+      "orphan_present": true,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "revoke_first",
+      "selected": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb"
+    },
+    {
+      "mode": "batch",
+      "orphan_present": false,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "context_first",
+      "selected": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736"
+    },
+    {
+      "mode": "batch",
+      "orphan_present": true,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "revoke_first",
+      "selected": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736"
+    },
+    {
+      "mode": "seed",
+      "orphan_present": false,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "context_first",
+      "selected": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb"
+    },
+    {
+      "mode": "seed",
+      "orphan_present": true,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "revoke_first",
+      "selected": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb"
+    },
+    {
+      "mode": "direct",
+      "orphan_present": false,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "context_first",
+      "selected": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736"
+    },
+    {
+      "mode": "direct",
+      "orphan_present": true,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "revoke_first",
+      "selected": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736"
+    }
+  ],
+  "cycle_reads": 476,
+  "cycle_refusals": 4996,
+  "cycle_root_decisions": 5472,
+  "execution_permission": false,
+  "external_supervisor_loss_recovered": false,
+  "files": {
+    "r21-r5-independent-normal.log": "a73e497a5c5e5c5ca532d6c979deef0d09949418bf27f602ff6d4020735c6516",
+    "r21-r5-independent-normal/batch-context_first-2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11.json": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+    "r21-r5-independent-normal/batch-context_first-2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a.json": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+    "r21-r5-independent-normal/batch-context_first-d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7.json": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7",
+    "r21-r5-independent-normal/batch-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/batch-context_first-unified.jsonl": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+    "r21-r5-independent-normal/batch-revoke_first-98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7.json": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+    "r21-r5-independent-normal/batch-revoke_first-9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e.json": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e",
+    "r21-r5-independent-normal/batch-revoke_first-a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff.json": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+    "r21-r5-independent-normal/batch-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/batch-revoke_first-unified.jsonl": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+    "r21-r5-independent-normal/direct-context_first-2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11.json": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+    "r21-r5-independent-normal/direct-context_first-2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a.json": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+    "r21-r5-independent-normal/direct-context_first-d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7.json": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7",
+    "r21-r5-independent-normal/direct-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/direct-context_first-unified.jsonl": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+    "r21-r5-independent-normal/direct-revoke_first-98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7.json": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+    "r21-r5-independent-normal/direct-revoke_first-9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e.json": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e",
+    "r21-r5-independent-normal/direct-revoke_first-a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff.json": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+    "r21-r5-independent-normal/direct-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/direct-revoke_first-unified.jsonl": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+    "r21-r5-independent-normal/result.json": "9a48d01e4c3751e393f09311e1a644f63ab19672e906a0c2ce197d9c3070b602",
+    "r21-r5-independent-normal/seed-context_first-205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4.json": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+    "r21-r5-independent-normal/seed-context_first-67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011.json": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+    "r21-r5-independent-normal/seed-context_first-776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3.json": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3",
+    "r21-r5-independent-normal/seed-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/seed-context_first-unified.jsonl": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+    "r21-r5-independent-normal/seed-revoke_first-2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597.json": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+    "r21-r5-independent-normal/seed-revoke_first-b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f.json": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f",
+    "r21-r5-independent-normal/seed-revoke_first-be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3.json": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+    "r21-r5-independent-normal/seed-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/seed-revoke_first-unified.jsonl": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e",
+    "r21-r5-independent-normal/sequential-context_first-205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4.json": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+    "r21-r5-independent-normal/sequential-context_first-67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011.json": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+    "r21-r5-independent-normal/sequential-context_first-776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3.json": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3",
+    "r21-r5-independent-normal/sequential-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/sequential-context_first-unified.jsonl": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+    "r21-r5-independent-normal/sequential-revoke_first-2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597.json": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+    "r21-r5-independent-normal/sequential-revoke_first-b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f.json": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f",
+    "r21-r5-independent-normal/sequential-revoke_first-be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3.json": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+    "r21-r5-independent-normal/sequential-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-normal/sequential-revoke_first-unified.jsonl": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e",
+    "r21-r5-independent-optimized.log": "a73e497a5c5e5c5ca532d6c979deef0d09949418bf27f602ff6d4020735c6516",
+    "r21-r5-independent-optimized/batch-context_first-2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11.json": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+    "r21-r5-independent-optimized/batch-context_first-2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a.json": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+    "r21-r5-independent-optimized/batch-context_first-d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7.json": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7",
+    "r21-r5-independent-optimized/batch-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/batch-context_first-unified.jsonl": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+    "r21-r5-independent-optimized/batch-revoke_first-98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7.json": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+    "r21-r5-independent-optimized/batch-revoke_first-9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e.json": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e",
+    "r21-r5-independent-optimized/batch-revoke_first-a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff.json": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+    "r21-r5-independent-optimized/batch-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/batch-revoke_first-unified.jsonl": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+    "r21-r5-independent-optimized/direct-context_first-2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11.json": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+    "r21-r5-independent-optimized/direct-context_first-2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a.json": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+    "r21-r5-independent-optimized/direct-context_first-d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7.json": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7",
+    "r21-r5-independent-optimized/direct-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/direct-context_first-unified.jsonl": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+    "r21-r5-independent-optimized/direct-revoke_first-98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7.json": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+    "r21-r5-independent-optimized/direct-revoke_first-9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e.json": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e",
+    "r21-r5-independent-optimized/direct-revoke_first-a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff.json": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+    "r21-r5-independent-optimized/direct-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/direct-revoke_first-unified.jsonl": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+    "r21-r5-independent-optimized/result.json": "9a48d01e4c3751e393f09311e1a644f63ab19672e906a0c2ce197d9c3070b602",
+    "r21-r5-independent-optimized/seed-context_first-205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4.json": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+    "r21-r5-independent-optimized/seed-context_first-67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011.json": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+    "r21-r5-independent-optimized/seed-context_first-776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3.json": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3",
+    "r21-r5-independent-optimized/seed-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/seed-context_first-unified.jsonl": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+    "r21-r5-independent-optimized/seed-revoke_first-2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597.json": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+    "r21-r5-independent-optimized/seed-revoke_first-b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f.json": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f",
+    "r21-r5-independent-optimized/seed-revoke_first-be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3.json": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+    "r21-r5-independent-optimized/seed-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/seed-revoke_first-unified.jsonl": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e",
+    "r21-r5-independent-optimized/sequential-context_first-205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4.json": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+    "r21-r5-independent-optimized/sequential-context_first-67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011.json": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+    "r21-r5-independent-optimized/sequential-context_first-776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3.json": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3",
+    "r21-r5-independent-optimized/sequential-context_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/sequential-context_first-unified.jsonl": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+    "r21-r5-independent-optimized/sequential-revoke_first-2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597.json": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+    "r21-r5-independent-optimized/sequential-revoke_first-b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f.json": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f",
+    "r21-r5-independent-optimized/sequential-revoke_first-be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3.json": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+    "r21-r5-independent-optimized/sequential-revoke_first-projection.jsonl": "04098999571b89ea12f8e9a845d3543dccd602b65342a03de2d5ef689c3c327a",
+    "r21-r5-independent-optimized/sequential-revoke_first-unified.jsonl": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "generated_candidates": 24,
+  "global_revocation_certified": false,
+  "legacy_reads": 360,
+  "legacy_refusals": 240,
+  "legacy_root_decisions": 600,
+  "legacy_shadows": 24,
+  "live_cycle_policy_update": false,
+  "production_authority": false,
+  "refusals": [
+    "sequential-context_first:missing_tip",
+    "sequential-context_first:stale_tip",
+    "sequential-context_first:missing_adopted",
+    "sequential-context_first:corrupt_adopted",
+    "sequential-context_first:live_adopt",
+    "sequential-context_first:wrong_parent",
+    "sequential-context_first:stale_or_revoked_ticket",
+    "sequential-context_first:candidate_before_boot",
+    "sequential-context_first:widening",
+    "sequential-context_first:terminal_revoked",
+    "sequential-context_first:worker_wrong_tip",
+    "sequential-revoke_first:missing_tip",
+    "sequential-revoke_first:stale_tip",
+    "sequential-revoke_first:missing_adopted",
+    "sequential-revoke_first:corrupt_adopted",
+    "sequential-revoke_first:foreign_same_point",
+    "sequential-revoke_first:live_adopt",
+    "sequential-revoke_first:wrong_parent",
+    "sequential-revoke_first:stale_or_revoked_ticket",
+    "sequential-revoke_first:candidate_before_boot",
+    "sequential-revoke_first:widening",
+    "sequential-revoke_first:terminal_revoked",
+    "batch-context_first:missing_tip",
+    "batch-context_first:stale_tip",
+    "batch-context_first:missing_adopted",
+    "batch-context_first:corrupt_adopted",
+    "batch-context_first:live_adopt",
+    "batch-context_first:wrong_parent",
+    "batch-context_first:stale_or_revoked_ticket",
+    "batch-context_first:candidate_before_boot",
+    "batch-context_first:widening",
+    "batch-context_first:terminal_revoked",
+    "batch-context_first:worker_wrong_tip",
+    "batch-revoke_first:missing_tip",
+    "batch-revoke_first:stale_tip",
+    "batch-revoke_first:missing_adopted",
+    "batch-revoke_first:corrupt_adopted",
+    "batch-revoke_first:foreign_same_point",
+    "batch-revoke_first:live_adopt",
+    "batch-revoke_first:wrong_parent",
+    "batch-revoke_first:stale_or_revoked_ticket",
+    "batch-revoke_first:candidate_before_boot",
+    "batch-revoke_first:widening",
+    "batch-revoke_first:terminal_revoked",
+    "seed-context_first:missing_tip",
+    "seed-context_first:stale_tip",
+    "seed-context_first:missing_adopted",
+    "seed-context_first:corrupt_adopted",
+    "seed-context_first:live_adopt",
+    "seed-context_first:wrong_parent",
+    "seed-context_first:stale_or_revoked_ticket",
+    "seed-context_first:candidate_before_boot",
+    "seed-context_first:widening",
+    "seed-context_first:terminal_revoked",
+    "seed-context_first:worker_wrong_tip",
+    "seed-revoke_first:missing_tip",
+    "seed-revoke_first:stale_tip",
+    "seed-revoke_first:missing_adopted",
+    "seed-revoke_first:corrupt_adopted",
+    "seed-revoke_first:foreign_same_point",
+    "seed-revoke_first:live_adopt",
+    "seed-revoke_first:wrong_parent",
+    "seed-revoke_first:stale_or_revoked_ticket",
+    "seed-revoke_first:candidate_before_boot",
+    "seed-revoke_first:widening",
+    "seed-revoke_first:terminal_revoked",
+    "direct-context_first:missing_tip",
+    "direct-context_first:stale_tip",
+    "direct-context_first:missing_adopted",
+    "direct-context_first:corrupt_adopted",
+    "direct-context_first:live_adopt",
+    "direct-context_first:wrong_parent",
+    "direct-context_first:stale_or_revoked_ticket",
+    "direct-context_first:candidate_before_boot",
+    "direct-context_first:widening",
+    "direct-context_first:terminal_revoked",
+    "direct-context_first:worker_wrong_tip",
+    "direct-revoke_first:missing_tip",
+    "direct-revoke_first:stale_tip",
+    "direct-revoke_first:missing_adopted",
+    "direct-revoke_first:corrupt_adopted",
+    "direct-revoke_first:foreign_same_point",
+    "direct-revoke_first:live_adopt",
+    "direct-revoke_first:wrong_parent",
+    "direct-revoke_first:stale_or_revoked_ticket",
+    "direct-revoke_first:candidate_before_boot",
+    "direct-revoke_first:widening",
+    "direct-revoke_first:terminal_revoked"
+  ],
+  "retained_R5_prefix": true,
+  "rows": [
+    {
+      "adopted": [
+        "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+        "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011"
+      ],
+      "final": {
+        "anchor": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "476487a620e925ccec72d725612ee0a367c0443b6541dc87e75b61d7a57f0161",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "f50b6a94e304dfee67b6411c46847260b2b07177948871eb09ac598dcd72649b"
+      },
+      "final_sha256": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+      "first": {
+        "anchor": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+        "cycle": [
+          29,
+          199,
+          "5a7a516f511e3ceed29f998269ddf49bf101a5f7575859e31131d96adc1e9555"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "1c83dd309a61a31f5894f6d9e97789f386cad30bc79c2e3974309a5a487518e9",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "c10d9b001f9210ad02f78763e935923b904ae5a8dff45fd5b77e1c295c26e6a6"
+      },
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "c96c5ae677e8d6a08990d8714031339e665ef3d439daa1c95362efc03ba2d12c",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "52cdfb58d201719600497613e0f653f8263f5282571c392d8c245fddef89f427"
+      },
+      "mode": "sequential",
+      "old_orphan_present": false,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "context_first",
+      "stale_candidate": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3"
+    },
+    {
+      "adopted": [
+        "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+        "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597"
+      ],
+      "final": {
+        "anchor": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "b9612a66204d4ff8e5e8452f77157b3397167fbaa76d68f95363b6f0301a6503",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "6097c17d73239094b4dca149504eb514b70911815bd03e07e956245d5be23e63"
+      },
+      "final_sha256": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e",
+      "first": {
+        "anchor": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "0b561746bf8a1b1e6157f27e824aea695faac6ba4598e32906313cced26675c2",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "7e564e80e0aa9b02a72afb736e59b5631b080f5089a8a91b3e8321841f431182"
+      },
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "c96c5ae677e8d6a08990d8714031339e665ef3d439daa1c95362efc03ba2d12c",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "52cdfb58d201719600497613e0f653f8263f5282571c392d8c245fddef89f427"
+      },
+      "mode": "sequential",
+      "old_orphan_present": true,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "revoke_first",
+      "stale_candidate": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f"
+    },
+    {
+      "adopted": [
+        "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+        "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11"
+      ],
+      "final": {
+        "anchor": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "5e37fc659a42038e69daf47f9571181d4c0b3e616e09ec7c1d0518968ec703f9",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "419808f06c000bbe8d2eb1fb49a80b87d1dd05fdca9919d4b982cbe116374051"
+      },
+      "final_sha256": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+      "first": {
+        "anchor": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+        "cycle": [
+          29,
+          199,
+          "5a7a516f511e3ceed29f998269ddf49bf101a5f7575859e31131d96adc1e9555"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "c147f36f949f5bfcb1e818a24842a45305aa15aa0b7125dde7767fcba4c1c8f3",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "9c36018781b0ca809bd212e31790874093ff043ca15c2d592b4107249ba22213"
+      },
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "e6bfe984fe91f38fa9da97536fd990be943040a0d2de52b6f3a1ea0901c8a7f4",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "22a37378761ab088521c5e25d2e2e729827eefb06144079b610a0a8f6b54e01f"
+      },
+      "mode": "batch",
+      "old_orphan_present": false,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "context_first",
+      "stale_candidate": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7"
+    },
+    {
+      "adopted": [
+        "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+        "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff"
+      ],
+      "final": {
+        "anchor": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "e91bed8220372500251b462904a692676382a68ab4ac3d41c519a07afb223a6f",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "ed25418abab80f1baa9eff5e08a3d908ffb34e3f6e12b6d0ec088ac0f76a1824"
+      },
+      "final_sha256": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+      "first": {
+        "anchor": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "e5b1b99fbe6fb1f200582b58bb817ea439a342f6b855eb86013f6edfccf113a0",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "ced4b6bf1cab43a314c67606a2be21e81ce365f3ffb0ba194301d3d47bccf81d"
+      },
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "e6bfe984fe91f38fa9da97536fd990be943040a0d2de52b6f3a1ea0901c8a7f4",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "22a37378761ab088521c5e25d2e2e729827eefb06144079b610a0a8f6b54e01f"
+      },
+      "mode": "batch",
+      "old_orphan_present": true,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "revoke_first",
+      "stale_candidate": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e"
+    },
+    {
+      "adopted": [
+        "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+        "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011"
+      ],
+      "final": {
+        "anchor": "67d9846b4a84fe29e270cd02aedd3877ae4c23d433f3b86e0522d6f0f6e59011",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "476487a620e925ccec72d725612ee0a367c0443b6541dc87e75b61d7a57f0161",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "f50b6a94e304dfee67b6411c46847260b2b07177948871eb09ac598dcd72649b"
+      },
+      "final_sha256": "1a550c593b77cc42216e342812c03ae9a804772c6a522574ee0ec7f17e6d65de",
+      "first": {
+        "anchor": "205edb8ee299a88cbfea4d2d3c18ee7082f57faa04371fc5aa2cea4a146298f4",
+        "cycle": [
+          29,
+          199,
+          "5a7a516f511e3ceed29f998269ddf49bf101a5f7575859e31131d96adc1e9555"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "1c83dd309a61a31f5894f6d9e97789f386cad30bc79c2e3974309a5a487518e9",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "c10d9b001f9210ad02f78763e935923b904ae5a8dff45fd5b77e1c295c26e6a6"
+      },
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "c96c5ae677e8d6a08990d8714031339e665ef3d439daa1c95362efc03ba2d12c",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "52cdfb58d201719600497613e0f653f8263f5282571c392d8c245fddef89f427"
+      },
+      "mode": "seed",
+      "old_orphan_present": false,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "context_first",
+      "stale_candidate": "776e5cd1b5198322560d7d4bddaa33150190b95ca21a98856f06a89fb8e757d3"
+    },
+    {
+      "adopted": [
+        "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+        "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597"
+      ],
+      "final": {
+        "anchor": "2c86cc6095afc4d09882683456e91c3f91d666791faeab796bb2dd52098cc597",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "b9612a66204d4ff8e5e8452f77157b3397167fbaa76d68f95363b6f0301a6503",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "6097c17d73239094b4dca149504eb514b70911815bd03e07e956245d5be23e63"
+      },
+      "final_sha256": "87f6df97cd774b597600689e24054dad2a52a89009153f67fe4533e36abf364e",
+      "first": {
+        "anchor": "be06c99f6a0e49536143053fc4042f165ef42f97837c3eeb3342ebf427abf6b3",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "0b561746bf8a1b1e6157f27e824aea695faac6ba4598e32906313cced26675c2",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "7e564e80e0aa9b02a72afb736e59b5631b080f5089a8a91b3e8321841f431182"
+      },
+      "initial": {
+        "anchor": "38db7bfd1d76f96756942be108ec457bb0e9f46f739224a2feb38024660ddffb",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "c96c5ae677e8d6a08990d8714031339e665ef3d439daa1c95362efc03ba2d12c",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "52cdfb58d201719600497613e0f653f8263f5282571c392d8c245fddef89f427"
+      },
+      "mode": "seed",
+      "old_orphan_present": true,
+      "prefix_sha256": "0e313639f422694567282ddd39043c3f9e681cedbb5de8fbcc542ec912f3961b",
+      "route": "revoke_first",
+      "stale_candidate": "b733b008b44425c3b4dbc9ec068f10bee2047a9554e3a23035cc180766bd329f"
+    },
+    {
+      "adopted": [
+        "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+        "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11"
+      ],
+      "final": {
+        "anchor": "2be091a593973c04ab1685a35014092dc0db070c9ea0f602afad80b0601a2e11",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "5e37fc659a42038e69daf47f9571181d4c0b3e616e09ec7c1d0518968ec703f9",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "419808f06c000bbe8d2eb1fb49a80b87d1dd05fdca9919d4b982cbe116374051"
+      },
+      "final_sha256": "e77b343faa8f326cd243ae55a69252d3acfaf7ede9df96667c98349e2c6cb296",
+      "first": {
+        "anchor": "2d7b40ae84960f4db095380c8b14f0e0654e447e90480c5d90d9aa317136087a",
+        "cycle": [
+          29,
+          199,
+          "5a7a516f511e3ceed29f998269ddf49bf101a5f7575859e31131d96adc1e9555"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "c147f36f949f5bfcb1e818a24842a45305aa15aa0b7125dde7767fcba4c1c8f3",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "9c36018781b0ca809bd212e31790874093ff043ca15c2d592b4107249ba22213"
+      },
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "e6bfe984fe91f38fa9da97536fd990be943040a0d2de52b6f3a1ea0901c8a7f4",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "22a37378761ab088521c5e25d2e2e729827eefb06144079b610a0a8f6b54e01f"
+      },
+      "mode": "direct",
+      "old_orphan_present": false,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "context_first",
+      "stale_candidate": "d39077047f2e697b46ca8ac41f694dd0dbea5f3ca2f801f1eb8199cf4cd96bd7"
+    },
+    {
+      "adopted": [
+        "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+        "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff"
+      ],
+      "final": {
+        "anchor": "a355c4b1274aa0b6e8f04f4c4f9679d0dfc1a6bedd19353ebda8fbf2cc5700ff",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "8680783c5e8b93ce53cfe1a30217b32d44cf8bb6c98f1bf30982f26fb53bab3b",
+        "point": "e91bed8220372500251b462904a692676382a68ab4ac3d41c519a07afb223a6f",
+        "term": "ec1154b3e3ec725fac2792d876aa864fc8ac68b48d649612688bf6613d3029c1",
+        "unified_tip": "ed25418abab80f1baa9eff5e08a3d908ffb34e3f6e12b6d0ec088ac0f76a1824"
+      },
+      "final_sha256": "a3134132aeca2a108234e84e4bca974d95f9a9d4f8b3c27c238c6285794e880c",
+      "first": {
+        "anchor": "98544a79160b9aba98f2f661368655decc038b7ae95ad599774c412ba0d20dd7",
+        "cycle": [
+          0,
+          228,
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "fc8c1ee2b1e10766c1b358874ed145d727fac6724375f39046fe7a332e98a403",
+        "point": "e5b1b99fbe6fb1f200582b58bb817ea439a342f6b855eb86013f6edfccf113a0",
+        "term": "4a063fc298aeb341004f5ae41c789746411dbb3f0c4acdd85fa3d631fd678fc3",
+        "unified_tip": "ced4b6bf1cab43a314c67606a2be21e81ce365f3ffb0ba194301d3d47bccf81d"
+      },
+      "initial": {
+        "anchor": "3539c7aef853d9f2e26bddd335776203b8800ade226f1fc7b0fc874ec4c3d736",
+        "cycle": [
+          45,
+          183,
+          "6beebcce113667ed827cfe93f88065d8818926d4ba01f8a67c2bb43b7017469d"
+        ],
+        "legacy": [
+          15,
+          10,
+          "d8276085b8092ccc5ccac890813ba17e136a70c6c0533a2424fef75dc6561953"
+        ],
+        "legacy_tip": "1e7e67309914f6b0775211891d3b1dc7761bfe46f79ef71a832c9f38e44459e9",
+        "point": "e6bfe984fe91f38fa9da97536fd990be943040a0d2de52b6f3a1ea0901c8a7f4",
+        "term": "c881f521e9735bd536c205c3081f5f939e5adf9e15879e13567d0f27b45152c9",
+        "unified_tip": "22a37378761ab088521c5e25d2e2e729827eefb06144079b610a0a8f6b54e01f"
+      },
+      "mode": "direct",
+      "old_orphan_present": true,
+      "prefix_sha256": "9e0b5e00d1422419e1201e0febe0a55bb883c2245baf078eab6e481be35cc2c7",
+      "route": "revoke_first",
+      "stale_candidate": "9e695e65aa178d30a4b10ca6610b4ff3457ced84586dbcaf1b9c1dd7cb1ea14e"
+    }
+  ],
+  "run_id": "47991245402",
+  "sandbox_exact": true,
+  "sandbox_head": "de0cc26fc475165f92ff4a36f446755a9423e316",
+  "sandbox_saved_head": "b61288b03faaa8bcdfbd987a86cbb0c1f7ae4477",
+  "single_authority_log": true,
+  "source_retirement": false,
+  "stale_candidates": 8,
+  "status": "SCOPED_REASSEMBLY_V9_R21_R5_INDEPENDENT_PASS",
+  "tested_head": "55a22f3da4b78b1f24ab224028fd8d145babceb8",
+  "worker_history_verified": true,
+  "wrong_tip_workers": [
+    "sequential",
+    "batch",
+    "seed",
+    "direct"
+  ]
+}
