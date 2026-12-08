@@ -1,0 +1,5996 @@
+{
+  "R16_independent_pending": true,
+  "R18_independent_preserved": true,
+  "all_roots_restored_after": true,
+  "authority": false,
+  "deterministic_files": 4,
+  "distinct_root_addresses": 228,
+  "execution_permission": false,
+  "files": {
+    "normal/archive.json": "f9191ac5fb8de233ecc5a3864c562bcb57d4ed89cae44fc61083545570e9c32c",
+    "normal/result.json": "9b897d272832982a68d483a5057349d0d74471e87133c35cbae426b4d95dedac",
+    "normal/root-inventory.json": "8ca8d91ca39778a59697b72660d4ebc344bc094082d7faa354917559f11e5958",
+    "normal/supervisor-evidence.json": "890b77e0000ead99d6b870b98aa282642b1da015bac0a6205ce755b1918cd033",
+    "optimized/archive.json": "f9191ac5fb8de233ecc5a3864c562bcb57d4ed89cae44fc61083545570e9c32c",
+    "optimized/result.json": "9b897d272832982a68d483a5057349d0d74471e87133c35cbae426b4d95dedac",
+    "optimized/root-inventory.json": "8ca8d91ca39778a59697b72660d4ebc344bc094082d7faa354917559f11e5958",
+    "optimized/supervisor-evidence.json": "890b77e0000ead99d6b870b98aa282642b1da015bac0a6205ce755b1918cd033",
+    "r19-independent.log": "51c485fa538ff8e54775f565b3e60399497720613a00118ab134c8b1efaa0866",
+    "r19-normal.log": "ce9b2c5c69c76eb183c767455d7355b0ec1d179e6d4ff018db015106e808aedb",
+    "r19-optimized.log": "ce9b2c5c69c76eb183c767455d7355b0ec1d179e6d4ff018db015106e808aedb",
+    "structural-reconciliation.json": "88b541a2b881b8ed13961597bbc16b3bb68246c661ac8909cd35c11abe5ddb0d"
+  },
+  "formal_descent": false,
+  "full_integration": false,
+  "global_objects": 897,
+  "independent_relation": {
+    "R16_independent_pending": true,
+    "R1_failure_preserved": true,
+    "actual_post_retire_zero_checked": true,
+    "adopted": 20,
+    "aggregate_cache": {
+      "chosen": {
+        "decoded_template_bytes": 15788543,
+        "template_decodes": 10118,
+        "template_hits": 1600
+      },
+      "cold": {
+        "decoded_template_bytes": 16790096,
+        "template_decodes": 11718,
+        "template_hits": 0
+      }
+    },
+    "archive_bytes": 1582050,
+    "authority": false,
+    "cache_measurement_before_retire": true,
+    "deterministic_files": 4,
+    "exact_restored_roots": 228,
+    "execution_permission": false,
+    "formal_descent": false,
+    "fresh_order_restore_calls": 2068,
+    "full_integration": false,
+    "global_objects": 897,
+    "independent_dictionary_decoder": true,
+    "independent_trace_reconstruction": true,
+    "live_memory_authority_connected": false,
+    "no_change": 7,
+    "original_addresses_preserved": true,
+    "original_bytes": 3722111,
+    "original_heldout_requests": 1034,
+    "refusal_rows": 411,
+    "rollback": 1,
+    "saved_evidence_files": 10,
+    "source_retirement": false,
+    "stages": [
+      {
+        "context": "divergent",
+        "cycles": 5,
+        "heldout_requests": 122,
+        "revision": 4,
+        "roots": 61
+      },
+      {
+        "context": "inconclusive",
+        "cycles": 4,
+        "heldout_requests": 122,
+        "revision": 7,
+        "roots": 61
+      },
+      {
+        "context": "conflicted",
+        "cycles": 4,
+        "heldout_requests": 122,
+        "revision": 10,
+        "roots": 61
+      },
+      {
+        "context": "matched",
+        "cycles": 4,
+        "heldout_requests": 90,
+        "revision": 13,
+        "roots": 45
+      },
+      {
+        "context": "empty",
+        "cycles": 2,
+        "heldout_requests": 0,
+        "revision": 14,
+        "roots": 0
+      },
+      {
+        "context": "divergent",
+        "cycles": 3,
+        "heldout_requests": 122,
+        "revision": 16,
+        "roots": 61
+      },
+      {
+        "context": "all",
+        "cycles": 5,
+        "heldout_requests": 456,
+        "revision": 20,
+        "roots": 228
+      }
+    ],
+    "status": "SCOPED_REASSEMBLY_V9_R19_INDEPENDENT_PASS"
+  },
+  "lazy_bytes": 1582050,
+  "lazy_sha256": "f9191ac5fb8de233ecc5a3864c562bcb57d4ed89cae44fc61083545570e9c32c",
+  "live_memory_authority_connected": false,
+  "original_bytes": 3722111,
+  "original_image_sha256": "77a49f1381cfa06099f966bc7a3916cf0940a7ca59835fdac77327ff30aa5981",
+  "refusals": [
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-hold/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "next-divergent-repair/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ActOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ActOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ActOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/LearnOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/LearnOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/LearnOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ObserveOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ObserveOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/ObserveOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/VerifyOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/VerifyOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/VerifyOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/mission/contract.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/mission/historical_tail.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/mission/prefix.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "divergent",
+      "source-divergent/mission/state.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-hold/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "next-inconclusive-reobserve/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ActOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ActOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ActOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/LearnOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/LearnOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/LearnOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ObserveOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ObserveOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/ObserveOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/VerifyOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/VerifyOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/VerifyOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/mission/contract.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/mission/historical_tail.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/mission/prefix.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inconclusive",
+      "source-inconclusive/mission/state.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-hold/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "next-conflicted-reobserve/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ActOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ActOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ActOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/LearnOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/LearnOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/LearnOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ObserveOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ObserveOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/ObserveOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/VerifyOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/VerifyOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/VerifyOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/mission/contract.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/mission/historical_tail.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/mission/prefix.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "conflicted",
+      "source-conflicted/mission/state.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/source/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/source/learn.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/successor/assessment.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "next-matched-hold/successor/witness.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ActOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ActOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ActOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSPlural/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSPlural/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSPlural/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSWa/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSWa/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/DecisionOSWa/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/LearnOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/LearnOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/LearnOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ObserveOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ObserveOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/ObserveOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/PlanOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/PlanOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/PlanOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/VerifyOS/genesis.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/VerifyOS/ledger.jsonl",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/VerifyOS/snapshot.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/debt.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/mission/contract.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/mission/historical_tail.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/mission/prefix.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "matched",
+      "source-matched/mission/state.json",
+      "HOLD:revoked_dependency"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-hold/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-conflicted-reobserve/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-hold/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-divergent-repair/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-hold/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/source/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/source/learn.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/successor/assessment.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "next-inconclusive-reobserve/successor/witness.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ActOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ActOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ActOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/LearnOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/LearnOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/LearnOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ObserveOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ObserveOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/ObserveOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/VerifyOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/VerifyOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/VerifyOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/mission/contract.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/mission/historical_tail.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/mission/prefix.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-conflicted/mission/state.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ActOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ActOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ActOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/LearnOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/LearnOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/LearnOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ObserveOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ObserveOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/ObserveOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/VerifyOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/VerifyOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/VerifyOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/mission/contract.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/mission/historical_tail.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/mission/prefix.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-divergent/mission/state.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ActOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ActOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ActOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSPlural/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSPlural/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSPlural/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSWa/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSWa/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/DecisionOSWa/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/LearnOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/LearnOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/LearnOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ObserveOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ObserveOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/ObserveOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/PlanOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/PlanOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/PlanOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/VerifyOS/genesis.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/VerifyOS/ledger.jsonl",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/VerifyOS/snapshot.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/debt.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/mission/contract.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/mission/historical_tail.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/mission/prefix.json",
+      "HOLD:inactive_context"
+    ],
+    [
+      "inactive",
+      "source-inconclusive/mission/state.json",
+      "HOLD:inactive_context"
+    ]
+  ],
+  "rollback": true,
+  "roots": 228,
+  "run_id": "47962994906",
+  "sandbox_head": "e70a77dbfbf7f836ccf8f9b5df0c28aea947876a",
+  "sandbox_saved_head": "e315fc9c2d0a682c074bcdbd2c3ae615a9726eac",
+  "selected_distillation": {
+    "authority": false,
+    "candidate_audit": {
+      "original": {
+        "bytes": 2190692,
+        "exact": true,
+        "roots": 228
+      },
+      "ref_index": {
+        "bytes": 2059155,
+        "exact": true,
+        "roots": 228
+      },
+      "ref_strings_16": {
+        "bytes": 1584438,
+        "exact": true,
+        "roots": 228
+      },
+      "ref_strings_32": {
+        "bytes": 1617780,
+        "exact": true,
+        "roots": 228
+      },
+      "ref_strings_64": {
+        "bytes": 1650514,
+        "exact": true,
+        "roots": 228
+      },
+      "ref_strings_8": {
+        "bytes": 1582050,
+        "exact": true,
+        "roots": 228
+      }
+    },
+    "faults": [
+      "changed_bytes",
+      "wrong_original_pin",
+      "rehashed_content_change"
+    ],
+    "objects": 897,
+    "original_sha256": "77a49f1381cfa06099f966bc7a3916cf0940a7ca59835fdac77327ff30aa5981",
+    "root_count": 228,
+    "schema": "R23_REVERSIBLE_DISTILLATION_V1",
+    "selected": "ref_strings_8",
+    "sha256": "f9191ac5fb8de233ecc5a3864c562bcb57d4ed89cae44fc61083545570e9c32c",
+    "source_bytes": 2190655,
+    "stored_bytes": 1582050
+  },
+  "separate_R18_archive_bytes": 2674873,
+  "shared_image_bytes": 2190655,
+  "source_cases": 4,
+  "source_retirement": false,
+  "stages": [
+    {
+      "active": [
+        "next-divergent-hold",
+        "next-divergent-repair",
+        "source-divergent"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3061860,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 2169,
+            "template_hits": 0,
+            "workload_cost": 3617124
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3054288,
+            "peak_resident_bytes": 2048,
+            "policy": "lru",
+            "resident_bytes": 1823,
+            "selected": [],
+            "template_decodes": 2163,
+            "template_hits": 6,
+            "workload_cost": 3610064
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3046404,
+            "peak_resident_bytes": 4095,
+            "policy": "lru",
+            "resident_bytes": 3037,
+            "selected": [],
+            "template_decodes": 2154,
+            "template_hits": 15,
+            "workload_cost": 3601923
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3036138,
+            "peak_resident_bytes": 8187,
+            "policy": "lru",
+            "resident_bytes": 7952,
+            "selected": [],
+            "template_decodes": 2145,
+            "template_hits": 24,
+            "workload_cost": 3593445
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 2989440,
+            "peak_resident_bytes": 16382,
+            "policy": "lru",
+            "resident_bytes": 15401,
+            "selected": [],
+            "template_decodes": 2103,
+            "template_hits": 66,
+            "workload_cost": 3544190
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 1996,
+            "config_calls": 9,
+            "decoded_template_bytes": 3031468,
+            "peak_resident_bytes": 1996,
+            "policy": "static",
+            "resident_bytes": 1996,
+            "selected": [
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ]
+            ],
+            "template_decodes": 2082,
+            "template_hits": 87,
+            "workload_cost": 3570756
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4018,
+            "config_calls": 9,
+            "decoded_template_bytes": 2997535,
+            "peak_resident_bytes": 4018,
+            "policy": "static",
+            "resident_bytes": 4018,
+            "selected": [
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ]
+            ],
+            "template_decodes": 2043,
+            "template_hits": 126,
+            "workload_cost": 3530883
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8138,
+            "config_calls": 23,
+            "decoded_template_bytes": 2944850,
+            "peak_resident_bytes": 8138,
+            "policy": "static",
+            "resident_bytes": 8138,
+            "selected": [
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+              ],
+              [
+                "object",
+                "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+              ],
+              [
+                "object",
+                "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+              ],
+              [
+                "object",
+                "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+              ]
+            ],
+            "template_decodes": 1943,
+            "template_hits": 226,
+            "workload_cost": 3464422
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16328,
+            "config_calls": 33,
+            "decoded_template_bytes": 2853602,
+            "peak_resident_bytes": 16328,
+            "policy": "static",
+            "resident_bytes": 16328,
+            "selected": [
+              [
+                "object",
+                "065ce6ae1be5fb05af68948f3f1e20d343adcb1e669f87fffdeea6edcd5279bf"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+              ],
+              [
+                "object",
+                "319152b3248f4d59f6b6219d18c9d97c408d2216c8edd52b40ac41f873d76ec6"
+              ],
+              [
+                "object",
+                "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+              ],
+              [
+                "object",
+                "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+              ],
+              [
+                "object",
+                "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+              ],
+              [
+                "object",
+                "48a499748951bd6caeb03eef6ab4dd34d1253bf8ed729cd66276a9cd79cd46bd"
+              ],
+              [
+                "object",
+                "5023a5b9db2d083b706e5169452cbcd8f023b2c9db8615506ebb54cbed976e28"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "821f928074d3ccb1bd705544c90480501de71bcb1da46e42299acd6fef388303"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+              ],
+              [
+                "object",
+                "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "e1da38dab8600d52417dbec7af76fb045aaaa7f1f593be3e2b91199b16c3040c"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 1848,
+            "template_hits": 321,
+            "workload_cost": 3367794
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 3617124,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 706286,
+          "planning_cost": 191184,
+          "planning_proxy_units": 23898,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 3558978,
+          "workload_cost": 3367794
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "065ce6ae1be5fb05af68948f3f1e20d343adcb1e669f87fffdeea6edcd5279bf"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+          ],
+          [
+            "object",
+            "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+          ],
+          [
+            "object",
+            "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+          ],
+          [
+            "object",
+            "319152b3248f4d59f6b6219d18c9d97c408d2216c8edd52b40ac41f873d76ec6"
+          ],
+          [
+            "object",
+            "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+          ],
+          [
+            "object",
+            "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+          ],
+          [
+            "object",
+            "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+          ],
+          [
+            "object",
+            "48a499748951bd6caeb03eef6ab4dd34d1253bf8ed729cd66276a9cd79cd46bd"
+          ],
+          [
+            "object",
+            "5023a5b9db2d083b706e5169452cbcd8f023b2c9db8615506ebb54cbed976e28"
+          ],
+          [
+            "object",
+            "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+          ],
+          [
+            "object",
+            "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+          ],
+          [
+            "object",
+            "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+          ],
+          [
+            "object",
+            "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+          ],
+          [
+            "object",
+            "821f928074d3ccb1bd705544c90480501de71bcb1da46e42299acd6fef388303"
+          ],
+          [
+            "object",
+            "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+          ],
+          [
+            "object",
+            "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+          ],
+          [
+            "object",
+            "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+          ],
+          [
+            "object",
+            "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+          ],
+          [
+            "object",
+            "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+          ],
+          [
+            "object",
+            "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+          ],
+          [
+            "object",
+            "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+          ],
+          [
+            "object",
+            "e1da38dab8600d52417dbec7af76fb045aaaa7f1f593be3e2b91199b16c3040c"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ]
+        ],
+        "training_decode_bytes": 3061860,
+        "training_events": 2169,
+        "training_requests": 183
+      },
+      "context": "divergent",
+      "cycles": 5,
+      "final_digest": "cd356d4e2a39209561bc1be25d1a85559051b8908b880b44fdee2409b010b738",
+      "heldout_requests": 122,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 1907844,
+          "peak_resident_bytes": 16328,
+          "resident_bytes": 16328,
+          "root_requests": 122,
+          "template_decodes": 1243,
+          "template_hits": 203
+        },
+        "cold": {
+          "decoded_template_bytes": 2041240,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 122,
+          "template_decodes": 1446,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 167,
+      "revision": 4,
+      "root_count": 61,
+      "source_digest": "1ff9ca093047ad4eaec8130526835d83327e48a18acc4a87238423e0d4807ae9",
+      "training_requests": 61
+    },
+    {
+      "active": [
+        "next-inconclusive-hold",
+        "next-inconclusive-reobserve",
+        "source-inconclusive"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3052380,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 2151,
+            "template_hits": 0,
+            "workload_cost": 3603036
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3044730,
+            "peak_resident_bytes": 2040,
+            "policy": "lru",
+            "resident_bytes": 1838,
+            "selected": [],
+            "template_decodes": 2145,
+            "template_hits": 6,
+            "workload_cost": 3595890
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3037023,
+            "peak_resident_bytes": 4096,
+            "policy": "lru",
+            "resident_bytes": 3061,
+            "selected": [],
+            "template_decodes": 2136,
+            "template_hits": 15,
+            "workload_cost": 3587935
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3027426,
+            "peak_resident_bytes": 8182,
+            "policy": "lru",
+            "resident_bytes": 8019,
+            "selected": [],
+            "template_decodes": 2127,
+            "template_hits": 24,
+            "workload_cost": 3580120
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 2983956,
+            "peak_resident_bytes": 16384,
+            "policy": "lru",
+            "resident_bytes": 15525,
+            "selected": [],
+            "template_decodes": 2091,
+            "template_hits": 60,
+            "workload_cost": 3535636
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 1998,
+            "config_calls": 7,
+            "decoded_template_bytes": 3021090,
+            "peak_resident_bytes": 1998,
+            "policy": "static",
+            "resident_bytes": 1998,
+            "selected": [
+              [
+                "object",
+                "1138356548629c2865708b9fa9d802957f9c3f6f03f00817542cbc663af6d074"
+              ],
+              [
+                "object",
+                "1b303c9c368250d8006496b1b62c42e6896b5844d8e5a57bc7733e8c65226c0f"
+              ],
+              [
+                "object",
+                "2176095306f3a792c510b398d715d28bf5129c86f5fba4ef3d294b6ee01df4ef"
+              ],
+              [
+                "object",
+                "2d52e33d5f0b589716e227a94c0818ea6e68fd1d783fb51bec2394d79f269298"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ]
+            ],
+            "template_decodes": 2068,
+            "template_hits": 83,
+            "workload_cost": 3556286
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4031,
+            "config_calls": 12,
+            "decoded_template_bytes": 2991854,
+            "peak_resident_bytes": 4031,
+            "policy": "static",
+            "resident_bytes": 4031,
+            "selected": [
+              [
+                "object",
+                "1138356548629c2865708b9fa9d802957f9c3f6f03f00817542cbc663af6d074"
+              ],
+              [
+                "object",
+                "1b303c9c368250d8006496b1b62c42e6896b5844d8e5a57bc7733e8c65226c0f"
+              ],
+              [
+                "object",
+                "2176095306f3a792c510b398d715d28bf5129c86f5fba4ef3d294b6ee01df4ef"
+              ],
+              [
+                "object",
+                "2d52e33d5f0b589716e227a94c0818ea6e68fd1d783fb51bec2394d79f269298"
+              ],
+              [
+                "object",
+                "3743e6b84edf1360917cad07856bab7baa0cbecfd809e742772728bbaa464818"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4d4b0c65ebf91c0a21d66e9777378833ea7e5c8d91fc6ceabad1d96e9e0d773c"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "e7cfdde2a76bc5aff12b12e795db4bcbbf5423b16f15a492c67ceccfb6e25f5f"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ]
+            ],
+            "template_decodes": 2013,
+            "template_hits": 138,
+            "workload_cost": 3518316
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8141,
+            "config_calls": 22,
+            "decoded_template_bytes": 2934212,
+            "peak_resident_bytes": 8141,
+            "policy": "static",
+            "resident_bytes": 8141,
+            "selected": [
+              [
+                "object",
+                "0546e5d5617847103b227b0e41b958e7744ba7a35952c1241030f2c7db1e4275"
+              ],
+              [
+                "object",
+                "1138356548629c2865708b9fa9d802957f9c3f6f03f00817542cbc663af6d074"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1b303c9c368250d8006496b1b62c42e6896b5844d8e5a57bc7733e8c65226c0f"
+              ],
+              [
+                "object",
+                "1d0f19a8c9a8b29b9171cf73fec265d34ebb153e07f76d977f45a2ba60355f50"
+              ],
+              [
+                "object",
+                "2176095306f3a792c510b398d715d28bf5129c86f5fba4ef3d294b6ee01df4ef"
+              ],
+              [
+                "object",
+                "2d52e33d5f0b589716e227a94c0818ea6e68fd1d783fb51bec2394d79f269298"
+              ],
+              [
+                "object",
+                "3743e6b84edf1360917cad07856bab7baa0cbecfd809e742772728bbaa464818"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4d4b0c65ebf91c0a21d66e9777378833ea7e5c8d91fc6ceabad1d96e9e0d773c"
+              ],
+              [
+                "object",
+                "69e9429618f317557e955b1a71aae56bbb7f5f3f659710e56d33333c82e67119"
+              ],
+              [
+                "object",
+                "6e53989ddf185c4302598c3f313539c3372263a6e118ff9487309136b52e6029"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "d1035b589223b7411247f3f2d1f0e79f378a9e34b72213a50ba8433cbcdf8aa4"
+              ],
+              [
+                "object",
+                "d9d2cd8308be0cadad786ab6daeaf9638830d01eaafdbdc6ae1eb609dbf183be"
+              ],
+              [
+                "object",
+                "defc947c6cedf2785f743660172912df23f3637a546d5028f45b49928b442b99"
+              ],
+              [
+                "object",
+                "e7cfdde2a76bc5aff12b12e795db4bcbbf5423b16f15a492c67ceccfb6e25f5f"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ]
+            ],
+            "template_decodes": 1924,
+            "template_hits": 227,
+            "workload_cost": 3448670
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16371,
+            "config_calls": 33,
+            "decoded_template_bytes": 2843313,
+            "peak_resident_bytes": 16371,
+            "policy": "static",
+            "resident_bytes": 16371,
+            "selected": [
+              [
+                "object",
+                "03b8ec91aca8e12e652a77f34ae6bf0150e04c3e4a4af3744222429d0a9151cd"
+              ],
+              [
+                "object",
+                "0546e5d5617847103b227b0e41b958e7744ba7a35952c1241030f2c7db1e4275"
+              ],
+              [
+                "object",
+                "0a8b817c0aa3bc0e4e04e5779a830edc22daeb3a5315db62b3e679193d9d1e16"
+              ],
+              [
+                "object",
+                "0b42f424ae3585cfb35612e138e7e97dbe381530934d01ff22f7e5cd670f7ce8"
+              ],
+              [
+                "object",
+                "1138356548629c2865708b9fa9d802957f9c3f6f03f00817542cbc663af6d074"
+              ],
+              [
+                "object",
+                "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1b303c9c368250d8006496b1b62c42e6896b5844d8e5a57bc7733e8c65226c0f"
+              ],
+              [
+                "object",
+                "1d0f19a8c9a8b29b9171cf73fec265d34ebb153e07f76d977f45a2ba60355f50"
+              ],
+              [
+                "object",
+                "2176095306f3a792c510b398d715d28bf5129c86f5fba4ef3d294b6ee01df4ef"
+              ],
+              [
+                "object",
+                "2d52e33d5f0b589716e227a94c0818ea6e68fd1d783fb51bec2394d79f269298"
+              ],
+              [
+                "object",
+                "3743e6b84edf1360917cad07856bab7baa0cbecfd809e742772728bbaa464818"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4d4b0c65ebf91c0a21d66e9777378833ea7e5c8d91fc6ceabad1d96e9e0d773c"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "69e9429618f317557e955b1a71aae56bbb7f5f3f659710e56d33333c82e67119"
+              ],
+              [
+                "object",
+                "6e53989ddf185c4302598c3f313539c3372263a6e118ff9487309136b52e6029"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b12816e2acaf401ab48f58f859e8ddf2c7262a788a616204e6fbe1528442fcc7"
+              ],
+              [
+                "object",
+                "d1035b589223b7411247f3f2d1f0e79f378a9e34b72213a50ba8433cbcdf8aa4"
+              ],
+              [
+                "object",
+                "d9d2cd8308be0cadad786ab6daeaf9638830d01eaafdbdc6ae1eb609dbf183be"
+              ],
+              [
+                "object",
+                "defc947c6cedf2785f743660172912df23f3637a546d5028f45b49928b442b99"
+              ],
+              [
+                "object",
+                "e23ba000932eda6bb586f200aa83f1b2ede8c5432e332ee8aae4a30ce55d64c0"
+              ],
+              [
+                "object",
+                "e7b70e8493680b11344e7755ea9ac5a2c59c1240efef655e3843b0cdd87a9da6"
+              ],
+              [
+                "object",
+                "e7cfdde2a76bc5aff12b12e795db4bcbbf5423b16f15a492c67ceccfb6e25f5f"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "eff59efa6946993601ac5ced60c3eba5890d1d4acdd2ddcddda0c534b8c64e57"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 1824,
+            "template_hits": 327,
+            "workload_cost": 3351447
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 3603036,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 703924,
+          "planning_cost": 189552,
+          "planning_proxy_units": 23694,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 3540999,
+          "workload_cost": 3351447
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "03b8ec91aca8e12e652a77f34ae6bf0150e04c3e4a4af3744222429d0a9151cd"
+          ],
+          [
+            "object",
+            "0546e5d5617847103b227b0e41b958e7744ba7a35952c1241030f2c7db1e4275"
+          ],
+          [
+            "object",
+            "0a8b817c0aa3bc0e4e04e5779a830edc22daeb3a5315db62b3e679193d9d1e16"
+          ],
+          [
+            "object",
+            "0b42f424ae3585cfb35612e138e7e97dbe381530934d01ff22f7e5cd670f7ce8"
+          ],
+          [
+            "object",
+            "1138356548629c2865708b9fa9d802957f9c3f6f03f00817542cbc663af6d074"
+          ],
+          [
+            "object",
+            "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "1b303c9c368250d8006496b1b62c42e6896b5844d8e5a57bc7733e8c65226c0f"
+          ],
+          [
+            "object",
+            "1d0f19a8c9a8b29b9171cf73fec265d34ebb153e07f76d977f45a2ba60355f50"
+          ],
+          [
+            "object",
+            "2176095306f3a792c510b398d715d28bf5129c86f5fba4ef3d294b6ee01df4ef"
+          ],
+          [
+            "object",
+            "2d52e33d5f0b589716e227a94c0818ea6e68fd1d783fb51bec2394d79f269298"
+          ],
+          [
+            "object",
+            "3743e6b84edf1360917cad07856bab7baa0cbecfd809e742772728bbaa464818"
+          ],
+          [
+            "object",
+            "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+          ],
+          [
+            "object",
+            "4d4b0c65ebf91c0a21d66e9777378833ea7e5c8d91fc6ceabad1d96e9e0d773c"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "69e9429618f317557e955b1a71aae56bbb7f5f3f659710e56d33333c82e67119"
+          ],
+          [
+            "object",
+            "6e53989ddf185c4302598c3f313539c3372263a6e118ff9487309136b52e6029"
+          ],
+          [
+            "object",
+            "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+          ],
+          [
+            "object",
+            "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "b12816e2acaf401ab48f58f859e8ddf2c7262a788a616204e6fbe1528442fcc7"
+          ],
+          [
+            "object",
+            "d1035b589223b7411247f3f2d1f0e79f378a9e34b72213a50ba8433cbcdf8aa4"
+          ],
+          [
+            "object",
+            "d9d2cd8308be0cadad786ab6daeaf9638830d01eaafdbdc6ae1eb609dbf183be"
+          ],
+          [
+            "object",
+            "defc947c6cedf2785f743660172912df23f3637a546d5028f45b49928b442b99"
+          ],
+          [
+            "object",
+            "e23ba000932eda6bb586f200aa83f1b2ede8c5432e332ee8aae4a30ce55d64c0"
+          ],
+          [
+            "object",
+            "e7b70e8493680b11344e7755ea9ac5a2c59c1240efef655e3843b0cdd87a9da6"
+          ],
+          [
+            "object",
+            "e7cfdde2a76bc5aff12b12e795db4bcbbf5423b16f15a492c67ceccfb6e25f5f"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "eff59efa6946993601ac5ced60c3eba5890d1d4acdd2ddcddda0c534b8c64e57"
+          ],
+          [
+            "object",
+            "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ]
+        ],
+        "training_decode_bytes": 3052380,
+        "training_events": 2151,
+        "training_requests": 183
+      },
+      "context": "inconclusive",
+      "cycles": 4,
+      "final_digest": "60aba958cc244125f8fd62f1b7c43da2ee12f411005a25a28c5003efbb03e8b8",
+      "heldout_requests": 122,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 1900999,
+          "peak_resident_bytes": 16371,
+          "resident_bytes": 16371,
+          "root_requests": 122,
+          "template_decodes": 1227,
+          "template_hits": 207
+        },
+        "cold": {
+          "decoded_template_bytes": 2034920,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 122,
+          "template_decodes": 1434,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 167,
+      "revision": 7,
+      "root_count": 61,
+      "source_digest": "cd356d4e2a39209561bc1be25d1a85559051b8908b880b44fdee2409b010b738",
+      "training_requests": 61
+    },
+    {
+      "active": [
+        "next-conflicted-hold",
+        "next-conflicted-reobserve",
+        "source-conflicted"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3045192,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 2136,
+            "template_hits": 0,
+            "workload_cost": 3592008
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3037578,
+            "peak_resident_bytes": 2043,
+            "policy": "lru",
+            "resident_bytes": 1828,
+            "selected": [],
+            "template_decodes": 2130,
+            "template_hits": 6,
+            "workload_cost": 3584901
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3029883,
+            "peak_resident_bytes": 4096,
+            "policy": "lru",
+            "resident_bytes": 3045,
+            "selected": [],
+            "template_decodes": 2121,
+            "template_hits": 15,
+            "workload_cost": 3576955
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3020238,
+            "peak_resident_bytes": 8190,
+            "policy": "lru",
+            "resident_bytes": 7979,
+            "selected": [],
+            "template_decodes": 2112,
+            "template_hits": 24,
+            "workload_cost": 3569100
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 2976882,
+            "peak_resident_bytes": 16382,
+            "policy": "lru",
+            "resident_bytes": 15447,
+            "selected": [],
+            "template_decodes": 2076,
+            "template_hits": 60,
+            "workload_cost": 3524720
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 1998,
+            "config_calls": 7,
+            "decoded_template_bytes": 3013902,
+            "peak_resident_bytes": 1998,
+            "policy": "static",
+            "resident_bytes": 1998,
+            "selected": [
+              [
+                "object",
+                "07c10f1e26ba8b027985a1a762684273fae19d869cb176a21844db897991c902"
+              ],
+              [
+                "object",
+                "0af5e8ee95e1900c4625719d668bff7f099e36d4ee6745e52cf562920503a3ed"
+              ],
+              [
+                "object",
+                "15a42b9acc1862d1634cff58210476547b5f2894f70f65d00f1d37f7384443b2"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "81705bd20f3219186165eea67875aa3894d5f524c355612ee943b8d34d718d19"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ]
+            ],
+            "template_decodes": 2053,
+            "template_hits": 83,
+            "workload_cost": 3545258
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4029,
+            "config_calls": 12,
+            "decoded_template_bytes": 2984700,
+            "peak_resident_bytes": 4029,
+            "policy": "static",
+            "resident_bytes": 4029,
+            "selected": [
+              [
+                "object",
+                "07c10f1e26ba8b027985a1a762684273fae19d869cb176a21844db897991c902"
+              ],
+              [
+                "object",
+                "0af5e8ee95e1900c4625719d668bff7f099e36d4ee6745e52cf562920503a3ed"
+              ],
+              [
+                "object",
+                "15a42b9acc1862d1634cff58210476547b5f2894f70f65d00f1d37f7384443b2"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "81705bd20f3219186165eea67875aa3894d5f524c355612ee943b8d34d718d19"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "aa0afec4adade9f966f68539bf2c2b2f8ad1cddac3f85d6e03ba9944f5953bec"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b5bfcf124fc88a1422227e2e4290cd79076e914571e5606b2cda126c03cf8ea7"
+              ],
+              [
+                "object",
+                "d474ae67423cbdec2fb92f7bb20245de0465f80584f07c8dd63b484725a515d4"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ]
+            ],
+            "template_decodes": 1998,
+            "template_hits": 138,
+            "workload_cost": 3507318
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8135,
+            "config_calls": 22,
+            "decoded_template_bytes": 2927126,
+            "peak_resident_bytes": 8135,
+            "policy": "static",
+            "resident_bytes": 8135,
+            "selected": [
+              [
+                "object",
+                "07c10f1e26ba8b027985a1a762684273fae19d869cb176a21844db897991c902"
+              ],
+              [
+                "object",
+                "0af5e8ee95e1900c4625719d668bff7f099e36d4ee6745e52cf562920503a3ed"
+              ],
+              [
+                "object",
+                "15a42b9acc1862d1634cff58210476547b5f2894f70f65d00f1d37f7384443b2"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "264a68e8b8b7e71063a446e2b72570a732b750ca292cd02b1617dc8064e97b58"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "5af699975f9d8e3054719c1d06b13ec628b7dc1633ce6211a729927b9b71b736"
+              ],
+              [
+                "object",
+                "7674e0b3aeae268125a7a5abd745e450bd1a7402d72444d4d1877fdcf1085495"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "81705bd20f3219186165eea67875aa3894d5f524c355612ee943b8d34d718d19"
+              ],
+              [
+                "object",
+                "9267f1b426ba9b167d4e409d45f0722b39ba9830fd729c9e0a50d2767c9da85c"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "aa0afec4adade9f966f68539bf2c2b2f8ad1cddac3f85d6e03ba9944f5953bec"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b5bfcf124fc88a1422227e2e4290cd79076e914571e5606b2cda126c03cf8ea7"
+              ],
+              [
+                "object",
+                "cddde98082ec79c25991a265421c2828df54776bc6397ff53f78549249f1be72"
+              ],
+              [
+                "object",
+                "d474ae67423cbdec2fb92f7bb20245de0465f80584f07c8dd63b484725a515d4"
+              ],
+              [
+                "object",
+                "e2a62621b9e5387cbb2a3408c4c55293e39ce4f89cd8e306d1d85dfc03a32e45"
+              ],
+              [
+                "object",
+                "e8d6ad9c345c99397c3d82ca51e40cf8493986cd52a0dd438d72daf94e8e7f6e"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ]
+            ],
+            "template_decodes": 1909,
+            "template_hits": 227,
+            "workload_cost": 3437732
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16341,
+            "config_calls": 33,
+            "decoded_template_bytes": 2836497,
+            "peak_resident_bytes": 16341,
+            "policy": "static",
+            "resident_bytes": 16341,
+            "selected": [
+              [
+                "object",
+                "07c10f1e26ba8b027985a1a762684273fae19d869cb176a21844db897991c902"
+              ],
+              [
+                "object",
+                "0af5e8ee95e1900c4625719d668bff7f099e36d4ee6745e52cf562920503a3ed"
+              ],
+              [
+                "object",
+                "0ba372cc837bcf612e005cb91b24bdf4017808db76d56495f3bb7562d8fb5613"
+              ],
+              [
+                "object",
+                "15a42b9acc1862d1634cff58210476547b5f2894f70f65d00f1d37f7384443b2"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1f6e7da4e36dcb6345a6a3dcbb32fb50a83b11692ec57cf2f769dad4eae9f032"
+              ],
+              [
+                "object",
+                "264a68e8b8b7e71063a446e2b72570a732b750ca292cd02b1617dc8064e97b58"
+              ],
+              [
+                "object",
+                "267dd79fc9b68be118aab9a834b5a8a9d7e20546a80fbffc4c3e76f8b687627b"
+              ],
+              [
+                "object",
+                "39e73fb2ff3998331369d8be5cef0decd6eec7b5936c94a3e1581458c5ce6e72"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4f5aab73924ccdc1f3644a873bce15a63f22b90bad203ad9acc3815e49e25319"
+              ],
+              [
+                "object",
+                "5af699975f9d8e3054719c1d06b13ec628b7dc1633ce6211a729927b9b71b736"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "6925aff14b05288128f8006269d1cd8c3af8033ab4ff1f98fa4cae74a573582d"
+              ],
+              [
+                "object",
+                "7674e0b3aeae268125a7a5abd745e450bd1a7402d72444d4d1877fdcf1085495"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "81705bd20f3219186165eea67875aa3894d5f524c355612ee943b8d34d718d19"
+              ],
+              [
+                "object",
+                "9267f1b426ba9b167d4e409d45f0722b39ba9830fd729c9e0a50d2767c9da85c"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "aa0afec4adade9f966f68539bf2c2b2f8ad1cddac3f85d6e03ba9944f5953bec"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b5bfcf124fc88a1422227e2e4290cd79076e914571e5606b2cda126c03cf8ea7"
+              ],
+              [
+                "object",
+                "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5"
+              ],
+              [
+                "object",
+                "cddde98082ec79c25991a265421c2828df54776bc6397ff53f78549249f1be72"
+              ],
+              [
+                "object",
+                "d144d56e79ed0015aa2d389aa66ed1384caa8ec6dedac94c623a9f72619d882a"
+              ],
+              [
+                "object",
+                "d474ae67423cbdec2fb92f7bb20245de0465f80584f07c8dd63b484725a515d4"
+              ],
+              [
+                "object",
+                "e2a62621b9e5387cbb2a3408c4c55293e39ce4f89cd8e306d1d85dfc03a32e45"
+              ],
+              [
+                "object",
+                "e8d6ad9c345c99397c3d82ca51e40cf8493986cd52a0dd438d72daf94e8e7f6e"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 1809,
+            "template_hits": 327,
+            "workload_cost": 3340731
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 3592008,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 701128,
+          "planning_cost": 188112,
+          "planning_proxy_units": 23514,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 3528843,
+          "workload_cost": 3340731
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "07c10f1e26ba8b027985a1a762684273fae19d869cb176a21844db897991c902"
+          ],
+          [
+            "object",
+            "0af5e8ee95e1900c4625719d668bff7f099e36d4ee6745e52cf562920503a3ed"
+          ],
+          [
+            "object",
+            "0ba372cc837bcf612e005cb91b24bdf4017808db76d56495f3bb7562d8fb5613"
+          ],
+          [
+            "object",
+            "15a42b9acc1862d1634cff58210476547b5f2894f70f65d00f1d37f7384443b2"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "1f6e7da4e36dcb6345a6a3dcbb32fb50a83b11692ec57cf2f769dad4eae9f032"
+          ],
+          [
+            "object",
+            "264a68e8b8b7e71063a446e2b72570a732b750ca292cd02b1617dc8064e97b58"
+          ],
+          [
+            "object",
+            "267dd79fc9b68be118aab9a834b5a8a9d7e20546a80fbffc4c3e76f8b687627b"
+          ],
+          [
+            "object",
+            "39e73fb2ff3998331369d8be5cef0decd6eec7b5936c94a3e1581458c5ce6e72"
+          ],
+          [
+            "object",
+            "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+          ],
+          [
+            "object",
+            "4f5aab73924ccdc1f3644a873bce15a63f22b90bad203ad9acc3815e49e25319"
+          ],
+          [
+            "object",
+            "5af699975f9d8e3054719c1d06b13ec628b7dc1633ce6211a729927b9b71b736"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "6925aff14b05288128f8006269d1cd8c3af8033ab4ff1f98fa4cae74a573582d"
+          ],
+          [
+            "object",
+            "7674e0b3aeae268125a7a5abd745e450bd1a7402d72444d4d1877fdcf1085495"
+          ],
+          [
+            "object",
+            "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+          ],
+          [
+            "object",
+            "81705bd20f3219186165eea67875aa3894d5f524c355612ee943b8d34d718d19"
+          ],
+          [
+            "object",
+            "9267f1b426ba9b167d4e409d45f0722b39ba9830fd729c9e0a50d2767c9da85c"
+          ],
+          [
+            "object",
+            "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+          ],
+          [
+            "object",
+            "aa0afec4adade9f966f68539bf2c2b2f8ad1cddac3f85d6e03ba9944f5953bec"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "b5bfcf124fc88a1422227e2e4290cd79076e914571e5606b2cda126c03cf8ea7"
+          ],
+          [
+            "object",
+            "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5"
+          ],
+          [
+            "object",
+            "cddde98082ec79c25991a265421c2828df54776bc6397ff53f78549249f1be72"
+          ],
+          [
+            "object",
+            "d144d56e79ed0015aa2d389aa66ed1384caa8ec6dedac94c623a9f72619d882a"
+          ],
+          [
+            "object",
+            "d474ae67423cbdec2fb92f7bb20245de0465f80584f07c8dd63b484725a515d4"
+          ],
+          [
+            "object",
+            "e2a62621b9e5387cbb2a3408c4c55293e39ce4f89cd8e306d1d85dfc03a32e45"
+          ],
+          [
+            "object",
+            "e8d6ad9c345c99397c3d82ca51e40cf8493986cd52a0dd438d72daf94e8e7f6e"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ]
+        ],
+        "training_decode_bytes": 3045192,
+        "training_events": 2136,
+        "training_requests": 183
+      },
+      "context": "conflicted",
+      "cycles": 4,
+      "final_digest": "a200f1774740e1e8afc8db5e46832093058e0485769a6a148b1702aaa4a9c86d",
+      "heldout_requests": 122,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 1896445,
+          "peak_resident_bytes": 16341,
+          "resident_bytes": 16341,
+          "root_requests": 122,
+          "template_decodes": 1217,
+          "template_hits": 207
+        },
+        "cold": {
+          "decoded_template_bytes": 2030128,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 122,
+          "template_decodes": 1424,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 167,
+      "revision": 10,
+      "root_count": 61,
+      "source_digest": "60aba958cc244125f8fd62f1b7c43da2ee12f411005a25a28c5003efbb03e8b8",
+      "training_requests": 61
+    },
+    {
+      "active": [
+        "next-matched-hold",
+        "source-matched"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 1902210,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 1248,
+            "template_hits": 0,
+            "workload_cost": 2221698
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 1894674,
+            "peak_resident_bytes": 2046,
+            "policy": "lru",
+            "resident_bytes": 1813,
+            "selected": [],
+            "template_decodes": 1242,
+            "template_hits": 6,
+            "workload_cost": 2214672
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 1886997,
+            "peak_resident_bytes": 4090,
+            "policy": "lru",
+            "resident_bytes": 3021,
+            "selected": [],
+            "template_decodes": 1233,
+            "template_hits": 15,
+            "workload_cost": 2206735
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 1889808,
+            "peak_resident_bytes": 8187,
+            "policy": "lru",
+            "resident_bytes": 7912,
+            "selected": [],
+            "template_decodes": 1236,
+            "template_hits": 12,
+            "workload_cost": 2214411
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 1854606,
+            "peak_resident_bytes": 16381,
+            "policy": "lru",
+            "resident_bytes": 15323,
+            "selected": [],
+            "template_decodes": 1206,
+            "template_hits": 42,
+            "workload_cost": 2179723
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 2026,
+            "config_calls": 13,
+            "decoded_template_bytes": 1884724,
+            "peak_resident_bytes": 2026,
+            "policy": "static",
+            "resident_bytes": 2026,
+            "selected": [
+              [
+                "object",
+                "05997db3016a4ebd11dbfd588d40961d6f601f77f9eb0d71e0dbb7579704bcbf"
+              ],
+              [
+                "object",
+                "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+              ],
+              [
+                "object",
+                "13a7a78d9971a945d94ba0262600e77fd4c9866ef7928e6f19e15f2c4ef6a39f"
+              ],
+              [
+                "object",
+                "2ea968244021903994f8c2979285124deb5a01067be1e49537db9e4a5635306a"
+              ],
+              [
+                "object",
+                "360d0d75404f34973b3a8e56dbbaa0f5a22e224b64c023fa3c3dbd60fd94a4f1"
+              ],
+              [
+                "object",
+                "3718cbd5f1b2f260dbdc5f63d94d717e21c6c8ebe6939492e24dec071ac1072c"
+              ],
+              [
+                "object",
+                "68420554972b512731d7b57d7c89ca77c2e9cec621f2a5292edc0b6b65db527a"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "b03e0fc2a45fa19f269f8752a85be5050662416fadfd0d0bfb1d0227a6a52ecf"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ],
+              [
+                "object",
+                "f9f9f1650d0ddc967b9c366f40910f7cd4c33043a71c6e0b16bc81e92edc8597"
+              ]
+            ],
+            "template_decodes": 1165,
+            "template_hits": 83,
+            "workload_cost": 2190344
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4032,
+            "config_calls": 15,
+            "decoded_template_bytes": 1862394,
+            "peak_resident_bytes": 4032,
+            "policy": "static",
+            "resident_bytes": 4032,
+            "selected": [
+              [
+                "object",
+                "05997db3016a4ebd11dbfd588d40961d6f601f77f9eb0d71e0dbb7579704bcbf"
+              ],
+              [
+                "object",
+                "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+              ],
+              [
+                "object",
+                "13a7a78d9971a945d94ba0262600e77fd4c9866ef7928e6f19e15f2c4ef6a39f"
+              ],
+              [
+                "object",
+                "2ea968244021903994f8c2979285124deb5a01067be1e49537db9e4a5635306a"
+              ],
+              [
+                "object",
+                "360d0d75404f34973b3a8e56dbbaa0f5a22e224b64c023fa3c3dbd60fd94a4f1"
+              ],
+              [
+                "object",
+                "3718cbd5f1b2f260dbdc5f63d94d717e21c6c8ebe6939492e24dec071ac1072c"
+              ],
+              [
+                "object",
+                "68420554972b512731d7b57d7c89ca77c2e9cec621f2a5292edc0b6b65db527a"
+              ],
+              [
+                "object",
+                "8904cd2777da3f564b0842a9b6e7b0bfd599782054fced4a2becb43ab0f504b9"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "b03e0fc2a45fa19f269f8752a85be5050662416fadfd0d0bfb1d0227a6a52ecf"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "d6a69f03b4bc1efc73f1d88fe645c315fecfcf5a248b0607d908e19a971c24ff"
+              ],
+              [
+                "object",
+                "f565046aba45c8618dcc66b3c2fd5573a25ac96e5d82c674c2d2bfeb63f79323"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ],
+              [
+                "object",
+                "f9f9f1650d0ddc967b9c366f40910f7cd4c33043a71c6e0b16bc81e92edc8597"
+              ]
+            ],
+            "template_decodes": 1146,
+            "template_hits": 102,
+            "workload_cost": 2167674
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8132,
+            "config_calls": 21,
+            "decoded_template_bytes": 1824713,
+            "peak_resident_bytes": 8132,
+            "policy": "static",
+            "resident_bytes": 8132,
+            "selected": [
+              [
+                "object",
+                "05997db3016a4ebd11dbfd588d40961d6f601f77f9eb0d71e0dbb7579704bcbf"
+              ],
+              [
+                "object",
+                "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+              ],
+              [
+                "object",
+                "13a7a78d9971a945d94ba0262600e77fd4c9866ef7928e6f19e15f2c4ef6a39f"
+              ],
+              [
+                "object",
+                "2ea968244021903994f8c2979285124deb5a01067be1e49537db9e4a5635306a"
+              ],
+              [
+                "object",
+                "360d0d75404f34973b3a8e56dbbaa0f5a22e224b64c023fa3c3dbd60fd94a4f1"
+              ],
+              [
+                "object",
+                "3718cbd5f1b2f260dbdc5f63d94d717e21c6c8ebe6939492e24dec071ac1072c"
+              ],
+              [
+                "object",
+                "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+              ],
+              [
+                "object",
+                "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+              ],
+              [
+                "object",
+                "68420554972b512731d7b57d7c89ca77c2e9cec621f2a5292edc0b6b65db527a"
+              ],
+              [
+                "object",
+                "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+              ],
+              [
+                "object",
+                "8904cd2777da3f564b0842a9b6e7b0bfd599782054fced4a2becb43ab0f504b9"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "b03e0fc2a45fa19f269f8752a85be5050662416fadfd0d0bfb1d0227a6a52ecf"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "d6a69f03b4bc1efc73f1d88fe645c315fecfcf5a248b0607d908e19a971c24ff"
+              ],
+              [
+                "object",
+                "dffe895ce6bdefc20a4f9aa920f8ec636ebd8f84abe2bf2aa0d7b6cc7a1512d4"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f565046aba45c8618dcc66b3c2fd5573a25ac96e5d82c674c2d2bfeb63f79323"
+              ],
+              [
+                "object",
+                "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ],
+              [
+                "object",
+                "f9f9f1650d0ddc967b9c366f40910f7cd4c33043a71c6e0b16bc81e92edc8597"
+              ]
+            ],
+            "template_decodes": 1098,
+            "template_hits": 150,
+            "workload_cost": 2127441
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16288,
+            "config_calls": 34,
+            "decoded_template_bytes": 1763191,
+            "peak_resident_bytes": 16288,
+            "policy": "static",
+            "resident_bytes": 16288,
+            "selected": [
+              [
+                "object",
+                "05997db3016a4ebd11dbfd588d40961d6f601f77f9eb0d71e0dbb7579704bcbf"
+              ],
+              [
+                "object",
+                "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+              ],
+              [
+                "object",
+                "13a7a78d9971a945d94ba0262600e77fd4c9866ef7928e6f19e15f2c4ef6a39f"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "18c1f532d74d3862e6c98784bbc56b8d3718da81e205dd233668835184bdabb3"
+              ],
+              [
+                "object",
+                "2ea968244021903994f8c2979285124deb5a01067be1e49537db9e4a5635306a"
+              ],
+              [
+                "object",
+                "360d0d75404f34973b3a8e56dbbaa0f5a22e224b64c023fa3c3dbd60fd94a4f1"
+              ],
+              [
+                "object",
+                "3718cbd5f1b2f260dbdc5f63d94d717e21c6c8ebe6939492e24dec071ac1072c"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4977d2ae3371adf098f161252e1ed59353054679be737eeba48f698d6a937c9d"
+              ],
+              [
+                "object",
+                "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+              ],
+              [
+                "object",
+                "4e178d0d875cbe67b00d91a5ac5e7cd63e3c3a62d728b90eea8a4e5385fe1201"
+              ],
+              [
+                "object",
+                "50a72eca4438ec3415801b03d754984767353dcececc408b8524ad3a0f2e06fc"
+              ],
+              [
+                "object",
+                "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "68420554972b512731d7b57d7c89ca77c2e9cec621f2a5292edc0b6b65db527a"
+              ],
+              [
+                "object",
+                "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+              ],
+              [
+                "object",
+                "8904cd2777da3f564b0842a9b6e7b0bfd599782054fced4a2becb43ab0f504b9"
+              ],
+              [
+                "object",
+                "8c501fd70808bb26f9486c0628e1b044a4a07b6190f5ed5249c7d2e86241bb72"
+              ],
+              [
+                "object",
+                "932d954b67341052bd7c977d9aaf2ca5866296a87535d9a5db5a952be1049754"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b03e0fc2a45fa19f269f8752a85be5050662416fadfd0d0bfb1d0227a6a52ecf"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "d6a69f03b4bc1efc73f1d88fe645c315fecfcf5a248b0607d908e19a971c24ff"
+              ],
+              [
+                "object",
+                "dffe895ce6bdefc20a4f9aa920f8ec636ebd8f84abe2bf2aa0d7b6cc7a1512d4"
+              ],
+              [
+                "object",
+                "e1f3323dfd995805359859a8bda7608a0b18655b9949b11a31e10f172d9bbdbf"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec25bae242fc8ee644f3c69ff7eee574b2c75673d52754cffb9966a8ba6d626a"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f565046aba45c8618dcc66b3c2fd5573a25ac96e5d82c674c2d2bfeb63f79323"
+              ],
+              [
+                "object",
+                "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ],
+              [
+                "object",
+                "f9f9f1650d0ddc967b9c366f40910f7cd4c33043a71c6e0b16bc81e92edc8597"
+              ]
+            ],
+            "template_decodes": 1015,
+            "template_hits": 233,
+            "workload_cost": 2064311
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 2221698,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 493919,
+          "planning_cost": 111360,
+          "planning_proxy_units": 13920,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 2175671,
+          "workload_cost": 2064311
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "05997db3016a4ebd11dbfd588d40961d6f601f77f9eb0d71e0dbb7579704bcbf"
+          ],
+          [
+            "object",
+            "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+          ],
+          [
+            "object",
+            "13a7a78d9971a945d94ba0262600e77fd4c9866ef7928e6f19e15f2c4ef6a39f"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "18c1f532d74d3862e6c98784bbc56b8d3718da81e205dd233668835184bdabb3"
+          ],
+          [
+            "object",
+            "2ea968244021903994f8c2979285124deb5a01067be1e49537db9e4a5635306a"
+          ],
+          [
+            "object",
+            "360d0d75404f34973b3a8e56dbbaa0f5a22e224b64c023fa3c3dbd60fd94a4f1"
+          ],
+          [
+            "object",
+            "3718cbd5f1b2f260dbdc5f63d94d717e21c6c8ebe6939492e24dec071ac1072c"
+          ],
+          [
+            "object",
+            "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+          ],
+          [
+            "object",
+            "4977d2ae3371adf098f161252e1ed59353054679be737eeba48f698d6a937c9d"
+          ],
+          [
+            "object",
+            "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+          ],
+          [
+            "object",
+            "4e178d0d875cbe67b00d91a5ac5e7cd63e3c3a62d728b90eea8a4e5385fe1201"
+          ],
+          [
+            "object",
+            "50a72eca4438ec3415801b03d754984767353dcececc408b8524ad3a0f2e06fc"
+          ],
+          [
+            "object",
+            "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "68420554972b512731d7b57d7c89ca77c2e9cec621f2a5292edc0b6b65db527a"
+          ],
+          [
+            "object",
+            "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+          ],
+          [
+            "object",
+            "8904cd2777da3f564b0842a9b6e7b0bfd599782054fced4a2becb43ab0f504b9"
+          ],
+          [
+            "object",
+            "8c501fd70808bb26f9486c0628e1b044a4a07b6190f5ed5249c7d2e86241bb72"
+          ],
+          [
+            "object",
+            "932d954b67341052bd7c977d9aaf2ca5866296a87535d9a5db5a952be1049754"
+          ],
+          [
+            "object",
+            "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b03e0fc2a45fa19f269f8752a85be5050662416fadfd0d0bfb1d0227a6a52ecf"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "d6a69f03b4bc1efc73f1d88fe645c315fecfcf5a248b0607d908e19a971c24ff"
+          ],
+          [
+            "object",
+            "dffe895ce6bdefc20a4f9aa920f8ec636ebd8f84abe2bf2aa0d7b6cc7a1512d4"
+          ],
+          [
+            "object",
+            "e1f3323dfd995805359859a8bda7608a0b18655b9949b11a31e10f172d9bbdbf"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec25bae242fc8ee644f3c69ff7eee574b2c75673d52754cffb9966a8ba6d626a"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "f565046aba45c8618dcc66b3c2fd5573a25ac96e5d82c674c2d2bfeb63f79323"
+          ],
+          [
+            "object",
+            "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ],
+          [
+            "object",
+            "f9f9f1650d0ddc967b9c366f40910f7cd4c33043a71c6e0b16bc81e92edc8597"
+          ]
+        ],
+        "training_decode_bytes": 1902210,
+        "training_events": 1248,
+        "training_requests": 135
+      },
+      "context": "matched",
+      "cycles": 4,
+      "final_digest": "633d364e60ec2def28ae18dcf9717a8a78641265ca055282ee5e314ba0faf9d1",
+      "heldout_requests": 90,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 1180890,
+          "peak_resident_bytes": 16288,
+          "resident_bytes": 16288,
+          "root_requests": 90,
+          "template_decodes": 688,
+          "template_hits": 144
+        },
+        "cold": {
+          "decoded_template_bytes": 1268140,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 90,
+          "template_decodes": 832,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 183,
+      "revision": 13,
+      "root_count": 45,
+      "source_digest": "a200f1774740e1e8afc8db5e46832093058e0485769a6a148b1702aaa4a9c86d",
+      "training_requests": 45
+    },
+    {
+      "active": [],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 0,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 0,
+            "template_hits": 0,
+            "workload_cost": 0
+          }
+        ],
+        "budget": 0,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 0,
+          "examined": 1,
+          "optimistic_workload_lower_bound": 0,
+          "planning_cost": 0,
+          "planning_proxy_units": 0,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 0,
+          "workload_cost": 0
+        },
+        "policy": "static",
+        "selected": [],
+        "training_decode_bytes": 0,
+        "training_events": 0,
+        "training_requests": 0
+      },
+      "context": "empty",
+      "cycles": 2,
+      "final_digest": "44525bd5b6cf375da3589f78e632675c058ce3b91edd2d8fb284af3818f62581",
+      "heldout_requests": 0,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 0,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 0,
+          "template_decodes": 0,
+          "template_hits": 0
+        },
+        "cold": {
+          "decoded_template_bytes": 0,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 0,
+          "template_decodes": 0,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 228,
+      "revision": 14,
+      "root_count": 0,
+      "source_digest": "633d364e60ec2def28ae18dcf9717a8a78641265ca055282ee5e314ba0faf9d1",
+      "training_requests": 0
+    },
+    {
+      "active": [
+        "next-divergent-hold",
+        "next-divergent-repair",
+        "source-divergent"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3061860,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 2169,
+            "template_hits": 0,
+            "workload_cost": 3617124
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3054288,
+            "peak_resident_bytes": 2048,
+            "policy": "lru",
+            "resident_bytes": 1823,
+            "selected": [],
+            "template_decodes": 2163,
+            "template_hits": 6,
+            "workload_cost": 3610064
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3046404,
+            "peak_resident_bytes": 4095,
+            "policy": "lru",
+            "resident_bytes": 3037,
+            "selected": [],
+            "template_decodes": 2154,
+            "template_hits": 15,
+            "workload_cost": 3601923
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 3036138,
+            "peak_resident_bytes": 8187,
+            "policy": "lru",
+            "resident_bytes": 7952,
+            "selected": [],
+            "template_decodes": 2145,
+            "template_hits": 24,
+            "workload_cost": 3593445
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 2989440,
+            "peak_resident_bytes": 16382,
+            "policy": "lru",
+            "resident_bytes": 15401,
+            "selected": [],
+            "template_decodes": 2103,
+            "template_hits": 66,
+            "workload_cost": 3544190
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 1996,
+            "config_calls": 9,
+            "decoded_template_bytes": 3031468,
+            "peak_resident_bytes": 1996,
+            "policy": "static",
+            "resident_bytes": 1996,
+            "selected": [
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ]
+            ],
+            "template_decodes": 2082,
+            "template_hits": 87,
+            "workload_cost": 3570756
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4018,
+            "config_calls": 9,
+            "decoded_template_bytes": 2997535,
+            "peak_resident_bytes": 4018,
+            "policy": "static",
+            "resident_bytes": 4018,
+            "selected": [
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ]
+            ],
+            "template_decodes": 2043,
+            "template_hits": 126,
+            "workload_cost": 3530883
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8138,
+            "config_calls": 23,
+            "decoded_template_bytes": 2944850,
+            "peak_resident_bytes": 8138,
+            "policy": "static",
+            "resident_bytes": 8138,
+            "selected": [
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+              ],
+              [
+                "object",
+                "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+              ],
+              [
+                "object",
+                "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+              ],
+              [
+                "object",
+                "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+              ]
+            ],
+            "template_decodes": 1943,
+            "template_hits": 226,
+            "workload_cost": 3464422
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16328,
+            "config_calls": 33,
+            "decoded_template_bytes": 2853602,
+            "peak_resident_bytes": 16328,
+            "policy": "static",
+            "resident_bytes": 16328,
+            "selected": [
+              [
+                "object",
+                "065ce6ae1be5fb05af68948f3f1e20d343adcb1e669f87fffdeea6edcd5279bf"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+              ],
+              [
+                "object",
+                "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+              ],
+              [
+                "object",
+                "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+              ],
+              [
+                "object",
+                "319152b3248f4d59f6b6219d18c9d97c408d2216c8edd52b40ac41f873d76ec6"
+              ],
+              [
+                "object",
+                "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+              ],
+              [
+                "object",
+                "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+              ],
+              [
+                "object",
+                "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+              ],
+              [
+                "object",
+                "48a499748951bd6caeb03eef6ab4dd34d1253bf8ed729cd66276a9cd79cd46bd"
+              ],
+              [
+                "object",
+                "5023a5b9db2d083b706e5169452cbcd8f023b2c9db8615506ebb54cbed976e28"
+              ],
+              [
+                "object",
+                "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+              ],
+              [
+                "object",
+                "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+              ],
+              [
+                "object",
+                "821f928074d3ccb1bd705544c90480501de71bcb1da46e42299acd6fef388303"
+              ],
+              [
+                "object",
+                "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+              ],
+              [
+                "object",
+                "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+              ],
+              [
+                "object",
+                "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+              ],
+              [
+                "object",
+                "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+              ],
+              [
+                "object",
+                "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+              ],
+              [
+                "object",
+                "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+              ],
+              [
+                "object",
+                "e1da38dab8600d52417dbec7af76fb045aaaa7f1f593be3e2b91199b16c3040c"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 1848,
+            "template_hits": 321,
+            "workload_cost": 3367794
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 3617124,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 706286,
+          "planning_cost": 191184,
+          "planning_proxy_units": 23898,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 3558978,
+          "workload_cost": 3367794
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "065ce6ae1be5fb05af68948f3f1e20d343adcb1e669f87fffdeea6edcd5279bf"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "1f1f9defb8169ddc02fbea3b584d4ab6f92dd5bfa099e3a0f0b3656e9e7e0434"
+          ],
+          [
+            "object",
+            "284ba9c1950143301bf51677869b9cb8b030f4391b0ce7198a344e3eb9693caa"
+          ],
+          [
+            "object",
+            "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+          ],
+          [
+            "object",
+            "319152b3248f4d59f6b6219d18c9d97c408d2216c8edd52b40ac41f873d76ec6"
+          ],
+          [
+            "object",
+            "36e5a5d6c5af40fbffe9f08bc28044760170aa8f05c20c2e298abcafd4c6d445"
+          ],
+          [
+            "object",
+            "40d06b192d340dda49636eb8b1d674b9ccb6d89ea0be16328e2907ce77bede52"
+          ],
+          [
+            "object",
+            "42d6b39ae1c251047622fc458a1761f36f468f8f7359cf4e257670e334b5c6bf"
+          ],
+          [
+            "object",
+            "48a499748951bd6caeb03eef6ab4dd34d1253bf8ed729cd66276a9cd79cd46bd"
+          ],
+          [
+            "object",
+            "5023a5b9db2d083b706e5169452cbcd8f023b2c9db8615506ebb54cbed976e28"
+          ],
+          [
+            "object",
+            "53c55503d16c1e9c3b4ffbb0a7ff0b6c63376985723a1c1ac81b332f8cf53b0d"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "73392d10ba4c20d4bf7c011b9f951a14c75894bcd7c2a4cabc040b702fc02729"
+          ],
+          [
+            "object",
+            "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+          ],
+          [
+            "object",
+            "7ab33efcde6278e3735ae4086ffcca3b4904ddbc76caf70c6f90133f1e5730be"
+          ],
+          [
+            "object",
+            "7c48b94453c6fdc9542a5cbe23141ddc03eee6d7c9f1429a57c84585f8b41bcd"
+          ],
+          [
+            "object",
+            "821f928074d3ccb1bd705544c90480501de71bcb1da46e42299acd6fef388303"
+          ],
+          [
+            "object",
+            "8236643f452449d7c4479ed5d670a756e5944da553845d69090e6cbf026545e8"
+          ],
+          [
+            "object",
+            "92c9427dcedde8efceb3cbf75b95b099dd19fbba7b1a150874fe882368d44040"
+          ],
+          [
+            "object",
+            "9bdaa75dcca2e75027c595c177fcd6774c399d0db8e34e3741eb8fcda11b1ed6"
+          ],
+          [
+            "object",
+            "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "b7283873cfbb4e9964a3dd48505ee5220d1de91bd5e353a0c0e752af3c980858"
+          ],
+          [
+            "object",
+            "bd5a765c04ad8a744d391752d9392512ed387b5538dd68383504928306ec8822"
+          ],
+          [
+            "object",
+            "cc4c76b335348c1e5e56efdbb2339ca06adacc17011080947da656a865b75e57"
+          ],
+          [
+            "object",
+            "de3c815b592f67fdea95da20819ea80bdc4cb333e591b35f5bb0e647c9761733"
+          ],
+          [
+            "object",
+            "e1da38dab8600d52417dbec7af76fb045aaaa7f1f593be3e2b91199b16c3040c"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "f4a7176cc7ec3be737be8a318dc7adb2aef426807d68ef7d0d226b47da8eb420"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ]
+        ],
+        "training_decode_bytes": 3061860,
+        "training_events": 2169,
+        "training_requests": 183
+      },
+      "context": "divergent",
+      "cycles": 3,
+      "final_digest": "f2b3ef7ebc7971597af1a9590c1e25da49a42b1158082ad4a579859894038897",
+      "heldout_requests": 122,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 1907844,
+          "peak_resident_bytes": 16328,
+          "resident_bytes": 16328,
+          "root_requests": 122,
+          "template_decodes": 1243,
+          "template_hits": 203
+        },
+        "cold": {
+          "decoded_template_bytes": 2041240,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 122,
+          "template_decodes": 1446,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 167,
+      "revision": 16,
+      "root_count": 61,
+      "source_digest": "44525bd5b6cf375da3589f78e632675c058ce3b91edd2d8fb284af3818f62581",
+      "training_requests": 61
+    },
+    {
+      "active": [
+        "next-conflicted-hold",
+        "next-conflicted-reobserve",
+        "next-divergent-hold",
+        "next-divergent-repair",
+        "next-inconclusive-hold",
+        "next-inconclusive-reobserve",
+        "next-matched-hold",
+        "source-conflicted",
+        "source-divergent",
+        "source-inconclusive",
+        "source-matched"
+      ],
+      "authority": false,
+      "choice": {
+        "audit": [
+          {
+            "budget": 0,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 11061642,
+            "peak_resident_bytes": 0,
+            "policy": "static",
+            "resident_bytes": 0,
+            "selected": [],
+            "template_decodes": 7704,
+            "template_hits": 0,
+            "workload_cost": 13033866
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 11031270,
+            "peak_resident_bytes": 2048,
+            "policy": "lru",
+            "resident_bytes": 1813,
+            "selected": [],
+            "template_decodes": 7680,
+            "template_hits": 24,
+            "workload_cost": 12999398
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 11000307,
+            "peak_resident_bytes": 4096,
+            "policy": "lru",
+            "resident_bytes": 3021,
+            "selected": [],
+            "template_decodes": 7644,
+            "template_hits": 60,
+            "workload_cost": 12961267
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 10973610,
+            "peak_resident_bytes": 8190,
+            "policy": "lru",
+            "resident_bytes": 7912,
+            "selected": [],
+            "template_decodes": 7620,
+            "template_hits": 84,
+            "workload_cost": 12932520
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 0,
+            "config_calls": 0,
+            "decoded_template_bytes": 10804884,
+            "peak_resident_bytes": 16384,
+            "policy": "lru",
+            "resident_bytes": 15323,
+            "selected": [],
+            "template_decodes": 7476,
+            "template_hits": 228,
+            "workload_cost": 12735124
+          },
+          {
+            "budget": 2048,
+            "config_bytes": 2037,
+            "config_calls": 4,
+            "decoded_template_bytes": 10934853,
+            "peak_resident_bytes": 2037,
+            "policy": "static",
+            "resident_bytes": 2037,
+            "selected": [
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ]
+            ],
+            "template_decodes": 7471,
+            "template_hits": 233,
+            "workload_cost": 12852527
+          },
+          {
+            "budget": 4096,
+            "config_bytes": 4022,
+            "config_calls": 9,
+            "decoded_template_bytes": 10841408,
+            "peak_resident_bytes": 4022,
+            "policy": "static",
+            "resident_bytes": 4022,
+            "selected": [
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 7272,
+            "template_hits": 432,
+            "workload_cost": 12713388
+          },
+          {
+            "budget": 8192,
+            "config_bytes": 8187,
+            "config_calls": 20,
+            "decoded_template_bytes": 10699899,
+            "peak_resident_bytes": 8187,
+            "policy": "static",
+            "resident_bytes": 8187,
+            "selected": [
+              [
+                "object",
+                "0c70d189ace82f1c0f185f93e5382f1847e459f430478d4977b7d7dd0880920b"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+              ],
+              [
+                "object",
+                "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+              ],
+              [
+                "object",
+                "8c501fd70808bb26f9486c0628e1b044a4a07b6190f5ed5249c7d2e86241bb72"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "bfdf99074bdaac2dce823b9f6a63f8d38d24c61d46fc41c904b43a3ecbece3e3"
+              ],
+              [
+                "object",
+                "c82ea6d23da217b903e66e39e45127c9bf4924a2e7bcf29642bddf855f04d1d3"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 6989,
+            "template_hits": 715,
+            "workload_cost": 12510577
+          },
+          {
+            "budget": 16384,
+            "config_bytes": 16349,
+            "config_calls": 30,
+            "decoded_template_bytes": 10483607,
+            "peak_resident_bytes": 16349,
+            "policy": "static",
+            "resident_bytes": 16349,
+            "selected": [
+              [
+                "object",
+                "07a80383ea1422f6d499424e040867ac304f6f005905dcf68c51f7b1e9ae6e0b"
+              ],
+              [
+                "object",
+                "122bcd0587598f1e3f7909d2c7053970bd849ce3eeab1d612e9153b13534f3b4"
+              ],
+              [
+                "object",
+                "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+              ],
+              [
+                "object",
+                "1a9a5d566e3715e31aadb0908cc5a00a118ae401051a6d9d4b2aa09e26ebdc00"
+              ],
+              [
+                "object",
+                "2ac01adf82a5729ea59867bd4541558ae2de0e24de805574d872695dbe6a8abd"
+              ],
+              [
+                "object",
+                "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+              ],
+              [
+                "object",
+                "430732739558f25dda3465256a68b7d8caca83678e3bac48522f924ff4404219"
+              ],
+              [
+                "object",
+                "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+              ],
+              [
+                "object",
+                "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+              ],
+              [
+                "object",
+                "5a282a64c78a28935f83503371c6df7409916451c14dc63ae08d8ba328812840"
+              ],
+              [
+                "object",
+                "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+              ],
+              [
+                "object",
+                "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+              ],
+              [
+                "object",
+                "7e08970247b7fd4ec0968a0d5eb71a7ed10c30e9efff4500bfecf115f631991e"
+              ],
+              [
+                "object",
+                "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+              ],
+              [
+                "object",
+                "8c501fd70808bb26f9486c0628e1b044a4a07b6190f5ed5249c7d2e86241bb72"
+              ],
+              [
+                "object",
+                "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+              ],
+              [
+                "object",
+                "a7412cfdd90fe25e2a311e9894e9eb610d5c11dae2844f94bb4a465983f4faeb"
+              ],
+              [
+                "object",
+                "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+              ],
+              [
+                "object",
+                "a94c68c52a57a3b4c351c55a11028a0649169a5365b39ffa436ff0b8a2794f16"
+              ],
+              [
+                "object",
+                "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+              ],
+              [
+                "object",
+                "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+              ],
+              [
+                "object",
+                "b507f7eb07ef56ece6daa436ceeae7abb08b0a73de676a0ac4c470694a8ec366"
+              ],
+              [
+                "object",
+                "bfdf99074bdaac2dce823b9f6a63f8d38d24c61d46fc41c904b43a3ecbece3e3"
+              ],
+              [
+                "object",
+                "c82ea6d23da217b903e66e39e45127c9bf4924a2e7bcf29642bddf855f04d1d3"
+              ],
+              [
+                "object",
+                "e01940ea94857605e251a3b202b7fb0e82dac5fdde106ce4f52c3bf67cb3b1d6"
+              ],
+              [
+                "object",
+                "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+              ],
+              [
+                "object",
+                "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+              ],
+              [
+                "object",
+                "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+              ],
+              [
+                "object",
+                "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+              ],
+              [
+                "object",
+                "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+              ]
+            ],
+            "template_decodes": 6735,
+            "template_hits": 969,
+            "workload_cost": 12248145
+          }
+        ],
+        "budget": 16384,
+        "cost": {
+          "authority": false,
+          "cold_workload_cost": 13033866,
+          "examined": 9,
+          "optimistic_workload_lower_bound": 2406987,
+          "planning_cost": 670320,
+          "planning_proxy_units": 83790,
+          "profile": {
+            "capacity": 16384,
+            "decode_byte": 1,
+            "decode_call": 256,
+            "horizon": 3,
+            "memory": 1,
+            "planning": 8,
+            "reconfigure": 1
+          },
+          "skipped": [],
+          "total_modeled_cost": 12918465,
+          "workload_cost": 12248145
+        },
+        "policy": "static",
+        "selected": [
+          [
+            "object",
+            "07a80383ea1422f6d499424e040867ac304f6f005905dcf68c51f7b1e9ae6e0b"
+          ],
+          [
+            "object",
+            "122bcd0587598f1e3f7909d2c7053970bd849ce3eeab1d612e9153b13534f3b4"
+          ],
+          [
+            "object",
+            "17f1c68ad605cb6b90be7c89c0e7e9602011fffd97a03a3b178994967e3b027a"
+          ],
+          [
+            "object",
+            "1a9a5d566e3715e31aadb0908cc5a00a118ae401051a6d9d4b2aa09e26ebdc00"
+          ],
+          [
+            "object",
+            "2ac01adf82a5729ea59867bd4541558ae2de0e24de805574d872695dbe6a8abd"
+          ],
+          [
+            "object",
+            "3abfb139bfcaf6483134ba63dd72b2a344857a33203befae1f626bffb030eb93"
+          ],
+          [
+            "object",
+            "430732739558f25dda3465256a68b7d8caca83678e3bac48522f924ff4404219"
+          ],
+          [
+            "object",
+            "4a41c3bd2ac41f80182897031f7764d7331ab0b87d94d686b1fe963c972dae1f"
+          ],
+          [
+            "object",
+            "5709441d250398409627e8602d1aab9cccb1da7793e0a63a20e23d9eed7cf2a5"
+          ],
+          [
+            "object",
+            "5a282a64c78a28935f83503371c6df7409916451c14dc63ae08d8ba328812840"
+          ],
+          [
+            "object",
+            "66c45d99261484bc4c609252b6875ae6573a3b9075b3efc48b223f6f19ecb033"
+          ],
+          [
+            "object",
+            "786c806ab3f6cee7b62e50081ea8c23aac8940a098c1ae758523050709f37efa"
+          ],
+          [
+            "object",
+            "7e08970247b7fd4ec0968a0d5eb71a7ed10c30e9efff4500bfecf115f631991e"
+          ],
+          [
+            "object",
+            "863c6d926f5a6fc1b0d47b1c2d95bf269685ea94eb87b95a9a344e0953dbad3f"
+          ],
+          [
+            "object",
+            "8c501fd70808bb26f9486c0628e1b044a4a07b6190f5ed5249c7d2e86241bb72"
+          ],
+          [
+            "object",
+            "9e8d46aa35cdb36bd5f90cee51d7a7d83af7b0ce55110f936b7c720b6ac209e3"
+          ],
+          [
+            "object",
+            "a7412cfdd90fe25e2a311e9894e9eb610d5c11dae2844f94bb4a465983f4faeb"
+          ],
+          [
+            "object",
+            "a763296939a38b19fd8b6f03e5f38b4b2895dae6a4f125562ea44c3daa05639f"
+          ],
+          [
+            "object",
+            "a94c68c52a57a3b4c351c55a11028a0649169a5365b39ffa436ff0b8a2794f16"
+          ],
+          [
+            "object",
+            "ab728fcde9ebd347cc95d1f78a5e9026a160f9ad2a64e7f8b3e7cb4da0674236"
+          ],
+          [
+            "object",
+            "b12562a44dfa2c378f8142c27360ad1e25d3c3f5592507cf23301c32e91e6231"
+          ],
+          [
+            "object",
+            "b507f7eb07ef56ece6daa436ceeae7abb08b0a73de676a0ac4c470694a8ec366"
+          ],
+          [
+            "object",
+            "bfdf99074bdaac2dce823b9f6a63f8d38d24c61d46fc41c904b43a3ecbece3e3"
+          ],
+          [
+            "object",
+            "c82ea6d23da217b903e66e39e45127c9bf4924a2e7bcf29642bddf855f04d1d3"
+          ],
+          [
+            "object",
+            "e01940ea94857605e251a3b202b7fb0e82dac5fdde106ce4f52c3bf67cb3b1d6"
+          ],
+          [
+            "object",
+            "eae6e414a6bb609ba67a46a38199aed37378cfa0d449ba9cf1854236452533ae"
+          ],
+          [
+            "object",
+            "ec745f1d430ec88331bd4ab5c3122c75a0fcb1ef279934b1f067157d2ea59c34"
+          ],
+          [
+            "object",
+            "f6218ba4d0d05182954a451579b6cb8ce60d4e427a0ca584d189d10502b5cff6"
+          ],
+          [
+            "object",
+            "f764eeaaaf07946daaf88df2f17320ba7a2e47a350b660fd3a206f0065bada3a"
+          ],
+          [
+            "object",
+            "f89800cca929315e33c38ad9dde62e5cda0a739220e61c7afe2beeddf8aed3d9"
+          ]
+        ],
+        "training_decode_bytes": 11061642,
+        "training_events": 7704,
+        "training_requests": 684
+      },
+      "context": "all",
+      "cycles": 5,
+      "final_digest": "27937d013418f7bfced4aa3946623a3e3f4587cf965835f9d76aeb8ad8baee60",
+      "heldout_requests": 456,
+      "measured": {
+        "chosen": {
+          "decoded_template_bytes": 6994521,
+          "peak_resident_bytes": 16349,
+          "resident_bytes": 16349,
+          "root_requests": 456,
+          "template_decodes": 4500,
+          "template_hits": 636
+        },
+        "cold": {
+          "decoded_template_bytes": 7374428,
+          "peak_resident_bytes": 0,
+          "resident_bytes": 0,
+          "root_requests": 456,
+          "template_decodes": 5136,
+          "template_hits": 0
+        }
+      },
+      "omitted_roots": 0,
+      "revision": 20,
+      "root_count": 228,
+      "source_digest": "f2b3ef7ebc7971597af1a9590c1e25da49a42b1158082ad4a579859894038897",
+      "training_requests": 228
+    }
+  ],
+  "status": "SCOPED_REASSEMBLY_V9_R19_INDEPENDENT_PASS",
+  "successors": 7,
+  "tested_head": "1704cacd173539fa0f238db001de37bbe5b9f2c4"
+}
