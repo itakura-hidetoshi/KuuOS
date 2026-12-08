@@ -1,0 +1,14 @@
+# 02.05 実Lean検査記録
+- 実施日：2026-12-08 JST。対象：[Ch02V05DistinctWitnesses.lean](../lean/Ch02V05DistinctWitnesses.lean)
+- 環境：[Lean Web](https://live.lean-lang.org/)、選択表示 `Latest Mathlib with Lean v4.37.0-rc2`。専用エディタに全文入力し、再コピーで入力テキストと一致することを各回で確認。Infoviewの全メッセージを展開して観測。
+- R1：七宣言の公理出力を確認。未参照変数名 `a` の警告1件（43:11）。R1 SHA-256 `fe95d77eeb04606bf9a5b32c36892b79cbf7b59cdcc210698f46950fab26b6d6`。束縛名を `_` に変更。命題の内容は変更なし。
+- 最終R2：エラー0、警告0、以下の七件すべてについて `does not depend on any axioms` を確認。
+- `Ch02V05.distinct_implies_both`
+- `Ch02V05.singleton_both`
+- `Ch02V05.singleton_not_distinct`
+- `Ch02V05.distinct_of_excluded_first`
+- `Ch02V05.coexist`
+- `Ch02V05.no_exclusion_needed`
+- `Ch02V05.different_ids_shared_origin`
+- R2：60行、2048バイト、Git blob `43524ab135f7ff6d9d337538e07020b57cd06f25`、SHA-256 `5c7143edebc02df6d7bc0ceb8a741105387b35274c61ffe4ae99e9adcdf7b9ab`。
+- CLI終了コードは取得していない。KuuOS固定ツールチェーン、独立CI、実運用の認証、原典解釈の真偽はこの実行の対象外。
