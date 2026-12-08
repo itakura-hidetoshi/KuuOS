@@ -1,0 +1,4 @@
+{"domain":"49b27e61ef9333dd7ecddcb635915052cfdc8d6098137b020ff19a8febc0bcac","grave":"74e2c97a8896b0eab10a6cb50dd1ce3ec171c19a7936bae9761f64f5c9a144b9","profile":"b2cf5c2c11c9d7f727f28fcf08d8540a2049bdbb24262e046aacfe263131fe43","version":"r45_stopped_transcript_v1"}
+{"data":{"incarnation":1},"kind":"boot","parent":"f5c473eba0712587318a800a7c54d6d73416f82c8a0a65185a415d526bd053a1","seq":1}
+{"data":{"contexts":{"r18-independent":"all","r18-initial":"all","r21":"all","r22-first-g3":"all","r22-first-g4":"all","r22-independent-g3":"all","r22-independent-g4":"all"},"revoked":["r22-independent-g3:0"]},"kind":"configure","parent":"ffc386dc418183a043e1fb6a4c7ea5eb5f4f0246a8f618f486a0d811fd309904","seq":2}
+{"data":{"incarnation":2},"kind":"boot","parent":"d612572d1dd3bbb55928f6d413befd564c144196fba1bd7e859a1b5f024d05a7","seq":3}
