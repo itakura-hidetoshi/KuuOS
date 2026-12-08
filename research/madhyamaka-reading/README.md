@@ -65,3 +65,5 @@
 - [読解 02.13 観去来品第二 第十三偈・発以前と同時成立](readings/02-13.md)・[Lean](lean/Ch02V13OnsetGrounding.lean)・[検査記録](verification/02-13-lean-web-01.md)。
 
 - [読解 02.14 観去来品第二 第十四偈・発の不可得と三相](readings/02-14.md)・[Lean](lean/Ch02V14ClassificationScope.lean)・[検査記録](verification/02-14-lean-web-01.md)。
+
+- [読解 02.15 観去来品第二 第十五偈・静止と停止](readings/02-15.md)・[Lean](lean/Ch02V15CessationHistory.lean)・[検査記録](verification/02-15-lean-web-01.md)。
