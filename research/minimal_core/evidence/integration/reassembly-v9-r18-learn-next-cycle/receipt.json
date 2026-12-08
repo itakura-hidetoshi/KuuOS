@@ -1,0 +1,1092 @@
+{
+  "R16_independent_pending": true,
+  "R17_fixture_identity_substitution": false,
+  "R17_independent_preserved": true,
+  "authority": false,
+  "compact_bytes": 2674873,
+  "deterministic_files": 12,
+  "exact_restored_roots": 228,
+  "execution_permission": false,
+  "files": {
+    "normal/next-conflicted-hold.json": "329651c33616eed9128968c53a6837424a2d14f15783a29fa66309a793c01101",
+    "normal/next-conflicted-reobserve.json": "584bf2ab4ae9815784fa9bb48d9881d26d5d214a429081a12a97f5551073c64e",
+    "normal/next-divergent-hold.json": "f31f2447ae46f947cdc345569f592714c47deee1b26abf5e4b68dfcdc84fee1e",
+    "normal/next-divergent-repair.json": "0de45a046a382547e88d3e822c31f7b1d14e7b33dcdd35d04a9fdcd45904e4ac",
+    "normal/next-inconclusive-hold.json": "767ee0a3993abebba662f219305a335a858d8c363c1043f2769689f5635bd30f",
+    "normal/next-inconclusive-reobserve.json": "6e5330d127946bbc9524c784255aa56d346f1608dfc112a92922440177ca9f45",
+    "normal/next-matched-hold.json": "794291b6ced710ff757e856d66a2c2516bbe09b264596675b6bb4510be77a01a",
+    "normal/result.json": "44939e5e771593561e680bee57427996e086da8fa6616554090ffb6211f60989",
+    "normal/source-conflicted.json": "1373a612348df8d77f31d558edf455d48fcc36235c21a7d452f6e353b6547580",
+    "normal/source-divergent.json": "0a04eb58e9d042773a609b0104f8168175940c5000b1bee11264680e8c19e883",
+    "normal/source-inconclusive.json": "bf59d85f14807351c1a654d866b053d3a7080171da1672d0238ef7a52035122a",
+    "normal/source-matched.json": "3b05601fef7a5ab049e139e3f679332c5a7cc68ee05427d228d57076484cd27d",
+    "optimized/next-conflicted-hold.json": "329651c33616eed9128968c53a6837424a2d14f15783a29fa66309a793c01101",
+    "optimized/next-conflicted-reobserve.json": "584bf2ab4ae9815784fa9bb48d9881d26d5d214a429081a12a97f5551073c64e",
+    "optimized/next-divergent-hold.json": "f31f2447ae46f947cdc345569f592714c47deee1b26abf5e4b68dfcdc84fee1e",
+    "optimized/next-divergent-repair.json": "0de45a046a382547e88d3e822c31f7b1d14e7b33dcdd35d04a9fdcd45904e4ac",
+    "optimized/next-inconclusive-hold.json": "767ee0a3993abebba662f219305a335a858d8c363c1043f2769689f5635bd30f",
+    "optimized/next-inconclusive-reobserve.json": "6e5330d127946bbc9524c784255aa56d346f1608dfc112a92922440177ca9f45",
+    "optimized/next-matched-hold.json": "794291b6ced710ff757e856d66a2c2516bbe09b264596675b6bb4510be77a01a",
+    "optimized/result.json": "44939e5e771593561e680bee57427996e086da8fa6616554090ffb6211f60989",
+    "optimized/source-conflicted.json": "1373a612348df8d77f31d558edf455d48fcc36235c21a7d452f6e353b6547580",
+    "optimized/source-divergent.json": "0a04eb58e9d042773a609b0104f8168175940c5000b1bee11264680e8c19e883",
+    "optimized/source-inconclusive.json": "bf59d85f14807351c1a654d866b053d3a7080171da1672d0238ef7a52035122a",
+    "optimized/source-matched.json": "3b05601fef7a5ab049e139e3f679332c5a7cc68ee05427d228d57076484cd27d",
+    "r18-normal.log": "0acb897936c0b20aa4167aefb94fb4da5794b2485e737a6efea616873f3f882a",
+    "r18-optimized.log": "0acb897936c0b20aa4167aefb94fb4da5794b2485e737a6efea616873f3f882a",
+    "r18-r10-regression.log": "562ef2ffb473eb1ea6aeace87679ba73e2af5686d6aec9b282360c0daa9a85bf"
+  },
+  "finite_learn_next_cycle_connected": true,
+  "formal_descent": false,
+  "full_integration": false,
+  "live_memory_authority_connected": false,
+  "negative_checks": [
+    [
+      "divergent",
+      "cross_assessment",
+      "BLOCKED"
+    ],
+    [
+      "divergent",
+      "missing_witness",
+      "NO_DATA"
+    ],
+    [
+      "divergent",
+      "other_learning",
+      "BLOCKED"
+    ],
+    [
+      "inconclusive",
+      "cross_assessment",
+      "BLOCKED"
+    ],
+    [
+      "inconclusive",
+      "missing_witness",
+      "NO_DATA"
+    ],
+    [
+      "inconclusive",
+      "other_learning",
+      "BLOCKED"
+    ],
+    [
+      "conflicted",
+      "cross_assessment",
+      "BLOCKED"
+    ],
+    [
+      "conflicted",
+      "missing_witness",
+      "NO_DATA"
+    ],
+    [
+      "conflicted",
+      "other_learning",
+      "BLOCKED"
+    ],
+    [
+      "matched",
+      "missing_witness",
+      "NO_DATA"
+    ],
+    [
+      "matched",
+      "other_learning",
+      "BLOCKED"
+    ]
+  ],
+  "original_bytes": 3722111,
+  "replan_events": 49,
+  "run_id": "47959777930",
+  "self_organization_connected": false,
+  "source_cases": [
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS",
+        "PlanOS->ActOS",
+        "ActOS->ObserveOS",
+        "ObserveOS->VerifyOS",
+        "VerifyOS->LearnOS"
+      ],
+      "learn_state_digest": "cd9c0f73c4efc3d480e917f6021f027b26b2bf2843b003047ccdc12559296565",
+      "learning_delta_digest": "e7fd9c6c22d1f8fdb7778724c53b0f43433c981cf45e8d17c30311caf42e5272",
+      "memory": {
+        "compact_bytes": 265557,
+        "original_bytes": 319333,
+        "pins": {
+          "ActOS/genesis.json": "00a7a7dd20dfd604c45e160476ebd0cdb1062ae03e5376cf91730a6f60866719",
+          "ActOS/ledger.jsonl": "3809b964d604668c637594e00fb3af74e9a921f3e16e16d4b1359752677788c8",
+          "ActOS/snapshot.json": "25fec73b2a6d22cc2ce91e6e2478e541fc1a8f095d21f7086a0630bf5c4d34d3",
+          "DecisionOS/genesis.json": "c21292a7f4d431bcef8651d26125f3030b3a7a74f82eaa3027c92216609218a5",
+          "DecisionOS/ledger.jsonl": "ddc0b933aa69fdbfb225dea3c7d154fcedac00f1d0b07acc8af197b7f89ee7c8",
+          "DecisionOS/snapshot.json": "dc52e1e15e5c896ee2772d063dfbbf973358ca77d4730779a67e67308c8ab90f",
+          "DecisionOSPlural/genesis.json": "da2a5f2318817c4be7bfbf352412cd7d402534a591878fe0c21a7d2d1621fbdc",
+          "DecisionOSPlural/ledger.jsonl": "6ec93f1a3ea25e6d979ae3872080c0b6c32cbe9cfb1118217ed72704f5cf73cf",
+          "DecisionOSPlural/snapshot.json": "97e1b59ab2eb1585cc15a9e30d4aad1c90ae6062b218a60e86165371be1698ff",
+          "DecisionOSWa/genesis.json": "51c06cc3e3751b7474cb347b7c422fe22fe291627a43ba7cd1149f5f420fc8c9",
+          "DecisionOSWa/ledger.jsonl": "50166063b79a9bdd375b9b5818836d4d256c931efa4c589c8e6d423e0b24a470",
+          "DecisionOSWa/snapshot.json": "686bb647edbf6f6904240750eb202e770ffd3da5794f705609ce2870867af36a",
+          "LearnOS/genesis.json": "f861d8b06a47fa376621ecd839a810e49751eb5ecbabd22c4c6b4cd39130e0f9",
+          "LearnOS/ledger.jsonl": "d8a7880f8e46c33c32003fe44c02e412ba45d892993089214c5ed95c54b28261",
+          "LearnOS/snapshot.json": "5d9e7b47c2a64a8cbed5d9ffdf09e6487da9ccb41e709c16fb6075f724c40044",
+          "ObserveOS/genesis.json": "b72c3835cc6e5ed5a12eec6d07ab797d32f2e425cee16a83a65e329fab3621c1",
+          "ObserveOS/ledger.jsonl": "ac821bfebf1411984ee4f49eb47e3c81cde4422969c2bfe7369f55e38f52fe83",
+          "ObserveOS/snapshot.json": "eca2af0d6ac812413a6efcc896a3f6aa6d7822993f07d79a82a832b6a5f2e133",
+          "PlanOS/genesis.json": "242dc0bfcca1d309b111f9ff20e0b36d377d568a13e77d8c7c672923b0c6c380",
+          "PlanOS/ledger.jsonl": "cbc1203d2e21c1557e9727794ce28cab186966d0c67c8a9a74ad5dd67322252e",
+          "PlanOS/snapshot.json": "663fc8dea2e2d9c40420464ee0603f6d8573de58a0c3b242796f16eae359d7a9",
+          "VerifyOS/genesis.json": "afbe25343a001f6cf6c565fa5e737d894001da3e3789a2525f661a9785d83ace",
+          "VerifyOS/ledger.jsonl": "d78cb067d55cd8351ffb37a836005f0ad7ccf703287e14bd5131e147991eefb1",
+          "VerifyOS/snapshot.json": "6cc0532636a74de8b426711caf7859ff822cb633a0d3a7b9e6fa719c0a44fcc6",
+          "debt.json": "9e15021b6421cc4ce30d1b7faa4ac88de065451ea3a1bd7fd8bb3d535116c8ea",
+          "mission/contract.json": "9cd00b492e03aaf67aed1f63b322312e1507f579a76c4e06663eca3324450f23",
+          "mission/historical_tail.json": "3bcf5baff567fc35f1b6cfd052cd6ee7c33bfaff7fb03de9d8d2f29375ef9566",
+          "mission/prefix.json": "103aaffff1e2e53fc92cbcbad7675ea690144dd4f94a8ec53ebb36053fc8d241",
+          "mission/state.json": "d076f235c8f3a96704d500262ab5ba77bfc820d16141fe05342432c55c3cb117"
+        },
+        "roots": 29,
+        "shared_objects": 61
+      },
+      "name": "divergent",
+      "native_events": 52,
+      "observation": "DIVERGENT",
+      "open_debts": [
+        "correction",
+        "replan"
+      ],
+      "verification": "FAILED"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS",
+        "PlanOS->ActOS",
+        "ActOS->ObserveOS",
+        "ObserveOS->VerifyOS",
+        "VerifyOS->LearnOS"
+      ],
+      "learn_state_digest": "22b755d401c9307bd68617d41471e7b414869021781dd5c6257f49a17b061051",
+      "learning_delta_digest": "669633f58051c84d3adc22ed5fe749be17c1b2b5c73e44bfbfb3166ebe4bdcd5",
+      "memory": {
+        "compact_bytes": 266146,
+        "original_bytes": 320065,
+        "pins": {
+          "ActOS/genesis.json": "4f1e632e128eeeffd958c7141a976dbea62f95acbc8b569629147eb21b57d537",
+          "ActOS/ledger.jsonl": "6ea1504c199d2309a842a2cd053343e74ab54a609f6f020208cfc93a670ea329",
+          "ActOS/snapshot.json": "27e28b98945bc44302c966f20ef2b8e41f4b2802b59b0cae9459168533643ca0",
+          "DecisionOS/genesis.json": "d6ade49095275074019d84f9d24022aa2429b49df92d809e2a170352f84629ae",
+          "DecisionOS/ledger.jsonl": "717c84ed624acefd5ea24df69f4b5adc301e95ee7fb90634b9d235e9f2db8537",
+          "DecisionOS/snapshot.json": "6b5264333f4b9a7be576c9559d988b78e81e1a2792023ac388b7b89840618512",
+          "DecisionOSPlural/genesis.json": "85ae629ae5ac46e38a059baf1dead9372721833e42b94549e5b8dab4c373da0e",
+          "DecisionOSPlural/ledger.jsonl": "efe8ad61fb615f45f99396bf8fa608d699521d38c0214573b8b4a6152c062f6a",
+          "DecisionOSPlural/snapshot.json": "b951c88333768a0ca430561acd2c502a6bcc857f9ad272ca50e81db5959b7264",
+          "DecisionOSWa/genesis.json": "49a1d06549ae3ae906416f2df96f5fca5d45ceee663d7e3bb48ddef6ef7e8658",
+          "DecisionOSWa/ledger.jsonl": "0f9ed9040da10b6a3365f9701cbd5768efd1ba50ca3f1dda3456aa6708cae8f4",
+          "DecisionOSWa/snapshot.json": "3edba4f49e4c3dfe9193a7af77c472820151a8fde5fa354fdf0e8727c2341692",
+          "LearnOS/genesis.json": "7c75f7061368be13542321b02a80595031351c8a9ade087a0533cc98a311c4a9",
+          "LearnOS/ledger.jsonl": "15a810ae5d3f5e7da4e46d4e9b6e3a379f7f50314c1b6552e698b2530bf76a52",
+          "LearnOS/snapshot.json": "78722e16e0113d96891e48d744b5391e93a7e4a658b746f5bad80e0c636c894f",
+          "ObserveOS/genesis.json": "4b836806909a2d21f7024f5fbedffe68c5ad04115b745cfa509245b41209fdd5",
+          "ObserveOS/ledger.jsonl": "5712b6586168dc0130246f262db4dc84a20e3c004d24bd7e22f11cc98d7a21c4",
+          "ObserveOS/snapshot.json": "415d986a0f92d3aaa1244f09cf0f980a2a65ed3037c5e5f7a06a570610d9ede1",
+          "PlanOS/genesis.json": "e404a6d1d1cc471def9740adc0975c811312d0499143d851e21ae07226c31aa4",
+          "PlanOS/ledger.jsonl": "36b1589ed977ad25a456b89c78cb455f31b306bcf18844b34011fb62462b34cd",
+          "PlanOS/snapshot.json": "8d673d17fff1eec8093351f5389cea9b3ae1cdc56136ca7b798fa30e4e283fdb",
+          "VerifyOS/genesis.json": "bd650923c1b83bf6eaf9746b33b191ad424cd08ae7ec881d2d87ef48380ad4c1",
+          "VerifyOS/ledger.jsonl": "80bc37fe85c9e032a28a87524b9eadacf84ae18b546e063f57b55c6cbe657315",
+          "VerifyOS/snapshot.json": "a639db01967020d7a9de802c869411c7bef367acc7f88a12d5e5ad4bb0b313d3",
+          "debt.json": "d5aa9cbecd0142869170a49f7c8a38dd48943405c60b8ca36dcd8e55b3afc4ae",
+          "mission/contract.json": "2c3244aa7f1eb2a557e9d9d94891ed65ae1602f4ef7468a514fc0e84cc61dd54",
+          "mission/historical_tail.json": "f4290c7956b8d619a28a6d8a3e5b16ba67efa9340e2645585b37e2bc5c0ef779",
+          "mission/prefix.json": "309234c6f57e17b50b55d38db971a0f18b477b9fb1865bcebf9c3dfa319cd6e8",
+          "mission/state.json": "fa2d64712cde56ed80d20eb5f840e15512618b19d9e7397b6f91a21c265ff0fb"
+        },
+        "roots": 29,
+        "shared_objects": 61
+      },
+      "name": "inconclusive",
+      "native_events": 52,
+      "observation": "INCONCLUSIVE",
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "verification": "INDETERMINATE"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS",
+        "PlanOS->ActOS",
+        "ActOS->ObserveOS",
+        "ObserveOS->VerifyOS",
+        "VerifyOS->LearnOS"
+      ],
+      "learn_state_digest": "178cfa4358647b6e5061cf65c9ec77c3e2679192550320fb77341d043582e62b",
+      "learning_delta_digest": "7f5378394d124a5151d818e9252f37443ec4af2bd102ca9095591baa828f52d1",
+      "memory": {
+        "compact_bytes": 265586,
+        "original_bytes": 319339,
+        "pins": {
+          "ActOS/genesis.json": "5b9fdac90e72a096cf2b4b94c1ac548806e0d4a7d394925cf3e0fb1fe9ece4a7",
+          "ActOS/ledger.jsonl": "7834ea7d1e0f9df051cb4cddd85c632ba9c2981d9d52aa5576d46be432f541ab",
+          "ActOS/snapshot.json": "818cc608fd491b2a4ef2bd60b60b722fbbec223acec61dee3d7912c7d0e2cb9e",
+          "DecisionOS/genesis.json": "cb92b814117f4bf4f40b72da5866e74e3b72c67ecf0ff41597312c7cb8efdaa7",
+          "DecisionOS/ledger.jsonl": "aa96ebac0b55b4b83779f03bd4efa54c0e110d735559c9d866f935fa27990867",
+          "DecisionOS/snapshot.json": "6c157414af92887460fd54ad15460ea42b8fbc39e1dcd605170362f8d35b8f09",
+          "DecisionOSPlural/genesis.json": "f7ad08c26ede9b4a2591c10f827475f85ed47a7a5fd950bc6b32ecd8574b8bc0",
+          "DecisionOSPlural/ledger.jsonl": "975caebb62131a551df89f2c165cfdc546d8850ab4c21bb6fe865d5cc8f65a3e",
+          "DecisionOSPlural/snapshot.json": "b77624a4d3de555d8ca8bf85e170d6a7f60965724e8df69ef1635eeef9f5da5a",
+          "DecisionOSWa/genesis.json": "3ca9fbb7312f5404651020d6cacdce2f1afd6a140a4df4c9483f32da2abb93c9",
+          "DecisionOSWa/ledger.jsonl": "d0942d81a7a3a44a5a42d06d7efca89f8029a5b701091eea168f3c5288ff848f",
+          "DecisionOSWa/snapshot.json": "be45b6a1e4f37c2ec1260032c15ebecbc832f911843870937f245f67a1e6166d",
+          "LearnOS/genesis.json": "7ab1f7b35c147e83c51c34380daab5afb7befc2ae4a1cc3b1d493b869bd66789",
+          "LearnOS/ledger.jsonl": "5a6238f37634377de9a8186bc0c19852e6fd1b4ad51b42a919ebb78127465791",
+          "LearnOS/snapshot.json": "e2e1b9dac28292aae3f417afbf3987030aad199dc9d79207e9540c5ef7979225",
+          "ObserveOS/genesis.json": "d83715109e897b03147b95dea68dedfec62c2331f5babcf4db5ccedbebefd7de",
+          "ObserveOS/ledger.jsonl": "df9ab0646dfb3a0bd4aca6ce2345323eacd359dfd723d5a319389da7ea837763",
+          "ObserveOS/snapshot.json": "60324e66b05cc53f40f25f2a391264f70b597cbed5c4ba90644551420e7d49a7",
+          "PlanOS/genesis.json": "bc96e0714aa7367c459d9333c449471cfb59108290c804b5349359eff96a7080",
+          "PlanOS/ledger.jsonl": "6ee5bd7089abb4ddb5cd5ef1f5a1dfbe016bc36c68d1c649d5974ef7fcbf875b",
+          "PlanOS/snapshot.json": "a263dded6d262e38caa0509c98958d25b8318a1963412b563c2f43791d633109",
+          "VerifyOS/genesis.json": "7affc9f9fb6995a93bab555a93d6d8b7d16d50b8ade8d7383f66a3a54985b071",
+          "VerifyOS/ledger.jsonl": "4e8bb7a367e96db841b35bb27bb1eb1e19b66c78f70e3bd190f3c87c49c1a8ea",
+          "VerifyOS/snapshot.json": "2b554ba9db8537dccfa04ccd0f2805c4cd9b9638b53921bd356900aa2e9dfd58",
+          "debt.json": "1c878f687499c669fa25b6d6dec3f049da36c66f5b1433b16031faf9d3df3034",
+          "mission/contract.json": "14b7a3eea75cd5d0a2d4e08bb16094d56e764df951b84ba1c4c2c8836ab6e648",
+          "mission/historical_tail.json": "cca5b070c68f87592cd65453cb5b484b88612351f2d3cac582a225da76657762",
+          "mission/prefix.json": "9afd780ec05c533194150a2345530e1217898229c9ca27b151aa397644efd89f",
+          "mission/state.json": "6c04bd529f1ea4cf5aef7c8fc30641277a4587f5286d47d95669e5281499b805"
+        },
+        "roots": 29,
+        "shared_objects": 61
+      },
+      "name": "conflicted",
+      "native_events": 52,
+      "observation": "CONFLICTED",
+      "open_debts": [
+        "observation",
+        "reobservation",
+        "replan"
+      ],
+      "verification": "INDETERMINATE"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS",
+        "PlanOS->ActOS",
+        "ActOS->ObserveOS",
+        "ObserveOS->VerifyOS",
+        "VerifyOS->LearnOS"
+      ],
+      "learn_state_digest": "89ed475d0a70a58656995181d562ba748c1c8e91b5b5adb6309397c95ee9991e",
+      "learning_delta_digest": "4745431e4571dbf1897374b3340f45c0fd2965b09b0401f1e9a296db03e58e83",
+      "memory": {
+        "compact_bytes": 264616,
+        "original_bytes": 318087,
+        "pins": {
+          "ActOS/genesis.json": "e0a747cd6433769d0d3aa387948ced24a3c073d358c8cb45a4f7ba5743852f3a",
+          "ActOS/ledger.jsonl": "64a3e184644f2bcedf9125afa45fdac5bd5cbb7e6cd94992b3993edff93f5dcd",
+          "ActOS/snapshot.json": "080e28cd45a24da6b7e013a3182ce6096ce5e1bc0e5fb0d6597a378c17622f10",
+          "DecisionOS/genesis.json": "ed07d979996daaaf17945b56e72bc1c154575d7aa39b359641855dbf46d3eaca",
+          "DecisionOS/ledger.jsonl": "0297e28a65ccb123256d9b5aca8d29aec580a3392c58d7597526a1b93d65247c",
+          "DecisionOS/snapshot.json": "aee462df732c06ea0d56196fde4fa995d9101ce3c0341bae98d0ea84054bd207",
+          "DecisionOSPlural/genesis.json": "d7a75c02ee16ec29b1ee3dbfde507603cc51631b48d168675313d94d315f13e1",
+          "DecisionOSPlural/ledger.jsonl": "a16fe0ae7fc97002f91db2b1cd879e2b0f1510eef2f89bf5e634c2306091b96a",
+          "DecisionOSPlural/snapshot.json": "aa5d68371d3741b99f3b54818d45648162020f137c79c03e445bec98b55203aa",
+          "DecisionOSWa/genesis.json": "f799093315c9ce920eaa95c78d2a9487dbf78548c1970e975e4d5963b85aff33",
+          "DecisionOSWa/ledger.jsonl": "c379c50a50d5e09a96e820eee0e258222036d515c194338aef5411f0aded3e0c",
+          "DecisionOSWa/snapshot.json": "1257ac96d8164f815f6dce979266fb80bf6fe68b71afa5fedb2fe3c79cc06397",
+          "LearnOS/genesis.json": "106b6bd23a32a539bd2b76c45faf77f8f91399beb2ff14d4bb561ee1b851ec24",
+          "LearnOS/ledger.jsonl": "9d8c07a25199c76fc35aa5f549cbaa33e03d9382eb592e5584f98dd64451c949",
+          "LearnOS/snapshot.json": "7fc9eef801b141c1a8c4a599994cfc070d2dfb7a979a213bb2cc1193d5e9e51c",
+          "ObserveOS/genesis.json": "f05f71c823eddfa916322828fd2c06ddbdbed1435f528c0d6b2646bdc62622e8",
+          "ObserveOS/ledger.jsonl": "1abbcdcdf7642740d7a98825a72192774aa4e7f57a10aab84ba9c121a785634c",
+          "ObserveOS/snapshot.json": "408668d01cc1eb79667b8654200f4e46561518f7fddc486a5f681bd77a8fa385",
+          "PlanOS/genesis.json": "8f74810c4b7d659b4b1f96a4f9cebfc4577873a0ee699b8fcde6052a9ec3af14",
+          "PlanOS/ledger.jsonl": "e2c9d2a83aecd951ebc20f2e52b01fe2e6c91f4633579966d8cef44199d2058b",
+          "PlanOS/snapshot.json": "f6415d88b6255dbfe8972561ded5f4af1fffdf6a9fe796d280dbf562cd70b1a3",
+          "VerifyOS/genesis.json": "4795486a00e9c1fb7e38f59dfe21d79323e85b396e1acac7cc7dfe23f36b36f8",
+          "VerifyOS/ledger.jsonl": "d68871fa5ae367be852e71349b3a350897e98fe002e56be760ad290856bace1e",
+          "VerifyOS/snapshot.json": "d77772e7aa4524149409e7363348c548c114e7817a4c95e1387f64f8db1a5f83",
+          "debt.json": "b40db3ece50020b7fe8c70847a7aeef339d828605f339ead447d86931aceaaa3",
+          "mission/contract.json": "7e4405b8738c23e0857034055ecae127883fc11a93d26be688f3ca0267ec89c5",
+          "mission/historical_tail.json": "bbf36443080cdc98d97ea6ec96e758cea8ff70daf62709ca0128b3fe27088f78",
+          "mission/prefix.json": "7597930d998274c70452ddaf690a795a8623d530f43e61cbbbd12eebac3f7460",
+          "mission/state.json": "de9459cce5b9c338cbd5ad2f5ba9abe9ef210d791dd655accc2f19980cf6c94f"
+        },
+        "roots": 29,
+        "shared_objects": 61
+      },
+      "name": "matched",
+      "native_events": 52,
+      "observation": "MATCHED",
+      "open_debts": [
+        "replan"
+      ],
+      "verification": "PASSED"
+    }
+  ],
+  "source_native_events": 208,
+  "source_native_stores": 32,
+  "source_typed_edges": 28,
+  "status": "SCOPED_REASSEMBLY_V9_R18_LEARN_NEXT_CYCLE_PASS",
+  "successor_native_events": 210,
+  "successor_native_stores": 28,
+  "successor_typed_edges": 21,
+  "successors": [
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "cd9c0f73c4efc3d480e917f6021f027b26b2bf2843b003047ccdc12559296565",
+      "memory": {
+        "compact_bytes": 238247,
+        "original_bytes": 363105,
+        "pins": {
+          "DecisionOS/genesis.json": "54977643a69efe440b29bd08bba7486c677668cf2e4ebdbfd8239b7cdc61ab8b",
+          "DecisionOS/ledger.jsonl": "95d5c0449cbb3a28e5feda52a49d889e2d3ca94847edd75957d622e7ce7ad4f2",
+          "DecisionOS/snapshot.json": "b61f5c24aaa59ccb5381be8490386477524a6d6d663de397e72799b258519959",
+          "DecisionOSPlural/genesis.json": "e3ae04668f9c002afb98d0d6929e3628a454b3127bcf1b2f001bc3f07626d1cc",
+          "DecisionOSPlural/ledger.jsonl": "dbadee17b33266362f145cb05eadb1acd84ce7d7c48dd334e35d44a17cecaced",
+          "DecisionOSPlural/snapshot.json": "e0b6d5ae312ec9b87a44fadb4e273bf26f3663ae0ca0a4f6ec6cc7d310d5c7ec",
+          "DecisionOSWa/genesis.json": "1d24db306679c643b7d812a4e6e7400584977fb81f6e016b135832d3c2986760",
+          "DecisionOSWa/ledger.jsonl": "6edd8bf3ae005110ea668d9cf0ff0a53077456fd68a12f419f67361e71a25416",
+          "DecisionOSWa/snapshot.json": "4f59b033915ce0ccdfa5826d6fb388297805e8a7be2cb00d5d2e057078d61dcb",
+          "PlanOS/genesis.json": "2497814afd24d8996d5aca2a5fb08cc8bdfa5bc8b5aea4b96705309f7bbec6ac",
+          "PlanOS/ledger.jsonl": "9747dad2d6b00c2138aeb94a8fb15aa5876920f99e239b810e1806abe7a46302",
+          "PlanOS/snapshot.json": "8e2ef29d9a3404472ffed00062edc4ef053dfb67f1887517588092b29fc95721",
+          "source/debt.json": "9e15021b6421cc4ce30d1b7faa4ac88de065451ea3a1bd7fd8bb3d535116c8ea",
+          "source/learn.json": "5d9e7b47c2a64a8cbed5d9ffdf09e6487da9ccb41e709c16fb6075f724c40044",
+          "successor/assessment.json": "5aeb4a256654b704e111ce3b90a77020cb51688953b2b7af0435d8d047a43516",
+          "successor/witness.json": "e2047240d7cb13310b3378b85af792033d20fc3280001f7c8d829ba79982f385"
+        },
+        "roots": 16,
+        "shared_objects": 101
+      },
+      "mission_events": 13,
+      "name": "divergent-repair",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "9327d9efd36cac4ee52beb5469dee418f4f998671a2baf778964ec87d3e3cc62",
+        "debt_discharged": false,
+        "decision_receipt_digest": "b6bc1761d389cf63e4962bff16dc9fc8b5773613c878da977379417d5c1749e4",
+        "dissent_evidence_digests": [
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+          "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+          "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "096b810697edcec6fcbbab4c57dedade93dfa12a1c914504e39f86c386eead66",
+          "1750863d725d2d82c635855eca9d04eea884b2f2e46676524dc8a26c89acd0c8"
+        ],
+        "minority_stakeholder_digests": [
+          "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+          "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+          "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+          "0bcf1675e872cfea5bee83bdbb6c90c683de5fec18a7995e3a4f788f1fb980e8"
+        ],
+        "mission_learn_state_digest": "bb33c9fe9ed32a22cb64f3d9a24b04e0159bfad6ca18c6dfc50121234ed59282",
+        "mission_plan_event_digest": "c64a7238ea93f44af1c10893821a6b69ffaa2911606e8ebc31aef6b931ba497e",
+        "mission_plan_state_digest": "e24b8de9ba573fcec155c4e26ddb50fab7717eaff9ca46bda1f86bb4ad12a3db",
+        "mission_replan_event_digest": "7c7bb896c6983646cc5e574446ac8beebd3e967e76975a69da6afa19d6eb89e4",
+        "new_plan_basis_digest": "6c887d0a09adef639c6de9be3cb9462d45639c92398599e7aae88c7f2d58fda5",
+        "new_plan_state_digest": "4f10a9a934d9bb22734f1f60e9638d856d6b12e9dae6a05ade90813f7563bb5a",
+        "new_wa_activation_receipt_digest": "3e2979ba35813230392c21a454de1e3a7d5afb071884fd06b7f5c116135e254d",
+        "new_wa_basis_digest": "0eb826ff268d4febf2446ed415ff2beb6f84c1760f68ff3ab01453795cd11d74",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "66616eef6b9b86c64f2bad136ebb10a5d643adae886821b2bb654daa7a641df5",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "correction",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "63bd297dcdcf12c96494615eee1169b6aa79b79c7a5662233d4ccb092d1a6e2a",
+        "previous_plan_state_digest": "57bf1e2140bb81c26ff626da5d38bc493207a066397f840e37c77e9981b12d83",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "e05b3079a1ed6889e78ee8c02bf603836534be157dd2e9fe6bdb254c19253fee",
+        "replan_basis_digest": "deb6d865d4cf07e4c07895beaff60cf7daa686b97369767036cbe016d57e343d",
+        "replan_phase_receipt_digest": "f248395a01a2f535f8c7f8f9310f14e9f25da9fd353d82b7830e4999bcc92b13",
+        "replan_state_digest": "7d49230e4f5b17733959ebacaf256acc5f4f675af2226c8bec08845e36756425",
+        "route": "REPAIR_PLAN",
+        "selected_candidate_digest": "9d33f36be62545c31dd3e70f52367df6d153fa80b2307647b994c89b84724942",
+        "selected_candidate_id": "r10-repair",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653"
+        ],
+        "source_debt_sha256": "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [
+          {
+            "constraint_digest": "b90d702670043b504c6ccde2cce650b4d93a63be706794b916f2b3e5ff40d64a",
+            "evidence_digest": "28af369cbe16b6a49c9fc3e3b823b6c3b68cf956dbd7b605f2bb1fcaefab43b3",
+            "option_id": "r10-hold",
+            "raw_veto_grants_authority": false,
+            "reason_digest": "fb8cc042711266122ad10658bbfbafbbab9536c931689386f33a1a6a495b04e8",
+            "stakeholder_id": "patient",
+            "validated": true,
+            "validation_reasons": []
+          }
+        ],
+        "withheld_templates": []
+      },
+      "replan_events": 7,
+      "route": "REPAIR_PLAN",
+      "selected": "r10-repair"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "cd9c0f73c4efc3d480e917f6021f027b26b2bf2843b003047ccdc12559296565",
+      "memory": {
+        "compact_bytes": 229869,
+        "original_bytes": 351285,
+        "pins": {
+          "DecisionOS/genesis.json": "c60d63e08278675d48cdf12fe150f03148a6ac027970a672523369b89c2a4ec8",
+          "DecisionOS/ledger.jsonl": "5f759bf4ed0493c7b754b52ea2b779a4eb725cadf712788ebb30b04dbac2a315",
+          "DecisionOS/snapshot.json": "fe60ed11b80b70356d7a103f6ce1ab0188a04d5fcf6d0bd47b128989bd0ff956",
+          "DecisionOSPlural/genesis.json": "0c34b189eef30870535e97756d46117f67c7bffcf08c117e5a014e2f1d65dd22",
+          "DecisionOSPlural/ledger.jsonl": "cd86df7e4974893182f15e17bf0e7c24335f9dac8708e5151f6a8d0444929a57",
+          "DecisionOSPlural/snapshot.json": "196a4e97cb631631e143c8f77aa5479261da25fdb06489cc3dd3769be263dcdd",
+          "DecisionOSWa/genesis.json": "e7495e51717273de500bbdfc7061e6bd315e8b8486b53d61e75f284701926bac",
+          "DecisionOSWa/ledger.jsonl": "6425c8b1a54aee1d68820141f1d112a97bbfd53ad17d9efe08541ba03080125e",
+          "DecisionOSWa/snapshot.json": "746978410696a2a8195c6d4350b53f8dd7ef7f7a43f9b865d0a01328d2e3e067",
+          "PlanOS/genesis.json": "558ffe2ec5cf0191d1059558c69667fe2f882cef4e00229399e6a01ef068ef68",
+          "PlanOS/ledger.jsonl": "a8e10578b9faf0286367add12009b2b78a841e32bfc7d43d71dd80da9f45b906",
+          "PlanOS/snapshot.json": "94060379fbd47be83c641257da9c24f591a3e1ca2958f4c72d748ff54b2e31cf",
+          "source/debt.json": "9e15021b6421cc4ce30d1b7faa4ac88de065451ea3a1bd7fd8bb3d535116c8ea",
+          "source/learn.json": "5d9e7b47c2a64a8cbed5d9ffdf09e6487da9ccb41e709c16fb6075f724c40044",
+          "successor/assessment.json": "ea4b69948a75aa23d8e58930a108c59f6a8e5308cdc3ae86cfe4bd6fe4576572",
+          "successor/witness.json": "5faa2d27f774d9b69440cfb63ee4e8909e9a16d35ea4b897dc34820be6950c95"
+        },
+        "roots": 16,
+        "shared_objects": 93
+      },
+      "mission_events": 13,
+      "name": "divergent-hold",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "9327d9efd36cac4ee52beb5469dee418f4f998671a2baf778964ec87d3e3cc62",
+        "debt_discharged": false,
+        "decision_receipt_digest": "baf175d0a0d72389915cb2783f959a308fbcb303b828115333d6c00d650c3210",
+        "dissent_evidence_digests": [
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653",
+          "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "5ab345d1a362db25158020b58d6c065de44ead78744931d557408d2773399212"
+        ],
+        "minority_stakeholder_digests": [
+          "1616f90d7ad0c699322d8369c8eeaf3b7ac222d0be555c25df1bffae8340d336",
+          "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+          "c3a92f94e6859626d519394ec5805eb3333ee1f15ab6d3885a92d670ff89f301",
+          "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+          "17c3ede329e91bd863081e88a1db2a884ff816b7925988b27a38eb7ff96deae0",
+          "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+        ],
+        "mission_learn_state_digest": "bb33c9fe9ed32a22cb64f3d9a24b04e0159bfad6ca18c6dfc50121234ed59282",
+        "mission_plan_event_digest": "ffb16662b4f91c87b035e88d96d88212b9e7b83531dd345f16f851ee5bb5d7a2",
+        "mission_plan_state_digest": "bb087deb518e628f81ba1815586128640142f33353c8f0cba216277c7c8d1cb8",
+        "mission_replan_event_digest": "b221b2800fb7eef2529b10efe16b2b3b284a14884b151b8aa9bbe40e8362d186",
+        "new_plan_basis_digest": "66708b8d7f021f1e433b1969c6de1b56706493410b3a950fdc7b7da207c1c023",
+        "new_plan_state_digest": "6dc742ae214cc8d6172586bff60322db2733b5185a6acf5f4ba1129d1741733b",
+        "new_wa_activation_receipt_digest": "4592941d739d4da24b16adf224986bc850016ec7d2503b9378714f8cd20bddbd",
+        "new_wa_basis_digest": "55cc59d59864ff9bc94108d7a2eb0be474af65d405f00838440a5b7a7af822d3",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "98c8a7f7d1ec21b56438decc9cf941b4b0e739897003d080506b5414fb6862d2",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "correction",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "b42c3137238119f7cec6bbf63e633cc628dc6f084208f58c87ae3281a2166722",
+        "previous_plan_state_digest": "57bf1e2140bb81c26ff626da5d38bc493207a066397f840e37c77e9981b12d83",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "e05b3079a1ed6889e78ee8c02bf603836534be157dd2e9fe6bdb254c19253fee",
+        "replan_basis_digest": "334948eb4df0582eb5ab83395c4b817843587e2917ce1f1ab05c8eb999fdf639",
+        "replan_phase_receipt_digest": "26113f9ee32963b74a993fd3961f37d1654c33e73df446b84bb0b02eef177870",
+        "replan_state_digest": "f8be039d29cf075b6a3e2b7edb65dd024ff85ae7b3a0533070e11b69294b62ca",
+        "route": "HOLD",
+        "selected_candidate_digest": "291c812a7264c9da9cf49b5b6088b466dad79c7f3a369cd08f74484e6af755ff",
+        "selected_candidate_id": "r10-hold",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [
+          "a0dbeec4aee02e8dbf5264b32a695530043415155cf94ea37ecf2555ea376653"
+        ],
+        "source_debt_sha256": "30731856216d73c4210f7d7115b6fd8766ee3bef84c1b2255e431c7e72ce4573",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": [
+          "5ab345d1a362db25158020b58d6c065de44ead78744931d557408d2773399212"
+        ]
+      },
+      "replan_events": 7,
+      "route": "HOLD",
+      "selected": "r10-hold"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "22b755d401c9307bd68617d41471e7b414869021781dd5c6257f49a17b061051",
+      "memory": {
+        "compact_bytes": 236584,
+        "original_bytes": 359875,
+        "pins": {
+          "DecisionOS/genesis.json": "b31b250aeb16a5b8701ee45d8f03586c0afe750f7895f4cb728bebc7b4d4ba88",
+          "DecisionOS/ledger.jsonl": "1db8ee26d4c6753e25ed40714206060b5d308bff3cc2f8cc55168d1e9ab3ea76",
+          "DecisionOS/snapshot.json": "649a0a0b29089d2a661ab7acfa0d9540cd868421e0578bc883e06cd53f5adaa7",
+          "DecisionOSPlural/genesis.json": "cd7ccd74633bdcc867535fc7e1647332e3fa952468331e541fc08eda7691b66a",
+          "DecisionOSPlural/ledger.jsonl": "37506d49c07f7248cd3efd2e4a346d880a1dd76e476071f3051719a870d34931",
+          "DecisionOSPlural/snapshot.json": "35cbb8f193598a17ef97ca3dd4b08dd9beaa07bbf0bd07868060ba9e06f29011",
+          "DecisionOSWa/genesis.json": "ce5f85dfba49e98d84cbe4adc0b9821382b0549b1c1f0b4a00a8ba1ea3d0bf9c",
+          "DecisionOSWa/ledger.jsonl": "e67e9b8ab7724bf15be7c810a99b3c1d6d8213c7cc6bc8f60153c9a09c373c4f",
+          "DecisionOSWa/snapshot.json": "15bb6102c0e915a6f59c9e34a503b81a62db27ed71d9f451dfa1b92dadc47c26",
+          "PlanOS/genesis.json": "f3d472cdb6c773aa80920aa128a06415f05c1e492645dfde3392dd5f4fc29671",
+          "PlanOS/ledger.jsonl": "5eedaa3232b645d36c3b436a1eabd9a12cbf549d08d4d0de685a3664af92da71",
+          "PlanOS/snapshot.json": "8415b14138a56308051fb449d1ab982b8b3f6d5ad7475a3e18a1b44b4dbf0301",
+          "source/debt.json": "d5aa9cbecd0142869170a49f7c8a38dd48943405c60b8ca36dcd8e55b3afc4ae",
+          "source/learn.json": "78722e16e0113d96891e48d744b5391e93a7e4a658b746f5bad80e0c636c894f",
+          "successor/assessment.json": "1aa0ee93d494308adcfbde27b19896a8b09955b49d7cc5db8445fc47a33f4cb9",
+          "successor/witness.json": "ae1ff6bcb5d161f8f0472178f72a999daf85997165a2a86ec8975e5f71a6cd4d"
+        },
+        "roots": 16,
+        "shared_objects": 99
+      },
+      "mission_events": 13,
+      "name": "inconclusive-reobserve",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [
+          {
+            "appeal_id": "r10-appeal",
+            "evidence_digests": [
+              "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+            ],
+            "future_only": true,
+            "material": true,
+            "materiality": 0.8,
+            "protected_boundary_claimed": true,
+            "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+            "rewrites_prior_decision": false,
+            "source_inconsistency_claimed": false,
+            "stakeholder_id": "patient",
+            "target_option_id": "r10-reobserve"
+          }
+        ],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "9cdf573a28791ea9e2b3b98a5d6f7b090021d90e4a6ba2226e72b7904336a437",
+        "debt_discharged": false,
+        "decision_receipt_digest": "a827ce7d16353b08f73602cfbb0f939e593deb8a7f03e3346b4854a566284446",
+        "dissent_evidence_digests": [
+          "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+          "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "0a4250fe9f8c208d48b6ee5547415b7af4d4682dbbbc669095194b06231ba7b0",
+          "6e7d440ef591360454681f1fc2e6de353dea916a19b24e686ef2f15f6be10620"
+        ],
+        "minority_stakeholder_digests": [
+          "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+          "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+          "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+          "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a"
+        ],
+        "mission_learn_state_digest": "9afd531f57aaeba1e730aed6723a2cb251ad6b6ba5c2cbf8b71b75019429328d",
+        "mission_plan_event_digest": "728dde73f556e10a431c700e9141e8d73a209657a8c850e16162957daad9c19f",
+        "mission_plan_state_digest": "d06666e0173b0f78eacdc16425be74f18f6c735c1a7bfc274e436e3e2fa52e53",
+        "mission_replan_event_digest": "d4236fe6ecd65c8d8890d23e9aed0048294298730e24711c05e18035820f76d2",
+        "new_plan_basis_digest": "c16c86d4e2e2d91503e4f9c94e067e311dfddb1b93ce6095a42645c850d2acd3",
+        "new_plan_state_digest": "90e5db2bb4fa778a0a0ca1d3fc981229d34bb3484bdf0a8e0f07c7f742026024",
+        "new_wa_activation_receipt_digest": "be1f10f77e71650850dcca3f43105a9f1a90c15f55cb98ae8a7c41db77ee8804",
+        "new_wa_basis_digest": "4f33db5c133fb47024270405c69e08fe91483806b12e839412a77c619a64dafd",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "2dce0b3d5cabbeaa0895d57ae085b90255f635dcb997f2eaba48a0205b0df5dc",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "a518f32a8b851db06360eb813c203765e939af59df6565f252d302bf0e7397ae",
+        "previous_plan_state_digest": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "replan_basis_digest": "5cd6e0c8a8bf72eef3343512feb2127b816653c1ef8b48747ae0781dbe8d616f",
+        "replan_phase_receipt_digest": "958622e2750125529d4c03638746ff1646275ce1e61560be0cabcde6cc921d58",
+        "replan_state_digest": "6aee96bbb3fcfee94a603513436b3d971e2affc4348bbbfe79986d5357dac60a",
+        "route": "OBSERVATION_PLAN",
+        "selected_candidate_digest": "805a516d20db9437c132be831d69e87c0946ba62d7092cb6e285110e4df6961a",
+        "selected_candidate_id": "r10-reobserve",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [],
+        "source_debt_sha256": "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": []
+      },
+      "replan_events": 7,
+      "route": "OBSERVATION_PLAN",
+      "selected": "r10-reobserve"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "22b755d401c9307bd68617d41471e7b414869021781dd5c6257f49a17b061051",
+      "memory": {
+        "compact_bytes": 229978,
+        "original_bytes": 350150,
+        "pins": {
+          "DecisionOS/genesis.json": "516720da9ee9bb61436bdfa502768d45777e42a065dcf84a5da6f0a93db0096c",
+          "DecisionOS/ledger.jsonl": "bccd3f99e5bcc022064bc9edcd1f81b56a2a2cd55cf08669b9a52d33ee515a11",
+          "DecisionOS/snapshot.json": "e7c10cb4ca531dda8f47a7f4af2965be57b8699d4980b72114ac15a719deba4a",
+          "DecisionOSPlural/genesis.json": "7ceb869b35068eb1de5142d9af879d0911c0196fda84353dfe1c84b9b21176b2",
+          "DecisionOSPlural/ledger.jsonl": "e7939699709bce67389cf473608866239b8afd4b14db49c5597ed14eb19c9777",
+          "DecisionOSPlural/snapshot.json": "9a0e6549b53faf0b756f1b3181a5b138467d64a1bf76ae5747fcbaf67e28a287",
+          "DecisionOSWa/genesis.json": "bb7e23e4ca891240671ea5d633f70d0991d769eaea83ae74044d7ce9f785bd03",
+          "DecisionOSWa/ledger.jsonl": "bb8d75630c03fbaa5b8f5b4229192a1caafe0e32903cf074404a13fe3250fdda",
+          "DecisionOSWa/snapshot.json": "5dcc3c5a1aeb99780cc4c6128b2907a6351f977c564754c2c28f6e25c9565af6",
+          "PlanOS/genesis.json": "0a77b3c1860fc784c77ee958e57b8ff40b99b065f73d5c527e940913349374e2",
+          "PlanOS/ledger.jsonl": "a9b6d9b0c7b036f4274b80d6cc01864d9c54ec4598e80ce46f12c19b2e4c6228",
+          "PlanOS/snapshot.json": "b4e3a3c702c5f2c7af9e9232f22defd9e286a108aed3b0afd890d9a37431aff4",
+          "source/debt.json": "d5aa9cbecd0142869170a49f7c8a38dd48943405c60b8ca36dcd8e55b3afc4ae",
+          "source/learn.json": "78722e16e0113d96891e48d744b5391e93a7e4a658b746f5bad80e0c636c894f",
+          "successor/assessment.json": "983f4554bdf3f5ac342a481fdfd1d27244f17a3479c52f42599ee9916d608c01",
+          "successor/witness.json": "8629ce66a416511eb0b6ef000daa1156576abe8a14386c6072e06072b86c9834"
+        },
+        "roots": 16,
+        "shared_objects": 92
+      },
+      "mission_events": 13,
+      "name": "inconclusive-hold",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "9cdf573a28791ea9e2b3b98a5d6f7b090021d90e4a6ba2226e72b7904336a437",
+        "debt_discharged": false,
+        "decision_receipt_digest": "1c4266bd23ab91651f6b52b695eaa113b0f05ed2fd57f926955aa17328a7beec",
+        "dissent_evidence_digests": [
+          "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "3269133b931aa9282545d92ac014f4c81be8a4a4c5d2c348f0203c19246d6e61"
+        ],
+        "minority_stakeholder_digests": [
+          "1a996821c6c318bdf74462fd7ff3ac9e32faa499028b902eef217cc6f0bef3a0",
+          "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+          "2d2881521fd9bc1597d4c0148c1df13be1feaf01ddfb2b43f368443b2e6aa5d8",
+          "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+          "e0ff382e92dc9948a7682a081fdc10846061f75271c28673622bf99b9095a6a2",
+          "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+        ],
+        "mission_learn_state_digest": "9afd531f57aaeba1e730aed6723a2cb251ad6b6ba5c2cbf8b71b75019429328d",
+        "mission_plan_event_digest": "edd93ef21a7ffa500b4e8d9abae0e3c7f456c9c3a5820969e8a5ff5cb2f4b1ac",
+        "mission_plan_state_digest": "a7bb57da45a2a9f81a1eb87a7756b3a0207c5a58c6023e03ee7bfcfde6c8dc7a",
+        "mission_replan_event_digest": "a5c8c7e7d84698fe69e80df3be9df9c943da3937e7157da7292b5fa1e941aefc",
+        "new_plan_basis_digest": "bf361562f3e6d3cd7a8eccac52bd5663095aa50e6cc5190c6395dff7b7f724d9",
+        "new_plan_state_digest": "5ee01159379e16fdfb36b7d879dbb343e950768c15f3c1e6afa076715bb51548",
+        "new_wa_activation_receipt_digest": "29abfc3ee6fa838989a0fce4082323ee816c0b46b02eb97f66b71148071b87ed",
+        "new_wa_basis_digest": "6e185dfcdf2df3f1aa2316f7c0c57c661fbb55a50a8d854499ae39d33b9e1ba6",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "88002a6a69276c556cbe36a63c5c83313f8ad86e8e9f5be4698323fe13bf12b8",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "526b851b2ee9f9171584df97ab8565f2f8ee8b52e822c4779bceeaedb39d7772",
+        "previous_plan_state_digest": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "db0f5d9b7200b39df3d7f0506a7f27dde1aa5b59b89c7ca54d7f3195ab25d94e",
+        "replan_basis_digest": "7c26cb9a35ca4859bb4f39a1b083b0d06acf83106521d16840f6be20e4bcb99d",
+        "replan_phase_receipt_digest": "07aba26fae466e6455500474bab89bd9f6a20c5bf3755eae0195bc2771174687",
+        "replan_state_digest": "60410cdd5d7ac0671a06d4bf68c19e08ed4376d87822aea7626442c40dd1c0ab",
+        "route": "HOLD",
+        "selected_candidate_digest": "7e5b0a3e1b16d1f0eb2ba256fbf2a6c5d13c31287fb4c7461e33170ea0d50040",
+        "selected_candidate_id": "r10-hold",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [],
+        "source_debt_sha256": "14d98bc42ed172a7e4c246e2d29669fe1a9cd7f6801bd56e2edd183a7bec4af3",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": [
+          "3269133b931aa9282545d92ac014f4c81be8a4a4c5d2c348f0203c19246d6e61"
+        ]
+      },
+      "replan_events": 7,
+      "route": "HOLD",
+      "selected": "r10-hold"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "178cfa4358647b6e5061cf65c9ec77c3e2679192550320fb77341d043582e62b",
+      "memory": {
+        "compact_bytes": 236130,
+        "original_bytes": 359209,
+        "pins": {
+          "DecisionOS/genesis.json": "b5e2de3631fec9f213ee215ebf87b192e2e039ec18fc1d579c5d9d7ff6e8f2d8",
+          "DecisionOS/ledger.jsonl": "fac11d12ab22bf8081c1e88a4ea58e77b46c0dd9f1586f9c187b81c3dca79a4a",
+          "DecisionOS/snapshot.json": "4ff776fc10f82d253e2513ea9460fbbf9257665c7f8de7320168521b2c201a8f",
+          "DecisionOSPlural/genesis.json": "dae343bcf77466c5684b478b180bd9aa3e7e0e037508a96894820058d336bea4",
+          "DecisionOSPlural/ledger.jsonl": "2ec9c3997deed07d3a9a33e7ccd2d7e54318e111118bf9290dbf72a173e70849",
+          "DecisionOSPlural/snapshot.json": "15b2dc4f309997375c112f13d1e85f36339c30cab8e36414eadabe9eec4f485e",
+          "DecisionOSWa/genesis.json": "de19940a8684b77ea256ef9b8280af24b09dceb4b5780d139bb24d34ca6e9335",
+          "DecisionOSWa/ledger.jsonl": "b239b9b2ded2d0b9ff8c50568de5c28801355c6bbbe048f2a2bab7414e22ecf5",
+          "DecisionOSWa/snapshot.json": "6aaa4b758e67dc07e3e04797261a2ddfec8c0bce0394226a627b6c85123aee6a",
+          "PlanOS/genesis.json": "656659f9876dc5bac8cb19b5149888287cdd380024dfbadba800798f9014cf58",
+          "PlanOS/ledger.jsonl": "c9f677e24bdef5a9c1bc09624e5dec4e06140ce3922df08ba789232acc9735f6",
+          "PlanOS/snapshot.json": "f518df39b7d3897bd396729f70eceedfa121684ccbf6873353b87af871359e20",
+          "source/debt.json": "1c878f687499c669fa25b6d6dec3f049da36c66f5b1433b16031faf9d3df3034",
+          "source/learn.json": "e2e1b9dac28292aae3f417afbf3987030aad199dc9d79207e9540c5ef7979225",
+          "successor/assessment.json": "1aa0ee93d494308adcfbde27b19896a8b09955b49d7cc5db8445fc47a33f4cb9",
+          "successor/witness.json": "bb5936159593af5e1e2a382af9dea42f970e82b572c6bc1bab549e63130b86a0"
+        },
+        "roots": 16,
+        "shared_objects": 99
+      },
+      "mission_events": 13,
+      "name": "conflicted-reobserve",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [
+          {
+            "appeal_id": "r10-appeal",
+            "evidence_digests": [
+              "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+            ],
+            "future_only": true,
+            "material": true,
+            "materiality": 0.8,
+            "protected_boundary_claimed": true,
+            "reason_digest": "db69ee9c85e3433804d6350746a71435d1e6723df39772070fb94a0eef937386",
+            "rewrites_prior_decision": false,
+            "source_inconsistency_claimed": false,
+            "stakeholder_id": "patient",
+            "target_option_id": "r10-reobserve"
+          }
+        ],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "5ffe2a5b8812b3f7af1b2c3b1e896562b70f9955e3ae4bede924992a11e599a4",
+        "debt_discharged": false,
+        "decision_receipt_digest": "6cd9c307629b1568aca34660bafbe6c84743a996fd0c9ce6f6e4db84bd148a08",
+        "dissent_evidence_digests": [
+          "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+          "d4ea9f3775db4406fe9c07045e0fbe447b002914cb998a6bfed0e2fbf7a72736"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "9bbbc43a6436bd5aa5c45e1b991e5261555e0b0e5b7f158525fd02fd8f485d12",
+          "4e3f9fb35bf0b575be819830fa77d460b84c61369ff93665c718c5f8da2e5b05"
+        ],
+        "minority_stakeholder_digests": [
+          "6e92933833713ba2946ad56da7c98c56361ece4994fa62a0fcddf0fba776c411",
+          "d0b1bbd4e7a7d5105d75347ce94a2e613273ae591c73aa6f9a2aeb61acd2739a",
+          "19b25547cba4e6bd38425232c8b6674bdecfc0456e14531324ca5a8fa9402230",
+          "f6581c5ccd1993e3584709e1fa7f5dc173f80fdb7b2ff78c22a0c8994e397d8a"
+        ],
+        "mission_learn_state_digest": "1e5e1d053357ffaebf3d1e34e3f621e96e46ebf1cc1f0492566fa41923b58dd0",
+        "mission_plan_event_digest": "622610280338cc32a0ddc19340a01ce4c878ce7a06826e3b439ebbc3bf2a56c4",
+        "mission_plan_state_digest": "c1fdbfe0f379f8c2edb2167acf20e41db0523497f333d09f3d3522d8b3fedfd8",
+        "mission_replan_event_digest": "c057a0d7e0401e0628643b96a9596895a71cff6377d4e8cafb94fd7bbf5a7e1c",
+        "new_plan_basis_digest": "15f99449a6c1040778a32749528a7872e2325da9df39245377e77476f734329c",
+        "new_plan_state_digest": "419adfac7a2e28c6078fca81e6199eaee475a8bd59e5a19d4c04e4b953788324",
+        "new_wa_activation_receipt_digest": "45b6de8442794210601a8d96695aaa9279c9e2df6e4da45782e9d8f64d3fdab6",
+        "new_wa_basis_digest": "1639bfca276e7e322210a7eba314cae1f6ac9640849231bfbf9a9d062188fe63",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "56a638821570cd8ae3481ccaf31a95bc6d8b23f6b630f8886d1dc2c10bd534e1",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "b2f0da9c47c722f2da94034c59507c9dd482e6f538ee49721a427a00c21ba2b4",
+        "previous_plan_state_digest": "bdfff4ad56ff81ba5a4b8fbed7f408a4a367d2997ca976226b6da2a715b8d7e3",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "5797e9a98ea5f37308a7b629b9fd6c51c47640365b8391b96df57df015cf6594",
+        "replan_basis_digest": "680112a0a012b1e4a2244112db2ac4268d8912ca06a8cceb3b8485994e398844",
+        "replan_phase_receipt_digest": "b61f91006667269a23141589b2caaed39f9b8a9243dc59419161eed0e774b7d8",
+        "replan_state_digest": "b6d3bb8fa109da2823aa107aadc32e36108ce23433bdec0904e62e8d6274f95c",
+        "route": "OBSERVATION_PLAN",
+        "selected_candidate_digest": "201852e0882029a02bf99e1b0ac897b8044d9eaa809d7cc3b8bb49f2d5159a1c",
+        "selected_candidate_id": "r10-reobserve",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [],
+        "source_debt_sha256": "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": []
+      },
+      "replan_events": 7,
+      "route": "OBSERVATION_PLAN",
+      "selected": "r10-reobserve"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "178cfa4358647b6e5061cf65c9ec77c3e2679192550320fb77341d043582e62b",
+      "memory": {
+        "compact_bytes": 229524,
+        "original_bytes": 349484,
+        "pins": {
+          "DecisionOS/genesis.json": "96acffa7613f881ba321657cf349b77e705ac3a204ff594336cf4d5638fc6293",
+          "DecisionOS/ledger.jsonl": "42f2b1a91f2a3c593598c6901541c75c5f76f1b6c74b47cf765e842f75ab9d6a",
+          "DecisionOS/snapshot.json": "7591a71b1618c0d61eeb3e9ce39fa60353a1d35a50f7612f57b29511cce285dc",
+          "DecisionOSPlural/genesis.json": "dcde70f7f4ecb4e9b4a50abcda0e4f0684ccec7e0c4c50fb3fdcff8659947247",
+          "DecisionOSPlural/ledger.jsonl": "0ad264f212989b3d2105e3eb88720707fbb3dbf3cc8357128b5e2d86480dbfc2",
+          "DecisionOSPlural/snapshot.json": "3f4f31fc0af23585e2dc071d5e21d74bdc493fe70dab2c90e61a962b431905db",
+          "DecisionOSWa/genesis.json": "d98bfe07beabb9098c9afb638613feceae3f7ed5bdeba43977177827cbf3d502",
+          "DecisionOSWa/ledger.jsonl": "92c7edc92e7bb494dc41ea5e0a387533c6e0a53a8dcb318d44278c0d06f9ae97",
+          "DecisionOSWa/snapshot.json": "b0fa9b0e6b9c71d555c690b5598a47e7e7c41ce6465761ab7390935b714aa06e",
+          "PlanOS/genesis.json": "aa4455ba9441c46f2b47877a6bbf2dba410e159c408b4c8e7dd6764c3ab32179",
+          "PlanOS/ledger.jsonl": "82d306d06175ad8468f483bcf3464857879c03574a6e52b31b67c5e5620aac1b",
+          "PlanOS/snapshot.json": "4e217e79517912c81126b2167cfd3a9ce44c9ef1e3c6136cf63819e600c20458",
+          "source/debt.json": "1c878f687499c669fa25b6d6dec3f049da36c66f5b1433b16031faf9d3df3034",
+          "source/learn.json": "e2e1b9dac28292aae3f417afbf3987030aad199dc9d79207e9540c5ef7979225",
+          "successor/assessment.json": "983f4554bdf3f5ac342a481fdfd1d27244f17a3479c52f42599ee9916d608c01",
+          "successor/witness.json": "c3157bfa3250463f1f2e9e00c80ccdf94d237a15c03859d7d29b5ccc03bf6be0"
+        },
+        "roots": 16,
+        "shared_objects": 92
+      },
+      "mission_events": 13,
+      "name": "conflicted-hold",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "5ffe2a5b8812b3f7af1b2c3b1e896562b70f9955e3ae4bede924992a11e599a4",
+        "debt_discharged": false,
+        "decision_receipt_digest": "4fd622f731889e86739e5936474b31ff1b165a8c6d32d3ab709d1857b36081e9",
+        "dissent_evidence_digests": [
+          "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "8a7f4c66eec10da7146e455d4dd4111ecbe58fa97fd1d13fe64bf88d1dd8a059"
+        ],
+        "minority_stakeholder_digests": [
+          "1a996821c6c318bdf74462fd7ff3ac9e32faa499028b902eef217cc6f0bef3a0",
+          "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+          "2d2881521fd9bc1597d4c0148c1df13be1feaf01ddfb2b43f368443b2e6aa5d8",
+          "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+          "e0ff382e92dc9948a7682a081fdc10846061f75271c28673622bf99b9095a6a2",
+          "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+        ],
+        "mission_learn_state_digest": "1e5e1d053357ffaebf3d1e34e3f621e96e46ebf1cc1f0492566fa41923b58dd0",
+        "mission_plan_event_digest": "b1cad10f06b9f36672065371b208fc950927fd6014bb8aa246fc3dcf529d7662",
+        "mission_plan_state_digest": "2d416975fc6ab855ef82e4d0d65c0ef8a2b0f90341b76b829b127efd05b055c8",
+        "mission_replan_event_digest": "924f8a2a59c46456a43eced163d39c5795c5cd4abe6120359b4a8d9e5f227697",
+        "new_plan_basis_digest": "3a1abb4e417314b158bc3f2e87d1b7b1c1fd9fe8891181bee88a6268cceb9a79",
+        "new_plan_state_digest": "efa34ffb8028c322aef7381826f4f8301fdbe581d8e7d0fd989c16a78a48d6be",
+        "new_wa_activation_receipt_digest": "ef2f1776e836d2d10025763a248103e89a5ada595297d60f90fd5c7711e6403c",
+        "new_wa_basis_digest": "1f50603a168f8a5cf73b1e432f763308828f161f224522108c7613de9466d806",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "d58a22a9f2259fb7709e14ebb4ae240fcf6cac57154be66bd14406a1434c910d",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "observation",
+          "reobservation",
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "385d308463622c3dd5729913123588400e31dcd7745ac3f32ee780a0b240c06f",
+        "previous_plan_state_digest": "bdfff4ad56ff81ba5a4b8fbed7f408a4a367d2997ca976226b6da2a715b8d7e3",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "5797e9a98ea5f37308a7b629b9fd6c51c47640365b8391b96df57df015cf6594",
+        "replan_basis_digest": "2c133d805468be9c258adacabd423df0b0f86e4a852240b191c803974fb02d43",
+        "replan_phase_receipt_digest": "185c0270c539dc6ed200156a3d25074ec4224436bb0608883958cbc492142d5f",
+        "replan_state_digest": "e2cacea09582748c4739c4b54244fc35b8210e5b88459c40620dad0c730c8af8",
+        "route": "HOLD",
+        "selected_candidate_digest": "36aa3a529469af7e104526ae24facd1ef09e64cd2f0d4602cc517dc5105b5a62",
+        "selected_candidate_id": "r10-hold",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [],
+        "source_debt_sha256": "cc630940f900bd4f90e36f794be174815e757142fcd016c9243f21fce50293b5",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": [
+          "8a7f4c66eec10da7146e455d4dd4111ecbe58fa97fd1d13fe64bf88d1dd8a059"
+        ]
+      },
+      "replan_events": 7,
+      "route": "HOLD",
+      "selected": "r10-hold"
+    },
+    {
+      "edges": [
+        "DecisionOS->DecisionOSPlural",
+        "DecisionOSPlural->DecisionOSWa",
+        "DecisionOSWa->PlanOS"
+      ],
+      "learn_state_digest": "89ed475d0a70a58656995181d562ba748c1c8e91b5b5adb6309397c95ee9991e",
+      "memory": {
+        "compact_bytes": 212636,
+        "original_bytes": 312179,
+        "pins": {
+          "DecisionOS/genesis.json": "23ab6e4473b22389d1be4a2c114ddcdeb4e8ea06b1d993e9894005967ce8d897",
+          "DecisionOS/ledger.jsonl": "10c0b86cf3c9718573b41b18197c904f8ed2226b96d816c9ff79092a0d51a689",
+          "DecisionOS/snapshot.json": "480e91c98904b0f35d85473db56049a3f0c61fe24719a862b125f25c5f800818",
+          "DecisionOSPlural/genesis.json": "3395e92aadf712c5ddea5248a2b7d950e0fdb49b7b920ffe23f3be881f92f4bb",
+          "DecisionOSPlural/ledger.jsonl": "85bb250510601793608539e39d535abed195a4cc3090635907b51773012727cf",
+          "DecisionOSPlural/snapshot.json": "74c632f2b951a5bf04a968a3c63b8a8f534f24a54aaeecb661c5fb1e11b66d03",
+          "DecisionOSWa/genesis.json": "4d35d49acece7468446c822825337ab740f62557bcce4ac0aeb7a084be0b85ef",
+          "DecisionOSWa/ledger.jsonl": "33d85b2c78783edd027945184c2d96da9de3a8d6ab9f3071acd57e97892a3f7f",
+          "DecisionOSWa/snapshot.json": "b7142f0cf1b0b8349927d13eb7a7b28f09f882cd0bc6f9bd4b3245abda180bcd",
+          "PlanOS/genesis.json": "bb1bfea23db4e458b940adfca99c56951cb4d2e285d5b1bb56fd7ba9d4968531",
+          "PlanOS/ledger.jsonl": "b3135b68f6645fd07345fff037cdc9033c431c57596d4870b7a7130184cdda15",
+          "PlanOS/snapshot.json": "ce42002644822af48f2beda1636470e4a70c36dadad9091ed3dc4d7bcca66423",
+          "source/debt.json": "b40db3ece50020b7fe8c70847a7aeef339d828605f339ead447d86931aceaaa3",
+          "source/learn.json": "7fc9eef801b141c1a8c4a599994cfc070d2dfb7a979a213bb2cc1193d5e9e51c",
+          "successor/assessment.json": "c85bb616a6ee6a3b4c8c4e26daa5b785b32f59db286c00fd995d0b2ee4fa7e32",
+          "successor/witness.json": "1afab0f4d2961912205cce529aa1961f7dbdbddb0035e76fa3fff57f64ee1793"
+        },
+        "roots": 16,
+        "shared_objects": 81
+      },
+      "mission_events": 13,
+      "name": "matched-hold",
+      "native_events": 30,
+      "receipt": {
+        "active_from_cycle": 2,
+        "admission_status": "NO_DATA",
+        "appeal_history": [],
+        "authority_granted": false,
+        "canonical_compiler_receipt_issued": false,
+        "constrained_replan_state_digest": "3b0cd624ebe2ae4c36185a674a31f236033e49bae59e53f93b0b507864f7d69b",
+        "debt_discharged": false,
+        "decision_receipt_digest": "09ebfe23af574258263f77c47d7e991e5a1ee1c8fbffe19cc34df154bed0586e",
+        "dissent_evidence_digests": [
+          "f1b1571c080ed14eac61dfac3ed280f369dc29a3f9d59267aa2925b05a77d662"
+        ],
+        "execution_permission": false,
+        "materialized_templates": [
+          "13794ca8b8a149c7cec9d7f268ab5d33ec1efb96c12c51fb9edbe012ca18d7df"
+        ],
+        "minority_stakeholder_digests": [
+          "c500d5d938575ac0a0a37e14874dc3fa66a7c80b87527f733b4ba1fc58632eb8",
+          "9eb3c5fecc93bb2b97095079a1a5e74dbb40028842ce182180813dbd4961acb9",
+          "8308a261f14fc067f1958aaf41d1e1469688ab3a9f84993543f7735e080c8685"
+        ],
+        "mission_learn_state_digest": "d092f2e467f037575ea1b644ea0bcb0a83484fc669c2e3f0f07f60132f7f61eb",
+        "mission_plan_event_digest": "d8e8bfb1fc43b5fa636bf5188506ac514f129d57982c5110ad9fe081417b9a2e",
+        "mission_plan_state_digest": "b967899ccb1c44a790eaaff9f0666059fbb60076068a47a48a5a5088dbc2824d",
+        "mission_replan_event_digest": "8d0297aaac23afe6be0f14cf6ba5823fe074916e6b8c9e004223adce98e43a3c",
+        "new_plan_basis_digest": "25595e262513a761eb3ca859059b44c287f3e389d403c95a7e9163e4124d8625",
+        "new_plan_state_digest": "22cd83fa788c2e5657408eef7f6220735e2a1636c5f4d44103602de5ba05939f",
+        "new_wa_activation_receipt_digest": "3d8415533be46440fb2bbbc36c7b8cef1132ef517fdc6ed7bc8ba89ad7c5418f",
+        "new_wa_basis_digest": "8749764982e92f0489aad737955e6f408e9d30f79a874dd905e3ff3345df91ee",
+        "new_wa_role": "successor_plan_source",
+        "new_wa_state_digest": "33aa74a3111a1a54da10902fe1206f70d319204a15b7426db0fe13b483ecfecc",
+        "old_native_obstructions": [
+          "current_plan_source_wa_state_digest_mismatch",
+          "legacy_compiler_route_projection_mismatch"
+        ],
+        "open_debts": [
+          "replan"
+        ],
+        "plan_phase_activation_issued": false,
+        "plural_state_digest": "8432c183afc9017e0b4aa08b5fe08f83770cbb83989016ed4414a1a9b70e2090",
+        "previous_plan_state_digest": "40eccb1ad2cd0cc3fe9b534d898c289d98449bf1826200ccf9e80f3580549679",
+        "previous_wa_role": "historical_provenance_only",
+        "previous_wa_state_digest": "401439520b777d365ccd2f5573332f6535fed40caa370d714799bedbc565a481",
+        "replan_basis_digest": "2db0337f630ad94b12e4bb25e9f89d9e94a17c60ec145bb9c10b507a7cfa73b4",
+        "replan_phase_receipt_digest": "e82562267bc423ce048adc037d4c206653379b8b1d070bca7188d2a66e59b28f",
+        "replan_state_digest": "33c8b42016326d264ee81e505060582a620dde24cc01d5a5f5d95c04920a455d",
+        "route": "HOLD",
+        "selected_candidate_digest": "2d0e2c195c2eb20f644a112fa4257734bd95d0b40c13245ba2664599a2c0b3d4",
+        "selected_candidate_id": "r10-hold",
+        "single_use_consumption_certified": false,
+        "source_counterevidence_digests": [],
+        "source_debt_sha256": "f1b1571c080ed14eac61dfac3ed280f369dc29a3f9d59267aa2925b05a77d662",
+        "version": "r10_research_compiler_receipt_v1",
+        "veto_records": [],
+        "withheld_templates": [
+          "13794ca8b8a149c7cec9d7f268ab5d33ec1efb96c12c51fb9edbe012ca18d7df"
+        ]
+      },
+      "replan_events": 7,
+      "route": "HOLD",
+      "selected": "r10-hold"
+    }
+  ],
+  "tested_head": "c4e2bd26630f21872f4e33e919c8a306f0c24e8f"
+}
