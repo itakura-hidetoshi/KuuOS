@@ -59,3 +59,5 @@
 - [読解 02.11 観去来品第二 第十一偈・先後と役割の成立範囲](readings/02-11.md)・[Lean](lean/Ch02V11ScopedPriority.lean)・[検査記録](verification/02-11-lean-web-01.md)
 
 - [読解案 02.12 観去来品第二 第十二偈・発と境界](readings/02-12.md)・[Lean](lean/Ch02V12OnsetBoundary.lean)・[検査記録](verification/02-12-lean-web-01.md)（対話講評待ち）
+
+- [02.12 共同読解後の補訂](readings/02-12-review-01.md)：開始点・境界・独立した出来事を区別。
