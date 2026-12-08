@@ -49,3 +49,5 @@
 - [読解 02.06 観去来品第二 第六偈・作用と担い手](readings/02-06.md)・[Lean](lean/Ch02V06ActorAndRole.lean)・[検査記録](verification/02-06-lean-web-01.md)
 
 - [読解 02.07 観去来品第二 第七偈・相互依存と成立の根拠](readings/02-07.md)・[Lean](lean/Ch02V07ScopedMutualDependence.lean)・[検査記録](verification/02-07-lean-web-01.md)
+
+- [読解 02.08 観去来品第二 第八偈・二分と各枝の否定](readings/02-08.md)・[Lean](lean/Ch02V08CaseCoverage.lean)・[検査記録](verification/02-08-lean-web-01.md)
