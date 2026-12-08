@@ -1,0 +1,3 @@
+# R17 R2 independent certification
+
+Retain R2 Sandbox saved commit 18f3233a42ba63fafa567599100ac76efb85b5a2 and all 11 file hashes. Re-run unchanged R2 candidate on a separate runner in both Python modes. Build original native fixture independently, reconcile all eight store byte streams, seven typed handoffs and 52 transitions, decode all 26 compact roots with separate reference walker and confirm all 99 shared objects. Compare all four deterministic results against the fixed Sandbox; preserve R1 failure. No global atomicity, live read authority, self-organization/next-cycle completion, production admission or formal descent. R16 independent certification remains open and is not a dependency of this finite R17 native cycle fixture.

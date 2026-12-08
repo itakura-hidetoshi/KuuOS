@@ -1,0 +1,155 @@
+name: Minimal Core reassembly v9 R17 R2 native cycle independent
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r17-native-cycle-r2-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r17-native-cycle-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.ref == 'refs/heads/research/minimal-core-v9-r17-native-cycle-20261208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Retain all original stage obligations and fixed R16 Sandbox evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '18f3233a42ba63fafa567599100ac76efb85b5a2'
+          test "$(git rev-parse HEAD^^{tree})" = 'c0ab7985df77bd20f420b18e5eb023b24c004172'
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+          test "$(git rev-parse HEAD^^)" = '9edb9e481dd1e9accd5896c34024b7d1af9e4cb6'
+          test "$(git rev-parse HEAD^^{tree})" = 'c0ab7985df77bd20f420b18e5eb023b24c004172'
+          test "$(git hash-object research/minimal_core/integration/probe_native_cycle_v9_r17_r2.py)" = '26bc9164e42a33041fc85fd0de519f0eff757580'
+          test "$(git hash-object research/minimal_core/evidence/integration/reassembly-v9-r17-native-cycle-r2/receipt.json)" = '53980f6340e8a40520eb79ef8d360bb5d90a0826'
+          E='research/minimal_core/evidence/integration/reassembly-v9-r17-failure-47957822471-1'
+          test "$(git hash-object "$E/r17-normal.log")" = '28c1529f9ffdba565e331111e3b967ade187e319'
+          test "$(git hash-object "$E/r17-normal/edges.json")" = '47ff751d2c29fb1d7a6848e71570a3810ee93cf2'
+          test "$(git hash-object "$E/r17-v02-regression.log")" = '2321c4813a07d069a2a6196ec70ee224cc07fb28'
+          test "$(git hash-object "$E/tested-head.txt")" = '9818078ee2ed897f40a9a0c7f5512aad157da630'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r17.py)" = '97a71531f9fa5771d9f72d97b521e11cc6f5d937'
+          test "$(git hash-object research/minimal_core/integration/probe_native_cycle_v9_r17.py)" = '6e6adc06b462c3aa014a5add3a2c0105374edb9c'
+          grep -Fq "('wrong_activation', 'NO_DATA', 'BLOCKED')" "$E/r17-normal.log"
+          python3 -B - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          def need(v,k):
+              if not v:raise ValueError(k)
+          def blob(p):return subprocess.check_output(['git','hash-object',str(p)]).decode().strip()
+          c=Path('research/minimal_core')
+          inv=c/'integration/r1-r56-reassembly-inventory-20261206.json'
+          need(blob(inv)=='4adcc9f10d172f940ffd0740ce0a79804b4bfe18','inventory')
+          j=json.loads(inv.read_bytes());s=j['stages']
+          need([x['stage'] for x in s]==list(range(1,57)) and all(x['allow_omit'] is False and x['integrated'] is False for x in s),'stage_obligations')
+          need([x['stage'] for x in s if x['primary_source'] is None]==[24,25] and len(j['remaining_obstructions'])==11,'obstructions')
+          need(len(j['original_inventory'])==344 and len(j['historical_workflows'])==82,'inventories')
+          for x in j['original_inventory']+j['historical_workflows']:
+              p=Path(x['path']);need(p.is_file() and not p.is_symlink() and blob(p)==x['blob'],'original:'+str(p))
+          d=c/'evidence/integration/reassembly-v9-r16-host-checkpoint'
+          p=d/'receipt.json';need(blob(p)=='e7ebf94eb51143c22352d7cbecbc9724f784715b','R16_receipt')
+          q=json.loads(p.read_bytes());files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file() and p.name!='receipt.json'}
+          need(q['files']==files and len(files)==135 and q['status']=='SCOPED_REASSEMBLY_V9_R16_HOST_CHECKPOINT_RECOVERY_PASS','R16_all_135')
+          need(blob(c/'r23/memory_image.py')=='558ea0c5707d87ec90b36b8e6944f6f909f1cfce','R23_codec')
+          print('PASS 56 obligations, 344 source entries, 82 historical workflows, 11 retained obstructions, 135 R16 hashes; R16 independent still pending')
+          PY
+      - name: Fixed v0.2 runtime and original test regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r17-runtime"; mkdir "$T"
+          git archive "$V" runtime tests/test_kuuos_minimal_core_v0_2.py | tar -x -C "$T"
+          test "$(git hash-object "$T/runtime/kuuos_minimal_core_v0_2.py")" = '1af7e846f4f11ffd0c37482a760cbde8ba2756f4'
+          test "$(git hash-object "$T/runtime/kuuos_minimal_core_v0_1.py")" = '0fa39454998d055c64fcc9c661933f90fa850f48'
+          test "$(git hash-object "$T/runtime/kuuos_lean_python_os_path_composition_v0_6.py")" = '068158c2e4f90f5040f83504218e60752a5472ed'
+          test "$(git hash-object "$T/runtime/kuuos_qi_world_native_full_cycle_v1_3.py")" = '9830b98746fbe8cf550562a0719374471ed6e0e5'
+          test "$(git hash-object "$T/tests/test_kuuos_minimal_core_v0_2.py")" = '91b33b4e60487bfc73ad1e469c05990d4a74d364'
+          test ! -e "$T/runtime/kuuos_minimal_core_reassembly_v9_r17.py"
+          cp runtime/kuuos_minimal_core_reassembly_v9_r17.py "$T/runtime/"
+          cd "$T"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -B -m unittest discover -s tests -p test_kuuos_minimal_core_v0_2.py -v 2>&1 | tee "$RUNNER_TEMP/r17-v02-regression.log"
+      - name: Actual eight native ledgers, seven handoffs and exact memory roundtrip
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r17-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_native_cycle_v9_r17_r2.py"
+          cd "$T"
+          for mode in normal optimized; do
+            opts=()
+            if [ "$mode" = optimized ]; then opts+=(-O); fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B "${opts[@]}" -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r17-$mode" 2>&1 | tee "$RUNNER_TEMP/r17-$mode.log"
+          done
+      - name: Independently rebuild original native stores and decode all 26 retained memory roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r17-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_native_cycle_v9_r17_independent.py"
+          cd "$T"
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r17-normal" "$RUNNER_TEMP/r17-optimized" "$RUNNER_TEMP/r17-independent.json" 2>&1 | tee "$RUNNER_TEMP/r17-independent.log"
+      - name: Compare exact evidence and append independent receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r17-native-cycle-r2-independent'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"
+          cmp "$RUNNER_TEMP/r17-normal/edges.json" research/minimal_core/evidence/integration/reassembly-v9-r17-failure-47957822471-1/r17-normal/edges.json
+          mkdir "$D"
+          cp -r "$RUNNER_TEMP/r17-normal" "$D/normal"
+          cp -r "$RUNNER_TEMP/r17-optimized" "$D/optimized"
+          cp "$RUNNER_TEMP/r17-v02-regression.log" "$RUNNER_TEMP/r17-normal.log" "$RUNNER_TEMP/r17-optimized.log" "$D/"
+          cp "$RUNNER_TEMP/r17-independent.json" "$D/structural-reconciliation.json"
+          cp "$RUNNER_TEMP/r17-independent.log" "$D/"
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def inv(d):return {x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()}
+          def need(v,k):
+              if not v:raise ValueError(k)
+          a,b=inv(p/'normal'),inv(p/'optimized');need(a==b and len(a)==4,'normal_optimized')
+          r=json.loads((p/'normal/result.json').read_bytes())
+          need(r['status']=='SCOPED_REASSEMBLY_V9_R17_NATIVE_CYCLE_PASS' and r['native_stores']==8 and r['typed_edges']==7 and r['exact_restored_roots']==26,'scope')
+          need(all(r[k] is False for k in ('authority','execution_permission','full_integration','global_atomicity','global_revocation_certified','formal_descent','source_retirement','learn_next_cycle_connected','memoryos_live_read_authority_connected','self_organization_connected','all_stage_operational_connections_certified')),'nonpromotion')
+          independent=json.loads((p/'structural-reconciliation.json').read_bytes())
+          need(independent['status']=='SCOPED_REASSEMBLY_V9_R17_INDEPENDENT_PASS' and independent['saved_evidence_files']==11 and independent['exact_restored_roots']==26 and independent['native_events']==52 and independent['typed_edges']==7,'independent_relation')
+          receipt=dict(r,status=independent['status'],R1_failure_retained=True,R1_seven_edge_observations_equal=True,deterministic_files=len(a),sandbox_head='9edb9e481dd1e9accd5896c34024b7d1af9e4cb6',sandbox_saved_head='18f3233a42ba63fafa567599100ac76efb85b5a2',independent_relation=independent,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],files=inv(p))
+          (p/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R17 R2 independent native cycle evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Preserve failed R17 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r17-r2-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for n in r17-normal r17-optimized r17-normal.log r17-optimized.log r17-v02-regression.log r17-independent.json r17-independent.log; do
+            if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"; test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R17 R2 independent failure observations'
+          git push origin "HEAD:refs/heads/$B"
