@@ -1,0 +1,125 @@
+name: Qi v6.57 R4 native CodeAI cycle count repair sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v657-r4-codeai-cycle-distinct-20261210
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed independent N and H archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          retrieve() {
+            local label="$1" run="$2" art="$3" size="$4" digest="$5"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/$label-jobs.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$RUNNER_TEMP/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$RUNNER_TEMP/$label.zip"
+            test "$(wc -c < "$RUNNER_TEMP/$label.zip")" = "$size"
+            echo "$digest  $RUNNER_TEMP/$label.zip" | sha256sum --check
+          }
+          retrieve v656n-parent 48296381301 16280388982 227138240 e2cf89dc5d17332d8605e7f92a1f9394c0980f797615e3adf032fa4596b2ead3
+          retrieve v655h-parent 48266655091 16266580215 146303158 5491eb8f4c757ede906a31489de4cc88c8a886e9b452a4742844095146c06de2
+          retrieve v657-r1 48304056571 16285560633 63849 6c2a510d77ee8dcabe617a290e13860d33b123099bccb1106b26e8b540f22290
+          test "$(git hash-object formal/KUOS/Architecture/QiC60NativeRootedPathCoherenceV6_57.lean)" = abb75c1f8e6644e0954623154aac388e44cb61a7
+          echo "0ddff045e15daf3813857ff20d852592f5ef885d8383dcde95b385be582ce769  formal/KUOS/Architecture/QiC60NativeRootedPathCoherenceV6_57.lean" | sha256sum --check
+          retrieve v657-r2 48308261132 16287747164 393465 bdc1bb9b89730ead52227d32419b36c1cc8760531fff57213cce0226168e5e19
+          retrieve v657-r3 48384218916 16327006216 1219729 2e240bbba1804c6afd865038bc90b61f0846ac8d36a18a1b02466f81252b497a
+          python3 -m py_compile scripts/qi_v657_r4_codeai_sandbox.py
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          test "$(git rev-parse HEAD^{tree})" = 261dfea205aefca7882f4c885fe0593825fd9813
+          test "$(git rev-parse HEAD^1)" = a33d167471f62553142946bbf980cbc4d7033658
+          test "$(git rev-parse HEAD^2)" = ceebfd5a9436df083b95f78af7d4061d418ec913
+          test "$(git hash-object formal/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.lean)" = 4320455bc8b7b8ed028ac5bb54dc7c680b1e6f8a
+          test "$(git hash-object formal/KUOS/Architecture/QiC60SharedEdgeRawRecoveryBoundaryV6_55H.lean)" = e13b84daa9f2d6677baa5a277020d4970f181fcc
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48302129228" > "$RUNNER_TEMP/v657-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16283956697" > "$RUNNER_TEMP/v657-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v657-cache-run.json").read_text())
+          a=json.loads((t/"v657-cache-artifact.json").read_text())
+          assert r["head_sha"]=="edea829d41f3f0c5de42b4c206bf4b7ca2504820" and r["conclusion"]=="success" and r["status"]=="completed"
+          assert a["workflow_run"]["id"]==48302129228 and a["workflow_run"]["head_sha"]=="edea829d41f3f0c5de42b4c206bf4b7ca2504820" and a["size_in_bytes"]==940783270 and a["digest"]=="sha256:163466666613974d17519a6fcbbaeba66ca99fc95f489ff1bdb99a89ec74c666" and not a["expired"]
+          PY
+          GITHUB_SHA=edea829d41f3f0c5de42b4c206bf4b7ca2504820 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base edea829d41f3f0c5de42b4c206bf4b7ca2504820 2>&1 | tee "$RUNNER_TEMP/qi-v657-cache.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$RUNNER_TEMP/qi-v657-cache.log" | grep -F '16283956697'
+      - name: Fail closed on missing exact cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+      - name: Full actual MCP then direct Lean and Lake with retained parent evidence
+        run: python3 scripts/qi_v657_r4_codeai_sandbox.py --root canonical --out "$RUNNER_TEMP/qi-v657"
+      - name: Preserve success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v657-r4-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v657
+            ${{ runner.temp }}/v656n-parent*.json
+            ${{ runner.temp }}/v655h-parent*.json
+            ${{ runner.temp }}/v657-r1.zip
+            ${{ runner.temp }}/v657-r1-*.json
+            ${{ runner.temp }}/v657-r2.zip
+            ${{ runner.temp }}/v657-r2-*.json
+            ${{ runner.temp }}/v657-r3.zip
+            ${{ runner.temp }}/v657-r3-*.json
+            ${{ runner.temp }}/v657-cache*.json
+            ${{ runner.temp }}/qi-v657-cache.log
+          if-no-files-found: warn
+          retention-days: 14
