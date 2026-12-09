@@ -1,0 +1,180 @@
+name: Minimal Core reassembly v9 R21 R25 native store connection sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-store-connection-r25.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r25-native-store-connection
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify exact R24 independent endpoint and R25 append-only candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=e1e84b3170854bb3d5960acc4ee2b89b9b28c750
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^")" = 'aab397e1f1772561dbb34293e11ba2cb4c896e04'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 3
+          test "$GITHUB_RUN_ID" != '48296683793'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py)" = '492f578848637dc67dc7b06d0d572072ed5a75ab'
+          test "$(git hash-object research/minimal_core/integration/probe_certified_cycle_journal_v9_r21_r24.py)" = 'cfa4a66dd96c7746d46863ac87608398f594e90d'
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-certified-cycle-journal-r24-independent/receipt.json
+          test "$(git hash-object "$R")" = '808f375401ed426a32b648ed1f737158072cf145'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = 'f247b4c38cd9799f58adc1ebefb8023f310fa886cc162c6621ad1d700c4c853f'
+          python3 -I -B - "$R" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads(p.read_bytes())
+          f={x.relative_to(p.parent).as_posix():hashlib.sha256(x.read_bytes()).hexdigest()
+             for x in p.parent.rglob('*') if x.is_file() and x!=p}
+          if len(f)!=230 or f!=r['files']:raise ValueError('r25_fixed_inventory')
+          print('R24 independent exact bytes: 230/230')
+          PY
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py research/minimal_core/integration/probe_native_store_connection_v9_r21_r25.py
+      - name: Restore historical runtime without replacing any historical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=e09da605021b907e0eaccc9e889e629a86a5bdc2
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py kuuos_minimal_core_reassembly_v9_r21_r4.py kuuos_minimal_core_reassembly_v9_r21_r5.py kuuos_minimal_core_reassembly_v9_r21_r6.py kuuos_minimal_core_reassembly_v9_r21_r7.py kuuos_minimal_core_reassembly_v9_r21_r8.py kuuos_minimal_core_reassembly_v9_r21_r9.py kuuos_minimal_core_reassembly_v9_r21_r10.py kuuos_minimal_core_reassembly_v9_r21_r11.py kuuos_minimal_core_reassembly_v9_r21_r12.py kuuos_minimal_core_reassembly_v9_r21_r13.py kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py kuuos_minimal_core_reassembly_v9_r21_r14.py kuuos_minimal_core_reassembly_v9_r21_r15.py kuuos_minimal_core_reassembly_v9_r21_r16.py; do
+            test ! -e "$T/runtime/$n"
+            test "$(git hash-object "runtime/$n")" = "$(git rev-parse "$P:runtime/$n")"
+            cp "runtime/$n" "$T/runtime/"
+          done
+          N=kuuos_minimal_core_reassembly_v9_r21_r17.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r18.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r20.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r21.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r23_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r24.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py")" = '3fb7f458be375fda91550d75a75de59c560ef9b7'
+          test "$(git hash-object "$T/runtime/kuuos_observation_belief_state_kernel_v0_21.py")" = 'bd28f7f98ef0bafc767603b96ce2a893a09268bc'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_store_v0_3.py")" = '471977d4308688a9068b713450bd5abe0c2a8811'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_types_v0_3.py")" = 'dd2baa516d2465136aa646a7d87e46c5a66a5d2a'
+          test "$(git hash-object "$T/runtime/kuuos_belief_os_types_v0_1.py")" = '32eac0fa0b1cb52a999f0a17e67015905a541ba7'
+          N=kuuos_minimal_core_reassembly_v9_r21_r25.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_store_v0_21.py")" = '57409a4e21ca82bfe9323fec82c161ad7ebc92c0'
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_types_v0_21.py")" = '7fd09e5bcee73965397477f94fadba469ee63c25'
+      - name: Actual three-process locking and live evidence-bound Native Store connection
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_native_store_connection_v9_r21_r25.py"
+          cd "$T"
+          for mode in normal optimized; do
+            OPT=
+            if [ "$mode" = optimized ]; then OPT=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $OPT -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r25-$mode" 2>&1 | tee "$RUNNER_TEMP/r21-r25-$mode.log"
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r25-$mode.seconds"
+          done
+          diff -r "$RUNNER_TEMP/r21-r25-normal" "$RUNNER_TEMP/r21-r25-optimized"
+          cmp "$RUNNER_TEMP/r21-r25-normal.log" "$RUNNER_TEMP/r21-r25-optimized.log"
+      - name: Persist scoped connection and counterexample evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-native-store-connection-r25'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r25-$mode" "$RUNNER_TEMP/r21-r25-$mode.log" "$RUNNER_TEMP/r21-r25-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);n=d/'r21-r25-normal'
+          r=json.loads((n/'result.json').read_bytes())
+          counts=dict(R24_independent_files_rehashed=230,connections=12,historical_native_commits_replayed=156,
+             candidate_events_checked=120,retained_refusals=240,additional_refusals=60,
+             legacy_prefix_counterexamples=12,legacy_split_lock_counterexamples=3,
+             stable_lock_exclusion_trials=3,native_cycle_index=2,candidate_cycle_index=4)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R25_NATIVE_STORE_CONNECTION_SANDBOX_PASS' or any(r[k]!=v for k,v in counts.items()):
+              raise ValueError('r25_counts')
+          if r['exact_R24_live_replay'] is not True:raise ValueError('r25_replay')
+          if any(r[k] is not False for k in ('stable_lock_integrated_into_legacy_store','native_store_integrated',
+              'native_cycle4_activated','canonical_mission_kernel_repaired','active_now',
+              'new_native_mission_event_issued','new_native_learn_receipt_issued','general_global_latest_proven',
+              'formal_descent','full_integration','authority','execution_permission','host_invoked',
+              'native_mission_event','production_activation')):raise ValueError('r25_nonpromotion')
+          a=json.loads((n/'connection-audit.json').read_bytes())
+          f=json.loads((n/'refusals.json').read_bytes());locks=json.loads((n/'lock-trials.json').read_bytes())
+          if len(a)!=12 or len(f)!=60 or len(locks)!=6 or not all(x['stores_unchanged'] is True for x in f):
+              raise ValueError('r25_evidence_domain')
+          if not all(x['connection']['native_promotion']=='HOLD' and x['connection']['native_store_unchanged'] is True for x in a):
+              raise ValueError('r25_witness_scope')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+              R24_independent_run_id='48296683793',R24_independent_saved_head='e1e84b3170854bb3d5960acc4ee2b89b9b28c750',
+              R24_independent_receipt_sha256='f247b4c38cd9799f58adc1ebefb8023f310fa886cc162c6621ad1d700c4c853f',
+              independent_runner_certified=False,normal_optimized_exact=True,files=files)
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R25 native store connection and lock evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed R25 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-r25-sandbox-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for mode in normal optimized; do
+            for n in "r21-r25-$mode" "r21-r25-$mode.log" "r21-r25-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R25 sandbox failed observations'
+          git push origin "HEAD:refs/heads/$B"
