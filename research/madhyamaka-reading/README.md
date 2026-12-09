@@ -89,3 +89,5 @@
 - [読解 02.25 観去来品第二 第二十五偈・去者／去／所去処](readings/02-25.md)・[Lean](lean/Ch02V25SupportedDesignation.lean)・[検査記録](verification/02-25-lean-web-01.md)。
 
 - [読解 03.01 観六情品第三 第一偈・対象領域と認識の成立](readings/03-01.md)・[Lean](lean/Ch03V01ChannelScope.lean)・[検査記録](verification/03-01-lean-web-01.md)。
+
+- [読解 03.02 観六情品第三 第二偈・自見と他見](readings/03-02.md)・[Lean](lean/Ch03V02SelfScope.lean)・[検査記録](verification/03-02-lean-web-01.md)。
