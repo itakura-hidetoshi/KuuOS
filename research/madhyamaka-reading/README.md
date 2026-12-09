@@ -93,3 +93,5 @@
 - [読解 03.02 観六情品第三 第二偈・自見と他見](readings/03-02.md)・[Lean](lean/Ch03V02SelfScope.lean)・[検査記録](verification/03-02-lean-web-01.md)。
 
 - [読解 03.03 観六情品第三 第三偈・火喩と論証の移送](readings/03-03.md)・[Lean](lean/Ch03V03PhaseTransport.lean)・[検査記録](verification/03-03-lean-web-01.md)。
+
+- [読解 03.04 観六情品第三 第四偈・先行する能力と見の命名](readings/03-04.md)・[Lean](lean/Ch03V04Designation.lean)・[検査記録](verification/03-04-lean-web-01.md)。
