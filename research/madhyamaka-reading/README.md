@@ -113,3 +113,5 @@
 - [読解 04.04 観五陰品第四 第四偈・色の先在と選択性](readings/04-04.md)・[Lean](lean/Ch04V04PriorColorScope.lean)・[検査記録](verification/04-04-lean-web-01.md)。
 
 - [読解 04.05 観五陰品第四 第五偈・無因色と分別戲論](readings/04-05.md)・[Lean](lean/Ch04V05ExclusionNotCauseless.lean)・[検査記録](verification/04-05-lean-web-01.md)。
+
+- [読解 04.06 観五陰品第四 第六偈・因果の相似と生成条件](readings/04-06.md)・[Lean](lean/Ch04V06SimilarityCriteria.lean)・[検査記録](verification/04-06-lean-web-01.md)。
