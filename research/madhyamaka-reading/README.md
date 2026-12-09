@@ -105,3 +105,5 @@
 - [読解 03.08 観六情品第三 第八偈・論証の移送と第三品小括](readings/03-08.md)・[Lean](lean/Ch03V08StructuralTransport.lean)・[検査記録](verification/03-08-lean-web-01.md)。観六情品の一巡目を完了。
 
 - [読解 04.01 観五陰品第四 第一偈・素材と部材役、現在と生成史](readings/04-01.md)・[Lean](lean/Ch04V01MaterialRole.lean)・[検査記録](verification/04-01-lean-web-01.md)。
+
+- [読解 04.02 観五陰品第四 第二偈・作因と言説因](readings/04-02.md)・[Lean](lean/Ch04V02CausalAndDiscursive.lean)・[検査記録](verification/04-02-lean-web-01.md)。
