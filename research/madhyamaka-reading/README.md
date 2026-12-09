@@ -81,3 +81,5 @@
 - [読解 02.21 観去来品第二 第二十一偈・成立方式の網羅性](readings/02-21.md)・[Lean](lean/Ch02V21ExplanatoryCoverage.lean)・[検査記録](verification/02-21-lean-web-01.md)。
 
 - [読解 02.22 観去来品第二 第二十二偈・同じ去と先在](readings/02-22.md)・[Lean](lean/Ch02V22AttributionProvenance.lean)・[検査記録](verification/02-22-lean-web-01.md)。
+
+- [読解 02.23 観去来品第二 第二十三偈・別の去と数える単位](readings/02-23.md)・[Lean](lean/Ch02V23EventIndexedRole.lean)・[検査記録](verification/02-23-lean-web-01.md)。
