@@ -85,3 +85,5 @@
 - [読解 02.23 観去来品第二 第二十三偈・別の去と数える単位](readings/02-23.md)・[Lean](lean/Ch02V23EventIndexedRole.lean)・[検査記録](verification/02-23-lean-web-01.md)。
 
 - [読解 02.24 観去来品第二 第二十四偈・決定と不決定](readings/02-24.md)・[Lean](lean/Ch02V24PriorRole.lean)・[検査記録](verification/02-24-lean-web-01.md)。
+
+- [読解 02.25 観去来品第二 第二十五偈・去者／去／所去処](readings/02-25.md)・[Lean](lean/Ch02V25SupportedDesignation.lean)・[検査記録](verification/02-25-lean-web-01.md)。
