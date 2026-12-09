@@ -91,3 +91,5 @@
 - [読解 03.01 観六情品第三 第一偈・対象領域と認識の成立](readings/03-01.md)・[Lean](lean/Ch03V01ChannelScope.lean)・[検査記録](verification/03-01-lean-web-01.md)。
 
 - [読解 03.02 観六情品第三 第二偈・自見と他見](readings/03-02.md)・[Lean](lean/Ch03V02SelfScope.lean)・[検査記録](verification/03-02-lean-web-01.md)。
+
+- [読解 03.03 観六情品第三 第三偈・火喩と論証の移送](readings/03-03.md)・[Lean](lean/Ch03V03PhaseTransport.lean)・[検査記録](verification/03-03-lean-web-01.md)。
