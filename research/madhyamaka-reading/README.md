@@ -119,3 +119,5 @@
 - [読解 04.07 観五陰品第四 第七偈・同じ筋道と領域固有の前提](readings/04-07.md)・[Lean](lean/Ch04V07ScopedCausalTransfer.lean)・[検査記録](verification/04-07-lean-web-01.md)。
 
 - [読解 04.08 観五陰品第四 第八偈・答えと立証の負担](readings/04-08.md)・[Lean](lean/Ch04V08SameDoubt.lean)・[検査記録](verification/04-08-lean-web-01.md)。
+
+- [読解 04.09 観五陰品第四 第九偈・論難と不取空相、第四品小括](readings/04-09.md)・[Lean](lean/Ch04V09NoCounterFixation.lean)・[検査記録](verification/04-09-lean-web-01.md)。観五陰品の一巡目を完了。
