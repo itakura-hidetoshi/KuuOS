@@ -87,3 +87,5 @@
 - [読解 02.24 観去来品第二 第二十四偈・決定と不決定](readings/02-24.md)・[Lean](lean/Ch02V24PriorRole.lean)・[検査記録](verification/02-24-lean-web-01.md)。
 
 - [読解 02.25 観去来品第二 第二十五偈・去者／去／所去処](readings/02-25.md)・[Lean](lean/Ch02V25SupportedDesignation.lean)・[検査記録](verification/02-25-lean-web-01.md)。
+
+- [読解 03.01 観六情品第三 第一偈・対象領域と認識の成立](readings/03-01.md)・[Lean](lean/Ch03V01ChannelScope.lean)・[検査記録](verification/03-01-lean-web-01.md)。
