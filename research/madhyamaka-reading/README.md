@@ -121,3 +121,5 @@
 - [読解 04.08 観五陰品第四 第八偈・答えと立証の負担](readings/04-08.md)・[Lean](lean/Ch04V08SameDoubt.lean)・[検査記録](verification/04-08-lean-web-01.md)。
 
 - [読解 04.09 観五陰品第四 第九偈・論難と不取空相、第四品小括](readings/04-09.md)・[Lean](lean/Ch04V09NoCounterFixation.lean)・[検査記録](verification/04-09-lean-web-01.md)。観五陰品の一巡目を完了。
+
+- [読解 05.01 観六種品第五 第一偈・虚空と相、無色と消滅](readings/05-01.md)・[Lean](lean/Ch05V01MarkAndContrast.lean)・[検査記録](verification/05-01-lean-web-01.md)。
