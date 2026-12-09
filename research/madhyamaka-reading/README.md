@@ -111,3 +111,5 @@
 - [読解 04.03 観五陰品第四 第三偈・無果因と因の規定](readings/04-03.md)・[Lean](lean/Ch04V03FruitIndexedCause.lean)・[検査記録](verification/04-03-lean-web-01.md)。
 
 - [読解 04.04 観五陰品第四 第四偈・色の先在と選択性](readings/04-04.md)・[Lean](lean/Ch04V04PriorColorScope.lean)・[検査記録](verification/04-04-lean-web-01.md)。
+
+- [読解 04.05 観五陰品第四 第五偈・無因色と分別戲論](readings/04-05.md)・[Lean](lean/Ch04V05ExclusionNotCauseless.lean)・[検査記録](verification/04-05-lean-web-01.md)。
