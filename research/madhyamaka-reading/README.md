@@ -115,3 +115,5 @@
 - [読解 04.05 観五陰品第四 第五偈・無因色と分別戲論](readings/04-05.md)・[Lean](lean/Ch04V05ExclusionNotCauseless.lean)・[検査記録](verification/04-05-lean-web-01.md)。
 
 - [読解 04.06 観五陰品第四 第六偈・因果の相似と生成条件](readings/04-06.md)・[Lean](lean/Ch04V06SimilarityCriteria.lean)・[検査記録](verification/04-06-lean-web-01.md)。
+
+- [読解 04.07 観五陰品第四 第七偈・同じ筋道と領域固有の前提](readings/04-07.md)・[Lean](lean/Ch04V07ScopedCausalTransfer.lean)・[検査記録](verification/04-07-lean-web-01.md)。
