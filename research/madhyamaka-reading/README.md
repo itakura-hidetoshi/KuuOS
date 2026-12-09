@@ -117,3 +117,5 @@
 - [読解 04.06 観五陰品第四 第六偈・因果の相似と生成条件](readings/04-06.md)・[Lean](lean/Ch04V06SimilarityCriteria.lean)・[検査記録](verification/04-06-lean-web-01.md)。
 
 - [読解 04.07 観五陰品第四 第七偈・同じ筋道と領域固有の前提](readings/04-07.md)・[Lean](lean/Ch04V07ScopedCausalTransfer.lean)・[検査記録](verification/04-07-lean-web-01.md)。
+
+- [読解 04.08 観五陰品第四 第八偈・答えと立証の負担](readings/04-08.md)・[Lean](lean/Ch04V08SameDoubt.lean)・[検査記録](verification/04-08-lean-web-01.md)。
