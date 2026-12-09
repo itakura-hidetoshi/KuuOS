@@ -97,3 +97,5 @@
 - [読解 03.04 観六情品第三 第四偈・先行する能力と見の命名](readings/03-04.md)・[Lean](lean/Ch03V04Designation.lean)・[検査記録](verification/03-04-lean-web-01.md)。
 
 - [読解 03.05 観六情品第三 第五偈・作用と見者の帰属](readings/03-05.md)・[Lean](lean/Ch03V05Attribution.lean)・[検査記録](verification/03-05-lean-web-01.md)。
+
+- [読解 03.06 観六情品第三 第六偈・見者から見と可見への折り返し](readings/03-06.md)・[Lean](lean/Ch03V06MutualSupport.lean)・[検査記録](verification/03-06-lean-web-01.md)。
