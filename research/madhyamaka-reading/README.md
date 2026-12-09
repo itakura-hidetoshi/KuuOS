@@ -103,3 +103,5 @@
 - [読解 03.07 観六情品第三 第七偈・識等の成立経路と否定の射程](readings/03-07.md)・[Lean](lean/Ch03V07RouteDependence.lean)・[検査記録](verification/03-07-lean-web-01.md)。
 
 - [読解 03.08 観六情品第三 第八偈・論証の移送と第三品小括](readings/03-08.md)・[Lean](lean/Ch03V08StructuralTransport.lean)・[検査記録](verification/03-08-lean-web-01.md)。観六情品の一巡目を完了。
+
+- [読解 04.01 観五陰品第四 第一偈・素材と部材役、現在と生成史](readings/04-01.md)・[Lean](lean/Ch04V01MaterialRole.lean)・[検査記録](verification/04-01-lean-web-01.md)。
