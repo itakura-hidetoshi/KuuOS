@@ -1,0 +1,76 @@
+name: Minimal Core R21 R37 whole-worker resource observation Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-whole-worker-r37.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-r21-r37-sandbox
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind fixed canonical main and additive research scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'b311be7e85c3b2bb4059b51dd989ffaa80c911f1'
+          test "$(git rev-parse HEAD^^{tree})" = 'd3a4c5d90154b5c626fe42f0d3ca6f21dfaf9027'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 3
+          test "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855^{tree}')" = '00f1bd628817bf0e9cd4f7b42b67eb6f29915dc2'
+          mkdir "$RUNNER_TEMP/r37-evidence"
+          git worktree add --detach "$RUNNER_TEMP/r37-main" 'dae017a705a8edb3587db5dca916a91a24714855'
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r37-main" "$RUNNER_TEMP/r37-evidence"
+      - name: Actual cgroup-scoped R36 live worker and fault observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r37-main"; D="$RUNNER_TEMP/r37-evidence"
+          PY="$(command -v python3)"
+          for mode in normal optimized cpu wall nonzero; do
+            sudo -n unshare -n -- "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r37_whole_worker_observation.py" "$(id -u)" "$(id -g)" "$T" "$D" "$mode" "$HOME" "$PY" 2>&1 | tee "$D/$mode.log"
+          done
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' reconcile "$T" "$D"
+      - name: Persist exact Sandbox evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-whole-worker-r37-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r37-evidence" ]; then cp -r "$RUNNER_TEMP/r37-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          p=d/'result.json'
+          result=json.loads(p.read_bytes()) if p.is_file() else dict(status='R37_SANDBOX_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False)
+          result.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R37 whole-worker Sandbox observations'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r37-whole-worker-sandbox
+          path: ${{ runner.temp }}/r37-evidence
+          if-no-files-found: warn
