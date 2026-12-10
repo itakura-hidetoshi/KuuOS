@@ -131,3 +131,5 @@
 - [読解 05.04 観六種品第五 第四偈・相互依存と否定の伝播](readings/05-04.md)・[Lean](lean/Ch05V04MutualRoles.lean)・[検査記録](verification/05-04-lean-web-01.md)。
 
 - [読解 05.05 観六種品第五 第五偈・網羅性と役割交換](readings/05-05.md)・[Lean](lean/Ch05V05ScopeCoverage.lean)・[検査記録](verification/05-05-lean-web-01.md)。
+
+- [読解 05.06 観六種品第五 第六偈・有無と知者](readings/05-06.md)・[Lean](lean/Ch05V06AbsenceAndKnower.lean)・[検査記録](verification/05-06-lean-web-01.md)。
