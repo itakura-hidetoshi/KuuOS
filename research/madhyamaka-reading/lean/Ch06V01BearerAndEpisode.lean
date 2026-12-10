@@ -101,3 +101,30 @@ theorem roleFromPersonAndEpisode (P E : Prop)
 #print axioms roleFromPersonAndEpisode
 
 end Ch06V01
+
+namespace Ch06V01
+
+-- Same person and episode may retain a role while the level changes.
+def intensitySample (_ : Bool) (_ : Nat) (later : Bool) : Nat :=
+  match later with
+  | false => 1
+  | true => 2
+
+theorem samePersonAndEpisodeAllowVariation :
+    ∃ (I : Bool → Nat → Bool → Nat) (a : Bool) (e : Nat),
+      Role True (I a e false ≠ 0) ∧ Role True (I a e true ≠ 0) ∧
+      I a e false ≠ I a e true :=
+  ⟨intensitySample, true, 0, ⟨True.intro, fun h => Nat.noConfusion h⟩,
+    ⟨True.intro, fun h => Nat.noConfusion h⟩,
+    fun h => Nat.noConfusion (Nat.succ.inj h)⟩
+
+theorem supportedEarlierPhaseDoesNotSetLaterPhase :
+    ∃ (E : Bool → Nat → Bool → Prop) (a : Bool) (e : Nat),
+      Role True (E a e false) ∧ ¬ Role True (E a e true) :=
+  ⟨(fun _ _ t => t = false), true, 0, ⟨True.intro, rfl⟩,
+    fun r => Bool.noConfusion r.2⟩
+
+#print axioms samePersonAndEpisodeAllowVariation
+#print axioms supportedEarlierPhaseDoesNotSetLaterPhase
+
+end Ch06V01
