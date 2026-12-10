@@ -1,0 +1,189 @@
+name: Minimal Core R21 R27 lightweight common archival cycle
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-common-archival-cycle-r27.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r27
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Bind exact independently certified dependency and append-only source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=0a977dbd1b053890b76a97e54bf9d57790b436f5
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^{tree}")" = '0d5be7c0beeba1ab47078c41d3b3c477c1bc69e0'
+          test "$(git rev-parse "$P^")" = '9632364cd32c44ee39f841dc945abac9ba5319eb'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 3
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py)" = 'e49aef4a5abaf114ecd173885d975986f9ae3f26'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py)" = '492f578848637dc67dc7b06d0d572072ed5a75ab'
+          test "$(git hash-object runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py)" = '03ea3b733adb42655a92829644c375409fd429bb'
+          test "$(git hash-object research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent_r2.py)" = '7b965c5b37a0ffc937154d23d98a0add20e7d0d2'
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-strict-native-recovery-r26-independent/receipt.json
+          test "$(git hash-object "$R")" = '26d96919cff97f843c66fc894cb5fd3ea4f4591d'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = 'bc41ba65ce7be46348dba0ae5e8413df0ade6f876cc0b92900e0d60178129f7e'
+          python3 -I -B - "$R" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads(p.read_bytes())
+          f={x.relative_to(p.parent).as_posix():hashlib.sha256(x.read_bytes()).hexdigest()
+             for x in p.parent.rglob('*') if x.is_file() and x!=p}
+          if len(f)!=266 or f!=r['files'] or r['status']!='SCOPED_REASSEMBLY_V9_R21_R26_INDEPENDENT_PASS':
+              raise ValueError('r27_parent_inventory')
+          print('R26 independent exact bytes: 266/266')
+          PY
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' runtime/kuuos_minimal_core_reassembly_v9_r21_r27.py research/minimal_core/integration/probe_common_archival_cycle_v9_r21_r27.py
+      - name: Restore historical runtime without replacing any historical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=e09da605021b907e0eaccc9e889e629a86a5bdc2
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py kuuos_minimal_core_reassembly_v9_r21_r4.py kuuos_minimal_core_reassembly_v9_r21_r5.py kuuos_minimal_core_reassembly_v9_r21_r6.py kuuos_minimal_core_reassembly_v9_r21_r7.py kuuos_minimal_core_reassembly_v9_r21_r8.py kuuos_minimal_core_reassembly_v9_r21_r9.py kuuos_minimal_core_reassembly_v9_r21_r10.py kuuos_minimal_core_reassembly_v9_r21_r11.py kuuos_minimal_core_reassembly_v9_r21_r12.py kuuos_minimal_core_reassembly_v9_r21_r13.py kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py kuuos_minimal_core_reassembly_v9_r21_r14.py kuuos_minimal_core_reassembly_v9_r21_r15.py kuuos_minimal_core_reassembly_v9_r21_r16.py; do
+            test ! -e "$T/runtime/$n"
+            test "$(git hash-object "runtime/$n")" = "$(git rev-parse "$P:runtime/$n")"
+            cp "runtime/$n" "$T/runtime/"
+          done
+          N=kuuos_minimal_core_reassembly_v9_r21_r17.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r18.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r20.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r21.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r23_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r24.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py")" = '3fb7f458be375fda91550d75a75de59c560ef9b7'
+          test "$(git hash-object "$T/runtime/kuuos_observation_belief_state_kernel_v0_21.py")" = 'bd28f7f98ef0bafc767603b96ce2a893a09268bc'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_store_v0_3.py")" = '471977d4308688a9068b713450bd5abe0c2a8811'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_types_v0_3.py")" = 'dd2baa516d2465136aa646a7d87e46c5a66a5d2a'
+          test "$(git hash-object "$T/runtime/kuuos_belief_os_types_v0_1.py")" = '32eac0fa0b1cb52a999f0a17e67015905a541ba7'
+          N=kuuos_minimal_core_reassembly_v9_r21_r25.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_store_v0_21.py")" = '57409a4e21ca82bfe9323fec82c161ad7ebc92c0'
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_types_v0_21.py")" = '7fd09e5bcee73965397477f94fadba469ee63c25'
+          N=kuuos_minimal_core_reassembly_v9_r21_r26.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r27.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+      - name: Isolated common-route replay without recursive parent CI (parallel modes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_common_archival_cycle_v9_r21_r27.py"
+          cd "$T"
+          run_one() {
+            local mode="$1" opt=""
+            if [ "$mode" = optimized ]; then opt=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r27-$mode" > "$RUNNER_TEMP/r21-r27-$mode.log" 2>&1
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r27-$mode.seconds"
+          }
+          run_one normal & A=$!
+          run_one optimized & B=$!
+          set +e
+          wait "$A"; SA=$?
+          wait "$B"; SB=$?
+          set -e
+          cat "$RUNNER_TEMP/r21-r27-normal.log" "$RUNNER_TEMP/r21-r27-optimized.log"
+          test "$SA" = 0; test "$SB" = 0
+          diff -r "$RUNNER_TEMP/r21-r27-normal" "$RUNNER_TEMP/r21-r27-optimized"
+          cmp "$RUNNER_TEMP/r21-r27-normal.log" "$RUNNER_TEMP/r21-r27-optimized.log"
+      - name: Persist scoped relay evidence and measured timings
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-common-archival-cycle-r27'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r27-$mode" "$RUNNER_TEMP/r21-r27-$mode.log" "$RUNNER_TEMP/r21-r27-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);n=d/'r21-r27-normal'
+          r=json.loads((n/'result.json').read_bytes())
+          counts=dict(certified_dependency_members_rehashed=981,native_history_replayed_once=13,
+              candidate_histories=12,candidate_events=120,common_route_results=13,additional_refusals=80)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R27_COMMON_ARCHIVAL_CYCLE_SANDBOX_PASS' or any(r[k]!=v for k,v in counts.items()):
+              raise ValueError('r27_counts')
+          if r['archival_only'] is not True or r['current_eligibility']!='HOLD' or r['native_promotion']!='HOLD':
+              raise ValueError('r27_scope')
+          if any(r[k] is not False for k in ('recursive_parent_worker_replay','current_worker_qualification_reobserved',
+              'native_cycle4_activated','canonical_mission_kernel_repaired','full_integration','formal_descent','active_now',
+              'authority','execution_permission','host_invoked','native_mission_event','production_activation')):
+              raise ValueError('r27_nonpromotion')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+              R26_independent_saved_head='0a977dbd1b053890b76a97e54bf9d57790b436f5',
+              R26_independent_receipt_sha256='bc41ba65ce7be46348dba0ae5e8413df0ade6f876cc0b92900e0d60178129f7e',
+              normal_optimized_exact=True,independent_runner_certified=False,files=files)
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R27 scoped common archival replay evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed lightweight observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-r27-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for mode in normal optimized; do
+            for n in "r21-r27-$mode" "r21-r27-$mode.log" "r21-r27-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R27 lightweight failure evidence'
+          git push origin "HEAD:refs/heads/$B"
