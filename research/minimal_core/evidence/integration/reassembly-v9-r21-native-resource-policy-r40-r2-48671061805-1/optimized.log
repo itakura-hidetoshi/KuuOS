@@ -1,0 +1,67 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 120, in deny
+    try:fn()
+        ^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 176, in <lambda>
+    args,roots=saved[p];deny(p,label,lambda:m.inspect(*args),why,roots)
+                                            ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r38_native_clock_sandbox.py", line 115, in wrap
+    obs,meas=real(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 159, in wrapped
+    obs,measurement=original(*args,**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 145, in wrapped
+    need(confirmed_alive(w),"r40_worker_alive_before")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 14, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r40_worker_alive_before
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 275, in <module>
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),sys.argv[5],sys.argv[6])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 159, in worker
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 223, in run
+    if w.process.is_alive():
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 176, in stale
+    args,roots=saved[p];deny(p,label,lambda:m.inspect(*args),why,roots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 121, in deny
+    except ValueError as exc:need(why in str(exc),'r36_wrong_refusal:'+case+':'+str(exc))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 17, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r36_wrong_refusal:stopped_worker:r40_worker_alive_before
+R40 optimized HOLD WORKER_NONZERO {'usage_usec': 166963276, 'user_usec': 165085409, 'system_usec': 1877867}
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 276, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 192, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r40_worker_hold")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py", line 14, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r40_worker_hold
