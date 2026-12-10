@@ -1,0 +1,11 @@
+R40 optimized HOLD CPU_BUDGET {'usage_usec': 180036106, 'user_usec': 176813291, 'system_usec': 3222814}
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py", line 363, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py", line 267, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r40_worker_hold")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py", line 14, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r40_worker_hold
