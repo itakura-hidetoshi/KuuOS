@@ -1,0 +1,54 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 227, in <module>
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),sys.argv[5],sys.argv[6])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 116, in worker
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 186, in run
+    deny('wrong_R27_receipt',lambda:call(pa,ta,receipt=rb+b' '),'r28_R27_receipt')
+       ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 177, in positive
+    observations.append(z);return ticket
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 131, in hook
+    obs,meas=m.inspect(*args)
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r40-main/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 234, in actual
+    obs,measurement=m.inspect(*args)
+                    ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r38_native_clock_sandbox.py", line 115, in wrap
+    obs,meas=real(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 159, in wrapped
+    obs,measurement=original(*args,**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 102, in wrapped
+    need(w is not None and w.confirmed and w.process.poll() is None,"r40_worker_alive_before")
+                                           ^^^^^^^^^^^^^^
+AttributeError: 'SpawnProcess' object has no attribute 'poll'
+R40 normal HOLD WORKER_NONZERO {'usage_usec': 10015221, 'user_usec': 9804089, 'system_usec': 211131}
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 228, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 149, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r40_worker_hold")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r40_native_resource_policy_sandbox.py", line 14, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r40_worker_hold
