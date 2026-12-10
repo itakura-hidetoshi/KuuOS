@@ -155,3 +155,5 @@
 - [読解 06.08 観染染者品第六 第八偈・相互依存と循環論証](readings/06-08.md)・[Lean](lean/Ch06V08CircularSupport.lean)・[検査記録](verification/06-08-lean-web-01.md)。
 
 - [読解 06.09 観染染者品第六 第九偈・合の成立に要る異相](readings/06-09.md)・[Lean](lean/Ch06V09NecessaryCondition.lean)・[検査記録](verification/06-09-lean-web-01.md)。
+
+- [読解 06.10 観染染者品第六 第十偈・合と不合による成立の否定](readings/06-10.md)・[Lean](lean/Ch06V10ModesAndConditions.lean)・[検査記録](verification/06-10-lean-web-01.md)。観染染者品の一巡目を完了。
