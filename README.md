@@ -1,135 +1,139 @@
 # KuuOS / 空OS
 
-**A research architecture for condition-dependent reasoning, mathematical structure, and responsible AI operation.**
+**An evidence-governed AI architecture grounded in emptiness, dependent origination, two truths, and the middle way.**
 
-KuuOS (空OS) investigates how intelligence can reason, learn, revise its understanding, and act without treating any particular representation, model, proof, or decision as independently authoritative. Its starting point is the fourfold core of emptiness, dependent origination, two truths, and the middle way.
+KuuOS develops mathematical foundations and native operating components for condition-dependent intelligence: observation, memory, reasoning, decision, planning, action, reflection and learning without treating a representation, model, proof or decision as self-authorizing. It does not seek to eliminate probabilistic generation. It makes the conditions under which generated candidates may be used, combined, revised or acted upon explicit.
 
-The project develops mathematical foundations in Lean 4, studies concrete relational and higher-dimensional models, and investigates how their structures can inform an architecture of observation, memory, belief, decision, planning, action, reflection, and learning. Python implementations and bounded research experiments test selected connections between these layers.
+The project includes an independent strict Kuu foundation in Lean 4, concrete higher mathematics, and formally integrated native runtime components. CodeAI and VerifyOS are parts of this larger architecture, not its definition or sole objective. KuuOS is under active development; production-wide autonomous operation is not established.
 
-KuuOS does not seek to eliminate the probabilistic nature of AI generation. It seeks to make the conditions under which generated candidates may be evaluated, combined, revised, adopted, or acted upon explicit. CodeAI and VerifyOS are important implementations of this larger research program, not its definition or its sole objective.
+[Roadmap](ROADMAP.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Formal library](formal/) · [Governance](GOVERNANCE.md)
 
-[Research roadmap](ROADMAP.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Formal sources](formal/) · [License](LICENSE)
+## Current status — 10 December 2026 (JST)
 
-## Publication and citation
+Fixed source snapshot: [canonical main `3e0bc24ba290fc0d199380ba114ad2d24d9914d9`](https://github.com/itakura-hidetoshi/KuuOS/commit/3e0bc24ba290fc0d199380ba114ad2d24d9914d9), following the integration of Native v0.22 R36. This is a recorded source-bound observation, not a live dashboard.
 
-**Itakura, Hidetoshi.** *KuuOS: Beyond Hallucination Mitigation — Lean-checked foundations for evidence-governed AI, with an ongoing Yang–Mills mass gap case study.* Zenodo preprint, v1.2, 25 November 2026. [Zenodo record](https://zenodo.org/records/24521959) · [Reported DOI: 10.5281/zenodo.24521959](https://doi.org/10.5281/zenodo.24521959).
+| Area | Recorded status |
+| --- | --- |
+| Strict Kuu (空) | Independent boundary-typed path presentation, exact quotient relations, strict two-dimensional comparison and descent. [Presentation](formal/Kuu/Presentation.lean), [Strict](formal/Kuu/Strict.lean). |
+| Qi / C60 / F112 | Merged through v6.63 R3: selected strict and non-strict descent, bicategorical constructions, genuine native witnessed higher transport, incidence and conditional path independence. [#3741](https://github.com/itakura-hidetoshi/KuuOS/pull/3741) |
+| Minimal Core | v0.1 opt-in native store boundary merged ([#3720](https://github.com/itakura-hidetoshi/KuuOS/pull/3720)); Native v0.22 R36 formally integrated ([#3742](https://github.com/itakura-hidetoshi/KuuOS/pull/3742)) within non-effect scope. |
+| CodeAI | Canonical v0.5 prior-proof kernel memory; independently checked R117 R3 research lineage remains in draft integration review ([#3671](https://github.com/itakura-hidetoshi/KuuOS/pull/3671)). CodeAI-assisted Qi mathematics is a separate integrated series. |
+| VerifyOS | v0.17 canonical runtime; v0.24 R2 synthetic diagnostic merged ([#3668](https://github.com/itakura-hidetoshi/KuuOS/pull/3668)); v0.25 synthetic IPC candidate checked but draft ([#3670](https://github.com/itakura-hidetoshi/KuuOS/pull/3670)). |
+| CI | Source- and dependency-bound verified Lean cache reuse, including additive first-parent inheritance ([#3643](https://github.com/itakura-hidetoshi/KuuOS/pull/3643), [#3687](https://github.com/itakura-hidetoshi/KuuOS/pull/3687)). |
 
-The preprint provides a research-level entry point to KuuOS and its evidence-governed approach. It is a preprint, not a claim of peer-reviewed validation, universal hallucination elimination, or a solution of the Yang–Mills mass gap problem. For current formal statements and implementation status, consult the versioned sources and verification records below.
-
-*Bibliographic details follow the project’s recorded citation; the live Zenodo metadata and DOI resolution have not been independently rechecked for this revision.*
+**Code integration does not activate a system in production.** The [Native v0.22 R36 manifest](docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json) retains HOLD for current native execution eligibility, native promotion and production resource policy, with authority and execution permission false.
 
 ## 1. The fourfold core
 
 | Principle | Role in KuuOS |
 | --- | --- |
-| **Emptiness (空, kū)** | No representation, output, identity, proof, memory, or world model possesses independent self-authority. A representation can be useful without being identical to what it represents. |
-| **Dependent origination (縁起, engi)** | Claims, observations, models, and actions arise under conditions. Preserve their contexts, source values, relations, dependencies, and transformation histories. |
-| **Two truths (二諦)** | Preserve the distinction between ultimate non-fixation and conventional operation. Within conventional operation, distinguish a formal proof, an observed effect, and permission to act. |
-| **Middle way (中道)** | Avoid both unsupported acceptance and unsupported rejection. Preserve uncertainty and the possibility of correction while continuing responsible, condition-bound operation. |
+| **Emptiness (空)** | A representation can be useful without being identical to what it represents or independently authoritative. |
+| **Dependent origination (縁起)** | Preserve context, conditions, source values, relations, dependencies and transformation histories. |
+| **Two truths (二諦)** | Preserve non-reification while allowing conventional, condition-bound knowledge and operation. Distinguish proof, observed effect and permission. |
+| **Middle way (中道)** | Neither adopt an unsupported claim nor reject an unresolved possibility. Preserve uncertainty and obstruction while continuing within established conditions. |
 
-These concepts provide the interpretive and design vocabulary of KuuOS. Lean theorems establish properties of explicitly defined mathematical structures; they do not establish Buddhist doctrine or metaphysical truth. Mathematical definitions and proofs, philosophical interpretation, executable implementations, and empirical observations must be read as distinct layers.
-
-## 2. Mathematical foundations: relations, context, and descent
-
-KuuOS studies dependent types, categorical and higher-categorical structures, sheaves, localization, transport, coherence, quotients, invariants, and obstructions. A central question is when locally valid data can legitimately be combined into a global construction, and which distinctions are lost by a chosen observation or quotient.
-
-Selected examples from the formal library:
-
-| Formal source | Mathematical content |
-| --- | --- |
-| [ScopedGluing](formal/Kuu/LivingEngi/ScopedGluing.lean) | For ordinary functions on a covering family, exact overlap compatibility is equivalent to the existence of a global function. A genuine disagreement obstructs such gluing. |
-| [SourceAwareOverlapDescentCriterion](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) | On a cover, original-source gluing is equivalent to gluing the selected observations together with relative overlap-fiber faithfulness. Agreement of observations alone is insufficient. |
-| [FrameTransport](formal/Kuu/LivingEngi/FrameTransport.lean) | Actual equivalences from dependent fibers into a common carrier give transport and coherence in a specified trivializable model, with gauge-invariant readout compatibility. |
-| [ConditionedBhava](formal/Kuu/LivingEngi/ConditionedBhava.lean) | A certified conventional readout retains original typed local sections and support; future revisions retain the complete preceding snapshot. |
-| [BirthAuthorization](formal/Kuu/LivingEngi/BirthAuthorization.lean) | Candidate generation, governance admission, external authorization, and an effect receipt are distinct typed stages. |
-| [HistoryFeedbackRepair](formal/Kuu/LivingEngi/HistoryFeedbackRepair.lean) | A finite history-sensitive kernel distinguishes histories with the same latest observation; a scoped repair changes future behavior while retaining source and history. |
-
-The latter examples form part of the Living Engi Cycle research, connecting mathematical conditions and source-preserving representations with the study of revision, feedback, and operation. They do not establish arbitrary higher-stack descent, general empirical non-Markov dynamics, live neural-weight modification, or external authority.
-
-Three outcomes must remain distinct for a precisely specified proposition: a proof, a proof of its negation, and an unchecked or unresolved state. Failure to find a proof is not a proof of impossibility.
+These concepts are philosophical and interpretive vocabulary. Lean proves statements about explicitly defined structures, not Buddhist doctrine or metaphysical truth.
 
 `Preference ⇏ Descent ⇏ Authority`
 
-Preference does not establish gluing or descent; a mathematical construction does not confer practical authorization.
+Preference does not establish compatibility or descent. A mathematical construction does not confer operational authorization. A checked proposition, a scoped refutation and HOLD / NO_DATA must remain distinct.
 
-## 3. Concrete mathematical presentations
+## 2. Independent strict Kuu and mathematical foundations
 
-The general theory is investigated through multiple presentations, including Qi, Yin–Yang and the five phases, mandala-related models, and C60/F112 higher-dimensional constructions. These are research models and testbeds; no single presentation is the exclusive foundation of dependent origination.
+[Kuu.Presentation](formal/Kuu/Presentation.lean) starts with a quiver and declared relations between parallel paths. Replacement is their equivalence and composition closure. `project_exact` characterizes equality in the quotient and `observer_existsUnique` gives unique descent for a relation-respecting observer. With identity-only relations, distinct parallel paths survive.
 
-The canonical repository includes extensive F112 research on typed boundaries, higher cells, paths, congruence, interchange, coherence, localization, and descent obstructions. Qi research investigates relations between selected five-phase observations, physical gauge structures, and original typed sources. The selected [v5.99 source bridge](formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean), [north C60/K5 boundary bridge](formal/Kuu/F112/PolygonNativeC60NorthK5GaugeBoundaryBridge.lean), [triple-gauge bridge](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean), and [original five-stage F45 construction](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean) illustrate this approach. Distinct gauges or source types are not identified merely because a chosen shadow agrees.
+[Kuu.Strict](formal/Kuu/Strict.lean) uses genuine functors and natural transformations with strict unit, associativity and interchange equalities and two-dimensional descent. These definitions require no prior Gray evaluation, phase or charge data. They do not assert a global proof-relevant strict 3-category. Retained KUOS mathematics remains part of the same library with its original statements and hypotheses.
 
-Higher dependent origination research continues in [PR #3555](https://github.com/itakura-hidetoshi/KuuOS/pull/3555), which remains draft and unmerged in the recorded snapshot. Individual validation results do not establish all higher coherence or authorize integration of the entire branch.
+Representative source-aware and Living Engi Cycle results:
 
-## 4. Operational architecture: from observation to renewed observation
+| Source | Mathematical content |
+| --- | --- |
+| [ScopedGluing](formal/Kuu/LivingEngi/ScopedGluing.lean) | Exact overlap compatibility and ordinary function gluing on a cover; disagreement obstructs gluing. |
+| [SourceAwareOverlapDescentCriterion](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) | Source gluing iff observed gluing plus relative overlap-fiber faithfulness. |
+| [FrameTransport](formal/Kuu/LivingEngi/FrameTransport.lean) | Transport and coherence from supplied frames in a specified trivializable model. |
+| [ConditionedBhava](formal/Kuu/LivingEngi/ConditionedBhava.lean) | Typed source-retaining snapshots and future-only revision. |
+| [BirthAuthorization](formal/Kuu/LivingEngi/BirthAuthorization.lean) | Candidate generation, admission, external authorization and effect evidence are distinct. |
+| [HistoryFeedbackRepair](formal/Kuu/LivingEngi/HistoryFeedbackRepair.lean) | History-sensitive finite kernel and source-preserving future repair. |
 
-The operating architecture is a research cycle, not a claim that one complete operating system or universally verified pipeline has been delivered:
+These are specific constructions, not a proof of arbitrary higher descent or general empirical dynamics.
+
+## 3. Concrete presentations: Qi, Yin–Yang, five phases, mandala, C60 and F112
+
+The models are related but not interchangeable. Agreement of selected gauges or finite shadows does not identify the original source. Qi development is part of KuuOS itself, not merely an external demonstration of CodeAI.
+
+| Selected integrated milestone | Scope |
+| --- | --- |
+| [v6.15 strict Kuu completion](formal/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.lean) | Genuine shared-edge path quotient and strict descent; original witness-quotient obstruction retained. |
+| [v6.51](formal/KUOS/Architecture/QiC60SharedEdgeNonStrictLocalizationV6_51.lean) / [v6.53](formal/KUOS/Architecture/QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53.lean) | Localization pseudofunctor and Hom-category equivalence for exact-compatible non-strict cones under stated hypotheses. |
+| [v6.56N](formal/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.lean) | Actual shared-site witnessed transport using supplied typed formal comparisons; noncommutative structure retained. |
+| [v6.60](formal/KUOS/Architecture/QiC60RootedTreeHolonomyV6_60.lean)–[v6.62](formal/KUOS/Architecture/QiC60ExpandedFaceBoundaryV6_62.lean) | Rooted spanning-tree holonomy, physical face paths and expanded face-boundary elimination. |
+| [v6.63 R3](formal/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.lean) | At a fixed receiver, site coherence plus 179 retained oriented corner comparisons (of 180 physical corners) is equivalent to finite witnessed path independence. Failure of the corner check obstructs path independence. |
+
+The last equivalence is `selectedV663CornerCoherence_iff`; its companion is `selectedV663CornerObstruction`. See [Sandbox](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48535017644), [independent CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48539346297) and [merged PR #3741](https://github.com/itakura-hidetoshi/KuuOS/pull/3741). This is not unconditional flatness, a geometric realization of arbitrary higher cells, or general hyperdescent. Merged source, dedicated certification and public-root import coverage are distinct.
+
+## 4. Operational architecture
 
 ```text
-Fourfold core
-  ↓
-Relational mathematics, typed contexts, source and observation
-  ↓
 Observe → Memory / Plural / Wa → Belief
-  ↓
+                 ↓
 Decision ↔ Verification ↔ Planning
-  ↓
-Separate authorization → Action → Observation of effects
-  ↓
-Reflection / Explanation → Learning / Revision → Renewed observation
+                 ↓
+Separate authorization → Action → Observe effects
+                 ↓
+Reflection / Explanation → Learn / Revise → Renewed observation
 ```
 
-| Research component | Role |
+| Component | Responsibility |
 | --- | --- |
-| ObserveOS | Preserve the actual observation, its conditions, provenance, uncertainty, and relation to an intended or executed operation. |
-| MemoryOS / Plural / Wa | Retain source evidence, distinct compatible or incompatible presentations, context, and revision history. |
-| BeliefOS | Form and revise conditional beliefs without substituting a summary for its evidence. |
-| DecisionOS | Evaluate alternatives and preferences without treating selection as proof or authorization. |
-| PlanOS | Construct conditional plans, preserve blockers, and distinguish plan preparation from execution permission. |
-| ActOS | Represent and investigate authorized action within its specified scope. |
-| ReflectionOS / ExplanationOS | Reconsider observations, expose reasons, and support explanation and correction without manufacturing evidence. |
-| LearnOS / Self-EvolutionOS | Study history-sensitive learning, bounded revision, and improvement while preserving lineage and requiring separate admission. |
-| VerifyOS | Check the evidence and conditions of selected claims and publication contracts. |
-| CodeAI | Investigate proof retrieval, application, obstruction-aware search, repair, and independent Lean verification. |
-| WORLD / RuntimeGovernance | Study world-model interfaces, bounded self-organization, repository evolution, and the distinct conditions for approval and effects. |
+| ObserveOS | Context-bound observations and actual effects, including uncertainty. |
+| MemoryOS / Plural / Wa | Evidence, distinct presentations, provenance and history. |
+| BeliefOS / DecisionOS | Conditional belief revision and preference among candidates. |
+| VerifyOS / PlanOS | Evidence checks, typed plans, prerequisites and blockers. |
+| ActOS | Separately authorized, scoped action. |
+| ReflectionOS / ExplanationOS | Re-observation, reasons, disagreement and correction. |
+| LearnOS / Self-EvolutionOS | History-sensitive future-only learning and separately admitted revisions. |
+| WORLD / RuntimeGovernance | World interfaces, bounded self-organization, checkpoints and lifecycle governance. |
+| CodeAI | Prior-proof recall, typed application, obstruction-aware repair and independent Lean verification. |
 
-The component names above describe roles and research objectives, not uniform implementation or certification levels. The [WORLD library](formal/KUOS/WORLD/), [PlanOS authorization model](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), and [ObserveOS receipt model](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean) provide concrete formal interfaces. Their validity conditions must not be mistaken for proof that the corresponding host effects occurred or that an actual external collector was independent. The [bounded self-organization supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean) establishes consequences of its stated validity conditions, not unconditional convergence or autonomous self-modification.
+These names describe responsibilities, not uniform implementation maturity. See the formal [PlanOS grant](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), [ObserveOS receipt](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean) and [WORLD supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean).
 
-## 5. Current implementation and experimental research
+### Minimal Core Native v0.22
 
-> **Recorded research snapshot — 28 November 2026 (JST)**  
-> Canonical source: [`main` at `ecfb8b1a1aaa`](https://github.com/itakura-hidetoshi/KuuOS/commit/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a). The status below retains that observation, rather than asserting a fresh live status. See the [roadmap](ROADMAP.md) for separate acceptance conditions and evidence links.
+Minimal Core integrates existing native stores and kernels rather than creating a separate authority system. [v0.1](docs/KUUOS_MINIMAL_CORE_v0_1.md) provides the opt-in checked store boundary. R36 preserves the v0.21 legacy prefix and connects native migration, receipt-bound store recovery, current source observation, belief revision, future-only learning and non-effect candidate cycles.
 
-| Area | Selected recorded progress |
-| --- | --- |
-| General formal foundations | Living Engi Cycle and higher-dimensional formal sources are present in the public roots; general higher descent remains open. |
-| Qi / C60 / F112 | Selected typed bridges and the original F45 five-stage construction are merged; separate public-root and phase–sector proposals remain draft. |
-| Lean-to-Python and inter-component architecture | v0.60 formal work, v0.61 adapter and an eight-declaration Lean module are integrated; general refinement is not established. |
-| CodeAI | Canonical v0.5 kernel-memory infrastructure covers 13 selected declarations. Separate research-branch R28 and R73 R3 have scoped independent verification; R74 source was observed, but its verification was not established in this snapshot. |
-| VerifyOS | v0.17 is integrated, with bounded synthetic tests of signed evidence, pinned Lean projection, and fresh display replay. Production ChatGPT interception or external truth certification is not established. |
-| Verification infrastructure | Certified source-bound Lean artifact reuse is integrated; changed or out-of-scope proof source still requires verification. |
+Read the [kernel](runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py), [migration](runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py), [store](runtime/kuuos_autonomous_mission_cycle_store_v0_22.py), [live continuation](runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py), [certified segment store](runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py) and [R36 inspection](runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py).
 
-CodeAI research asks whether context-bound proof and obstruction memory can improve proof search without discarding viable alternatives. R28's [independent replay](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45902979815) rechecked four positive and two negative exact-target applications and retained two HOLDs. This is a bounded pilot, not an ablation result or evidence of a general performance improvement. R73 R3's [independent run](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46121677458/attempts/2) concerns an abstract candidate registry and recovery model; it provides no live registration authority. The [VerifyOS v0.17 experiment](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46105861375) checked selected publication and replay conditions in a trusted-host setting.
+[R36 independent CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48541894465), [R4 preparation](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48548883554) and [Governance](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48552228781) succeeded within their scopes. The formal merge added 96 files without replacing or deleting existing sources. Certified candidates reached native cycle 4 and research cycle 7; historical recovery is not a fresh effect or active cycle.
 
-The separate [4d-mass-gap](https://github.com/itakura-hidetoshi/4d-mass-gap) repository investigates mathematical structures associated with four-dimensional Yang–Mills theory. It offers a possible future cross-domain evaluation environment. Neither completion of the mass gap problem nor successful generalization of CodeAI to that domain is claimed here.
+Whole-worker CPU accounting, production clock and resource policy, automatic initial lock creation interruption recovery, power-loss durability, general formal refinement and current production eligibility remain unestablished. The separate [v0.2 draft #3721](https://github.com/itakura-hidetoshi/KuuOS/pull/3721) is not wholly merged; its historical runtime source is retained in R36.
 
-## 6. Reproducibility and participation
+## 5. Specialized implementations and cross-domain research
 
-The [strict root](formal/KuuOSStrict.lean) and [public formal root](formal/KuuOSFormal.lean) identify formal library entry points. The pinned environment recorded at the source revision above is:
+**CodeAI.** Canonical v0.5 [prior-proof memory](docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md) and [research admission rules](AGENTS.md) precede candidate generation. The historical R117 R3 certificate reports 967 audited declarations and 868 complete proof terms within its research scope ([CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46573750676), [draft #3671](https://github.com/itakura-hidetoshi/KuuOS/pull/3671)). A memory hit, miss, synthetic provider replay or failed search does not prove novelty or impossibility.
 
-| Item | Setting |
-| --- | --- |
-| Lean | `leanprover/lean4:v4.30.0-rc2` ([toolchain](lean-toolchain)) |
-| mathlib | `5450b53e5ddc75d46418fabb605edbf36bd0beb6` ([manifest](lake-manifest.json)) |
-| Proof policy | No new axioms or `sorry`; audit specified declarations for standard Lean axioms only. Preserve assumptions, original definitions, and source lineage. |
+**VerifyOS.** [v0.17](runtime/kuuos_verifyos_lean_egress_v0_17.py) checks selected question-bound claims, signed evidence, pinned Lean projection and publication replay. [v0.24 R2](research/verifyos_v024_integration/manifest.json) is merged synthetic diagnostic integration ([CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46110701573)); [v0.25](https://github.com/itakura-hidetoshi/KuuOS/pull/3670) is a separately checked synthetic local IPC candidate ([CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46138832983)), not production ChatGPT interception or external truth certification.
+
+**Yang–Mills research.** The separate [4d-mass-gap](https://github.com/itakura-hidetoshi/4d-mass-gap) theorem repository is an ongoing mathematical case study. Its [10 December snapshot](https://github.com/itakura-hidetoshi/4d-mass-gap/commit/c6e1312352e71ec750bef3f4227c2a058d8983c8) records work on Wilson lattice comparison, clustering and cylinder DLR uniqueness under specified hypotheses. These are not a solution of the four-dimensional continuum Yang–Mills existence and mass gap problem, nor evidence of general CodeAI performance.
+
+## 6. Publication, reproducibility and collaboration
+
+**Itakura, Hidetoshi.** *KuuOS: Beyond Hallucination Mitigation — Lean-checked foundations for evidence-governed AI, with an ongoing Yang–Mills mass gap case study.* Zenodo preprint v1.2, 25 November 2026. [Record](https://zenodo.org/records/24521959) · [Reported DOI: 10.5281/zenodo.24521959](https://doi.org/10.5281/zenodo.24521959).
+
+Bibliographic details follow the recorded project citation; live Zenodo metadata was not rechecked for this revision. Later results are not attributed retrospectively to the preprint.
+
+- Lean: `leanprover/lean4:v4.30.0-rc2` ([toolchain](lean-toolchain)).
+- mathlib: `5450b53e5ddc75d46418fabb605edbf36bd0beb6` ([manifest](lake-manifest.json)).
+- [KuuOSFormal](formal/KuuOSFormal.lean) is the canonical public aggregate. [KuuOSStrict](formal/KuuOSStrict.lean) is an internal import aggregate, not a second theorem authority.
+- No new axioms, `sorry` or `admit` in new proofs. Preserve original statements, assumptions, source lineage and prior counterevidence.
 
 ```bash
 lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KuuOSFormal
 ```
 
-Read exact definitions, theorem statements, imports, source revisions, and verification logs before relying on a result. Distinguish mathematical checking, runtime observation, independent CI, and authorized release. Documentation cannot confer proof or action authority. See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [roadmap](ROADMAP.md).
+The public build and dedicated module checks have distinct scopes. Consult exact theorem signatures, dependencies, workflow records and evidence. Verified cache reuse does not grant proof or action authority.
 
-Collaboration is welcome in the foundations, higher mathematics, concrete relational models, operational architecture, verification, and AI-assisted formal research. Useful contributions include precise questions about definitions and hypotheses, independent reconstructions, counterexamples, reproducibility studies, and proposals that explicitly retain unresolved conditions.
+See [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md). Collaboration is welcome in independent mathematical reconstruction, counterexamples, source-preserving architecture, reproducibility and controlled evaluations.
 
-**Research and design: Hidetoshi Itakura (板倉英俊).** Copyright and licensing follow the relevant notices and [LICENSE](LICENSE) (Apache License 2.0).
+**Research, authorship and design: Hidetoshi Itakura (板倉英俊).** Copyright and licensing follow the relevant notices and [LICENSE](LICENSE) (Apache License 2.0).
 
-Historical documentation: [previous canonical README](https://github.com/itakura-hidetoshi/KuuOS/blob/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a/README.md), [previous canonical roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a/ROADMAP.md), [22 November README](docs/history/README-SNAPSHOT-20261122.md), [22 November roadmap](docs/history/ROADMAP-SNAPSHOT-20261122.md), [earlier README](docs/history/README-THROUGH-20261121.md), [earlier roadmap](docs/history/ROADMAP-THROUGH-20261121.md). Historical records retain their original scope and evidence.
+Historical documentation: [previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/README.md) · [previous ROADMAP](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/ROADMAP.md) · [22 November README](docs/history/README-SNAPSHOT-20261122.md) · [22 November roadmap](docs/history/ROADMAP-SNAPSHOT-20261122.md). Historical records retain their original scope and evidence.

@@ -1,154 +1,184 @@
 # KuuOS / 空OS — Research Roadmap
 
-This roadmap describes the research program from its fourfold foundations through its mathematical models, operational architecture, and selected implementations. It is organized by structural role, not by which branch happens to have the most recent activity. The tracks are complementary and may progress in parallel; ordering them here does not authorize a change in research priorities or suspend any ongoing work.
+**Recorded canonical snapshot: 10 December 2026 (JST).**
 
-[README](README.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md)
+[README](README.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/ROADMAP.md)
 
-## 0. Recorded baseline and evidence discipline
+This roadmap covers the independent mathematical foundation, concrete presentations, native operating architecture, CodeAI, VerifyOS and reproducible research. These are complementary tracks; the order does not suspend any ongoing work.
 
-- Recorded canonical snapshot (28 November 2026 JST): [`main` at `ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a`](https://github.com/itakura-hidetoshi/KuuOS/commit/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a). This revision of the roadmap retains that observation; it is not a live status report.
-- Pinned Lean `v4.30.0-rc2`, mathlib `5450b53e5ddc75d46418fabb605edbf36bd0beb6`.
-- [Protected PR #1558](https://github.com/itakura-hidetoshi/KuuOS/pull/1558), Lean 4.31 validation, was observed draft/open and must remain protected.
+## 0. Baseline and evidence discipline
 
-| Evidence state | Meaning |
+- Canonical main: [`3e0bc24ba290fc0d199380ba114ad2d24d9914d9`](https://github.com/itakura-hidetoshi/KuuOS/commit/3e0bc24ba290fc0d199380ba114ad2d24d9914d9), tree `4a1dd87de7f80854febcc8a648da2bb5f9e81de2`.
+- Pinned Lean v4.30.0-rc2 and mathlib `5450b53e5ddc75d46418fabb605edbf36bd0beb6`.
+- [Protected Lean 4.31 PR #1558](https://github.com/itakura-hidetoshi/KuuOS/pull/1558) remains Draft / Open and validation-only.
+- The recorded frontier is Qi v6.63 R3 and Minimal Core Native v0.22 R36, both merged. CodeAI R117 R3 and VerifyOS v0.25 remain draft integration proposals.
+
+| State | Meaning |
 | --- | --- |
-| Canonical / merged | The source is adopted into `main` at an identified revision, not a guarantee about all runtime behavior. |
-| Locally verified | The specified direct Lean or runtime checks succeeded; independent verification is a separate result. |
-| Independently checked (scoped) | The observed independent run checked the specified source, environment, statements and declared inventory. |
-| Refuted in scope | The relevant negation is proved for the exact proposition and conditions; other routes are not thereby excluded. |
-| HOLD / NO_DATA | Required evidence is missing, context has changed, or a check did not establish the claim. This is not a mathematical refutation. |
+| Canonical / merged | Source is adopted at an identified revision, not a guarantee of all runtime behavior. |
+| Checked in scope | The specified direct Lean, runtime or evidence checks succeeded. |
+| Independently checked | A separate runner checked the specified source, environment and evidence. |
+| Refuted in scope | The exact negation is proved or an explicit counterexample established; other routes are not automatically excluded. |
+| HOLD / NO_DATA | Required evidence is missing or applicability has not been established. This is not a proof of impossibility. |
 
-Philosophical interpretation, formal mathematical statements, empirical observations, software behavior, and authorization are distinct. `Preference ⇏ Descent ⇏ Authority`. Retain original conditions and source values. A successful check cannot authorize a different proposition or world effect.
+Philosophical interpretation, mathematical proof, empirical observation, implementation behavior and authorization are distinct. `Preference ⇏ Descent ⇏ Authority`. Preserve exact original values, conditions and histories. A certified result cannot silently move to a different context.
 
-## A. Fourfold foundations and Living Engi Cycle
+This revision re-observes source, merge and workflow metadata through GitHub MCP and reads selected implementation and theorem sources. It does not claim to rerun Lean, the full archive-byte audit, or all historical experiments.
 
-**Objective:** give precise mathematical content to selected operational distinctions associated with emptiness, dependent origination, two truths, and the middle way, without claiming a formal proof of the philosophical concepts themselves.
+## A. Fourfold foundations, independent strict Kuu and Living Engi Cycle
 
-Representative formal structures in the recorded public roots:
+**Objective:** study explicit structures associated with emptiness, dependent origination, two truths and the middle way, without claiming a proof of philosophical doctrine.
 
-| Source | Existing formal direction | Further research |
+| Source | Established mathematical scope | Research direction |
 | --- | --- | --- |
-| [ScopedGluing](formal/Kuu/LivingEngi/ScopedGluing.lean) | Exact function-sheaf gluing, quotient factorization, scoped positive/negative/unchecked evidence. | Extend to additional explicitly specified families; preserve counterexamples to invalid descent. |
-| [SourceAwareOverlapDescentCriterion](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) | Source gluing iff observed gluing plus overlap-fiber faithfulness on a cover. | Characterize which original values and histories are lost under specific observers. |
-| [FrameTransport](formal/Kuu/LivingEngi/FrameTransport.lean) | Dependent fibers and supplied common frames give transport coherence and gauge-invariant readouts. | Separate trivializable cases from genuine higher or non-flat compatibility obligations. |
-| [ConditionedBhava](formal/Kuu/LivingEngi/ConditionedBhava.lean) | Certified source-retaining snapshots and future-only revision. | Strengthen conditions for transferring evidence between changing contexts. |
-| [BirthAuthorization](formal/Kuu/LivingEngi/BirthAuthorization.lean) | Candidate birth, policy and external authorization, and effect evidence are distinct. | Study admission and authorization composition without manufacturing witnesses. |
-| [HistoryFeedbackRepair](formal/Kuu/LivingEngi/HistoryFeedbackRepair.lean) | A finite history-sensitive counterexample and a source-preserving repair. | Investigate qualified feedback and revision in larger explicit models; no universal stability claim. |
+| [Kuu.Presentation](formal/Kuu/Presentation.lean) | Quiver, parallel-path relations, exact quotient criterion and unique observer descent. | Preserve original source and distinguish replacement from observational agreement. |
+| [Kuu.Strict](formal/Kuu/Strict.lean) | Genuine functors and natural transformations, strict two-dimensional interchange and descent. | Extend typed comparisons without assuming global strict 3- or n-category coherence. |
+| [ScopedGluing](formal/Kuu/LivingEngi/ScopedGluing.lean) | Exact ordinary-function gluing and overlap obstruction. | Additional explicit covers, relative data and obstruction criteria. |
+| [SourceAwareOverlapDescentCriterion](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) | Source gluing iff observed gluing plus overlap-fiber faithfulness. | Quantify exactly which original data and history an observer loses. |
+| [FrameTransport](formal/Kuu/LivingEngi/FrameTransport.lean) | Supplied frames give transport in the stated trivializable model. | Genuine non-flat and higher compatibility obligations. |
+| [ConditionedBhava](formal/Kuu/LivingEngi/ConditionedBhava.lean) | Source-retaining snapshots and future-only revision. | Context changes and revision lineage. |
+| [BirthAuthorization](formal/Kuu/LivingEngi/BirthAuthorization.lean) | Typed separation of generation, admission, authorization and effect evidence. | Composition without manufacturing authorization witnesses. |
+| [HistoryFeedbackRepair](formal/Kuu/LivingEngi/HistoryFeedbackRepair.lean) | Finite history-sensitive kernel and scoped future repair. | Qualified learning and feedback in larger explicit models. |
 
-Acceptance: retain exact source, support, context, and history; identify necessary and sufficient conditions where possible; preserve obstructions; separate a changed observation from a changed underlying value. The mathematical results concern specified constructions, not all sheaves, stacks, dynamics, or external worlds. The native F55 witnesses in the abstract two-chart Living Engi example do not constitute a geometric C60 cover.
+Strict Kuu starts from declared replacement, not prior Gray evaluation, exchange phase, charge or reconstruction conditions. Retained proved KUOS mathematics remains live with its original hypotheses; independence of Kuu is not retirement of prior proofs. The [public aggregate](formal/KuuOSFormal.lean) is canonical; [KuuOSStrict](formal/KuuOSStrict.lean) is an internal import aggregate. Public-root inclusion, source existence and dedicated module certification are distinct.
 
-## B. General dependent origination and higher mathematical structure
+**Acceptance:** exact original types, source values, support and transformation history; explicit local compatibility, descent conditions and retained obstruction. Do not equate a representation with its receiver or infer general formal or empirical dynamics from a finite example.
 
-**Objective:** develop relations between typed presentations, original values, genuine endpoints, transport, localization, and higher-dimensional coherence. Study when a local construction extends globally and when such extension is obstructed.
+## B. General dependent origination and higher mathematics
 
-The [strict formal root](formal/KuuOSStrict.lean) and [public formal root](formal/KuuOSFormal.lean) provide entry points to presentation, incidence, paths, nerve, localization, kernel equivalence, overlap, higher cells, and related formal work. Source-level existence of a module, inclusion in a public root, and CI certification of a proposed extension are different facts.
+**Objective:** develop source-preserving relationships between presentations, actual endpoints, incidence, localization, transport, coherence and descent.
 
-Higher dependent origination [PR #3555](https://github.com/itakura-hidetoshi/KuuOS/pull/3555) was observed draft/open at `a637438ceebdcb5b0247f30f14479b85b3bd0e1f`. Historical [v1.35](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343467773) and [v1.70](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343469142) checks succeeded within their own scope; the [v1.73 probe](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343467763) failed. The earlier [#3548](https://github.com/itakura-hidetoshi/KuuOS/pull/3548) result is validation-only. No whole-PR admission follows from these observations.
+Higher dependent origination [draft #3555](https://github.com/itakura-hidetoshi/KuuOS/pull/3555) remains unmerged. Its historical [v1.35](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343467773) and [v1.70](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343469142) checks succeeded in scope; [v1.73](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45343467763) failed. No whole-branch admission follows. [#3548](https://github.com/itakura-hidetoshi/KuuOS/pull/3548) remains a validation-only lineage in the prior record.
 
-Research directions include typed Duskin transport, whiskering, coherence, endpoint conditions, and the Type-(A), Type-(B), and Type-(C) scaling and right lifting property families. Recover original dependent types rather than replacing them with convenient surrogates. Establish precise domain and codomain conditions, preserve alternative presentations, and characterize obstruction rather than assuming global descent.
-
-Acceptance: inspect complete changed Lean sources, imports, dependent signatures and pinned mathlib APIs; retain all assumptions and exact endpoints; verify repair without weakening, new axioms, or `sorry`; require independent checking, public-root admission where appropriate, and Governance before adoption.
+Next: review typed Duskin transport, whiskering, coherence, exact endpoints, Type-(A/B/C) scaling and right lifting properties. Reuse the independent strict Kuu calculus where its conditions apply, preserve genuine non-strict comparison witnesses where required, and investigate residual higher descent without identifying convenient shadows with original sources. Retrieve prior proofs across all relevant families before proposing a new result. General higher hyperdescent, arbitrary geometric higher-cell realization and global proof-relevant strictification remain open.
 
 ## C. Concrete presentations: Qi, Yin–Yang, five phases, mandala, C60 and F112
 
-**Objective:** investigate concrete finite, geometric, relational, and higher-dimensional presentations as mathematically defined models. They are not interchangeable, and general dependent origination is not reducible to any one of them.
+These are distinct typed mathematical presentations, not interchangeable names or the exclusive foundation of dependent origination. Qi development is part of KuuOS itself.
 
-Selected integrated work in the recorded snapshot:
+### C1. Historical bridges
 
-| Research result | Source and recorded admission |
+The original sources retain their hypotheses and evidence:
+
+- [Qi v5.99 original-source bridge](formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean) ([#3631](https://github.com/itakura-hidetoshi/KuuOS/pull/3631)).
+- [North C60/K5 boundary bridge](formal/Kuu/F112/PolygonNativeC60NorthK5GaugeBoundaryBridge.lean) ([#3632](https://github.com/itakura-hidetoshi/KuuOS/pull/3632)), [triple-gauge bridge](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean) ([#3633](https://github.com/itakura-hidetoshi/KuuOS/pull/3633)), [original F45 five-stage construction](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean) ([#3636](https://github.com/itakura-hidetoshi/KuuOS/pull/3636)).
+- [Public-root #3635](https://github.com/itakura-hidetoshi/KuuOS/pull/3635) and [phase–sector #3637](https://github.com/itakura-hidetoshi/KuuOS/pull/3637) remain draft/open. A historical dedicated check does not certify a new test-merge tree.
+
+### C2. Integrated C60/Qi frontier
+
+| Stage | Source / admission | Scoped achievement |
+| --- | --- | --- |
+| v6.00–v6.07 | [#3672](https://github.com/itakura-hidetoshi/KuuOS/pull/3672), [#3681](https://github.com/itakura-hidetoshi/KuuOS/pull/3681) | Infinite-fiber and finite-recovery obstruction, residual coordinates, budget-constrained descent and minimum recovery observation. |
+| v6.08–v6.15 | [#3682](https://github.com/itakura-hidetoshi/KuuOS/pull/3682), [v6.15 strict Kuu](formal/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.lean) ([#3691](https://github.com/itakura-hidetoshi/KuuOS/pull/3691)) | Actual incidence, shared-edge witnesses, typed path-category quotient, strict natural-transformation descent. Original unit/associativity obstruction retained. |
+| v6.16–v6.24 | [#3692](https://github.com/itakura-hidetoshi/KuuOS/pull/3692)–[#3700](https://github.com/itakura-hidetoshi/KuuOS/pull/3700) | Typed four/five-cell comparison, whiskering, Peiffer pasting, associator obstruction, local bicategorical coherence. |
+| v6.25–v6.42 | [#3701](https://github.com/itakura-hidetoshi/KuuOS/pull/3701)–[#3718](https://github.com/itakura-hidetoshi/KuuOS/pull/3718) | Selected incidence limits, strict cones, Hom descent, horizontal coherence and strict bicategory constructions. |
+| v6.43–v6.53 | [v6.51 localization](formal/KUOS/Architecture/QiC60SharedEdgeNonStrictLocalizationV6_51.lean), [v6.53 Hom descent](formal/KUOS/Architecture/QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53.lean) ([#3731](https://github.com/itakura-hidetoshi/KuuOS/pull/3731)) | Pseudofunctors, strong transformations, modifications and exact-compatible non-strict cone descent with explicit boundary transport. |
+| v6.55H/W–v6.58 | [#3732](https://github.com/itakura-hidetoshi/KuuOS/pull/3732)–[#3736](https://github.com/itakura-hidetoshi/KuuOS/pull/3736), [v6.56N](formal/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.lean) | Raw recovery boundary, genuine incidence witness transport and finite witnessed holonomy. |
+| v6.59–v6.62 | [v6.60](formal/KUOS/Architecture/QiC60RootedTreeHolonomyV6_60.lean), [v6.61](formal/KUOS/Architecture/QiC60PhysicalFaceHolonomyV6_61.lean), [v6.62](formal/KUOS/Architecture/QiC60ExpandedFaceBoundaryV6_62.lean) | Site anchors, 89 tree arms and 179 residual arms, actual face paths and 31-face boundary elimination. |
+| v6.63 R3 | [Lean](formal/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.lean), [#3741](https://github.com/itakura-hidetoshi/KuuOS/pull/3741) | 180 physical vertex-face corners, 179 retained oriented comparisons; site coherence plus corner check iff finite witnessed path independence at a fixed receiver. |
+
+The v6.63 theorem `selectedV663CornerCoherence_iff` quantifies the edge-indexed typed input, supplied step data, receiver and Boolean indices. The companion `selectedV663CornerObstruction` preserves the negation route. The finite schedule is checked in the kernel; site-local coherence is still a premise. No unconditional flatness, commutativity, premise independence, minimum total obligations, arbitrary F47 lift, or geometric five-cell realization is asserted.
+
+Evidence: [Sandbox 48535017644](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48535017644) and [independent 48539346297](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48539346297) completed successfully. The integration record reports 44 declarations, 22 theorems, standard-three-axiom audits, zero errors/warnings/sorryAx and retained R1/R2 failures. Main source blob: `742e9f71a83ca022b0567db0c89ac2fea9906640`. These are scoped recorded results, not fresh Lean runs for this documentation. Recent merged Qi modules have dedicated certification; no new public-root imports are made by this revision.
+
+**Next gates:** use the strict Kuu foundation and exact prior-proof recall, preserve actual incidence and original higher witnesses, characterize remaining coherence and obstruction beyond the fixed-receiver result, and investigate genuinely new weak-transition and higher descent obligations. Do not re-prove established results or claim universal strictification. Yin–Yang, five-phase and mandala presentations retain their independent sources; this revision does not audit every model family.
+
+## D. Native operational architecture and WORLD
+
+**Objective:** integrate native KuuOS components while preserving observation, memory, belief, preference, verification, planning, separately authorized action, reflection, learning and renewed observation as distinct processes.
+
+| Interface | Acceptance goal |
 | --- | --- |
-| Qi v5.99: selected five-phase observation, physical gauge structure and original typed source bridge | [Lean module](formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean), [PR #3631](https://github.com/itakura-hidetoshi/KuuOS/pull/3631). |
-| North C60 physical gauge and K5 boundary | [Lean module](formal/Kuu/F112/PolygonNativeC60NorthK5GaugeBoundaryBridge.lean), [PR #3632](https://github.com/itakura-hidetoshi/KuuOS/pull/3632). |
-| Conditional bridge between selected five-phase, physical and K5 gauges | [Lean module](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean), [PR #3633](https://github.com/itakura-hidetoshi/KuuOS/pull/3633). |
-| Original F45 five-stage construction | [Lean module](formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean), [PR #3636](https://github.com/itakura-hidetoshi/KuuOS/pull/3636). |
+| ObserveOS → MemoryOS / Plural / Wa | Exact source, context, provenance and disagreement; not summary equality alone. |
+| MemoryOS → BeliefOS → DecisionOS | Conditional revisions and alternative comparison, retaining rejected and unresolved candidates. |
+| DecisionOS / VerifyOS → PlanOS | Typed goals, prerequisites and blockers; choice is not execution permission. |
+| PlanOS → ActOS → ObserveOS | Distinguish authorization, execution, independently observed effect, verification and update. |
+| ReflectionOS / ExplanationOS | Source-grounded reasons, re-observation and correction. |
+| LearnOS / Self-EvolutionOS / WORLD | Bounded future-only revision, stopping/recovery and separately admitted adoption. |
 
-[Public-root PR #3635](https://github.com/itakura-hidetoshi/KuuOS/pull/3635) and [phase–sector equivalence PR #3637](https://github.com/itakura-hidetoshi/KuuOS/pull/3637) remain draft/open in the snapshot. The historical [six-declaration phase–sector check](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45251598224) does not certify a later test-merge tree. [#3634](https://github.com/itakura-hidetoshi/KuuOS/pull/3634) is validation-only. The wider F112 library includes higher-cell coherence and explicit non-descent research; do not promote a selected cell or local proof into universal coherence.
+Formal interfaces: [PlanOS external grant](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), [ObserveOS effect receipt](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean), [WORLD bounded supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean). Prior Lean-to-Python work includes [#3622](https://github.com/itakura-hidetoshi/KuuOS/pull/3622), [#3626](https://github.com/itakura-hidetoshi/KuuOS/pull/3626) and [#3628](https://github.com/itakura-hidetoshi/KuuOS/pull/3628); [#3629](https://github.com/itakura-hidetoshi/KuuOS/pull/3629) remains a separate draft public-root proposal in the recorded lineage. A formal receipt type does not authenticate a real external effect.
 
-Next research: compare precisely typed presentation maps, kernels, invariants, and genuine source-fiber information; investigate where observation loses original data; extend higher coherence under the actual hypotheses. Yin–Yang, five-phase and mandala-related research should be documented by exact model and evidence rather than by names or broad equivalence claims. This roadmap has not freshly audited every model family.
+### D1. Minimal Core Native v0.22 — formal integration complete in scope
 
-## D. WORLD and inter-component operational architecture
+Minimal Core reuses existing native kernels and store formats, without inventing another database or authority system.
 
-**Objective:** connect observation, memory, beliefs, alternatives, verification, plans, action, effects, reflection and learning as condition-dependent operations with distinct responsibilities. The architecture must make correction possible without erasing prior observations or granting authority by inference alone.
-
-| Interface | Research and acceptance goal |
+| Stage | Scope |
 | --- | --- |
-| ObserveOS → MemoryOS / Plural / Wa | Preserve source evidence, observation context, uncertainty, provenance, and distinct presentations. Verify exact transfer rather than only summary equality. |
-| MemoryOS → BeliefOS → DecisionOS | Support context-bound belief revisions and comparison of alternatives. Retain rejected or unresolved candidates and the reason for preference. |
-| DecisionOS / VerifyOS → PlanOS | Bind typed goals, conditions, prerequisites and blockers to actual runtime operations. A chosen plan is not an approved action. |
-| PlanOS → ActOS → ObserveOS | Distinguish authorization, execution, reported effect, independently collected observation, verification and world update. |
-| ReflectionOS / ExplanationOS | Investigate source-grounded explanation, disagreement, re-observation, and correction. Distinguish interpretation from independently observed evidence. |
-| LearnOS / Self-EvolutionOS / WORLD | Preserve prior states and histories while constructing bounded revision proposals, stopping and recovery conditions, and separately authorized adoption. |
+| v0.1 | Merged [#3720](https://github.com/itakura-hidetoshi/KuuOS/pull/3720): opt-in checked native store boundary. |
+| v0.2 | Historical eight-store and three upper initialization edges; [#3721](https://github.com/itakura-hidetoshi/KuuOS/pull/3721) remains draft. The historical runtime source is retained by R36, not a wholesale merge of that PR. |
+| R30 | Strict append-only fresh-cycle persistence and cold recovery. |
+| R31 | Path-dependent native route kernel and archived candidate cycles. |
+| R32 | v0.21→v0.22 source-preserving migration and bounded research resource measurement. |
+| R33 | Receipt-bound native store, exact recovery and actual process interruption tests. |
+| R34 | Fresh source observation, belief update, future-only learning and non-effect next research cycle. |
+| R35 | Certified segment store binding terminal history and resource evidence. |
+| R36 | Independently checked integrated native observation and candidate preparation; merged [#3742](https://github.com/itakura-hidetoshi/KuuOS/pull/3742). |
 
-Concrete entry points are the [PlanOS external commit grant model](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), [ObserveOS effect observation receipt](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean), and [WORLD bounded supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean). In the recorded formal root, WORLD research also includes gauge connections, memory selection and rollback, repository alignment and revision DAGs, checkpoint transitions and recovery, and lifecycle review. These are research structures; their validity fields, authorization propositions and receipt types are not self-authenticating external evidence.
+Primary sources: [kernel](runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py), [migration](runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py), [store](runtime/kuuos_autonomous_mission_cycle_store_v0_22.py), [live continuation](runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py), [certified segment store](runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py), [R36 inspection](runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py).
 
-Integrated Lean-to-Python work includes [v0.60 #3622](https://github.com/itakura-hidetoshi/KuuOS/pull/3622), [v0.61 adapter #3626](https://github.com/itakura-hidetoshi/KuuOS/pull/3626), and [eight-declaration Lean module #3628](https://github.com/itakura-hidetoshi/KuuOS/pull/3628). [Public-root #3629](https://github.com/itakura-hidetoshi/KuuOS/pull/3629) remains draft/open; its historical [failed CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/44980424064) and [successful public-root check](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/44980424086) are distinct.
+Recorded evidence: [R33 independent](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48525489230), [R34 independent](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48531958410), [R35 independent](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48536371107), [R36 Sandbox](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48540124434), [R36 independent](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48541894465), [R4 preparation](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48548883554), [Governance](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48552228781).
 
-Next research: build and test exact component-to-component contracts, distinguish runtime implementations from Type-level models, strengthen local refinement results, and study bounded revision and re-observation. Full bidirectional Python–Lean refinement, a correspondence between formal WORLD and the external world, organizational independence, and general autonomous action remain unestablished.
+- [R36 manifest](docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json), blob `b7a58912858de5defc2ea70c95abb360ed9d39d0`.
+- R36 independent receipt SHA-256: `49e621c1c6ecbb11079ac2433fbf8d66865d2fdfa4df73d2bce4492711cc5986`.
+- R4 preparation receipt SHA-256: `222653467bbf31c83b6a3a2a30d766b8f30165921ba912bd5382d85197fc489d`.
+- Recorded R4 scope: 240 evidence members, 2,100 existing runtime files preserved, 95 source members plus manifest, 24 historical v0.2 regression cases. Governance completed 168/168 jobs. All 96 additions were retained without changing/deleting existing source. Formal merge tree equals the certified prospective merge tree.
+- Candidate native cycle 4 and research cycle 7 describe non-effect scoped histories, not activated production cycles.
 
-## E. Specialized implementations: CodeAI and VerifyOS
+### D2. Current Native eligibility — HOLD
 
-These tracks operationalize selected principles in tractable research settings. They are neither the root of KuuOS nor substitutes for its other mathematical and architectural research.
+The manifest explicitly keeps native promotion, current native execution eligibility and production resource policy at HOLD, and execution permission, authority and production activation false. Formal code integration does not confer permission to run or act.
 
-### E1. CodeAI — contextual proof reuse and obstruction-aware search
-
-Canonical infrastructure includes candidate verification [#3623](https://github.com/itakura-hidetoshi/KuuOS/pull/3623), [#3625](https://github.com/itakura-hidetoshi/KuuOS/pull/3625), [#3626](https://github.com/itakura-hidetoshi/KuuOS/pull/3626), and [#3630](https://github.com/itakura-hidetoshi/KuuOS/pull/3630); prior-proof review and lexical indexing [#3638](https://github.com/itakura-hidetoshi/KuuOS/pull/3638)–[#3639](https://github.com/itakura-hidetoshi/KuuOS/pull/3639); and version-bound kernel memory [#3640](https://github.com/itakura-hidetoshi/KuuOS/pull/3640)–[#3641](https://github.com/itakura-hidetoshi/KuuOS/pull/3641). The latter covers 13 selected declarations. Its deterministic HOLD callback replay is not an evaluation of an external generative model. Earlier multi-verifier admission HOLDs are not waived.
-
-Selected evidence from the separate [research branch](https://github.com/itakura-hidetoshi/KuuOS/tree/research/codeai-nogo-memory-v1-20261126):
-
-| Milestone | Recorded scoped result |
+| Proposed gate | Required conditions (not yet certified) |
 | --- | --- |
-| [R7](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45774874136) | 47,705 type-structure entries, 2,120/2,815 modules observed, 695 unobserved, 2,390 complete types, and 5,558 negative-structure candidates. Candidate counts are not counts of certified refutations. |
-| R17–R27 | Recursive premise search, AND–OR composition, proof DAGs, compiled capsules, typed applications and scoped negative recall; [R20](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45811079734), [R25](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45896476614), [R26](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45898216584), [R27](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45901313851). |
-| [R28 source](https://github.com/itakura-hidetoshi/KuuOS/commit/c05a986ecd571a1b00da255a7552ee8a54b4a709), [CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45902979815) | Seven memory records, eight targets, four positive and two negative exact-target applications, two HOLDs, 11 audited declarations and byte-identical memory transport. |
-| [R73 R3 source](https://github.com/itakura-hidetoshi/KuuOS/commit/b5c2535327eecb5158368bfb85ad13b34953dba9), [CI attempt 2](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46121677458/attempts/2) | Ten general and six concrete new theorems, 313 cumulative audited declarations (16 fresh and 297 reused MCP audits), two retained paths. Abstract registry extension, recovery and rejection; no live registration or policy change. |
-| [R74 source](https://github.com/itakura-hidetoshi/KuuOS/blob/880d06b1b3836c13c548fdc063c0d020e2df6206/scripts/lean_probes/codeai_registry_batch_readiness_v1.lean) | Candidate readiness, frame and permutation laws for a checked registry batch. Independent verification not established in this snapshot. Registry equality does not erase ordered histories. |
+| Whole-worker resource observation (proposed R37) | Actual worker and descendant CPU measurement, exact scope and identity binding, start/end checks, fail closed on missing/ambiguous accounting or budget overflow. Historical usage is not current admission; cooperative meters are not hard preemption. |
+| Production time and resource policy | Separate logical history, current wall-clock observation, expiry, clock authority and policy. Refuse stale, rolled-back and expired context. |
+| Initial lock recovery and persistence | Recover an interrupted first lock creation without adopting unknown state or overwriting evidence; separate cooperative local-writer recovery from power-loss durability and mixed/hostile writers. |
+| Runtime-to-formal refinement | Exact component, source and history correspondence; cross-store and descent obligations; preserve original assumptions and prior evidence. |
+| Current qualification and effect authorization | Re-observe scope, revocation, actual worker identity and resources at use; require separately authorized action and independently observed effect evidence. No automatic activation. |
 
-A proposed controlled benchmark compares proof search with and without stored obstruction certificates, holding positive proof memory, retrieval/search budget, model configuration and pinned Lean environment fixed. Use multiple held-out instances of valid reuse, a certified blocked route with a viable alternative, and insufficient evidence. Measure repeated failed attempts, false route exclusions, Lean-checked completion, HOLD rates and verification costs. Revalidate all obstructions in context. Timeouts, missing premises and failed retrieval are not formal No-Go certificates. Existing pilots do not establish performance improvement or cross-domain generalization.
+Use bounded non-effect trials, real fault injection and separate-runner reconstruction. R37 is a proposed research direction, not implemented or certified work. Keep v0.1/v0.21/v0.22 compatibility and all historical counterevidence.
 
-Next gates: complete scoped R74 verification, improve dependency and type coverage, preserve alternatives and prior evidence, and separately establish current-main admission before integrating experimental machinery. No automatic registration, general prover completeness, or execution authority is claimed.
+## E. CodeAI — contextual proof reuse and obstruction-aware research
 
-### E2. VerifyOS — question-bound evidence and publication
+Canonical [v0.5 prior-proof kernel memory](docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md) retains the v0.1–v0.5 recall/review gates in [AGENTS](AGENTS.md). Prior-proof retrieval precedes generation; memory matches and misses do not prove novelty. Distinguish necessary typed bridges, known proofs, genuine residual obligations and HOLD.
 
-The recorded integrated [v0.17 implementation](runtime/kuuos_verifyos_lean_egress_v0_17.py) extends bounded interpretation and correction histories, signed receipt checks, separate-key witnesses, diverse audit, typed claim projection, and trusted-host egress. It recomputes evidence checks and compiles four pinned Lean modules to compare all 18 projected claim values with Python; fresh display replay compares exact publication bytes while preserving original status, branches and HOLDs.
+Historical research includes R7 partial type inventory, R17–R28 recursive premise and obstruction-aware search, and R73 registry/recovery checks; their exact results and limitations remain in the [prior roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/ROADMAP.md).
 
-[Dedicated CI #46105861375](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46105861375) completed both sandbox and independent jobs successfully; independent regression 10/10. [Governance #46105861382](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46105861382) succeeded with the Strict Lean job skipped. No new full-library build is inferred from that run.
+**R117 R3**: [draft #3671](https://github.com/itakura-hidetoshi/KuuOS/pull/3671), fixed historical research head `c32bb43ed7f5f7021f7a647e5f95b01b89c31115`, [workflow 46573750676](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46573750676) succeeded. The PR records 967/967 audited declarations, 868/868 complete proof terms, 17 fresh actual MCP audits, 950 exact reused receipts and 30 retained failure/interruption records. The scoped trace receipt verifies end index, checkpoint, ordered remainder, trace and the typed result relative to fixed start/fuel. The larger draft contains research and diagnostic files; historic R117 certification does not certify every file or a new main integration tree.
 
-Next gates: extend explicitly typed interpretation and claim domains, retain ambiguous branches and exclusions, strengthen source/host trust and replay conditions, distinguish structural agreement from independent execution provenance, and investigate scoped runtime-to-formal refinement. Production integration requires a separately authorized and verified execution path. No arbitrary natural-language completeness, global freshness, external truth, production ChatGPT interception, or action authority follows. Use synthetic public CI fixtures, not private evidence or keys. See [v0.17 scope](docs/KUUOS_VERIFYOS_LEAN_EGRESS_v0_17.md).
+Next: preserve existing gates and independent evidence; review current-main integration scope before admitting research machinery; improve proof retrieval, typed applications, repair and resource costs without weakening verification. Distinguish actual model inference, authored strategies and synthetic replay. Benchmark held-out valid reuse, formally blocked routes with alternatives, and insufficient evidence; measure false exclusions, Lean-checked success, HOLD and cost under controlled budgets. No general proof-search termination, novelty from a search miss, general performance improvement, or automatic registry/action authority is claimed.
 
-## F. Verification infrastructure and governance
+## F. VerifyOS — evidence-bound publication
 
-Certified cross-PR Lean artifact reuse is integrated in [#3643](https://github.com/itakura-hidetoshi/KuuOS/pull/3643) and [#3644](https://github.com/itakura-hidetoshi/KuuOS/pull/3644). The [producer and verifier](scripts/ci_verified_lean_project_cache_v1.py) validate source provenance, proof scope, dependencies, manifest, and artifact digests. The historical [producer](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45615980980) completed 10,433 strict build jobs; [independent restoration](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/45700676928) completed the same strict build command in 4.74 seconds. These are recorded measurements, not universal performance guarantees.
+Canonical [v0.17](runtime/kuuos_verifyos_lean_egress_v0_17.py) checks bounded question interpretation, signed receipts, separate-key witnesses, diverse audit, pinned Lean claim projection and fresh display replay ([CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46105861375)). Keep ambiguities and HOLD rather than manufacturing claims.
 
-The verification process must support all research tracks, not only CodeAI:
+- **v0.24 R2:** merged synthetic diagnostic [#3668](https://github.com/itakura-hidetoshi/KuuOS/pull/3668); [manifest](research/verifyos_v024_integration/manifest.json) binds v0.17 inputs and v0.18–v0.24 research candidates. [Dedicated workflow](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46110701573) succeeded.
+- **v0.25:** [draft #3670](https://github.com/itakura-hidetoshi/KuuOS/pull/3670), Linux same-UID Unix socket, one-shot challenge-only request, host-owned inputs and signed synthetic receipt verification. [Dedicated workflow](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/46138832983) succeeded at the candidate head. This is not current production runtime replacement.
 
-1. Fix the exact source, conditions, dependencies, protected branches and prior evidence; search existing positive and negative results before new work.
-2. Generate or repair only the unresolved part. Keep original statements, assumptions, source values, and failure histories.
-3. For new formal candidates, check the fixed environment with direct Lean, actual Lean MCP and axiom audits in the isolated sandbox. Separate-runner CI follows sandbox success.
-4. Check independent workflow/job/step completion, real logs, source/test-merge tree agreement, applicable public roots and Governance. Keep evidence admission and merge or action authorization distinct.
-5. Re-observe and preserve append-only history. Missing or mismatched cache evidence returns to normal verification. Do not rerun unchanged certified work unnecessarily or weaken checks to avoid a failure.
+Next: broaden explicitly typed claims, source and host trust, freshness, independent execution provenance, replay and scoped refinement. Keep synthetic/public CI fixtures separate from private data and keys. No arbitrary natural-language completeness, external truth certification, production ChatGPT interception or action authority follows.
 
-Docs-only revisions need not trigger new Strict Lean proof certification. However, even documentation changes to `main` may invalidate exact-HEAD research workflows. Before adoption, coordinate with running fixed-HEAD work and check source ancestry, proof scope, dependencies and new-HEAD admission. Historical receipts retain their historical scope.
+## G. Verification infrastructure, adoption and collaboration
 
-## G. Cross-domain validation, evaluation, and collaboration
+Verified cross-PR Lean cache reuse ([#3643](https://github.com/itakura-hidetoshi/KuuOS/pull/3643), [#3644](https://github.com/itakura-hidetoshi/KuuOS/pull/3644)) and additive lineage fallback/overlay ([#3673](https://github.com/itakura-hidetoshi/KuuOS/pull/3673), [#3674](https://github.com/itakura-hidetoshi/KuuOS/pull/3674), [#3687](https://github.com/itakura-hidetoshi/KuuOS/pull/3687)) are integrated. First-parent inheritance is conditional on exact verified source/dependency scope and ordinary validation fallback. Faster certification is not weaker certification.
 
-### Publication and research dissemination
+1. Fix exact source, conditions, dependencies and protected branches. Recall relevant proved and refuted results before generation.
+2. Generate or repair only the residual obligation. Preserve assumptions, definitions, original sources and failure history.
+3. For new proofs, separately check direct Lean, actual Lean MCP, declaration-level axiom sets and the specified build/import scope. No new axioms, `sorry` or `admit`; do not weaken statements.
+4. After Sandbox success, require independent CI, audit the actual artifacts and applicable public-root coverage, then Governance and exact source/test-merge/merged tree equality. Use merge commits, not squash. Protect #1558.
+5. Re-observe and retain append-only evidence. Changed scope or missing cache evidence returns to normal verification; do not re-run unchanged certified work unnecessarily.
 
-**Itakura, Hidetoshi.** *KuuOS: Beyond Hallucination Mitigation — Lean-checked foundations for evidence-governed AI, with an ongoing Yang–Mills mass gap case study.* Zenodo preprint, v1.2, 25 November 2026. [Zenodo record](https://zenodo.org/records/24521959) · [Reported DOI: 10.5281/zenodo.24521959](https://doi.org/10.5281/zenodo.24521959).
+Documentation changes do not confer theorem or runtime authority. Even docs-only changes to main can affect exact-HEAD workflows; coordinate new-HEAD adoption and maintain historical receipt scope. This roadmap does not publish or re-certify a new Lean cache.
 
-Preserve this publication as a versioned research record. Future revisions should explicitly distinguish new formal results, runtime observations, scoped independent verification, unresolved conditions, and proposed evaluations. Do not retrospectively attribute later repository results to the preprint or treat its release as independent certification.
+## H. Cross-domain research and publication
 
-*Bibliographic details follow the project’s recorded citation; the live Zenodo metadata and DOI resolution have not been independently rechecked for this revision.*
+The [4d-mass-gap](https://github.com/itakura-hidetoshi/4d-mass-gap) project has its own theorem authority. Its [10 December theorem-branch snapshot](https://github.com/itakura-hidetoshi/4d-mass-gap/commit/c6e1312352e71ec750bef3f4227c2a058d8983c8) records Wilson finite-support comparison ([AZE](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/7661)), conditional refresh and covariance decay ([AZF](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/7664)), geometric separation and clustering ([AZG](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/7667)), cylinder DLR thermodynamic clustering ([AZH](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/7669)) and uniqueness/thermodynamic weak convergence ([AZI](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/7672)). These descriptions of its recorded lattice research do not re-certify its theorems.
 
-### Cross-domain evaluation and collaboration
+Energy–entropy competition, information suppression, mixing and functional inequalities are research directions. The actual hypotheses matter: finite-volume, thermodynamic and continuum limits are distinct; strong-coupling estimates cannot be transferred to weak coupling without proof. The cited results do not solve the continuum Yang–Mills existence and mass gap problem. Define comparative criteria and held-out tasks before claiming general CodeAI performance.
 
-The separate [4d-mass-gap](https://github.com/itakura-hidetoshi/4d-mass-gap) project may serve as a future cross-domain evaluation setting for selected KuuOS methods. It has its own mathematical objectives and source of truth. Define the scope, held-out tasks, evidence and comparative criteria before claiming any transfer of performance. A checked finite-lattice result does not resolve the continuum Yang–Mills mass gap problem.
+**Itakura, Hidetoshi.** *KuuOS: Beyond Hallucination Mitigation — Lean-checked foundations for evidence-governed AI, with an ongoing Yang–Mills mass gap case study.* Zenodo preprint v1.2, 25 November 2026. [Record](https://zenodo.org/records/24521959) · [Reported DOI](https://doi.org/10.5281/zenodo.24521959). Bibliography follows the project record; live metadata was not rechecked. Later results are not retrospectively attributed to that publication.
 
-Across the tracks, collaboration can focus on independent mathematical reconstruction, counterexamples and obstructions, comparison of distinct presentations, precise runtime/formal contracts, observation and feedback, and reproducible experiments. Progress in one track must not replace the outstanding conditions in another.
+The long-term aim is a coherent, source-preserving, condition-dependent architecture that supports responsible conventional knowledge and operation without reification. It is not a claim of philosophical proof, universal hallucination elimination, arbitrary automatic theorem proving or unrestricted autonomous action.
 
-The long-term aim is a coherent research architecture grounded in conditional relations, preserving original evidence and plurality, enabling responsible conventional operation and correction without reification. No claim is made that all components are complete, that philosophical doctrine is formally proved, that arbitrary mathematics can be proved automatically, that hallucinations are eliminated, or that autonomous external action is unrestricted.
+**Research, authorship and design: Hidetoshi Itakura (板倉英俊).** See [LICENSE](LICENSE) and attribution notices.
 
----
-
-Research and design: **Hidetoshi Itakura (板倉英俊)**. See [LICENSE](LICENSE) and the relevant attribution notices.
-
-Historical evidence and exact earlier receipt references remain available in the [previous canonical roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a/ROADMAP.md), [previous canonical README](https://github.com/itakura-hidetoshi/KuuOS/blob/ecfb8b1a1aaa684bebcc3420f38b8b060a407c7a/README.md), [22 November roadmap](docs/history/ROADMAP-SNAPSHOT-20261122.md), [22 November README](docs/history/README-SNAPSHOT-20261122.md), [earlier roadmap](docs/history/ROADMAP-THROUGH-20261121.md), and [earlier README](docs/history/README-THROUGH-20261121.md).
+Historical evidence, detailed earlier milestones and exact receipt links remain available in the [previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/ROADMAP.md), [previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/README.md), [22 November roadmap](docs/history/ROADMAP-SNAPSHOT-20261122.md) and the records linked there. Preserve all original evidence and counterevidence.
