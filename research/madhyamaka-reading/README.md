@@ -165,3 +165,5 @@
 - [読解 07.03 観三相品第七 第三偈・別の相と説明の無窮](readings/07-03.md)・[Lean](lean/Ch07V03RegressAndGround.lean)・[検査記録](verification/07-03-lean-web-01.md)。
 
 - [読解 07.04 観三相品第七 第四偈・有限の相互生成と成立の根拠](readings/07-04.md)・[Lean](lean/Ch07V04FiniteCycleAndJointGround.lean)・[検査記録](verification/07-04-lean-web-01.md)。
+
+- [読解 07.05 観三相品第七 第五偈・生成の由来と作用資格](readings/07-05.md)・[Lean](lean/Ch07V05GroundedAgency.lean)・[検査記録](verification/07-05-lean-web-01.md)。
