@@ -1,0 +1,76 @@
+PASS R21 R16 sequential initial
+PASS R21 R15 sequential initial
+PASS R21 R14 sequential initial
+PASS R21 R13 sequential initial
+PASS R21 R16 sequential shrunk
+PASS R21 R15 sequential shrunk
+PASS R21 R14 sequential shrunk
+PASS R21 R13 sequential shrunk
+PASS R21 R16 sequential revoked
+PASS R21 R15 sequential revoked
+PASS R21 R14 sequential revoked
+PASS R21 R13 sequential revoked
+PASS R21 R16 sequential recovered
+PASS R21 R15 sequential recovered
+PASS R21 R14 sequential recovered
+PASS R21 R13 sequential recovered
+PASS R21 R16 batch initial
+PASS R21 R15 batch initial
+PASS R21 R14 batch initial
+PASS R21 R13 batch initial
+PASS R21 R16 batch shrunk
+PASS R21 R15 batch shrunk
+PASS R21 R14 batch shrunk
+PASS R21 R13 batch shrunk
+PASS R21 R16 batch revoked
+PASS R21 R15 batch revoked
+PASS R21 R14 batch revoked
+PASS R21 R13 batch revoked
+PASS R21 R16 batch recovered
+PASS R21 R15 batch recovered
+PASS R21 R14 batch recovered
+PASS R21 R13 batch recovered
+PASS R21 R16 seed initial
+PASS R21 R15 seed initial
+PASS R21 R14 seed initial
+PASS R21 R13 seed initial
+PASS R21 R16 seed shrunk
+PASS R21 R15 seed shrunk
+PASS R21 R14 seed shrunk
+PASS R21 R13 seed shrunk
+PASS R21 R16 seed revoked
+PASS R21 R15 seed revoked
+PASS R21 R14 seed revoked
+PASS R21 R13 seed revoked
+PASS R21 R16 seed recovered
+PASS R21 R15 seed recovered
+PASS R21 R14 seed recovered
+PASS R21 R13 seed recovered
+PASS R21 R16 direct initial
+PASS R21 R15 direct initial
+PASS R21 R14 direct initial
+PASS R21 R13 direct initial
+PASS R21 R16 direct shrunk
+PASS R21 R15 direct shrunk
+PASS R21 R14 direct shrunk
+PASS R21 R13 direct shrunk
+PASS R21 R16 direct revoked
+PASS R21 R15 direct revoked
+PASS R21 R14 direct revoked
+PASS R21 R13 direct revoked
+PASS R21 R16 direct recovered
+PASS R21 R15 direct recovered
+PASS R21 R14 direct recovered
+PASS R21 R13 direct recovered
+SCOPED_REASSEMBLY_V9_R21_R9_INDEPENDENT_PASS 10 3648 400 192
+SCOPED_REASSEMBLY_V9_R21_R13_QUALIFIED_REPAIR_PASS
+SCOPED_REASSEMBLY_V9_R21_R14_GENERATED_REPAIR_PASS
+SCOPED_REASSEMBLY_V9_R21_R15_NATIVE_CONSUMPTION_PASS
+SCOPED_REASSEMBLY_V9_R21_R16_READONLY_LEARNING_PASS
+SCOPED_REASSEMBLY_V9_R21_R21_LIVE_EVIDENCE_LEARNING_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R22_SUCCESSOR_PLAN_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R23_R2_NATIVE_NON_EFFECT_CANDIDATE_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R24_CERTIFIED_CYCLE_JOURNAL_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R25_NATIVE_STORE_CONNECTION_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R25_INDEPENDENT_PASS
+SCOPED_REASSEMBLY_V9_R21_R26_STRICT_NATIVE_RECOVERY_SANDBOX_PASS
