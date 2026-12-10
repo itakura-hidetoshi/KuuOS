@@ -163,3 +163,5 @@
 - [読解 07.02 観三相品第七 第二偈・相の集合と整合した履歴](readings/07-02.md)・[Lean](lean/Ch07V02LinkedMarks.lean)・[検査記録](verification/07-02-lean-web-01.md)。
 
 - [読解 07.03 観三相品第七 第三偈・別の相と説明の無窮](readings/07-03.md)・[Lean](lean/Ch07V03RegressAndGround.lean)・[検査記録](verification/07-03-lean-web-01.md)。
+
+- [読解 07.04 観三相品第七 第四偈・有限の相互生成と成立の根拠](readings/07-04.md)・[Lean](lean/Ch07V04FiniteCycleAndJointGround.lean)・[検査記録](verification/07-04-lean-web-01.md)。
