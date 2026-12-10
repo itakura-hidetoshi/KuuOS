@@ -1,0 +1,242 @@
+name: Minimal Core R21 R36 scoped Native integration on canonical runtime Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-integration-r36.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r36-sandbox
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Bind exact R35 independent endpoint and current main pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=8fbd48a9b8541ae330602a6c052188e5fe647c4f
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^{tree}")" = 'fde063b1cd56acffae27a487328103b914b460b5'
+          test "$(git rev-parse "$P^")" = '6f164bb44453c9f7778ef85bafc9438ba0870f78'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 3
+          test "$(git hash-object runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py)" = 'f79939ff2e675ebe18ed149ad66ed5ebf219cf2c'
+          test "$(git rev-parse '122bd7399e3993fac2f002666929a901edfa50fc^{tree}')" = 'af5ae020c2d29dbdedcefa5aea12f8f130444849'
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/receipt.json
+          test "$(git hash-object "$R")" = 'f07b942238dbbd173681c537050effd057efc8d6'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = '8b065bff22101126f9e94f4e636bc385170f7f0a53e8bc282374c1c38bb2874c'
+          python3 -I -B - "$R" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads(p.read_bytes())
+          f={x.relative_to(p.parent).as_posix():hashlib.sha256(x.read_bytes()).hexdigest()
+             for x in p.parent.rglob('*') if x.is_file() and x!=p}
+          if len(f)!=176 or f!=r['files'] or r['status']!='SCOPED_REASSEMBLY_V9_R21_R35_CERTIFIED_NATIVE_SEGMENT_STORE_INDEPENDENT_PASS':
+              raise ValueError('r36_fixed_inventory')
+          print('R35 independent exact bytes: 176/176')
+          PY
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py research/minimal_core/integration/probe_native_integration_v9_r21_r36.py
+      - name: Restore historical runtime without replacing any historical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=e09da605021b907e0eaccc9e889e629a86a5bdc2
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py kuuos_minimal_core_reassembly_v9_r21_r4.py kuuos_minimal_core_reassembly_v9_r21_r5.py kuuos_minimal_core_reassembly_v9_r21_r6.py kuuos_minimal_core_reassembly_v9_r21_r7.py kuuos_minimal_core_reassembly_v9_r21_r8.py kuuos_minimal_core_reassembly_v9_r21_r9.py kuuos_minimal_core_reassembly_v9_r21_r10.py kuuos_minimal_core_reassembly_v9_r21_r11.py kuuos_minimal_core_reassembly_v9_r21_r12.py kuuos_minimal_core_reassembly_v9_r21_r13.py kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py kuuos_minimal_core_reassembly_v9_r21_r14.py kuuos_minimal_core_reassembly_v9_r21_r15.py kuuos_minimal_core_reassembly_v9_r21_r16.py; do
+            test ! -e "$T/runtime/$n"
+            test "$(git hash-object "runtime/$n")" = "$(git rev-parse "$P:runtime/$n")"
+            cp "runtime/$n" "$T/runtime/"
+          done
+          N=kuuos_minimal_core_reassembly_v9_r21_r17.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r18.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r20.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r21.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r23_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r24.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py")" = '3fb7f458be375fda91550d75a75de59c560ef9b7'
+          test "$(git hash-object "$T/runtime/kuuos_observation_belief_state_kernel_v0_21.py")" = 'bd28f7f98ef0bafc767603b96ce2a893a09268bc'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_store_v0_3.py")" = '471977d4308688a9068b713450bd5abe0c2a8811'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_types_v0_3.py")" = 'dd2baa516d2465136aa646a7d87e46c5a66a5d2a'
+          test "$(git hash-object "$T/runtime/kuuos_belief_os_types_v0_1.py")" = '32eac0fa0b1cb52a999f0a17e67015905a541ba7'
+          N=kuuos_minimal_core_reassembly_v9_r21_r25.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_store_v0_21.py")" = '57409a4e21ca82bfe9323fec82c161ad7ebc92c0'
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_types_v0_21.py")" = '7fd09e5bcee73965397477f94fadba469ee63c25'
+          N=kuuos_minimal_core_reassembly_v9_r21_r26.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r27.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r28.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r29.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r30.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_kernel_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_migration_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_store_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_live_v0_22_r34.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+      - name: Assemble exact add-only canonical main runtime overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          U="$RUNNER_TEMP/r36-canonical-runtime"; mkdir "$U"
+          git archive 122bd7399e3993fac2f002666929a901edfa50fc runtime | tar -x -C "$U"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py"
+          python3 -I -B "$P" --prepare-overlay "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-runtime" "$U" "$RUNNER_TEMP/r36-overlay.json"
+      - name: Evaluate actual scoped Native integration on canonical overlay (parallel modes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r36-canonical-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py"
+          cd "$T"
+          run_one() {
+            local mode="$1" opt=""
+            if [ "$mode" = optimized ]; then opt=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r36-$mode" > "$RUNNER_TEMP/r21-r36-$mode.log" 2>&1
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r36-$mode.seconds"
+          }
+          run_one normal & A=$!
+          run_one optimized & B=$!
+          set +e
+          wait "$A"; SA=$?
+          wait "$B"; SB=$?
+          set -e
+          cat "$RUNNER_TEMP/r21-r36-normal.log" "$RUNNER_TEMP/r21-r36-optimized.log"
+          test "$SA" = 0; test "$SB" = 0
+          diff -r --exclude=resource-measurements.json "$RUNNER_TEMP/r21-r36-normal" "$RUNNER_TEMP/r21-r36-optimized"
+          cmp "$RUNNER_TEMP/r21-r36-normal.log" "$RUNNER_TEMP/r21-r36-optimized.log"
+          python3 -I -B "$P" --verify-overlay "$GITHUB_WORKSPACE" "$T" "$RUNNER_TEMP/r36-overlay.json"
+      - name: Persist scoped review candidate and canonical compatibility evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          cp "$RUNNER_TEMP/r36-overlay.json" "$D/"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r36-$mode" "$RUNNER_TEMP/r21-r36-$mode.log" "$RUNNER_TEMP/r21-r36-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r21-r36-normal/result.json').read_bytes())
+          counts=dict(R35_independent_files_rehashed=176,R33_independent_files_rehashed=112,actual_worker_boots=1,
+              scoped_integrated_observations=3,certified_segment_endpoints_joined=6,retained_legacy_events=39,
+              retained_extension_events=30,historical_measurements_bound=6,current_observation_measurements=3,
+              actual_wall_clock_expired_refusals=3,additional_refusals=25,final_pair_fault_refusals=1,new_native_events=0)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_SANDBOX_PASS' or any(r[k]!=v for k,v in counts.items()):
+              raise ValueError('r36_counts')
+          if any(r[k] is not True for k in ('canonical_main_runtime_overlay_exercised','original_archive_bytes_unchanged',
+              'mode_semantics_agree','observation_not_capability','scoped_integration_review_candidate')) or any(r[k]!='HOLD' for k in
+              ('native_promotion','production_resource_policy','current_native_execution_eligibility')):
+              raise ValueError('r36_scope')
+          if any(r[k] is not False for k in ('current_compute_admission','production_clock_validated','whole_worker_cpu_metered',
+              'initial_lock_creation_repair_certified','power_loss_safety_proven','independent_runner_certified',
+              'canonical_mission_kernel_repaired','full_integration','formal_descent','active_now',
+              'authority','execution_permission','host_invoked','native_mission_event','production_activation')):
+              raise ValueError('r36_nonpromotion')
+          overlay=json.loads((d/'r36-overlay.json').read_bytes())
+          if overlay['canonical_main']!='122bd7399e3993fac2f002666929a901edfa50fc' or overlay['existing_main_files_replaced']!=0 or overlay['main_written']:
+              raise ValueError('r36_overlay')
+          for mode in ('normal','optimized'):
+              obs=json.loads((d/('r21-r36-'+mode)/'integration-observations.json').read_bytes())
+              measures=json.loads((d/('r21-r36-'+mode)/'resource-measurements.json').read_bytes())
+              if len(obs)!=3 or len(measures)!=3:raise ValueError('r36_measurement_domain')
+              for o,m in zip(obs,measures):
+                  b=(json.dumps(o,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)+'\n').encode()
+                  if m['observation_pin']!=hashlib.sha256(b).hexdigest() or o['production_contract_in_window'] or o['wall_clock_window_end']!='EXPIRED':
+                      raise ValueError('r36_measurement_binding')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+              R35_independent_saved_head='8fbd48a9b8541ae330602a6c052188e5fe647c4f',
+              R35_independent_receipt_sha256='8b065bff22101126f9e94f4e636bc385170f7f0a53e8bc282374c1c38bb2874c',
+              canonical_main=overlay['canonical_main'],canonical_main_tree=overlay['canonical_main_tree'],
+              canonical_runtime_members=overlay['canonical_runtime_members'],added_runtime_members=overlay['added_runtime_members'],
+              existing_main_files_replaced=0,normal_optimized_semantic_exact=True,raw_timing_byte_equality_required=False,files=files)
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R36 scoped Native integration and canonical overlay evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed R36 observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -e "$RUNNER_TEMP/r36-overlay.json" ]; then cp "$RUNNER_TEMP/r36-overlay.json" "$D/"; fi
+          for mode in normal optimized; do
+            for n in "r21-r36-$mode" "r21-r36-$mode.log" "r21-r36-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R36 failed Native integration observations'
+          git push origin "HEAD:refs/heads/$B"
