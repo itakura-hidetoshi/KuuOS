@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r3_immutable_validation.py", line 195, in <module>
+    elif op=="worker":worker(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r3_immutable_validation.py", line 115, in worker
+    from runtime import kuuos_minimal_core_reassembly_v9_r21_r24 as r24
+  File "/home/runner/work/_temp/r37-independent-main/runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py", line 15, in <module>
+    from runtime import kuuos_minimal_core_reassembly_v9_r21_r19_r2 as r19
+  File "/home/runner/work/_temp/r37-independent-main/runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py", line 12, in <module>
+    from runtime.kuuos_minimal_core_reassembly_v9_r21_r18 import (
+  File "/home/runner/work/_temp/r37-independent-main/runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py", line 15, in <module>
+    from runtime.kuuos_minimal_core_reassembly_v9_r21_r16 import sources
+  File "/home/runner/work/_temp/r37-independent-main/runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py", line 11, in <module>
+    from runtime.kuuos_minimal_core_reassembly_v9_r21_r9 import current,manifest_bytes
+  File "/home/runner/work/_temp/r37-independent-main/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 12, in <module>
+    from common_service import AuthenticatedArchive,domain_for,verify_log
+ModuleNotFoundError: No module named 'common_service'
+R37 R3 normal HOLD WORKER_NONZERO {'usage_usec': 125026, 'user_usec': 110374, 'system_usec': 14651}
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r3_immutable_validation.py", line 196, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r3_immutable_validation.py", line 160, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r37r3_budget_or_worker_hold")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r37_r3_immutable_validation.py", line 15, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r37r3_budget_or_worker_hold

@@ -1,0 +1,32 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "files": {
+    "cgroup-cpu.json": "7c679765e50df6bb1e2a12b0b42ae840782fd3c5c6461e89f4fb717b07bdd0c3",
+    "cgroup-nonzero.json": "faa4c9c06f1d267db12b23e8a996e7bc4a57795a9f248fb84b7cd2e63812980e",
+    "cgroup-normal.json": "9030c5692a3efa7c7a9e1201f493b20020e7ab6d1a966fa3bb985bb30cef1ac8",
+    "cgroup-optimized.json": "c17573583fccc5a6b42040be4f61554903d1d8ab77ab6be27d4e623c3ce368a9",
+    "cgroup-wall.json": "e624e5297aa17c2f70a3235a11a5ac11bbdfd1418194213e6eefab05f500de21",
+    "child-wait4.json": "e183a641efd5f2a2e10965fb005c78821202adce3dd57b307d5fb491f2d1fee4",
+    "cpu.log": "93908b66c3f82686dd1365cae31d1b4d34adceb3a8e50f995705e6921f552c8e",
+    "independent-fixture.log": "46d3ec62ebd4a7519e8a966680e15d1abf8d50c4a0683b0bfe1996e5bdd91adf",
+    "inputs.json": "e4dc94f1732097e6f4e5205a8875b38f0cdfc56a5e662d60e0e070fe234625fc",
+    "mode-exit-codes.txt": "d9bbf265e9706a8fbeabcb5360dbe71307ad2693b014f40834ad71c472a4bec5",
+    "no-descendant-cgroup.json": "827777edbff9d11dad87ef8620dae567c0ab7ceafce17716d066bb35b01844ef",
+    "nonzero.log": "e54abdd403602921ccc398f8c5b6ee696a88eaeacaf07abc80bb15d6d655928d",
+    "normal.log": "f04f3ee0e8ac05dbde99cfe72caf4c953cd8656799b5744457a452de03fa4ce9",
+    "optimized.log": "eca0a88b7d7200749a5dbb515b3a945b79fea08cb90a007c06b17cc8aaa0ae5b",
+    "parent-audit.json": "953959bba503048ab7bddca1cabe1890f5a769adfabef8410af57dd42af1b899",
+    "r1-counterevidence.json": "7db7fd1a28f94ae3363477880824fa4e1979b2d2c6520b064ac8fb0d6da97ccf",
+    "r2-obstruction.json": "563305693dfade5723bebf69ecf23e7ae6a9d8d34f84905000c979f465f4be84",
+    "reaped-child-cgroup.json": "7b232ac9068d6e7f257b84b5192148be278341526d4463bc57b7a5f261f20555",
+    "wall.log": "f945995ca426587a80cea4c93adf6f4fa056998def7772f0b356e1527dbe6694"
+  },
+  "independent_runner_certified": false,
+  "run_id": "48567133636",
+  "runner": "GitHub Actions 1000447993",
+  "status": "R37_R3_SANDBOX_HOLD",
+  "tested_head": "777fe88b29f11eac04e08c828280ca7278e41486"
+}
