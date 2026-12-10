@@ -1,0 +1,181 @@
+name: Qi v6.62 R1 genuine C60 expanded face-boundary elimination sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v662-r1-expanded-face-boundary-20261210
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed historical and independent parent archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          retrieve() {
+            local label="$1" run="$2" art="$3" size="$4" digest="$5"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/$label-jobs.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$RUNNER_TEMP/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$RUNNER_TEMP/$label.zip"
+            test "$(wc -c < "$RUNNER_TEMP/$label.zip")" = "$size"
+            echo "$digest  $RUNNER_TEMP/$label.zip" | sha256sum --check
+          }
+          retrieve v656n-parent 48296381301 16280388982 227138240 e2cf89dc5d17332d8605e7f92a1f9394c0980f797615e3adf032fa4596b2ead3
+          retrieve v655h-parent 48266655091 16266580215 146303158 5491eb8f4c757ede906a31489de4cc88c8a886e9b452a4742844095146c06de2
+          retrieve v657-r1 48304056571 16285560633 63849 6c2a510d77ee8dcabe617a290e13860d33b123099bccb1106b26e8b540f22290
+          retrieve v657-r2 48308261132 16287747164 393465 bdc1bb9b89730ead52227d32419b36c1cc8760531fff57213cce0226168e5e19
+          retrieve v657-r3 48384218916 16327006216 1219729 2e240bbba1804c6afd865038bc90b61f0846ac8d36a18a1b02466f81252b497a
+          retrieve v657-r4 48393782705 16330795796 2913702 a59a234185bc060317891e384573426d08d99a8cc7c08a74346faaca00b8e638
+          retrieve v657-parent 48396754132 16332936988 5812440 35720458a8be5d02cf3fb0a1af73c8402d3306212f51ebed72a51643dec10272
+          retrieve v658-r1 48426028737 16345601163 11566359 e727c99245282981bdfef0a6229cd6eafa536975114a512312f6b4a2247c08c7
+          retrieve v658-parent 48430555108 16346139811 23137642 825ebd26bf21efdb159a543c32abc68bb4f924c3f86d0ff696fcba16ff390458
+          retrieve v659-r1 48441704868 16351818019 45781707 c339f350f4baa6a4504679c0cf76e5d05cbfc93b0d569422ed0d8a14a887eff0
+          retrieve v659-r2 48450094293 16355074700 92029601 a220437a18211c2216ebb98ff053b78ac05f5086aea5ae1db914d75803445fc3
+          retrieve v659-parent 48463875857 16363685908 184070670 a24966203f38452e1c09a08d3f9d88d066bdd3d4ef209cb072b01661aa10d459
+          retrieve v660-r1 48469328053 16365776313 185898693 3a59401641119723ee72eebcca9dcbd934bad1fb5ca04c0a92bcc2c93112f42c
+          retrieve v660-parent 48472734922 16367236748 187734225 c0849dc1b0d8eda63850aaef7a7d6e92d2581ed2cb46f81e97ea6a6f76bf5373
+          retrieve v661-parent 48484995209 16372207961 191294944 b178919a5eeb9093f7e671588cc9cf2ebee7fa04daf27cee86d240d4a5b876ed
+          mkdir "$RUNNER_TEMP/qi-v658-fixed-helpers"
+          git show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$RUNNER_TEMP/qi-v658-fixed-helpers/qi_v657_r4_codeai_sandbox.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v658-fixed-helpers/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48401032256" > "$RUNNER_TEMP/v658-current-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16333492250" > "$RUNNER_TEMP/v658-current-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v658-current-cache-run.json").read_text())
+          a=json.loads((t/"v658-current-cache-artifact.json").read_text())
+          assert r["head_sha"]=="c3a2fd386d4ceb1d614c46396fcfc71c27dc3a42" and r["status"]=="completed" and r["conclusion"]=="success"
+          assert a["id"]==16333492250 and a["workflow_run"]["head_sha"]=="c3a2fd386d4ceb1d614c46396fcfc71c27dc3a42" and a["workflow_run"]["id"]==48401032256 and a["digest"]=="sha256:3a9954e6e93f71270471ac22a8a743dade783f1bc07d72422aeeae64e40c0ddf" and not a["expired"]
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48467833433" > "$RUNNER_TEMP/v660-current-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364916021" > "$RUNNER_TEMP/v660-current-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v660-current-cache-run.json").read_text())
+          a=json.loads((t/"v660-current-cache-artifact.json").read_text())
+          assert r["head_sha"]=="47e7d862ac54bbb949f5ddecab601f12d225f811" and r["status"]=="completed" and r["conclusion"]=="success"
+          assert a["id"]==16364916021 and a["workflow_run"]["head_sha"]=="47e7d862ac54bbb949f5ddecab601f12d225f811" and a["workflow_run"]["id"]==48467833433 and a["size_in_bytes"]==940783040 and a["digest"]=="sha256:238260bebd807aa4907f0b5a37915dd5b824dd7e6a5d98eedef695108fb64428" and not a["expired"]
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48478498214" > "$RUNNER_TEMP/v661-current-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16369439058" > "$RUNNER_TEMP/v661-current-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v661-current-cache-run.json").read_text())
+          a=json.loads((t/"v661-current-cache-artifact.json").read_text())
+          assert r["head_sha"]=="8f69f68e8b6169bb8fbcc3ab30032c33b1d37e40" and r["status"]=="completed" and r["conclusion"]=="success"
+          assert a["id"]==16369439058 and a["workflow_run"]["head_sha"]=="8f69f68e8b6169bb8fbcc3ab30032c33b1d37e40" and a["workflow_run"]["id"]==48478498214 and a["size_in_bytes"]==940783066 and a["digest"]=="sha256:5c30317bb9929a55d71079a1880b37e4671423e419bde11a62effbd5eabbd481" and not a["expired"]
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48489660849" > "$RUNNER_TEMP/v662-current-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16374561053" > "$RUNNER_TEMP/v662-current-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v662-current-cache-run.json").read_text())
+          a=json.loads((t/"v662-current-cache-artifact.json").read_text())
+          assert r["head_sha"]=="dc70e05a3fd7925afe9d71afc6f92c122ff9a037" and r["status"]=="completed" and r["conclusion"]=="success"
+          assert a["id"]==16374561053 and a["workflow_run"]["head_sha"]=="dc70e05a3fd7925afe9d71afc6f92c122ff9a037" and a["workflow_run"]["id"]==48489660849 and a["size_in_bytes"]==940783006 and a["digest"]=="sha256:c83581c7e6bb6e40d1cb7df196ba2b9b2dcbcebede326e4079ba6b0cf1561f19" and not a["expired"]
+          PY
+          python3 -m py_compile scripts/qi_v662_r1_sandbox.py "$RUNNER_TEMP/qi-v658-fixed-helpers/qi_v657_r4_codeai_sandbox.py"
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          test "$(git rev-parse HEAD^{tree})" = 261dfea205aefca7882f4c885fe0593825fd9813
+          test "$(git rev-parse HEAD^1)" = a33d167471f62553142946bbf980cbc4d7033658
+          test "$(git rev-parse HEAD^2)" = ceebfd5a9436df083b95f78af7d4061d418ec913
+          test "$(git hash-object formal/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.lean)" = 4320455bc8b7b8ed028ac5bb54dc7c680b1e6f8a
+          test "$(git hash-object formal/KUOS/Architecture/QiC60SharedEdgeRawRecoveryBoundaryV6_55H.lean)" = e13b84daa9f2d6677baa5a277020d4970f181fcc
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-edea829d41f3f0c5de42b4c206bf4b7ca2504820
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact certified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48302129228" > "$RUNNER_TEMP/v657-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16283956697" > "$RUNNER_TEMP/v657-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((t/"v657-cache-run.json").read_text())
+          a=json.loads((t/"v657-cache-artifact.json").read_text())
+          assert r["head_sha"]=="edea829d41f3f0c5de42b4c206bf4b7ca2504820" and r["conclusion"]=="success" and r["status"]=="completed"
+          assert a["workflow_run"]["id"]==48302129228 and a["workflow_run"]["head_sha"]=="edea829d41f3f0c5de42b4c206bf4b7ca2504820" and a["size_in_bytes"]==940783270 and a["digest"]=="sha256:163466666613974d17519a6fcbbaeba66ca99fc95f489ff1bdb99a89ec74c666" and not a["expired"]
+          PY
+          GITHUB_SHA=edea829d41f3f0c5de42b4c206bf4b7ca2504820 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base edea829d41f3f0c5de42b4c206bf4b7ca2504820 2>&1 | tee "$RUNNER_TEMP/qi-v657-cache.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$RUNNER_TEMP/qi-v657-cache.log" | grep -F '16283956697'
+      - name: Fail closed on missing exact cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          if ! command -v rg >/dev/null 2>&1; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq ripgrep
+          fi
+      - name: Replay parent evidence, restore exact inputs, full actual MCP then Lean and Lake
+        run: python3 scripts/qi_v662_r1_sandbox.py --root canonical --out "$RUNNER_TEMP/qi-v662"
+      - name: Preserve success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v662-r1-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v662
+            ${{ runner.temp }}/v661-parent.zip
+            ${{ runner.temp }}/v662-*.json
+            ${{ runner.temp }}/v660-*.json
+            ${{ runner.temp }}/v661-*.json
+            ${{ runner.temp }}/v659-*.json
+            ${{ runner.temp }}/v658-*.json
+            ${{ runner.temp }}/v657-*.json
+            ${{ runner.temp }}/v656n-parent*.json
+            ${{ runner.temp }}/v655h-parent*.json
+            ${{ runner.temp }}/v660-current-cache-*.json
+            ${{ runner.temp }}/qi-v657-cache.log
+          if-no-files-found: warn
+          retention-days: 14
