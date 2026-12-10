@@ -157,3 +157,5 @@
 - [読解 06.09 観染染者品第六 第九偈・合の成立に要る異相](readings/06-09.md)・[Lean](lean/Ch06V09NecessaryCondition.lean)・[検査記録](verification/06-09-lean-web-01.md)。
 
 - [読解 06.10 観染染者品第六 第十偈・合と不合による成立の否定](readings/06-10.md)・[Lean](lean/Ch06V10ModesAndConditions.lean)・[検査記録](verification/06-10-lean-web-01.md)。観染染者品の一巡目を完了。
+
+- [読解 07.01 観三相品第七 第一偈・生起の記述と生成](readings/07-01.md)・[Lean](lean/Ch07V01MarksAndTrace.lean)・[検査記録](verification/07-01-lean-web-01.md)。
