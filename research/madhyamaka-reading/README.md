@@ -129,3 +129,5 @@
 - [読解 05.03 観六種品第五 第三偈・同じ相と別の相](readings/05-03.md)・[Lean](lean/Ch05V03IndexedApplication.lean)・[検査記録](verification/05-03-lean-web-01.md)。
 
 - [読解 05.04 観六種品第五 第四偈・相互依存と否定の伝播](readings/05-04.md)・[Lean](lean/Ch05V04MutualRoles.lean)・[検査記録](verification/05-04-lean-web-01.md)。
+
+- [読解 05.05 観六種品第五 第五偈・網羅性と役割交換](readings/05-05.md)・[Lean](lean/Ch05V05ScopeCoverage.lean)・[検査記録](verification/05-05-lean-web-01.md)。
