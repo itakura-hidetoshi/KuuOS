@@ -1,0 +1,1 @@
+{"corrected_source_pin": true, "failure": "R3 blob compared against R4 path", "original_r4_candidate_preserved": true, "prior_failed_before_runtime": true, "prior_head": "5c9ccfd05f25e45dd374270dcfd92240dc5d7687", "prior_receipt_sha256": "eded818a1bcf5bad7b45696981bdbaefabc3ff1643e0ce642f71079935d44037", "prior_run": "48567775773"}
