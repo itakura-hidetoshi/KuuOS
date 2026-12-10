@@ -143,3 +143,5 @@
 - [読解 06.02 観染染者品第六 第二偈・支持の欠如と無因](readings/06-02.md)・[Lean](lean/Ch06V02SupportAndTrigger.lean)・[検査記録](verification/06-02-lean-web-01.md)。
 
 - [読解 06.03 観染染者品第六 第三偈・同時生と相待](readings/06-03.md)・[Lean](lean/Ch06V03SimultaneousSupport.lean)・[検査記録](verification/06-03-lean-web-01.md)。
+
+- [読解 06.04 観染染者品第六 第四偈・一異と合の必要性](readings/06-04.md)・[Lean](lean/Ch06V04IdentityDifferenceAndLink.lean)・[検査記録](verification/06-04-lean-web-01.md)。
