@@ -1,0 +1,115 @@
+name: KuuOS Minimal Core v0.2 native handoff validation
+on:
+  push:
+    branches: ['integration/minimal-core-native-handoff-v0-2-20261206', 'main']
+    paths:
+      - 'runtime/kuuos_minimal_core_v0_2.py'
+      - 'tests/test_kuuos_minimal_core_v0_2.py'
+      - 'docs/KUUOS_MINIMAL_CORE_v0_2.md'
+      - 'ci/check_registry.d/minimal_core_v0_2.json'
+      - '.github/workflows/kuuos-minimal-core-v0-2-validation.yml'
+      - 'runtime/kuuos_minimal_core_v0_1.py'
+      - 'runtime/kuuos_lean_python_checked_transition_v0_10.py'
+      - 'runtime/kuuos_lean_python_mediator_transition_v0_12.py'
+      - 'runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_lean_python_os_path_composition_v0_6.py'
+      - 'runtime/kuuos_decision_os_plural_kernel_v0_2.py'
+      - 'runtime/kuuos_decision_os_plural_store_v0_2.py'
+      - 'runtime/kuuos_decision_os_plural_types_v0_2.py'
+      - 'runtime/kuuos_decision_os_wa_state_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_store_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_types_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_kernel_v0_3.py'
+      - 'runtime/kuuos_plan_os_state_v0_1.py'
+      - 'runtime/kuuos_plan_os_store_v0_1.py'
+      - 'runtime/kuuos_qi_world_native_full_cycle_v1_3.py'
+      - 'tests/test_kuuos_minimal_core_v0_1.py'
+      - 'tests/lean_python_extensions/test_mediator_transition_v0_12.py'
+      - 'tests/test_kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_*_os_store_v0_1.py'
+      - 'runtime/kuuos_*_os_kernel_v0_1.py'
+  pull_request:
+    paths:
+      - 'runtime/kuuos_minimal_core_v0_2.py'
+      - 'tests/test_kuuos_minimal_core_v0_2.py'
+      - 'docs/KUUOS_MINIMAL_CORE_v0_2.md'
+      - 'ci/check_registry.d/minimal_core_v0_2.json'
+      - '.github/workflows/kuuos-minimal-core-v0-2-validation.yml'
+      - 'runtime/kuuos_minimal_core_v0_1.py'
+      - 'runtime/kuuos_lean_python_checked_transition_v0_10.py'
+      - 'runtime/kuuos_lean_python_mediator_transition_v0_12.py'
+      - 'runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_lean_python_os_path_composition_v0_6.py'
+      - 'runtime/kuuos_decision_os_plural_kernel_v0_2.py'
+      - 'runtime/kuuos_decision_os_plural_store_v0_2.py'
+      - 'runtime/kuuos_decision_os_plural_types_v0_2.py'
+      - 'runtime/kuuos_decision_os_wa_state_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_store_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_types_v0_3.py'
+      - 'runtime/kuuos_decision_os_wa_kernel_v0_3.py'
+      - 'runtime/kuuos_plan_os_state_v0_1.py'
+      - 'runtime/kuuos_plan_os_store_v0_1.py'
+      - 'runtime/kuuos_qi_world_native_full_cycle_v1_3.py'
+      - 'tests/test_kuuos_minimal_core_v0_1.py'
+      - 'tests/lean_python_extensions/test_mediator_transition_v0_12.py'
+      - 'tests/test_kuuos_lean_python_decision_plan_handoff_v0_3.py'
+      - 'runtime/kuuos_*_os_store_v0_1.py'
+      - 'runtime/kuuos_*_os_kernel_v0_1.py'
+permissions:
+  contents: read
+jobs:
+  native-handoff-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fixed original source and candidate scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/minimal-core-v02
+          printf 'head=%s\ntree=%s\nrun=%s\nattempt=%s\nrunner=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_NAME" | tee artifacts/minimal-core-v02/identity.txt
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == 'integration/minimal-core-native-handoff-v0-2-20261206' ]]; then
+            test "$(git rev-parse HEAD^)" = 'e29b3e3d614c5fdbaebd4a9f74a78253fc1f4d88'
+            test "$(git rev-parse HEAD^^{tree})" = '9a40c116bbec177fd82521695676d4cf478bd824'
+            python3 - <<'PY'
+          import subprocess
+          def need(v,reason):
+              if not v: raise RuntimeError(reason)
+          pins={"runtime/kuuos_minimal_core_v0_1.py":"0fa39454998d055c64fcc9c661933f90fa850f48","runtime/kuuos_lean_python_checked_transition_v0_10.py":"5559bd9ca0e22ebc7809522e886188d9f61bc51b","runtime/kuuos_lean_python_mediator_transition_v0_12.py":"e096451961294dc5b42b3fe4b96dfcc4104ece7b","runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py":"139afc7671c6c2b15a1f8bb7fc76569a616af7e9","runtime/kuuos_lean_python_os_path_composition_v0_6.py":"068158c2e4f90f5040f83504218e60752a5472ed","runtime/kuuos_decision_os_plural_kernel_v0_2.py":"fd7a336640c5f25e6596be5ec29ec36ff7fce03d","runtime/kuuos_decision_os_plural_store_v0_2.py":"45fb12e558c5ee6c442e4806022f2677c8ce777e","runtime/kuuos_decision_os_plural_types_v0_2.py":"2fa6dced94e4cf296ff8243c6101e343807385da","runtime/kuuos_decision_os_wa_state_v0_3.py":"b0e6ea237d14f3b41e7cd2caf9cc1813d0918734","runtime/kuuos_decision_os_wa_store_v0_3.py":"7cd55ee49358df4e1b4e048195b258fd7bdd612b","runtime/kuuos_decision_os_wa_types_v0_3.py":"9c1a67003adf61b340c3ff5a8266706fd3ea19d7","runtime/kuuos_decision_os_wa_kernel_v0_3.py":"0ebc222ac5c73da86fea8c4e09f03782f84314b3","runtime/kuuos_plan_os_state_v0_1.py":"20ebe52c2d8696281968fb4870f1904c976dac37","runtime/kuuos_plan_os_store_v0_1.py":"106a4adae2750bc543786c1ff36cd746a4d838d4","runtime/kuuos_qi_world_native_full_cycle_v1_3.py":"9830b98746fbe8cf550562a0719374471ed6e0e5","tests/test_kuuos_minimal_core_v0_1.py":"631ef1738d353e8b397f25c48664ac8961c20180","tests/lean_python_extensions/test_mediator_transition_v0_12.py":"c4811fce15cd7a4241fabe076d6c293270b470b6","tests/test_kuuos_lean_python_decision_plan_handoff_v0_3.py":"8e37e2043dc9bd0d6602a9f228b42d36e35e01bc"}
+          for path,h in pins.items():
+              need(subprocess.check_output(['git','hash-object',path],text=True).strip()==h,'pin '+path)
+          rows=subprocess.check_output(['git','diff','--no-renames','--name-status','HEAD^','HEAD'],text=True).splitlines()
+          expected=["runtime/kuuos_minimal_core_v0_2.py","tests/test_kuuos_minimal_core_v0_2.py","docs/KUUOS_MINIMAL_CORE_v0_2.md","ci/check_registry.d/minimal_core_v0_2.json",".github/workflows/kuuos-minimal-core-v0-2-validation.yml"]
+          need(set(rows)=={'A\t'+p for p in expected} and len(rows)==len(expected),'additive scope')
+          print(str(len(pins))+' existing source pins PASS; five additive files')
+          PY
+          fi
+          sha256sum runtime/kuuos_minimal_core_v0_1.py runtime/kuuos_minimal_core_v0_2.py tests/test_kuuos_minimal_core_v0_2.py | tee artifacts/minimal-core-v02/source-sha256.txt
+      - name: Eight native stores and real typed handoff differential
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_kuuos_minimal_core_v0_2 tests.test_kuuos_minimal_core_v0_1 tests.lean_python_extensions.test_mediator_transition_v0_12 tests.test_kuuos_lean_python_decision_plan_handoff_v0_3 2>&1 | tee artifacts/minimal-core-v02/normal.log
+          sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python3 -OB -m unittest -v tests.test_kuuos_minimal_core_v0_2 2>&1 | tee artifacts/minimal-core-v02/optimized.log
+          for mode in normal optimized; do grep '^minimal_core_v02_' artifacts/minimal-core-v02/$mode.log > artifacts/minimal-core-v02/$mode-counts.txt; done
+          cmp artifacts/minimal-core-v02/normal-counts.txt artifacts/minimal-core-v02/optimized-counts.txt
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('artifacts/minimal-core-v02/normal-counts.txt')
+          rows=dict(line.split('=',1) for line in p.read_text().splitlines())
+          if json.loads(rows['minimal_core_v02_native_counts'])!={'DecisionOS':9,'DecisionOSPlural':8,'DecisionOSWa':6,'PlanOS':7,'ActOS':6,'ObserveOS':6,'VerifyOS':5,'LearnOS':5}: raise RuntimeError('native inventory')
+          if json.loads(rows['minimal_core_v02_handoffs'])!=[['DecisionOS','DecisionOSPlural'],['DecisionOSPlural','DecisionOSWa'],['DecisionOSWa','PlanOS']]: raise RuntimeError('handoff inventory')
+          print('52 original commits and three actual native initializations PASS')
+          PY
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-core-native-handoff-v02-diagnostics
+          path: artifacts/minimal-core-v02/
+          if-no-files-found: error
