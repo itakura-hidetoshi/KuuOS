@@ -1,0 +1,217 @@
+name: Minimal Core R21 R33 independent Native migration Store
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-migration-store-r33-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r33-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Bind exact R33 Sandbox endpoint and all saved bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=29fce42c3556516590c30a4229be617eafb7c6ed
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^{tree}")" = 'fd2e45c695d1a0747a249bfb9c6287c33aa22841'
+          test "$(git rev-parse "$P^")" = '90a070171015a2b93d80ae4877a354694480cdc5'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 2
+          test "$GITHUB_RUN_ID" != '48523564527'
+          test "$(git hash-object runtime/kuuos_autonomous_mission_cycle_store_v0_22.py)" = 'bd906bc0e1e28de7565dfde05c9350b884272f4e'
+          test "$(git hash-object research/minimal_core/integration/probe_native_migration_store_v9_r21_r33.py)" = '6abfd4524108524cf9e0aa81a5dffb1be65281f2'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-migration-store-r33.yml)" = '332d78f2201f7ae7e3e041010cbc2a274ab4dcac'
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-native-migration-store-r33/receipt.json
+          test "$(git hash-object "$R")" = 'fb4b510663a58b317ae6a78f57c45554351aba29'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = 'abefd26550d959535f2a33cd4ce66549db216b8ffb3fd19ddd3abdae3118d677'
+          python3 -I -B - "$R" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads(p.read_bytes())
+          f={x.relative_to(p.parent).as_posix():hashlib.sha256(x.read_bytes()).hexdigest()
+             for x in p.parent.rglob('*') if x.is_file() and x!=p}
+          if len(f)!=112 or f!=r['files'] or r['status']!='SCOPED_REASSEMBLY_V9_R21_R33_NATIVE_MIGRATION_STORE_SANDBOX_PASS':
+              raise ValueError('r33i_fixed_inventory')
+          print('R33 Sandbox exact bytes: 112/112')
+          PY
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py
+      - name: Restore historical runtime without replacing any historical source
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=e09da605021b907e0eaccc9e889e629a86a5bdc2
+          V=3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8
+          test "$(git rev-parse "$V^{tree}")" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          T="$RUNNER_TEMP/r21-runtime"; mkdir "$T"
+          git archive "$V" runtime | tar -x -C "$T"
+          for n in kuuos_minimal_core_reassembly_v9.py kuuos_minimal_core_reassembly_v9_r13.py kuuos_minimal_core_reassembly_v9_r16.py kuuos_minimal_core_reassembly_v9_r17.py kuuos_minimal_core_reassembly_v9_r20.py kuuos_minimal_core_reassembly_v9_r21.py kuuos_minimal_core_reassembly_v9_r21_r2.py kuuos_minimal_core_reassembly_v9_r21_r3.py kuuos_minimal_core_reassembly_v9_r21_r4.py kuuos_minimal_core_reassembly_v9_r21_r5.py kuuos_minimal_core_reassembly_v9_r21_r6.py kuuos_minimal_core_reassembly_v9_r21_r7.py kuuos_minimal_core_reassembly_v9_r21_r8.py kuuos_minimal_core_reassembly_v9_r21_r9.py kuuos_minimal_core_reassembly_v9_r21_r10.py kuuos_minimal_core_reassembly_v9_r21_r11.py kuuos_minimal_core_reassembly_v9_r21_r12.py kuuos_minimal_core_reassembly_v9_r21_r13.py kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py kuuos_minimal_core_reassembly_v9_r21_r14.py kuuos_minimal_core_reassembly_v9_r21_r15.py kuuos_minimal_core_reassembly_v9_r21_r16.py; do
+            test ! -e "$T/runtime/$n"
+            test "$(git hash-object "runtime/$n")" = "$(git rev-parse "$P:runtime/$n")"
+            cp "runtime/$n" "$T/runtime/"
+          done
+          N=kuuos_minimal_core_reassembly_v9_r21_r17.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r18.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r19_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r20.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r21.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r23_r2.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r24.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py")" = '3fb7f458be375fda91550d75a75de59c560ef9b7'
+          test "$(git hash-object "$T/runtime/kuuos_observation_belief_state_kernel_v0_21.py")" = 'bd28f7f98ef0bafc767603b96ce2a893a09268bc'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_store_v0_3.py")" = '471977d4308688a9068b713450bd5abe0c2a8811'
+          test "$(git hash-object "$T/runtime/kuuos_plan_os_next_cycle_types_v0_3.py")" = 'dd2baa516d2465136aa646a7d87e46c5a66a5d2a'
+          test "$(git hash-object "$T/runtime/kuuos_belief_os_types_v0_1.py")" = '32eac0fa0b1cb52a999f0a17e67015905a541ba7'
+          N=kuuos_minimal_core_reassembly_v9_r21_r25.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_store_v0_21.py")" = '57409a4e21ca82bfe9323fec82c161ad7ebc92c0'
+          test "$(git hash-object "$T/runtime/kuuos_autonomous_mission_cycle_types_v0_21.py")" = '7fd09e5bcee73965397477f94fadba469ee63c25'
+          N=kuuos_minimal_core_reassembly_v9_r21_r26.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r27.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r28.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r29.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_minimal_core_reassembly_v9_r21_r30.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_kernel_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_migration_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+          N=kuuos_autonomous_mission_cycle_store_v0_22.py
+          test ! -e "$T/runtime/$N"
+          cp "runtime/$N" "$T/runtime/"
+      - name: Independent Native archive reconstruction and thirty real interrupted repairs (parallel modes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r21-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py"
+          cd "$T"
+          run_one() {
+            local mode="$1" opt=""
+            if [ "$mode" = optimized ]; then opt=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r33-independent-$mode" > "$RUNNER_TEMP/r21-r33-independent-$mode.log" 2>&1
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r33-independent-$mode.seconds"
+          }
+          run_one normal & A=$!
+          run_one optimized & B=$!
+          set +e
+          wait "$A"; SA=$?
+          wait "$B"; SB=$?
+          set -e
+          cat "$RUNNER_TEMP/r21-r33-independent-normal.log" "$RUNNER_TEMP/r21-r33-independent-optimized.log"
+          test "$SA" = 0; test "$SB" = 0
+          diff -r "$RUNNER_TEMP/r21-r33-independent-normal" "$RUNNER_TEMP/r21-r33-independent-optimized"
+          cmp "$RUNNER_TEMP/r21-r33-independent-normal.log" "$RUNNER_TEMP/r21-r33-independent-optimized.log"
+      - name: Persist independent Native archive and cold recovery evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-native-migration-store-r33-independent'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r33-independent-$mode" "$RUNNER_TEMP/r21-r33-independent-$mode.log" "$RUNNER_TEMP/r21-r33-independent-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r21-r33-independent-normal/independent-result.json').read_bytes())
+          counts=dict(sandbox_files_rehashed=112,R32_independent_members_rehashed=50,R31_independent_members_rehashed=44,
+              R29_independent_members_rehashed=18,actual_worker_boots=1,independent_candidate_stores=3,
+              legacy_events_preserved=39,extension_events_reconstructed=15,resource_mode_records_bound=6,
+              real_interrupted_repairs=30,cold_incomplete_refusals=30,cold_repairs=30,cold_reopens=30,
+              idempotent_repairs=30,stable_lock_exclusions=3,fresh_source_observations=3,additional_refusals=68,
+              source_cycle_qualification=4,candidate_native_cycle_index=3,candidate_research_cycle_index=6)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R33_NATIVE_MIGRATION_STORE_INDEPENDENT_PASS' or any(r[k]!=v for k,v in counts.items()):
+              raise ValueError('r33i_counts')
+          if r['selected_mode']!='sequential' or any(r[k]!='HOLD' for k in
+              ('native_promotion','production_resource_policy','current_native_execution_eligibility')) or not all(r[k] is True for k in
+              ('exact_sandbox_stores','exact_sandbox_qualification','exact_legacy_bytes','exact_extension_replay',
+               'exact_parent_replay','resource_evidence_bound','resource_evidence_historical_only',
+               'exact_prefix_inode_preserved','final_live_fault_refused','cooperating_local_writers_only','cold_recovery_historical_only')):
+              raise ValueError('r33i_scope')
+          if any(r[k] is not False for k in ('legacy_mixed_writer_safety_proven','power_loss_safety_proven',
+              'current_compute_admission_metered','all_modes_certified','recursive_parent_worker_replay',
+              'canonical_mission_kernel_repaired','full_integration','formal_descent','active_now','authority',
+              'execution_permission','host_invoked','native_mission_event','production_activation')):
+              raise ValueError('r33i_nonpromotion')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+              sandbox_run_id='48523564527',sandbox_saved_head='29fce42c3556516590c30a4229be617eafb7c6ed',
+              sandbox_receipt_sha256='abefd26550d959535f2a33cd4ce66549db216b8ffb3fd19ddd3abdae3118d677',
+              R32_independent_saved_head='d19056f78e458bb83f6c355b17942fbc4699e598',
+              R32_independent_receipt_sha256='9ac32d749e71f2a818a7a0334145da7a7afca1026e963832cbaafa2ff7bea50c',
+              normal_optimized_exact=True,independent_runner_certified=True,files=files)
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R33 independent Native archive and cold recovery evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed independent migration Store observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-native-migration-store-r33-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          for mode in normal optimized; do
+            for n in "r21-r33-independent-$mode" "r21-r33-independent-$mode.log" "r21-r33-independent-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R33 independent migration Store failure evidence'
+          git push origin "HEAD:refs/heads/$B"
