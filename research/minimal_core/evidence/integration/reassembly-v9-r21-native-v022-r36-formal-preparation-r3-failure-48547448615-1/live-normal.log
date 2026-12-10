@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")
+                                                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 316, in <module>
+    else:run(Path(args[0]).resolve(),Path(args[1]).resolve())
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 88, in run
+    dom=domain_for(AuthenticatedArchive(*inputs[:3]).archive)
+                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/r34/terminal_read.py", line 53, in __init__
+    _,historical,_=r22.inputs(repo,Path(r21_artifact))
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/r22/run_common.py", line 42, in inputs
+    old18=fixed(repo/BASE/'r18_r2/lifecycle_r2.py','831493cdcf1340bbadab4d596f66437d70a848d7')
+  File "/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/r22/run_common.py", line 20, in fixed
+    raw=path.read_bytes();require(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==expected,'fixed_blob:'+str(path))
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/r36-formal-candidate/research/minimal_core/r18_r2/lifecycle_r2.py'
