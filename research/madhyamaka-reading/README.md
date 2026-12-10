@@ -141,3 +141,5 @@
 - [読解 06.01 観染染者品第六 第一偈・人物の先在と染者の成立](readings/06-01.md)・[Lean](lean/Ch06V01BearerAndEpisode.lean)・[検査記録](verification/06-01-lean-web-01.md)。
 
 - [読解 06.02 観染染者品第六 第二偈・支持の欠如と無因](readings/06-02.md)・[Lean](lean/Ch06V02SupportAndTrigger.lean)・[検査記録](verification/06-02-lean-web-01.md)。
+
+- [読解 06.03 観染染者品第六 第三偈・同時生と相待](readings/06-03.md)・[Lean](lean/Ch06V03SimultaneousSupport.lean)・[検査記録](verification/06-03-lean-web-01.md)。
