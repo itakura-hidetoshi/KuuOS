@@ -145,3 +145,5 @@
 - [読解 06.03 観染染者品第六 第三偈・同時生と相待](readings/06-03.md)・[Lean](lean/Ch06V03SimultaneousSupport.lean)・[検査記録](verification/06-03-lean-web-01.md)。
 
 - [読解 06.04 観染染者品第六 第四偈・一異と合の必要性](readings/06-04.md)・[Lean](lean/Ch06V04IdentityDifferenceAndLink.lean)・[検査記録](verification/06-04-lean-web-01.md)。
+
+- [読解 06.05 観染染者品第六 第五偈・離伴と合の条件](readings/06-05.md)・[Lean](lean/Ch06V05DifferenceAndConditions.lean)・[検査記録](verification/06-05-lean-web-01.md)。
