@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py", line 259, in <module>
+    elif args[0]=='--smoke':smoke(*(Path(x).resolve() for x in args[1:]))
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py", line 231, in smoke
+    need('/research/minimal_core/' not in p.as_posix() and '/runtime/kuuos_' not in p.as_posix(),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'smoke_external_source:'+name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py", line 40, in need
+    if not ok:raise RuntimeError(why)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: smoke_external_source:__main__
