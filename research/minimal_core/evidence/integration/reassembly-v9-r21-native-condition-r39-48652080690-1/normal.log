@@ -1,0 +1,45 @@
+SCOPED_REASSEMBLY_V9_R21_R28_LIVE_ARCHIVAL_CONNECTION_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_SANDBOX_PASS
+SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_INDEPENDENT_PASS
+R37 R3 cache metrics {"runtime.kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.fixed": {"bypasses": 0, "calls": 56, "changed_input_refused": true, "entries": 6, "exact_original_recheck": true, "failed_result_not_cached": true, "hit_decode_cpu_ns": 2428912, "hits": 49, "misses": 7, "original_cpu_ns": 66782522, "return_alias_refused": true}, "runtime.kuuos_autonomous_mission_cycle_store_v0_22.validate": {"bypasses": 0, "calls": 30, "changed_input_refused": true, "entries": 3, "exact_original_recheck": true, "failed_result_not_cached": true, "hit_decode_cpu_ns": 7856089, "hits": 26, "misses": 4, "original_cpu_ns": 58794796, "return_alias_refused": true}, "runtime.kuuos_minimal_core_reassembly_v9_r21_r24._validate": {"bypasses": 0, "calls": 45, "changed_input_refused": true, "entries": 12, "exact_original_recheck": true, "failed_result_not_cached": true, "hit_decode_cpu_ns": 11626154, "hits": 32, "misses": 13, "original_cpu_ns": 95265553, "return_alias_refused": true}, "runtime.kuuos_minimal_core_reassembly_v9_r21_r30.validate": {"bypasses": 0, "calls": 23, "changed_input_refused": true, "entries": 3, "exact_original_recheck": true, "failed_result_not_cached": true, "hit_decode_cpu_ns": 8603596, "hits": 19, "misses": 4, "original_cpu_ns": 60728221, "return_alias_refused": true}}
+R38 normal three fresh Native expired-window observations; distinct positive fixture expired at use
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 59, in refuse
+    try:j.join(o,m,cx,px)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_join.py", line 80, in join
+    need(clock.get("fixture_only") is False and clock.get("contract_sha256")==CONTRACT and
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_join.py", line 19, in need
+    if not ok:raise JoinHold(why)
+              ^^^^^^^^^^^^^^^^^^^
+r39_join.JoinHold: r39_clock_native_binding
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 169, in <module>
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),sys.argv[5])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 108, in worker
+    rows,faults=records(repo,out,mode,pairs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 65, in records
+    refuse("historical_R38_clock_same_scope",old[p],x,"r39_common_process_domain")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 60, in refuse
+    except j.JoinHold as e:need(str(e)==why,"r39_fault_reason:"+label+":"+str(e))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r39_fault_reason:historical_R38_clock_same_scope:r39_clock_native_binding
+R39 normal HOLD WORKER_NONZERO {'usage_usec': 163527459, 'user_usec': 161781699, 'system_usec': 1745759}
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 170, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 128, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r39_worker_hold")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r39_native_condition_sandbox.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r39_worker_hold
