@@ -1,0 +1,1 @@
+A	formal/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.lean

@@ -1,0 +1,1 @@
+2 exact read-only historical images retained outside candidate commit

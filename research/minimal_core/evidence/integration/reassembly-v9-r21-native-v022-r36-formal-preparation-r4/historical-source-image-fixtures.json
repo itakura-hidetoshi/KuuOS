@@ -1,0 +1,18 @@
+{
+  "research/minimal_core/r18/recovery.py": {
+    "bytes": 12051,
+    "committed": false,
+    "git_blob": "4cce98401537c66d48d67e5cdcb2bd527a9f1dc3",
+    "role": "historical_source_image_read_as_data",
+    "sha256": "a41df7e5fe0405721bdcf808a45f80fb1975b387df2d29c244f907d6444c365a",
+    "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+  },
+  "research/minimal_core/r18_r2/lifecycle_r2.py": {
+    "bytes": 11968,
+    "committed": false,
+    "git_blob": "831493cdcf1340bbadab4d596f66437d70a848d7",
+    "role": "historical_source_image_read_as_data",
+    "sha256": "5823200de995b39d1ab5fbe0ff19ab97b01acc64438c79757a30d27e1e8fb29f",
+    "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+  }
+}
