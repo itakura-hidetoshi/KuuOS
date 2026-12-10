@@ -137,3 +137,5 @@
 - [読解 05.07 観六種品第五 第七偈・共通規則と必要条件](readings/05-07.md)・[Lean](lean/Ch05V07TransferAndNecessity.lean)・[検査記録](verification/05-07-lean-web-01.md)。
 
 - [読解 05.08 観六種品第五 第八偈・見ることと見を取ること](readings/05-08.md)・[Lean](lean/Ch05V08ObservationWithoutFixation.lean)・[検査記録](verification/05-08-lean-web-01.md)。観六種品の一巡目を完了。
+
+- [読解 06.01 観染染者品第六 第一偈・人物の先在と染者の成立](readings/06-01.md)・[Lean](lean/Ch06V01BearerAndEpisode.lean)・[検査記録](verification/06-01-lean-web-01.md)。
