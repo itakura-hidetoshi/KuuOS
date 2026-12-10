@@ -1,0 +1,160 @@
+name: Minimal Core R21 R36 independent scoped Native integration
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-integration-r36-independent.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-v9-r21-r36-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Bind exact R36 Sandbox and canonical main
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=53ae213b12f90495f1fa4c900473e50613fedad1
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^{tree}")" = 'dc2ced81f8d217c59288da3d3869df9b36d01d4f'
+          test "$(git rev-parse "$P^")" = 'ee9c035a4ad695bf8b023063d638e080d1685234'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 2
+          test "$GITHUB_RUN_ID" != '48540124434'
+          test "$(git hash-object runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py)" = '954bc972495037bc6f3918747954933c979465da'
+          test "$(git hash-object research/minimal_core/integration/probe_native_integration_v9_r21_r36.py)" = 'd11cfcd02ca36e1f3d3ec6f350e0c0e71b1e8353'
+          test "$(git hash-object .github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-integration-r36.yml)" = '9ef3b6f35aad816f5edaddb84d4d1275ca451fcd'
+          test "$(git rev-parse '122bd7399e3993fac2f002666929a901edfa50fc^{tree}')" = 'af5ae020c2d29dbdedcefa5aea12f8f130444849'
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36/receipt.json
+          test "$(git hash-object "$R")" = 'cd71f9f3117bb8adfecae8fe97f313e2271b9f48'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = 'aace746803feb39ecc8d255e1bf37a4811a68a1caa27ac1ea2363c60c62c661f'
+          python3 -I -B - "$R" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads(p.read_bytes())
+          f={x.relative_to(p.parent).as_posix():hashlib.sha256(x.read_bytes()).hexdigest()
+             for x in p.parent.rglob('*') if x.is_file() and x!=p}
+          if len(f)!=209 or f!=r['files'] or r['status']!='SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_SANDBOX_PASS':
+              raise ValueError('r36i_fixed_inventory')
+          print('R36 Sandbox exact bytes: 209/209')
+          PY
+          python3 -I -B -c 'from pathlib import Path;import sys;[compile(Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py
+      - name: Independently assemble canonical runtime from fixed Git blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r36-independent-runtime"; mkdir "$T"
+          git archive 122bd7399e3993fac2f002666929a901edfa50fc runtime | tar -x -C "$T"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py"
+          python3 -I -B "$P" --prepare-overlay "$GITHUB_WORKSPACE" "$T" "$RUNNER_TEMP/r36-independent-overlay.json"
+      - name: Independent live qualification reconstruction and clock boundary tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r36-independent-runtime"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py"
+          cd "$T"
+          run_one() {
+            local mode="$1" opt=""
+            if [ "$mode" = optimized ]; then opt=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$T" "$P" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r21-r36-independent-$mode" > "$RUNNER_TEMP/r21-r36-independent-$mode.log" 2>&1
+            printf '%s\n' "$SECONDS" > "$RUNNER_TEMP/r21-r36-independent-$mode.seconds"
+          }
+          run_one normal & A=$!
+          run_one optimized & B=$!
+          set +e
+          wait "$A"; SA=$?
+          wait "$B"; SB=$?
+          set -e
+          cat "$RUNNER_TEMP/r21-r36-independent-normal.log" "$RUNNER_TEMP/r21-r36-independent-optimized.log"
+          test "$SA" = 0; test "$SB" = 0
+          diff -r --exclude=resource-measurements.json "$RUNNER_TEMP/r21-r36-independent-normal" "$RUNNER_TEMP/r21-r36-independent-optimized"
+          cmp "$RUNNER_TEMP/r21-r36-independent-normal.log" "$RUNNER_TEMP/r21-r36-independent-optimized.log"
+          python3 -I -B "$P" --verify-overlay "$GITHUB_WORKSPACE" "$T" "$RUNNER_TEMP/r36-independent-overlay.json"
+      - name: Persist independent integration and explicit nonpromotion evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36-independent'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir "$D"
+          cp "$RUNNER_TEMP/r36-independent-overlay.json" "$D/"
+          for mode in normal optimized; do
+            cp -r "$RUNNER_TEMP/r21-r36-independent-$mode" "$RUNNER_TEMP/r21-r36-independent-$mode.log" "$RUNNER_TEMP/r21-r36-independent-$mode.seconds" "$D/"
+          done
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r21-r36-independent-normal/independent-result.json').read_bytes())
+          counts=dict(R36_sandbox_files_rehashed=209,R35_independent_files_rehashed=176,R33_independent_files_rehashed=112,
+              actual_worker_boots=1,independent_integrated_observations=3,independent_endpoint_pairs=3,
+              independent_endpoints=6,fixed_sandbox_measurements_audited=6,fresh_measurements_audited=3,
+              actual_expired_clock_observations=3,original_refusals_replayed=25,original_late_fault_refusals=1,
+              additional_refusals=6,clock_boundary_checks=6,clock_regression_refusals=1,new_native_events=0)
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_INDEPENDENT_PASS' or any(r[k]!=v for k,v in counts.items()):
+              raise ValueError('r36i_counts')
+          if any(r[k] is not True for k in ('exact_reference_match','old_archive_unchanged','observation_not_capability',
+              'scoped_integration_review_candidate')) or any(r[k]!='HOLD' for k in
+              ('native_promotion','production_resource_policy','current_native_execution_eligibility')):
+              raise ValueError('r36i_scope')
+          if any(r[k] is not False for k in ('production_clock_validated','production_contract_in_window','whole_worker_cpu_metered',
+              'initial_lock_creation_repair_certified','power_loss_safety_proven','current_compute_admission',
+              'canonical_mission_kernel_repaired','full_integration','formal_descent','active_now',
+              'authority','execution_permission','host_invoked','native_mission_event','production_activation')):
+              raise ValueError('r36i_nonpromotion')
+          overlay=json.loads((d/'r36-independent-overlay.json').read_bytes())
+          if overlay['canonical_main']!='122bd7399e3993fac2f002666929a901edfa50fc' or \
+             overlay['canonical_main_tree']!='af5ae020c2d29dbdedcefa5aea12f8f130444849' or \
+             overlay['canonical_members_rehashed']!=2100 or overlay['additional_members_rehashed']!=43 or \
+             overlay['total_runtime_members']!=2143 or overlay['existing_main_files_replaced']!=0 or \
+             overlay['historical_runtime_assembly_used'] or overlay['main_written'] or not overlay['git_modes_checked']:
+              raise ValueError('r36i_overlay')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
+              sandbox_run_id='48540124434',sandbox_saved_head='53ae213b12f90495f1fa4c900473e50613fedad1',
+              sandbox_receipt_sha256='aace746803feb39ecc8d255e1bf37a4811a68a1caa27ac1ea2363c60c62c661f',
+              R35_independent_receipt_sha256='8b065bff22101126f9e94f4e636bc385170f7f0a53e8bc282374c1c38bb2874c',
+              canonical_main=overlay['canonical_main'],canonical_main_tree=overlay['canonical_main_tree'],
+              canonical_runtime_members=2100,added_runtime_members=43,existing_main_files_replaced=0,
+              direct_git_overlay_reconstructed=True,normal_optimized_semantic_exact=True,
+              raw_timing_byte_equality_required=False,independent_runner_certified=True,files=files)
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R36 independent integration and canonical overlay evidence'
+          git push origin "HEAD:refs/heads/$B"
+      - name: Retain failed R36 independent observations
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36-independent-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -e "$RUNNER_TEMP/r36-independent-overlay.json" ]; then cp "$RUNNER_TEMP/r36-independent-overlay.json" "$D/"; fi
+          for mode in normal optimized; do
+            for n in "r21-r36-independent-$mode" "r21-r36-independent-$mode.log" "r21-r36-independent-$mode.seconds"; do
+              if [ -e "$RUNNER_TEMP/$n" ]; then cp -r "$RUNNER_TEMP/$n" "$D/"; fi
+            done
+          done
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R21 R36 failed independent integration observations'
+          git push origin "HEAD:refs/heads/$B"
