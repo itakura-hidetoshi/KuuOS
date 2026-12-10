@@ -1,0 +1,208 @@
+name: Minimal Core Native v0.22 R36 formal candidate preparation R2
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-native-v0-22-r36-formal-candidate-preparation-r2.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-core-native-v022-r36-formal-preparation
+  cancel-in-progress: false
+jobs:
+  prepare-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Bind R36 independent certification and fixed parent trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=65a021b4524c9a7a7d89f747f1c68273026dc244
+          M=122bd7399e3993fac2f002666929a901edfa50fc
+          test "$(git rev-parse HEAD^)" = "$P"
+          test "$(git rev-parse "$P^{tree}")" = '15e7a56b5911085077c99893bbf8ee5975671031'
+          test "$(git rev-parse "$M^{tree}")" = 'af5ae020c2d29dbdedcefa5aea12f8f130444849'
+          test "$(git diff --name-status "$P" HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only "$P" HEAD | wc -l)" -eq 2
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$M"
+          test -z "$(git ls-remote origin refs/heads/integration/minimal-core-native-v0-22-r36-20261210)"
+          R=research/minimal_core/evidence/integration/reassembly-v9-r21-native-integration-r36-independent/receipt.json
+          test "$(git hash-object "$R")" = '6b46ec7c9325e5c71b2df842935477f28f0ab9e5'
+          test "$(sha256sum "$R" | cut -d' ' -f1)" = '49e621c1c6ecbb11079ac2433fbf8d66865d2fdfa4df73d2bce4492711cc5986'
+          F=research/minimal_core/evidence/integration/reassembly-v9-r21-native-v022-r36-formal-preparation-failure-48545468140-1
+          test "$(git hash-object "$F/smoke-normal.log")" = 'e8804c4264ed586f6acc2a7c5b56595acaed77b8'
+          test "$(git hash-object "$F/candidate-source-manifest.json")" = '785718f7751ac0d4c4d0c410cdee24c0a3bf0555'
+          test "$(cat "$F/tested-head.txt")" = 'd4ebda19da986679385755bde282411cee5d6cd1'
+          grep -F "ImportError: cannot import name 'kuuos_minimal_core_v0_2'" "$F/smoke-normal.log"
+          test "$(git rev-parse '3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8^{tree}')" = '03c6ebf2e4727ff4d0b9f6e6fe77a11c97365a33'
+          test "$(git rev-parse '3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8:runtime/kuuos_minimal_core_v0_2.py')" = '1af7e846f4f11ffd0c37482a760cbde8ba2756f4'
+          mkdir "$RUNNER_TEMP/r36-formal-preparation"
+          python3 -I -B -c 'from pathlib import Path;import sys;compile(Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec")' research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py
+      - name: Construct additive source dependency closure on canonical main
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          D="$RUNNER_TEMP/r36-formal-preparation"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py"
+          git worktree add --detach "$C" 122bd7399e3993fac2f002666929a901edfa50fc
+          python3 -I -B "$P" --prepare "$GITHUB_WORKSPACE" "$C" "$D" 2>&1 | tee "$D/prepare.log"
+          python3 - "$C" "$D/candidate-source-manifest.json" <<'PY'
+          import json,subprocess,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]);m=json.loads(Path(sys.argv[2]).read_bytes())
+          paths=sorted(m['source_members'])+['docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json']
+          subprocess.check_call(['git','-C',str(root),'add','--',*paths])
+          PY
+          git -C "$C" config user.name 'github-actions[bot]'
+          git -C "$C" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$C" commit -m 'feat: add scoped Native v0.22 R36 integration review candidate'
+          git -C "$C" rev-parse HEAD > "$D/candidate-head.txt"
+          git -C "$C" rev-parse HEAD^{tree} > "$D/candidate-tree.txt"
+          git -C "$C" diff --no-renames --name-status 122bd7399e3993fac2f002666929a901edfa50fc HEAD > "$D/candidate-diff.txt"
+          python3 -I -B "$P" --verify "$C"
+      - name: Test standalone imports without research evidence or external source
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          D="$RUNNER_TEMP/r36-formal-preparation"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py"
+          cd "$C"
+          for mode in normal optimized; do
+            opt=; if [ "$mode" = optimized ]; then opt=-O; fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt "$P" --smoke "$C" "$D/smoke-$mode.json" 2>&1 | tee "$D/smoke-$mode.log"
+          done
+          cmp "$D/smoke-normal.json" "$D/smoke-optimized.json"
+          git -C "$C" diff --exit-code HEAD --
+      - name: Re-evaluate exact historical v0.2 native-store regression on candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          D="$RUNNER_TEMP/r36-formal-preparation"
+          T="$RUNNER_TEMP/r36-v02-regression-input"
+          mkdir "$T"
+          git show 3ea6eff7e42dd96af54f8d95af1e814a8e73d1c8:tests/test_kuuos_minimal_core_v0_2.py > "$T/test_kuuos_minimal_core_v0_2.py"
+          test "$(git hash-object "$T/test_kuuos_minimal_core_v0_2.py")" = '91b33b4e60487bfc73ad1e469c05990d4a74d364'
+          cd "$C"
+          for mode in normal optimized; do
+            opt=; if [ "$mode" = optimized ]; then opt=-O; fi
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,unittest;sys.path.insert(0,sys.argv[1]);s=unittest.defaultTestLoader.discover(sys.argv[2],pattern="test_kuuos_minimal_core_v0_2.py");r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(0 if r.wasSuccessful() and r.testsRun==12 else 1)' "$C" "$T" 2>&1 | tee "$D/v02-regression-$mode.log"
+          done
+          git -C "$C" diff --exit-code HEAD --
+      - name: Stage pinned historical test fixtures separately from candidate commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          D="$RUNNER_TEMP/r36-formal-preparation"
+          P="$GITHUB_WORKSPACE/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py"
+          python3 -I -B "$P" --fixtures "$GITHUB_WORKSPACE" "$C" "$D"
+          git archive 17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9 research/minimal_core/evidence research/minimal_core/memoryos/data | tar -x -C "$C"
+          git -C "$C" diff --exit-code HEAD --
+      - name: Evaluate actual candidate runtime using fixed R36 independent probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          D="$RUNNER_TEMP/r36-formal-preparation"
+          P="$C/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py"
+          cd "$C"
+          run_one() {
+            local mode="$1" opt=""
+            if [ "$mode" = optimized ]; then opt=-O; fi
+            SECONDS=0
+            sudo -n unshare -n -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env HOME="$HOME" PATH="$PATH" python3 -I -B $opt -c 'import sys,runpy;sys.path.insert(0,sys.argv[1]);sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name="__main__")' "$C" "$P" "$C" "$D/live-$mode" > "$D/live-$mode.log" 2>&1
+            printf '%s\n' "$SECONDS" > "$D/live-$mode.seconds"
+          }
+          run_one normal & A=$!
+          run_one optimized & B=$!
+          set +e
+          wait "$A"; SA=$?
+          wait "$B"; SB=$?
+          set -e
+          cat "$D/live-normal.log" "$D/live-optimized.log"
+          test "$SA" = 0; test "$SB" = 0
+          diff -r --exclude=resource-measurements.json "$D/live-normal" "$D/live-optimized"
+          cmp "$D/live-normal.log" "$D/live-optimized.log"
+          git -C "$C" diff --exit-code HEAD --
+          python3 -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate_r2.py" --verify "$C"
+      - name: Retain preparation evidence and publish inactive integration review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          I='integration/minimal-core-native-v0-22-r36-20261210'
+          C="$RUNNER_TEMP/r36-formal-candidate"
+          S="$RUNNER_TEMP/r36-formal-preparation"
+          D='research/minimal_core/evidence/integration/reassembly-v9-r21-native-v022-r36-formal-preparation-r2'
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = '122bd7399e3993fac2f002666929a901edfa50fc'
+          test -z "$(git ls-remote origin "refs/heads/$I")"
+          test "$(git -C "$C" rev-parse HEAD)" = "$(cat "$S/candidate-head.txt")"
+          test "$(git -C "$C" rev-parse HEAD^{tree})" = "$(cat "$S/candidate-tree.txt")"
+          test ! -e "$D"; mkdir "$D"
+          cp -r "$S"/. "$D"/
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);m=json.loads((d/'candidate-source-manifest.json').read_bytes())
+          smoke=json.loads((d/'smoke-normal.json').read_bytes())
+          r=json.loads((d/'live-normal/independent-result.json').read_bytes())
+          if smoke['status']!='CLEAN_SOURCE_IMPORT_PASS' or len(smoke['imported_runtime_modules'])!=43:
+              raise ValueError('standalone_imports')
+          if r['status']!='SCOPED_REASSEMBLY_V9_R21_R36_NATIVE_INTEGRATION_INDEPENDENT_PASS' or \
+             r['independent_integrated_observations']!=3 or r['independent_endpoints']!=6 or \
+             r['exact_reference_match'] is not True or r['new_native_events']!=0:
+              raise ValueError('actual_candidate_live')
+          for mode in ('normal','optimized'):
+              log=(d/('v02-regression-'+mode+'.log')).read_text()
+              if 'Ran 12 tests' not in log or not log.rstrip().endswith('OK'):
+                  raise ValueError('historical_v02_regression:'+mode)
+          for x in (m,r):
+              if any(x[k]!='HOLD' for k in ('native_promotion','current_native_execution_eligibility','production_resource_policy')) or \
+                 any(x[k] is not False for k in ('authority','execution_permission','host_invoked','production_activation')):
+                  raise ValueError('nonpromotion')
+          files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in d.rglob('*') if p.is_file()}
+          rec=dict(status='NATIVE_V022_R36_FORMAL_CANDIDATE_PREPARATION_PASS',
+              run_id=os.environ['GITHUB_RUN_ID'],preparation_head=os.environ['GITHUB_SHA'],
+              canonical_main=m['canonical_main'],candidate_head=(d/'candidate-head.txt').read_text().strip(),
+              candidate_tree=(d/'candidate-tree.txt').read_text().strip(),
+              R36_independent_receipt_sha256=m['R36_independent_receipt_sha256'],
+              certified_runtime_members=43,source_support_members=m['source_support_members'],
+              original_main_files_replaced=0,clean_source_imports=43,actual_candidate_live_reference_match=True,
+              historical_v02_source_commit=m['historical_v02_source_commit'],historical_v02_blob=m['historical_v02_blob'],
+              R17_independent_receipt_blob=m['R17_independent_receipt_blob'],v02_regression_tests_per_mode=12,
+              R1_failure_retained=True,source_only_candidate=True,fixture_files_committed=False,normal_optimized_semantic_exact=True,
+              production_activation=False,native_promotion='HOLD',execution_permission=False,main_written=False,files=files)
+          (d/'receipt.json').write_text(json.dumps(rec,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R36 formal integration candidate source-closure and live verification'
+          git push --atomic origin "HEAD:refs/heads/$B" "$(cat "$S/candidate-head.txt"):refs/heads/$I"
+      - name: Retain failed preparation evidence without publishing integration branch
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-native-v022-r36-formal-preparation-r2-failure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r36-formal-preparation" ]; then cp -r "$RUNNER_TEMP/r36-formal-preparation"/. "$D"/; fi
+          printf '%s\n' "$GITHUB_SHA" > "$D/tested-head.txt"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R36 failed formal candidate preparation observations'
+          git push origin "HEAD:refs/heads/$B"
