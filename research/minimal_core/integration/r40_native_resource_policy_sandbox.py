@@ -1,0 +1,230 @@
+"""R40 Sandbox: bind current sampled CPU/elapsed headroom to the R39 Native scope.
+The same R39/R38/R37/R36 work and refusal tests execute unchanged. The new
+research policy evaluates hypothetical demands while the worker is alive.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+"""
+import copy,hashlib,importlib.util,json,os,sys,zipfile
+from pathlib import Path
+DIR="research/minimal_core/integration/"
+MAIN="dae017a705a8edb3587db5dca916a91a24714855"
+PARENT="research/minimal_core/evidence/integration/reassembly-v9-r21-native-condition-r39-r2-independent-48663325288-1"
+BOOT="e7e0226a-defa-46f0-8eea-32bc78c2f57d"
+KEYS=("usage_usec","user_usec","system_usec")
+def need(ok,why):
+    if not ok:raise ValueError(why)
+def h(b):return hashlib.sha256(b).hexdigest()
+def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+def raw(x):return (json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n").encode()
+def pin(x):return h(raw(x))
+def load(p):return json.loads(p.read_bytes())
+def inventory(d):return {p.relative_to(d).as_posix():h(p.read_bytes()) for p in d.rglob("*") if p.is_file()}
+def module(p,name):
+    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+def parent(repo,archive,out):
+    d=repo/PARENT;b=(d/"receipt.json").read_bytes();r=json.loads(b)
+    need(blob(b)=="c8ed03b005e29be245f7ee31905fe24ee928ac59" and
+         r["status"]=="R39_R2_INDEPENDENT_JOINT_NATIVE_CONDITION_OBSERVATION_PASS" and
+         r["run_id"]=="48663325288" and r["tested_head"]=="ceb8b0034aacd4764a9a11a8e0c209d499500204" and
+         r["independent_runner_certified"] is True and r["independent_joint_reference"] is True and
+         r["authority"] is False and r["execution_permission"] is False and
+         r["current_native_execution_eligibility"]=="HOLD","r40_parent")
+    files=inventory(d);files.pop("receipt.json")
+    need(len(files)==247 and files==r["files"],"r40_parent_inventory")
+    z=archive.read_bytes()
+    need(len(z)==885164 and h(z)=="84e70c1c2632f95937467b7c5703e04abe8ddef56664ee45af074f86f3edcf54","r40_parent_zip")
+    with zipfile.ZipFile(archive) as zz:
+        names=[x.filename for x in zz.infolist() if not x.is_dir()]
+        need(zz.testzip() is None and len(names)==len(set(names))==247 and set(names)==set(files) and
+             all(h(zz.read(k))==v for k,v in files.items()),"r40_parent_zip_members")
+    ia=module(repo/(DIR+"r39_native_condition_independent.py"),"r40_R39_audit");q=ia.audit(repo,d)
+    need(q["boot"]==BOOT==r["independent_boot_id"] and q["cpu_usec"]==r["fresh_cpu_usec"] and
+         q["additional_refusals"]==load(d/"additional-join-refusals.json"),"r40_parent_reference")
+    (out/"r39-independent-parent-audit.json").write_bytes(raw(dict(**q,members=247,receipt_sha256=h(b),
+         archive_sha256=h(z),archive_crc_ok=True,authority=False,execution_permission=False)))
+    p=module(repo/(DIR+"r40_scoped_resource_policy.py"),"r40_policy_definition")
+    (out/"r40-policy-definition.json").write_bytes(p.policy_bytes())
+    print("R40 parent: 247/247 exact R39 independent Git and ZIP members",flush=True)
+def check_actual(p,a,s):
+    rows={k:p.evaluate(p.policy_bytes(),a,s,d) for k,d in p.demands().items()}
+    need("CPU_HEADROOM" in rows["cpu_full"]["insufficiency_reasons"] and
+         "ELAPSED_HEADROOM" in rows["elapsed_full"]["insufficiency_reasons"] and
+         rows["both_full"]["insufficiency_reasons"]==["CPU_HEADROOM","ELAPSED_HEADROOM"],"r40_actual_insufficient")
+    need(all(all(x[k]==v for k,v in p.FLAGS.items()) for x in rows.values()),"r40_flags")
+    return rows
+def negatives(p,a,s):
+    """Synthetic arithmetic and input faults; no actual reservations."""
+    cases=[]
+    policy=p.policy_bytes();d=p.demands()["small"]
+    # Both headroom inequalities are exactly tight in this constructed case.
+    x=copy.deepcopy(s);x["cpu"]["usage_usec"]=p.CPU-p.CPU_FLOOR-d["cpu_usec"]
+    x["boot_after_ns"]=a["start"]["boot_before_ns"]+p.WALL-p.WALL_FLOOR-d["elapsed_ns"]
+    x["boot_before_ns"]=x["boot_after_ns"]
+    def check(label,z,w):
+        r=p.evaluate(policy,a,z,d)
+        need(r["insufficiency_reasons"]==w,"r40_boundary:"+label)
+        cases.append(dict(case=label,synthetic=True,reasons=w))
+    check("both_exact_boundary",x,[])
+    y=copy.deepcopy(x);y["cpu"]["usage_usec"]+=1
+    check("cpu_one_microsecond_over",y,["CPU_HEADROOM"])
+    y=copy.deepcopy(x);y["boot_before_ns"]+=1;y["boot_after_ns"]+=1
+    check("elapsed_one_nanosecond_over",y,["ELAPSED_HEADROOM"])
+    y["cpu"]["usage_usec"]+=1
+    check("both_one_unit_over",y,["CPU_HEADROOM","ELAPSED_HEADROOM"])
+    def reject(label,pp,aa,ss,dd,reason):
+        try:p.evaluate(pp,aa,ss,dd)
+        except p.PolicyHold as e:need(str(e)==reason,"r40_fault_reason:"+label+":"+str(e))
+        else:raise ValueError("r40_fault_open:"+label)
+        cases.append(dict(case=label,synthetic=True,refusal=reason))
+    reject("unapproved_policy_bytes",policy+b" ",a,s,d,"r40_policy_pin")
+    altered=p.definition();altered["cpu_limit_usec"]+=1
+    reject("increased_cpu_policy",raw(altered),a,s,d,"r40_policy_pin")
+    reject("boolean_demand",policy,a,s,dict(d,cpu_usec=True),"r40_demand_domain")
+    reject("wrong_cpu_unit",policy,a,s,dict(d,cpu_unit="cost_units"),"r40_demand_domain")
+    reject("unapproved_cost_conversion",policy,a,s,dict(d,mission_cost_units=1),"r40_demand_domain")
+    reject("terminal_receipt_not_live",policy,a,dict(s,terminal_receipt=True),d,"r40_live_sample")
+    reject("other_boot",policy,a,dict(s,boot_id="different-boot"),d,"r40_boot_mismatch")
+    reject("sample_before_anchor",policy,a,dict(s,boot_before_ns=0,boot_after_ns=0),d,"r40_sample_time")
+    y=copy.deepcopy(s);y["cpu"]["usage_usec"]=-1
+    reject("negative_cpu",policy,a,y,d,"r40_cpu_domain")
+    need(len(cases)==13,"r40_fault_count");return cases
+def worker(repo,root,out,mode,anchor_json):
+    r39=module(repo/(DIR+"r39_native_condition_sandbox_r2.py"),"r40_fixed_R39")
+    old=module(repo/(DIR+"r38_native_clock_sandbox.py"),"r40_setup");old.setup(root)
+    j=module(repo/(DIR+"r39_native_condition_join.py"),"r40_live_sample")
+    p=module(repo/(DIR+"r40_scoped_resource_policy.py"),"r40_policy")
+    from runtime import kuuos_autonomous_mission_cycle_native_integration_v0_22_r36 as m
+    a=json.loads(anchor_json);need(raw(a).decode()==anchor_json,"r40_anchor_bytes")
+    original=m.inspect;rows=[]
+    def wrapped(*args,**kwargs):
+        owner=args[9].owner
+        with owner._gate:
+            w=owner.worker
+            need(w is not None and w.confirmed and w.process.poll() is None,"r40_worker_alive_before")
+            pid=w.process.pid;s=j.sample(pid);j.check_sample(s)
+            first=check_actual(p,a,s)
+            obs,meas=original(*args,**kwargs)
+            need(owner.worker is w and w.confirmed and w.process.pid==pid and w.process.poll() is None,"r40_worker_alive_after")
+            t=j.sample(pid);j.check_sample(t)
+            last=check_actual(p,a,t)
+            rows.append(dict(schema="r40-native-headroom-pair-v1",source_plan_pin=obs["source_plan_pin"],
+                scope_pin=obs["scope_pin"],native_observation_pin=m.pin(obs),measurement_sha256=pin(meas),
+                anchor_sha256=pin(a),policy_sha256=h(p.policy_bytes()),first=s,last=t,
+                first_evaluations=first,last_evaluations=last,owner_gate_retained=True,
+                worker_poll_alive_both=True,fixture_demand_only=True,authority=False,execution_permission=False))
+            return obs,meas
+    m.inspect=wrapped
+    try:r39.worker(repo,root,out,mode)
+    finally:
+        m.inspect=original
+        (out/("live-headroom-"+mode+".json")).write_bytes(raw(rows))
+    need(len(rows)==3 and len({x["source_plan_pin"] for x in rows})==3,"r40_actual_rows")
+    faults=negatives(p,a,rows[0]["first"])
+    (out/("policy-faults-"+mode+".json")).write_bytes(raw(faults))
+    print("R40",mode,"three live headroom pairs, 24 demand observations, 13 synthetic policy cases",flush=True)
+def measure(repo,root,out,uid,gid,mode,home,py):
+    p=module(repo/(DIR+"r40_scoped_resource_policy.py"),"r40_supervisor_policy")
+    m=module(repo/(DIR+"r37_whole_worker_observation.py"),"r40_fixed_meter")
+    a=p.anchor();anchor_json=raw(a).decode()
+    args=[py,"-I","-B"]+(["-O"] if mode=="optimized" else [])+[str(Path(__file__).resolve()),"worker",str(repo),str(root),str(out),mode,anchor_json]
+    d=m.observation(uid,gid,args,str(root),home,dict(cpu_usec=p.CPU,wall_ns=p.WALL))
+    z=p.stamp()
+    supervisor=dict(schema="r40-supervisor-invocation-anchor-v1",anchor=a,after=z,invocation_sha256=h(raw(args)),
+        anchor_precedes_meter_start=True,policy_sha256=h(p.policy_bytes()),authority=False,execution_permission=False)
+    sp=out/("supervisor-anchor-"+mode+".json")
+    with sp.open("xb") as f:f.write(raw(supervisor))
+    os.chown(sp,uid,gid)
+    d["mode"]=mode;d["invocation_sha256"]=supervisor["invocation_sha256"];d["source_main"]=MAIN
+    d["supervisor_anchor_sha256"]=h(sp.read_bytes())
+    if d["result"]=="OBSERVED_RESEARCH_ONLY":
+        q=out/("live-"+mode)
+        d["r36_result_sha256"]=h((q/"independent-result.json").read_bytes())
+        d["r36_observation_sha256"]=h((q/"fresh/integration-observations.json").read_bytes())
+        for name in ("cache","clock-native","clock-fixture","live-resource-prefix","joint-conditions","join-refusals","live-headroom","policy-faults"):
+            key="immutable_cache_report_sha256" if name=="cache" else name.replace("-","_")+"_sha256"
+            d[key]=h((out/(name+"-"+mode+".json")).read_bytes())
+    path=out/("cgroup-"+mode+".json")
+    with path.open("xb") as f:f.write(raw(d))
+    os.chown(path,uid,gid)
+    print("R40",mode,d["result"],d["refusal"],d["cpu_delta"],flush=True)
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r40_worker_hold")
+def finish(repo,out):
+    ia=module(repo/(DIR+"r39_native_condition_independent.py"),"r40_independent_R39_audit")
+    q=ia.audit(repo,out);prior=load(out/"r39-independent-parent-audit.json")
+    need(q["boot"]!=BOOT and all(q[k]==prior[k] for k in
+         ("scope","cache_semantics","joint_semantics","refusal_semantics","additional_refusals")) and
+         not set(q["fixture_ids"])&set(prior["fixture_ids"]),"r40_R39_scope")
+    p=module(repo/(DIR+"r40_scoped_resource_policy.py"),"r40_finish_policy")
+    need((out/"r40-policy-definition.json").read_bytes()==p.policy_bytes(),"r40_definition")
+    stats={};fault_sets=[];scope_sets=[]
+    for mode in ("normal","optimized"):
+        need(ia.semantic(out/("live-"+mode))==ia.semantic(repo/PARENT/("live-"+mode)),"r40_R39_baseline")
+        t=load(out/("cgroup-"+mode+".json"));sp=out/("supervisor-anchor-"+mode+".json");sv=load(sp);a=sv["anchor"];s=a["start"];z=sv["after"]
+        p.check_stamp(s);p.check_stamp(z)
+        need(t["supervisor_anchor_sha256"]==h(sp.read_bytes()) and t["invocation_sha256"]==sv["invocation_sha256"] and
+             sv["anchor_precedes_meter_start"] is True and sv["policy_sha256"]==h(p.policy_bytes()) and
+             s["boot_id"]==z["boot_id"]==t["boot_id"] and s["wall_ns"]<=t["start_wall_ns"]<=t["end_wall_ns"]<=z["wall_ns"] and
+             s["boot_after_ns"]<=z["boot_before_ns"] and z["boot_after_ns"]-s["boot_before_ns"]<=p.WALL and
+             s["wall_ns"]<=z["wall_ns"] and
+             z["boot_before_ns"]-s["boot_after_ns"]-p.MARGIN<=z["wall_ns"]-s["wall_ns"]<=z["boot_after_ns"]-s["boot_before_ns"]+p.MARGIN,
+             "r40_supervisor_anchor")
+        hp=out/("live-headroom-"+mode+".json");fp=out/("policy-faults-"+mode+".json")
+        need(t["live_headroom_sha256"]==h(hp.read_bytes()) and t["policy_faults_sha256"]==h(fp.read_bytes()),"r40_terminal_binding")
+        rows=load(hp);pairs={x["source_plan_pin"]:x for x in load(out/("live-resource-prefix-"+mode+".json"))}
+        joint={x["source_plan_pin"]:x for x in load(out/("joint-conditions-"+mode+".json"))}
+        need(len(rows)==len(pairs)==len(joint)==3 and {x["source_plan_pin"] for x in rows}==set(pairs)==set(joint),"r40_scope_domain")
+        fits=0;insufficient=0;forced=0;projection=[]
+        for x in rows:
+            k=x["source_plan_pin"];y=pairs[k];j=joint[k];aa,bb=x["first"],x["last"]
+            need(x["schema"]=="r40-native-headroom-pair-v1" and
+                 x["scope_pin"]==y["scope_pin"]==j["scope_pin"] and
+                 x["native_observation_pin"]==y["observation_pin"]==j["native_observation_pin"] and
+                 x["measurement_sha256"]==y["measurement_sha256"]==j["r36_measurement_sha256"] and
+                 x["anchor_sha256"]==pin(a) and x["policy_sha256"]==h(p.policy_bytes()) and
+                 x["owner_gate_retained"] is True and x["worker_poll_alive_both"] is True and
+                 x["fixture_demand_only"] is True and x["authority"] is False and x["execution_permission"] is False and
+                 j["qualification"]=="HOLD" and j["local_native_contract_time_condition"] is False,"r40_native_binding")
+            need(s["boot_after_ns"]<=y["first"]["boot_after_ns"]<=aa["boot_before_ns"]<=aa["boot_after_ns"]<=
+                 bb["boot_before_ns"]<=bb["boot_after_ns"]<=y["last"]["boot_before_ns"]<=z["boot_before_ns"],
+                 "r40_nested_intervals")
+            for label,v in (("first",aa),("last",bb)):
+                need(all(v[n]==y["first"][n]==y["last"][n] for n in
+                     ("boot_id","cgroup","inode","root_identity","worker_identity")) and
+                     all(y["first"]["cpu"][n]<=aa["cpu"][n]<=bb["cpu"][n]<=y["last"]["cpu"][n]<=t["end_cpu"][n] for n in KEYS),
+                     "r40_sample_scope")
+                expected=check_actual(p,a,v)
+                need(expected==x[label+"_evaluations"],"r40_evaluation_rederive")
+                # Independent subtraction check; never infer a reservation.
+                for name,r in expected.items():
+                    d=r["demand"];cpu=180000000-v["cpu"]["usage_usec"]-100000-d["cpu_usec"]
+                    elapsed=240000000000-(v["boot_after_ns"]-s["boot_before_ns"])-250000000-d["elapsed_ns"]
+                    reasons=(["CPU_HEADROOM"] if cpu<0 else [])+(["ELAPSED_HEADROOM"] if elapsed<0 else [])
+                    need(r["cpu_slack_after_request_and_floor_usec"]==cpu and r["elapsed_slack_after_request_and_floor_ns"]==elapsed and
+                         r["insufficiency_reasons"]==reasons and r["numerical_headroom_observed"] is (not reasons),"r40_independent_arithmetic")
+                    if name=="small":
+                        fits+=not reasons;insufficient+=bool(reasons)
+                    else:
+                        need(bool(reasons),"r40_full_demand_not_refused");forced+=1
+            projection.append({n:x[n] for n in ("source_plan_pin","scope_pin","native_observation_pin","fixture_demand_only")})
+        need(fits+insufficient==6 and fits>=1 and forced==18,"r40_demand_counts")
+        actual_faults=negatives(p,a,rows[0]["first"]);need(raw(actual_faults)==fp.read_bytes(),"r40_fault_rederive")
+        fault_sets.append(actual_faults);scope_sets.append(projection)
+        stats[mode]=dict(small_demand_fits=fits,small_demand_insufficient=insufficient,full_demand_refusals=forced,
+             terminal_cpu_usec=t["cpu_delta"]["usage_usec"],terminal_supervisor_elapsed_upper_ns=z["boot_after_ns"]-s["boot_before_ns"])
+    need(scope_sets[0]==scope_sets[1] and fault_sets[0]==fault_sets[1],"r40_mode_scope")
+    report=dict(status="R40_SCOPED_RESOURCE_HEADROOM_SANDBOX_PASS",source_main=MAIN,
+        R39_independent_members_rehashed=247,R39_parent_sha256=h((out/"r39-independent-parent-audit.json").read_bytes()),
+        policy_sha256=h(p.policy_bytes()),cpu_limit_usec=p.CPU,elapsed_limit_ns=p.WALL,
+        research_cpu_reserve_floor_usec=p.CPU_FLOOR,research_elapsed_reserve_floor_ns=p.WALL_FLOOR,
+        actual_native_headroom_pairs=6,actual_live_samples=12,actual_hypothetical_demand_evaluations=48,
+        actual_full_demand_refusals=36,synthetic_policy_checks=26,mode_stats=stats,
+        R39_scope_and_refusals_preserved=True,local_native_contract_expired=6,original_native_contract_unchanged=True,
+        same_owner_gate_and_group=True,supervisor_earlier_anchor_bound=True,independent_runner_certified=False,
+        production_policy_certified=False,universal_budget_feasibility=False,fixture_demand_only=True,**p.FLAGS)
+    (out/"r40-result.json").write_bytes(raw(report));print(raw(report).decode(),flush=True)
+if __name__=="__main__":
+    op=sys.argv[1]
+    if op=="parent":parent(*map(Path,sys.argv[2:]))
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),sys.argv[5],sys.argv[6])
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+    elif op=="finish":finish(*map(Path,sys.argv[2:]))
+    else:raise SystemExit("unknown operation")
