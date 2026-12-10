@@ -149,3 +149,5 @@
 - [読解 06.05 観染染者品第六 第五偈・離伴と合の条件](readings/06-05.md)・[Lean](lean/Ch06V05DifferenceAndConditions.lean)・[検査記録](verification/06-05-lean-web-01.md)。
 
 - [読解 06.06 観染染者品第六 第六偈・観測と独立成立](readings/06-06.md)・[Lean](lean/Ch06V06ObservationAndPriorDistinction.lean)・[検査記録](verification/06-06-lean-web-01.md)。
+
+- [読解 06.07 観染染者品第六 第七偈・成立済みのものをなぜ結ぶか](readings/06-07.md)・[Lean](lean/Ch06V07ReadinessAndNewFunction.lean)・[検査記録](verification/06-07-lean-web-01.md)。
