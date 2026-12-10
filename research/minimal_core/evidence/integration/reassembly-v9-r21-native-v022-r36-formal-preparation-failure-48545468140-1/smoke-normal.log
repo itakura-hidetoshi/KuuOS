@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate.py", line 230, in <module>
+    elif args[0]=='--smoke':smoke(*(Path(x).resolve() for x in args[1:]))
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/prepare_native_v0_22_r36_formal_candidate.py", line 193, in smoke
+    x=importlib.import_module(name);path=Path(x.__file__).resolve()
+  File "/usr/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/runner/work/_temp/r36-formal-candidate/runtime/kuuos_minimal_core_reassembly_v9_r17.py", line 13, in <module>
+    from runtime import kuuos_minimal_core_v0_2 as core
+ImportError: cannot import name 'kuuos_minimal_core_v0_2' from 'runtime' (unknown location)
