@@ -1,0 +1,113 @@
+name: Central Core Native R63 R1 fresh Native invocation after crash Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r63-r1-fresh-native-invocation-after-crash.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r21-r63-r1
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact canonical R60 and R62 independent source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '4036cb7b077e1a8903df12630f8a640ae4bc2044'
+          test "$(git rev-parse HEAD^^{tree})" = 'a66bb4562a89d552cd5dee72c1fb410cd335d1f6'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py' '.github/workflows/central-core-native-r21-r63-r1-fresh-native-invocation-after-crash.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r63-canonical" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r63-reference" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r63-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          D="$RUNNER_TEMP/r63-evidence"; mkdir -p "$D/crash" "$D/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          b=Path('research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py').read_bytes()
+          for o in (0,2):compile(b,'research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py','exec',optimize=o)
+          PY
+      - name: Audit exact independent parent and restore fixed verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r63-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r63-reference" "$D/crash"
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r63-r61.zip
+          download 16568392191 r63-r6.zip
+          download 16574097618 r63-r62-r1.zip
+          download 16575116970 r63-r62-r2.zip
+          download 16574134762 r63-r62-independent.zip
+          python3 -I -B 'research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py' stage "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r63-r62-fixed" "$RUNNER_TEMP/r63-canonical" "$RUNNER_TEMP/r63-reference" "$D" "$RUNNER_TEMP/r63-r61.zip" "$RUNNER_TEMP/r63-r6.zip" "$RUNNER_TEMP/r63-r62-r1.zip" "$RUNNER_TEMP/r63-r62-r2.zip" "$RUNNER_TEMP/r63-r62-independent.zip"
+      - name: Real service crash and new qualified Native invocation with surviving supervisor
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r63-evidence"; T="$RUNNER_TEMP/r63-canonical"; PY="$(command -v python3)"
+          for mode in normal optimized; do
+            opt=()
+            if [ "$mode" = optimized ]; then opt=(-O); fi
+            sudo -n unshare -n -- env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "${opt[@]}" "$GITHUB_WORKSPACE/research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py" run "$RUNNER_TEMP/r63-r62-fixed" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/$mode.log"
+          done
+          sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          python3 -I -B 'research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py' finish "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r63-r62-fixed" "$T" "$D"
+      - name: Persist R63 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r63-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r63-evidence" ]; then
+            sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r63-evidence"
+            cp -r "$RUNNER_TEMP/r63-evidence"/. "$D"/
+          fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ['VERIFY_OUTCOME']=='success' else dict(status='R63_R1_HOLD',authority=False,execution_permission=False,production_activation=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R63 R1 fresh Native invocation after crash evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r21-r63-r1-fresh-native-invocation-after-crash
+          path: ${{ runner.temp }}/r63-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
