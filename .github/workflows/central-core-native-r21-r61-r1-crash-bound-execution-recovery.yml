@@ -1,0 +1,118 @@
+name: Central Core Native R61 R1 crash-bound execution recovery Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r61-r1-crash-bound-execution-recovery.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r21-r61-r1
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind canonical R60 and exact R61 append-only sources
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '2192eadbd74381f99d5b74d6e2cc3d615c47d3c1'
+          test "$(git rev-parse HEAD^^{tree})" = 'e12811f77feed645a6c2f038584e94a3b27c157d'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r61_crash_bound_execution_recovery.py' 'research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py' '.github/workflows/central-core-native-r21-r61-r1-crash-bound-execution-recovery.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r61-canonical" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          test "$(git -C "$RUNNER_TEMP/r61-canonical" rev-parse HEAD^{tree})" = '525983bfc14179b8e6f2342ed3b7bb90889cc90b'
+          D="$RUNNER_TEMP/r61-evidence"; mkdir "$D"
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for n in ('research/minimal_core/integration/r61_crash_bound_execution_recovery.py','research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py'):
+              b=Path(n).read_bytes();ast.parse(b,filename=n)
+              for o in (0,2):compile(b,n,'exec',optimize=o)
+          PY
+      - name: Verify integrated R60 and all R6 evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 48873268075 48875384046 48879037196 48879037314 48879037238; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$id" -o "$RUNNER_TEMP/r61-$id.json"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json,sys
+          from pathlib import Path
+          t=Path(sys.argv[1]);rows={}
+          for i,h in [(48873268075,'c952005e527db18907aa1c394bd7047109836a9e'),(48875384046,'b853315ada02352e861469ed34591e2b6aaf2008'),(48879037196,'c53b65f98183731810f8a66b15c7adc141a6c3d4'),(48879037314,'c53b65f98183731810f8a66b15c7adc141a6c3d4'),(48879037238,'c53b65f98183731810f8a66b15c7adc141a6c3d4')]:
+              r=json.loads((t/f'r61-{i}.json').read_bytes())
+              if r['status']!='completed' or r['conclusion']!='success' or r['head_sha']!=h:raise ValueError('parent run mismatch')
+              rows[str(i)]={k:r[k] for k in ('id','name','head_sha','status','conclusion','run_attempt','updated_at')}
+          (t/'r61-evidence'/'canonical-parent-runs.json').write_text(json.dumps(rows,sort_keys=True,indent=2)+'\n')
+          PY
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16568392191/zip" -o "$RUNNER_TEMP/r61-r6.zip"
+          python3 -I -B 'research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r61-canonical" "$RUNNER_TEMP/r61-r6.zip" "$RUNNER_TEMP/r61-evidence"
+      - name: Actual SIGKILL and fresh-process recovery in both modes
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r61-evidence"; T="$RUNNER_TEMP/r61-canonical"; PY="$(command -v python3)"
+          for mode in normal optimized; do
+            opt=()
+            if [ "$mode" = optimized ]; then opt=(-O); fi
+            sudo -n unshare -n -- env -i PATH=/usr/bin:/bin LANG=C.UTF-8 R61_TEST_UID="$(id -u)" R61_TEST_GID="$(id -g)" "$PY" -I -B "${opt[@]}" "$GITHUB_WORKSPACE/research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py" run "$GITHUB_WORKSPACE" "$T" "$D" "$mode" 2>&1 | tee "$D/$mode.log"
+          done
+          sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          python3 -I -B 'research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+      - name: Persist R61 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r61-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r61-evidence" ]; then
+            sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r61-evidence"
+            cp -r "$RUNNER_TEMP/r61-evidence"/. "$D"/
+          fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ['VERIFY_OUTCOME']=='success' else dict(status='R61_R1_HOLD',authority=False,execution_permission=False,production_activation=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R61 R1 crash-bound recovery evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r21-r61-r1-crash-bound-execution-recovery
+          path: ${{ runner.temp }}/r61-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
