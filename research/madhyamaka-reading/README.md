@@ -204,3 +204,4 @@
 - 07.23：[住相の三候補と条件付き持続](readings/07-23.md)・[Lean単体検査](verification/07-23-lean-web-01.md)
 - 07.24：[滅の進行と住の排他条件](readings/07-24.md)・[Lean単体検査](verification/07-24-lean-web-01.md)
 - 07.25：[老死に服することと有限の持続](readings/07-25.md)・[Lean単体検査](verification/07-25-lean-web-01.md)
+- 07.26：[住を支えるものと説明の終端](readings/07-26.md)・[Lean単体検査](verification/07-26-lean-web-01.md)
