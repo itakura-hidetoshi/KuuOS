@@ -1,0 +1,122 @@
+name: Minimal Core R21 R47 R2 instrumented condition gate Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-condition-gate-r47-r2.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: minimal-core-r21-r47-condition-gate-sandbox-r2
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Re-evaluate R47 R1 preflight and bind R46 independent evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r47-evidence"; mkdir "$D"
+          F='research/minimal_core/evidence/integration/reassembly-v9-r21-condition-gate-r47-48735984102-1/receipt.json'
+          check() {
+            local name="$1" actual="$2" op="$3" expected="$4"
+            printf '%s\t%s\t%s\t%s\n' "$name" "$actual" "$op" "$expected" | tee -a "$D/r47-preflight.tsv"
+            if ! test "$actual" "$op" "$expected"; then
+              printf 'FAILED\t%s\n' "$name" | tee -a "$D/r47-preflight.tsv"
+              return 1
+            fi
+          }
+          check r1_receipt_blob "$(git hash-object "$F")" = '5a0cdd69b0539d25c845e3c3062dd3c0a17183d1'
+          python3 - "$F" "$D" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);d=Path(sys.argv[2]);v=json.loads(p.read_bytes())
+          if not (v['status']=='R47_R1_SANDBOX_HOLD' and v['run_id']=='48735984102' and v['tested_head']=='038837b10a9fe208de016e82f9afa8f3baaa59f9' and v['files']=={} and v['authority'] is False and v['execution_permission'] is False):raise ValueError('r47_r1_obstruction')
+          (d/'r47-r1-obstruction.json').write_text(json.dumps(dict(run_id='48735984102',job_id='149816413293',retained_receipt_sha='5a0cdd69b0539d25c845e3c3062dd3c0a17183d1',prior_status='R47_R1_SANDBOX_HOLD',prior_run_remains_failed=True,prior_preflight_exit_code=1,prior_live_worker_not_executed=True,prior_artifact_absent=True,individual_failed_guard_unobserved=True,authority=False,execution_permission=False),sort_keys=True)+'\n')
+          PY
+          check r2_parent "$(git rev-parse HEAD^)" = 'b87f1f64e835f8895774e7f8be2aa8055f88cc09'
+          check r2_parent_tree "$(git rev-parse HEAD^^{tree})" = '1157d8f3f8951b1364b19c407ee26d909965dfef'
+          check r2_grandparent "$(git rev-parse HEAD^^)" = '038837b10a9fe208de016e82f9afa8f3baaa59f9'
+          check r2_delta_status "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          check r2_delta_count "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 1
+          check r1_parent "$(git rev-parse '038837b10a9fe208de016e82f9afa8f3baaa59f9^')" = '826b7bae70e43939a4146242f0d15d21574989ee'
+          check r1_parent_tree "$(git rev-parse '038837b10a9fe208de016e82f9afa8f3baaa59f9^^{tree}')" = '21cb1bce3e6149cf69d9c082b209b8014a9ac817'
+          check r1_grandparent "$(git rev-parse '038837b10a9fe208de016e82f9afa8f3baaa59f9^^')" = '533d43f1a296da574bf50f97cc40bf910f0f2abe'
+          check r1_delta_status "$(git diff --no-renames --name-status '038837b10a9fe208de016e82f9afa8f3baaa59f9^' '038837b10a9fe208de016e82f9afa8f3baaa59f9' | cut -f1 | sort -u)" = A
+          check r1_delta_count "$(git diff --name-only '038837b10a9fe208de016e82f9afa8f3baaa59f9^' '038837b10a9fe208de016e82f9afa8f3baaa59f9' | wc -l)" -eq 3
+          check r1_gate_source "$(git hash-object 'research/minimal_core/integration/r47_scoped_condition_gate.py')" = 'efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8'
+          check r1_sandbox_source "$(git hash-object 'research/minimal_core/integration/r47_condition_gate_sandbox.py')" = 'a47bf335a66cb49b3a4c06b7dea5c257a4446bc9'
+          check r1_workflow "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-condition-gate-r47.yml')" = '5afe109de585ed897acdd39e22349b4bc7ef0874'
+          check r46_independent "$(git hash-object 'research/minimal_core/integration/r46_historical_current_context_independent.py')" = '6ff20709f8307ce9551ba6d0caf134ee30353f79'
+          check r46_sandbox "$(git hash-object 'research/minimal_core/integration/r46_historical_current_context_sandbox.py')" = '3432a9c0895d0a84e817dadc6acd005e0d62fcae'
+          check r41_journal "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_journal.py')" = '9e1b8fc4dfaa963018dd28b719f823da2ef975d3'
+          check r41_sandbox "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_sandbox.py')" = 'c2ea636af197cbd8149db3b773fb290cba976224'
+          check r40_policy "$(git hash-object 'research/minimal_core/integration/r40_scoped_resource_policy.py')" = '56e9631cf30e2bf171037dc2e59b2d3bff4e58e0'
+          check r37_meter "$(git hash-object 'research/minimal_core/integration/r37_whole_worker_observation.py')" = '7fcfc2cc20f27376f0feb7fff7b12341ff351'
+          check r39_join "$(git hash-object 'research/minimal_core/integration/r39_native_condition_join.py')" = 'c105e97938557eb7f21c0eee263d2ff81abd8072'
+          check native_tree "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855^{tree}')" = '00f1bd628817bf0e9cd4f7b42b67eb6f29915dc2'
+          check native_contract "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855:runtime/kuuos_mission_contract_types_v0_20.py')" = '08546c89faf223abc0d21f0504c02ab2fc481a47'
+          check native_integration "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855:runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py')" = '954bc972495037bc6f3918747954933c979465da'
+          check different_runner "$RUNNER_NAME" != 'GitHub Actions 1000448169'
+          check different_boot "$(cat /proc/sys/kernel/random/boot_id)" != '8a26efc0-57d9-45ca-92fe-eab612be811e'
+          printf 'ALL_FIXED_PREFLIGHT_GUARDS_PASS\n' | tee -a "$D/r47-preflight.tsv"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16496441551/zip" -o "$RUNNER_TEMP/r46-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r47_condition_gate_sandbox.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r46-independent.zip" "$D"
+      - name: Actual non-effect at-use condition gate expiry cancellation and exhaustion
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r47-evidence"; PY="$(command -v python3)"
+          run_mode() {
+            sudo -n unshare -n -- "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r47_condition_gate_sandbox.py" measure "$GITHUB_WORKSPACE" "$D" "$(id -u)" "$(id -g)" "$1" "$HOME" "$PY" 2>&1 | tee "$D/$1.log"
+          }
+          set +e
+          run_mode normal; SA=$?
+          run_mode optimized; SB=$?
+          set -e
+          printf 'normal=%s optimized=%s\n' "$SA" "$SB" | tee "$D/mode-exit-codes.txt"
+          test "$SA" = 0; test "$SB" = 0
+          python3 -I -B 'research/minimal_core/integration/r47_condition_gate_sandbox.py' finish "$GITHUB_WORKSPACE" "$D"
+      - name: Persist R47 evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/reassembly-v9-r21-condition-gate-r47-r2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r47-evidence" ]; then cp -r "$RUNNER_TEMP/r47-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r47-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() else dict(status='R47_R2_SANDBOX_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False,reservation_created=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R47 R2 instrumented condition gate Sandbox or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r47-scoped-condition-gate-sandbox-r2
+          path: ${{ runner.temp }}/r47-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
