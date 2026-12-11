@@ -1,0 +1,17 @@
+{
+  "affinity_count": 4,
+  "authority": false,
+  "boot_id": "0c9b9a83-79c1-46d0-8808-30dd9d5af07d",
+  "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+  "elapsed_ns": 67906978,
+  "execution_permission": false,
+  "machine": "x86_64",
+  "observer_git_blob": "7fcfc2cc20f27376f0feb7fff7b12341ff511351",
+  "observer_poll_interval_ms_unchanged": 20,
+  "policy_unchanged": true,
+  "python": "3.12.3",
+  "runner": "GitHub Actions 1000448393",
+  "samples": 1000,
+  "scope": "self PID diagnostic only; not a live worker benchmark or future capacity guarantee",
+  "self_identity_plus_group_counters_cpu_ns": 67819812
+}

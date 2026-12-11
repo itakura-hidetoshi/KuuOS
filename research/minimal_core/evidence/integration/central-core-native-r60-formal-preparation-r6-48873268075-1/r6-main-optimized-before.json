@@ -1,0 +1,8 @@
+{
+  "authority": false,
+  "execution_permission": false,
+  "fixed_candidate_base": "08b4c5571683797f03dce1097bb90db64507bb57",
+  "label": "optimized-before",
+  "matches_fixed_base": true,
+  "observed_main": "08b4c5571683797f03dce1097bb90db64507bb57"
+}

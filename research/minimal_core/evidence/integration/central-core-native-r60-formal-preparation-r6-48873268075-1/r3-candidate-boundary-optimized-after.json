@@ -1,0 +1,16 @@
+{
+  "authority": false,
+  "candidate_commit": "b3dfd48eeafbe4fe43c2db54cf60aadc14f637d9",
+  "candidate_tree": "525983bfc14179b8e6f2342ed3b7bb90889cc90b",
+  "code_repository": "/home/runner/work/_temp/r60-candidate-live",
+  "counts": {
+    "R2_observed_import_sources": 206,
+    "candidate_sources": 72,
+    "retained_R36_sources": 95
+  },
+  "entrypoint": "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r60_scoped_native_read_execution.py",
+  "execution_permission": false,
+  "label": "optimized-after",
+  "native_root": "/home/runner/work/_temp/r60-candidate-live",
+  "verification_head": "c952005e527db18907aa1c394bd7047109836a9e"
+}
