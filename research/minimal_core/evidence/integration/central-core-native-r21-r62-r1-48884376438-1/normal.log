@@ -1,0 +1,91 @@
+R40 R4 historical reuse normal {"authority":false,"complete":false,"current_file_reads_cached":false,"current_owner_worker_clock_checks_cached":false,"execution_permission":false,"scope":"single_invocation_historical_reconstruction_only","source_main":"dae017a705a8edb3587db5dca916a91a24714855","source_modules_unchanged":true,"stats":[{"bypasses":0,"calls":7738,"entries":25,"hit_decode_cpu_ns":19536210,"hits":7713,"key_cpu_ns":7801691,"label":"Archive.restore","misses":25,"original_cpu_ns":31742318},{"bypasses":0,"calls":1022,"entries":7,"hit_decode_cpu_ns":154943749,"hits":1015,"key_cpu_ns":757594618,"label":"terminal_read.replay_record","misses":7,"original_cpu_ns":36842903}]}
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 516, in <module>
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),*sys.argv[5:])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 452, in worker
+    old.worker(repo,root,out,mode,anchor_json,label,service_pid,protected_path,head)
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 212, in worker
+    old.worker(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 147, in worker
+    try:old.worker(repo,root,out,mode,anchor_json)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 295, in worker
+    worker_inner(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 275, in worker_inner
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 186, in run
+    deny('wrong_R27_receipt',lambda:call(pa,ta,receipt=rb+b' '),'r28_R27_receipt')
+       ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 177, in positive
+    observations.append(z);return ticket
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 131, in hook
+    obs,meas=m.inspect(*args)
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 234, in actual
+    obs,measurement=m.inspect(*args)
+                    ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r38_native_clock_sandbox.py", line 115, in wrap
+    obs,meas=real(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 159, in wrapped
+    obs,measurement=original(*args,**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 260, in wrapped
+    obs,meas=original(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 144, in wrapped
+    session.observe(owner,w,obs,meas)
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 178, in observe
+    return super().observe(owner,w,obs,meas)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 87, in observe
+    self.rt=self.res.create(self.anchor);self.qt=self.qual.create(self.rt)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 168, in qc
+    v=oc(*a);self.checkpoint();return v
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 189, in checkpoint
+    u=call("verify",self.cp);need(u["ok"] is True,"r57_verify:"+str(u))
+      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 187, in call
+    return request(label,dict(op=op,scope=sc,expected=expected,reservation=rb.hex(),qualification=qb.hex(),context=self.ctx),service_pid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 429, in wrapped
+    if index==0:send("early_stage",req,"HOLD:r60_not_eligible")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 426, in send
+    else:need(ans==dict(ok=False,reason=reason,authority=False,execution_permission=False),"HOLD:r60_wrong_refusal:"+case+":"+str(ans))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r62-canonical/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 20, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: HOLD:r60_wrong_refusal:early_stage:{'authority': False, 'execution_permission': False, 'ok': False, 'reason': 'spawn.<locals>.dispatch() takes 12 positional arguments but 13 were given'}
+R62 service TimeoutError('timed out')
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r62_live_native_service_crash_reentry.py", line 281, in <module>
+    elif op=="run":run(Path(sys.argv[2]).resolve(),Path(sys.argv[3]).resolve(),sys.argv[4],int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r62_live_native_service_crash_reentry.py", line 216, in run
+    need(exit0==-signal.SIGKILL and d["result"]=="HOLD" and d["refusal"]=="WORKER_NONZERO" and d["exit_code"]!=0 and d["drained"] is True,"R62_actual_service_and_worker_death")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r62_live_native_service_crash_reentry.py", line 35, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: R62_actual_service_and_worker_death
