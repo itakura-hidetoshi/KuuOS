@@ -171,3 +171,5 @@
 - [読解 07.06 観三相品第七 第六偈・反転する論難と役割の非交換性](readings/07-06.md)・[Lean](lean/Ch07V06ScopedRoles.lean)・[検査記録](verification/07-06-lean-web-01.md)。
 
 - [読解 07.07 観三相品第七 第七偈・生じつつあるものは何をなしうるか](readings/07-07.md)・[Lean](lean/Ch07V07FormingEvidence.lean)・[検査記録](verification/07-07-lean-web-01.md)。
+
+- [読解 07.08 観三相品第七 第八偈・問いの反転と方向別の根拠](readings/07-08.md)・[Lean](lean/Ch07V08DirectionalEligibility.lean)・[検査記録](verification/07-08-lean-web-01.md)。
