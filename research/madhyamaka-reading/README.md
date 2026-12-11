@@ -185,3 +185,5 @@
 - [読解 07.13 観三相品第七 第十三偈（梵文7.12）・相違から作用を立てる理由の反転](readings/07-13.md)・[Lean](lean/Ch07V13OppositionBridge.lean)・[検査記録](verification/07-13-lean-web-01.md)。
 
 - [読解 07.14 観三相品第七 第十四偈（梵文7.13）・生の自生と同じ初回成立](readings/07-14.md)・[Lean](lean/Ch07V14FirstAndPersistence.lean)・[検査記録](verification/07-14-lean-web-01.md)。
+
+- [読解 07.15 観三相品第七 第十五偈（梵文7.14）・生時と進行の根拠](readings/07-15.md)・[Lean](lean/Ch07V15ProgressAndScope.lean)・[検査記録](verification/07-15-lean-web-01.md)。
