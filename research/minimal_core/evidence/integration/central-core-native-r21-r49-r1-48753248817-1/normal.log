@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py", line 176, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:4]),int(sys.argv[4]),int(sys.argv[5]),*sys.argv[6:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py", line 144, in measure
+    exercise(repo,out,out.parent/("r49-private-"+mode),uid,gid,mode,py)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py", line 95, in exercise
+    request("verify",3,latest,reason="HOLD:r49_prefix:reservation")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py", line 74, in request
+    if reason is not None:need(v["ok"] is False and v["reason"]==reason,"wrong_refusal:"+str(v));checks.append(reason);return
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py", line 16, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: wrong_refusal:{'ok': False, 'pid': 2537, 'reason': 'HOLD:r49_prefix:qualification', 'uid': 0}
