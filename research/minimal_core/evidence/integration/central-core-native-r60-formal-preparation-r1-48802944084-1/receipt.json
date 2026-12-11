@@ -1,0 +1,33 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_stable_during_preparation": true,
+  "current_native_execution_eligibility": "HOLD",
+  "evidence_files_rehashed": 3649,
+  "execution_permission": false,
+  "files": {
+    "audit.log": "9e92e7d55b7a394f2b018ec5a33dda598315da160ad975a8a3ff561de9f9ecee",
+    "base.json": "96302c75e38baac28542424101a746a3ceb02122cef3107733011a076bd1306b",
+    "independent-stage-audit.json": "9962a94b5683428888e2b53606488c79a402e7456d55e4f162b75259ca3a2aa3",
+    "r60-artifact-audit.json": "af39377969ed043721266d65b405ecc15fe521c20deb4e587061cfd1bfb6f134",
+    "result.json": "e09c3084fd3f316254824aee3c23f22d01c53c63dad0f94aeef09cd54c231abb",
+    "source-review-preview.json": "3550172b7201000a060bd9eea674f7a84ca48127108e90c659fc5962559635ed"
+  },
+  "formal_candidate_ready": false,
+  "frozen_evidence": "9abb0d67dcff72b5ca783f5d3597438236bd8a7f",
+  "governance_ready": false,
+  "independent_stages": 24,
+  "main_at_close": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "preview_additions": 72,
+  "preview_tree": "13cb27d70753c03cbd2c0b7a5aab14fd92d1b7f9",
+  "production_activation": false,
+  "r60_archive_members": 400,
+  "run_id": "48802944084",
+  "runner": "GitHub Actions 1000448357",
+  "source_dependency_closure_certified": false,
+  "source_review_pool": 72,
+  "status": "R60_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS",
+  "tested_head": "60618aa50fb19acbdb3d0f851e9e4c8833bf903c",
+  "unbound_sources": 0
+}

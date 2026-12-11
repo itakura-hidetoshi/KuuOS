@@ -1,0 +1,46 @@
+R37 independent: 241 saved files rehashed
+R38 independent: 240 saved files rehashed
+R39 independent: 247 saved files rehashed
+R40 independent: 270 saved files rehashed
+R41 independent: 26 saved files rehashed
+R42 independent: 54 saved files rehashed
+R43 independent: 68 saved files rehashed
+R44 independent: 7 saved files rehashed
+R45 independent: 6 saved files rehashed
+R46 independent: 282 saved files rehashed
+R47 independent: 19 saved files rehashed
+R48 independent: 25 saved files rehashed
+R49 independent: 38 saved files rehashed
+R50 independent: 10 saved files rehashed
+R51 independent: 6 saved files rehashed
+R52 independent: 310 saved files rehashed
+R53 independent: 297 saved files rehashed
+R54 independent: 20 saved files rehashed
+R55 independent: 10 saved files rehashed
+R56 independent: 7 saved files rehashed
+R57 independent: 326 saved files rehashed
+R58 independent: 356 saved files rehashed
+R59 independent: 384 saved files rehashed
+R60 independent: 400 saved files rehashed
+{
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_stable_during_preparation": true,
+  "current_native_execution_eligibility": "HOLD",
+  "evidence_files_rehashed": 3649,
+  "execution_permission": false,
+  "formal_candidate_ready": false,
+  "frozen_evidence": "9abb0d67dcff72b5ca783f5d3597438236bd8a7f",
+  "governance_ready": false,
+  "independent_stages": 24,
+  "main_at_close": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "preview_additions": 72,
+  "preview_tree": "13cb27d70753c03cbd2c0b7a5aab14fd92d1b7f9",
+  "production_activation": false,
+  "r60_archive_members": 400,
+  "source_dependency_closure_certified": false,
+  "source_review_pool": 72,
+  "status": "R60_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS",
+  "unbound_sources": 0
+}
+

@@ -1,0 +1,21 @@
+{
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_stable_during_preparation": true,
+  "current_native_execution_eligibility": "HOLD",
+  "evidence_files_rehashed": 3649,
+  "execution_permission": false,
+  "formal_candidate_ready": false,
+  "frozen_evidence": "9abb0d67dcff72b5ca783f5d3597438236bd8a7f",
+  "governance_ready": false,
+  "independent_stages": 24,
+  "main_at_close": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "preview_additions": 72,
+  "preview_tree": "13cb27d70753c03cbd2c0b7a5aab14fd92d1b7f9",
+  "production_activation": false,
+  "r60_archive_members": 400,
+  "source_dependency_closure_certified": false,
+  "source_review_pool": 72,
+  "status": "R60_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS",
+  "unbound_sources": 0
+}

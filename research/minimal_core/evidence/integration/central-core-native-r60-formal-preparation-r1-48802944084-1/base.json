@@ -1,0 +1,22 @@
+{
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_tree": "dd27b6ee511014a3995858259c556b5ec6c98c2a",
+  "diff_from_historical": [
+    "M\tREADME.md",
+    "M\tROADMAP.md",
+    "A\tdocs/KUUOS_CENTRAL_CORE_NATIVE_NAMING_v1.md",
+    "A\tformal/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictCornerDescentV6_64.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictHorizontalComparisonDescentV6_66.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictLocalBicategoryDescentV6_69.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictLocalGlobalIsomorphismV6_70.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictNativeCoherenceDescentV6_67.lean",
+    "A\tformal/KUOS/Architecture/QiC60StrictReceiverBicategoryDescentV6_68.lean"
+  ],
+  "historical": "dae017a705a8edb3587db5dca916a91a24714855",
+  "retained_subtrees": {
+    ".github": "872092053447f46e2a862551ccddb4a171342acb",
+    "research": "24cdadc46ab2fd72693f341ed420aa936ac0834a",
+    "runtime": "4abfa196829d7a6788bb80690e3f9eec07426c92"
+  }
+}
