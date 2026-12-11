@@ -1,0 +1,150 @@
+name: Central Core Native R21 R55 R1 same Native qualification custody Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r55-r1-same-native-qualification-custody.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: central-core-native-r21-r55-same-native-qualification-custody
+  cancel-in-progress: false
+jobs:
+  producer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      artifact_id: ${{ steps.custody.outputs.artifact-id }}
+      artifact_digest: ${{ steps.custody.outputs.artifact-digest }}
+      manifest_hash: ${{ steps.produce.outputs.manifest_hash }}
+      boot_id: ${{ steps.produce.outputs.boot_id }}
+      runner_name: ${{ steps.produce.outputs.runner_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind R54 independent and produce same Native historical qualification custody
+        id: produce
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'd0fdfb3e9862b467fab804ef761254fc0a4ea7a8'
+          test "$(git rev-parse HEAD^^{tree})" = 'eebc642d4ea9d3daf98112db49c0250a89a86fad'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          test "$(git rev-parse HEAD^^)" = 'c3aabf704b43599716d8fedfa895baf139b25299'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_independent.py')" = '0276d541399718325ade43bfa00e7ab24573225d'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py')" = 'f17a637d79d219e95252fec25ce3555f743064e9'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_store.py')" = '5a066b58d9548b8560437f39b2d4d999375d96bc'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification_independent.py')" = 'aaa811a4e2df72f4235e5396598845a36b0e1fc4'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification.py')" = '6a316765bbb0c6e6029fd455285de4979b57e7fb'
+          test "$(git hash-object 'research/minimal_core/integration/r47_scoped_condition_gate.py')" = 'efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8'
+          test "$(git hash-object 'research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py')" = 'a2dfb448c1908bd4ca28de96df92052999248ae8'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_mission_contract_types_v0_20.py')" = '08546c89faf223abc0d21f0504c02ab2fc481a47'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py')" = '954bc972495037bc6f3918747954933c979465da'
+          test "$(git hash-object 'research/minimal_core/integration/r43_monotone_checkpoint_store.py')" = '2f9a2c33cedbec202afdd1da0b012df3ebf213f4'
+          test "$(git hash-object 'research/minimal_core/integration/r42_witnessed_reservation_independent.py')" = 'ab2648692fea90894e72979ff121456ab0efeda0'
+          test "$(git hash-object 'research/minimal_core/integration/r42_witnessed_reservation_commit.py')" = '87bf6d46d48e611b263ee466c9b07dd220d6d099'
+          test "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_journal.py')" = '9e1b8fc4dfaa963018dd28b719f823da2ef975d3'
+          test "$(git hash-object 'research/minimal_core/integration/r40_scoped_resource_policy.py')" = '56e9631cf30e2bf171037dc2e59b2d3bff4e58e0'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_join.py')" = 'c105e97938557eb7f21c0eee263d2ff81abd8072'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody.py')" = 'c5b431d07ab420b3228cd7baf802312716fda36e'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint.py')" = 'a0551372a335b253e5d7809329ba7da855f900b8'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py')" = 'cdcda3198ccba925f8fafe82321e0191034ccd25'
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification.py')" = '5f95a923657b55313f73f20f89b1b51e11325f63'
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification_independent.py')" = '69b3097b349aeafd49219e935c4360468295704b'
+          test "$(git hash-object 'research/minimal_core/integration/r52_qualification_context_composition.py')" = '6b2b5a102e36476d2690fcad10ead89987a8c6f9'
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication.py')" = 'ceb5f07f18b7a2b91821625d268cc72c24077a18'
+          git diff --quiet 'c10037b780eb4634279669291c4de035ea8efe37' '454c9e92a1b80ee5d7326c056e654611e8daf8f7' -- runtime
+          D="$RUNNER_TEMP/r55-producer"; C="$RUNNER_TEMP/r55-custody"; mkdir "$D" "$C"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16514631033/zip" -o "$RUNNER_TEMP/r54-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r55_same_native_qualification_custody.py' produce "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r54-independent.zip" "$D" "$C"
+          printf 'manifest_hash=%s\nboot_id=%s\nrunner_name=%s\n' "$(sha256sum "$C/manifest.json" | cut -d' ' -f1)" "$(cat /proc/sys/kernel/random/boot_id)" "$RUNNER_NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        id: custody
+        with:
+          name: r55-same-native-qualification-custody
+          path: ${{ runner.temp }}/r55-custody
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r55-producer-evidence
+          path: ${{ runner.temp }}/r55-producer
+          if-no-files-found: warn
+  consumer:
+    needs: producer
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact custody from artifact service and reconstruct on separate runner
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RESULT: ${{ needs.producer.result }}
+          CUSTODY_ID: ${{ needs.producer.outputs.artifact_id }}
+          CUSTODY_DIGEST: ${{ needs.producer.outputs.artifact_digest }}
+          MANIFEST_HASH: ${{ needs.producer.outputs.manifest_hash }}
+          PRODUCER_BOOT: ${{ needs.producer.outputs.boot_id }}
+          PRODUCER_RUNNER: ${{ needs.producer.outputs.runner_name }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r55-consumer"; mkdir "$D"
+          printf "producer_result=%s\n" "$PRODUCER_RESULT" > "$D/producer-status.txt"
+          test "$PRODUCER_RESULT" = success
+          test "$RUNNER_NAME" != "$PRODUCER_RUNNER"
+          test "$(cat /proc/sys/kernel/random/boot_id)" != "$PRODUCER_BOOT"
+          [[ "$CUSTODY_ID" =~ ^[0-9]+$ ]]
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$CUSTODY_ID" -o "$D/custody-metadata.json"
+          python3 - "$D/custody-metadata.json" "$CUSTODY_ID" "$CUSTODY_DIGEST" <<'PY'
+          import json,os,sys
+          v=json.load(open(sys.argv[1]))
+          if str(v["id"])!=sys.argv[2] or v["digest"]!="sha256:"+sys.argv[3].removeprefix("sha256:") or str(v["workflow_run"]["id"])!=os.environ["GITHUB_RUN_ID"] or v["workflow_run"]["head_sha"]!=os.environ["GITHUB_SHA"] or v["expired"]:raise ValueError("custody_service_identity")
+          PY
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$CUSTODY_ID/zip" -o "$D/custody.zip"
+          python3 -I -B 'research/minimal_core/integration/r55_same_native_qualification_custody.py' consume "$GITHUB_WORKSPACE" "$D/custody.zip" "$D" "$CUSTODY_ID" "$(printf '%s' "$CUSTODY_DIGEST" | sed 's/^sha256://')" "$MANIFEST_HASH" "$PRODUCER_BOOT" "$PRODUCER_RUNNER"
+      - name: Persist exact R55 evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r55-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r55-consumer" ]; then cp -r "$RUNNER_TEMP/r55-consumer"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r55-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() else dict(status='R55_R1_SANDBOX_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False,reservation_created=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R55 R1 same Native qualification custody evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r55-same-native-qualification-custody-sandbox
+          path: ${{ runner.temp }}/r55-consumer
+          if-no-files-found: warn
