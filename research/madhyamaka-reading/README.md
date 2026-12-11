@@ -175,3 +175,5 @@
 - [読解 07.08 観三相品第七 第八偈・問いの反転と方向別の根拠](readings/07-08.md)・[Lean](lean/Ch07V08DirectionalEligibility.lean)・[検査記録](verification/07-08-lean-web-01.md)。
 
 - [読解 07.09 観三相品第七 第九偈（梵文7.8）・灯明の比喩と初回成立](readings/07-09.md)・[Lean](lean/Ch07V09LampAnalogy.lean)・[検査記録](verification/07-09-lean-web-01.md)。
+
+- [読解 07.10 観三相品第七 第十偈（梵文7.9）・照と破闇](readings/07-10.md)・[Lean](lean/Ch07V10LampTransition.lean)・[検査記録](verification/07-10-lean-web-01.md)。
