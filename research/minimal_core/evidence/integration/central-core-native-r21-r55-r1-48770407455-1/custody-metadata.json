@@ -1,0 +1,20 @@
+{
+  "id": 16517055250,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUxNzA1NTI1MA==",
+  "name": "r55-same-native-qualification-custody",
+  "size_in_bytes": 46176,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16517055250",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16517055250/zip",
+  "expired": false,
+  "digest": "sha256:748ea1fa8b4fc130c9ef63ccabf7949504f0f91dfdf1615bacdcc1aeba54ec10",
+  "created_at": "2026-12-11T11:09:38Z",
+  "updated_at": "2026-12-11T11:09:38Z",
+  "expires_at": "2027-03-11T11:09:22Z",
+  "workflow_run": {
+    "id": 48770407455,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "bdb9cb8772e5bcee02fa783c76c17bd9c5235e64"
+  }
+}
