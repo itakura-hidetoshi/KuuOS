@@ -1,0 +1,20 @@
+{
+  "id": 16507771776,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUwNzc3MTc3Ng==",
+  "name": "r51-publisher-evidence",
+  "size_in_bytes": 7033,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16507771776",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16507771776/zip",
+  "expired": false,
+  "digest": "sha256:cb5a39ec5b016546dc7087ca325fb334d5e3c5987b1fbf4c48b3d5787332759f",
+  "created_at": "2026-12-11T09:45:43Z",
+  "updated_at": "2026-12-11T09:45:43Z",
+  "expires_at": "2027-03-11T09:45:19Z",
+  "workflow_run": {
+    "id": 48757081413,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "fbc4bdfb900d443ef6e9fee7df91e9a3365bcc06"
+  }
+}

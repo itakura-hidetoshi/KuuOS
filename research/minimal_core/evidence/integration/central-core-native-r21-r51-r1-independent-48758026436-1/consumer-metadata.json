@@ -1,0 +1,20 @@
+{
+  "id": 16506052745,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUwNjA1Mjc0NQ==",
+  "name": "r51-qualification-publication-sandbox",
+  "size_in_bytes": 5422,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16506052745",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16506052745/zip",
+  "expired": false,
+  "digest": "sha256:3c8810b2e9d5330126a84ba4fc1d23ec6dffdd479c3355862204d9d89a57c770",
+  "created_at": "2026-12-11T09:46:08Z",
+  "updated_at": "2026-12-11T09:46:08Z",
+  "expires_at": "2027-03-11T09:45:19Z",
+  "workflow_run": {
+    "id": 48757081413,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "fbc4bdfb900d443ef6e9fee7df91e9a3365bcc06"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": 16508096214,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUwODA5NjIxNA==",
+  "name": "r50-qualification-custody-independent",
+  "size_in_bytes": 112854,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16508096214",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16508096214/zip",
+  "expired": false,
+  "digest": "sha256:654eeff19b3cd920dc8914912eb9b51a0c2864abf143f0fe4f2c21cd776244b0",
+  "created_at": "2026-12-11T09:41:10Z",
+  "updated_at": "2026-12-11T09:41:10Z",
+  "expires_at": "2027-03-11T09:40:46Z",
+  "workflow_run": {
+    "id": 48756358300,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "9f8f4de6cb55dd47906189e6e88a9e62ddb31bc6"
+  }
+}
