@@ -1,0 +1,96 @@
+name: Central Core Native R37-R60 formal preparation R2
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r60-formal-preparation-r2.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r60-formal-preparation-r2
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind R1 evidence and exact append-only R2 sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'e1a6ac13a5273b71311e392e7f7aad922af08eef'
+          test "$(git rev-parse HEAD^^{tree})" = '3bfb415db999e273c7dc8383f9ca4d39a62a33ea'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' '.github/workflows/central-core-native-r60-formal-preparation-r2.yml' 'research/minimal_core/integration/prepare_central_core_native_r60_formal_candidate_r2.py' | sort)"
+      - name: Bind current main and fetch R1 artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          BASE="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$BASE" = 'f141bb38e71c0025fdd145048251cf24bd237af8'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$BASE"
+          D="$RUNNER_TEMP/r60-formal-preparation-r2"; mkdir "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16529699362/zip" -o "$RUNNER_TEMP/r60-prep-r1.zip"
+      - name: Reconstruct exact candidate and audit isolated source closure
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r60-formal-preparation-r2"
+          python3 -I -B 'research/minimal_core/integration/prepare_central_core_native_r60_formal_candidate_r2.py' prepare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r60-prep-r1.zip" "$D" 2>&1 | tee "$D/audit.log"
+      - name: Reobserve exact base after candidate audit
+        id: base
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'f141bb38e71c0025fdd145048251cf24bd237af8'
+      - name: Persist R2 source closure review evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          BASE_OUTCOME: ${{ steps.base.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r60-formal-preparation-r2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r60-formal-preparation-r2" ]; then cp -r "$RUNNER_TEMP/r60-formal-preparation-r2"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); p=d/"result.json"
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ["VERIFY_OUTCOME"]=="success" and os.environ["BASE_OUTCOME"]=="success" else dict(status="R60_FORMAL_PREPARATION_R2_HOLD",authority=False,execution_permission=False,production_activation=False,governance_ready=False)
+          r.update(tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],runner=os.environ["RUNNER_NAME"],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob("*") if x.is_file()})
+          (d/"receipt.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R60 formal preparation R2 evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r60-formal-preparation-r2
+          path: ${{ runner.temp }}/r60-formal-preparation-r2
+          include-hidden-files: true
+          if-no-files-found: warn
