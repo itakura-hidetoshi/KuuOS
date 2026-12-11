@@ -1,0 +1,20 @@
+{
+  "id": 16492061917,
+  "node_id": "MDg6QXJ0aWZhY3QxNjQ5MjA2MTkxNw==",
+  "name": "r45-checkpoint-publication-sandbox",
+  "size_in_bytes": 3823,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16492061917",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16492061917/zip",
+  "expired": false,
+  "digest": "sha256:a10bcd36520f650105a9b13d75f93965c12acb58d1e209c5043ba9cdaa939343",
+  "created_at": "2026-12-11T05:54:02Z",
+  "updated_at": "2026-12-11T05:54:02Z",
+  "expires_at": "2027-03-11T05:53:19Z",
+  "workflow_run": {
+    "id": 48724043944,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "8fd31d91e962c674df6df93f3eae3cb6238cc1de"
+  }
+}
