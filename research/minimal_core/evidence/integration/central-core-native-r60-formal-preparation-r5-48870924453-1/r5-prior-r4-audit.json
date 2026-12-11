@@ -1,0 +1,22 @@
+{
+  "archive_exact_git_bytes": true,
+  "archive_members": 217,
+  "archive_sha256": "06cd4abf7275e12150ac308998c7aa6860684e89acdb8b725ad1065661ba3c18",
+  "authority": false,
+  "base_delta": [
+    "A\tformal/KUOS/Architecture/QiC60StrictKuuEvidenceCoherentTransportV6_71.lean"
+  ],
+  "execution_permission": false,
+  "historical_observation_not_new_candidate_certification": true,
+  "native_subtrees_unchanged": true,
+  "new_base": "08b4c5571683797f03dce1097bb90db64507bb57",
+  "normal_execution_receipt": "8be13e8326c12839f19b8704173045faa94aa2d757ed198d6b409edea23348ea",
+  "normal_operation_result": {
+    "bytes": 10834,
+    "sha256": "be3407187de0140228aad6f0978c8854a1956f39b77c013eadb4c41ac1faffd3"
+  },
+  "normal_total_cpu_usec": 103665931,
+  "old_base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "old_candidate_tree": "91a07568f63fac3da68339d314f790d27148b368",
+  "optimized_not_executed": true
+}
