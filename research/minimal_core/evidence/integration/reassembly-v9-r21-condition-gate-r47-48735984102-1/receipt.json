@@ -1,0 +1,13 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "files": {},
+  "independent_runner_certified": false,
+  "reservation_created": false,
+  "run_id": "48735984102",
+  "runner": "GitHub Actions 1000448173",
+  "status": "R47_R1_SANDBOX_HOLD",
+  "tested_head": "038837b10a9fe208de016e82f9afa8f3baaa59f9"
+}
