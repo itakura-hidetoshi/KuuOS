@@ -1,0 +1,662 @@
+{
+  "actual_candidate_live_reexecution_required": true,
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_tree": "dd27b6ee511014a3995858259c556b5ec6c98c2a",
+  "conservative_source_review_closed": true,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "formal_preparation_r1_receipt_blob": "b90ef16ef5998da0a3ecfc21dff6f375a6f0e829",
+  "full_live_dependency_closure_certified": false,
+  "historical_data_images": {
+    "research/minimal_core/r18/recovery.py": {
+      "bytes": 12051,
+      "committed": false,
+      "git_blob": "4cce98401537c66d48d67e5cdcb2bd527a9f1dc3",
+      "role": "historical_source_image_read_as_data",
+      "sha256": "a41df7e5fe0405721bdcf808a45f80fb1975b387df2d29c244f907d6444c365a",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/r18_r2/lifecycle_r2.py": {
+      "bytes": 11968,
+      "committed": false,
+      "git_blob": "831493cdcf1340bbadab4d596f66437d70a848d7",
+      "role": "historical_source_image_read_as_data",
+      "sha256": "5823200de995b39d1ab5fbe0ff19ab97b01acc64438c79757a30d27e1e8fb29f",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    }
+  },
+  "historical_fixture_data_not_committed": true,
+  "historical_variants_not_new_entrypoints": true,
+  "isolated_import_projection_sha256": "f86d41f8f4616109546debd113de47d6d60a179165984dcc8dbde78900d87105",
+  "preview_tree": "13cb27d70753c03cbd2c0b7a5aab14fd92d1b7f9",
+  "production_activation": false,
+  "retained_r36_source_members": 95,
+  "schema": "kuuos-central-core-native-r37-r60-scoped-source-review-candidate-v1",
+  "scope": "SCOPED_NATIVE_RESEARCH_SOURCE_REVIEW_ONLY",
+  "source_evidence_head": "9abb0d67dcff72b5ca783f5d3597438236bd8a7f",
+  "source_members": {
+    "research/minimal_core/integration/r37_independent_r2_counterevidence.py": {
+      "activation": false,
+      "git_blob": "901aea4c3281aa2960df3232e74597502fac7f2e",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "81f07c2d93a8ad69119229e4e2dc7fa217974d41f1b2b64a599f92ade725a103",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_r3_immutable_validation.py": {
+      "activation": false,
+      "git_blob": "a3446257be4754bd2184d8caeeed6715173fc2d2",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "6204902a8888a5ea990ec7ecb0cd358749379611754bdbeb4add268069f797a9",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_r4_immutable_validation.py": {
+      "activation": false,
+      "git_blob": "bb4902d1b721ed20be3cc2af606eb0cfe4243e82",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "424def1aeb20f2def5df99c920db5f4f93373813f1f362e96b03d91102223002",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_r4b_independent_audit.py": {
+      "activation": false,
+      "git_blob": "ef6a2528772107f3ec77df9be99774e3a66d92b3",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "84ad917be086d9f7a2c0fab618d0fd4d5041eab0d8793a847f0623142f1bba78",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_whole_worker_independent.py": {
+      "activation": false,
+      "git_blob": "66484702545ac120f63efe7e4987e3e1f2725b6a",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "ef7f31ee44763a6987af2005556f4f27e26c09afa34aa104333f63146e29724d",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_whole_worker_observation.py": {
+      "activation": false,
+      "git_blob": "7fcfc2cc20f27376f0feb7fff7b12341ff511351",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "ae0167cb74e9411058c6c050ebbbbcf25626f534fbedaa287f2ecc79ccd3eeaf",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r37_whole_worker_sandbox.py": {
+      "activation": false,
+      "git_blob": "197e63ecf440b223f6e43d704bf1367762432c9b",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "516ccf884f1b0ad14fabb99923eeeb8fc9d6650a34bf0cb6343df3169961cd8d",
+      "stage": 37
+    },
+    "research/minimal_core/integration/r38_native_clock_independent.py": {
+      "activation": false,
+      "git_blob": "f9db573eca7e076b549055347ffbc2344b396a97",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "5e2eda716f927402733375d2f8470a3eb698197565e60b0c7bcdb25c8f86372b",
+      "stage": 38
+    },
+    "research/minimal_core/integration/r38_native_clock_independent_r2.py": {
+      "activation": false,
+      "git_blob": "3075318e1cf452ea9aa293bdd3681eed8942c637",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "b0ddc1e75bcaf6bdfc901cbfe80f3be53234233d2d6153c0c903676cf5c0fefc",
+      "stage": 38
+    },
+    "research/minimal_core/integration/r38_native_clock_sandbox.py": {
+      "activation": false,
+      "git_blob": "3f93f839bcaf958271db66593d315cfb2812ca70",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "94cc4e48080415d2e109e100ac68bd8180adc96a244144ee99f6c0db6bac7437",
+      "stage": 38
+    },
+    "research/minimal_core/integration/r38_native_clock_window.py": {
+      "activation": false,
+      "git_blob": "d49259557c9e5ba95705a00498d81819ac09892e",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "52117ac149ef99428240c35fa739d667336d28a7698345ae19d7a7d88fc920d0",
+      "stage": 38
+    },
+    "research/minimal_core/integration/r39_native_condition_independent.py": {
+      "activation": false,
+      "git_blob": "304854e9ea31641d4dc37e2b665f140c29dd89b8",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "a3860ea924216a37ac096017b19f690a34a4ea8188ec3a63601f2e1b5d867e21",
+      "stage": 39
+    },
+    "research/minimal_core/integration/r39_native_condition_join.py": {
+      "activation": false,
+      "git_blob": "c105e97938557eb7f21c0eee263d2ff81abd8072",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "a2e4a89b3977ff0cef236117d7c3d5133097bbc00fae8cf2d4979a6c00dfcfea",
+      "stage": 39
+    },
+    "research/minimal_core/integration/r39_native_condition_sandbox.py": {
+      "activation": false,
+      "git_blob": "076c0b4f72fc721df02341b5a4732760a458a4ef",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "733583552fc25a4eb1e0cd537daab716c585860a39886fa3b65b3edd55523506",
+      "stage": 39
+    },
+    "research/minimal_core/integration/r39_native_condition_sandbox_r2.py": {
+      "activation": false,
+      "git_blob": "9f77513e4c64f372f2158b5b5a2da7885b2fa686",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "a45d113f852c43c0804f7934e0fed660455019bf628993a850925ac3141de765",
+      "stage": 39
+    },
+    "research/minimal_core/integration/r40_exact_historical_decode_reuse.py": {
+      "activation": false,
+      "git_blob": "465786849f520def39f9f8054ac9c9ef6428f13b",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "83d5acbbcfc9d037d16f1484a00334c9739e01cfff7762d280014970d71dd299",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py": {
+      "activation": false,
+      "git_blob": "c9352f636c81a238b736c072e4b4130957f30626",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "197f785875a8d26d5ab77a1b0226e7330f4108dc933b027cd973407906aab189",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py": {
+      "activation": false,
+      "git_blob": "a0e38cb66ac69bdd9015eab15cf1bf639ef8f341",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "fcde78e918d9c7d6539b910774c1c76a739de2bb702f477a41dad793c61af394",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox.py": {
+      "activation": false,
+      "git_blob": "7d6aa2bd358ed4ff82e1a513cb20988b812d4061",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "becdcd74d828a9ca4e0a81dff9977bf36361da5b2cb0159ba65acd7ad7e0ee54",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py": {
+      "activation": false,
+      "git_blob": "216da64ea61c124526f2cff752ac0cc7d3929442",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "609a6d9c34a46b9a25bd31679e04a004f38d95c7b31c48115fbda76eb724f2d6",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py": {
+      "activation": false,
+      "git_blob": "c78a386274059e9e7179d3c38115021f3598c926",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "e192928ba7bae6844018e70acf5b411d04dc1fcb536d4702cb9bb8cb4f6665b5",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py": {
+      "activation": false,
+      "git_blob": "345be237040576ce406ba5600147f9c30ab75d87",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "34e6cc2685be0d51b9007d05900a047edbbbd2ad1349a2c6719627e6858f3f94",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r40_scoped_resource_policy.py": {
+      "activation": false,
+      "git_blob": "56e9631cf30e2bf171037dc2e59b2d3bff4e58e0",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "8a83509b34fe00057d8cc4f2d5f261b8fd4fa1b7db22ebec3abc6940c04c56c5",
+      "stage": 40
+    },
+    "research/minimal_core/integration/r41_scoped_reservation_independent.py": {
+      "activation": false,
+      "git_blob": "54bbc22260bb881b8b06f71955f9ec1271d60c44",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "21bbaecbbd3c45d35524b1073bfed0a44f85a078da03f190877225f49c885430",
+      "stage": 41
+    },
+    "research/minimal_core/integration/r41_scoped_reservation_journal.py": {
+      "activation": false,
+      "git_blob": "9e1b8fc4dfaa963018dd28b719f823da2ef975d3",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "cbbcd35586550b6e1495c0c46c382e92242276f50006a9d32a83e654f8a17fd5",
+      "stage": 41
+    },
+    "research/minimal_core/integration/r41_scoped_reservation_sandbox.py": {
+      "activation": false,
+      "git_blob": "c2ea636af197cbd8149db3b773fb290cba976224",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "9edd6f0390526f0a31b1244b5236855edb23c70f415a6e69410b0a171cfd8045",
+      "stage": 41
+    },
+    "research/minimal_core/integration/r42_witnessed_reservation_commit.py": {
+      "activation": false,
+      "git_blob": "87bf6d46d48e611b263ee466c9b07dd220d6d099",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "91d38404d5f49db8fa8abbbe82adbb7d2423e82d84687eb24cf5cd1222417bfd",
+      "stage": 42
+    },
+    "research/minimal_core/integration/r42_witnessed_reservation_independent.py": {
+      "activation": false,
+      "git_blob": "ab2648692fea90894e72979ff121456ab0efeda0",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "bc1a8f406053c7cb9349eba8e30796a22fbadc14218063c2393a851e5f62815d",
+      "stage": 42
+    },
+    "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py": {
+      "activation": false,
+      "git_blob": "40dc0fae906f137b970d59d1d6ebec7346ad872e",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "a02ba6ed9b03c6f3e4dc83ad5ca38ef7228819b3f2394965679da7a7badfcb0f",
+      "stage": 42
+    },
+    "research/minimal_core/integration/r43_checkpoint_independent.py": {
+      "activation": false,
+      "git_blob": "e433ef0a9f98079aec97b528385b13b4c42a2d64",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "4a21f362b5ca401e21933dca35801ca78c1d726acb07b9288265dd609de016a3",
+      "stage": 43
+    },
+    "research/minimal_core/integration/r43_checkpoint_sandbox.py": {
+      "activation": false,
+      "git_blob": "e58dec8296bedc637b5179d1d1f41e1157b4dcf1",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "0df92aad01f2d0bc4d3f9ed690edab61ca63617c201b8fa624797da1830c8153",
+      "stage": 43
+    },
+    "research/minimal_core/integration/r43_monotone_checkpoint_store.py": {
+      "activation": false,
+      "git_blob": "2f9a2c33cedbec202afdd1da0b012df3ebf213f4",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "1460e12665e09f5894bd900881dc1b1df2fd6491bf54eb936a56576aa87e43c5",
+      "stage": 43
+    },
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py": {
+      "activation": false,
+      "git_blob": "62b2b001654373fe38d307ef2d97b5652972804a",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "c6b55aab0a7a2f5347634e9ca7a692cc983b8c21c0a272f9d98e9ba14dd3cbaa",
+      "stage": 44
+    },
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py": {
+      "activation": false,
+      "git_blob": "a2dfb448c1908bd4ca28de96df92052999248ae8",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "a13cbbff87913da9f9d15b51896ba7440d5e6475521300629a588e02f5a4cb28",
+      "stage": 44
+    },
+    "research/minimal_core/integration/r45_checkpoint_publication_independent.py": {
+      "activation": false,
+      "git_blob": "47a6e2d9e1a74e8e8eb6c754b415a29235e291c6",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "4c6c8348a09468e13dd07340b83e6aa388418eae823f53ee244785d5d452f155",
+      "stage": 45
+    },
+    "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py": {
+      "activation": false,
+      "git_blob": "1b94d4364683f101fd01cff0a43a0028f52c0d52",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "7ee5ce2fd7ad4faf59f32a107612e698e4382db4798ef923ea9388acd2ce0c4c",
+      "stage": 45
+    },
+    "research/minimal_core/integration/r46_historical_current_context_independent.py": {
+      "activation": false,
+      "git_blob": "6ff20709f8307ce9551ba6d0caf134ee30353f79",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "2f6c5a1c55d57611b93642babbed43e0116127c33c14142915ac1423115c5acc",
+      "stage": 46
+    },
+    "research/minimal_core/integration/r46_historical_current_context_sandbox.py": {
+      "activation": false,
+      "git_blob": "3432a9c0895d0a84e817dadc6acd005e0d62fcae",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "3345335eb043ba401a5829d2ba8177ea88a1737b05fba69c55e0643df7f5227d",
+      "stage": 46
+    },
+    "research/minimal_core/integration/r47_condition_gate_independent.py": {
+      "activation": false,
+      "git_blob": "4044b89e59cd86ff924b2b465023bca648db54d3",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "a26f72d50b665080c7f62df9303ea458d01071154a4ff278a71e9c7544e3b64f",
+      "stage": 47
+    },
+    "research/minimal_core/integration/r47_condition_gate_sandbox.py": {
+      "activation": false,
+      "git_blob": "a47bf335a66cb49b3a4c06b7dea5c257a4446bc9",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "68a73b5132991fde342c9bbff343ae1a2ec73563f8dbcc621c88a26af024dd3a",
+      "stage": 47
+    },
+    "research/minimal_core/integration/r47_scoped_condition_gate.py": {
+      "activation": false,
+      "git_blob": "efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "74738e583f5d26ad7fbbbe7b116bf5dc61df19f9c52862f13d5a682cb77d80b4",
+      "stage": 47
+    },
+    "research/minimal_core/integration/r48_persistent_qualification.py": {
+      "activation": false,
+      "git_blob": "6a316765bbb0c6e6029fd455285de4979b57e7fb",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "15b4b873930b9df8acc8702b42533c1c33e8eba50a681731815f7f19c2fc18fd",
+      "stage": 48
+    },
+    "research/minimal_core/integration/r48_persistent_qualification_independent.py": {
+      "activation": false,
+      "git_blob": "aaa811a4e2df72f4235e5396598845a36b0e1fc4",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "b55c4fff10c8db7e5b30a31823ac659c871418b8823db9a0390201919d1d8cae",
+      "stage": 48
+    },
+    "research/minimal_core/integration/r48_persistent_qualification_sandbox.py": {
+      "activation": false,
+      "git_blob": "43b04fbaaeb6410735f12207d7279d7b4d03d868",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "ff2045ad0709fbdba1881f55a3440b04ed4c399491c1d0af04af303cc1409fe7",
+      "stage": 48
+    },
+    "research/minimal_core/integration/r49_qualification_checkpoint_independent.py": {
+      "activation": false,
+      "git_blob": "0276d541399718325ade43bfa00e7ab24573225d",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "6a6e77a7b16cbbb09b02c0f7541ced2ca5991cdf1d631d43dbb1c8cae78461de",
+      "stage": 49
+    },
+    "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py": {
+      "activation": false,
+      "git_blob": "10c5e54e2e81e34cecae4e5fc42c2d3507177929",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "dfbd1726271bc03444a7e7d5ba407133a7a4624b0cfa91debf6c9530bc368971",
+      "stage": 49
+    },
+    "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py": {
+      "activation": false,
+      "git_blob": "f17a637d79d219e95252fec25ce3555f743064e9",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "0fada7fcfa45d9891a67a5ae98f71050875c1faf22936f1e20a0d52271bea748",
+      "stage": 49
+    },
+    "research/minimal_core/integration/r49_qualification_checkpoint_store.py": {
+      "activation": false,
+      "git_blob": "5a066b58d9548b8560437f39b2d4d999375d96bc",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "dd8c275d870a5b7850fde8ad8ca40ffa0049c16765e9b756fc855a866c5f24f6",
+      "stage": 49
+    },
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody.py": {
+      "activation": false,
+      "git_blob": "c5b431d07ab420b3228cd7baf802312716fda36e",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "f2a1d4e69d8987cdb5ceb00da23cbf33f08ff0220d39119a261faa53dc1db82a",
+      "stage": 50
+    },
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py": {
+      "activation": false,
+      "git_blob": "9626eee835fbe71daa4f5673231c29f12d47bd62",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "b5508148157dc26927206c6cd6d72721f0d12cd8f812d31d8628cc7a34336812",
+      "stage": 50
+    },
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication.py": {
+      "activation": false,
+      "git_blob": "ceb5f07f18b7a2b91821625d268cc72c24077a18",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "b44b8182b1363a592a42c675da20bc1a69cc75761615a29949590f1b44384902",
+      "stage": 51
+    },
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py": {
+      "activation": false,
+      "git_blob": "67aeb3f57edb03cfabd7ee12e58b4e83a944a7eb",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "39f2cd22cf794ea3efb2aeffc790f1e0bfd7423df2c694913b936a1593e8c4d0",
+      "stage": 51
+    },
+    "research/minimal_core/integration/r52_qualification_context_composition.py": {
+      "activation": false,
+      "git_blob": "6b2b5a102e36476d2690fcad10ead89987a8c6f9",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "ff2b6410810641ebeb5fb0e7469703f1369a55e8ae8699b0ce7244591c923fcd",
+      "stage": 52
+    },
+    "research/minimal_core/integration/r52_qualification_context_composition_independent.py": {
+      "activation": false,
+      "git_blob": "e195355ece9c5d7776aebaa65d3608765dc240e4",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "8d7cc6f0420b2491ec45dc68b6ca4757533d73e4b2d37bc5181b83fb5881b91b",
+      "stage": 52
+    },
+    "research/minimal_core/integration/r53_same_native_worker_qualification.py": {
+      "activation": false,
+      "git_blob": "5f95a923657b55313f73f20f89b1b51e11325f63",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "96015c2d6e3b5c2d5ee5456278c7ee7ff7f04f99a50038fb8813b497b32a589e",
+      "stage": 53
+    },
+    "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py": {
+      "activation": false,
+      "git_blob": "69b3097b349aeafd49219e935c4360468295704b",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "b97a20bb4888f8a33ef23eb6cd504250b94aa09c7a78d06fd1d6dee8552c5d77",
+      "stage": 53
+    },
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py": {
+      "activation": false,
+      "git_blob": "a0551372a335b253e5d7809329ba7da855f900b8",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "db33ab4a76d480f0c8d5991441f73214cf48299d59e2b6d45bcbf34656738b0c",
+      "stage": 54
+    },
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py": {
+      "activation": false,
+      "git_blob": "cdcda3198ccba925f8fafe82321e0191034ccd25",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "96ca864aa621b8a257baa59bdee1524ba1737e341bb30aa6c1bebd79b5af97f6",
+      "stage": 54
+    },
+    "research/minimal_core/integration/r55_same_native_qualification_custody.py": {
+      "activation": false,
+      "git_blob": "e97d003c2d8cc7d75ca02976411d1f5abed888bf",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "018b7e1748d8fa47c064fd2cc235821ce5f5f269f61a4933273344f6371a092c",
+      "stage": 55
+    },
+    "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py": {
+      "activation": false,
+      "git_blob": "619e7fcefaddc040f173643ade35c51ec7a07671",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "b17f486576c048487ed75f497e711dade11d4a831f02a838d14df28ab9bd9404",
+      "stage": 55
+    },
+    "research/minimal_core/integration/r56_same_native_qualification_publication.py": {
+      "activation": false,
+      "git_blob": "ace923498c4d1031b003a1b058484ecbff61c6ca",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "3d83ae384e017fec9f75b942000458f59d9b6a0dae8d0528795adf8a56104cfb",
+      "stage": 56
+    },
+    "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py": {
+      "activation": false,
+      "git_blob": "0eca641f056a845256d9d9ed8fc16107deb18d40",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "af4afdf8a2cb240cf72a2fb392f32666c4787da1df98b5b25b9bef82b2e757b6",
+      "stage": 56
+    },
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py": {
+      "activation": false,
+      "git_blob": "7cef596a8ffb3d9360d288b3a66edd1ed75a3927",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "e89f60bd0ab8f5f884994cb41eae47b500362815c79d592cb329364c9d3c1364",
+      "stage": 57
+    },
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py": {
+      "activation": false,
+      "git_blob": "02906d484fc72279d59fad74aee3025024d51ff5",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "f6ad539410a69b49e043d7cd0e75e635ea3749754eb051710031dddd329ef32e",
+      "stage": 57
+    },
+    "research/minimal_core/integration/r58_bounded_native_research_contract.py": {
+      "activation": false,
+      "git_blob": "03ef9a7338d10667ca954f02ee4917a8e9f9e1b2",
+      "mode": "100644",
+      "role": "retained_historical_variant_or_counterevidence",
+      "sha256": "7bbcfb4b99f0c2178ff420d35242f3d1d4a4d3aec1fc2f5b2d6e565372bda64a",
+      "stage": 58
+    },
+    "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py": {
+      "activation": false,
+      "git_blob": "d7dba1ed90b4cf1dc7e2c98d821479bfdc8a4ad5",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "75c45e7858cee2f618585406d519c042254f956fb0c2124452e014a610cc6f7e",
+      "stage": 58
+    },
+    "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py": {
+      "activation": false,
+      "git_blob": "4c4a332fce157576eec4120c55795e10cce24cde",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "bd2d236bb6392bfa645f294f5caa175b4eb9b87f5e19e49383679cb9fc8172a5",
+      "stage": 58
+    },
+    "research/minimal_core/integration/r59_scoped_research_operation_policy.json": {
+      "activation": false,
+      "git_blob": "5c5be0b289f03a9d78a09adeb07e5216c3a1b5b1",
+      "mode": "100644",
+      "role": "fixed_scoped_policy",
+      "sha256": "acc9e035553a5b4e9774820a383ed51425f5178a11b8ab343fd7131f5812590d",
+      "stage": 59
+    },
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification.py": {
+      "activation": false,
+      "git_blob": "a9a407755f24f20c2d1ebd1f02f226346bef97ce",
+      "mode": "100644",
+      "role": "scoped_research_component",
+      "sha256": "7188a456349cf744d1e36cbf515460a74f81365c906858a8b254d0e47bdf9fa7",
+      "stage": 59
+    },
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py": {
+      "activation": false,
+      "git_blob": "8620c5dea8cc7ab473120e67d4a5aaa3cb79fb86",
+      "mode": "100644",
+      "role": "verification_or_observation_support",
+      "sha256": "981b3eb1f6ecc56ac98ec063db9d6fc8b95b9e4bfce39fa5eae4110907d3abe4",
+      "stage": 59
+    },
+    "research/minimal_core/integration/r60_scoped_native_read_execution.py": {
+      "activation": false,
+      "git_blob": "b52baba9f8410145779ee03bc25785b993f44bb1",
+      "mode": "100644",
+      "role": "scoped_read_execution_review_entry",
+      "sha256": "fbc114812307a6be3bf523d70474a4f571d70ffe34f284e52e663ace437b5658",
+      "stage": 60
+    },
+    "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py": {
+      "activation": false,
+      "git_blob": "d194fa8e3787772ab8d32247444b334c9d552d30",
+      "mode": "100644",
+      "role": "independent_execution_review_entry",
+      "sha256": "b50071f85b4b484d8c06fc1aba6c71a7e39a27bde5b912189afd6920a5be785d",
+      "stage": 60
+    }
+  },
+  "standalone_import_audit": true,
+  "static_dependency_review_sha256": "01470aafa579eedbe3cdfe11348f46af7dde38f887b5c07c50543301caccb0f0",
+  "verification_fixture_sources": {
+    "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py": {
+      "git_blob": "04767f4265bb09fb8f58a240e6124351f500c860",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "0a6724e775fa78901dbfbd4cbd7a47f375740573462ca7d74ed5ac1ee1935c37",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py": {
+      "git_blob": "cf5d5d76fc57230d09286f956fec89b354c9fd7b",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "fb72105119f1386cf35b7b89316657a81ce28639fdfeb291996ca8bb067d1aac",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/integration/probe_native_integration_v9_r21_r36.py": {
+      "git_blob": "d11cfcd02ca36e1f3d3ec6f350e0c0e71b1e8353",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "22bbefaf1769d77ecbf6cf1cc38874a5242af7c9803a8f6f57df5814060dfa6a",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/integration/reconcile_derived_cycle_v9_r21_r10_independent_r2.py": {
+      "git_blob": "7b965c5b37a0ffc937154d23d98a0add20e7d0d2",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "bb63b173681e30cec61b0ac28d909303d8d276838bb9ea629f8be6cd82cd0e09",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py": {
+      "git_blob": "2d5739f27ea9eef4de7a1a995b22974f190480f5",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "40e9a4818cae27ce7ac5fb2397c8246e7df63dc2c6e14cc78f4a9e50d26a0b06",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    },
+    "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py": {
+      "git_blob": "704226bb86ef5b6f0793168161afabd0536d8abd",
+      "included_in_candidate_tree": false,
+      "role": "isolated_verification_source_only",
+      "sha256": "508729f207b4dd9ed1da3565e78a0c49e4dbaa04a7d96fb0b0aa56a157e82ea3",
+      "source_commit": "17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9"
+    }
+  }
+}
