@@ -1,0 +1,183 @@
+name: Central Core Native R21 R56 R1 same Native qualification publication Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r56-r1-same-native-qualification-publication.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r21-r56-publication
+  cancel-in-progress: false
+jobs:
+  publisher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      generation_one: ${{ steps.publish.outputs.generation_one }}
+      generation_two: ${{ steps.publish.outputs.generation_two }}
+      floor: ${{ steps.publish.outputs.floor }}
+      boot_id: ${{ steps.publish.outputs.boot_id }}
+      runner_name: ${{ steps.publish.outputs.runner_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Re-evaluate R55 independent and construct fixed two-generation publication
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '6f14c5672455c9b0bc4bb016e8813720f101b252'
+          test "$(git rev-parse HEAD^^{tree})" = '877471eafd7e2f74d100664d89d570c77fa7f2eb'
+          test "$(git rev-parse HEAD^^)" = '34faf7fd2a8236b380cf44837bee3db8cc3d063b'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          test "$(git hash-object 'research/minimal_core/integration/r45_checkpoint_publication_sandbox.py')" = '1b94d4364683f101fd01cff0a43a0028f52c0d52'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody.py')" = 'c5b431d07ab420b3228cd7baf802312716fda36e'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py')" = '9626eee835fbe71daa4f5673231c29f12d47bd62'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_independent.py')" = '0276d541399718325ade43bfa00e7ab24573225d'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_store.py')" = '5a066b58d9548b8560437f39b2d4d999375d96bc'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification_independent.py')" = 'aaa811a4e2df72f4235e5396598845a36b0e1fc4'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification.py')" = '6a316765bbb0c6e6029fd455285de4979b57e7fb'
+          test "$(git hash-object 'research/minimal_core/integration/r47_scoped_condition_gate.py')" = 'efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_mission_contract_types_v0_20.py')" = '08546c89faf223abc0d21f0504c02ab2fc481a47'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py')" = '954bc972495037bc6f3918747954933c979465da'
+          test "$(git hash-object 'research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py')" = 'a2dfb448c1908bd4ca28de96df92052999248ae8'
+          test "$(git hash-object 'research/minimal_core/integration/r43_monotone_checkpoint_store.py')" = '2f9a2c33cedbec202afdd1da0b012df3ebf213f4'
+          test "$(git hash-object 'research/minimal_core/integration/r42_witnessed_reservation_independent.py')" = 'ab2648692fea90894e72979ff121456ab0efeda0'
+          test "$(git hash-object 'research/minimal_core/integration/r42_witnessed_reservation_commit.py')" = '87bf6d46d48e611b263ee466c9b07dd220d6d099'
+          test "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_journal.py')" = '9e1b8fc4dfaa963018dd28b719f823da2ef975d3'
+          test "$(git hash-object 'research/minimal_core/integration/r40_scoped_resource_policy.py')" = '56e9631cf30e2bf171037dc2e59b2d3bff4e58e0'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_join.py')" = 'c105e97938557eb7f21c0eee263d2ff81abd8072'
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication.py')" = 'ceb5f07f18b7a2b91821625d268cc72c24077a18'
+          test "$(git hash-object 'research/minimal_core/integration/r55_same_native_qualification_custody.py')" = 'e97d003c2d8cc7d75ca02976411d1f5abed888bf'
+          test "$(git hash-object 'research/minimal_core/integration/r55_same_native_qualification_custody_independent.py')" = '619e7fcefaddc040f173643ade35c51ec7a07671'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint.py')" = 'a0551372a335b253e5d7809329ba7da855f900b8'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py')" = 'cdcda3198ccba925f8fafe82321e0191034ccd25'
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification.py')" = '5f95a923657b55313f73f20f89b1b51e11325f63'
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification_independent.py')" = '69b3097b349aeafd49219e935c4360468295704b'
+          git diff --quiet 'c10037b780eb4634279669291c4de035ea8efe37' '454c9e92a1b80ee5d7326c056e654611e8daf8f7' -- runtime
+          D="$RUNNER_TEMP/r56-publisher"; mkdir "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16516626273/zip" -o "$RUNNER_TEMP/r55-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r56_same_native_qualification_publication.py' prepare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r55-independent.zip" "$D"
+      - name: Publish two immutable generations with real non-force ref advances
+        id: publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="$RUNNER_TEMP/r56-publisher"
+          P="research/minimal_core/evidence/integration/central-core-native-r21-r56-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/publication"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          remote() { git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1; }
+          test "$(remote)" = "$GITHUB_SHA"
+          test ! -e "$P"; mkdir -p "$P"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          EXPECTED="$GITHUB_SHA"
+          for n in 0001 0002; do
+            test "$(remote)" = "$EXPECTED"
+            cp "$D/generation-$n.json" "$P/generation-$n.json"
+            git add -- "$P/generation-$n.json"
+            test "$(git diff --cached --name-status)" = "$(printf 'A\t%s/generation-%s.json' "$P" "$n")"
+            git commit -m "research: publish R56 same Native qualification generation $n"
+            NEW="$(git rev-parse HEAD)"
+            test "$(git rev-parse HEAD^)" = "$EXPECTED"
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+            test "$(remote)" = "$NEW"
+            printf '%s %s\n' "$n" "$NEW" >> "$D/published-refs.txt"
+            EXPECTED="$NEW"
+            if [ "$n" = 0001 ]; then G1="$NEW"; else G2="$NEW"; fi
+          done
+          FLOOR="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$D/generation-0002.json")"
+          printf 'generation_one=%s\ngeneration_two=%s\nfloor=%s\nboot_id=%s\nrunner_name=%s\n' "$G1" "$G2" "$FLOOR" "$(cat /proc/sys/kernel/random/boot_id)" "$RUNNER_NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r56-publisher-evidence
+          path: ${{ runner.temp }}/r56-publisher
+          if-no-files-found: warn
+  consumer:
+    needs: publisher
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Independently observe remote ref and reconstruct the current published generation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHER_RESULT: ${{ needs.publisher.result }}
+          G1: ${{ needs.publisher.outputs.generation_one }}
+          G2: ${{ needs.publisher.outputs.generation_two }}
+          FLOOR: ${{ needs.publisher.outputs.floor }}
+          PRODUCER_BOOT: ${{ needs.publisher.outputs.boot_id }}
+          PRODUCER_RUNNER: ${{ needs.publisher.outputs.runner_name }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="$RUNNER_TEMP/r56-consumer"; mkdir "$D"
+          printf "publisher_result=%s\n" "$PUBLISHER_RESULT" > "$D/publisher-status.txt"
+          test "$PUBLISHER_RESULT" = success
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          remote() { git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1; }
+          BEFORE="$(remote)"; test "$BEFORE" = "$G2"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch --no-tags origin "refs/heads/$B"
+          test "$(git rev-parse FETCH_HEAD)" = "$BEFORE"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16516626273/zip" -o "$RUNNER_TEMP/r55-independent.zip"
+          AFTER="$(remote)"; test "$AFTER" = "$BEFORE"
+          printf '%s\n%s\n' "$BEFORE" "$AFTER" > "$D/remote-observations.txt"
+          python3 -I -B 'research/minimal_core/integration/r56_same_native_qualification_publication.py' consume "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r55-independent.zip" "$D" "$G1" "$G2" "$BEFORE" "$AFTER" "$PRODUCER_BOOT" "$PRODUCER_RUNNER" "$FLOOR"
+          test "$(remote)" = "$AFTER"
+      - name: Persist exact R56 consumer evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          G2: ${{ needs.publisher.outputs.generation_two }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r56-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/consumer"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          REMOTE="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)"
+          if [ -n "$G2" ]; then test "$REMOTE" = "$G2"; else test "$REMOTE" = "$GITHUB_SHA"; fi
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch --no-tags origin "refs/heads/$B"
+          test "$(git rev-parse FETCH_HEAD)" = "$REMOTE"
+          git merge --ff-only "$REMOTE"
+          test "$(git rev-parse HEAD)" = "$REMOTE"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r56-consumer" ]; then cp -r "$RUNNER_TEMP/r56-consumer"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r56-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() else dict(status='R56_R1_SANDBOX_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False,reservation_created=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R56 R1 same Native qualification publication evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r56-same-native-qualification-publication-sandbox
+          path: ${{ runner.temp }}/r56-consumer
+          if-no-files-found: warn
