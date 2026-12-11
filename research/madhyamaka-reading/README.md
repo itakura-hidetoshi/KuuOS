@@ -206,3 +206,4 @@
 - 07.25：[老死に服することと有限の持続](readings/07-25.md)・[Lean単体検査](verification/07-25-lean-web-01.md)
 - 07.26：[住を支えるものと説明の終端](readings/07-26.md)・[Lean単体検査](verification/07-26-lean-web-01.md)
 - 07.27：[終了の前後と独立した滅相](readings/07-27.md)・[Lean単体検査](verification/07-27-lean-web-01.md)
+- 07.28：[持続しないことと、滅する主体がないこと](readings/07-28.md)・[Lean単体検査](verification/07-28-lean-web-01.md)
