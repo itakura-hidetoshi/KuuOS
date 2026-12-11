@@ -8,7 +8,9 @@ The project includes an independent strict Kuu foundation in Lean 4, concrete hi
 
 [Roadmap](ROADMAP.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Formal library](formal/) · [Governance](GOVERNANCE.md)
 
-## Current status — 10 December 2026 (JST)
+## Recorded baseline — 10 December 2026 (JST)
+
+**Naming update — 11 December 2026 (JST):** The formal name of the native integration series is **KuuOS Central Core Native (空OS中枢核)**. Minimal Core remains the foundational design and historical series name. See the [Central Core Native naming and compatibility](docs/KUUOS_CENTRAL_CORE_NATIVE_NAMING_v1.md). The baseline below retains its original source scope; the rename is not a runtime promotion.
 
 Fixed source snapshot: [canonical main `3e0bc24ba290fc0d199380ba114ad2d24d9914d9`](https://github.com/itakura-hidetoshi/KuuOS/commit/3e0bc24ba290fc0d199380ba114ad2d24d9914d9), following the integration of Native v0.22 R36. This is a recorded source-bound observation, not a live dashboard.
 
@@ -16,7 +18,7 @@ Fixed source snapshot: [canonical main `3e0bc24ba290fc0d199380ba114ad2d24d9914d9
 | --- | --- |
 | Strict Kuu (空) | Independent boundary-typed path presentation, exact quotient relations, strict two-dimensional comparison and descent. [Presentation](formal/Kuu/Presentation.lean), [Strict](formal/Kuu/Strict.lean). |
 | Qi / C60 / F112 | Merged through v6.63 R3: selected strict and non-strict descent, bicategorical constructions, genuine native witnessed higher transport, incidence and conditional path independence. [#3741](https://github.com/itakura-hidetoshi/KuuOS/pull/3741) |
-| Minimal Core | v0.1 opt-in native store boundary merged ([#3720](https://github.com/itakura-hidetoshi/KuuOS/pull/3720)); Native v0.22 R36 formally integrated ([#3742](https://github.com/itakura-hidetoshi/KuuOS/pull/3742)) within non-effect scope. |
+| Central Core Native (historical Minimal Core lineage) | v0.1 opt-in native store boundary merged ([#3720](https://github.com/itakura-hidetoshi/KuuOS/pull/3720)); Native v0.22 R36 formally integrated ([#3742](https://github.com/itakura-hidetoshi/KuuOS/pull/3742)) within non-effect scope. |
 | CodeAI | Canonical v0.5 prior-proof kernel memory; independently checked R117 R3 research lineage remains in draft integration review ([#3671](https://github.com/itakura-hidetoshi/KuuOS/pull/3671)). CodeAI-assisted Qi mathematics is a separate integrated series. |
 | VerifyOS | v0.17 canonical runtime; v0.24 R2 synthetic diagnostic merged ([#3668](https://github.com/itakura-hidetoshi/KuuOS/pull/3668)); v0.25 synthetic IPC candidate checked but draft ([#3670](https://github.com/itakura-hidetoshi/KuuOS/pull/3670)). |
 | CI | Source- and dependency-bound verified Lean cache reuse, including additive first-parent inheritance ([#3643](https://github.com/itakura-hidetoshi/KuuOS/pull/3643), [#3687](https://github.com/itakura-hidetoshi/KuuOS/pull/3687)). |
@@ -97,15 +99,15 @@ Reflection / Explanation → Learn / Revise → Renewed observation
 
 These names describe responsibilities, not uniform implementation maturity. See the formal [PlanOS grant](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), [ObserveOS receipt](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean) and [WORLD supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean).
 
-### Minimal Core Native v0.22
+### KuuOS Central Core Native — v0.22 R36
 
-Minimal Core integrates existing native stores and kernels rather than creating a separate authority system. [v0.1](docs/KUUOS_MINIMAL_CORE_v0_1.md) provides the opt-in checked store boundary. R36 preserves the v0.21 legacy prefix and connects native migration, receipt-bound store recovery, current source observation, belief revision, future-only learning and non-effect candidate cycles.
+Central Core Native is the condition-bound integration core of KuuOS: it coordinates observation, memory, reasoning, decision, planning, separately authorized action, reflection and future-only learning through existing native stores and kernels rather than creating a separate authority system. The Minimal Core principles remain its foundation. [v0.1](docs/KUUOS_MINIMAL_CORE_v0_1.md) provides the opt-in checked store boundary. R36 preserves the v0.21 legacy prefix and connects native migration, receipt-bound store recovery, current source observation, belief revision, future-only learning and non-effect candidate cycles.
 
 Read the [kernel](runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py), [migration](runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py), [store](runtime/kuuos_autonomous_mission_cycle_store_v0_22.py), [live continuation](runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py), [certified segment store](runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py) and [R36 inspection](runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py).
 
 [R36 independent CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48541894465), [R4 preparation](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48548883554) and [Governance](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48552228781) succeeded within their scopes. The formal merge added 96 files without replacing or deleting existing sources. Certified candidates reached native cycle 4 and research cycle 7; historical recovery is not a fresh effect or active cycle.
 
-Whole-worker CPU accounting, production clock and resource policy, automatic initial lock creation interruption recovery, power-loss durability, general formal refinement and current production eligibility remain unestablished. The separate [v0.2 draft #3721](https://github.com/itakura-hidetoshi/KuuOS/pull/3721) is not wholly merged; its historical runtime source is retained in R36.
+The integrated runtime remains R36. Subsequent R37–R47 research has independently checked scoped whole-worker resource observations, time/context compatibility, reservations, recovery, checkpoint custody and non-effect condition assessment on the research branch. [R47 R3 independent CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48745949476) is a recorded research result, not a main integration or execution grant. Production clock and resource policy, current execution authority, general formal refinement, automatic initial lock creation interruption recovery and power-loss durability remain unestablished. The separate [v0.2 draft #3721](https://github.com/itakura-hidetoshi/KuuOS/pull/3721) is not wholly merged; its historical runtime source is retained in R36.
 
 ## 5. Specialized implementations and cross-domain research
 

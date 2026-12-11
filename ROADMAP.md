@@ -1,6 +1,8 @@
 # KuuOS / 空OS — Research Roadmap
 
-**Recorded canonical snapshot: 10 December 2026 (JST).**
+**Recorded canonical snapshot: 10 December 2026 (JST); formal native-series naming update: 11 December 2026 (JST).**
+
+The native integration series is **KuuOS Central Core Native (空OS中枢核)**. [Central Core Native naming and compatibility](docs/KUUOS_CENTRAL_CORE_NATIVE_NAMING_v1.md) defines the name, relationship to Minimal Core, and retained source/receipt identities. The baseline and other research tracks below keep their original recorded scope.
 
 [README](README.md) · [Fourfold Core](docs/KUOS_FOURFOLD_CORE_v0_1.md) · [Core Charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/3e0bc24ba290fc0d199380ba114ad2d24d9914d9/ROADMAP.md)
 
@@ -11,7 +13,7 @@ This roadmap covers the independent mathematical foundation, concrete presentati
 - Canonical main: [`3e0bc24ba290fc0d199380ba114ad2d24d9914d9`](https://github.com/itakura-hidetoshi/KuuOS/commit/3e0bc24ba290fc0d199380ba114ad2d24d9914d9), tree `4a1dd87de7f80854febcc8a648da2bb5f9e81de2`.
 - Pinned Lean v4.30.0-rc2 and mathlib `5450b53e5ddc75d46418fabb605edbf36bd0beb6`.
 - [Protected Lean 4.31 PR #1558](https://github.com/itakura-hidetoshi/KuuOS/pull/1558) remains Draft / Open and validation-only.
-- The recorded frontier is Qi v6.63 R3 and Minimal Core Native v0.22 R36, both merged. CodeAI R117 R3 and VerifyOS v0.25 remain draft integration proposals.
+- At that recorded snapshot, Qi v6.63 R3 and Native v0.22 R36 (historical Minimal Core Native lineage, now named Central Core Native) were merged. CodeAI R117 R3 and VerifyOS v0.25 remain draft integration proposals.
 
 | State | Meaning |
 | --- | --- |
@@ -98,9 +100,9 @@ Evidence: [Sandbox 48535017644](https://github.com/itakura-hidetoshi/KuuOS/actio
 
 Formal interfaces: [PlanOS external grant](formal/KUOS/PlanOS/ExternalCommitAuthorizationGrantV0_45.lean), [ObserveOS effect receipt](formal/KUOS/ObserveOS/WorldHostEffectObservationReceiptV0_4.lean), [WORLD bounded supervisor](formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean). Prior Lean-to-Python work includes [#3622](https://github.com/itakura-hidetoshi/KuuOS/pull/3622), [#3626](https://github.com/itakura-hidetoshi/KuuOS/pull/3626) and [#3628](https://github.com/itakura-hidetoshi/KuuOS/pull/3628); [#3629](https://github.com/itakura-hidetoshi/KuuOS/pull/3629) remains a separate draft public-root proposal in the recorded lineage. A formal receipt type does not authenticate a real external effect.
 
-### D1. Minimal Core Native v0.22 — formal integration complete in scope
+### D1. KuuOS Central Core Native v0.22 — R36 formal integration complete in scope
 
-Minimal Core reuses existing native kernels and store formats, without inventing another database or authority system.
+Central Core Native builds on Minimal Core principles and reuses existing native kernels and store formats, without inventing another database or authority system. The formal name applies to the integration series, not to a new schema, theorem authority, or release.
 
 | Stage | Scope |
 | --- | --- |
@@ -130,13 +132,17 @@ The manifest explicitly keeps native promotion, current native execution eligibi
 
 | Proposed gate | Required conditions (not yet certified) |
 | --- | --- |
-| Whole-worker resource observation (proposed R37) | Actual worker and descendant CPU measurement, exact scope and identity binding, start/end checks, fail closed on missing/ambiguous accounting or budget overflow. Historical usage is not current admission; cooperative meters are not hard preemption. |
+| Whole-worker resource observation and qualification | Actual worker and descendant CPU measurement, exact scope and identity binding, start/end checks, fail closed on missing/ambiguous accounting or budget overflow. Historical usage is not current admission; cooperative meters are not hard preemption. |
 | Production time and resource policy | Separate logical history, current wall-clock observation, expiry, clock authority and policy. Refuse stale, rolled-back and expired context. |
 | Initial lock recovery and persistence | Recover an interrupted first lock creation without adopting unknown state or overwriting evidence; separate cooperative local-writer recovery from power-loss durability and mixed/hostile writers. |
 | Runtime-to-formal refinement | Exact component, source and history correspondence; cross-store and descent obligations; preserve original assumptions and prior evidence. |
 | Current qualification and effect authorization | Re-observe scope, revocation, actual worker identity and resources at use; require separately authorized action and independently observed effect evidence. No automatic activation. |
 
-Use bounded non-effect trials, real fault injection and separate-runner reconstruction. R37 is a proposed research direction, not implemented or certified work. Keep v0.1/v0.21/v0.22 compatibility and all historical counterevidence.
+Use bounded non-effect trials, real fault injection and separate-runner reconstruction. Subsequent R37–R47 research is independently checked in scoped trials, not yet merged into the R36 canonical runtime. [R47 R3 independent CI](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48745949476) checks a diagnostic condition gate using real cgroup observations of a non-effect fixture, not a positive Native execution qualification. Expiry of one diagnostic window is not global irrevocable revocation of other windows. Keep v0.1/v0.21/v0.22 compatibility and all historical counterevidence.
+
+### D3. Central Core Native — next integration gates
+
+Retain R37–R47 research sources and failures; construct exact source-bound integration candidates, then Sandbox, independent CI and Governance before adoption. Next work: persistent qualification-state and cancellation semantics; binding them to the actual Native owner/worker and evidence; explicit production policy and independently authorized effect boundaries. The canonical R36 runtime and the independently checked research frontier are distinct. The current production eligibility remains HOLD.
 
 ## E. CodeAI — contextual proof reuse and obstruction-aware research
 
