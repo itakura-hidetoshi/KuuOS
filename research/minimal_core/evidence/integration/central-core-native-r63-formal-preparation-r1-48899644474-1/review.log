@@ -1,0 +1,32 @@
+Preparing worktree (detached HEAD 2b5507461)
+{
+  "authority": false,
+  "base": "1ed442fbe647f3b99f1e81e2ded643d5a92f710e",
+  "base_tree": "620c7e78b0e7650a23121411b39b963593bc7934",
+  "candidate_commit": "2b55074611f0b5bc300714f33975c9033892435c",
+  "candidate_live_reexecution_certified": false,
+  "candidate_manifest_blob": "84a9e4fc6f698887747a588270c00fc7e2b7385c",
+  "candidate_manifest_sha256": "a31c9aafd82514963b4fe9be88701d6b15f10602a155d30ec6cd8b56b1f16b7d",
+  "candidate_tree": "eb12826b3ea259e30d17fd4135be8b514cb11166",
+  "current_native_execution_eligibility": "HOLD",
+  "deletions": 0,
+  "execution_permission": false,
+  "failed_historical_variants_retained": 2,
+  "formal_candidate_ready_for_governance_review": false,
+  "governance_certified": false,
+  "independent_archive_members": 940,
+  "manifest_additions": 1,
+  "normal_import_probes": 9,
+  "normal_optimized_import_projection_exact": true,
+  "optimized_import_probes": 9,
+  "production_activation": false,
+  "replacements": 0,
+  "retained_prior_source_members": {
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json": 72,
+    "docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json": 95
+  },
+  "source_additions": 9,
+  "source_review_certified": true,
+  "status": "R63_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS"
+}
+

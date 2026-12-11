@@ -1,0 +1,43 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "base": "1ed442fbe647f3b99f1e81e2ded643d5a92f710e",
+  "base_tree": "620c7e78b0e7650a23121411b39b963593bc7934",
+  "candidate_commit": "2b55074611f0b5bc300714f33975c9033892435c",
+  "candidate_live_reexecution_certified": false,
+  "candidate_manifest_blob": "84a9e4fc6f698887747a588270c00fc7e2b7385c",
+  "candidate_manifest_sha256": "a31c9aafd82514963b4fe9be88701d6b15f10602a155d30ec6cd8b56b1f16b7d",
+  "candidate_tree": "eb12826b3ea259e30d17fd4135be8b514cb11166",
+  "current_base_matches": true,
+  "current_native_execution_eligibility": "HOLD",
+  "deletions": 0,
+  "execution_permission": false,
+  "failed_historical_variants_retained": 2,
+  "files": {
+    "candidate-manifest.json": "a31c9aafd82514963b4fe9be88701d6b15f10602a155d30ec6cd8b56b1f16b7d",
+    "import-projection.json": "120c9ed0708f3a3b58a7b0a4b8cf97eafb0007d5e027c25c064d3e1f2a3e684a",
+    "independent-archives.json": "2f48ffe77c83453bb59fe14cecd33124dfc7f614c06e2039e61643a4dafda88d",
+    "result.json": "46d3866c9d892645ac24c856c956303b72536b96615a7f98b88a8ba89715db6b",
+    "review.log": "4c937619d22c2c840d509870eff6a7dcfc1d44e757e243c3ce5fdff80935968f"
+  },
+  "formal_candidate_ready_for_governance_review": false,
+  "governance_certified": false,
+  "independent_archive_members": 940,
+  "manifest_additions": 1,
+  "normal_import_probes": 9,
+  "normal_optimized_import_projection_exact": true,
+  "observed_main_at_publication": "1ed442fbe647f3b99f1e81e2ded643d5a92f710e",
+  "optimized_import_probes": 9,
+  "production_activation": false,
+  "replacements": 0,
+  "retained_prior_source_members": {
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json": 72,
+    "docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json": 95
+  },
+  "run_id": "48899644474",
+  "runner": "GitHub Actions 1000448632",
+  "source_additions": 9,
+  "source_review_certified": true,
+  "status": "R63_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS",
+  "tested_head": "83f0cb8724d5dc77eecead6b03d9f02fae23b9bc"
+}
