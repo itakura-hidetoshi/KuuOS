@@ -181,3 +181,5 @@
 - [読解 07.11 観三相品第七 第十一偈（梵文7.10）・生時と作用の到達](readings/07-11.md)・[Lean](lean/Ch07V11ScopedContact.lean)・[検査記録](verification/07-11-lean-web-01.md)。
 
 - [読解 07.12 観三相品第七 第十二偈（梵文7.11）・不到と作用範囲](readings/07-12.md)・[Lean](lean/Ch07V12ScopedNonarrival.lean)・[検査記録](verification/07-12-lean-web-01.md)。
+
+- [読解 07.13 観三相品第七 第十三偈（梵文7.12）・相違から作用を立てる理由の反転](readings/07-13.md)・[Lean](lean/Ch07V13OppositionBridge.lean)・[検査記録](verification/07-13-lean-web-01.md)。
