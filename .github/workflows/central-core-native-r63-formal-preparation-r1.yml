@@ -1,0 +1,88 @@
+name: Central Core Native R61-R63 formal preparation R1 exact source review
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r63-formal-preparation-r1.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r63-formal-preparation-r1
+  cancel-in-progress: false
+jobs:
+  source-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact research parent and current canonical base
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'a33c90ef43e718036f6734eaab7c1c336b3d37fc'
+          test "$(git rev-parse HEAD^^{tree})" = 'f2bbe06668c095ea8ec4c6f0d47adcfd88a04a32'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/prepare_central_core_native_r63_formal_candidate_r1.py' '.github/workflows/central-core-native-r63-formal-preparation-r1.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '1ed442fbe647f3b99f1e81e2ded643d5a92f710e'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '1ed442fbe647f3b99f1e81e2ded643d5a92f710e'
+          D="$RUNNER_TEMP/r63-formal-evidence"; mkdir -p "$D"
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r63-formal-r61.zip
+          download 16574134762 r63-formal-r62.zip
+          download 16582106580 r63-formal-r63.zip
+      - name: Exact independent archives and detached candidate source review
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r63-formal-evidence"
+          env -i PATH=/usr/bin:/bin LANG=C.UTF-8 HOME="$HOME" python3 -I -B 'research/minimal_core/integration/prepare_central_core_native_r63_formal_candidate_r1.py' "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r63-formal-candidate" "$D" "$RUNNER_TEMP/r63-formal-r61.zip" "$RUNNER_TEMP/r63-formal-r62.zip" "$RUNNER_TEMP/r63-formal-r63.zip" 2>&1 | tee "$D/review.log"
+      - name: Reobserve canonical base and retain evidence append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r63-formal-preparation-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r63-formal-evidence" ]; then cp -r "$RUNNER_TEMP/r63-formal-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ['VERIFY_OUTCOME']=='success' else dict(status='R63_FORMAL_PREPARATION_R1_HOLD',authority=False,execution_permission=False,production_activation=False)
+          r.update(observed_main_at_publication=os.environ['OBSERVED'],current_base_matches=os.environ['OBSERVED']=='1ed442fbe647f3b99f1e81e2ded643d5a92f710e',tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R61-R63 formal preparation R1 source review evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED" = '1ed442fbe647f3b99f1e81e2ded643d5a92f710e'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r63-formal-preparation-r1
+          path: ${{ runner.temp }}/r63-formal-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
