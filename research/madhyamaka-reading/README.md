@@ -202,3 +202,4 @@
 
 - [読解 07.22 観三相品第七 第二十二偈（梵文7.21）・生滅の相と不滅の条件](readings/07-22.md)・[Lean](lean/Ch07V22ScopedCessation.lean)・[検査記録](verification/07-22-lean-web-01.md)。
 - 07.23：[住相の三候補と条件付き持続](readings/07-23.md)・[Lean単体検査](verification/07-23-lean-web-01.md)
+- 07.24：[滅の進行と住の排他条件](readings/07-24.md)・[Lean単体検査](verification/07-24-lean-web-01.md)
