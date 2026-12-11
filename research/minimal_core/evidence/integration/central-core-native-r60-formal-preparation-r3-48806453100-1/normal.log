@@ -1,0 +1,87 @@
+R40 R4 historical reuse normal {"authority":false,"complete":false,"current_file_reads_cached":false,"current_owner_worker_clock_checks_cached":false,"execution_permission":false,"scope":"single_invocation_historical_reconstruction_only","source_main":"dae017a705a8edb3587db5dca916a91a24714855","source_modules_unchanged":true,"stats":[{"bypasses":0,"calls":1908,"entries":25,"hit_decode_cpu_ns":4729953,"hits":1883,"key_cpu_ns":1829756,"label":"Archive.restore","misses":25,"original_cpu_ns":31713083},{"bypasses":0,"calls":252,"entries":7,"hit_decode_cpu_ns":35985880,"hits":245,"key_cpu_ns":186002706,"label":"terminal_read.replay_record","misses":7,"original_cpu_ns":36087649}]}
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 516, in <module>
+    elif op=="worker":worker(*map(Path,sys.argv[2:5]),*sys.argv[5:])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 452, in worker
+    old.worker(repo,root,out,mode,anchor_json,label,service_pid,protected_path,head)
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 212, in worker
+    old.worker(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 147, in worker
+    try:old.worker(repo,root,out,mode,anchor_json)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 295, in worker
+    worker_inner(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 275, in worker_inner
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 186, in run
+    deny('wrong_R27_receipt',lambda:call(pa,ta,receipt=rb+b' '),'r28_R27_receipt')
+       ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 177, in positive
+    observations.append(z);return ticket
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 131, in hook
+    obs,meas=m.inspect(*args)
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 234, in actual
+    obs,measurement=m.inspect(*args)
+                    ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r38_native_clock_sandbox.py", line 115, in wrap
+    obs,meas=real(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 159, in wrapped
+    obs,measurement=original(*args,**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 260, in wrapped
+    obs,meas=original(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 142, in wrapped
+    obs,meas=original(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py", line 132, in inspect
+    initial=meter.step('initial_exact_pair',lambda:exact_pair(parent,data,old))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py", line 123, in step
+    try:result=fn()
+               ^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py", line 132, in <lambda>
+    initial=meter.step('initial_exact_pair',lambda:exact_pair(parent,data,old))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py", line 99, in exact_pair
+    with parent._locked():
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/runtime/kuuos_autonomous_mission_cycle_store_v0_22.py", line 183, in _locked
+    fd=os.open(path,os.O_RDWR|os.O_NOFOLLOW|os.O_NONBLOCK)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/runner/work/_temp/r40-evidence/live-normal/fresh/parents/4e392f530495712a748a01e55cf52758a1bb5b54ab0c513c4f3b83ed70b95679/.native-v022.lock'
+R40 normal HOLD WORKER_NONZERO {'usage_usec': 6530656, 'user_usec': 6314535, 'system_usec': 216121}
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 517, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 361, in measure
+    old.measure(repo,root,out,uid,gid,mode,home,py)
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 175, in measure
+    need(d["result"]=="OBSERVED_RESEARCH_ONLY" and d["refusal"] is None,"r40_worker_hold")
+  File "/home/runner/work/_temp/r60-candidate-live/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 23, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r40_worker_hold

@@ -1,0 +1,24 @@
+{
+  "R2_archive_members": 8,
+  "R60_independent_archive_members": 400,
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "candidate_commit": "a8f2a60ae154280bbe6bacb64cfcefec342b9810",
+  "candidate_root": "/home/runner/work/_temp/r60-candidate-live",
+  "candidate_tree": "91a07568f63fac3da68339d314f790d27148b368",
+  "entrypoint": "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+  "entrypoint_git_blob": "b52baba9f8410145779ee03bc25785b993f44bb1",
+  "execution_permission": false,
+  "historical_reference_commit": "dae017a705a8edb3587db5dca916a91a24714855",
+  "historical_reference_root": "/home/runner/work/_temp/r60-reference",
+  "historical_reference_tree": "00f1bd628817bf0e9cd4f7b42b67eb6f29915dc2",
+  "previous_independent_boot": "072deb47-484e-4b0c-847e-91cbdc55aaea",
+  "previous_independent_runner": "GitHub Actions 1000448353",
+  "research_verification_head": "334d71c6c4887675730cc934e2384c3cc8d21752",
+  "scope": "candidate live reexecution with pinned test-only inputs",
+  "source_counts": {
+    "R2_observed_import_sources": 206,
+    "candidate_sources": 72,
+    "retained_R36_sources": 95
+  }
+}
