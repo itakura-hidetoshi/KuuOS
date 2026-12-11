@@ -1,0 +1,1 @@
+{"archive_sha256":"4f0e7938b4a46de3c70592e06b03ef62566dd740e74ffae8035613a9a0268cac","authority":false,"crc":true,"exact_git_bytes":true,"execution_permission":false,"failed_modes":["normal","optimized"],"members":31,"native_contract_evaluation_not_reached":true,"obstruction":"ModuleNotFoundError: common_service","secondary":"r57_service_ready"}
