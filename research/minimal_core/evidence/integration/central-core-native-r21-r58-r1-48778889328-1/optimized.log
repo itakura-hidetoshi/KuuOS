@@ -1,0 +1,19 @@
+R57 service: ModuleNotFoundError("No module named 'common_service'")
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r58_bounded_native_research_contract.py", line 389, in <module>
+    elif op=="measure":measure(*map(Path,sys.argv[2:5]),int(sys.argv[5]),int(sys.argv[6]),*sys.argv[7:])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r58_bounded_native_research_contract.py", line 292, in measure
+    old.measure(repo,root,out,uid,gid,mode,home,py)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 155, in measure
+    d=m.observation(uid,gid,args,str(root),home,dict(cpu_usec=p.CPU,wall_ns=p.WALL))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r58_bounded_native_research_contract.py", line 289, in <lambda>
+    m.observation=lambda *a:observed(repo,out,mode,original,*a)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r58_bounded_native_research_contract.py", line 257, in observed
+    need(select.select([rr],[],[],10)[0] and os.read(rr,1)==b"R","r57_service_ready")
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r58_bounded_native_research_contract.py", line 19, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: r57_service_ready
