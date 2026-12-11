@@ -1,0 +1,137 @@
+{
+  "actual_lock_copies": [
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/0def5db877b2712c659cf52e60bcca1d21bf5408c7e30505b1417393b22de1b8/.native-v022.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/3df29968025f12c9fc39bf54c8a6c49e5635ea11998ff5eb09dd195e785b510e/.native-v022.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/4e392f530495712a748a01e55cf52758a1bb5b54ab0c513c4f3b83ed70b95679/.native-v022.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/07c6915bd9edb375273fc534381a0adf03d5fe2515baa9c74c654c9fbb9c0508/.native-segment-v022-r35.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/3108bac271b06462630bd89e242bafc094fa399500cfc4660f7bb99628e95e24/.native-segment-v022-r35.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/ab42e6cedd4cf023d05d01df57f7897071fef0bb4311e8d2f4085e8b4ce740b5/.native-segment-v022-r35.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/192195de9fd7ac52efbe3a9a446680a0f2b5d1cf8077ba2fda92dc8620ba7875/.native-segment-v022-r35.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/502c95d6c01c4a571fc106b7cad5a4d233adb2d0c98ff3a1a9585315a064d348/.native-segment-v022-r35.lock"
+    },
+    {
+      "copied_mode": "0644",
+      "fault_copy_writes": [
+        "seal.json",
+        "resource-measurement.json"
+      ],
+      "historical_mode": "0644",
+      "lock_rw": true,
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/9708dd019ff404e92f211b49634ac9c8f746aa16113fb04df6035dcf4699872a/.native-segment-v022-r35.lock"
+    }
+  ],
+  "authority": false,
+  "execution_permission": false,
+  "historical_sources_unchanged": true,
+  "production_policy_changed": false,
+  "readonly_reproductions": [
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/0def5db877b2712c659cf52e60bcca1d21bf5408c7e30505b1417393b22de1b8/.native-v022.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/3df29968025f12c9fc39bf54c8a6c49e5635ea11998ff5eb09dd195e785b510e/.native-v022.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/parents/4e392f530495712a748a01e55cf52758a1bb5b54ab0c513c4f3b83ed70b95679/.native-v022.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/07c6915bd9edb375273fc534381a0adf03d5fe2515baa9c74c654c9fbb9c0508/.native-segment-v022-r35.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/3108bac271b06462630bd89e242bafc094fa399500cfc4660f7bb99628e95e24/.native-segment-v022-r35.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/normal/ab42e6cedd4cf023d05d01df57f7897071fef0bb4311e8d2f4085e8b4ce740b5/.native-segment-v022-r35.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/192195de9fd7ac52efbe3a9a446680a0f2b5d1cf8077ba2fda92dc8620ba7875/.native-segment-v022-r35.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/502c95d6c01c4a571fc106b7cad5a4d233adb2d0c98ff3a1a9585315a064d348/.native-segment-v022-r35.lock"
+    },
+    {
+      "errno": 13,
+      "mode": "0444",
+      "path": "research/minimal_core/evidence/integration/reassembly-v9-r21-certified-native-segment-store-r35-independent/r21-r35-independent-normal/stores/optimized/9708dd019ff404e92f211b49634ac9c8f746aa16113fb04df6035dcf4699872a/.native-segment-v022-r35.lock"
+    }
+  ],
+  "uid": 1001
+}

@@ -1,0 +1,3 @@
+Preparing worktree (detached HEAD a8f2a60ae)
+R4 reproduced 9 readonly lock refusals; restored 9 lock copies and 12 fault-file writes
+R3 exact candidate a8f2a60ae154280bbe6bacb64cfcefec342b9810 91a07568f63fac3da68339d314f790d27148b368 staged verification files 17416

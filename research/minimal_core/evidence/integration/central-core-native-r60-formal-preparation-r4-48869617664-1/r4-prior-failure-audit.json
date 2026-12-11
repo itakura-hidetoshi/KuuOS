@@ -1,0 +1,21 @@
+{
+  "archive_exact_git_bytes": true,
+  "archive_members": 245,
+  "archive_sha256": "397b9a3f6f9375749f9f60846daca93dbad5c54f3dac12e217d814bbc1118220",
+  "authority": false,
+  "candidate_tree": "91a07568f63fac3da68339d314f790d27148b368",
+  "execution_permission": false,
+  "expected_refusal_modes": [
+    "cpu",
+    "wall",
+    "nonzero"
+  ],
+  "failed_modes": [
+    "normal",
+    "optimized"
+  ],
+  "failed_receipt_blob": "9240e2348e340c9fb5e47a53a21b5b3450a82e59",
+  "observed_error": "PermissionError opening copied .native-v022.lock O_RDWR",
+  "prior_boot": "7bd05dd6-4c58-4d82-84f3-fd6202d33c5d",
+  "prior_runner": "GitHub Actions 1000448362"
+}
