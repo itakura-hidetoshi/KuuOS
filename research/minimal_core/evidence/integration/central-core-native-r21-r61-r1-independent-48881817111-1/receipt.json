@@ -1,0 +1,219 @@
+{
+  "R6_members_rehashed": 419,
+  "actual_live_native_service_restart_certified": false,
+  "actual_private_uid_denials": 2,
+  "actual_writer_sigkills": 22,
+  "additional_actual_sigkills": 8,
+  "additional_negative_cases": 16,
+  "additional_projection": [
+    [
+      "actual_consumed_deleted",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "CONSUMED_FLOOR_ROLLBACK"
+    ],
+    [
+      "actual_completion_rollback",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "COMPLETION_FLOOR_ROLLBACK"
+    ],
+    [
+      "actual_read_checkpoint_changed",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_INPUT_BYTES"
+    ],
+    [
+      "actual_completion_torn_after_observed",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "COMPLETION_FLOOR_ROLLBACK"
+    ],
+    [
+      "wrong_supervisor_generation",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "SURVIVING_SUPERVISOR"
+    ],
+    [
+      "replacement_directory",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_SCOPE"
+    ],
+    [
+      "wrong_external_anchor",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_PIN"
+    ],
+    [
+      "changed_reference",
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_INPUT_BYTES"
+    ]
+  ],
+  "attempt": "1",
+  "authority": false,
+  "canonical_main": "c53b65f98183731810f8a66b15c7adc141a6c3d4",
+  "canonical_tree": "525983bfc14179b8e6f2342ed3b7bb90889cc90b",
+  "completion_of_interrupted_invocation_certified": false,
+  "cross_supervisor_rollback_protection_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "external_floor_required_for_rollback_detection": true,
+  "files": {
+    "extra-normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extra-optimized.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-extra-normal.json": "3c2c1c510c20994ad7b2b6453ae727dd4e9ac7b1cebdb9f0ef87eaf429681d83",
+    "independent-extra-optimized.json": "5833e771db11274e7d58f39fa115bd7aeb15955c5e437a88b656673864f3eeb7",
+    "independent-result.json": "0969f3de6fc77c24cb80b3c79f53a808e51485dcaa2917e62953cdc4cfd9402d",
+    "normal.log": "229bca36c2e3df1f6eea90435dd8c30681739461636a2d1842fe4dd2e0a322ba",
+    "optimized.log": "7933ebfe4c4ba8c727c93da33bd3b2be6b21d658480bc95c75b1f0d32dd3cddc",
+    "parent-audit.json": "df31fb7213d7a232a857768d1a2e5a24f6edbc2a605fb0aa2cc3c0e39e4f81ef",
+    "r61-normal.json": "368a0a1f96c1999718e28e78a68a6c4c2953a8db9418307a7da4005a308f22f9",
+    "r61-optimized.json": "a672f6d6553c9c138003d0c9317eb2a7564665eb1b3518a4df328ab253d029ab",
+    "sandbox-audit.json": "94559ce16dddc70bb6a64cec51cb2c837bef25070ac7e5507ac9d873c1d1c49d"
+  },
+  "fresh_native_qualification_constructed": false,
+  "fresh_recovery_processes": 108,
+  "global_exactly_once_proved": false,
+  "historical_payloads_only": true,
+  "independent_boot": "369d392c-57b8-4723-9861-6f22fe16eed4",
+  "independent_runner": "GitHub Actions 1000448591",
+  "independent_runner_certified": true,
+  "normal_optimized_semantics_exact": true,
+  "power_loss_durability_certified": false,
+  "production_activation": false,
+  "projection": {
+    "after_completion": [
+      -9,
+      2,
+      "HISTORICAL_COMPLETION_RETAINED",
+      "EXACT_CERTIFIED_HISTORICAL_BYTES_ONLY",
+      true
+    ],
+    "after_intent": [
+      -9,
+      1,
+      "HOLD_CONSUMED_INDETERMINATE",
+      "INTENT_WITHOUT_COMPLETION",
+      false
+    ],
+    "after_obstruction": [
+      -9,
+      1,
+      "HOLD_EXPLICIT_OBSTRUCTION",
+      "CONSUMED_OBSTRUCTION",
+      false
+    ],
+    "after_read": [
+      -9,
+      1,
+      "HOLD_CONSUMED_INDETERMINATE",
+      "INTENT_WITHOUT_COMPLETION",
+      false
+    ],
+    "before_intent": [
+      -9,
+      0,
+      "NO_DURABLE_INTENT_OBSERVED",
+      "MISSING_JOURNAL_NOT_RETRY_PERMISSION",
+      false
+    ],
+    "changed_anchor": [
+      0,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_PIN",
+      false
+    ],
+    "changed_checkpoint": [
+      0,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "ANCHOR_INPUT_BYTES",
+      false
+    ],
+    "changed_mode": [
+      0,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "MEMBER_IDENTITY:r60-execution.jsonl",
+      false
+    ],
+    "clean_exit": [
+      0,
+      2,
+      "HISTORICAL_COMPLETION_RETAINED",
+      "EXACT_CERTIFIED_HISTORICAL_BYTES_ONLY",
+      true
+    ],
+    "deleted_consumed": [
+      1,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "CONSUMED_FLOOR_ROLLBACK",
+      false
+    ],
+    "empty_journal": [
+      0,
+      "HOLD_TORN_INTENT",
+      "PARTIAL_OR_EMPTY_JOURNAL",
+      false
+    ],
+    "foreign_mode": [
+      0,
+      "HOLD_DIVERGENT_JOURNAL",
+      "UNRECOGNIZED_INTENT",
+      false
+    ],
+    "hardlink_journal": [
+      0,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "MEMBER_IDENTITY:r60-execution.jsonl",
+      false
+    ],
+    "rehashed_completion": [
+      1,
+      "HOLD_DIVERGENT_JOURNAL",
+      "UNRECOGNIZED_SUFFIX",
+      false
+    ],
+    "rollback_completion": [
+      2,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "COMPLETION_FLOOR_ROLLBACK",
+      false
+    ],
+    "symlink_journal": [
+      0,
+      "HOLD_EVIDENCE_BOUNDARY",
+      "OSError",
+      false
+    ],
+    "torn_completion": [
+      -9,
+      1,
+      "HOLD_TORN_COMPLETION",
+      "PARTIAL_COMPLETION_BYTES",
+      false
+    ],
+    "torn_intent": [
+      -9,
+      0,
+      "HOLD_TORN_INTENT",
+      "PARTIAL_OR_EMPTY_JOURNAL",
+      false
+    ],
+    "trailing_bytes": [
+      2,
+      "HOLD_DIVERGENT_JOURNAL",
+      "UNRECOGNIZED_SUFFIX",
+      false
+    ]
+  },
+  "read_only_recovery": true,
+  "redispatch_performed": false,
+  "replayed_actual_sigkills": 14,
+  "replayed_negative_cases": 22,
+  "retry_permitted": false,
+  "run_id": "48881817111",
+  "runner": "GitHub Actions 1000448591",
+  "sandbox_evidence": "653d1355fcc1dc7beaedac5ea0c50ea6835d9483",
+  "sandbox_members_rehashed": 7,
+  "sandbox_tested_head": "b4bc64815afcd576915b55d800ef32a3b526c361",
+  "status": "R61_R1_CRASH_BOUND_EXECUTION_RECOVERY_INDEPENDENT_PASS",
+  "supervisor_survival_required": true,
+  "tested_head": "563e93999efa531e3e375636d7dee93559ee03b9"
+}
