@@ -210,3 +210,4 @@
 - 07.29：[同じ時と同じ状態は別](readings/07-29.md)・[Lean単体検査](verification/07-29-lean-web-01.md)
 - 07.30：[生の不成立から滅へ何を移せるか](readings/07-30.md)・[Lean単体検査](verification/07-30-lean-web-01.md)
 - 07.31：[有と無を重ねる範囲](readings/07-31.md)・[Lean単体検査](verification/07-31-lean-web-01.md)
+- 07.32：[対象の不在と終了記録](readings/07-32.md)・[Lean単体検査](verification/07-32-lean-web-01.md)
