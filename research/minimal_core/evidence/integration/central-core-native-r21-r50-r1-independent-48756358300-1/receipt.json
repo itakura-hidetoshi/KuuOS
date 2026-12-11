@@ -1,0 +1,274 @@
+{
+  "active_now": false,
+  "actual_cross_runner_transfer": true,
+  "actual_provider_outage_observed": false,
+  "additional_refusals": 22,
+  "artifact_pin_required": true,
+  "attempt": "1",
+  "authority": false,
+  "checkpoint_is_not_live_qualification": true,
+  "compute_cost_conversion": null,
+  "consumer_archive_sha256": "7efd7802e0d7f493246e5620a40b3de78243754916612237f647c9d5c8c02243",
+  "consumer_boot": "ec90098c-ca37-4dee-98c5-a1c54854d1bd",
+  "consumer_git_exact": true,
+  "consumer_members_rehashed": 4,
+  "consumer_meter": {
+    "cpu_usec": 1554160,
+    "elapsed_ns": 1554994715,
+    "measurement": "supervisor_plus_waited_children_rusage",
+    "not_hard_realtime": true
+  },
+  "consumer_runner": "GitHub Actions 1000448248",
+  "continuous_clock_correctness_proved": false,
+  "current_compute_admission": false,
+  "current_native_execution_eligibility": "HOLD",
+  "current_native_qualification_constructed": false,
+  "custody_archive_sha256": "e4f0ede297c28a695413875aca1bae0c325de2fbbf5ad38eb5d83f9e8088d212",
+  "custody_artifact_id": "16504793458",
+  "custody_members": 9,
+  "durable_state_is_not_authority": true,
+  "exact_custody_redownload": true,
+  "execution_permission": false,
+  "external_checkpoint_tip_required": true,
+  "external_time_authority_verified": false,
+  "external_witness_authority_certified": false,
+  "files": {
+    "consumer-metadata.json": "3eabb9f2b942f242249cb72db02653b87a409a7da1239203c022a61c6db5b314",
+    "consumer.zip": "7efd7802e0d7f493246e5620a40b3de78243754916612237f647c9d5c8c02243",
+    "custody-metadata.json": "a954da3f1dc662a5700ae009d2f76b30dc43ce693d9b18ebdd14e280cf6be5da",
+    "custody.zip": "e4f0ede297c28a695413875aca1bae0c325de2fbbf5ad38eb5d83f9e8088d212",
+    "producer-metadata.json": "da3693f89181ed55f921f9e138543bc2d2235b4dc596314b03ffcce55438a6aa",
+    "producer.zip": "e57893cb46f78e0f98dc3ccfabe83e4e48bb7f4dfde2f646848dbbd5f2580e7f",
+    "r49-independent-metadata.json": "5d90c41822bdcbfb997efd4cd374f1215e51e275f9f06316c8c984542712b73f",
+    "r49-independent.zip": "f741e25a17e0082ad8e083c1031a969c264ae66e2a2d35870b4ef65aa737aba6",
+    "r50-independent-result.json": "4ff21e4a11867fef8d9c3975a58de740f6b0252951447b61e49c1cea69e8a8f5",
+    "r50-parent-audit.json": "33bc824e7d00d8e5d4986ce431a7bb05457676cf74e55a7fb44ae448a131f41a"
+  },
+  "fixture_only": true,
+  "gate_is_not_capability": true,
+  "global_rollback_protection": false,
+  "historical_capacity_transfer": false,
+  "historical_resolution_not_current_qualification": true,
+  "history_not_live_qualification": true,
+  "host_invoked": false,
+  "host_wide_rollback_protection": false,
+  "independent_boot": "b48b0999-5aae-4b38-8f66-3f63df983a52",
+  "independent_checkpoint_reconstructions": 12,
+  "independent_failure_domains": false,
+  "independent_meter": {
+    "cpu_usec": 2701792,
+    "elapsed_ns": 2894156832,
+    "measurement": "supervisor_plus_waited_children_rusage",
+    "not_hard_realtime": true
+  },
+  "independent_provider_failure_domains": false,
+  "independent_runner": "GitHub Actions 1000448251",
+  "independent_runner_certified": true,
+  "independently_anchored_tip_pair_required": true,
+  "kernel_reservation": false,
+  "manifest_sha256": "7cb4886732c155a77e5eab19cd3323e85304bbfd9e25a1a77e93f067c859cc9a",
+  "mode_stats": {
+    "normal": {
+      "additional_refusals": 6,
+      "checkpoint_tip": "352b5fe0d8fa9af1f993d380d9eef67862cf1887767cf0e44d145ea8dde1f5c2",
+      "checkpoints": 6,
+      "prior_refusals": 10,
+      "terminal_entries": 4
+    },
+    "optimized": {
+      "additional_refusals": 6,
+      "checkpoint_tip": "185d839c04f54bf00fd4bd611c8233d4d73df240cc14c6a44d49f2aec6f61e04",
+      "checkpoints": 6,
+      "prior_refusals": 10,
+      "terminal_entries": 4
+    }
+  },
+  "native_mission_event": false,
+  "native_promotion": "HOLD",
+  "native_reservation": false,
+  "parent_members_rehashed": 38,
+  "parent_reaudit_exact": true,
+  "prior_refusals_rederived": 22,
+  "privilege_separated_local_checkpoint": true,
+  "producer_archive_sha256": "e57893cb46f78e0f98dc3ccfabe83e4e48bb7f4dfde2f646848dbbd5f2580e7f",
+  "producer_boot": "2a349b66-8902-475e-8c37-61dd292ee378",
+  "producer_members": 3,
+  "producer_meter": {
+    "active_now": false,
+    "artifact_pin_required": true,
+    "authority": false,
+    "checkpoint_is_not_live_qualification": true,
+    "compute_cost_conversion": null,
+    "continuous_clock_correctness_proved": false,
+    "cpu_usec": 653763,
+    "current_compute_admission": false,
+    "current_native_execution_eligibility": "HOLD",
+    "current_native_qualification_constructed": false,
+    "durable_state_is_not_authority": true,
+    "elapsed_ns": 655591787,
+    "execution_permission": false,
+    "external_checkpoint_tip_required": true,
+    "external_time_authority_verified": false,
+    "external_witness_authority_certified": false,
+    "fixture_only": true,
+    "gate_is_not_capability": true,
+    "global_rollback_protection": false,
+    "historical_capacity_transfer": false,
+    "historical_resolution_not_current_qualification": true,
+    "history_not_live_qualification": true,
+    "host_invoked": false,
+    "host_wide_rollback_protection": false,
+    "independent_failure_domains": false,
+    "independent_provider_failure_domains": false,
+    "independently_anchored_tip_pair_required": true,
+    "kernel_reservation": false,
+    "measurement": "supervisor_plus_waited_children_rusage",
+    "native_mission_event": false,
+    "native_promotion": "HOLD",
+    "native_reservation": false,
+    "not_hard_realtime": true,
+    "privilege_separated_local_checkpoint": true,
+    "production_activation": false,
+    "production_checkpoint_authority_certified": false,
+    "production_clock_validated": false,
+    "production_resource_policy": "HOLD",
+    "provider_admin_rollback_protection": false,
+    "provider_artifact_integrity_required": true,
+    "provider_availability_required": true,
+    "requires_fresh_qualification_at_use": true,
+    "research_ledger_only": true,
+    "reservation_created": false,
+    "universal_budget_feasibility": false
+  },
+  "producer_runner": "GitHub Actions 1000448247",
+  "production_activation": false,
+  "production_checkpoint_authority_certified": false,
+  "production_clock_validated": false,
+  "production_resource_policy": "HOLD",
+  "provider_admin_rollback_protection": false,
+  "provider_artifact_integrity_required": true,
+  "provider_availability_required": true,
+  "provider_outage_tests_fixture_only": true,
+  "refusals": [
+    {
+      "case": "foreign_reservation",
+      "mode": "normal",
+      "refusal": "HOLD:r49_prefix:reservation"
+    },
+    {
+      "case": "foreign_checkpoint_pin",
+      "mode": "normal",
+      "refusal": "HOLD:r50_external_checkpoint_pin"
+    },
+    {
+      "case": "checkpoint_suffix",
+      "mode": "normal",
+      "refusal": "HOLD:r50_local_checkpoint_rollback_or_change"
+    },
+    {
+      "case": "torn_reservation",
+      "mode": "normal",
+      "refusal": "HOLD:r49_prefix:reservation"
+    },
+    {
+      "case": "torn_qualification",
+      "mode": "normal",
+      "refusal": "HOLD:r49_prefix:qualification"
+    },
+    {
+      "case": "missing_qualification",
+      "mode": "normal",
+      "refusal": "HOLD:r50_local_checkpoint_rollback_or_change"
+    },
+    {
+      "case": "foreign_reservation",
+      "mode": "optimized",
+      "refusal": "HOLD:r49_prefix:reservation"
+    },
+    {
+      "case": "foreign_checkpoint_pin",
+      "mode": "optimized",
+      "refusal": "HOLD:r50_external_checkpoint_pin"
+    },
+    {
+      "case": "checkpoint_suffix",
+      "mode": "optimized",
+      "refusal": "HOLD:r50_local_checkpoint_rollback_or_change"
+    },
+    {
+      "case": "torn_reservation",
+      "mode": "optimized",
+      "refusal": "HOLD:r49_prefix:reservation"
+    },
+    {
+      "case": "torn_qualification",
+      "mode": "optimized",
+      "refusal": "HOLD:r49_prefix:qualification"
+    },
+    {
+      "case": "missing_qualification",
+      "mode": "optimized",
+      "refusal": "HOLD:r50_local_checkpoint_rollback_or_change"
+    },
+    {
+      "case": "wrong_provider_id",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_provider_identity"
+    },
+    {
+      "case": "wrong_provider_digest",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_provider_identity"
+    },
+    {
+      "case": "expired_provider_artifact",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_provider_identity"
+    },
+    {
+      "case": "wrong_provider_run",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_provider_identity"
+    },
+    {
+      "case": "wrong_provider_head",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_provider_identity"
+    },
+    {
+      "case": "wrong_historical_attempt",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_historical_invocation"
+    },
+    {
+      "case": "wrong_historical_producer",
+      "mode": "shared",
+      "refusal": "HOLD:r50i_historical_invocation"
+    },
+    {
+      "case": "unavailable_artifact_fixture",
+      "mode": "shared",
+      "refusal": "HOLD:r50_artifact_unavailable"
+    },
+    {
+      "case": "wrong_archive_members_rehashed",
+      "mode": "shared",
+      "refusal": "HOLD:r50_artifact_domain"
+    },
+    {
+      "case": "member_digest_mismatch_rehashed",
+      "mode": "shared",
+      "refusal": "HOLD:r50_member_digest"
+    }
+  ],
+  "requires_fresh_qualification_at_use": true,
+  "research_ledger_only": true,
+  "reservation_created": false,
+  "retained_root_rollback_counterexamples": 2,
+  "run_id": "48756358300",
+  "runner": "GitHub Actions 1000448251",
+  "source_main": "c10037b780eb4634279669291c4de035ea8efe37",
+  "status": "R50_R1_QUALIFICATION_CUSTODY_INDEPENDENT_PASS",
+  "tested_head": "9f8f4de6cb55dd47906189e6e88a9e62ddb31bc6",
+  "universal_budget_feasibility": false
+}

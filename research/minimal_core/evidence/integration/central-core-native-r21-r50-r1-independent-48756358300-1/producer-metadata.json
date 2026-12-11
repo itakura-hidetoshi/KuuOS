@@ -1,0 +1,20 @@
+{
+  "id": 16505257143,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUwNTI1NzE0Mw==",
+  "name": "r50-producer-evidence",
+  "size_in_bytes": 3399,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16505257143",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16505257143/zip",
+  "expired": false,
+  "digest": "sha256:e57893cb46f78e0f98dc3ccfabe83e4e48bb7f4dfde2f646848dbbd5f2580e7f",
+  "created_at": "2026-12-11T09:34:42Z",
+  "updated_at": "2026-12-11T09:34:42Z",
+  "expires_at": "2027-03-11T09:34:21Z",
+  "workflow_run": {
+    "id": 48755339326,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "ce2e9d43888cdd28aeb1e84a2cb6f543bf3da87c"
+  }
+}

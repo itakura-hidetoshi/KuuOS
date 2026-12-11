@@ -1,0 +1,20 @@
+{
+  "id": 16504039307,
+  "node_id": "MDg6QXJ0aWZhY3QxNjUwNDAzOTMwNw==",
+  "name": "central-core-native-r49-r2-independent",
+  "size_in_bytes": 66650,
+  "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16504039307",
+  "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16504039307/zip",
+  "expired": false,
+  "digest": "sha256:f741e25a17e0082ad8e083c1031a969c264ae66e2a2d35870b4ef65aa737aba6",
+  "created_at": "2026-12-11T09:30:36Z",
+  "updated_at": "2026-12-11T09:30:36Z",
+  "expires_at": "2027-03-11T09:30:06Z",
+  "workflow_run": {
+    "id": 48754650111,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "8a7bc33982d8a468812db31980ed5b04522a9ed8"
+  }
+}
