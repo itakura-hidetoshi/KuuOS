@@ -1,0 +1,115 @@
+name: Central Core Native R21 R54 R1 independent same Native qualification checkpoint
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r54-r1-same-native-qualification-checkpoint-independent.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r21-r54-same-native-checkpoint-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind independently certified R53 worker history and R49 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'fb1419b20d6bbb88fb6ff3d15ddb68d49dceeee1'
+          test "$(git rev-parse HEAD^^{tree})" = 'd23a413bbd5783093c194393d7a0f5fcd70a0a43'
+          test "$(git rev-parse HEAD^^)" = '08b9d0a56d2a311a8c5762cda74f8de513593636'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification.py')" = '5f95a923657b55313f73f20f89b1b51e11325f63'
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification_independent.py')" = '69b3097b349aeafd49219e935c4360468295704b'
+          test "$(git hash-object 'research/minimal_core/integration/r52_qualification_context_composition.py')" = '6b2b5a102e36476d2690fcad10ead89987a8c6f9'
+          test "$(git hash-object 'research/minimal_core/integration/r52_qualification_context_composition_independent.py')" = 'e195355ece9c5d7776aebaa65d3608765dc240e4'
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication.py')" = 'ceb5f07f18b7a2b91821625d268cc72c24077a18'
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py')" = '67aeb3f57edb03cfabd7ee12e58b4e83a944a7eb'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody.py')" = 'c5b431d07ab420b3228cd7baf802312716fda36e'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_store.py')" = '5a066b58d9548b8560437f39b2d4d999375d96bc'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_independent.py')" = '0276d541399718325ade43bfa00e7ab24573225d'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification_independent.py')" = 'aaa811a4e2df72f4235e5396598845a36b0e1fc4'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification.py')" = '6a316765bbb0c6e6029fd455285de4979b57e7fb'
+          test "$(git hash-object 'research/minimal_core/integration/r47_scoped_condition_gate.py')" = 'efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8'
+          test "$(git hash-object 'research/minimal_core/integration/r46_historical_current_context_independent.py')" = '6ff20709f8307ce9551ba6d0caf134ee30353f79'
+          test "$(git hash-object 'research/minimal_core/integration/r43_monotone_checkpoint_store.py')" = '2f9a2c33cedbec202afdd1da0b012df3ebf213f4'
+          test "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_journal.py')" = '9e1b8fc4dfaa963018dd28b719f823da2ef975d3'
+          test "$(git hash-object 'research/minimal_core/integration/r40_scoped_resource_policy.py')" = '56e9631cf30e2bf171037dc2e59b2d3bff4e58e0'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_join.py')" = 'c105e97938557eb7f21c0eee263d2ff81abd8072'
+          test "$(git hash-object 'research/minimal_core/integration/r37_whole_worker_observation.py')" = '7fcfc2cc20f27376f0feb7fff7b12341ff511351'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448268'
+          test "$(cat /proc/sys/kernel/random/boot_id)" != 'f69d32f3-5b9e-4e64-94fc-b6c34e99e8e3'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_mission_contract_types_v0_20.py')" = '08546c89faf223abc0d21f0504c02ab2fc481a47'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py')" = '954bc972495037bc6f3918747954933c979465da'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint.py')" = 'a0551372a335b253e5d7809329ba7da855f900b8'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r54-r1-same-native-qualification-checkpoint.yml')" = '0939c29e2910f30bbbbb94fbdfc03df227060fb9'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448274'
+          test "$(cat /proc/sys/kernel/random/boot_id)" != '13fdab9b-7126-4b4d-9e5b-48fdc742d88f'
+          D="$RUNNER_TEMP/r54-evidence"; mkdir "$D"
+          exec > >(tee "$D/r54-preflight.log") 2>&1
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16513543693/zip" -o "$RUNNER_TEMP/r53-independent.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16504039307/zip" -o "$RUNNER_TEMP/r49-independent.zip"
+          python3 -I -B research/minimal_core/integration/r54_same_native_qualification_checkpoint.py parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r53-independent.zip" "$RUNNER_TEMP/r49-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16513694042/zip" -o "$RUNNER_TEMP/r54-sandbox.zip"
+          python3 -I -B research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r54-sandbox.zip" "$D"
+      - name: Actual privilege-separated checkpoint services and failure tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r54-evidence"; PY="$(command -v python3)"
+          run_mode() {
+            sudo -n unshare -n -- "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r54_same_native_qualification_checkpoint.py" exercise "$GITHUB_WORKSPACE" "$D" "$RUNNER_TEMP/r54-private-$1" "$(id -u)" "$(id -g)" "$1" "$PY" 2>&1 | tee "$D/$1.log"
+          }
+          set +e
+          run_mode normal; SA=$?
+          run_mode optimized; SB=$?
+          set -e
+          printf 'normal=%s optimized=%s\n' "$SA" "$SB" | tee "$D/mode-exit-codes.txt"
+          test "$SA" = 0; test "$SB" = 0
+          python3 -I -B research/minimal_core/integration/r54_same_native_qualification_checkpoint.py finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py finish "$GITHUB_WORKSPACE" "$D"
+      - name: Retain R54 independent evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r54-r1-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r54-evidence" ]; then sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r54-evidence"; cp -r "$RUNNER_TEMP/r54-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r54-independent-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() else dict(status='R54_R1_INDEPENDENT_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False,reservation_created=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R54 R1 independent checkpoint evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r54-r1-independent
+          path: ${{ runner.temp }}/r54-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
