@@ -189,3 +189,5 @@
 - [読解 07.15 観三相品第七 第十五偈（梵文7.14）・生時と進行の根拠](readings/07-15.md)・[Lean](lean/Ch07V15ProgressAndScope.lean)・[検査記録](verification/07-15-lean-web-01.md)。
 
 - [読解 07.16 観三相品第七 第十六偈（梵文7.15）・諸縁の具足と生起](readings/07-16.md)・[Lean](lean/Ch07V16ConditionsAndOutcome.lean)・[検査記録](verification/07-16-lean-web-01.md)。
+
+- [読解 07.17 観三相品第七 第十七偈（梵文7.16）・条件依存と寂滅](readings/07-17.md)・[Lean](lean/Ch07V17ConstitutionAndObservation.lean)・[検査記録](verification/07-17-lean-web-01.md)。
