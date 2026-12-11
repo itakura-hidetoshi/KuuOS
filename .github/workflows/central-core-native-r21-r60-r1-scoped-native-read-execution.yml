@@ -1,0 +1,269 @@
+name: Central Core Native R21 R60 R1 scoped Native read execution Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r21-r60-r1-scoped-native-read-execution.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r21-r60-r1-scoped-read-sandbox
+  cancel-in-progress: false
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind R52 independent and exact retained Native parents
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'b5fc0bf6fefdeea1392202ac487a7a77161932c1'
+          test "$(git rev-parse HEAD^^{tree})" = '505b0fc2726dea898247c70a651277a1ce646f0f'
+          test "$(git rev-parse HEAD^^)" = 'ab0fd38979c4506b1af4768e180b89b3081e1cb6'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-whole-worker-r37-r4b-independent-48623487424-1/receipt.json')" = '93c3f682bba14fe914f3ca349d397f6b8dbfab15'
+          test "$(git hash-object 'research/minimal_core/integration/r37_r4_immutable_validation.py')" = 'bb4902d1b721ed20be3cc2af606eb0cfe4243e82'
+          test "$(git hash-object 'research/minimal_core/integration/r37_whole_worker_observation.py')" = '7fcfc2cc20f27376f0feb7fff7b12341ff511351'
+          test "$(git hash-object 'research/minimal_core/integration/r37_whole_worker_sandbox.py')" = '197e63ecf440b223f6e43d704bf1367762432c9b'
+          test "$(git hash-object 'research/minimal_core/integration/r37_whole_worker_independent.py')" = '66484702545ac120f63efe7e4987e3e1f2725b6a'
+          test "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855^{tree}')" = '00f1bd628817bf0e9cd4f7b42b67eb6f29915dc2'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-clock-r38-independent-r2-48649941265-1/receipt.json')" = 'b4b18eafe4b898f6a1cc0b443939252858ea3889'
+          test "$(git hash-object 'research/minimal_core/integration/r38_native_clock_window.py')" = 'd49259557c9e5ba95705a00498d81819ac09892e'
+          test "$(git hash-object 'research/minimal_core/integration/r38_native_clock_sandbox.py')" = '3f93f839bcaf958271db66593d315cfb2812ca70'
+          test "$(git hash-object 'research/minimal_core/integration/r38_native_clock_independent_r2.py')" = '3075318e1cf452ea9aa293bdd3681eed8942c637'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_sandbox.py')" = '076c0b4f72fc721df02341b5a4732760a458a4ef'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-condition-r39.yml')" = '1d9ed03ebd384234280a9bd6ccff2055a8ab6ed7'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_join.py')" = 'c105e97938557eb7f21c0eee263d2ff81abd8072'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-condition-r39-48652080690-1/receipt.json')" = '8020c6bd3a67aa3a168d8d55f2cb8b359a47c567'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448040'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_sandbox_r2.py')" = '9f77513e4c64f372f2158b5b5a2da7885b2fa686'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-condition-r39-r2.yml')" = '33f1f4ff7af260f3f84e81e1108ca84bfa299d18'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-condition-r39-r2-48658593204-1/receipt.json')" = '2a7ff63752d879ad5aad5bd8fc697aed33a6e6bb'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448045'
+          test "$(git hash-object 'research/minimal_core/integration/r39_native_condition_independent.py')" = '304854e9ea31641d4dc37e2b665f140c29dd89b8'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-condition-r39-r2-independent.yml')" = 'ae8a2d9efacf6bfc33d4f47db007b483e7a52884'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-condition-r39-r2-independent-48663325288-1/receipt.json')" = 'c8ed03b005e29be245f7ee31905fe24ee928ac59'
+          test "$(git hash-object 'research/minimal_core/integration/r40_native_resource_policy_sandbox.py')" = '7d6aa2bd358ed4ff82e1a513cb20988b812d4061'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-resource-policy-r40.yml')" = 'dd6019e6195890887db725dddbad27a8410bf6db'
+          test "$(git hash-object 'research/minimal_core/integration/r40_scoped_resource_policy.py')" = '56e9631cf30e2bf171037dc2e59b2d3bff4e58e0'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-resource-policy-r40-48669205109-1/receipt.json')" = '08c57a79de62e3a2611546f8bd8a26002c2e70b8'
+          test "$(git hash-object 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py')" = '216da64ea61c124526f2cff752ac0cc7d3929442'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-resource-policy-r40-r2.yml')" = 'aa0a7a9d07f5872103f55dcc971f2a372bf7698c'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-resource-policy-r40-r2-48671061805-1/receipt.json')" = 'b7bfe0eb69b979fae0085908215b52c7e327dfa1'
+          test "$(git hash-object 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py')" = 'c78a386274059e9e7179d3c38115021f3598c926'
+          test "$(git hash-object '.github/workflows/minimal-core-memoryos-reassembly-v9-r21-native-resource-policy-r40-r3.yml')" = '8570ee63466bfe1c68d84e5745de43f30e826886'
+          test "$(git hash-object 'research/minimal_core/evidence/integration/reassembly-v9-r21-native-resource-policy-r40-r3-48672911131-1/receipt.json')" = '2bb6fdeacec68de463ed953a8ec4d9bc2e758199'
+          test "$(git hash-object 'research/minimal_core/integration/r45_checkpoint_publication_independent.py')" = '47a6e2d9e1a74e8e8eb6c754b415a29235e291c6'
+          test "$(git hash-object 'research/minimal_core/integration/r45_checkpoint_publication_sandbox.py')" = '1b94d4364683f101fd01cff0a43a0028f52c0d52'
+          test "$(git hash-object 'research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py')" = 'a2dfb448c1908bd4ca28de96df92052999248ae8'
+          test "$(git hash-object 'research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py')" = 'a0e38cb66ac69bdd9015eab15cf1bf639ef8f341'
+          test "$(git hash-object 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py')" = '345be237040576ce406ba5600147f9c30ab75d87'
+          test "$(git hash-object 'research/minimal_core/integration/r40_exact_historical_decode_reuse.py')" = '465786849f520def39f9f8054ac9c9ef6428f13b'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448164'
+          test "$(cat /proc/sys/kernel/random/boot_id)" != 'c7c0a6c0-b25c-4bf5-8815-11a9927aabc8'
+          git merge-base --is-ancestor 'dae017a705a8edb3587db5dca916a91a24714855' '8767795919da8028c6bd09174c49ed12996598fa'
+          test "$(git diff --no-renames --name-status 'dae017a705a8edb3587db5dca916a91a24714855' '8767795919da8028c6bd09174c49ed12996598fa' | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only 'dae017a705a8edb3587db5dca916a91a24714855' '8767795919da8028c6bd09174c49ed12996598fa' | sort)" = "$(printf '%s\n' 'formal/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.lean' 'formal/KUOS/Architecture/QiC60StrictCornerDescentV6_64.lean' 'formal/KUOS/Architecture/QiC60StrictHorizontalComparisonDescentV6_66.lean' 'formal/KUOS/Architecture/QiC60StrictNativeCoherenceDescentV6_67.lean')"
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication.py')" = 'ceb5f07f18b7a2b91821625d268cc72c24077a18'
+          test "$(git hash-object 'research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py')" = '67aeb3f57edb03cfabd7ee12e58b4e83a944a7eb'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody.py')" = 'c5b431d07ab420b3228cd7baf802312716fda36e'
+          test "$(git hash-object 'research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py')" = '9626eee835fbe71daa4f5673231c29f12d47bd62'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_independent.py')" = '0276d541399718325ade43bfa00e7ab24573225d'
+          test "$(git hash-object 'research/minimal_core/integration/r49_qualification_checkpoint_store.py')" = '5a066b58d9548b8560437f39b2d4d999375d96bc'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification_independent.py')" = 'aaa811a4e2df72f4235e5396598845a36b0e1fc4'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification.py')" = '6a316765bbb0c6e6029fd455285de4979b57e7fb'
+          test "$(git hash-object 'research/minimal_core/integration/r48_persistent_qualification_sandbox.py')" = '43b04fbaaeb6410735f12207d7279d7b4d03d868'
+          test "$(git hash-object 'research/minimal_core/integration/r47_scoped_condition_gate.py')" = 'efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8'
+          test "$(git hash-object 'research/minimal_core/integration/r47_condition_gate_sandbox.py')" = 'a47bf335a66cb49b3a4c06b7dea5c257a4446bc9'
+          test "$(git hash-object 'research/minimal_core/integration/r46_historical_current_context_sandbox.py')" = '3432a9c0895d0a84e817dadc6acd005e0d62fcae'
+          test "$(git hash-object 'research/minimal_core/integration/r46_historical_current_context_independent.py')" = '6ff20709f8307ce9551ba6d0caf134ee30353f79'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37^{tree}')" = 'ab5d9473dbd61c80837a8fd8b9655840566af4c6'
+          git merge-base --is-ancestor 'dae017a705a8edb3587db5dca916a91a24714855' 'c10037b780eb4634279669291c4de035ea8efe37'
+          git diff --quiet 'dae017a705a8edb3587db5dca916a91a24714855' 'c10037b780eb4634279669291c4de035ea8efe37' -- runtime
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_mission_contract_types_v0_20.py')" = '08546c89faf223abc0d21f0504c02ab2fc481a47'
+          test "$(git rev-parse 'c10037b780eb4634279669291c4de035ea8efe37:runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py')" = '954bc972495037bc6f3918747954933c979465da'
+          test "$(git hash-object 'research/minimal_core/integration/r52_qualification_context_composition.py')" = '6b2b5a102e36476d2690fcad10ead89987a8c6f9'
+          test "$(git hash-object 'research/minimal_core/integration/r52_qualification_context_composition_independent.py')" = 'e195355ece9c5d7776aebaa65d3608765dc240e4'
+          test "$(git hash-object 'research/minimal_core/integration/r41_scoped_reservation_journal.py')" = '9e1b8fc4dfaa963018dd28b719f823da2ef975d3'
+          test "$RUNNER_NAME" != 'GitHub Actions 1000448259'
+          test "$(cat /proc/sys/kernel/random/boot_id)" != 'fc679162-7098-4fe5-91c1-fb8646ca67ba'
+          test "$(git diff --no-renames --name-only HEAD^ HEAD)" = "$(printf '%s\n' '.github/workflows/central-core-native-r21-r60-r1-scoped-native-read-execution.yml' 'research/minimal_core/integration/r60_scoped_native_read_execution.py' | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r53_same_native_worker_qualification.py')" = '5f95a923657b55313f73f20f89b1b51e11325f63'
+          test "$(git hash-object 'research/minimal_core/integration/r54_same_native_qualification_checkpoint.py')" = 'a0551372a335b253e5d7809329ba7da855f900b8'
+          test "$(git hash-object 'research/minimal_core/integration/r56_same_native_qualification_publication_independent.py')" = '0eca641f056a845256d9d9ed8fc16107deb18d40'
+          test "$(git hash-object 'research/minimal_core/integration/r57_live_native_qualification_checkpoint.py')" = '7cef596a8ffb3d9360d288b3a66edd1ed75a3927'
+          git diff --quiet 'c10037b780eb4634279669291c4de035ea8efe37' '454c9e92a1b80ee5d7326c056e654611e8daf8f7' -- runtime
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r57-r1-live-native-qualification-checkpoint.yml')" = '353232b3eb060dfe46e1f4ff2aba806b9c53410c'
+          test "$(git hash-object 'research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py')" = '02906d484fc72279d59fad74aee3025024d51ff5'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r57-r1-live-native-qualification-checkpoint-independent.yml')" = '46a9d8d7ad184bbcf99b72c0dcbeae5a5d2a2113'
+          test "$(git hash-object 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py')" = '4c4a332fce157576eec4120c55795e10cce24cde'
+          test "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855:runtime/kuuos_mission_lifecycle_v0_20.py')" = '0f6c2da1fca670a12c6e675fa8ac16f238a92bf6'
+          test "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855:runtime/kuuos_mission_state_v0_20.py')" = '36eef4bbdd71a2d29e90cfc75f1a9bf914e962a5'
+          test "$(git hash-object 'research/minimal_core/integration/r58_bounded_native_research_contract.py')" = '03ef9a7338d10667ca954f02ee4917a8e9f9e1b2'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r58-r1-bounded-native-research-contract.yml')" = '1b2e61d26e589c6b5442ee403b0909afe42a707f'
+          test "$(git rev-parse 'dae017a705a8edb3587db5dca916a91a24714855:research/minimal_core/r52/common_service.py')" = '9a216e8f28d2151c8b9d5dca890e29ade78d952a'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r58-r2-bounded-native-research-contract.yml')" = '02f5db099145c9345de7d8f374de6174dde400ba'
+          test "$(git hash-object 'research/minimal_core/integration/r58_bounded_native_research_contract_independent.py')" = 'd7dba1ed90b4cf1dc7e2c98d821479bfdc8a4ad5'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r58-r2-bounded-native-research-contract-independent.yml')" = '73ce4ac3dfcb1e68c49cea54082c69a427d1513a'
+          test "$(git hash-object 'research/minimal_core/integration/r59_scoped_research_operation_qualification.py')" = 'a9a407755f24f20c2d1ebd1f02f226346bef97ce'
+          test "$(git hash-object 'research/minimal_core/integration/r59_scoped_research_operation_policy.json')" = '5c5be0b289f03a9d78a09adeb07e5216c3a1b5b1'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r59-r1-scoped-research-operation-qualification.yml')" = '9cdbda4c7c95e972b38fc25f0004c748bbff23ae'
+          test "$(git hash-object 'research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py')" = '8620c5dea8cc7ab473120e67d4a5aaa3cb79fb86'
+          test "$(git hash-object '.github/workflows/central-core-native-r21-r59-r1-scoped-research-operation-qualification-independent.yml')" = 'a0be6f0219e49ac33f033f7187bd78fef17be3e3'
+          test "$(git hash-object 'research/minimal_core/integration/r60_scoped_native_read_execution.py')" = 'b52baba9f8410145779ee03bc25785b993f44bb1'
+          D="$RUNNER_TEMP/r40-evidence"; mkdir "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16524420327/zip" -o "$RUNNER_TEMP/r59-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r60_scoped_native_read_execution.py' parent-bytes "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r59-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16520609588/zip" -o "$RUNNER_TEMP/r59-r1-sandbox.zip"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py' parent-bytes "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r59-r1-sandbox.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16520507536/zip" -o "$RUNNER_TEMP/r58-r2-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification.py' parent-bytes "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r58-r2-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16521790742/zip" -o "$RUNNER_TEMP/r58-r2-sandbox.zip"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_independent.py' parent-bytes "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r58-r2-sandbox.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16519224024/zip" -o "$RUNNER_TEMP/r58-r1-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py' prior-failure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r58-r1-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16518932439/zip" -o "$RUNNER_TEMP/r57-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r57-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16518301611/zip" -o "$RUNNER_TEMP/r57-sandbox.zip"
+          python3 -I -B 'research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r57-sandbox.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16516668417/zip" -o "$RUNNER_TEMP/r56-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r57_live_native_qualification_checkpoint.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r56-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16510243894/zip" -o "$RUNNER_TEMP/r52-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r53_same_native_worker_qualification.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r52-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16506827917/zip" -o "$RUNNER_TEMP/r51-independent.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16508096214/zip" -o "$RUNNER_TEMP/r50-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r52_qualification_context_composition.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r51-independent.zip" "$RUNNER_TEMP/r50-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16496441551/zip" -o "$RUNNER_TEMP/r46-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r47_condition_gate_sandbox.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r46-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16490859866/zip" -o "$RUNNER_TEMP/r45-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r46_historical_current_context_sandbox.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r45-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16467977566/zip" -o "$RUNNER_TEMP/r40-r3-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py' prior-r3-failure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40-r3-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16468100353/zip" -o "$RUNNER_TEMP/r40-r2-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py' prior-r2-failure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40-r2-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16465807369/zip" -o "$RUNNER_TEMP/r40-r1-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py' prior-failure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40-r1-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16464227137/zip" -o "$RUNNER_TEMP/r39-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r39-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16459007722/zip" -o "$RUNNER_TEMP/r39-r1-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r39_native_condition_sandbox_r2.py' prior-failure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r39-r1-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16458771040/zip" -o "$RUNNER_TEMP/r38-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r39_native_condition_sandbox_r2.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r38-independent.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16443317415/zip" -o "$RUNNER_TEMP/r37-independent.zip"
+          python3 -I -B 'research/minimal_core/integration/r38_native_clock_sandbox.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r37-independent.zip" "$D"
+      - name: Reconstruct exact Native v0.22 environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/r40-main" 'dae017a705a8edb3587db5dca916a91a24714855'
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40-main" "$RUNNER_TEMP/r40-evidence"
+      - name: Verify fixed Native bootstrap in isolated normal and optimized modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r40-main"
+          D="$RUNNER_TEMP/r40-evidence"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py' bootstrap "$T" "$D" normal
+          python3 -I -B -O 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py' bootstrap "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_independent.py' parent-audit "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification.py' parent-audit "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py' parent-audit "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r60_scoped_native_read_execution.py' parent-audit "$GITHUB_WORKSPACE" "$T" "$D"
+      - name: Fresh Native observation bracketed by actual remote ref reads
+        id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r40-main"; D="$RUNNER_TEMP/r40-evidence"; PY="$(command -v python3)"
+          run_mode() {
+            if [ "$1" = normal ] || [ "$1" = optimized ]; then
+              sudo -n env GITHUB_SHA="$GITHUB_SHA" unshare -n -- "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r60_scoped_native_read_execution.py" measure "$GITHUB_WORKSPACE" "$T" "$D" "$(id -u)" "$(id -g)" "$1" "$HOME" "$PY" 2>&1 | tee "$D/$1.log"
+            else
+              sudo -n unshare -n -- "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r37_whole_worker_observation.py" "$(id -u)" "$(id -g)" "$T" "$D" "$1" "$HOME" "$PY" 2>&1 | tee "$D/$1.log"
+            fi
+          }
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          remote() { git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1; }
+          bracket() {
+            local mode="$1" side="$2" observed
+            python3 -I -B 'research/minimal_core/integration/r46_historical_current_context_sandbox.py' stamp "$GITHUB_WORKSPACE" "$D" "$mode" "$side"_begin "$GITHUB_SHA" || return 1
+            observed="$(remote)" || return 1
+            test "$observed" = "$GITHUB_SHA" || return 1
+            python3 -I -B 'research/minimal_core/integration/r46_historical_current_context_sandbox.py' stamp "$GITHUB_WORKSPACE" "$D" "$mode" "$side"_end "$observed" || return 1
+          }
+          bracketed_mode() {
+            bracket "$1" before || return 1
+            run_mode "$1" || return 1
+            bracket "$1" after || return 1
+          }
+          set +e
+          bracketed_mode normal; SA=$?
+          bracketed_mode optimized; SB=$?
+          run_mode cpu; SC=$?
+          run_mode wall; SD=$?
+          run_mode nonzero; SE=$?
+          set -e
+          printf 'normal=%s optimized=%s cpu=%s wall=%s nonzero=%s\n' "$SA" "$SB" "$SC" "$SD" "$SE" | tee "$D/mode-exit-codes.txt"
+          test "$SA" = 0; test "$SB" = 0; test "$SC" = 0; test "$SD" = 0; test "$SE" = 0
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' reconcile "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r38_native_clock_sandbox.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r39_native_condition_sandbox_r2.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r46_historical_current_context_sandbox.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r53_same_native_worker_qualification.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r57_live_native_qualification_checkpoint.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py' finish "$GITHUB_WORKSPACE" "$D"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_r2.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r58_bounded_native_research_contract_independent.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          python3 -I -B 'research/minimal_core/integration/r60_scoped_native_read_execution.py' finish "$GITHUB_WORKSPACE" "$T" "$D"
+          test "$(remote)" = "$GITHUB_SHA"
+      - name: Persist R60 evidence or obstruction
+        if: always()
+        shell: bash
+        env:
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r21-r60-r1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r40-evidence" ]; then cp -r "$RUNNER_TEMP/r40-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r60-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ.get('VERIFY_OUTCOME')=='success' else dict(status='R60_R1_SANDBOX_HOLD',current_native_execution_eligibility='HOLD',authority=False,execution_permission=False,independent_runner_certified=False)
+          r.update(tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain Central Core Native R60 R1 scoped Native read execution evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: r60-r1-scoped-native-read-execution-sandbox
+          path: ${{ runner.temp }}/r40-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
