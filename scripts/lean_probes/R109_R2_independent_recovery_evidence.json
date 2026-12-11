@@ -1,0 +1,123 @@
+{
+  "schema": "kuuos.codeai.r109.r2.independent-recovery-origin.v1",
+  "origin": {
+    "run_id": 46344362519,
+    "attempt": 1,
+    "head": "a2f6efb81be8bf6a9b557dc2a69c9bac9695d381",
+    "tree": "667d0f66a853b85b541d768ab60e7d61a44a265b",
+    "sandbox_job_id": 141603098482,
+    "independent_job_id": 141609737818,
+    "workflow_conclusion": "failure",
+    "sandbox_conclusion": "success",
+    "independent_conclusion": "failure",
+    "failed_step": 14,
+    "failed_step_name": "Independently verify R109 registry context checkpoint"
+  },
+  "artifacts": {
+    "sandbox": {
+      "id": 15344137522,
+      "name": "codeai-olean-r109-r2-local-46344362519-1",
+      "sha256": "0a3305d7daa24f9544f23eb5f48572bcff3243eb35535ff8aef6f9a67ce08351",
+      "bytes": 442135261
+    },
+    "partial_independent": {
+      "id": 15344444603,
+      "name": "codeai-olean-r109-r2-independent-46344362519-1",
+      "sha256": "016f76cda8563d535c4d2e7b8b00a2acd09157cb3e53568251e9655bb8069586",
+      "bytes": 425405600
+    }
+  },
+  "source_pins": {
+    "scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2.py": "b7cfd038d1836f6329521e31eb9b390e6a183a4015de194627445e9cb1b1ed87",
+    ".github/workflows/codeai-olean-registry-context-checkpoint-v1-r109-r2.yml": "e44526c45820e31445036e190acf7fdeebb90dda694240999c84eed878fc3cb1",
+    "scripts/lean_probes/R109_R2_candidate_manifest.json": "109549f2dba89e9788077dbf3f4a130cca2e59ed0d7a503f8386b99c14efdf82",
+    "scripts/lean_probes/codeai_registry_context_checkpoint_v1_r2.lean": "39ac300175d1097dd1b9c669b8a92d76dc8e9d3e113dffdb88b2f3c73998725b",
+    "scripts/lean_probes/codeai_registry_context_checkpoint_v1_tests.lean": "ccfd73d83ee7fa6cccc745f10352c2f5072f2403c151764734c9a60114871875"
+  },
+  "sandbox_direct": {
+    "audits": 818,
+    "comparisons": [
+      {
+        "actual_checked_resume": true,
+        "canonical_acceptance_matrix": true,
+        "checkpoint_balance_matrix": true,
+        "checkpoint_residual_matrix": true,
+        "count_rejected": true,
+        "equal_count_wrong_fault_mask": true,
+        "first_checkpoint_exact": true,
+        "outside_state_rejected": true,
+        "resume_all_budgets": true,
+        "resume_claims_rejected": true,
+        "resume_first_exact": true,
+        "resume_state_rejected": true,
+        "right_state_rejected": true,
+        "same_observation_wrong_state": true,
+        "saturated_budget": true,
+        "zero_checkpoint": true
+      }
+    ],
+    "complete_proofs": 719,
+    "direct_digest": "9805bcba04da2c9de45a7231871e3890c1b9ec3c5b45ca0f9d22f6e4526ed72d",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 286400,
+          "name": "ContextCheckpointR109.olean",
+          "sha256": "882b71e44b6ff62907b651366f80716199726fea86aaacf92b518b70e9a7c16f"
+        }
+      ],
+      "imported_audits": 818,
+      "imported_complete_proofs": 719,
+      "imported_replay_digest": "697fd9c8288169d6ff95cc5881a91ee2e2a29f965c87c816387ae3b3080c2f12",
+      "module": "artifacts.«olean-r109».ContextCheckpointR109",
+      "module_path": "artifacts/olean-r109/ContextCheckpointR109.olean",
+      "parent_imported_replay_digest": "4560891e44d70eb0dc4f3e422f5fe248f4e35ecb3e1c6a8959d5502146047750",
+      "parent_independent_run": 46325413038,
+      "parent_module": "artifacts.«olean-r108».ContextPrefixR108",
+      "parent_olean_sha256": "b58b9d200afbd4360d7fa841aa2371b8d126334b678904a7b3e137f7ffd16bb4",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r109.incremental-compiled-proof.v1",
+      "source_sha256": "0f2adc2c435c7237044153cf4e731e111f3cdde36c7d6f759b2a61a345c5544e",
+      "view_sha256": "57f59c2c9438cc261c88fb9aebe59e52008b35599ceefce2020966abeebfcded"
+    }
+  },
+  "sandbox_mcp": {
+    "audited": 818,
+    "mcp_digest": "f531bcb089446b6c582261d4271c3b755fb98451280e9d4007465a974b6fa900",
+    "new_actual_mcp_audits": 19,
+    "reused_actual_mcp_audits": 799
+  },
+  "sandbox_decoded_log_sha256": "2a3b8260b83d7c254b79c5a95b8c85071b5e46b9de55c223ddd41b21a4fe714e",
+  "independent_decoded_log_sha256": "19c2dfcecfeeda1c9eadec27de354af98dc2351b70e6af169b40277befac59d8",
+  "infrastructure_diagnostic": [
+    "2026-11-30T03:34:25.3158322Z ##[warning]You are running out of disk space. The runner will stop working when the machine runs out of disk space. Free space left: 1 MB",
+    "2026-11-30T03:34:46.0539122Z R81_R2_RETAINED_DIAGNOSTIC_COUNT 0",
+    "2026-11-30T03:34:46.0542705Z R81_R2_RETAINED_LOG_PREFIX",
+    "2026-11-30T03:34:46.0922830Z Traceback (most recent call last):",
+    "2026-11-30T03:34:46.0985544Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2.py\", line 385, in <module>",
+    "2026-11-30T03:34:46.0991036Z     if __name__=='__main__':main()",
+    "2026-11-30T03:34:46.0998751Z                             ^^^^^^",
+    "2026-11-30T03:34:46.0999460Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2.py\", line 382, in main",
+    "2026-11-30T03:34:46.1004938Z     out.mkdir(parents=True,exist_ok=False);d=direct(a,out)",
+    "2026-11-30T03:34:46.1008641Z                                              ^^^^^^^^^^^^^",
+    "2026-11-30T03:34:46.1015022Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2.py\", line 276, in direct",
+    "2026-11-30T03:34:46.1017897Z     imported=VIEW_TEXT+'\\n'+r76.observer(out,sorted(raw))+v.suffix([x['name'] for x in rows]);ilog=r81.run_lean_with_diagnostics([],out/'CapsuleObservation.lean',imported)",
+    "2026-11-30T03:34:46.1021029Z                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-11-30T03:34:46.1023733Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_finite_chain_v1_r81.py\", line 306, in run_lean_with_diagnostics",
+    "2026-11-30T03:34:46.1026117Z     result=r63.r62.r23.run_lean(args,path,source)",
+    "2026-11-30T03:34:46.1028337Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-11-30T03:34:46.1028938Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_proof_capsule_v1_r23_r2.py\", line 140, in run_lean",
+    "2026-11-30T03:34:46.1031234Z     path.with_suffix(\".log\").write_text(log,encoding=\"utf-8\")",
+    "2026-11-30T03:34:46.1033689Z   File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py\", line 1048, in write_text",
+    "2026-11-30T03:34:46.1071678Z     return f.write(data)",
+    "2026-11-30T03:34:46.1074918Z            ^^^^^^^^^^^^^",
+    "2026-11-30T03:34:46.1077067Z OSError: [Errno 28] No space left on device"
+  ],
+  "original_independent_direct_receipt_complete": false,
+  "original_independent_compile_reached_before_import_log_write_failure": true,
+  "original_independent_before_observation_retained": false,
+  "scope": "Only admit exact saved independently compiled bytes and complete direct log against the successful sandbox. No source or test changes, no delta compilation, no fresh MCP calls, no comparison execution. The incomplete import log is not a receipt. Fresh import-only replay is required. R2 remains a failed workflow; combined origin and recovery lineage is mandatory. Archive bytes have not yet been verified by this conversation."
+}

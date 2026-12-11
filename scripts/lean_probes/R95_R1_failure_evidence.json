@@ -1,0 +1,51 @@
+{
+  "schema": "kuuos.codeai.r95.r1.failure-evidence.v1",
+  "head": "1a5221393412470d5696a968ceeb28386c204e8b",
+  "tree": "3849e544eb6562f486bec42476f34a951ca67aed",
+  "run_id": 46233516127,
+  "attempt": 1,
+  "sandbox_job_id": 141254370262,
+  "independent_job_id": 141255635287,
+  "workflow_conclusion": "failure",
+  "failed_step": 13,
+  "failed_step_name": "Verify R95 registry residual recheck",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15298908941,
+  "artifact_name": "codeai-olean-r95-local-46233516127-1",
+  "artifact_sha256": "6f2af0ae28959f6c2610b724617c8001e1250971bf938e283fa59fdb741ebf47",
+  "decoded_log_sha256": "cb095347e5720cd9c0d51efe63cf4452fcfb855eeb23e8d6dc324d2df3577232",
+  "diagnostics": [
+    {
+      "line": 124,
+      "column": 4,
+      "log_line": "2026-11-29T06:31:39.8849867Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r95/ResidualRecheckR95.lean:124:4: error: Tactic `subst` failed: did not find equation for eliminating 'need'",
+      "context": [
+        "2026-11-29T06:31:39.8850271Z ",
+        "2026-11-29T06:31:39.8850330Z case some",
+        "2026-11-29T06:31:39.8850685Z κ : Type v",
+        "2026-11-29T06:31:39.8850842Z α : Type u",
+        "2026-11-29T06:31:39.8851025Z inst✝¹ : DecidableEq κ",
+        "2026-11-29T06:31:39.8851225Z inst✝ : DecidableEq α",
+        "2026-11-29T06:31:39.8851418Z keys : List κ",
+        "2026-11-29T06:31:39.8851579Z reg : Registry κ α",
+        "2026-11-29T06:31:39.8851754Z xs : List (Batch κ α)",
+        "2026-11-29T06:31:39.8851926Z rows : List (Row α)",
+        "2026-11-29T06:31:39.8852107Z pending : List (Batch κ α)",
+        "2026-11-29T06:31:39.8852272Z fault : Fault",
+        "2026-11-29T06:31:39.8852431Z need : RowNeed κ α",
+        "2026-11-29T06:31:39.8852652Z hd : diagnoseRows keys reg xs rows pending = Except.error fault",
+        "2026-11-29T06:31:39.8853061Z bad : HistoryViolation (traceView keys (checkBatches reg xs).1) rows (checkBatches reg xs).2 pending fault",
+        "2026-11-29T06:31:39.8853429Z n : RowNeed κ α",
+        "2026-11-29T06:31:39.8853850Z hn : needFor (traceView keys (checkBatches reg xs).1) (checkBatches reg xs).2 fault = some n",
+        "2026-11-29T06:31:39.8854190Z h : some (fault, n) = some (fault, need)",
+        "2026-11-29T06:31:39.8854399Z eq : (fault, n).2 = (fault, need).2",
+        "2026-11-29T06:31:39.8854765Z ⊢ ¬NeedSatisfied need rows pending",
+        "2026-11-29T06:31:39.8855005Z     result=r63.r62.r23.run_lean(args,path,source)",
+        "2026-11-29T06:31:39.8855233Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      ]
+    }
+  ],
+  "source_sha256": "c811810e83e0b28788d68ae716a5aed52a12e6d1ffa429cb614e864d55bb3269",
+  "scope": "Observed GitHub MCP decoded job log and metadata; R1 is not a certified parent. Archive bytes not downloaded or rehashed locally.",
+  "repair": "Expose the projected equality as n = need, then transport the conclusion explicitly with rw [← eq]. All theorem statements and comparison controls retained."
+}
