@@ -199,3 +199,5 @@
 - [読解 07.20 観三相品第七 第二十偈（梵文7.19）・無窮と例外の根拠](readings/07-20.md)・[Lean](lean/Ch07V20ScopedRegress.lean)・[検査記録](verification/07-20-lean-web-01.md)。
 
 - [読解 07.21 観三相品第七 第二十一偈（梵文7.20）・三候補の排除と網羅性](readings/07-21.md)・[Lean](lean/Ch07V21ScopedStatus.lean)・[検査記録](verification/07-21-lean-web-01.md)。
+
+- [読解 07.22 観三相品第七 第二十二偈（梵文7.21）・生滅の相と不滅の条件](readings/07-22.md)・[Lean](lean/Ch07V22ScopedCessation.lean)・[検査記録](verification/07-22-lean-web-01.md)。
