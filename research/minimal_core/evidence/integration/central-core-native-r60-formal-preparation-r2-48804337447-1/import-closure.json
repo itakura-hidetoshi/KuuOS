@@ -1,0 +1,2398 @@
+{
+  "normal": {
+    "boot": {
+      "core_modules": 11,
+      "runtime_modules": [
+        "runtime/kuuos_mission_contract_types_v0_20.py",
+        "runtime/kuuos_mission_state_v0_20.py",
+        "runtime/kuuos_mission_lifecycle_v0_20.py",
+        "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+      ],
+      "scoped_policy": "READ_PROTECTED_CHECKPOINT_SHA256"
+    },
+    "boot_loaded": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+      "research/minimal_core/integration/r52_qualification_context_composition.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+      "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py",
+      "research/minimal_core/memoryos/__init__.py",
+      "research/minimal_core/memoryos/adaptive_residency.py",
+      "research/minimal_core/memoryos/dependency_residency.py",
+      "research/minimal_core/memoryos/distill_history.py",
+      "research/minimal_core/memoryos/inputs.py",
+      "research/minimal_core/memoryos/lazy_history.py",
+      "research/minimal_core/r22/lifecycle_common.py",
+      "research/minimal_core/r22/run_common.py",
+      "research/minimal_core/r23/memory_image.py",
+      "research/minimal_core/r3/typed_handoff_adapter.py",
+      "research/minimal_core/r33_r3/bound_archive.py",
+      "research/minimal_core/r34/terminal_read.py",
+      "research/minimal_core/r35/monotone_read.py",
+      "research/minimal_core/r36/witness_handover.py",
+      "research/minimal_core/r37/coordinator_transfer.py",
+      "research/minimal_core/r38/shared_read.py",
+      "research/minimal_core/r39/stream_read.py",
+      "research/minimal_core/r40/immediate_observation.py",
+      "research/minimal_core/r41/read_kernel.py",
+      "research/minimal_core/r42/scoped_selector.py",
+      "research/minimal_core/r43/grave_transfer.py",
+      "research/minimal_core/r44/bounded_service.py",
+      "research/minimal_core/r45/restart_service.py",
+      "research/minimal_core/r46/recovery_service.py",
+      "research/minimal_core/r47/historical_image.py",
+      "research/minimal_core/r48/compact_boot.py",
+      "research/minimal_core/r49/batch_boot.py",
+      "research/minimal_core/r50/seeded_boot.py",
+      "research/minimal_core/r51/direct_boot.py",
+      "research/minimal_core/r52/common_service.py",
+      "runtime/kuuos_act_os_kernel_v0_1.py",
+      "runtime/kuuos_act_os_types_v0_1.py",
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py",
+      "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_types_v0_21.py",
+      "runtime/kuuos_belief_os_types_v0_1.py",
+      "runtime/kuuos_context_gauge_atlas_types_v0_13.py",
+      "runtime/kuuos_cooperative_execution_supervisor_bundle_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_handoff_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_job_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_receipts_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_registry_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_result_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_execute_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_precheck_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_types_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_worker_v0_16.py",
+      "runtime/kuuos_cooperative_host_adapter_idempotent_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_io_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_license_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_projection_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_types_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_v0_17.py",
+      "runtime/kuuos_decision_os_plural_kernel_v0_2.py",
+      "runtime/kuuos_decision_os_plural_types_v0_2.py",
+      "runtime/kuuos_decision_os_state_v0_1.py",
+      "runtime/kuuos_decision_os_types_v0_1.py",
+      "runtime/kuuos_decision_os_wa_kernel_v0_3.py",
+      "runtime/kuuos_decision_os_wa_state_v0_3.py",
+      "runtime/kuuos_decision_os_wa_types_v0_3.py",
+      "runtime/kuuos_delayed_credit_multihorizon_types_v0_11.py",
+      "runtime/kuuos_horizon_gauge_arbitration_types_v0_12.py",
+      "runtime/kuuos_learn_os_kernel_v0_1.py",
+      "runtime/kuuos_learn_os_types_v0_1.py",
+      "runtime/kuuos_minimal_core_reassembly_v9.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r22.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r28.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r4.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r7.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py",
+      "runtime/kuuos_mission_io_v0_20.py",
+      "runtime/kuuos_mission_lifecycle_v0_20.py",
+      "runtime/kuuos_mission_state_v0_20.py",
+      "runtime/kuuos_observation_belief_state_kernel_v0_21.py",
+      "runtime/kuuos_observe_os_kernel_v0_1.py",
+      "runtime/kuuos_observe_os_types_v0_1.py",
+      "runtime/kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py",
+      "runtime/kuuos_plan_os_kernel_v0_1.py",
+      "runtime/kuuos_plan_os_next_cycle_kernel_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_store_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_types_v0_3.py",
+      "runtime/kuuos_plan_os_replan_kernel_v0_2.py",
+      "runtime/kuuos_plan_os_replan_types_v0_2.py",
+      "runtime/kuuos_plan_os_state_v0_1.py",
+      "runtime/kuuos_plan_os_store_v0_1.py",
+      "runtime/kuuos_plan_os_types_v0_1.py",
+      "runtime/kuuos_resumable_execution_handoff_bundle_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_checkpoint_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_core_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_feedback_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_model_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_queue_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_ticket_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_types_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_v0_15.py",
+      "runtime/kuuos_verify_os_kernel_v0_1.py",
+      "runtime/kuuos_verify_os_types_v0_1.py"
+    ],
+    "loaded": {
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py": {
+        "git_blob": "04767f4265bb09fb8f58a240e6124351f500c860",
+        "role": "isolated_verification_source",
+        "sha256": "0a6724e775fa78901dbfbd4cbd7a47f375740573462ca7d74ed5ac1ee1935c37"
+      },
+      "research/minimal_core/integration/r37_independent_r2_counterevidence.py": {
+        "git_blob": "901aea4c3281aa2960df3232e74597502fac7f2e",
+        "role": "candidate_source",
+        "sha256": "81f07c2d93a8ad69119229e4e2dc7fa217974d41f1b2b64a599f92ade725a103"
+      },
+      "research/minimal_core/integration/r37_r3_immutable_validation.py": {
+        "git_blob": "a3446257be4754bd2184d8caeeed6715173fc2d2",
+        "role": "candidate_source",
+        "sha256": "6204902a8888a5ea990ec7ecb0cd358749379611754bdbeb4add268069f797a9"
+      },
+      "research/minimal_core/integration/r37_r4_immutable_validation.py": {
+        "git_blob": "bb4902d1b721ed20be3cc2af606eb0cfe4243e82",
+        "role": "candidate_source",
+        "sha256": "424def1aeb20f2def5df99c920db5f4f93373813f1f362e96b03d91102223002"
+      },
+      "research/minimal_core/integration/r37_r4b_independent_audit.py": {
+        "git_blob": "ef6a2528772107f3ec77df9be99774e3a66d92b3",
+        "role": "candidate_source",
+        "sha256": "84ad917be086d9f7a2c0fab618d0fd4d5041eab0d8793a847f0623142f1bba78"
+      },
+      "research/minimal_core/integration/r37_whole_worker_independent.py": {
+        "git_blob": "66484702545ac120f63efe7e4987e3e1f2725b6a",
+        "role": "candidate_source",
+        "sha256": "ef7f31ee44763a6987af2005556f4f27e26c09afa34aa104333f63146e29724d"
+      },
+      "research/minimal_core/integration/r37_whole_worker_observation.py": {
+        "git_blob": "7fcfc2cc20f27376f0feb7fff7b12341ff511351",
+        "role": "candidate_source",
+        "sha256": "ae0167cb74e9411058c6c050ebbbbcf25626f534fbedaa287f2ecc79ccd3eeaf"
+      },
+      "research/minimal_core/integration/r37_whole_worker_sandbox.py": {
+        "git_blob": "197e63ecf440b223f6e43d704bf1367762432c9b",
+        "role": "candidate_source",
+        "sha256": "516ccf884f1b0ad14fabb99923eeeb8fc9d6650a34bf0cb6343df3169961cd8d"
+      },
+      "research/minimal_core/integration/r38_native_clock_independent.py": {
+        "git_blob": "f9db573eca7e076b549055347ffbc2344b396a97",
+        "role": "candidate_source",
+        "sha256": "5e2eda716f927402733375d2f8470a3eb698197565e60b0c7bcdb25c8f86372b"
+      },
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py": {
+        "git_blob": "3075318e1cf452ea9aa293bdd3681eed8942c637",
+        "role": "candidate_source",
+        "sha256": "b0ddc1e75bcaf6bdfc901cbfe80f3be53234233d2d6153c0c903676cf5c0fefc"
+      },
+      "research/minimal_core/integration/r38_native_clock_sandbox.py": {
+        "git_blob": "3f93f839bcaf958271db66593d315cfb2812ca70",
+        "role": "candidate_source",
+        "sha256": "94cc4e48080415d2e109e100ac68bd8180adc96a244144ee99f6c0db6bac7437"
+      },
+      "research/minimal_core/integration/r38_native_clock_window.py": {
+        "git_blob": "d49259557c9e5ba95705a00498d81819ac09892e",
+        "role": "candidate_source",
+        "sha256": "52117ac149ef99428240c35fa739d667336d28a7698345ae19d7a7d88fc920d0"
+      },
+      "research/minimal_core/integration/r39_native_condition_independent.py": {
+        "git_blob": "304854e9ea31641d4dc37e2b665f140c29dd89b8",
+        "role": "candidate_source",
+        "sha256": "a3860ea924216a37ac096017b19f690a34a4ea8188ec3a63601f2e1b5d867e21"
+      },
+      "research/minimal_core/integration/r39_native_condition_join.py": {
+        "git_blob": "c105e97938557eb7f21c0eee263d2ff81abd8072",
+        "role": "candidate_source",
+        "sha256": "a2e4a89b3977ff0cef236117d7c3d5133097bbc00fae8cf2d4979a6c00dfcfea"
+      },
+      "research/minimal_core/integration/r39_native_condition_sandbox.py": {
+        "git_blob": "076c0b4f72fc721df02341b5a4732760a458a4ef",
+        "role": "candidate_source",
+        "sha256": "733583552fc25a4eb1e0cd537daab716c585860a39886fa3b65b3edd55523506"
+      },
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py": {
+        "git_blob": "9f77513e4c64f372f2158b5b5a2da7885b2fa686",
+        "role": "candidate_source",
+        "sha256": "a45d113f852c43c0804f7934e0fed660455019bf628993a850925ac3141de765"
+      },
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py": {
+        "git_blob": "465786849f520def39f9f8054ac9c9ef6428f13b",
+        "role": "candidate_source",
+        "sha256": "83d5acbbcfc9d037d16f1484a00334c9739e01cfff7762d280014970d71dd299"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py": {
+        "git_blob": "c9352f636c81a238b736c072e4b4130957f30626",
+        "role": "candidate_source",
+        "sha256": "197f785875a8d26d5ab77a1b0226e7330f4108dc933b027cd973407906aab189"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py": {
+        "git_blob": "a0e38cb66ac69bdd9015eab15cf1bf639ef8f341",
+        "role": "candidate_source",
+        "sha256": "fcde78e918d9c7d6539b910774c1c76a739de2bb702f477a41dad793c61af394"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox.py": {
+        "git_blob": "7d6aa2bd358ed4ff82e1a513cb20988b812d4061",
+        "role": "candidate_source",
+        "sha256": "becdcd74d828a9ca4e0a81dff9977bf36361da5b2cb0159ba65acd7ad7e0ee54"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py": {
+        "git_blob": "216da64ea61c124526f2cff752ac0cc7d3929442",
+        "role": "candidate_source",
+        "sha256": "609a6d9c34a46b9a25bd31679e04a004f38d95c7b31c48115fbda76eb724f2d6"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py": {
+        "git_blob": "c78a386274059e9e7179d3c38115021f3598c926",
+        "role": "candidate_source",
+        "sha256": "e192928ba7bae6844018e70acf5b411d04dc1fcb536d4702cb9bb8cb4f6665b5"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py": {
+        "git_blob": "345be237040576ce406ba5600147f9c30ab75d87",
+        "role": "candidate_source",
+        "sha256": "34e6cc2685be0d51b9007d05900a047edbbbd2ad1349a2c6719627e6858f3f94"
+      },
+      "research/minimal_core/integration/r40_scoped_resource_policy.py": {
+        "git_blob": "56e9631cf30e2bf171037dc2e59b2d3bff4e58e0",
+        "role": "candidate_source",
+        "sha256": "8a83509b34fe00057d8cc4f2d5f261b8fd4fa1b7db22ebec3abc6940c04c56c5"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_independent.py": {
+        "git_blob": "54bbc22260bb881b8b06f71955f9ec1271d60c44",
+        "role": "candidate_source",
+        "sha256": "21bbaecbbd3c45d35524b1073bfed0a44f85a078da03f190877225f49c885430"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py": {
+        "git_blob": "9e1b8fc4dfaa963018dd28b719f823da2ef975d3",
+        "role": "candidate_source",
+        "sha256": "cbbcd35586550b6e1495c0c46c382e92242276f50006a9d32a83e654f8a17fd5"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py": {
+        "git_blob": "c2ea636af197cbd8149db3b773fb290cba976224",
+        "role": "candidate_source",
+        "sha256": "9edd6f0390526f0a31b1244b5236855edb23c70f415a6e69410b0a171cfd8045"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py": {
+        "git_blob": "87bf6d46d48e611b263ee466c9b07dd220d6d099",
+        "role": "candidate_source",
+        "sha256": "91d38404d5f49db8fa8abbbe82adbb7d2423e82d84687eb24cf5cd1222417bfd"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py": {
+        "git_blob": "ab2648692fea90894e72979ff121456ab0efeda0",
+        "role": "candidate_source",
+        "sha256": "bc1a8f406053c7cb9349eba8e30796a22fbadc14218063c2393a851e5f62815d"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py": {
+        "git_blob": "40dc0fae906f137b970d59d1d6ebec7346ad872e",
+        "role": "candidate_source",
+        "sha256": "a02ba6ed9b03c6f3e4dc83ad5ca38ef7228819b3f2394965679da7a7badfcb0f"
+      },
+      "research/minimal_core/integration/r43_checkpoint_independent.py": {
+        "git_blob": "e433ef0a9f98079aec97b528385b13b4c42a2d64",
+        "role": "candidate_source",
+        "sha256": "4a21f362b5ca401e21933dca35801ca78c1d726acb07b9288265dd609de016a3"
+      },
+      "research/minimal_core/integration/r43_checkpoint_sandbox.py": {
+        "git_blob": "e58dec8296bedc637b5179d1d1f41e1157b4dcf1",
+        "role": "candidate_source",
+        "sha256": "0df92aad01f2d0bc4d3f9ed690edab61ca63617c201b8fa624797da1830c8153"
+      },
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py": {
+        "git_blob": "2f9a2c33cedbec202afdd1da0b012df3ebf213f4",
+        "role": "candidate_source",
+        "sha256": "1460e12665e09f5894bd900881dc1b1df2fd6491bf54eb936a56576aa87e43c5"
+      },
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py": {
+        "git_blob": "62b2b001654373fe38d307ef2d97b5652972804a",
+        "role": "candidate_source",
+        "sha256": "c6b55aab0a7a2f5347634e9ca7a692cc983b8c21c0a272f9d98e9ba14dd3cbaa"
+      },
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py": {
+        "git_blob": "a2dfb448c1908bd4ca28de96df92052999248ae8",
+        "role": "candidate_source",
+        "sha256": "a13cbbff87913da9f9d15b51896ba7440d5e6475521300629a588e02f5a4cb28"
+      },
+      "research/minimal_core/integration/r45_checkpoint_publication_independent.py": {
+        "git_blob": "47a6e2d9e1a74e8e8eb6c754b415a29235e291c6",
+        "role": "candidate_source",
+        "sha256": "4c6c8348a09468e13dd07340b83e6aa388418eae823f53ee244785d5d452f155"
+      },
+      "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py": {
+        "git_blob": "1b94d4364683f101fd01cff0a43a0028f52c0d52",
+        "role": "candidate_source",
+        "sha256": "7ee5ce2fd7ad4faf59f32a107612e698e4382db4798ef923ea9388acd2ce0c4c"
+      },
+      "research/minimal_core/integration/r46_historical_current_context_independent.py": {
+        "git_blob": "6ff20709f8307ce9551ba6d0caf134ee30353f79",
+        "role": "candidate_source",
+        "sha256": "2f6c5a1c55d57611b93642babbed43e0116127c33c14142915ac1423115c5acc"
+      },
+      "research/minimal_core/integration/r46_historical_current_context_sandbox.py": {
+        "git_blob": "3432a9c0895d0a84e817dadc6acd005e0d62fcae",
+        "role": "candidate_source",
+        "sha256": "3345335eb043ba401a5829d2ba8177ea88a1737b05fba69c55e0643df7f5227d"
+      },
+      "research/minimal_core/integration/r47_condition_gate_independent.py": {
+        "git_blob": "4044b89e59cd86ff924b2b465023bca648db54d3",
+        "role": "candidate_source",
+        "sha256": "a26f72d50b665080c7f62df9303ea458d01071154a4ff278a71e9c7544e3b64f"
+      },
+      "research/minimal_core/integration/r47_condition_gate_sandbox.py": {
+        "git_blob": "a47bf335a66cb49b3a4c06b7dea5c257a4446bc9",
+        "role": "candidate_source",
+        "sha256": "68a73b5132991fde342c9bbff343ae1a2ec73563f8dbcc621c88a26af024dd3a"
+      },
+      "research/minimal_core/integration/r47_scoped_condition_gate.py": {
+        "git_blob": "efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8",
+        "role": "candidate_source",
+        "sha256": "74738e583f5d26ad7fbbbe7b116bf5dc61df19f9c52862f13d5a682cb77d80b4"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification.py": {
+        "git_blob": "6a316765bbb0c6e6029fd455285de4979b57e7fb",
+        "role": "candidate_source",
+        "sha256": "15b4b873930b9df8acc8702b42533c1c33e8eba50a681731815f7f19c2fc18fd"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py": {
+        "git_blob": "aaa811a4e2df72f4235e5396598845a36b0e1fc4",
+        "role": "candidate_source",
+        "sha256": "b55c4fff10c8db7e5b30a31823ac659c871418b8823db9a0390201919d1d8cae"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification_sandbox.py": {
+        "git_blob": "43b04fbaaeb6410735f12207d7279d7b4d03d868",
+        "role": "candidate_source",
+        "sha256": "ff2045ad0709fbdba1881f55a3440b04ed4c399491c1d0af04af303cc1409fe7"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py": {
+        "git_blob": "0276d541399718325ade43bfa00e7ab24573225d",
+        "role": "candidate_source",
+        "sha256": "6a6e77a7b16cbbb09b02c0f7541ced2ca5991cdf1d631d43dbb1c8cae78461de"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py": {
+        "git_blob": "10c5e54e2e81e34cecae4e5fc42c2d3507177929",
+        "role": "candidate_source",
+        "sha256": "dfbd1726271bc03444a7e7d5ba407133a7a4624b0cfa91debf6c9530bc368971"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py": {
+        "git_blob": "f17a637d79d219e95252fec25ce3555f743064e9",
+        "role": "candidate_source",
+        "sha256": "0fada7fcfa45d9891a67a5ae98f71050875c1faf22936f1e20a0d52271bea748"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py": {
+        "git_blob": "5a066b58d9548b8560437f39b2d4d999375d96bc",
+        "role": "candidate_source",
+        "sha256": "dd8c275d870a5b7850fde8ad8ca40ffa0049c16765e9b756fc855a866c5f24f6"
+      },
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py": {
+        "git_blob": "c5b431d07ab420b3228cd7baf802312716fda36e",
+        "role": "candidate_source",
+        "sha256": "f2a1d4e69d8987cdb5ceb00da23cbf33f08ff0220d39119a261faa53dc1db82a"
+      },
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py": {
+        "git_blob": "9626eee835fbe71daa4f5673231c29f12d47bd62",
+        "role": "candidate_source",
+        "sha256": "b5508148157dc26927206c6cd6d72721f0d12cd8f812d31d8628cc7a34336812"
+      },
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py": {
+        "git_blob": "ceb5f07f18b7a2b91821625d268cc72c24077a18",
+        "role": "candidate_source",
+        "sha256": "b44b8182b1363a592a42c675da20bc1a69cc75761615a29949590f1b44384902"
+      },
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py": {
+        "git_blob": "67aeb3f57edb03cfabd7ee12e58b4e83a944a7eb",
+        "role": "candidate_source",
+        "sha256": "39f2cd22cf794ea3efb2aeffc790f1e0bfd7423df2c694913b936a1593e8c4d0"
+      },
+      "research/minimal_core/integration/r52_qualification_context_composition.py": {
+        "git_blob": "6b2b5a102e36476d2690fcad10ead89987a8c6f9",
+        "role": "candidate_source",
+        "sha256": "ff2b6410810641ebeb5fb0e7469703f1369a55e8ae8699b0ce7244591c923fcd"
+      },
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py": {
+        "git_blob": "e195355ece9c5d7776aebaa65d3608765dc240e4",
+        "role": "candidate_source",
+        "sha256": "8d7cc6f0420b2491ec45dc68b6ca4757533d73e4b2d37bc5181b83fb5881b91b"
+      },
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py": {
+        "git_blob": "5f95a923657b55313f73f20f89b1b51e11325f63",
+        "role": "candidate_source",
+        "sha256": "96015c2d6e3b5c2d5ee5456278c7ee7ff7f04f99a50038fb8813b497b32a589e"
+      },
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py": {
+        "git_blob": "69b3097b349aeafd49219e935c4360468295704b",
+        "role": "candidate_source",
+        "sha256": "b97a20bb4888f8a33ef23eb6cd504250b94aa09c7a78d06fd1d6dee8552c5d77"
+      },
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py": {
+        "git_blob": "a0551372a335b253e5d7809329ba7da855f900b8",
+        "role": "candidate_source",
+        "sha256": "db33ab4a76d480f0c8d5991441f73214cf48299d59e2b6d45bcbf34656738b0c"
+      },
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py": {
+        "git_blob": "cdcda3198ccba925f8fafe82321e0191034ccd25",
+        "role": "candidate_source",
+        "sha256": "96ca864aa621b8a257baa59bdee1524ba1737e341bb30aa6c1bebd79b5af97f6"
+      },
+      "research/minimal_core/integration/r55_same_native_qualification_custody.py": {
+        "git_blob": "e97d003c2d8cc7d75ca02976411d1f5abed888bf",
+        "role": "candidate_source",
+        "sha256": "018b7e1748d8fa47c064fd2cc235821ce5f5f269f61a4933273344f6371a092c"
+      },
+      "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py": {
+        "git_blob": "619e7fcefaddc040f173643ade35c51ec7a07671",
+        "role": "candidate_source",
+        "sha256": "b17f486576c048487ed75f497e711dade11d4a831f02a838d14df28ab9bd9404"
+      },
+      "research/minimal_core/integration/r56_same_native_qualification_publication.py": {
+        "git_blob": "ace923498c4d1031b003a1b058484ecbff61c6ca",
+        "role": "candidate_source",
+        "sha256": "3d83ae384e017fec9f75b942000458f59d9b6a0dae8d0528795adf8a56104cfb"
+      },
+      "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py": {
+        "git_blob": "0eca641f056a845256d9d9ed8fc16107deb18d40",
+        "role": "candidate_source",
+        "sha256": "af4afdf8a2cb240cf72a2fb392f32666c4787da1df98b5b25b9bef82b2e757b6"
+      },
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py": {
+        "git_blob": "7cef596a8ffb3d9360d288b3a66edd1ed75a3927",
+        "role": "candidate_source",
+        "sha256": "e89f60bd0ab8f5f884994cb41eae47b500362815c79d592cb329364c9d3c1364"
+      },
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py": {
+        "git_blob": "02906d484fc72279d59fad74aee3025024d51ff5",
+        "role": "candidate_source",
+        "sha256": "f6ad539410a69b49e043d7cd0e75e635ea3749754eb051710031dddd329ef32e"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract.py": {
+        "git_blob": "03ef9a7338d10667ca954f02ee4917a8e9f9e1b2",
+        "role": "candidate_source",
+        "sha256": "7bbcfb4b99f0c2178ff420d35242f3d1d4a4d3aec1fc2f5b2d6e565372bda64a"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py": {
+        "git_blob": "d7dba1ed90b4cf1dc7e2c98d821479bfdc8a4ad5",
+        "role": "candidate_source",
+        "sha256": "75c45e7858cee2f618585406d519c042254f956fb0c2124452e014a610cc6f7e"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py": {
+        "git_blob": "4c4a332fce157576eec4120c55795e10cce24cde",
+        "role": "candidate_source",
+        "sha256": "bd2d236bb6392bfa645f294f5caa175b4eb9b87f5e19e49383679cb9fc8172a5"
+      },
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification.py": {
+        "git_blob": "a9a407755f24f20c2d1ebd1f02f226346bef97ce",
+        "role": "candidate_source",
+        "sha256": "7188a456349cf744d1e36cbf515460a74f81365c906858a8b254d0e47bdf9fa7"
+      },
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py": {
+        "git_blob": "8620c5dea8cc7ab473120e67d4a5aaa3cb79fb86",
+        "role": "candidate_source",
+        "sha256": "981b3eb1f6ecc56ac98ec063db9d6fc8b95b9e4bfce39fa5eae4110907d3abe4"
+      },
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py": {
+        "git_blob": "b52baba9f8410145779ee03bc25785b993f44bb1",
+        "role": "candidate_source",
+        "sha256": "fbc114812307a6be3bf523d70474a4f571d70ffe34f284e52e663ace437b5658"
+      },
+      "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py": {
+        "git_blob": "d194fa8e3787772ab8d32247444b334c9d552d30",
+        "role": "candidate_source",
+        "sha256": "b50071f85b4b484d8c06fc1aba6c71a7e39a27bde5b912189afd6920a5be785d"
+      },
+      "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py": {
+        "git_blob": "704226bb86ef5b6f0793168161afabd0536d8abd",
+        "role": "isolated_verification_source",
+        "sha256": "508729f207b4dd9ed1da3565e78a0c49e4dbaa04a7d96fb0b0aa56a157e82ea3"
+      },
+      "research/minimal_core/memoryos/__init__.py": {
+        "git_blob": "752d2c4d74f41724c10562c576739084d1f2543e",
+        "role": "retained_main_source",
+        "sha256": "29237798c7a5fa468ceea108a937cb2dc7167e7bcae553fad23fc0fee0d41e79"
+      },
+      "research/minimal_core/memoryos/adaptive_residency.py": {
+        "git_blob": "214e1fafd66d3aa3540badaf22586ccf160810b2",
+        "role": "retained_main_source",
+        "sha256": "1e754ba63ea057a20155bdb9022856210f5a123fddcb1b64dc155918c74c8159"
+      },
+      "research/minimal_core/memoryos/dependency_residency.py": {
+        "git_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+        "role": "retained_main_source",
+        "sha256": "96025dacf7340defa77433554a88c956ab064fb7f55e6bc088b2487572932607"
+      },
+      "research/minimal_core/memoryos/distill_history.py": {
+        "git_blob": "92e5a0c41d56f3ebe910813ec6c2b3575ba1cb17",
+        "role": "retained_main_source",
+        "sha256": "3da4cc3e4983a68d94e417c9395ca25ca9d78ac46717a68ff3141dffe322500c"
+      },
+      "research/minimal_core/memoryos/inputs.py": {
+        "git_blob": "aca97f457aeccb2146d19eecbfed83e73f67b1d2",
+        "role": "retained_main_source",
+        "sha256": "d45158dcdc83261aa7507102d5fbd1163d1e0bd36757d5a38e6a41a51f3c97ae"
+      },
+      "research/minimal_core/memoryos/lazy_history.py": {
+        "git_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+        "role": "retained_main_source",
+        "sha256": "5c3da4492c5bef09a4087de3841cdc6577ffbef614c1158dec6dc17d0bbf9912"
+      },
+      "research/minimal_core/r22/lifecycle_common.py": {
+        "git_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+        "role": "retained_main_source",
+        "sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1"
+      },
+      "research/minimal_core/r22/run_common.py": {
+        "git_blob": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+        "role": "retained_main_source",
+        "sha256": "ee1393383031c538b9e6c84d4e47dc4d769d8d8d846ac05676648ddf7f62da4d"
+      },
+      "research/minimal_core/r23/memory_image.py": {
+        "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+        "role": "retained_main_source",
+        "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+      },
+      "research/minimal_core/r3/typed_handoff_adapter.py": {
+        "git_blob": "2bb836f8c4970adc56c27d18b465452046af6093",
+        "role": "retained_main_source",
+        "sha256": "24ac64660173a7e532130ed1dc94892964e16227d297be1d808f1fb74142f331"
+      },
+      "research/minimal_core/r33_r3/bound_archive.py": {
+        "git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+        "role": "retained_main_source",
+        "sha256": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d"
+      },
+      "research/minimal_core/r34/terminal_read.py": {
+        "git_blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+        "role": "retained_main_source",
+        "sha256": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25"
+      },
+      "research/minimal_core/r35/monotone_read.py": {
+        "git_blob": "c54738ecbd8490dd2c77a9e8419da982fe65f20c",
+        "role": "retained_main_source",
+        "sha256": "fb0560de41d1ab0a14876c41fbe14255c96b25d0876481b213304ebd52a44bfb"
+      },
+      "research/minimal_core/r36/witness_handover.py": {
+        "git_blob": "5206bcdb7fa4b774336465a00ba4aa5be381c953",
+        "role": "retained_main_source",
+        "sha256": "548852e78a997266318cf8f28576442105ef947a3c375a1202cb335970785599"
+      },
+      "research/minimal_core/r37/coordinator_transfer.py": {
+        "git_blob": "a0eabf3d2d567d083b966a2c26db32f4af99f806",
+        "role": "retained_main_source",
+        "sha256": "82a0733aa1057cd4e1689b4da075ce9ba34865e141350c46c75583196acf3c2b"
+      },
+      "research/minimal_core/r38/shared_read.py": {
+        "git_blob": "15a0748bf2625b2668a4675cadfe61bff7971632",
+        "role": "retained_main_source",
+        "sha256": "84d87e41babce00c82c8ee98146ff8b709da84bb3c01845657ed5776a8f84e80"
+      },
+      "research/minimal_core/r39/stream_read.py": {
+        "git_blob": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee",
+        "role": "retained_main_source",
+        "sha256": "d12e4a62916a78158c05edb56453fe9b0e4522bd891918cf6f00fd442d7663cf"
+      },
+      "research/minimal_core/r40/immediate_observation.py": {
+        "git_blob": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49",
+        "role": "retained_main_source",
+        "sha256": "323fb9266ea7a83984012030628db71d0c60ae6c26eb8df1603e90566bac7e35"
+      },
+      "research/minimal_core/r41/read_kernel.py": {
+        "git_blob": "b26175cac21935887e04f1aacb13a91d722fb365",
+        "role": "retained_main_source",
+        "sha256": "525bbaad2f63927c0631e5a3f2986f5ea163dda85123288b24ef50cb538b109b"
+      },
+      "research/minimal_core/r42/scoped_selector.py": {
+        "git_blob": "0b19f17f04d83b844f6b7ee4d604c6a86bde3661",
+        "role": "retained_main_source",
+        "sha256": "2914561cc2066ca77361c76e5c422ea44cd62fe3a3f4193932a13ee9cfd79208"
+      },
+      "research/minimal_core/r43/grave_transfer.py": {
+        "git_blob": "a29b643c676971f3a58417d63e52956ef729e7ac",
+        "role": "retained_main_source",
+        "sha256": "ba29210ba58e94267546a795c5ef1b43a262d4b5a83e30f093f31ec521665b7a"
+      },
+      "research/minimal_core/r44/bounded_service.py": {
+        "git_blob": "f9056422c9439f8e79f5badb2916118698f1f38c",
+        "role": "retained_main_source",
+        "sha256": "bfa72708ea0446faba836a72bd8e6664ec0e0ebf3415e791574cfb9fb720c04e"
+      },
+      "research/minimal_core/r45/restart_service.py": {
+        "git_blob": "31f6cb977b2730a1392fe4340975ea18f4976ad6",
+        "role": "retained_main_source",
+        "sha256": "1b4e8d4b4194f1ad1f9ff260d1dde31023e7a17a0bd3eff76c4aa7f5ce152b0e"
+      },
+      "research/minimal_core/r46/recovery_service.py": {
+        "git_blob": "bc32ecaf26f01ff159e78fe1a386da596df417d7",
+        "role": "retained_main_source",
+        "sha256": "74060f81a7e381a31d3e14d2bda802ca58d571f7437cfb73120cdaa1297f9409"
+      },
+      "research/minimal_core/r47/historical_image.py": {
+        "git_blob": "9558c2266d4b5c4601c78bf932e8f1cd2cb555ab",
+        "role": "retained_main_source",
+        "sha256": "d3621bb01ccfe33c67627d5d74ed26dcc7acd23cc9d36f654ef7c2fb60f36515"
+      },
+      "research/minimal_core/r48/compact_boot.py": {
+        "git_blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+        "role": "retained_main_source",
+        "sha256": "7532ba22276a3e2a9112674e1e43c5b665d437c33ee4a9c56aa6088f2965d0c7"
+      },
+      "research/minimal_core/r49/batch_boot.py": {
+        "git_blob": "ad49329bfc9e323a379351420b00d8d67815f532",
+        "role": "retained_main_source",
+        "sha256": "3cd6f7ccb477b31532411b14a99df2725f4f81204a6d7a7020feedbf41718617"
+      },
+      "research/minimal_core/r50/seeded_boot.py": {
+        "git_blob": "2d73d8289ad2eefc5eb444c2f8422768d3d09945",
+        "role": "retained_main_source",
+        "sha256": "b61f9197fcc1ab594baa3e2812cdc180a2f1f6c631e205e9b42e38637e45d4af"
+      },
+      "research/minimal_core/r51/direct_boot.py": {
+        "git_blob": "ccc3b5ee77f4d042635eea6748be19bbca178ede",
+        "role": "retained_main_source",
+        "sha256": "0c3dd56e7ee9ae9f70fe716385ef305653a71757df5d615eb3354e5393718b32"
+      },
+      "research/minimal_core/r52/common_service.py": {
+        "git_blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a",
+        "role": "retained_main_source",
+        "sha256": "f1d681c19e9cfae3368daeb36860a5a561a6632c6d889411ab167d8fddf17a4c"
+      },
+      "runtime/kuuos_act_os_kernel_v0_1.py": {
+        "git_blob": "db91d45cefd8982309f4a8d58e792f0df0c2c5d4",
+        "role": "retained_main_source",
+        "sha256": "7cc1094812f6d25bf1e10359f815f1e6c2e3351a977f091e5cac64aa779ad4f6"
+      },
+      "runtime/kuuos_act_os_types_v0_1.py": {
+        "git_blob": "6894f380cfbeee008610cf93d5357daac38e93cc",
+        "role": "retained_main_source",
+        "sha256": "252ef6950c82097bd8bbb86ab01f2a89f456bf847fe4ef08e0495cf58ffd1262"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py": {
+        "git_blob": "f79939ff2e675ebe18ed149ad66ed5ebf219cf2c",
+        "role": "retained_main_source",
+        "sha256": "4efd799081ce1dbb34a883d04c59b1ce083de797b539824e7d562d4dcf7379a3"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py": {
+        "git_blob": "3fb7f458be375fda91550d75a75de59c560ef9b7",
+        "role": "retained_main_source",
+        "sha256": "a7caa67b9a71a023d9013c5624bc10c4e4dbfe669168894a2406858b22f5bc54"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py": {
+        "git_blob": "133eff5425144daa5b0183675db50afe2ebbd7ed",
+        "role": "retained_main_source",
+        "sha256": "c605c7d7988ef9952f413d8babe4d356abed41ebdd2ee62922b1f3392ad75983"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py": {
+        "git_blob": "912973c66adfc97ecc957af2ee5a6de426770ecc",
+        "role": "retained_main_source",
+        "sha256": "cf8cb482c401a61c49e23c588df969c41fcf0e6c1764a82afa6a606b833d0040"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py": {
+        "git_blob": "f2e118b2616ab50cc927b5cd5179b084a5448858",
+        "role": "retained_main_source",
+        "sha256": "6dc7a4dc26a862d5785784dce5d17095bcdf9b78d7af8c7b713e3e78efb38546"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py": {
+        "git_blob": "954bc972495037bc6f3918747954933c979465da",
+        "role": "retained_main_source",
+        "sha256": "a791458cae6045a46c8db0345bd7e826b8925039f450aeb77fac42128998c1a7"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_21.py": {
+        "git_blob": "57409a4e21ca82bfe9323fec82c161ad7ebc92c0",
+        "role": "retained_main_source",
+        "sha256": "46dd3c71dbf5561bc5568d9b2d91bcc5dbce461531f309ae5d044f7db13d3166"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py": {
+        "git_blob": "bd906bc0e1e28de7565dfde05c9350b884272f4e",
+        "role": "retained_main_source",
+        "sha256": "1469a98afe28937da0f3c90d826157c9fe9f592bfc93493e448ef522077c749a"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_types_v0_21.py": {
+        "git_blob": "7fd09e5bcee73965397477f94fadba469ee63c25",
+        "role": "retained_main_source",
+        "sha256": "6aa4dde8fc8cad627a97dcad3d8318f97e9a0cf9fec626f075037a30eb64b8b1"
+      },
+      "runtime/kuuos_belief_os_types_v0_1.py": {
+        "git_blob": "32eac0fa0b1cb52a999f0a17e67015905a541ba7",
+        "role": "retained_main_source",
+        "sha256": "7bc56ab3fd047c56d24cc3139a9fdecc7496ff100f2e1d9f9d2eb6cc0e63c80b"
+      },
+      "runtime/kuuos_context_gauge_atlas_types_v0_13.py": {
+        "git_blob": "938906e86613b290818c1715b531b312bfb4fcfa",
+        "role": "retained_main_source",
+        "sha256": "164a83d6415828f131a4710fdebf4452d02cea0d11eef038a824f6b47fec49d5"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_bundle_v0_16.py": {
+        "git_blob": "722f50451943b33d4bdd4865bed3d5eca3276629",
+        "role": "retained_main_source",
+        "sha256": "a7f0bd182215191814760ad4f4be128a0067d81566f967eea6c6b16f4f24b8bb"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_handoff_v0_16.py": {
+        "git_blob": "115f1a6972ce5a4663e9b03b6c3cf193c02bdfb6",
+        "role": "retained_main_source",
+        "sha256": "a2cfd5d0227e7628fc3b04559aa2b84ccad621cd31539bf6eebb3f3499649df4"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_job_v0_16.py": {
+        "git_blob": "84460b7cdde00044a58eef7f085ad56f7e6d7ed5",
+        "role": "retained_main_source",
+        "sha256": "032f9a5fb7320196038e21ea32a5048a0fa8b3fbf73b0de7d4d5af4114ed412e"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_receipts_v0_16.py": {
+        "git_blob": "048c25b2a9af18c8668fa898e3715d78e0047e6c",
+        "role": "retained_main_source",
+        "sha256": "bcbfdd6f6d28176e0f3ce366786572a713e44cef8b460419ed3143b040ec7e3e"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_registry_v0_16.py": {
+        "git_blob": "9270f3870aad0a3fafca4d18de12dfa1b384137f",
+        "role": "retained_main_source",
+        "sha256": "c1768ff9204e7b5ecb547180f62e9291bad1f3dcd4f6d7c0eefcf3d87d4518a9"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_slice_result_v0_16.py": {
+        "git_blob": "2df8e8ba2d7f01444defdc615308f7b36b4ca187",
+        "role": "retained_main_source",
+        "sha256": "d4bce77e8fe69b0e4448d9612214cae155900e4d59583e1ee57b072fffe86498"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_slice_v0_16.py": {
+        "git_blob": "9eb3191e58ef6bfcdde646d35fdff100b50041fe",
+        "role": "retained_main_source",
+        "sha256": "0b596d301c6f45bdb392e5f0cd407e9fa5b8b4edad5421d700ac51cd8c3bfc21"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_step_execute_v0_16.py": {
+        "git_blob": "914728582abba06631cc0157db7784841ca157c0",
+        "role": "retained_main_source",
+        "sha256": "45f26c50fc9dd66661c5bc290dae7ac223c41e21ac2b0a5f7c985096fb115cd1"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_step_precheck_v0_16.py": {
+        "git_blob": "2fb286c549790917aa29296dbbc7c41a69bb8fd1",
+        "role": "retained_main_source",
+        "sha256": "b596ffe1b1c3e74c0dc2c338c20d573cb8b2b5ec59991b4e9075fafbffe09e80"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_types_v0_16.py": {
+        "git_blob": "0d5db8bd890d768466d768dd5d4a2a01badf978b",
+        "role": "retained_main_source",
+        "sha256": "9c03b7a0bb0b0ff8c40ea732b6470a2da0a6e6a5947670e8d58318b526a8f1a5"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_worker_v0_16.py": {
+        "git_blob": "41bb925716c4a8a4da01b85eaceec51facd7778d",
+        "role": "retained_main_source",
+        "sha256": "498ed0a2b7163409dc6021b1a86ccb0146f0a404933c94115c6f23b6a4ef69da"
+      },
+      "runtime/kuuos_cooperative_host_adapter_idempotent_tick_v0_17.py": {
+        "git_blob": "d0b10d202c24d256aa893b5778fc844e71e3c8da",
+        "role": "retained_main_source",
+        "sha256": "73d0211e549717b01c804c302b4361b85bd62db86dcac378fb1cc043518dc51a"
+      },
+      "runtime/kuuos_cooperative_host_adapter_io_v0_17.py": {
+        "git_blob": "41ac7c50d8cd4913d41988dae6cc1d563cad0bfc",
+        "role": "retained_main_source",
+        "sha256": "13890b91c7f0b1bb37ede4f199e1903fe04c804407b32dfe17e225644a1d2c97"
+      },
+      "runtime/kuuos_cooperative_host_adapter_license_v0_17.py": {
+        "git_blob": "1701fc1a802ed1fa3c630e71f735ddbf3e343d33",
+        "role": "retained_main_source",
+        "sha256": "fc1b5b6c518780231e0ed0e9776c951761c91bfc5f9d4e3f4b7e3ee9d4c48ab1"
+      },
+      "runtime/kuuos_cooperative_host_adapter_projection_v0_17.py": {
+        "git_blob": "94ebae36cda5d0d4c4598a68fed0409e638b0288",
+        "role": "retained_main_source",
+        "sha256": "c9398eda11edde4e699e574524cb68a7833b341e5a42c63530d49308f652bcae"
+      },
+      "runtime/kuuos_cooperative_host_adapter_tick_v0_17.py": {
+        "git_blob": "ce97b8ba695c877fb8851dc2526892c994865f1c",
+        "role": "retained_main_source",
+        "sha256": "512289f0dea57ab5008487d173ad0677529e854af6d1ea8ec7b213076da6f016"
+      },
+      "runtime/kuuos_cooperative_host_adapter_types_v0_17.py": {
+        "git_blob": "cd8706c47f1fe63c2347e7faf9669e2eecfb01b9",
+        "role": "retained_main_source",
+        "sha256": "75ca232332b93e59c0c11a44b263380bce810868afe8f8909d9473300ef3b305"
+      },
+      "runtime/kuuos_cooperative_host_adapter_v0_17.py": {
+        "git_blob": "189a3a88c26337feb74522331df99ed9501fec19",
+        "role": "retained_main_source",
+        "sha256": "7d438475abf7f9205e289101ce2d6806a0d87015bb05e2d68aedd8e828845c89"
+      },
+      "runtime/kuuos_decision_os_plural_kernel_v0_2.py": {
+        "git_blob": "fd7a336640c5f25e6596be5ec29ec36ff7fce03d",
+        "role": "retained_main_source",
+        "sha256": "e0c4b6ec5eb0479dc5693409676e72d06379d1accb07e38d273532c3e46c0426"
+      },
+      "runtime/kuuos_decision_os_plural_types_v0_2.py": {
+        "git_blob": "2fa6dced94e4cf296ff8243c6101e343807385da",
+        "role": "retained_main_source",
+        "sha256": "e8b8247a4185c39a25da5c601830cee328c27f82d93748f550a6aa8faedb68da"
+      },
+      "runtime/kuuos_decision_os_state_v0_1.py": {
+        "git_blob": "80ea719c2a77fb30cef488fe5f9f1f9ae597991a",
+        "role": "retained_main_source",
+        "sha256": "34801236c4f0c265395fee9aa2528c7ad8790677580efe0680107aa4c3ba3aa1"
+      },
+      "runtime/kuuos_decision_os_types_v0_1.py": {
+        "git_blob": "7a8432fad3eca3d04ac14e17cc4178833fd3c9aa",
+        "role": "retained_main_source",
+        "sha256": "d634867bdc24263df7eb1e226b2ae04db202bb81cb2be23446d0a8b369b39cb6"
+      },
+      "runtime/kuuos_decision_os_wa_kernel_v0_3.py": {
+        "git_blob": "0ebc222ac5c73da86fea8c4e09f03782f84314b3",
+        "role": "retained_main_source",
+        "sha256": "679ed7288a887526344bd9c76ff393116f4a1eaf2294c68f5620eaddf2f0ee4f"
+      },
+      "runtime/kuuos_decision_os_wa_state_v0_3.py": {
+        "git_blob": "b0e6ea237d14f3b41e7cd2caf9cc1813d0918734",
+        "role": "retained_main_source",
+        "sha256": "1268cd91fc008431669a677fd454167db415cf85f02189206a247056e9df9d08"
+      },
+      "runtime/kuuos_decision_os_wa_types_v0_3.py": {
+        "git_blob": "9c1a67003adf61b340c3ff5a8266706fd3ea19d7",
+        "role": "retained_main_source",
+        "sha256": "14cf67cbf53b49c9eaa45273787207ec7cbda34ee68099bf94e23fe26d32d872"
+      },
+      "runtime/kuuos_delayed_credit_multihorizon_types_v0_11.py": {
+        "git_blob": "8b110f050ddab942d9b2d3045f27d1cac6f601a2",
+        "role": "retained_main_source",
+        "sha256": "f0b05a4b65df0cf898206ca8604d857339ee04089cefc30943b5a153b83e49aa"
+      },
+      "runtime/kuuos_horizon_gauge_arbitration_types_v0_12.py": {
+        "git_blob": "a93adee51ea601ab0fa8b02d3a2f0a394a602994",
+        "role": "retained_main_source",
+        "sha256": "00b39678623b0271a5d1dfc4013da7b4d925c3352a9fd06ba05da7ac3d5d586d"
+      },
+      "runtime/kuuos_learn_os_kernel_v0_1.py": {
+        "git_blob": "8eeaf80af8522df2dc99a1df546b3145aafa2612",
+        "role": "retained_main_source",
+        "sha256": "f4fd39a2430093a54eeaa3caafc8104ecc2a2cd645ad78ac7faca237fb514398"
+      },
+      "runtime/kuuos_learn_os_types_v0_1.py": {
+        "git_blob": "3e74b2e672064c435ff785e03ea85b8c6ab5f5eb",
+        "role": "retained_main_source",
+        "sha256": "3a6f85d4bc4dea0521a821ba3f858140665284b2ed82fc3c436cca2b75970c65"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9.py": {
+        "git_blob": "716af346ec734defa72e6e9942c2d2b99824f1d7",
+        "role": "retained_main_source",
+        "sha256": "9b6d4b3b9190854bf35069c9897916df8a4d0080ee16177c47a0e1924ef4a264"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r13.py": {
+        "git_blob": "d3cec8e2afd522bfc898dd6a5c6b1fa69d271830",
+        "role": "retained_main_source",
+        "sha256": "2d26856ae3fdd7e8acfb895c10f5ae71a53ca4c4498fa5190b6ac02700d81cff"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r16.py": {
+        "git_blob": "6b303bd11fc80d44c106da664204677c442d54d4",
+        "role": "retained_main_source",
+        "sha256": "8d07e20042e24543f5679b38a8703a0d32b5b2ab675dff806bed44005e1d5883"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r20.py": {
+        "git_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356",
+        "role": "retained_main_source",
+        "sha256": "dad37482c57fdfe58e87dacdcd871aa5112e04f6984fd074cc1ed25cc0ea09f6"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21.py": {
+        "git_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75",
+        "role": "retained_main_source",
+        "sha256": "10cd1c66332cbaf26ffaabb810f413493a180a6fc898667d974296aa50ff3c1a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py": {
+        "git_blob": "b9a6477286ad375651e5dae6f8ff05625467d349",
+        "role": "retained_main_source",
+        "sha256": "d79232adb3cc82a6b5632341ac05ab2e021e6afb711e46ddb93795a5efeea10a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py": {
+        "git_blob": "211c09e35a1d7aba4e291ae03a673cef8fc86ca7",
+        "role": "retained_main_source",
+        "sha256": "f7a60dad1efda302a0937880af076983c024009795c260a14877e67805b6769f"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py": {
+        "git_blob": "557b640368dd8449191c50ba9f50492822442e48",
+        "role": "retained_main_source",
+        "sha256": "0ab6d04042bfa8f6d63f7302cec55fd27feb7abc00ede77e43a11313e3863def"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py": {
+        "git_blob": "dc8119ad59ea0cebceb6135ccd13fcc3e63e6f40",
+        "role": "retained_main_source",
+        "sha256": "256ca5a08842eaa28df8d963add16711450b385bf9b434a1eda11fa4a9fb95bc"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py": {
+        "git_blob": "93bb231dd534d9302264acf775f5b4c219ecc4c4",
+        "role": "retained_main_source",
+        "sha256": "76a2fe12c418d8838d1c5e89851c0463f10b8cbba694555f12501f05b5d93273"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py": {
+        "git_blob": "9027b2760a307deb3fed3d275c17295493e70bf3",
+        "role": "retained_main_source",
+        "sha256": "3fd1badb583011bbd65802f665cc28a814b242c293f7b3549cb3d28a8feb46fd"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py": {
+        "git_blob": "a7dde00384758269927166724dc8602bea1c3c93",
+        "role": "retained_main_source",
+        "sha256": "bef235ff2060719c1652ab3c0e1ade4de7267b0561dd318858b683a0d5b2ab13"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py": {
+        "git_blob": "0d26101dd9e271e9b24ea33cb4174c605dcfb19b",
+        "role": "retained_main_source",
+        "sha256": "64fd5457b68779dcbb8dd8dc0d35b9ea7e49e018478498b132855e27002d42aa"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py": {
+        "git_blob": "a95ab62fd111da58196ae41789fa59d1049446fe",
+        "role": "retained_main_source",
+        "sha256": "b9447550f6026037bc4e6446d4376802be64f3679a05e7a36cc591701285671e"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py": {
+        "git_blob": "eb94134d45a1403461e99b516174ee0657941646",
+        "role": "retained_main_source",
+        "sha256": "d14203f260e83f9aea291f1d52e32ad480df403715d8961acfb098b3b4078b96"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py": {
+        "git_blob": "35e8e39b928e90feea07fa715146895b54ed171d",
+        "role": "retained_main_source",
+        "sha256": "0ea0e9aed8927bab6ae1ee39e0292423b6f88d3d9e48b04044a594d8dc8332c8"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py": {
+        "git_blob": "597e59756b0ce688615f56b1cf7abf10f4e0efce",
+        "role": "retained_main_source",
+        "sha256": "34698928954b1b9c9aa96318bbb44d717a9e23b4129c6c94a70c5e0be6ff4016"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py": {
+        "git_blob": "cc9896a685f7cbabc4975280fcd9d0dc677e2f29",
+        "role": "retained_main_source",
+        "sha256": "db389fd66d4dc51c2feabe51b152d573ba5098ac6fe14e109e89b379be7f11f8"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r22.py": {
+        "git_blob": "6d3607959ad1c5c189ee1b9e08ad7cf26399a491",
+        "role": "retained_main_source",
+        "sha256": "bf68ead96550c0105340973f2d285a31e4d07d16373377a39333e119760fd2b3"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py": {
+        "git_blob": "03ea3b733adb42655a92829644c375409fd429bb",
+        "role": "retained_main_source",
+        "sha256": "13a9b9f9857ec7dff007f2b63f2b08bc9845f7abd9aab1f596ebac5fe46607f6"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py": {
+        "git_blob": "492f578848637dc67dc7b06d0d572072ed5a75ab",
+        "role": "retained_main_source",
+        "sha256": "55a361383ca7604ff129eeca3d803f60869ade89cad3c9c7788d5f46ace11bf9"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py": {
+        "git_blob": "5d8ce5e0f9ea4403e8d3caec646e36bd4e14daf2",
+        "role": "retained_main_source",
+        "sha256": "0afd16399b5963596bc955b7dbf6a0683466ac42239d871d4c52a032382fb01f"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py": {
+        "git_blob": "e49aef4a5abaf114ecd173885d975986f9ae3f26",
+        "role": "retained_main_source",
+        "sha256": "88cf4ccb293f27fba02ba98cf7a1eda3032ba4e930f3e75aaea4a2bd8e501596"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r28.py": {
+        "git_blob": "bd096a9d9d852edbe662a0bff2dce80e0b9bf2a2",
+        "role": "retained_main_source",
+        "sha256": "ca521592bc8b7935576fba1caf9a47f9ff6c781f772a83cb244455719794536a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py": {
+        "git_blob": "abf67eb23c597a32fdfe70d6c5f6d635b4d71711",
+        "role": "retained_main_source",
+        "sha256": "d81bb12b4da5195f0913003665a875479a8b2c568cbcb83b818b0f075b9f97cb"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py": {
+        "git_blob": "0b1fa06653473d8e368fa3451b1ff8b5ed4a20af",
+        "role": "retained_main_source",
+        "sha256": "ab28a84f1c79b9f14632fb7442c11800b757b3e2b33dd9e5b864d63d4e21f978"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py": {
+        "git_blob": "9309629ea29222c5642451488780767c5123379f",
+        "role": "retained_main_source",
+        "sha256": "26c3cd1b9b8d43232af0b7f0fc94252330db608777ec7c7f154c7562c60df422"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r4.py": {
+        "git_blob": "a54067c4b099fdf31d8326002edad07befa1d548",
+        "role": "retained_main_source",
+        "sha256": "676b6ef2e7bcdd7be6b2b82ebfaf434c6a5ab3bcf7f384bf072b783125fe5230"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py": {
+        "git_blob": "ba3506b644f1a5b7d805d5a6d5fd2d301649b1ca",
+        "role": "retained_main_source",
+        "sha256": "390e80899364ef0e16e3b868077c4f7444deccf11d155194c58740f2756d8403"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py": {
+        "git_blob": "8a992eebc07f759b6c37d9806a361336509265d8",
+        "role": "retained_main_source",
+        "sha256": "0dce23d243d62f5537f437dab87ef8ad3028298fd4d2cb5db62e07116e018660"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r7.py": {
+        "git_blob": "cd362ad7000998b09373b06f8c838f0a709c2393",
+        "role": "retained_main_source",
+        "sha256": "6e44be77d4e1ba89668844bbcb65a2b2e2a78f9de4007416ef0405eb465d3066"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py": {
+        "git_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+        "role": "retained_main_source",
+        "sha256": "bc64e13bfc52f59d82b1937ffd5bad5da0ceb49c5ce8492db53eb10bec97cfe4"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py": {
+        "git_blob": "f408431172fb1a479fe1a533442d57fc65ac8db8",
+        "role": "retained_main_source",
+        "sha256": "f8ce7bc5bf23dcecf93fc42d22ddccb0e1a2d5c95583f67b0b79a6afb6192065"
+      },
+      "runtime/kuuos_mission_contract_types_v0_20.py": {
+        "git_blob": "08546c89faf223abc0d21f0504c02ab2fc481a47",
+        "role": "retained_main_source",
+        "sha256": "ed0b0ce3ce4e91cc0d28c3a008a5780284f52edb8941c2c458e41c2562918113"
+      },
+      "runtime/kuuos_mission_io_v0_20.py": {
+        "git_blob": "55b76cf306258ef11a0ed0830202229e130bebbf",
+        "role": "retained_main_source",
+        "sha256": "bc94c237495296cf36434eb935b0e402b4155b582b735059acbf2b41d5c18955"
+      },
+      "runtime/kuuos_mission_lifecycle_v0_20.py": {
+        "git_blob": "0f6c2da1fca670a12c6e675fa8ac16f238a92bf6",
+        "role": "retained_main_source",
+        "sha256": "93ab50d39d1da00c8cd7c7d60c9340438d61ca2f59ef17e4350ff562c1b19a84"
+      },
+      "runtime/kuuos_mission_state_v0_20.py": {
+        "git_blob": "36eef4bbdd71a2d29e90cfc75f1a9bf914e962a5",
+        "role": "retained_main_source",
+        "sha256": "24cbf010e3b2a71e5089b40065c74e489439b29b291f6296374b202b82df80d9"
+      },
+      "runtime/kuuos_observation_belief_state_kernel_v0_21.py": {
+        "git_blob": "bd28f7f98ef0bafc767603b96ce2a893a09268bc",
+        "role": "retained_main_source",
+        "sha256": "591930065a0df45ac04a513d104c850904f9ac01f614055095ade50cdb22488a"
+      },
+      "runtime/kuuos_observe_os_kernel_v0_1.py": {
+        "git_blob": "670b205f975149cacc3d6a82c3f27edcded8c4ca",
+        "role": "retained_main_source",
+        "sha256": "36ebf7643957cfe0f7ddd3895fc79637193fe993411991cc4ac1187411918b29"
+      },
+      "runtime/kuuos_observe_os_types_v0_1.py": {
+        "git_blob": "2bed5ca44ad3de69daa0ac0d2cc3c462ea30c0c9",
+        "role": "retained_main_source",
+        "sha256": "032fc715c7183a84c1078233aab040b6c90e69d313a451a47389c14eace44b8d"
+      },
+      "runtime/kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py": {
+        "git_blob": "a5179e46cab616205121acb30b14a78bea63adf9",
+        "role": "retained_main_source",
+        "sha256": "e1f965a4ef86140e8cf52bfe3a995cc9094a29f31e6c55aaa6eee294ef3db7e8"
+      },
+      "runtime/kuuos_plan_os_kernel_v0_1.py": {
+        "git_blob": "6942b32353b476fe8848d39c548d3cd2fe93ccff",
+        "role": "retained_main_source",
+        "sha256": "bec30f8ab96b5390ded9946d06567f5dffaabe04c61baeb9beb83ea68e7c75bc"
+      },
+      "runtime/kuuos_plan_os_next_cycle_kernel_v0_3.py": {
+        "git_blob": "298b51bd691ed29abec083d418f5844804f2ea7b",
+        "role": "retained_main_source",
+        "sha256": "50ca5fdccc7d3fef1fc6faa4e70a67da5b02612905315a5c0b2107cbe20fe562"
+      },
+      "runtime/kuuos_plan_os_next_cycle_store_v0_3.py": {
+        "git_blob": "471977d4308688a9068b713450bd5abe0c2a8811",
+        "role": "retained_main_source",
+        "sha256": "e14966d57c976af67774d6c328220ba907e273c90415be0ac80569836ca4f56e"
+      },
+      "runtime/kuuos_plan_os_next_cycle_types_v0_3.py": {
+        "git_blob": "dd2baa516d2465136aa646a7d87e46c5a66a5d2a",
+        "role": "retained_main_source",
+        "sha256": "d965485cca4f878011dde486c90eeecca1f5893a067270e39b60255b70d8d3ee"
+      },
+      "runtime/kuuos_plan_os_replan_kernel_v0_2.py": {
+        "git_blob": "bfdebd36e3c847034904faa6d1be0c1c93a72230",
+        "role": "retained_main_source",
+        "sha256": "dff80034faa6e9257949dd4ce32d704ba379e1107280462e5abc4d62321e68df"
+      },
+      "runtime/kuuos_plan_os_replan_types_v0_2.py": {
+        "git_blob": "565931d46c8c4a17608fc6c95fef998f4b7884e2",
+        "role": "retained_main_source",
+        "sha256": "c3113c1a77f994030e9b53a3611136a7841a46723bac3f7226be6a5904baf90c"
+      },
+      "runtime/kuuos_plan_os_state_v0_1.py": {
+        "git_blob": "20ebe52c2d8696281968fb4870f1904c976dac37",
+        "role": "retained_main_source",
+        "sha256": "9e7a3fe9dc9c276cd7e24c6b6b9ccf4b1788c59922116cfe22f09b7560907e3e"
+      },
+      "runtime/kuuos_plan_os_store_v0_1.py": {
+        "git_blob": "106a4adae2750bc543786c1ff36cd746a4d838d4",
+        "role": "retained_main_source",
+        "sha256": "61a694592637e81f598f97f3a2f1c744980dabeafc7e8d73f5a5749fea92232e"
+      },
+      "runtime/kuuos_plan_os_types_v0_1.py": {
+        "git_blob": "fa3945092610c38d748342e0c7aba1c7cebf08dc",
+        "role": "retained_main_source",
+        "sha256": "7eb8f8749c9f8db2749dfaa151f9e72268e2523676116bff354ef5e62547823b"
+      },
+      "runtime/kuuos_resumable_execution_handoff_bundle_v0_15.py": {
+        "git_blob": "2cc6c8993ebbc7b6203c5d2c440e05116f13339f",
+        "role": "retained_main_source",
+        "sha256": "c0798d2cd1f6b17af85f84623b7d1ac59c156b36f52ecf262fd42ad3dbcf1d9a"
+      },
+      "runtime/kuuos_resumable_execution_handoff_checkpoint_v0_15.py": {
+        "git_blob": "7c1939961cb6a1367661e0f07ab5d6bf028d8f48",
+        "role": "retained_main_source",
+        "sha256": "1a52be6594a53995802ea1e2110e61bab816ab5ba2deceeffe07174bd6bf4559"
+      },
+      "runtime/kuuos_resumable_execution_handoff_core_v0_15.py": {
+        "git_blob": "420d3630c78f2eb901bf22c27c6a7d2055c5fb39",
+        "role": "retained_main_source",
+        "sha256": "af35a2ec3fb4f7661d2d63ac440471262244fff42f7704d217819609aec5374e"
+      },
+      "runtime/kuuos_resumable_execution_handoff_feedback_v0_15.py": {
+        "git_blob": "1e84f6e2b24ebabfe5b1389c9706fe8d6da92cf3",
+        "role": "retained_main_source",
+        "sha256": "0d79add40b4eaf0f79ddc1ff4419cec95941ae312d812d27c63295c25b825be9"
+      },
+      "runtime/kuuos_resumable_execution_handoff_model_v0_15.py": {
+        "git_blob": "bf26ced75f7c17c065822d35ac16804c76c96f2c",
+        "role": "retained_main_source",
+        "sha256": "09d866b34f7ea65452403d26b8001cddff00cfba9e45e391d903ad08e39e9c8d"
+      },
+      "runtime/kuuos_resumable_execution_handoff_queue_v0_15.py": {
+        "git_blob": "fab3a81b3f9ea75698140601311c2d2219c709c6",
+        "role": "retained_main_source",
+        "sha256": "128db1257aba29eb7ce74823b3fb6bcc5e14454d1210c926bc7e87a2538a1637"
+      },
+      "runtime/kuuos_resumable_execution_handoff_ticket_v0_15.py": {
+        "git_blob": "f53d5e37f2660fe333606d95af855e6b04d87c82",
+        "role": "retained_main_source",
+        "sha256": "7fa6b3acda9b9a07602d899453f441cfd18d8b75ac232b52738fad4d413acd34"
+      },
+      "runtime/kuuos_resumable_execution_handoff_types_v0_15.py": {
+        "git_blob": "f83a58221d0fcd349faf90284b75c2a4a87527d3",
+        "role": "retained_main_source",
+        "sha256": "26c5396c1f583e84255c32367873938db64257a7f191b322c31c3d1dc3ca18c7"
+      },
+      "runtime/kuuos_resumable_execution_handoff_v0_15.py": {
+        "git_blob": "798a466391279da97fd0c1e8adbdcf71394513d9",
+        "role": "retained_main_source",
+        "sha256": "819fb27441753e3403e571f672c986b46e5be7dd2f529bd83d7ec0d7feeaef7e"
+      },
+      "runtime/kuuos_verify_os_kernel_v0_1.py": {
+        "git_blob": "81a415d4eac83d0e828dca2a9e23a0dcfaedf4f0",
+        "role": "retained_main_source",
+        "sha256": "a057010013c3e1a620201fa85867f540527dd81544e857faca2d44293ae8e266"
+      },
+      "runtime/kuuos_verify_os_types_v0_1.py": {
+        "git_blob": "2889e0963f2171842e49ec477eec23e3a705eb6c",
+        "role": "retained_main_source",
+        "sha256": "2cdf83a2e154805acd59cdb5d8de8485b08f5cd7e6ebfd98f8fa5846f2d70502"
+      }
+    },
+    "probes": 72
+  },
+  "optimized": {
+    "boot": {
+      "core_modules": 11,
+      "runtime_modules": [
+        "runtime/kuuos_mission_contract_types_v0_20.py",
+        "runtime/kuuos_mission_state_v0_20.py",
+        "runtime/kuuos_mission_lifecycle_v0_20.py",
+        "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+      ],
+      "scoped_policy": "READ_PROTECTED_CHECKPOINT_SHA256"
+    },
+    "boot_loaded": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+      "research/minimal_core/integration/r52_qualification_context_composition.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+      "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py",
+      "research/minimal_core/memoryos/__init__.py",
+      "research/minimal_core/memoryos/adaptive_residency.py",
+      "research/minimal_core/memoryos/dependency_residency.py",
+      "research/minimal_core/memoryos/distill_history.py",
+      "research/minimal_core/memoryos/inputs.py",
+      "research/minimal_core/memoryos/lazy_history.py",
+      "research/minimal_core/r22/lifecycle_common.py",
+      "research/minimal_core/r22/run_common.py",
+      "research/minimal_core/r23/memory_image.py",
+      "research/minimal_core/r3/typed_handoff_adapter.py",
+      "research/minimal_core/r33_r3/bound_archive.py",
+      "research/minimal_core/r34/terminal_read.py",
+      "research/minimal_core/r35/monotone_read.py",
+      "research/minimal_core/r36/witness_handover.py",
+      "research/minimal_core/r37/coordinator_transfer.py",
+      "research/minimal_core/r38/shared_read.py",
+      "research/minimal_core/r39/stream_read.py",
+      "research/minimal_core/r40/immediate_observation.py",
+      "research/minimal_core/r41/read_kernel.py",
+      "research/minimal_core/r42/scoped_selector.py",
+      "research/minimal_core/r43/grave_transfer.py",
+      "research/minimal_core/r44/bounded_service.py",
+      "research/minimal_core/r45/restart_service.py",
+      "research/minimal_core/r46/recovery_service.py",
+      "research/minimal_core/r47/historical_image.py",
+      "research/minimal_core/r48/compact_boot.py",
+      "research/minimal_core/r49/batch_boot.py",
+      "research/minimal_core/r50/seeded_boot.py",
+      "research/minimal_core/r51/direct_boot.py",
+      "research/minimal_core/r52/common_service.py",
+      "runtime/kuuos_act_os_kernel_v0_1.py",
+      "runtime/kuuos_act_os_types_v0_1.py",
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py",
+      "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_types_v0_21.py",
+      "runtime/kuuos_belief_os_types_v0_1.py",
+      "runtime/kuuos_context_gauge_atlas_types_v0_13.py",
+      "runtime/kuuos_cooperative_execution_supervisor_bundle_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_handoff_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_job_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_receipts_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_registry_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_result_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_execute_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_precheck_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_types_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_worker_v0_16.py",
+      "runtime/kuuos_cooperative_host_adapter_idempotent_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_io_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_license_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_projection_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_types_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_v0_17.py",
+      "runtime/kuuos_decision_os_plural_kernel_v0_2.py",
+      "runtime/kuuos_decision_os_plural_types_v0_2.py",
+      "runtime/kuuos_decision_os_state_v0_1.py",
+      "runtime/kuuos_decision_os_types_v0_1.py",
+      "runtime/kuuos_decision_os_wa_kernel_v0_3.py",
+      "runtime/kuuos_decision_os_wa_state_v0_3.py",
+      "runtime/kuuos_decision_os_wa_types_v0_3.py",
+      "runtime/kuuos_delayed_credit_multihorizon_types_v0_11.py",
+      "runtime/kuuos_horizon_gauge_arbitration_types_v0_12.py",
+      "runtime/kuuos_learn_os_kernel_v0_1.py",
+      "runtime/kuuos_learn_os_types_v0_1.py",
+      "runtime/kuuos_minimal_core_reassembly_v9.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r22.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r28.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r4.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r7.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py",
+      "runtime/kuuos_mission_io_v0_20.py",
+      "runtime/kuuos_mission_lifecycle_v0_20.py",
+      "runtime/kuuos_mission_state_v0_20.py",
+      "runtime/kuuos_observation_belief_state_kernel_v0_21.py",
+      "runtime/kuuos_observe_os_kernel_v0_1.py",
+      "runtime/kuuos_observe_os_types_v0_1.py",
+      "runtime/kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py",
+      "runtime/kuuos_plan_os_kernel_v0_1.py",
+      "runtime/kuuos_plan_os_next_cycle_kernel_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_store_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_types_v0_3.py",
+      "runtime/kuuos_plan_os_replan_kernel_v0_2.py",
+      "runtime/kuuos_plan_os_replan_types_v0_2.py",
+      "runtime/kuuos_plan_os_state_v0_1.py",
+      "runtime/kuuos_plan_os_store_v0_1.py",
+      "runtime/kuuos_plan_os_types_v0_1.py",
+      "runtime/kuuos_resumable_execution_handoff_bundle_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_checkpoint_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_core_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_feedback_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_model_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_queue_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_ticket_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_types_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_v0_15.py",
+      "runtime/kuuos_verify_os_kernel_v0_1.py",
+      "runtime/kuuos_verify_os_types_v0_1.py"
+    ],
+    "loaded": {
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py": {
+        "git_blob": "04767f4265bb09fb8f58a240e6124351f500c860",
+        "role": "isolated_verification_source",
+        "sha256": "0a6724e775fa78901dbfbd4cbd7a47f375740573462ca7d74ed5ac1ee1935c37"
+      },
+      "research/minimal_core/integration/r37_independent_r2_counterevidence.py": {
+        "git_blob": "901aea4c3281aa2960df3232e74597502fac7f2e",
+        "role": "candidate_source",
+        "sha256": "81f07c2d93a8ad69119229e4e2dc7fa217974d41f1b2b64a599f92ade725a103"
+      },
+      "research/minimal_core/integration/r37_r3_immutable_validation.py": {
+        "git_blob": "a3446257be4754bd2184d8caeeed6715173fc2d2",
+        "role": "candidate_source",
+        "sha256": "6204902a8888a5ea990ec7ecb0cd358749379611754bdbeb4add268069f797a9"
+      },
+      "research/minimal_core/integration/r37_r4_immutable_validation.py": {
+        "git_blob": "bb4902d1b721ed20be3cc2af606eb0cfe4243e82",
+        "role": "candidate_source",
+        "sha256": "424def1aeb20f2def5df99c920db5f4f93373813f1f362e96b03d91102223002"
+      },
+      "research/minimal_core/integration/r37_r4b_independent_audit.py": {
+        "git_blob": "ef6a2528772107f3ec77df9be99774e3a66d92b3",
+        "role": "candidate_source",
+        "sha256": "84ad917be086d9f7a2c0fab618d0fd4d5041eab0d8793a847f0623142f1bba78"
+      },
+      "research/minimal_core/integration/r37_whole_worker_independent.py": {
+        "git_blob": "66484702545ac120f63efe7e4987e3e1f2725b6a",
+        "role": "candidate_source",
+        "sha256": "ef7f31ee44763a6987af2005556f4f27e26c09afa34aa104333f63146e29724d"
+      },
+      "research/minimal_core/integration/r37_whole_worker_observation.py": {
+        "git_blob": "7fcfc2cc20f27376f0feb7fff7b12341ff511351",
+        "role": "candidate_source",
+        "sha256": "ae0167cb74e9411058c6c050ebbbbcf25626f534fbedaa287f2ecc79ccd3eeaf"
+      },
+      "research/minimal_core/integration/r37_whole_worker_sandbox.py": {
+        "git_blob": "197e63ecf440b223f6e43d704bf1367762432c9b",
+        "role": "candidate_source",
+        "sha256": "516ccf884f1b0ad14fabb99923eeeb8fc9d6650a34bf0cb6343df3169961cd8d"
+      },
+      "research/minimal_core/integration/r38_native_clock_independent.py": {
+        "git_blob": "f9db573eca7e076b549055347ffbc2344b396a97",
+        "role": "candidate_source",
+        "sha256": "5e2eda716f927402733375d2f8470a3eb698197565e60b0c7bcdb25c8f86372b"
+      },
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py": {
+        "git_blob": "3075318e1cf452ea9aa293bdd3681eed8942c637",
+        "role": "candidate_source",
+        "sha256": "b0ddc1e75bcaf6bdfc901cbfe80f3be53234233d2d6153c0c903676cf5c0fefc"
+      },
+      "research/minimal_core/integration/r38_native_clock_sandbox.py": {
+        "git_blob": "3f93f839bcaf958271db66593d315cfb2812ca70",
+        "role": "candidate_source",
+        "sha256": "94cc4e48080415d2e109e100ac68bd8180adc96a244144ee99f6c0db6bac7437"
+      },
+      "research/minimal_core/integration/r38_native_clock_window.py": {
+        "git_blob": "d49259557c9e5ba95705a00498d81819ac09892e",
+        "role": "candidate_source",
+        "sha256": "52117ac149ef99428240c35fa739d667336d28a7698345ae19d7a7d88fc920d0"
+      },
+      "research/minimal_core/integration/r39_native_condition_independent.py": {
+        "git_blob": "304854e9ea31641d4dc37e2b665f140c29dd89b8",
+        "role": "candidate_source",
+        "sha256": "a3860ea924216a37ac096017b19f690a34a4ea8188ec3a63601f2e1b5d867e21"
+      },
+      "research/minimal_core/integration/r39_native_condition_join.py": {
+        "git_blob": "c105e97938557eb7f21c0eee263d2ff81abd8072",
+        "role": "candidate_source",
+        "sha256": "a2e4a89b3977ff0cef236117d7c3d5133097bbc00fae8cf2d4979a6c00dfcfea"
+      },
+      "research/minimal_core/integration/r39_native_condition_sandbox.py": {
+        "git_blob": "076c0b4f72fc721df02341b5a4732760a458a4ef",
+        "role": "candidate_source",
+        "sha256": "733583552fc25a4eb1e0cd537daab716c585860a39886fa3b65b3edd55523506"
+      },
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py": {
+        "git_blob": "9f77513e4c64f372f2158b5b5a2da7885b2fa686",
+        "role": "candidate_source",
+        "sha256": "a45d113f852c43c0804f7934e0fed660455019bf628993a850925ac3141de765"
+      },
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py": {
+        "git_blob": "465786849f520def39f9f8054ac9c9ef6428f13b",
+        "role": "candidate_source",
+        "sha256": "83d5acbbcfc9d037d16f1484a00334c9739e01cfff7762d280014970d71dd299"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py": {
+        "git_blob": "c9352f636c81a238b736c072e4b4130957f30626",
+        "role": "candidate_source",
+        "sha256": "197f785875a8d26d5ab77a1b0226e7330f4108dc933b027cd973407906aab189"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py": {
+        "git_blob": "a0e38cb66ac69bdd9015eab15cf1bf639ef8f341",
+        "role": "candidate_source",
+        "sha256": "fcde78e918d9c7d6539b910774c1c76a739de2bb702f477a41dad793c61af394"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox.py": {
+        "git_blob": "7d6aa2bd358ed4ff82e1a513cb20988b812d4061",
+        "role": "candidate_source",
+        "sha256": "becdcd74d828a9ca4e0a81dff9977bf36361da5b2cb0159ba65acd7ad7e0ee54"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py": {
+        "git_blob": "216da64ea61c124526f2cff752ac0cc7d3929442",
+        "role": "candidate_source",
+        "sha256": "609a6d9c34a46b9a25bd31679e04a004f38d95c7b31c48115fbda76eb724f2d6"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py": {
+        "git_blob": "c78a386274059e9e7179d3c38115021f3598c926",
+        "role": "candidate_source",
+        "sha256": "e192928ba7bae6844018e70acf5b411d04dc1fcb536d4702cb9bb8cb4f6665b5"
+      },
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py": {
+        "git_blob": "345be237040576ce406ba5600147f9c30ab75d87",
+        "role": "candidate_source",
+        "sha256": "34e6cc2685be0d51b9007d05900a047edbbbd2ad1349a2c6719627e6858f3f94"
+      },
+      "research/minimal_core/integration/r40_scoped_resource_policy.py": {
+        "git_blob": "56e9631cf30e2bf171037dc2e59b2d3bff4e58e0",
+        "role": "candidate_source",
+        "sha256": "8a83509b34fe00057d8cc4f2d5f261b8fd4fa1b7db22ebec3abc6940c04c56c5"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_independent.py": {
+        "git_blob": "54bbc22260bb881b8b06f71955f9ec1271d60c44",
+        "role": "candidate_source",
+        "sha256": "21bbaecbbd3c45d35524b1073bfed0a44f85a078da03f190877225f49c885430"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py": {
+        "git_blob": "9e1b8fc4dfaa963018dd28b719f823da2ef975d3",
+        "role": "candidate_source",
+        "sha256": "cbbcd35586550b6e1495c0c46c382e92242276f50006a9d32a83e654f8a17fd5"
+      },
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py": {
+        "git_blob": "c2ea636af197cbd8149db3b773fb290cba976224",
+        "role": "candidate_source",
+        "sha256": "9edd6f0390526f0a31b1244b5236855edb23c70f415a6e69410b0a171cfd8045"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py": {
+        "git_blob": "87bf6d46d48e611b263ee466c9b07dd220d6d099",
+        "role": "candidate_source",
+        "sha256": "91d38404d5f49db8fa8abbbe82adbb7d2423e82d84687eb24cf5cd1222417bfd"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py": {
+        "git_blob": "ab2648692fea90894e72979ff121456ab0efeda0",
+        "role": "candidate_source",
+        "sha256": "bc1a8f406053c7cb9349eba8e30796a22fbadc14218063c2393a851e5f62815d"
+      },
+      "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py": {
+        "git_blob": "40dc0fae906f137b970d59d1d6ebec7346ad872e",
+        "role": "candidate_source",
+        "sha256": "a02ba6ed9b03c6f3e4dc83ad5ca38ef7228819b3f2394965679da7a7badfcb0f"
+      },
+      "research/minimal_core/integration/r43_checkpoint_independent.py": {
+        "git_blob": "e433ef0a9f98079aec97b528385b13b4c42a2d64",
+        "role": "candidate_source",
+        "sha256": "4a21f362b5ca401e21933dca35801ca78c1d726acb07b9288265dd609de016a3"
+      },
+      "research/minimal_core/integration/r43_checkpoint_sandbox.py": {
+        "git_blob": "e58dec8296bedc637b5179d1d1f41e1157b4dcf1",
+        "role": "candidate_source",
+        "sha256": "0df92aad01f2d0bc4d3f9ed690edab61ca63617c201b8fa624797da1830c8153"
+      },
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py": {
+        "git_blob": "2f9a2c33cedbec202afdd1da0b012df3ebf213f4",
+        "role": "candidate_source",
+        "sha256": "1460e12665e09f5894bd900881dc1b1df2fd6491bf54eb936a56576aa87e43c5"
+      },
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py": {
+        "git_blob": "62b2b001654373fe38d307ef2d97b5652972804a",
+        "role": "candidate_source",
+        "sha256": "c6b55aab0a7a2f5347634e9ca7a692cc983b8c21c0a272f9d98e9ba14dd3cbaa"
+      },
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py": {
+        "git_blob": "a2dfb448c1908bd4ca28de96df92052999248ae8",
+        "role": "candidate_source",
+        "sha256": "a13cbbff87913da9f9d15b51896ba7440d5e6475521300629a588e02f5a4cb28"
+      },
+      "research/minimal_core/integration/r45_checkpoint_publication_independent.py": {
+        "git_blob": "47a6e2d9e1a74e8e8eb6c754b415a29235e291c6",
+        "role": "candidate_source",
+        "sha256": "4c6c8348a09468e13dd07340b83e6aa388418eae823f53ee244785d5d452f155"
+      },
+      "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py": {
+        "git_blob": "1b94d4364683f101fd01cff0a43a0028f52c0d52",
+        "role": "candidate_source",
+        "sha256": "7ee5ce2fd7ad4faf59f32a107612e698e4382db4798ef923ea9388acd2ce0c4c"
+      },
+      "research/minimal_core/integration/r46_historical_current_context_independent.py": {
+        "git_blob": "6ff20709f8307ce9551ba6d0caf134ee30353f79",
+        "role": "candidate_source",
+        "sha256": "2f6c5a1c55d57611b93642babbed43e0116127c33c14142915ac1423115c5acc"
+      },
+      "research/minimal_core/integration/r46_historical_current_context_sandbox.py": {
+        "git_blob": "3432a9c0895d0a84e817dadc6acd005e0d62fcae",
+        "role": "candidate_source",
+        "sha256": "3345335eb043ba401a5829d2ba8177ea88a1737b05fba69c55e0643df7f5227d"
+      },
+      "research/minimal_core/integration/r47_condition_gate_independent.py": {
+        "git_blob": "4044b89e59cd86ff924b2b465023bca648db54d3",
+        "role": "candidate_source",
+        "sha256": "a26f72d50b665080c7f62df9303ea458d01071154a4ff278a71e9c7544e3b64f"
+      },
+      "research/minimal_core/integration/r47_condition_gate_sandbox.py": {
+        "git_blob": "a47bf335a66cb49b3a4c06b7dea5c257a4446bc9",
+        "role": "candidate_source",
+        "sha256": "68a73b5132991fde342c9bbff343ae1a2ec73563f8dbcc621c88a26af024dd3a"
+      },
+      "research/minimal_core/integration/r47_scoped_condition_gate.py": {
+        "git_blob": "efa5f5fb0dd2002914dcebda0349e0a9d4fcacd8",
+        "role": "candidate_source",
+        "sha256": "74738e583f5d26ad7fbbbe7b116bf5dc61df19f9c52862f13d5a682cb77d80b4"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification.py": {
+        "git_blob": "6a316765bbb0c6e6029fd455285de4979b57e7fb",
+        "role": "candidate_source",
+        "sha256": "15b4b873930b9df8acc8702b42533c1c33e8eba50a681731815f7f19c2fc18fd"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py": {
+        "git_blob": "aaa811a4e2df72f4235e5396598845a36b0e1fc4",
+        "role": "candidate_source",
+        "sha256": "b55c4fff10c8db7e5b30a31823ac659c871418b8823db9a0390201919d1d8cae"
+      },
+      "research/minimal_core/integration/r48_persistent_qualification_sandbox.py": {
+        "git_blob": "43b04fbaaeb6410735f12207d7279d7b4d03d868",
+        "role": "candidate_source",
+        "sha256": "ff2045ad0709fbdba1881f55a3440b04ed4c399491c1d0af04af303cc1409fe7"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py": {
+        "git_blob": "0276d541399718325ade43bfa00e7ab24573225d",
+        "role": "candidate_source",
+        "sha256": "6a6e77a7b16cbbb09b02c0f7541ced2ca5991cdf1d631d43dbb1c8cae78461de"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py": {
+        "git_blob": "10c5e54e2e81e34cecae4e5fc42c2d3507177929",
+        "role": "candidate_source",
+        "sha256": "dfbd1726271bc03444a7e7d5ba407133a7a4624b0cfa91debf6c9530bc368971"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py": {
+        "git_blob": "f17a637d79d219e95252fec25ce3555f743064e9",
+        "role": "candidate_source",
+        "sha256": "0fada7fcfa45d9891a67a5ae98f71050875c1faf22936f1e20a0d52271bea748"
+      },
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py": {
+        "git_blob": "5a066b58d9548b8560437f39b2d4d999375d96bc",
+        "role": "candidate_source",
+        "sha256": "dd8c275d870a5b7850fde8ad8ca40ffa0049c16765e9b756fc855a866c5f24f6"
+      },
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py": {
+        "git_blob": "c5b431d07ab420b3228cd7baf802312716fda36e",
+        "role": "candidate_source",
+        "sha256": "f2a1d4e69d8987cdb5ceb00da23cbf33f08ff0220d39119a261faa53dc1db82a"
+      },
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py": {
+        "git_blob": "9626eee835fbe71daa4f5673231c29f12d47bd62",
+        "role": "candidate_source",
+        "sha256": "b5508148157dc26927206c6cd6d72721f0d12cd8f812d31d8628cc7a34336812"
+      },
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py": {
+        "git_blob": "ceb5f07f18b7a2b91821625d268cc72c24077a18",
+        "role": "candidate_source",
+        "sha256": "b44b8182b1363a592a42c675da20bc1a69cc75761615a29949590f1b44384902"
+      },
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py": {
+        "git_blob": "67aeb3f57edb03cfabd7ee12e58b4e83a944a7eb",
+        "role": "candidate_source",
+        "sha256": "39f2cd22cf794ea3efb2aeffc790f1e0bfd7423df2c694913b936a1593e8c4d0"
+      },
+      "research/minimal_core/integration/r52_qualification_context_composition.py": {
+        "git_blob": "6b2b5a102e36476d2690fcad10ead89987a8c6f9",
+        "role": "candidate_source",
+        "sha256": "ff2b6410810641ebeb5fb0e7469703f1369a55e8ae8699b0ce7244591c923fcd"
+      },
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py": {
+        "git_blob": "e195355ece9c5d7776aebaa65d3608765dc240e4",
+        "role": "candidate_source",
+        "sha256": "8d7cc6f0420b2491ec45dc68b6ca4757533d73e4b2d37bc5181b83fb5881b91b"
+      },
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py": {
+        "git_blob": "5f95a923657b55313f73f20f89b1b51e11325f63",
+        "role": "candidate_source",
+        "sha256": "96015c2d6e3b5c2d5ee5456278c7ee7ff7f04f99a50038fb8813b497b32a589e"
+      },
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py": {
+        "git_blob": "69b3097b349aeafd49219e935c4360468295704b",
+        "role": "candidate_source",
+        "sha256": "b97a20bb4888f8a33ef23eb6cd504250b94aa09c7a78d06fd1d6dee8552c5d77"
+      },
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py": {
+        "git_blob": "a0551372a335b253e5d7809329ba7da855f900b8",
+        "role": "candidate_source",
+        "sha256": "db33ab4a76d480f0c8d5991441f73214cf48299d59e2b6d45bcbf34656738b0c"
+      },
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py": {
+        "git_blob": "cdcda3198ccba925f8fafe82321e0191034ccd25",
+        "role": "candidate_source",
+        "sha256": "96ca864aa621b8a257baa59bdee1524ba1737e341bb30aa6c1bebd79b5af97f6"
+      },
+      "research/minimal_core/integration/r55_same_native_qualification_custody.py": {
+        "git_blob": "e97d003c2d8cc7d75ca02976411d1f5abed888bf",
+        "role": "candidate_source",
+        "sha256": "018b7e1748d8fa47c064fd2cc235821ce5f5f269f61a4933273344f6371a092c"
+      },
+      "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py": {
+        "git_blob": "619e7fcefaddc040f173643ade35c51ec7a07671",
+        "role": "candidate_source",
+        "sha256": "b17f486576c048487ed75f497e711dade11d4a831f02a838d14df28ab9bd9404"
+      },
+      "research/minimal_core/integration/r56_same_native_qualification_publication.py": {
+        "git_blob": "ace923498c4d1031b003a1b058484ecbff61c6ca",
+        "role": "candidate_source",
+        "sha256": "3d83ae384e017fec9f75b942000458f59d9b6a0dae8d0528795adf8a56104cfb"
+      },
+      "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py": {
+        "git_blob": "0eca641f056a845256d9d9ed8fc16107deb18d40",
+        "role": "candidate_source",
+        "sha256": "af4afdf8a2cb240cf72a2fb392f32666c4787da1df98b5b25b9bef82b2e757b6"
+      },
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py": {
+        "git_blob": "7cef596a8ffb3d9360d288b3a66edd1ed75a3927",
+        "role": "candidate_source",
+        "sha256": "e89f60bd0ab8f5f884994cb41eae47b500362815c79d592cb329364c9d3c1364"
+      },
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py": {
+        "git_blob": "02906d484fc72279d59fad74aee3025024d51ff5",
+        "role": "candidate_source",
+        "sha256": "f6ad539410a69b49e043d7cd0e75e635ea3749754eb051710031dddd329ef32e"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract.py": {
+        "git_blob": "03ef9a7338d10667ca954f02ee4917a8e9f9e1b2",
+        "role": "candidate_source",
+        "sha256": "7bbcfb4b99f0c2178ff420d35242f3d1d4a4d3aec1fc2f5b2d6e565372bda64a"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py": {
+        "git_blob": "d7dba1ed90b4cf1dc7e2c98d821479bfdc8a4ad5",
+        "role": "candidate_source",
+        "sha256": "75c45e7858cee2f618585406d519c042254f956fb0c2124452e014a610cc6f7e"
+      },
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py": {
+        "git_blob": "4c4a332fce157576eec4120c55795e10cce24cde",
+        "role": "candidate_source",
+        "sha256": "bd2d236bb6392bfa645f294f5caa175b4eb9b87f5e19e49383679cb9fc8172a5"
+      },
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification.py": {
+        "git_blob": "a9a407755f24f20c2d1ebd1f02f226346bef97ce",
+        "role": "candidate_source",
+        "sha256": "7188a456349cf744d1e36cbf515460a74f81365c906858a8b254d0e47bdf9fa7"
+      },
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py": {
+        "git_blob": "8620c5dea8cc7ab473120e67d4a5aaa3cb79fb86",
+        "role": "candidate_source",
+        "sha256": "981b3eb1f6ecc56ac98ec063db9d6fc8b95b9e4bfce39fa5eae4110907d3abe4"
+      },
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py": {
+        "git_blob": "b52baba9f8410145779ee03bc25785b993f44bb1",
+        "role": "candidate_source",
+        "sha256": "fbc114812307a6be3bf523d70474a4f571d70ffe34f284e52e663ace437b5658"
+      },
+      "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py": {
+        "git_blob": "d194fa8e3787772ab8d32247444b334c9d552d30",
+        "role": "candidate_source",
+        "sha256": "b50071f85b4b484d8c06fc1aba6c71a7e39a27bde5b912189afd6920a5be785d"
+      },
+      "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py": {
+        "git_blob": "704226bb86ef5b6f0793168161afabd0536d8abd",
+        "role": "isolated_verification_source",
+        "sha256": "508729f207b4dd9ed1da3565e78a0c49e4dbaa04a7d96fb0b0aa56a157e82ea3"
+      },
+      "research/minimal_core/memoryos/__init__.py": {
+        "git_blob": "752d2c4d74f41724c10562c576739084d1f2543e",
+        "role": "retained_main_source",
+        "sha256": "29237798c7a5fa468ceea108a937cb2dc7167e7bcae553fad23fc0fee0d41e79"
+      },
+      "research/minimal_core/memoryos/adaptive_residency.py": {
+        "git_blob": "214e1fafd66d3aa3540badaf22586ccf160810b2",
+        "role": "retained_main_source",
+        "sha256": "1e754ba63ea057a20155bdb9022856210f5a123fddcb1b64dc155918c74c8159"
+      },
+      "research/minimal_core/memoryos/dependency_residency.py": {
+        "git_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+        "role": "retained_main_source",
+        "sha256": "96025dacf7340defa77433554a88c956ab064fb7f55e6bc088b2487572932607"
+      },
+      "research/minimal_core/memoryos/distill_history.py": {
+        "git_blob": "92e5a0c41d56f3ebe910813ec6c2b3575ba1cb17",
+        "role": "retained_main_source",
+        "sha256": "3da4cc3e4983a68d94e417c9395ca25ca9d78ac46717a68ff3141dffe322500c"
+      },
+      "research/minimal_core/memoryos/inputs.py": {
+        "git_blob": "aca97f457aeccb2146d19eecbfed83e73f67b1d2",
+        "role": "retained_main_source",
+        "sha256": "d45158dcdc83261aa7507102d5fbd1163d1e0bd36757d5a38e6a41a51f3c97ae"
+      },
+      "research/minimal_core/memoryos/lazy_history.py": {
+        "git_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+        "role": "retained_main_source",
+        "sha256": "5c3da4492c5bef09a4087de3841cdc6577ffbef614c1158dec6dc17d0bbf9912"
+      },
+      "research/minimal_core/r22/lifecycle_common.py": {
+        "git_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+        "role": "retained_main_source",
+        "sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1"
+      },
+      "research/minimal_core/r22/run_common.py": {
+        "git_blob": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+        "role": "retained_main_source",
+        "sha256": "ee1393383031c538b9e6c84d4e47dc4d769d8d8d846ac05676648ddf7f62da4d"
+      },
+      "research/minimal_core/r23/memory_image.py": {
+        "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+        "role": "retained_main_source",
+        "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+      },
+      "research/minimal_core/r3/typed_handoff_adapter.py": {
+        "git_blob": "2bb836f8c4970adc56c27d18b465452046af6093",
+        "role": "retained_main_source",
+        "sha256": "24ac64660173a7e532130ed1dc94892964e16227d297be1d808f1fb74142f331"
+      },
+      "research/minimal_core/r33_r3/bound_archive.py": {
+        "git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+        "role": "retained_main_source",
+        "sha256": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d"
+      },
+      "research/minimal_core/r34/terminal_read.py": {
+        "git_blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+        "role": "retained_main_source",
+        "sha256": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25"
+      },
+      "research/minimal_core/r35/monotone_read.py": {
+        "git_blob": "c54738ecbd8490dd2c77a9e8419da982fe65f20c",
+        "role": "retained_main_source",
+        "sha256": "fb0560de41d1ab0a14876c41fbe14255c96b25d0876481b213304ebd52a44bfb"
+      },
+      "research/minimal_core/r36/witness_handover.py": {
+        "git_blob": "5206bcdb7fa4b774336465a00ba4aa5be381c953",
+        "role": "retained_main_source",
+        "sha256": "548852e78a997266318cf8f28576442105ef947a3c375a1202cb335970785599"
+      },
+      "research/minimal_core/r37/coordinator_transfer.py": {
+        "git_blob": "a0eabf3d2d567d083b966a2c26db32f4af99f806",
+        "role": "retained_main_source",
+        "sha256": "82a0733aa1057cd4e1689b4da075ce9ba34865e141350c46c75583196acf3c2b"
+      },
+      "research/minimal_core/r38/shared_read.py": {
+        "git_blob": "15a0748bf2625b2668a4675cadfe61bff7971632",
+        "role": "retained_main_source",
+        "sha256": "84d87e41babce00c82c8ee98146ff8b709da84bb3c01845657ed5776a8f84e80"
+      },
+      "research/minimal_core/r39/stream_read.py": {
+        "git_blob": "650a02f2bdbfa6fe22c9da49f6a7f4c5dabb6cee",
+        "role": "retained_main_source",
+        "sha256": "d12e4a62916a78158c05edb56453fe9b0e4522bd891918cf6f00fd442d7663cf"
+      },
+      "research/minimal_core/r40/immediate_observation.py": {
+        "git_blob": "75c7e0cfd2ba21021fd1df79d4043d51f9c58e49",
+        "role": "retained_main_source",
+        "sha256": "323fb9266ea7a83984012030628db71d0c60ae6c26eb8df1603e90566bac7e35"
+      },
+      "research/minimal_core/r41/read_kernel.py": {
+        "git_blob": "b26175cac21935887e04f1aacb13a91d722fb365",
+        "role": "retained_main_source",
+        "sha256": "525bbaad2f63927c0631e5a3f2986f5ea163dda85123288b24ef50cb538b109b"
+      },
+      "research/minimal_core/r42/scoped_selector.py": {
+        "git_blob": "0b19f17f04d83b844f6b7ee4d604c6a86bde3661",
+        "role": "retained_main_source",
+        "sha256": "2914561cc2066ca77361c76e5c422ea44cd62fe3a3f4193932a13ee9cfd79208"
+      },
+      "research/minimal_core/r43/grave_transfer.py": {
+        "git_blob": "a29b643c676971f3a58417d63e52956ef729e7ac",
+        "role": "retained_main_source",
+        "sha256": "ba29210ba58e94267546a795c5ef1b43a262d4b5a83e30f093f31ec521665b7a"
+      },
+      "research/minimal_core/r44/bounded_service.py": {
+        "git_blob": "f9056422c9439f8e79f5badb2916118698f1f38c",
+        "role": "retained_main_source",
+        "sha256": "bfa72708ea0446faba836a72bd8e6664ec0e0ebf3415e791574cfb9fb720c04e"
+      },
+      "research/minimal_core/r45/restart_service.py": {
+        "git_blob": "31f6cb977b2730a1392fe4340975ea18f4976ad6",
+        "role": "retained_main_source",
+        "sha256": "1b4e8d4b4194f1ad1f9ff260d1dde31023e7a17a0bd3eff76c4aa7f5ce152b0e"
+      },
+      "research/minimal_core/r46/recovery_service.py": {
+        "git_blob": "bc32ecaf26f01ff159e78fe1a386da596df417d7",
+        "role": "retained_main_source",
+        "sha256": "74060f81a7e381a31d3e14d2bda802ca58d571f7437cfb73120cdaa1297f9409"
+      },
+      "research/minimal_core/r47/historical_image.py": {
+        "git_blob": "9558c2266d4b5c4601c78bf932e8f1cd2cb555ab",
+        "role": "retained_main_source",
+        "sha256": "d3621bb01ccfe33c67627d5d74ed26dcc7acd23cc9d36f654ef7c2fb60f36515"
+      },
+      "research/minimal_core/r48/compact_boot.py": {
+        "git_blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+        "role": "retained_main_source",
+        "sha256": "7532ba22276a3e2a9112674e1e43c5b665d437c33ee4a9c56aa6088f2965d0c7"
+      },
+      "research/minimal_core/r49/batch_boot.py": {
+        "git_blob": "ad49329bfc9e323a379351420b00d8d67815f532",
+        "role": "retained_main_source",
+        "sha256": "3cd6f7ccb477b31532411b14a99df2725f4f81204a6d7a7020feedbf41718617"
+      },
+      "research/minimal_core/r50/seeded_boot.py": {
+        "git_blob": "2d73d8289ad2eefc5eb444c2f8422768d3d09945",
+        "role": "retained_main_source",
+        "sha256": "b61f9197fcc1ab594baa3e2812cdc180a2f1f6c631e205e9b42e38637e45d4af"
+      },
+      "research/minimal_core/r51/direct_boot.py": {
+        "git_blob": "ccc3b5ee77f4d042635eea6748be19bbca178ede",
+        "role": "retained_main_source",
+        "sha256": "0c3dd56e7ee9ae9f70fe716385ef305653a71757df5d615eb3354e5393718b32"
+      },
+      "research/minimal_core/r52/common_service.py": {
+        "git_blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a",
+        "role": "retained_main_source",
+        "sha256": "f1d681c19e9cfae3368daeb36860a5a561a6632c6d889411ab167d8fddf17a4c"
+      },
+      "runtime/kuuos_act_os_kernel_v0_1.py": {
+        "git_blob": "db91d45cefd8982309f4a8d58e792f0df0c2c5d4",
+        "role": "retained_main_source",
+        "sha256": "7cc1094812f6d25bf1e10359f815f1e6c2e3351a977f091e5cac64aa779ad4f6"
+      },
+      "runtime/kuuos_act_os_types_v0_1.py": {
+        "git_blob": "6894f380cfbeee008610cf93d5357daac38e93cc",
+        "role": "retained_main_source",
+        "sha256": "252ef6950c82097bd8bbb86ab01f2a89f456bf847fe4ef08e0495cf58ffd1262"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py": {
+        "git_blob": "f79939ff2e675ebe18ed149ad66ed5ebf219cf2c",
+        "role": "retained_main_source",
+        "sha256": "4efd799081ce1dbb34a883d04c59b1ce083de797b539824e7d562d4dcf7379a3"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py": {
+        "git_blob": "3fb7f458be375fda91550d75a75de59c560ef9b7",
+        "role": "retained_main_source",
+        "sha256": "a7caa67b9a71a023d9013c5624bc10c4e4dbfe669168894a2406858b22f5bc54"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py": {
+        "git_blob": "133eff5425144daa5b0183675db50afe2ebbd7ed",
+        "role": "retained_main_source",
+        "sha256": "c605c7d7988ef9952f413d8babe4d356abed41ebdd2ee62922b1f3392ad75983"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py": {
+        "git_blob": "912973c66adfc97ecc957af2ee5a6de426770ecc",
+        "role": "retained_main_source",
+        "sha256": "cf8cb482c401a61c49e23c588df969c41fcf0e6c1764a82afa6a606b833d0040"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py": {
+        "git_blob": "f2e118b2616ab50cc927b5cd5179b084a5448858",
+        "role": "retained_main_source",
+        "sha256": "6dc7a4dc26a862d5785784dce5d17095bcdf9b78d7af8c7b713e3e78efb38546"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py": {
+        "git_blob": "954bc972495037bc6f3918747954933c979465da",
+        "role": "retained_main_source",
+        "sha256": "a791458cae6045a46c8db0345bd7e826b8925039f450aeb77fac42128998c1a7"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_21.py": {
+        "git_blob": "57409a4e21ca82bfe9323fec82c161ad7ebc92c0",
+        "role": "retained_main_source",
+        "sha256": "46dd3c71dbf5561bc5568d9b2d91bcc5dbce461531f309ae5d044f7db13d3166"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py": {
+        "git_blob": "bd906bc0e1e28de7565dfde05c9350b884272f4e",
+        "role": "retained_main_source",
+        "sha256": "1469a98afe28937da0f3c90d826157c9fe9f592bfc93493e448ef522077c749a"
+      },
+      "runtime/kuuos_autonomous_mission_cycle_types_v0_21.py": {
+        "git_blob": "7fd09e5bcee73965397477f94fadba469ee63c25",
+        "role": "retained_main_source",
+        "sha256": "6aa4dde8fc8cad627a97dcad3d8318f97e9a0cf9fec626f075037a30eb64b8b1"
+      },
+      "runtime/kuuos_belief_os_types_v0_1.py": {
+        "git_blob": "32eac0fa0b1cb52a999f0a17e67015905a541ba7",
+        "role": "retained_main_source",
+        "sha256": "7bc56ab3fd047c56d24cc3139a9fdecc7496ff100f2e1d9f9d2eb6cc0e63c80b"
+      },
+      "runtime/kuuos_context_gauge_atlas_types_v0_13.py": {
+        "git_blob": "938906e86613b290818c1715b531b312bfb4fcfa",
+        "role": "retained_main_source",
+        "sha256": "164a83d6415828f131a4710fdebf4452d02cea0d11eef038a824f6b47fec49d5"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_bundle_v0_16.py": {
+        "git_blob": "722f50451943b33d4bdd4865bed3d5eca3276629",
+        "role": "retained_main_source",
+        "sha256": "a7f0bd182215191814760ad4f4be128a0067d81566f967eea6c6b16f4f24b8bb"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_handoff_v0_16.py": {
+        "git_blob": "115f1a6972ce5a4663e9b03b6c3cf193c02bdfb6",
+        "role": "retained_main_source",
+        "sha256": "a2cfd5d0227e7628fc3b04559aa2b84ccad621cd31539bf6eebb3f3499649df4"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_job_v0_16.py": {
+        "git_blob": "84460b7cdde00044a58eef7f085ad56f7e6d7ed5",
+        "role": "retained_main_source",
+        "sha256": "032f9a5fb7320196038e21ea32a5048a0fa8b3fbf73b0de7d4d5af4114ed412e"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_receipts_v0_16.py": {
+        "git_blob": "048c25b2a9af18c8668fa898e3715d78e0047e6c",
+        "role": "retained_main_source",
+        "sha256": "bcbfdd6f6d28176e0f3ce366786572a713e44cef8b460419ed3143b040ec7e3e"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_registry_v0_16.py": {
+        "git_blob": "9270f3870aad0a3fafca4d18de12dfa1b384137f",
+        "role": "retained_main_source",
+        "sha256": "c1768ff9204e7b5ecb547180f62e9291bad1f3dcd4f6d7c0eefcf3d87d4518a9"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_slice_result_v0_16.py": {
+        "git_blob": "2df8e8ba2d7f01444defdc615308f7b36b4ca187",
+        "role": "retained_main_source",
+        "sha256": "d4bce77e8fe69b0e4448d9612214cae155900e4d59583e1ee57b072fffe86498"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_slice_v0_16.py": {
+        "git_blob": "9eb3191e58ef6bfcdde646d35fdff100b50041fe",
+        "role": "retained_main_source",
+        "sha256": "0b596d301c6f45bdb392e5f0cd407e9fa5b8b4edad5421d700ac51cd8c3bfc21"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_step_execute_v0_16.py": {
+        "git_blob": "914728582abba06631cc0157db7784841ca157c0",
+        "role": "retained_main_source",
+        "sha256": "45f26c50fc9dd66661c5bc290dae7ac223c41e21ac2b0a5f7c985096fb115cd1"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_step_precheck_v0_16.py": {
+        "git_blob": "2fb286c549790917aa29296dbbc7c41a69bb8fd1",
+        "role": "retained_main_source",
+        "sha256": "b596ffe1b1c3e74c0dc2c338c20d573cb8b2b5ec59991b4e9075fafbffe09e80"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_types_v0_16.py": {
+        "git_blob": "0d5db8bd890d768466d768dd5d4a2a01badf978b",
+        "role": "retained_main_source",
+        "sha256": "9c03b7a0bb0b0ff8c40ea732b6470a2da0a6e6a5947670e8d58318b526a8f1a5"
+      },
+      "runtime/kuuos_cooperative_execution_supervisor_worker_v0_16.py": {
+        "git_blob": "41bb925716c4a8a4da01b85eaceec51facd7778d",
+        "role": "retained_main_source",
+        "sha256": "498ed0a2b7163409dc6021b1a86ccb0146f0a404933c94115c6f23b6a4ef69da"
+      },
+      "runtime/kuuos_cooperative_host_adapter_idempotent_tick_v0_17.py": {
+        "git_blob": "d0b10d202c24d256aa893b5778fc844e71e3c8da",
+        "role": "retained_main_source",
+        "sha256": "73d0211e549717b01c804c302b4361b85bd62db86dcac378fb1cc043518dc51a"
+      },
+      "runtime/kuuos_cooperative_host_adapter_io_v0_17.py": {
+        "git_blob": "41ac7c50d8cd4913d41988dae6cc1d563cad0bfc",
+        "role": "retained_main_source",
+        "sha256": "13890b91c7f0b1bb37ede4f199e1903fe04c804407b32dfe17e225644a1d2c97"
+      },
+      "runtime/kuuos_cooperative_host_adapter_license_v0_17.py": {
+        "git_blob": "1701fc1a802ed1fa3c630e71f735ddbf3e343d33",
+        "role": "retained_main_source",
+        "sha256": "fc1b5b6c518780231e0ed0e9776c951761c91bfc5f9d4e3f4b7e3ee9d4c48ab1"
+      },
+      "runtime/kuuos_cooperative_host_adapter_projection_v0_17.py": {
+        "git_blob": "94ebae36cda5d0d4c4598a68fed0409e638b0288",
+        "role": "retained_main_source",
+        "sha256": "c9398eda11edde4e699e574524cb68a7833b341e5a42c63530d49308f652bcae"
+      },
+      "runtime/kuuos_cooperative_host_adapter_tick_v0_17.py": {
+        "git_blob": "ce97b8ba695c877fb8851dc2526892c994865f1c",
+        "role": "retained_main_source",
+        "sha256": "512289f0dea57ab5008487d173ad0677529e854af6d1ea8ec7b213076da6f016"
+      },
+      "runtime/kuuos_cooperative_host_adapter_types_v0_17.py": {
+        "git_blob": "cd8706c47f1fe63c2347e7faf9669e2eecfb01b9",
+        "role": "retained_main_source",
+        "sha256": "75ca232332b93e59c0c11a44b263380bce810868afe8f8909d9473300ef3b305"
+      },
+      "runtime/kuuos_cooperative_host_adapter_v0_17.py": {
+        "git_blob": "189a3a88c26337feb74522331df99ed9501fec19",
+        "role": "retained_main_source",
+        "sha256": "7d438475abf7f9205e289101ce2d6806a0d87015bb05e2d68aedd8e828845c89"
+      },
+      "runtime/kuuos_decision_os_plural_kernel_v0_2.py": {
+        "git_blob": "fd7a336640c5f25e6596be5ec29ec36ff7fce03d",
+        "role": "retained_main_source",
+        "sha256": "e0c4b6ec5eb0479dc5693409676e72d06379d1accb07e38d273532c3e46c0426"
+      },
+      "runtime/kuuos_decision_os_plural_types_v0_2.py": {
+        "git_blob": "2fa6dced94e4cf296ff8243c6101e343807385da",
+        "role": "retained_main_source",
+        "sha256": "e8b8247a4185c39a25da5c601830cee328c27f82d93748f550a6aa8faedb68da"
+      },
+      "runtime/kuuos_decision_os_state_v0_1.py": {
+        "git_blob": "80ea719c2a77fb30cef488fe5f9f1f9ae597991a",
+        "role": "retained_main_source",
+        "sha256": "34801236c4f0c265395fee9aa2528c7ad8790677580efe0680107aa4c3ba3aa1"
+      },
+      "runtime/kuuos_decision_os_types_v0_1.py": {
+        "git_blob": "7a8432fad3eca3d04ac14e17cc4178833fd3c9aa",
+        "role": "retained_main_source",
+        "sha256": "d634867bdc24263df7eb1e226b2ae04db202bb81cb2be23446d0a8b369b39cb6"
+      },
+      "runtime/kuuos_decision_os_wa_kernel_v0_3.py": {
+        "git_blob": "0ebc222ac5c73da86fea8c4e09f03782f84314b3",
+        "role": "retained_main_source",
+        "sha256": "679ed7288a887526344bd9c76ff393116f4a1eaf2294c68f5620eaddf2f0ee4f"
+      },
+      "runtime/kuuos_decision_os_wa_state_v0_3.py": {
+        "git_blob": "b0e6ea237d14f3b41e7cd2caf9cc1813d0918734",
+        "role": "retained_main_source",
+        "sha256": "1268cd91fc008431669a677fd454167db415cf85f02189206a247056e9df9d08"
+      },
+      "runtime/kuuos_decision_os_wa_types_v0_3.py": {
+        "git_blob": "9c1a67003adf61b340c3ff5a8266706fd3ea19d7",
+        "role": "retained_main_source",
+        "sha256": "14cf67cbf53b49c9eaa45273787207ec7cbda34ee68099bf94e23fe26d32d872"
+      },
+      "runtime/kuuos_delayed_credit_multihorizon_types_v0_11.py": {
+        "git_blob": "8b110f050ddab942d9b2d3045f27d1cac6f601a2",
+        "role": "retained_main_source",
+        "sha256": "f0b05a4b65df0cf898206ca8604d857339ee04089cefc30943b5a153b83e49aa"
+      },
+      "runtime/kuuos_horizon_gauge_arbitration_types_v0_12.py": {
+        "git_blob": "a93adee51ea601ab0fa8b02d3a2f0a394a602994",
+        "role": "retained_main_source",
+        "sha256": "00b39678623b0271a5d1dfc4013da7b4d925c3352a9fd06ba05da7ac3d5d586d"
+      },
+      "runtime/kuuos_learn_os_kernel_v0_1.py": {
+        "git_blob": "8eeaf80af8522df2dc99a1df546b3145aafa2612",
+        "role": "retained_main_source",
+        "sha256": "f4fd39a2430093a54eeaa3caafc8104ecc2a2cd645ad78ac7faca237fb514398"
+      },
+      "runtime/kuuos_learn_os_types_v0_1.py": {
+        "git_blob": "3e74b2e672064c435ff785e03ea85b8c6ab5f5eb",
+        "role": "retained_main_source",
+        "sha256": "3a6f85d4bc4dea0521a821ba3f858140665284b2ed82fc3c436cca2b75970c65"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9.py": {
+        "git_blob": "716af346ec734defa72e6e9942c2d2b99824f1d7",
+        "role": "retained_main_source",
+        "sha256": "9b6d4b3b9190854bf35069c9897916df8a4d0080ee16177c47a0e1924ef4a264"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r13.py": {
+        "git_blob": "d3cec8e2afd522bfc898dd6a5c6b1fa69d271830",
+        "role": "retained_main_source",
+        "sha256": "2d26856ae3fdd7e8acfb895c10f5ae71a53ca4c4498fa5190b6ac02700d81cff"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r16.py": {
+        "git_blob": "6b303bd11fc80d44c106da664204677c442d54d4",
+        "role": "retained_main_source",
+        "sha256": "8d07e20042e24543f5679b38a8703a0d32b5b2ab675dff806bed44005e1d5883"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r20.py": {
+        "git_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356",
+        "role": "retained_main_source",
+        "sha256": "dad37482c57fdfe58e87dacdcd871aa5112e04f6984fd074cc1ed25cc0ea09f6"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21.py": {
+        "git_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75",
+        "role": "retained_main_source",
+        "sha256": "10cd1c66332cbaf26ffaabb810f413493a180a6fc898667d974296aa50ff3c1a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py": {
+        "git_blob": "b9a6477286ad375651e5dae6f8ff05625467d349",
+        "role": "retained_main_source",
+        "sha256": "d79232adb3cc82a6b5632341ac05ab2e021e6afb711e46ddb93795a5efeea10a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py": {
+        "git_blob": "211c09e35a1d7aba4e291ae03a673cef8fc86ca7",
+        "role": "retained_main_source",
+        "sha256": "f7a60dad1efda302a0937880af076983c024009795c260a14877e67805b6769f"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py": {
+        "git_blob": "557b640368dd8449191c50ba9f50492822442e48",
+        "role": "retained_main_source",
+        "sha256": "0ab6d04042bfa8f6d63f7302cec55fd27feb7abc00ede77e43a11313e3863def"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py": {
+        "git_blob": "dc8119ad59ea0cebceb6135ccd13fcc3e63e6f40",
+        "role": "retained_main_source",
+        "sha256": "256ca5a08842eaa28df8d963add16711450b385bf9b434a1eda11fa4a9fb95bc"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py": {
+        "git_blob": "93bb231dd534d9302264acf775f5b4c219ecc4c4",
+        "role": "retained_main_source",
+        "sha256": "76a2fe12c418d8838d1c5e89851c0463f10b8cbba694555f12501f05b5d93273"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py": {
+        "git_blob": "9027b2760a307deb3fed3d275c17295493e70bf3",
+        "role": "retained_main_source",
+        "sha256": "3fd1badb583011bbd65802f665cc28a814b242c293f7b3549cb3d28a8feb46fd"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py": {
+        "git_blob": "a7dde00384758269927166724dc8602bea1c3c93",
+        "role": "retained_main_source",
+        "sha256": "bef235ff2060719c1652ab3c0e1ade4de7267b0561dd318858b683a0d5b2ab13"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py": {
+        "git_blob": "0d26101dd9e271e9b24ea33cb4174c605dcfb19b",
+        "role": "retained_main_source",
+        "sha256": "64fd5457b68779dcbb8dd8dc0d35b9ea7e49e018478498b132855e27002d42aa"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py": {
+        "git_blob": "a95ab62fd111da58196ae41789fa59d1049446fe",
+        "role": "retained_main_source",
+        "sha256": "b9447550f6026037bc4e6446d4376802be64f3679a05e7a36cc591701285671e"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py": {
+        "git_blob": "eb94134d45a1403461e99b516174ee0657941646",
+        "role": "retained_main_source",
+        "sha256": "d14203f260e83f9aea291f1d52e32ad480df403715d8961acfb098b3b4078b96"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py": {
+        "git_blob": "35e8e39b928e90feea07fa715146895b54ed171d",
+        "role": "retained_main_source",
+        "sha256": "0ea0e9aed8927bab6ae1ee39e0292423b6f88d3d9e48b04044a594d8dc8332c8"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py": {
+        "git_blob": "597e59756b0ce688615f56b1cf7abf10f4e0efce",
+        "role": "retained_main_source",
+        "sha256": "34698928954b1b9c9aa96318bbb44d717a9e23b4129c6c94a70c5e0be6ff4016"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py": {
+        "git_blob": "cc9896a685f7cbabc4975280fcd9d0dc677e2f29",
+        "role": "retained_main_source",
+        "sha256": "db389fd66d4dc51c2feabe51b152d573ba5098ac6fe14e109e89b379be7f11f8"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r22.py": {
+        "git_blob": "6d3607959ad1c5c189ee1b9e08ad7cf26399a491",
+        "role": "retained_main_source",
+        "sha256": "bf68ead96550c0105340973f2d285a31e4d07d16373377a39333e119760fd2b3"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py": {
+        "git_blob": "03ea3b733adb42655a92829644c375409fd429bb",
+        "role": "retained_main_source",
+        "sha256": "13a9b9f9857ec7dff007f2b63f2b08bc9845f7abd9aab1f596ebac5fe46607f6"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py": {
+        "git_blob": "492f578848637dc67dc7b06d0d572072ed5a75ab",
+        "role": "retained_main_source",
+        "sha256": "55a361383ca7604ff129eeca3d803f60869ade89cad3c9c7788d5f46ace11bf9"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py": {
+        "git_blob": "5d8ce5e0f9ea4403e8d3caec646e36bd4e14daf2",
+        "role": "retained_main_source",
+        "sha256": "0afd16399b5963596bc955b7dbf6a0683466ac42239d871d4c52a032382fb01f"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py": {
+        "git_blob": "e49aef4a5abaf114ecd173885d975986f9ae3f26",
+        "role": "retained_main_source",
+        "sha256": "88cf4ccb293f27fba02ba98cf7a1eda3032ba4e930f3e75aaea4a2bd8e501596"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r28.py": {
+        "git_blob": "bd096a9d9d852edbe662a0bff2dce80e0b9bf2a2",
+        "role": "retained_main_source",
+        "sha256": "ca521592bc8b7935576fba1caf9a47f9ff6c781f772a83cb244455719794536a"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py": {
+        "git_blob": "abf67eb23c597a32fdfe70d6c5f6d635b4d71711",
+        "role": "retained_main_source",
+        "sha256": "d81bb12b4da5195f0913003665a875479a8b2c568cbcb83b818b0f075b9f97cb"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py": {
+        "git_blob": "0b1fa06653473d8e368fa3451b1ff8b5ed4a20af",
+        "role": "retained_main_source",
+        "sha256": "ab28a84f1c79b9f14632fb7442c11800b757b3e2b33dd9e5b864d63d4e21f978"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py": {
+        "git_blob": "9309629ea29222c5642451488780767c5123379f",
+        "role": "retained_main_source",
+        "sha256": "26c3cd1b9b8d43232af0b7f0fc94252330db608777ec7c7f154c7562c60df422"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r4.py": {
+        "git_blob": "a54067c4b099fdf31d8326002edad07befa1d548",
+        "role": "retained_main_source",
+        "sha256": "676b6ef2e7bcdd7be6b2b82ebfaf434c6a5ab3bcf7f384bf072b783125fe5230"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py": {
+        "git_blob": "ba3506b644f1a5b7d805d5a6d5fd2d301649b1ca",
+        "role": "retained_main_source",
+        "sha256": "390e80899364ef0e16e3b868077c4f7444deccf11d155194c58740f2756d8403"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py": {
+        "git_blob": "8a992eebc07f759b6c37d9806a361336509265d8",
+        "role": "retained_main_source",
+        "sha256": "0dce23d243d62f5537f437dab87ef8ad3028298fd4d2cb5db62e07116e018660"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r7.py": {
+        "git_blob": "cd362ad7000998b09373b06f8c838f0a709c2393",
+        "role": "retained_main_source",
+        "sha256": "6e44be77d4e1ba89668844bbcb65a2b2e2a78f9de4007416ef0405eb465d3066"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py": {
+        "git_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+        "role": "retained_main_source",
+        "sha256": "bc64e13bfc52f59d82b1937ffd5bad5da0ceb49c5ce8492db53eb10bec97cfe4"
+      },
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py": {
+        "git_blob": "f408431172fb1a479fe1a533442d57fc65ac8db8",
+        "role": "retained_main_source",
+        "sha256": "f8ce7bc5bf23dcecf93fc42d22ddccb0e1a2d5c95583f67b0b79a6afb6192065"
+      },
+      "runtime/kuuos_mission_contract_types_v0_20.py": {
+        "git_blob": "08546c89faf223abc0d21f0504c02ab2fc481a47",
+        "role": "retained_main_source",
+        "sha256": "ed0b0ce3ce4e91cc0d28c3a008a5780284f52edb8941c2c458e41c2562918113"
+      },
+      "runtime/kuuos_mission_io_v0_20.py": {
+        "git_blob": "55b76cf306258ef11a0ed0830202229e130bebbf",
+        "role": "retained_main_source",
+        "sha256": "bc94c237495296cf36434eb935b0e402b4155b582b735059acbf2b41d5c18955"
+      },
+      "runtime/kuuos_mission_lifecycle_v0_20.py": {
+        "git_blob": "0f6c2da1fca670a12c6e675fa8ac16f238a92bf6",
+        "role": "retained_main_source",
+        "sha256": "93ab50d39d1da00c8cd7c7d60c9340438d61ca2f59ef17e4350ff562c1b19a84"
+      },
+      "runtime/kuuos_mission_state_v0_20.py": {
+        "git_blob": "36eef4bbdd71a2d29e90cfc75f1a9bf914e962a5",
+        "role": "retained_main_source",
+        "sha256": "24cbf010e3b2a71e5089b40065c74e489439b29b291f6296374b202b82df80d9"
+      },
+      "runtime/kuuos_observation_belief_state_kernel_v0_21.py": {
+        "git_blob": "bd28f7f98ef0bafc767603b96ce2a893a09268bc",
+        "role": "retained_main_source",
+        "sha256": "591930065a0df45ac04a513d104c850904f9ac01f614055095ade50cdb22488a"
+      },
+      "runtime/kuuos_observe_os_kernel_v0_1.py": {
+        "git_blob": "670b205f975149cacc3d6a82c3f27edcded8c4ca",
+        "role": "retained_main_source",
+        "sha256": "36ebf7643957cfe0f7ddd3895fc79637193fe993411991cc4ac1187411918b29"
+      },
+      "runtime/kuuos_observe_os_types_v0_1.py": {
+        "git_blob": "2bed5ca44ad3de69daa0ac0d2cc3c462ea30c0c9",
+        "role": "retained_main_source",
+        "sha256": "032fc715c7183a84c1078233aab040b6c90e69d313a451a47389c14eace44b8d"
+      },
+      "runtime/kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py": {
+        "git_blob": "a5179e46cab616205121acb30b14a78bea63adf9",
+        "role": "retained_main_source",
+        "sha256": "e1f965a4ef86140e8cf52bfe3a995cc9094a29f31e6c55aaa6eee294ef3db7e8"
+      },
+      "runtime/kuuos_plan_os_kernel_v0_1.py": {
+        "git_blob": "6942b32353b476fe8848d39c548d3cd2fe93ccff",
+        "role": "retained_main_source",
+        "sha256": "bec30f8ab96b5390ded9946d06567f5dffaabe04c61baeb9beb83ea68e7c75bc"
+      },
+      "runtime/kuuos_plan_os_next_cycle_kernel_v0_3.py": {
+        "git_blob": "298b51bd691ed29abec083d418f5844804f2ea7b",
+        "role": "retained_main_source",
+        "sha256": "50ca5fdccc7d3fef1fc6faa4e70a67da5b02612905315a5c0b2107cbe20fe562"
+      },
+      "runtime/kuuos_plan_os_next_cycle_store_v0_3.py": {
+        "git_blob": "471977d4308688a9068b713450bd5abe0c2a8811",
+        "role": "retained_main_source",
+        "sha256": "e14966d57c976af67774d6c328220ba907e273c90415be0ac80569836ca4f56e"
+      },
+      "runtime/kuuos_plan_os_next_cycle_types_v0_3.py": {
+        "git_blob": "dd2baa516d2465136aa646a7d87e46c5a66a5d2a",
+        "role": "retained_main_source",
+        "sha256": "d965485cca4f878011dde486c90eeecca1f5893a067270e39b60255b70d8d3ee"
+      },
+      "runtime/kuuos_plan_os_replan_kernel_v0_2.py": {
+        "git_blob": "bfdebd36e3c847034904faa6d1be0c1c93a72230",
+        "role": "retained_main_source",
+        "sha256": "dff80034faa6e9257949dd4ce32d704ba379e1107280462e5abc4d62321e68df"
+      },
+      "runtime/kuuos_plan_os_replan_types_v0_2.py": {
+        "git_blob": "565931d46c8c4a17608fc6c95fef998f4b7884e2",
+        "role": "retained_main_source",
+        "sha256": "c3113c1a77f994030e9b53a3611136a7841a46723bac3f7226be6a5904baf90c"
+      },
+      "runtime/kuuos_plan_os_state_v0_1.py": {
+        "git_blob": "20ebe52c2d8696281968fb4870f1904c976dac37",
+        "role": "retained_main_source",
+        "sha256": "9e7a3fe9dc9c276cd7e24c6b6b9ccf4b1788c59922116cfe22f09b7560907e3e"
+      },
+      "runtime/kuuos_plan_os_store_v0_1.py": {
+        "git_blob": "106a4adae2750bc543786c1ff36cd746a4d838d4",
+        "role": "retained_main_source",
+        "sha256": "61a694592637e81f598f97f3a2f1c744980dabeafc7e8d73f5a5749fea92232e"
+      },
+      "runtime/kuuos_plan_os_types_v0_1.py": {
+        "git_blob": "fa3945092610c38d748342e0c7aba1c7cebf08dc",
+        "role": "retained_main_source",
+        "sha256": "7eb8f8749c9f8db2749dfaa151f9e72268e2523676116bff354ef5e62547823b"
+      },
+      "runtime/kuuos_resumable_execution_handoff_bundle_v0_15.py": {
+        "git_blob": "2cc6c8993ebbc7b6203c5d2c440e05116f13339f",
+        "role": "retained_main_source",
+        "sha256": "c0798d2cd1f6b17af85f84623b7d1ac59c156b36f52ecf262fd42ad3dbcf1d9a"
+      },
+      "runtime/kuuos_resumable_execution_handoff_checkpoint_v0_15.py": {
+        "git_blob": "7c1939961cb6a1367661e0f07ab5d6bf028d8f48",
+        "role": "retained_main_source",
+        "sha256": "1a52be6594a53995802ea1e2110e61bab816ab5ba2deceeffe07174bd6bf4559"
+      },
+      "runtime/kuuos_resumable_execution_handoff_core_v0_15.py": {
+        "git_blob": "420d3630c78f2eb901bf22c27c6a7d2055c5fb39",
+        "role": "retained_main_source",
+        "sha256": "af35a2ec3fb4f7661d2d63ac440471262244fff42f7704d217819609aec5374e"
+      },
+      "runtime/kuuos_resumable_execution_handoff_feedback_v0_15.py": {
+        "git_blob": "1e84f6e2b24ebabfe5b1389c9706fe8d6da92cf3",
+        "role": "retained_main_source",
+        "sha256": "0d79add40b4eaf0f79ddc1ff4419cec95941ae312d812d27c63295c25b825be9"
+      },
+      "runtime/kuuos_resumable_execution_handoff_model_v0_15.py": {
+        "git_blob": "bf26ced75f7c17c065822d35ac16804c76c96f2c",
+        "role": "retained_main_source",
+        "sha256": "09d866b34f7ea65452403d26b8001cddff00cfba9e45e391d903ad08e39e9c8d"
+      },
+      "runtime/kuuos_resumable_execution_handoff_queue_v0_15.py": {
+        "git_blob": "fab3a81b3f9ea75698140601311c2d2219c709c6",
+        "role": "retained_main_source",
+        "sha256": "128db1257aba29eb7ce74823b3fb6bcc5e14454d1210c926bc7e87a2538a1637"
+      },
+      "runtime/kuuos_resumable_execution_handoff_ticket_v0_15.py": {
+        "git_blob": "f53d5e37f2660fe333606d95af855e6b04d87c82",
+        "role": "retained_main_source",
+        "sha256": "7fa6b3acda9b9a07602d899453f441cfd18d8b75ac232b52738fad4d413acd34"
+      },
+      "runtime/kuuos_resumable_execution_handoff_types_v0_15.py": {
+        "git_blob": "f83a58221d0fcd349faf90284b75c2a4a87527d3",
+        "role": "retained_main_source",
+        "sha256": "26c5396c1f583e84255c32367873938db64257a7f191b322c31c3d1dc3ca18c7"
+      },
+      "runtime/kuuos_resumable_execution_handoff_v0_15.py": {
+        "git_blob": "798a466391279da97fd0c1e8adbdcf71394513d9",
+        "role": "retained_main_source",
+        "sha256": "819fb27441753e3403e571f672c986b46e5be7dd2f529bd83d7ec0d7feeaef7e"
+      },
+      "runtime/kuuos_verify_os_kernel_v0_1.py": {
+        "git_blob": "81a415d4eac83d0e828dca2a9e23a0dcfaedf4f0",
+        "role": "retained_main_source",
+        "sha256": "a057010013c3e1a620201fa85867f540527dd81544e857faca2d44293ae8e266"
+      },
+      "runtime/kuuos_verify_os_types_v0_1.py": {
+        "git_blob": "2889e0963f2171842e49ec477eec23e3a705eb6c",
+        "role": "retained_main_source",
+        "sha256": "2cdf83a2e154805acd59cdb5d8de8485b08f5cd7e6ebfd98f8fa5846f2d70502"
+      }
+    },
+    "probes": 72
+  }
+}

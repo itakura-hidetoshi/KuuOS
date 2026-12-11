@@ -1,0 +1,582 @@
+{
+  "ambiguous_imports": [],
+  "execution_entry_conservative_reach": [
+    "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+    "research/minimal_core/integration/r37_r4_immutable_validation.py",
+    "research/minimal_core/integration/r37_whole_worker_independent.py",
+    "research/minimal_core/integration/r37_whole_worker_observation.py",
+    "research/minimal_core/integration/r38_native_clock_independent.py",
+    "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+    "research/minimal_core/integration/r38_native_clock_sandbox.py",
+    "research/minimal_core/integration/r38_native_clock_window.py",
+    "research/minimal_core/integration/r39_native_condition_independent.py",
+    "research/minimal_core/integration/r39_native_condition_join.py",
+    "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+    "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py",
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py",
+    "research/minimal_core/integration/r40_scoped_resource_policy.py",
+    "research/minimal_core/integration/r41_scoped_reservation_independent.py",
+    "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+    "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py",
+    "research/minimal_core/integration/r43_checkpoint_independent.py",
+    "research/minimal_core/integration/r43_checkpoint_sandbox.py",
+    "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py",
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py",
+    "research/minimal_core/integration/r45_checkpoint_publication_independent.py",
+    "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py",
+    "research/minimal_core/integration/r46_historical_current_context_independent.py",
+    "research/minimal_core/integration/r46_historical_current_context_sandbox.py",
+    "research/minimal_core/integration/r47_scoped_condition_gate.py",
+    "research/minimal_core/integration/r48_persistent_qualification.py",
+    "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+    "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py",
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py",
+    "research/minimal_core/integration/r52_qualification_context_composition.py",
+    "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+    "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+    "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r55_same_native_qualification_custody.py",
+    "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py",
+    "research/minimal_core/integration/r56_same_native_qualification_publication.py",
+    "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py",
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py",
+    "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification.py",
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py",
+    "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+    "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py",
+    "research/minimal_core/r33_r3/bound_archive.py",
+    "research/minimal_core/r34/terminal_read.py",
+    "research/minimal_core/r52/common_service.py",
+    "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+    "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+    "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+    "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+    "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py",
+    "runtime/kuuos_mission_contract_types_v0_20.py",
+    "runtime/kuuos_mission_lifecycle_v0_20.py",
+    "runtime/kuuos_mission_state_v0_20.py"
+  ],
+  "independent_entry_conservative_reach": [
+    "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+    "research/minimal_core/integration/r37_r4_immutable_validation.py",
+    "research/minimal_core/integration/r37_whole_worker_independent.py",
+    "research/minimal_core/integration/r37_whole_worker_observation.py",
+    "research/minimal_core/integration/r38_native_clock_independent.py",
+    "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+    "research/minimal_core/integration/r38_native_clock_sandbox.py",
+    "research/minimal_core/integration/r38_native_clock_window.py",
+    "research/minimal_core/integration/r39_native_condition_independent.py",
+    "research/minimal_core/integration/r39_native_condition_join.py",
+    "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+    "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py",
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py",
+    "research/minimal_core/integration/r40_scoped_resource_policy.py",
+    "research/minimal_core/integration/r41_scoped_reservation_independent.py",
+    "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+    "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+    "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py",
+    "research/minimal_core/integration/r43_checkpoint_independent.py",
+    "research/minimal_core/integration/r43_checkpoint_sandbox.py",
+    "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py",
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py",
+    "research/minimal_core/integration/r45_checkpoint_publication_independent.py",
+    "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py",
+    "research/minimal_core/integration/r46_historical_current_context_independent.py",
+    "research/minimal_core/integration/r46_historical_current_context_sandbox.py",
+    "research/minimal_core/integration/r47_scoped_condition_gate.py",
+    "research/minimal_core/integration/r48_persistent_qualification.py",
+    "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+    "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py",
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py",
+    "research/minimal_core/integration/r52_qualification_context_composition.py",
+    "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+    "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+    "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r55_same_native_qualification_custody.py",
+    "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py",
+    "research/minimal_core/integration/r56_same_native_qualification_publication.py",
+    "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py",
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+    "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py",
+    "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification.py",
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py",
+    "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+    "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py",
+    "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py",
+    "research/minimal_core/r33_r3/bound_archive.py",
+    "research/minimal_core/r34/terminal_read.py",
+    "research/minimal_core/r52/common_service.py",
+    "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+    "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+    "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+    "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+    "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py",
+    "runtime/kuuos_mission_contract_types_v0_20.py",
+    "runtime/kuuos_mission_lifecycle_v0_20.py",
+    "runtime/kuuos_mission_state_v0_20.py"
+  ],
+  "literal_dependency_edges": {
+    "research/minimal_core/integration/r37_independent_r2_counterevidence.py": [],
+    "research/minimal_core/integration/r37_r3_immutable_validation.py": [
+      "research/minimal_core/integration/r37_whole_worker_independent.py",
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py",
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py"
+    ],
+    "research/minimal_core/integration/r37_r4_immutable_validation.py": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r37_whole_worker_independent.py",
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py",
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py"
+    ],
+    "research/minimal_core/integration/r37_r4b_independent_audit.py": [
+      "research/minimal_core/integration/r37_whole_worker_independent.py"
+    ],
+    "research/minimal_core/integration/r37_whole_worker_independent.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py"
+    ],
+    "research/minimal_core/integration/r37_whole_worker_observation.py": [
+      "research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py"
+    ],
+    "research/minimal_core/integration/r37_whole_worker_sandbox.py": [],
+    "research/minimal_core/integration/r38_native_clock_independent.py": [
+      "research/minimal_core/integration/r37_whole_worker_independent.py",
+      "research/minimal_core/integration/r38_native_clock_window.py"
+    ],
+    "research/minimal_core/integration/r38_native_clock_independent_r2.py": [
+      "research/minimal_core/integration/r37_whole_worker_independent.py",
+      "research/minimal_core/integration/r38_native_clock_independent.py",
+      "research/minimal_core/integration/r38_native_clock_window.py"
+    ],
+    "research/minimal_core/integration/r38_native_clock_sandbox.py": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r37_r4_immutable_validation.py",
+      "research/minimal_core/integration/r37_whole_worker_independent.py",
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py"
+    ],
+    "research/minimal_core/integration/r38_native_clock_window.py": [
+      "runtime/kuuos_mission_contract_types_v0_20.py"
+    ],
+    "research/minimal_core/integration/r39_native_condition_independent.py": [
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+      "research/minimal_core/integration/r39_native_condition_join.py"
+    ],
+    "research/minimal_core/integration/r39_native_condition_join.py": [],
+    "research/minimal_core/integration/r39_native_condition_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r39_native_condition_sandbox_r2.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r40_exact_historical_decode_reuse.py": [
+      "research/minimal_core/r33_r3/bound_archive.py",
+      "research/minimal_core/r34/terminal_read.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py": [
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py": [
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_independent.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_independent.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_independent.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_independent.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r40_scoped_resource_policy.py": [],
+    "research/minimal_core/integration/r41_scoped_reservation_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py"
+    ],
+    "research/minimal_core/integration/r41_scoped_reservation_journal.py": [],
+    "research/minimal_core/integration/r41_scoped_reservation_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py"
+    ],
+    "research/minimal_core/integration/r42_witnessed_reservation_commit.py": [],
+    "research/minimal_core/integration/r42_witnessed_reservation_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py"
+    ],
+    "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_independent.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py"
+    ],
+    "research/minimal_core/integration/r43_checkpoint_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+      "research/minimal_core/integration/r43_checkpoint_sandbox.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r43_checkpoint_sandbox.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r43_monotone_checkpoint_store.py": [],
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py"
+    ],
+    "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+      "research/minimal_core/integration/r43_checkpoint_independent.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r45_checkpoint_publication_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+      "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py"
+    ],
+    "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py",
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py"
+    ],
+    "research/minimal_core/integration/r46_historical_current_context_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py",
+      "research/minimal_core/integration/r45_checkpoint_publication_independent.py",
+      "research/minimal_core/integration/r46_historical_current_context_sandbox.py"
+    ],
+    "research/minimal_core/integration/r46_historical_current_context_sandbox.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py",
+      "research/minimal_core/integration/r45_checkpoint_publication_independent.py",
+      "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py"
+    ],
+    "research/minimal_core/integration/r47_condition_gate_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py"
+    ],
+    "research/minimal_core/integration/r47_condition_gate_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py"
+    ],
+    "research/minimal_core/integration/r47_scoped_condition_gate.py": [],
+    "research/minimal_core/integration/r48_persistent_qualification.py": [],
+    "research/minimal_core/integration/r48_persistent_qualification_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py"
+    ],
+    "research/minimal_core/integration/r48_persistent_qualification_sandbox.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+      "research/minimal_core/integration/r47_condition_gate_independent.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py"
+    ],
+    "research/minimal_core/integration/r49_qualification_checkpoint_independent.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r48_persistent_qualification_sandbox.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py": [
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r48_persistent_qualification_sandbox.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py"
+    ],
+    "research/minimal_core/integration/r49_qualification_checkpoint_store.py": [],
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py"
+    ],
+    "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py"
+    ],
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py"
+    ],
+    "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py"
+    ],
+    "research/minimal_core/integration/r52_qualification_context_composition.py": [
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r46_historical_current_context_sandbox.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py"
+    ],
+    "research/minimal_core/integration/r52_qualification_context_composition_independent.py": [
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py",
+      "research/minimal_core/integration/r52_qualification_context_composition.py"
+    ],
+    "research/minimal_core/integration/r53_same_native_worker_qualification.py": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py",
+      "research/minimal_core/integration/r38_native_clock_sandbox.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r52_qualification_context_composition.py",
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+    ],
+    "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py": [
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py"
+    ],
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py": [
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py"
+    ],
+    "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py"
+    ],
+    "research/minimal_core/integration/r55_same_native_qualification_custody.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py"
+    ],
+    "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r55_same_native_qualification_custody.py"
+    ],
+    "research/minimal_core/integration/r56_same_native_qualification_publication.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r55_same_native_qualification_custody.py",
+      "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py"
+    ],
+    "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py",
+      "research/minimal_core/integration/r56_same_native_qualification_publication.py"
+    ],
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py": [
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py"
+    ],
+    "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py": [
+      "research/minimal_core/integration/r46_historical_current_context_independent.py",
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py"
+    ],
+    "research/minimal_core/integration/r58_bounded_native_research_contract.py": [
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py",
+      "runtime/kuuos_mission_lifecycle_v0_20.py",
+      "runtime/kuuos_mission_state_v0_20.py"
+    ],
+    "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py": [
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py"
+    ],
+    "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+      "research/minimal_core/r52/common_service.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py",
+      "runtime/kuuos_mission_lifecycle_v0_20.py",
+      "runtime/kuuos_mission_state_v0_20.py"
+    ],
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification.py": [
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py"
+    ],
+    "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py": [
+      "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py",
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification.py"
+    ],
+    "research/minimal_core/integration/r60_scoped_native_read_execution.py": [
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py"
+    ],
+    "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py": [
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py",
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py"
+    ]
+  },
+  "static_references_not_execution_proof": true,
+  "unresolved_imports": []
+}

@@ -1,0 +1,954 @@
+[
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_independent_r2_counterevidence.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_independent_r2_counterevidence.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_r3_immutable_validation.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_r3_immutable_validation.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_r4_immutable_validation.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_r4_immutable_validation.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_r4b_independent_audit.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_r4b_independent_audit.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_whole_worker_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_whole_worker_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_whole_worker_observation.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_whole_worker_observation.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r37_whole_worker_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r37_whole_worker_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r38_native_clock_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r38_native_clock_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r38_native_clock_independent_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r38_native_clock_independent_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r38_native_clock_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r38_native_clock_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r38_native_clock_window.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r39_native_condition_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r39_native_condition_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r39_native_condition_join.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r39_native_condition_join.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r39_native_condition_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r39_native_condition_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r39_native_condition_sandbox_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r39_native_condition_sandbox_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_exact_historical_decode_reuse.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_independent_r4.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_independent_r4_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_sandbox_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_sandbox_r3.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r40_scoped_resource_policy.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r40_scoped_resource_policy.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r41_scoped_reservation_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r41_scoped_reservation_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r41_scoped_reservation_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r41_scoped_reservation_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r42_witnessed_reservation_commit.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r42_witnessed_reservation_commit.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r42_witnessed_reservation_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r42_witnessed_reservation_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r42_witnessed_reservation_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r43_checkpoint_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r43_checkpoint_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r43_checkpoint_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r43_checkpoint_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r44_cross_runner_checkpoint_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r44_cross_runner_checkpoint_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r45_checkpoint_publication_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r45_checkpoint_publication_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r45_checkpoint_publication_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r46_historical_current_context_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r46_historical_current_context_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r46_historical_current_context_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r46_historical_current_context_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r47_condition_gate_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r47_condition_gate_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r47_condition_gate_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r47_condition_gate_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r47_scoped_condition_gate.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r47_scoped_condition_gate.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r48_persistent_qualification.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r48_persistent_qualification.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r48_persistent_qualification_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r48_persistent_qualification_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r48_persistent_qualification_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r48_persistent_qualification_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r49_qualification_checkpoint_sandbox.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r49_qualification_checkpoint_sandbox_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r50_qualification_checkpoint_custody_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r51_qualification_checkpoint_publication_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r52_qualification_context_composition.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r52_qualification_context_composition.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r52_qualification_context_composition_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r52_qualification_context_composition_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r53_same_native_worker_qualification_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r54_same_native_qualification_checkpoint_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r55_same_native_qualification_custody.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r55_same_native_qualification_custody.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r55_same_native_qualification_custody_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r56_same_native_qualification_publication.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r56_same_native_qualification_publication.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r56_same_native_qualification_publication_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r57_live_native_qualification_checkpoint.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r57_live_native_qualification_checkpoint_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r58_bounded_native_research_contract.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r58_bounded_native_research_contract.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r58_bounded_native_research_contract_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r59_scoped_research_operation_qualification.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r59_scoped_research_operation_qualification_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py"
+    ],
+    "optimized": false,
+    "result": {},
+    "target": "research/minimal_core/integration/r60_scoped_native_read_execution_independent.py",
+    "uid": 1001
+  },
+  {
+    "execution_permission": false,
+    "isolated": true,
+    "loaded": [
+      "research/minimal_core/integration/probe_certified_native_segment_store_v9_r21_r35.py",
+      "research/minimal_core/integration/r38_native_clock_window.py",
+      "research/minimal_core/integration/r39_native_condition_join.py",
+      "research/minimal_core/integration/r40_scoped_resource_policy.py",
+      "research/minimal_core/integration/r41_scoped_reservation_journal.py",
+      "research/minimal_core/integration/r43_monotone_checkpoint_store.py",
+      "research/minimal_core/integration/r47_scoped_condition_gate.py",
+      "research/minimal_core/integration/r48_persistent_qualification.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_independent.py",
+      "research/minimal_core/integration/r49_qualification_checkpoint_store.py",
+      "research/minimal_core/integration/r50_qualification_checkpoint_custody.py",
+      "research/minimal_core/integration/r51_qualification_checkpoint_publication.py",
+      "research/minimal_core/integration/r52_qualification_context_composition.py",
+      "research/minimal_core/integration/r53_same_native_worker_qualification.py",
+      "research/minimal_core/integration/r54_same_native_qualification_checkpoint.py",
+      "research/minimal_core/integration/r58_bounded_native_research_contract_r2.py",
+      "research/minimal_core/integration/r60_scoped_native_read_execution.py",
+      "research/minimal_core/integration/reconcile_native_migration_store_v9_r21_r33_independent.py",
+      "research/minimal_core/memoryos/__init__.py",
+      "research/minimal_core/memoryos/adaptive_residency.py",
+      "research/minimal_core/memoryos/dependency_residency.py",
+      "research/minimal_core/memoryos/distill_history.py",
+      "research/minimal_core/memoryos/inputs.py",
+      "research/minimal_core/memoryos/lazy_history.py",
+      "research/minimal_core/r22/lifecycle_common.py",
+      "research/minimal_core/r22/run_common.py",
+      "research/minimal_core/r23/memory_image.py",
+      "research/minimal_core/r3/typed_handoff_adapter.py",
+      "research/minimal_core/r33_r3/bound_archive.py",
+      "research/minimal_core/r34/terminal_read.py",
+      "research/minimal_core/r35/monotone_read.py",
+      "research/minimal_core/r36/witness_handover.py",
+      "research/minimal_core/r37/coordinator_transfer.py",
+      "research/minimal_core/r38/shared_read.py",
+      "research/minimal_core/r39/stream_read.py",
+      "research/minimal_core/r40/immediate_observation.py",
+      "research/minimal_core/r41/read_kernel.py",
+      "research/minimal_core/r42/scoped_selector.py",
+      "research/minimal_core/r43/grave_transfer.py",
+      "research/minimal_core/r44/bounded_service.py",
+      "research/minimal_core/r45/restart_service.py",
+      "research/minimal_core/r46/recovery_service.py",
+      "research/minimal_core/r47/historical_image.py",
+      "research/minimal_core/r48/compact_boot.py",
+      "research/minimal_core/r49/batch_boot.py",
+      "research/minimal_core/r50/seeded_boot.py",
+      "research/minimal_core/r51/direct_boot.py",
+      "research/minimal_core/r52/common_service.py",
+      "runtime/kuuos_act_os_kernel_v0_1.py",
+      "runtime/kuuos_act_os_types_v0_1.py",
+      "runtime/kuuos_autonomous_mission_cycle_certified_segment_store_v0_22_r35.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_kernel_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_live_v0_22_r34.py",
+      "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_21.py",
+      "runtime/kuuos_autonomous_mission_cycle_store_v0_22.py",
+      "runtime/kuuos_autonomous_mission_cycle_types_v0_21.py",
+      "runtime/kuuos_belief_os_types_v0_1.py",
+      "runtime/kuuos_context_gauge_atlas_types_v0_13.py",
+      "runtime/kuuos_cooperative_execution_supervisor_bundle_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_handoff_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_job_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_receipts_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_registry_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_result_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_slice_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_execute_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_step_precheck_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_types_v0_16.py",
+      "runtime/kuuos_cooperative_execution_supervisor_worker_v0_16.py",
+      "runtime/kuuos_cooperative_host_adapter_idempotent_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_io_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_license_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_projection_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_tick_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_types_v0_17.py",
+      "runtime/kuuos_cooperative_host_adapter_v0_17.py",
+      "runtime/kuuos_decision_os_plural_kernel_v0_2.py",
+      "runtime/kuuos_decision_os_plural_types_v0_2.py",
+      "runtime/kuuos_decision_os_state_v0_1.py",
+      "runtime/kuuos_decision_os_types_v0_1.py",
+      "runtime/kuuos_decision_os_wa_kernel_v0_3.py",
+      "runtime/kuuos_decision_os_wa_state_v0_3.py",
+      "runtime/kuuos_decision_os_wa_types_v0_3.py",
+      "runtime/kuuos_delayed_credit_multihorizon_types_v0_11.py",
+      "runtime/kuuos_horizon_gauge_arbitration_types_v0_12.py",
+      "runtime/kuuos_learn_os_kernel_v0_1.py",
+      "runtime/kuuos_learn_os_types_v0_1.py",
+      "runtime/kuuos_minimal_core_reassembly_v9.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r17.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r22.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r23_r2.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r24.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r25.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r26.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r28.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r30.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r4.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r7.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+      "runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py",
+      "runtime/kuuos_mission_contract_types_v0_20.py",
+      "runtime/kuuos_mission_io_v0_20.py",
+      "runtime/kuuos_mission_lifecycle_v0_20.py",
+      "runtime/kuuos_mission_state_v0_20.py",
+      "runtime/kuuos_observation_belief_state_kernel_v0_21.py",
+      "runtime/kuuos_observe_os_kernel_v0_1.py",
+      "runtime/kuuos_observe_os_types_v0_1.py",
+      "runtime/kuuos_plan_os_dual_wa_compiler_v0_4_candidate.py",
+      "runtime/kuuos_plan_os_kernel_v0_1.py",
+      "runtime/kuuos_plan_os_next_cycle_kernel_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_store_v0_3.py",
+      "runtime/kuuos_plan_os_next_cycle_types_v0_3.py",
+      "runtime/kuuos_plan_os_replan_kernel_v0_2.py",
+      "runtime/kuuos_plan_os_replan_types_v0_2.py",
+      "runtime/kuuos_plan_os_state_v0_1.py",
+      "runtime/kuuos_plan_os_store_v0_1.py",
+      "runtime/kuuos_plan_os_types_v0_1.py",
+      "runtime/kuuos_resumable_execution_handoff_bundle_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_checkpoint_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_core_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_feedback_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_model_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_queue_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_ticket_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_types_v0_15.py",
+      "runtime/kuuos_resumable_execution_handoff_v0_15.py",
+      "runtime/kuuos_verify_os_kernel_v0_1.py",
+      "runtime/kuuos_verify_os_types_v0_1.py"
+    ],
+    "optimized": false,
+    "result": {
+      "core_modules": 11,
+      "runtime_modules": [
+        "runtime/kuuos_mission_contract_types_v0_20.py",
+        "runtime/kuuos_mission_state_v0_20.py",
+        "runtime/kuuos_mission_lifecycle_v0_20.py",
+        "runtime/kuuos_autonomous_mission_cycle_native_integration_v0_22_r36.py"
+      ],
+      "scoped_policy": "READ_PROTECTED_CHECKPOINT_SHA256"
+    },
+    "target": "bootstrap",
+    "uid": 1001
+  }
+]

@@ -1,0 +1,33 @@
+Preparing worktree (detached HEAD 3ef583e49)
+normal isolated import probes 72
+optimized isolated import probes 72
+{
+  "authority": false,
+  "base": "f141bb38e71c0025fdd145048251cf24bd237af8",
+  "base_tree": "dd27b6ee511014a3995858259c556b5ec6c98c2a",
+  "candidate_additions": 73,
+  "candidate_live_reexecution_certified": false,
+  "candidate_manifest_blob": "fc693c912d165c9b6f142afbf4dd59eea7dca331",
+  "candidate_manifest_path": "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json",
+  "candidate_manifest_sha256": "c60c76fa44922cee04f9f5e61f84cfe7ac9ae7287ffb55584b624005b4e672b6",
+  "candidate_tree": "91a07568f63fac3da68339d314f790d27148b368",
+  "current_native_execution_eligibility": "HOLD",
+  "exact_source_members": 72,
+  "execution_permission": false,
+  "formal_candidate_ready": false,
+  "full_live_dependency_closure_certified": false,
+  "governance_ready": false,
+  "historical_data_images": 2,
+  "historical_variant_sources": 10,
+  "normal_import_probes": 72,
+  "normal_optimized_import_projection_exact": true,
+  "observed_import_sources": 206,
+  "optimized_import_probes": 72,
+  "preview_tree": "13cb27d70753c03cbd2c0b7a5aab14fd92d1b7f9",
+  "production_activation": false,
+  "retained_r36_members": 95,
+  "source_review_closed": true,
+  "status": "R60_FORMAL_PREPARATION_R2_SOURCE_CLOSURE_REVIEW_PASS",
+  "verification_only_sources": 6
+}
+
