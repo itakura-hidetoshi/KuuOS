@@ -1,0 +1,16 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "files": {
+    "r47-preflight.tsv": "ab9b2243780ae9ed5c4983498bfdea45c086532c65c34c76283e786052ea8417",
+    "r47-r1-obstruction.json": "7ac9cf13062ca4094dd9913d1948817bebae43e8bb375de099f3625b3ce2b8ea"
+  },
+  "independent_runner_certified": false,
+  "reservation_created": false,
+  "run_id": "48736478995",
+  "runner": "GitHub Actions 1000448174",
+  "status": "R47_R2_SANDBOX_HOLD",
+  "tested_head": "e34f70a516c791bd93b6326ee07e234ddbcb8a46"
+}
