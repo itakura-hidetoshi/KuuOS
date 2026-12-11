@@ -1,0 +1,137 @@
+{
+  "active_now": false,
+  "actual_native_worker_reservation": false,
+  "actual_separate_process_lock_contention": true,
+  "additional_reforged_chain_refusals": 16,
+  "append_only": true,
+  "attempt": "1",
+  "authority": false,
+  "compute_cost_conversion": null,
+  "current_compute_admission": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "external_time_authority_verified": false,
+  "files": {
+    "mode-exit-codes.txt": "59fc4d4f70933479a68beeb146d8f4bd9d331495e2d2230d10456913e275c3e2",
+    "normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r41-cgroup-normal.json": "6c2fd098b51a7343bd75ff97cecd44663022b59ab22fbd6b65f46128358647c3",
+    "r41-cgroup-optimized.json": "f314c3ae0b05fe736b6d09da339daae9d5f4eeb48d51b9755795b3d864d3ea6c",
+    "r41-independent-extra.json": "33715c21a990960bab6a7ec8ed6ce574facc8d68b86dc56f5cc1dea81dd1b900",
+    "r41-independent-parent-audit.json": "5a679e13bd39da1b38f0100420aa3e2c7fecc1b8e27310ffba212077748d6b59",
+    "r41-independent-result.json": "229fea63aabeb3bcfc3a123d708f6db56cf4f894300bb671d98b35a3d7cd3ace",
+    "r41-normal/crash-after.jsonl": "0f087b9ae0b8b801a437e5279e4cb8e29ce25d9cab241a8c5051ce076e951e2e",
+    "r41-normal/crash-before.jsonl": "c81fa0308c6af060a2c4f7523c55d1e682accf900350e2416f8fd05795abe02c",
+    "r41-normal/crash-torn.jsonl": "64bfd8325f521e7d38e347c3ab3599e225a2bdc983e240614a656fe3080d417b",
+    "r41-normal/journal.jsonl": "0f087b9ae0b8b801a437e5279e4cb8e29ce25d9cab241a8c5051ce076e951e2e",
+    "r41-normal/result.json": "bfe46995c161a3bb2dd314af9d74841f59403ddb3bd90ae0b284e76a5b5260e3",
+    "r41-normal/rollback.jsonl": "a1601669ad1487ada5eb8a7aeb2898123408e95c60dbf34a87b51c24e2333d1d",
+    "r41-normal/samples.json": "452859a3daed4c14d15923d477f27700a38e4556c72873096356a4e317e8622b",
+    "r41-normal/tampered.jsonl": "afd05a8cb0f01c44ad227cc6f65b34af5a68ed5e9a692976f0b881b5675272e4",
+    "r41-optimized/crash-after.jsonl": "2b8ce666a0cb5f501d0677864f119cd10950afc5a953f383f893036feac5a658",
+    "r41-optimized/crash-before.jsonl": "296fb53dc56a23ddb618547d872a496cd41b7a674fd100ee0c2600978d7e04a6",
+    "r41-optimized/crash-torn.jsonl": "7fb7379dd8baac94f8282f288b5ae09e77834f59da375bcefead364303faa3d7",
+    "r41-optimized/journal.jsonl": "2b8ce666a0cb5f501d0677864f119cd10950afc5a953f383f893036feac5a658",
+    "r41-optimized/result.json": "4ecc0160e0d1519d66e1bbe061cb1a76de978556e5d0e41120ef452d6fcf559d",
+    "r41-optimized/rollback.jsonl": "d368bc0e19e62ed2031ca37bd350136c9c243616c043751f29282c4f41cbe099",
+    "r41-optimized/samples.json": "5dc9acf58a51f115a8d4dd591c34aaff1f41298b2c74eef9e41d340f2eedae33",
+    "r41-optimized/tampered.jsonl": "5091587a1cad31d17042a5728600d072a77f3e682eccc2023ec35da145a889d6",
+    "r41-parent-audit.json": "5c7745a5ee0f31e6563eaee0aeeb9d43aadf5fb50da91244a83dfbb20d387ea7",
+    "r41-result.json": "bddd7f0fce6c4d03db97de34b7c8994ddf661d8ecad6a2f6d30e5b1df86268b1"
+  },
+  "fixture_only": true,
+  "host_invoked": false,
+  "independent_arithmetic_transitions": 14,
+  "independent_boot": "4309230d-d4af-495d-9d95-2fba16387433",
+  "independent_extra_sha256": "33715c21a990960bab6a7ec8ed6ce574facc8d68b86dc56f5cc1dea81dd1b900",
+  "independent_mode_stats": {
+    "normal": {
+      "cpu_usec": 259819,
+      "crash_fixtures": 3,
+      "elapsed_upper_ns": 293269662,
+      "events": 8,
+      "refusals": 12,
+      "scope": {
+        "boot_id": "4309230d-d4af-495d-9d95-2fba16387433",
+        "cgroup": "kuuos-r37-14cf34312cb84bc8ab27e7beeb0626c3",
+        "inode": 6880,
+        "root_identity": {
+          "cgroup": "0::/kuuos-r37-14cf34312cb84bc8ab27e7beeb0626c3",
+          "pid": 2552,
+          "start_ticks": 3590
+        },
+        "worker_identity": {
+          "cgroup": "0::/kuuos-r37-14cf34312cb84bc8ab27e7beeb0626c3",
+          "pid": 2553,
+          "start_ticks": 3594
+        }
+      },
+      "tip": "0d068c56bd6835a57b3d71563610278588431b2fc21a13dab50633c807e79c3f",
+      "transitions": 7
+    },
+    "optimized": {
+      "cpu_usec": 356395,
+      "crash_fixtures": 3,
+      "elapsed_upper_ns": 738218595,
+      "events": 8,
+      "refusals": 12,
+      "scope": {
+        "boot_id": "4309230d-d4af-495d-9d95-2fba16387433",
+        "cgroup": "kuuos-r37-e05587ed45154a34a0d7aa61c8cdfd3e",
+        "inode": 6942,
+        "root_identity": {
+          "cgroup": "0::/kuuos-r37-e05587ed45154a34a0d7aa61c8cdfd3e",
+          "pid": 2564,
+          "start_ticks": 3636
+        },
+        "worker_identity": {
+          "cgroup": "0::/kuuos-r37-e05587ed45154a34a0d7aa61c8cdfd3e",
+          "pid": 2565,
+          "start_ticks": 3653
+        }
+      },
+      "tip": "a795dbfedf41787e541b37e01cfae3df6feb4c73e3c3e3878d6367a75ce5481a",
+      "transitions": 7
+    }
+  },
+  "independent_runner": "GitHub Actions 1000448098",
+  "independent_runner_certified": true,
+  "kernel_reservation": false,
+  "mode_stats": {
+    "normal": {
+      "actual_sigkill_fixtures": 3,
+      "cpu_usec": 259819,
+      "elapsed_upper_ns": 293269662,
+      "events": 8,
+      "fresh_samples": 13,
+      "refusals": 12
+    },
+    "optimized": {
+      "actual_sigkill_fixtures": 3,
+      "cpu_usec": 356395,
+      "elapsed_upper_ns": 738218595,
+      "events": 8,
+      "fresh_samples": 13,
+      "refusals": 12
+    }
+  },
+  "native_mission_event": false,
+  "native_promotion": "HOLD",
+  "native_reservation": false,
+  "parent_exact_git_bytes": true,
+  "parent_members_rehashed": 270,
+  "parent_sandbox_exact_git_bytes": true,
+  "parent_sandbox_members": 23,
+  "production_activation": false,
+  "production_clock_validated": false,
+  "production_resource_policy": "HOLD",
+  "requires_fresh_qualification_at_use": true,
+  "research_ledger_only": true,
+  "reservation_created": false,
+  "run_id": "48703925414",
+  "runner": "GitHub Actions 1000448098",
+  "status": "R41_R1_SCOPED_RESERVATION_JOURNAL_INDEPENDENT_PASS",
+  "strict_expected_tip": true,
+  "tested_head": "898717fa53fbc66cd80f977088763ade09421e90",
+  "universal_budget_feasibility": false
+}
