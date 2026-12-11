@@ -208,3 +208,4 @@
 - 07.27：[終了の前後と独立した滅相](readings/07-27.md)・[Lean単体検査](verification/07-27-lean-web-01.md)
 - 07.28：[持続しないことと、滅する主体がないこと](readings/07-28.md)・[Lean単体検査](verification/07-28-lean-web-01.md)
 - 07.29：[同じ時と同じ状態は別](readings/07-29.md)・[Lean単体検査](verification/07-29-lean-web-01.md)
+- 07.30：[生の不成立から滅へ何を移せるか](readings/07-30.md)・[Lean単体検査](verification/07-30-lean-web-01.md)
