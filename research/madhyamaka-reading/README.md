@@ -193,3 +193,5 @@
 - [読解 07.17 観三相品第七 第十七偈（梵文7.16）・条件依存と寂滅](readings/07-17.md)・[Lean](lean/Ch07V17ConstitutionAndObservation.lean)・[検査記録](verification/07-17-lean-web-01.md)。
 
 - [読解 07.18 観三相品第七 第十八偈（梵文7.17）・未来法の指示と現在相](readings/07-18.md)・[Lean](lean/Ch07V18ReferenceAndActualization.lean)・[検査記録](verification/07-18-lean-web-01.md)。
+
+- [読解 07.19 観三相品第七 第十九偈（梵文7.18）・説明項自身の成立](readings/07-19.md)・[Lean](lean/Ch07V19ScopedGeneration.lean)・[検査記録](verification/07-19-lean-web-01.md)。
