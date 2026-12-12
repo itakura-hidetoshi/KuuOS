@@ -1,0 +1,476 @@
+{
+  "R15_vs_R14_saved_semantics": {
+    "fresh_wire_hashes_different": true,
+    "full_saved_native_oracle_reconstructed": true,
+    "history_equal": true,
+    "raw_projection_equal": true,
+    "restore_observations_equal": true
+  },
+  "accounting_boundaries": {
+    "r14": {
+      "normal": {
+        "contains_services_supervision_descendants_and_wrapper_work_outside_timer": true,
+        "difference_is_not_per_child_cpu": true,
+        "whole_cycle_cpu_ns": 145434127000,
+        "whole_cycle_minus_wrapper_own_cpu_ns": 54623484702,
+        "wrapper_own_measured_cpu_ns": 90810642298
+      },
+      "optimized": {
+        "contains_services_supervision_descendants_and_wrapper_work_outside_timer": true,
+        "difference_is_not_per_child_cpu": true,
+        "whole_cycle_cpu_ns": 145196882000,
+        "whole_cycle_minus_wrapper_own_cpu_ns": 54830103139,
+        "wrapper_own_measured_cpu_ns": 90366778861
+      }
+    },
+    "r15": {
+      "normal": {
+        "contains_services_supervision_descendants_and_wrapper_work_outside_timer": true,
+        "difference_is_not_per_child_cpu": true,
+        "whole_cycle_cpu_ns": 168655737000,
+        "whole_cycle_minus_wrapper_own_cpu_ns": 70326055535,
+        "wrapper_own_measured_cpu_ns": 98329681465
+      },
+      "optimized": {
+        "contains_services_supervision_descendants_and_wrapper_work_outside_timer": true,
+        "difference_is_not_per_child_cpu": true,
+        "whole_cycle_cpu_ns": 172416965000,
+        "whole_cycle_minus_wrapper_own_cpu_ns": 73443170763,
+        "wrapper_own_measured_cpu_ns": 98973794237
+      }
+    }
+  },
+  "authority": false,
+  "cache_count_comparison": {
+    "fresh-normal": {
+      "parse_observation_counts_equal": true,
+      "shared_evictions_reduced": 1235,
+      "shared_misses_reduced": 1187
+    },
+    "fresh-optimized": {
+      "parse_observation_counts_equal": true,
+      "shared_evictions_reduced": 1235,
+      "shared_misses_reduced": 1187
+    },
+    "old-normal": {
+      "parse_observation_counts_equal": true,
+      "shared_evictions_reduced": 1235,
+      "shared_misses_reduced": 1187
+    },
+    "old-optimized": {
+      "parse_observation_counts_equal": true,
+      "shared_evictions_reduced": 1235,
+      "shared_misses_reduced": 1187
+    }
+  },
+  "comparison_limits": {
+    "all_four_contexts": "normal/optimized times observed/reversed; not four independent datasets",
+    "cache_scope": "retained cache contents only; transient allocations are separate",
+    "causal_cpu_regression_certified": false,
+    "constructor_heldout_split": "event positions per site; input values may repeat",
+    "different_runners": true,
+    "incremental_cpu_speedup_certified": false,
+    "same_runner_native_counterfactual_executed": false
+  },
+  "current_live_reexecution_performed_by_post_audit": false,
+  "current_main_certified": false,
+  "date_jst": "2026-12-12",
+  "execution_permission": false,
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "formal_compatibility_bridge_certified": false,
+  "independent_runner_certified": false,
+  "next_observation": {
+    "current_record_does_not_attribute_CPU_to_specific_child": true,
+    "existing_whole_cgroup_oracle_remains_required": true,
+    "missing": [
+      "per-PID own CPU",
+      "archive/history construction phase CPU",
+      "boot phase CPU",
+      "request-serving phase CPU",
+      "descendant CPU with explicit incomplete-exit handling"
+    ],
+    "required_identity": [
+      "boot",
+      "pid",
+      "parent_pid",
+      "process_start_ticks",
+      "source_pin",
+      "old_or_fresh_invocation"
+    ],
+    "source_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+    "source_path": "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+    "source_role": "spawn target serve; wrapper-local memo instances are not inherited",
+    "target": "spawned Native worker and its descendants"
+  },
+  "observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "observed_main_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "outcome": "Both candidates passed the original bounded Native oracle and failed the additional 135000000-usec headroom gate.",
+  "production_activation": false,
+  "record_kind": "derived_saved_evidence_analysis",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "research_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "runs": {
+    "r14": {
+      "artifact_bytes": 2836902,
+      "artifact_id": 16617241833,
+      "artifact_members": 755,
+      "artifact_sha256": "b0cb7dc3070ab9a83f1ed6f1a0a810545769a1b6f579d6bbb9095500fc6cdee0",
+      "boot": "8c67a70a-d972-45b0-9039-685123468c98",
+      "budget": {
+        "parse_bytes": 8388608,
+        "parse_entries": 64,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "shared_bytes": 50331648,
+        "shared_entries": 432
+      },
+      "candidate_sha": "b081c96dd572c4e3193270020a65bf89dc268fb1",
+      "canonical_selection_rederived": true,
+      "crc": "PASS",
+      "cycle_cpu_usec": {
+        "normal": 145434127,
+        "optimized": 145196882
+      },
+      "evidence_sha": "3dc0c1ec43f3f22ed76ab520597038978e529743",
+      "exact_heldout_results": 42060,
+      "exact_training_results": 70000,
+      "failure": "insufficient_cycle_headroom",
+      "final_workflow_conclusion": "failure",
+      "git_blob_matches": 755,
+      "hard_cpu_limit_usec": 180000000,
+      "hard_wall_limit_ns": 240000000000,
+      "headroom_excess_usec": {
+        "normal": 10434127,
+        "optimized": 10196882
+      },
+      "headroom_observed": false,
+      "headroom_target_usec": 135000000,
+      "heldout_ratios": {
+        "normal-observed": 0.9365653884043523,
+        "normal-reversed": 0.9444682334518636,
+        "optimized-observed": 0.9147844335926891,
+        "optimized-reversed": 0.9450684356328517
+      },
+      "normal_optimized_semantics_equal": true,
+      "original_native_oracle_completed": true,
+      "published_receipt_status": "R66_R14_HOLD",
+      "receipt_blob": "9158af9551b526d64d95a9ead6067d55060e9573",
+      "receipt_sha256_matches": 755,
+      "run_id": 48974933953,
+      "run_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48974933953",
+      "runner": "GitHub Actions 1000449216",
+      "selected_config": {
+        "max_entries": 64,
+        "min_input_bytes": 4096
+      },
+      "train_ratios": {
+        "capacity128_min256": {
+          "normal-observed": 0.9242157523975073,
+          "normal-reversed": 0.9597375855020205,
+          "optimized-observed": 0.9647971290464333,
+          "optimized-reversed": 0.9793121301671218
+        },
+        "capacity128_min4096": {
+          "normal-observed": 0.6796804684988541,
+          "normal-reversed": 0.6511670296822912,
+          "optimized-observed": 0.6856156437673941,
+          "optimized-reversed": 0.6592230681737687
+        },
+        "capacity64_min256": {
+          "normal-observed": 0.8878262709728428,
+          "normal-reversed": 0.9043470277752335,
+          "optimized-observed": 0.905195463391157,
+          "optimized-reversed": 0.8891739738161774
+        },
+        "capacity64_min4096": {
+          "normal-observed": 0.6606407852783587,
+          "normal-reversed": 0.6516424587859553,
+          "optimized-observed": 0.6849363661093557,
+          "optimized-reversed": 0.6464065206550973
+        }
+      },
+      "worker_counts": {
+        "fresh-normal": {
+          "parse": {
+            "bypasses": 44647,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30538,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 432,
+            "evictions": 69350,
+            "hits": 609165,
+            "misses": 69782,
+            "peak_accounted_cache_bytes": 6159486
+          },
+          "wrapper_own_cpu_ns": 47015257027
+        },
+        "fresh-optimized": {
+          "parse": {
+            "bypasses": 44647,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30538,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 432,
+            "evictions": 69350,
+            "hits": 609165,
+            "misses": 69782,
+            "peak_accounted_cache_bytes": 6159486
+          },
+          "wrapper_own_cpu_ns": 46788403310
+        },
+        "old-normal": {
+          "parse": {
+            "bypasses": 44644,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30537,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 432,
+            "evictions": 69311,
+            "hits": 597075,
+            "misses": 69743,
+            "peak_accounted_cache_bytes": 6159486
+          },
+          "wrapper_own_cpu_ns": 43795385271
+        },
+        "old-optimized": {
+          "parse": {
+            "bypasses": 44644,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30537,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 432,
+            "evictions": 69311,
+            "hits": 597075,
+            "misses": 69743,
+            "peak_accounted_cache_bytes": 6159486
+          },
+          "wrapper_own_cpu_ns": 43578375551
+        }
+      }
+    },
+    "r15": {
+      "artifact_bytes": 2852068,
+      "artifact_id": 16617838059,
+      "artifact_members": 758,
+      "artifact_sha256": "f421d924da97b903838671a08da533bfe474e1b68ab7c74bb5875acfb06b5a23",
+      "boot": "8793e1d2-4c17-48ee-974e-5c384c081f2b",
+      "budget": {
+        "parse_bytes": 8388608,
+        "parse_entries": 16,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "shared_bytes": 50331648,
+        "shared_entries": 480
+      },
+      "candidate_sha": "dd525c09c8f3dc654d001d97532951aa632e0dac",
+      "canonical_selection_rederived": true,
+      "crc": "PASS",
+      "cycle_cpu_usec": {
+        "normal": 168655737,
+        "optimized": 172416965
+      },
+      "evidence_sha": "e1d9827c3416090f5c0d46ef30809f53fbb02303",
+      "exact_heldout_results": 42060,
+      "exact_training_results": 42000,
+      "failure": "insufficient_cycle_headroom",
+      "final_workflow_conclusion": "failure",
+      "git_blob_matches": 758,
+      "hard_cpu_limit_usec": 180000000,
+      "hard_wall_limit_ns": 240000000000,
+      "headroom_excess_usec": {
+        "normal": 33655737,
+        "optimized": 37416965
+      },
+      "headroom_observed": false,
+      "headroom_target_usec": 135000000,
+      "heldout_ratios": {
+        "normal-observed": 0.9199912356092969,
+        "normal-reversed": 0.9180816478725234,
+        "optimized-observed": 0.8998219753202825,
+        "optimized-reversed": 0.9254488787684765
+      },
+      "normal_optimized_semantics_equal": true,
+      "original_native_oracle_completed": true,
+      "published_receipt_status": "R66_R15_HOLD",
+      "receipt_blob": "72e14bb6616a1e70fd1a904d630184767798e7f3",
+      "receipt_sha256_matches": 758,
+      "run_id": 48976839826,
+      "run_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48976839826",
+      "runner": "GitHub Actions 1000449219",
+      "selected_config": {
+        "max_entries": 16,
+        "min_input_bytes": 4096
+      },
+      "train_ratios": {
+        "capacity16_min4096": {
+          "normal-observed": 0.8370621959114085,
+          "normal-reversed": 0.8069404201794383,
+          "optimized-observed": 0.8302932724247015,
+          "optimized-reversed": 0.7872848368358137
+        },
+        "capacity64_min4096": {
+          "normal-observed": 1.0919543612868823,
+          "normal-reversed": 1.0395877519054166,
+          "optimized-observed": 1.1061348456579447,
+          "optimized-reversed": 1.0578346726675238
+        }
+      },
+      "worker_counts": {
+        "fresh-normal": {
+          "parse": {
+            "bypasses": 44647,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30538,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 480,
+            "evictions": 68115,
+            "hits": 610352,
+            "misses": 68595,
+            "peak_accounted_cache_bytes": 6547553
+          },
+          "wrapper_own_cpu_ns": 48858589548
+        },
+        "fresh-optimized": {
+          "parse": {
+            "bypasses": 44647,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30538,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 480,
+            "evictions": 68115,
+            "hits": 610352,
+            "misses": 68595,
+            "peak_accounted_cache_bytes": 6547553
+          },
+          "wrapper_own_cpu_ns": 50736504619
+        },
+        "old-normal": {
+          "parse": {
+            "bypasses": 44644,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30537,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 480,
+            "evictions": 68076,
+            "hits": 598262,
+            "misses": 68556,
+            "peak_accounted_cache_bytes": 6547553
+          },
+          "wrapper_own_cpu_ns": 49471091917
+        },
+        "old-optimized": {
+          "parse": {
+            "bypasses": 44644,
+            "entries": 16,
+            "evictions": 0,
+            "guard_bypasses": 0,
+            "hits": 30537,
+            "misses": 16,
+            "original_rechecks": 241,
+            "peak_accounted_cache_bytes": 1019036
+          },
+          "restore": {
+            "entries": 6,
+            "evictions": 0,
+            "hits": 654,
+            "misses": 6
+          },
+          "shared": {
+            "entries": 480,
+            "evictions": 68076,
+            "hits": 598262,
+            "misses": 68556,
+            "peak_accounted_cache_bytes": 6547553
+          },
+          "wrapper_own_cpu_ns": 48237289618
+        }
+      }
+    }
+  },
+  "schema": "central-core-native-r66-r14-r15-post-audit-v1"
+}
