@@ -1,0 +1,1 @@
+{"authority":false,"current_native_execution_eligibility":"HOLD","elapsed_ns":84953406321,"execution_permission":false,"minimum_operation_elapsed_ns":100000000,"minimum_reserved_cpu_usec":15100000,"not_a_future_capacity_guarantee":true,"observed_cpu":{"system_usec":5704173,"usage_usec":85684457,"user_usec":79980283},"production_activation":false,"remaining_cpu_usec":94315543}
