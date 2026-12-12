@@ -1,0 +1,58 @@
+{
+  "schema": "kuuos.qi.v678.kernel_reobservation_plan.r1",
+  "source_head": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "source_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "pre_recall": {
+    "head": "e9f495fc30ebca95c171c7d80a0640e31392a0b3",
+    "run": 49004864921,
+    "artifact": 16629434559,
+    "size": 5201097,
+    "sha256": "52165fb5714ce3a6bb2bdc2e172fa2121bab482d02a1c04f0284bf76e3eb2898",
+    "receipt_digest": "9b731877f4a291f707064b47b6d3d2d6507f9ef9a8ab4f3a26625f169e2c7646",
+    "catalog_digest": "3b509f5b9899abca8fd916bac900a5925b35d2439534e2c4379fbb48d579c5bf",
+    "file_count": 2894,
+    "named_previews": 35240,
+    "crc_count": 29
+  },
+  "prior_research_review": {
+    "status": "HOLD_REOBSERVE_KERNEL",
+    "positive_weight_noninvertibility": "direct derivation from v6.77 additivity and identity; not a novelty target",
+    "residual_question": "Can zero-weight arbitrary quotient arrows be classified as identity transports on equal objects using the actual native grammar and existing context-closed quotient, without any new relations? If yes, obtain the exact invertibility criterion and distinguish raw reverse evidence from categorical inverses.",
+    "unresolved": "Full mathematical review and additive current-scope kernel research admission have not been completed. Existing v0.5 fixed historical packets remain unchanged."
+  },
+  "selection": {
+    "historical_packet_rows": 13,
+    "additional_theorems": [
+      {
+        "module": "KUOS.Architecture.QiC60StrictKuuHigherBifunctorObstructionV6_76",
+        "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+        "namespace": "KUOS.Architecture.QiC60SharedEdgeV676.",
+        "names": [
+          "selectedV676Induction",
+          "selectedV676RetainsLoop",
+          "selectedV676InterchangeStillDistinct"
+        ]
+      },
+      {
+        "module": "KUOS.Architecture.QiC60StrictKuuContextualObstructionTransportV6_77",
+        "blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+        "namespace": "KUOS.Architecture.QiC60SharedEdgeV677.",
+        "names": [
+          "selectedV677WeightId",
+          "selectedV677WeightComp",
+          "selectedV677WeightStep",
+          "selectedV677Transport",
+          "selectedV677PreWeight",
+          "selectedV677PostWeight",
+          "selectedV677LeftWeight",
+          "selectedV677RightWeight",
+          "selectedV677BifunctorWeight",
+          "selectedV677ContextSeparated",
+          "selectedV677BifunctorSeparated"
+        ]
+      }
+    ]
+  },
+  "candidate_generated": false,
+  "authority": false
+}
