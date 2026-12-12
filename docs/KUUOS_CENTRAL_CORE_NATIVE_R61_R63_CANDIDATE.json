@@ -1,0 +1,137 @@
+{
+  "actual_candidate_live_reexecution_required": true,
+  "authority": false,
+  "base": "1ed442fbe647f3b99f1e81e2ded643d5a92f710e",
+  "base_tree": "620c7e78b0e7650a23121411b39b963593bc7934",
+  "certified_execution_main": "c53b65f98183731810f8a66b15c7adc141a6c3d4",
+  "certified_execution_tree": "525983bfc14179b8e6f2342ed3b7bb90889cc90b",
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "full_live_dependency_closure_certified": false,
+  "historical_evidence_not_committed": true,
+  "historical_variants_not_new_entrypoints": true,
+  "independent_certificates": {
+    "R61": {
+      "evidence_commit": "00c94bc22fa94035eacc7056c5056836722f5492",
+      "members": 11,
+      "receipt_blob": "459535d50ec8bbc5391271f9b27883e16db51f91",
+      "receipt_sha256": "5f5f6132438c1de07685db3ac9cea299690f30a4d9104ff23854ac38b23a8588",
+      "run_id": "48881817111",
+      "status": "R61_R1_CRASH_BOUND_EXECUTION_RECOVERY_INDEPENDENT_PASS",
+      "tested_head": "563e93999efa531e3e375636d7dee93559ee03b9",
+      "zip_sha256": "c83f5d3fc738cddf3d0a57e233e17b035531c8a6c3f5b88d309d43f40a9c2aed"
+    },
+    "R62": {
+      "evidence_commit": "4036cb7b077e1a8903df12630f8a640ae4bc2044",
+      "members": 291,
+      "receipt_blob": "48164c82f8ea7c36bd8c36bc3ba9e88159bc5b3d",
+      "receipt_sha256": "c5e06333e4d515a4d833f0d26cc8baa2339686920751913aa04f6c9ccd33af74",
+      "run_id": "48888192308",
+      "status": "R62_R2_LIVE_NATIVE_SERVICE_CRASH_REENTRY_INDEPENDENT_PASS",
+      "tested_head": "a69d5c42a59aec1c63787396605481f1bf78d378",
+      "zip_sha256": "4de19935dbc22d5ea2fac857b468bb38ec79bd520f7b89fc156aabb7ed461f97"
+    },
+    "R63": {
+      "evidence_commit": "a33c90ef43e718036f6734eaab7c1c336b3d37fc",
+      "members": 638,
+      "receipt_blob": "3565b389380c89290a621c6482b2c951f08e54df",
+      "receipt_sha256": "8a011e9bede253b9a31d9b3a60e59ff674231ab968dd58f289ff8b4f1a4b891c",
+      "run_id": "48897846196",
+      "status": "R63_R2_FRESH_NATIVE_INVOCATION_AFTER_CRASH_INDEPENDENT_PASS",
+      "tested_head": "8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea",
+      "zip_sha256": "d73cc824035ab9408cda3e9c8985cda447147123fdafa9f0c7900031ff931f5b"
+    }
+  },
+  "preview_tree": "42426748b43fbf4b915b0f731db613e2fa417dad",
+  "production_activation": false,
+  "retained_prior_source_members": {
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json": 72,
+    "docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json": 95
+  },
+  "schema": "kuuos-central-core-native-r61-r63-scoped-source-review-candidate-v1",
+  "scope": "SCOPED_NATIVE_RESEARCH_SOURCE_REVIEW_ONLY",
+  "source_evidence_head": "a33c90ef43e718036f6734eaab7c1c336b3d37fc",
+  "source_members": {
+    "research/minimal_core/integration/r61_crash_bound_execution_recovery.py": {
+      "activation": false,
+      "git_blob": "312cef070a2c7c08b77af73bd1d6ecc6bb71b775",
+      "mode": "100644",
+      "role": "certified_recovery_core",
+      "sha256": "65b2dc83dd504ad2929813d4db12c5717dc490dde560dd1a6b1a4577727095e1",
+      "stage": 61,
+      "top_level_statements": 28
+    },
+    "research/minimal_core/integration/r61_crash_bound_execution_recovery_independent.py": {
+      "activation": false,
+      "git_blob": "3115a1e49fe2c674581ac87de5a89671e781e976",
+      "mode": "100644",
+      "role": "certified_independent_verifier",
+      "sha256": "14f4b0458888d6440214118bfe645eacd7239c4006ac4f013cceacaa659f778f",
+      "stage": 61,
+      "top_level_statements": 43
+    },
+    "research/minimal_core/integration/r61_crash_bound_execution_recovery_sandbox.py": {
+      "activation": false,
+      "git_blob": "48cfab7b49681afe650a02bdd413a4f191497c59",
+      "mode": "100644",
+      "role": "certified_sandbox_verifier",
+      "sha256": "933c74fcfe089b7670668aa8798dbc3d9ed9474de29d77e336c500ee376d9e62",
+      "stage": 61,
+      "top_level_statements": 43
+    },
+    "research/minimal_core/integration/r62_live_native_service_crash_reentry.py": {
+      "activation": false,
+      "git_blob": "e95755dae61310b06cac21a38a28ac1e6fbede73",
+      "mode": "100644",
+      "role": "retained_failed_historical_variant",
+      "sha256": "a70354079ec9c489973aa55f39d087e2fb304761d21054798c4f6b03214d7a72",
+      "stage": 62,
+      "top_level_statements": 51
+    },
+    "research/minimal_core/integration/r62_live_native_service_crash_reentry_independent.py": {
+      "activation": false,
+      "git_blob": "cfa1555b5237be26481845662cf686f54a658a47",
+      "mode": "100644",
+      "role": "certified_independent_verifier",
+      "sha256": "484b9e6649434f1f1e1e54e41afa5e8b3505761829dd72c1f9f63d1572cc616e",
+      "stage": 62,
+      "top_level_statements": 67
+    },
+    "research/minimal_core/integration/r62_live_native_service_crash_reentry_r2.py": {
+      "activation": false,
+      "git_blob": "b4b0bacfc27fe0ee54ff2d6ace7b66ad0d1ca024",
+      "mode": "100644",
+      "role": "certified_sandbox_verifier",
+      "sha256": "9799b0a5086cf3497db708e049664ffe31d8618e2e1e8579663da0e5ed9da6d1",
+      "stage": 62,
+      "top_level_statements": 58
+    },
+    "research/minimal_core/integration/r63_fresh_native_invocation_after_crash.py": {
+      "activation": false,
+      "git_blob": "75b7fddd1f960db6b9f8fcf1306b43adfee861cd",
+      "mode": "100644",
+      "role": "retained_failed_historical_variant",
+      "sha256": "22d958919d1c327381f406313bbfba884ecb8af7ba1fccd3da4d78c9aa406703",
+      "stage": 63,
+      "top_level_statements": 48
+    },
+    "research/minimal_core/integration/r63_fresh_native_invocation_after_crash_independent.py": {
+      "activation": false,
+      "git_blob": "7539a8c899500b94be9cd65781b3c3a3958c6f73",
+      "mode": "100644",
+      "role": "certified_independent_verifier",
+      "sha256": "3c49e0f23bf16dcf96e29c8d8631870d1351d2a228cff337980e2bd20ae33840",
+      "stage": 63,
+      "top_level_statements": 47
+    },
+    "research/minimal_core/integration/r63_fresh_native_invocation_after_crash_r2.py": {
+      "activation": false,
+      "git_blob": "306cc0cd28934610cff9faed01e11d23fb5c0a49",
+      "mode": "100644",
+      "role": "certified_sandbox_verifier",
+      "sha256": "99d10de06a02a3b605b5b672c1a3ed8a3c51bfd2c66cdde00719bf524f6a2aed",
+      "stage": 63,
+      "top_level_statements": 61
+    }
+  }
+}
