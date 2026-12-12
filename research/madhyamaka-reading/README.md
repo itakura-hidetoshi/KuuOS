@@ -233,3 +233,4 @@
 - 09.05：[相互に顕れることと相互に生むこと](readings/09-05.md)・[Lean単体検査](verification/09-05-lean-web-01.md)。
 - 09.06：[働きの違いと先在の範囲](readings/09-06.md)・[Lean単体検査](verification/09-06-lean-web-01.md)。
 - 09.07：[部分と全体、知る者と先行者](readings/09-07.md)・[Lean単体検査](verification/09-07-lean-web-01.md)。
+- 09.08：[同じ人、異なる作用、別の前提](readings/09-08.md)・[Lean単体検査](verification/09-08-lean-web-01.md)。
