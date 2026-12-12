@@ -1,0 +1,2525 @@
+{
+  "CPU_accounting_limits": [
+    "R9, R10 and R17 parent intervals belong to the same Wrapper PID and are nested; do not add them.",
+    "The old Wrapper process CPU is included in its dedicated cgroup CPU; do not add them.",
+    "All four outer cycles are CPU-censored near 180 seconds. Differences between their stopping CPU values are not completed workload savings.",
+    "Fresh Wrapper final reports are absent. Child records remain prefixes unless an actual terminal record is present.",
+    "One old-protocol measurement per mode is a bounded observation, not a robust whole-cycle causal speedup result."
+  ],
+  "authority": false,
+  "completed_old_protocol_cpu_records": {
+    "candidate-normal": {
+      "old_wrapper_cgroup_cpu_usec": 107547540,
+      "old_wrapper_cgroup_drained": true,
+      "old_wrapper_cgroup_exit_code": 1,
+      "old_wrapper_cgroup_refusal": "WORKER_NONZERO",
+      "parent_cpu_is_nested_in_cgroup": true,
+      "r62_elapsed_ns": 108657550142,
+      "r62_total_cpu_usec": 110886316,
+      "scope": "R62 saved old protocol; not the complete Native cycle"
+    },
+    "candidate-optimized": {
+      "old_wrapper_cgroup_cpu_usec": 108394179,
+      "old_wrapper_cgroup_drained": true,
+      "old_wrapper_cgroup_exit_code": 1,
+      "old_wrapper_cgroup_refusal": "WORKER_NONZERO",
+      "parent_cpu_is_nested_in_cgroup": true,
+      "r62_elapsed_ns": 109363552733,
+      "r62_total_cpu_usec": 112184735,
+      "scope": "R62 saved old protocol; not the complete Native cycle"
+    },
+    "control-normal": {
+      "old_wrapper_cgroup_cpu_usec": 111248324,
+      "old_wrapper_cgroup_drained": true,
+      "old_wrapper_cgroup_exit_code": 1,
+      "old_wrapper_cgroup_refusal": "WORKER_NONZERO",
+      "parent_cpu_is_nested_in_cgroup": true,
+      "r62_elapsed_ns": 112527190059,
+      "r62_total_cpu_usec": 114658425,
+      "scope": "R62 saved old protocol; not the complete Native cycle"
+    },
+    "control-optimized": {
+      "old_wrapper_cgroup_cpu_usec": 113320747,
+      "old_wrapper_cgroup_drained": true,
+      "old_wrapper_cgroup_exit_code": 1,
+      "old_wrapper_cgroup_refusal": "WORKER_NONZERO",
+      "parent_cpu_is_nested_in_cgroup": true,
+      "r62_elapsed_ns": 113999881536,
+      "r62_total_cpu_usec": 117058253,
+      "scope": "R62 saved old protocol; not the complete Native cycle"
+    }
+  },
+  "control_candidate_deltas": {
+    "normal": {
+      "added_miss_cpu_ns": null,
+      "added_miss_cpu_status": "NO_DATA",
+      "calls_by_site_equal": true,
+      "calls_total": 671626,
+      "candidate_minus_control": {
+        "cross_site_hits": -2,
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794,
+        "periodic_and_overlap_rechecks": -3
+      },
+      "parent_cpu_delta_ns": -21431582,
+      "same_complete_cycle_workload_certified": false
+    },
+    "optimized": {
+      "added_miss_cpu_ns": null,
+      "added_miss_cpu_status": "NO_DATA",
+      "calls_by_site_equal": true,
+      "calls_total": 671626,
+      "candidate_minus_control": {
+        "cross_site_hits": -2,
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794,
+        "periodic_and_overlap_rechecks": -3
+      },
+      "parent_cpu_delta_ns": -1024735050,
+      "same_complete_cycle_workload_certified": false
+    }
+  },
+  "current_main_certified": false,
+  "cycle_records": {
+    "candidate-normal": {
+      "elapsed_ns": 174510196917,
+      "exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "total_cpu_usec": 180023455
+    },
+    "candidate-optimized": {
+      "elapsed_ns": 173216188254,
+      "exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "total_cpu_usec": 180026941
+    },
+    "control-normal": {
+      "elapsed_ns": 174714508299,
+      "exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "total_cpu_usec": 180038381
+    },
+    "control-optimized": {
+      "elapsed_ns": 173153623059,
+      "exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "total_cpu_usec": 180028358
+    }
+  },
+  "entry_bound_derivation": {
+    "candidate": {
+      "cap_bytes": 46137344,
+      "entry_cap": 448,
+      "peak_bytes": 6303759,
+      "twice_peak_bytes": 12607518
+    },
+    "control": {
+      "cap_bytes": 50331648,
+      "entry_cap": 480,
+      "peak_bytes": 6547553,
+      "twice_peak_bytes": 13095106
+    },
+    "inference": "Both 2*observed_peak values are below their byte caps, so byte capacity cannot have caused these saved old-Wrapper insertions to evict. Entry capacity is the binding eviction condition in these observations.",
+    "observed_delta": "Candidate has 824 additional misses and 856 additional evictions in each mode at identical total/site call counts.",
+    "qualification": "The lost 32 shared slots are a real configured displacement. These records show the associated count delta; they do not provide per-miss CPU, every full input sequence, or completed full-cycle semantic/performance certification.",
+    "source": "R8 Shared.encode evicts while len(cache)>=ENTRIES OR accounted_bytes+new_cost>CAP. An inserted item cost cannot exceed an observed peak, while an oversize item bypasses insertion and eviction."
+  },
+  "evidence_file_bindings": [
+    {
+      "bytes": 228555,
+      "git_blob": "3ec9c478afb63f82aaa8291d5671f3b4468bfb85",
+      "path": "r17-r5-result/r17-control-evidence/r65-cycle-normal.json",
+      "sha256": "bcf4074f5a0cb81d5f670f07f34e06530212b3396ff6699f256509db9a5847b5"
+    },
+    {
+      "bytes": 226732,
+      "git_blob": "a762f1bf7bd477587a5120cb67b0901df402860e",
+      "path": "r17-r5-result/r17-control-evidence/r65-cycle-optimized.json",
+      "sha256": "739c8b6d7c7305edff7b186e51259111bb2cef4092c3ef23ce51a766d7bbc8b1"
+    },
+    {
+      "bytes": 5495,
+      "git_blob": "a570166b4d8f3580ce7574f7bdc9a5779e7e8812",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r62-normal.json",
+      "sha256": "627d4de752365ddd28ffe8cc04d6dbe4cf69b759fa3c7668ee34f32c8abaa761"
+    },
+    {
+      "bytes": 5507,
+      "git_blob": "f197f2480ab01c2cf836e917ec550058bee5c7e3",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r62-optimized.json",
+      "sha256": "e462be99192919cd8d650340fb8c630cb6b0160054ec587859a7cd3cd8c49cce"
+    },
+    {
+      "bytes": 1188,
+      "git_blob": "4b563b705019e44fff736bbf043d90aaf8351d0a",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r10-restore-normal.json",
+      "sha256": "57e974e3caf1ae7fc60aa04b6e6962685c8ef20b21608e4165581925ac5eafb8"
+    },
+    {
+      "bytes": 1191,
+      "git_blob": "3aaae2b03bb83e3a721b8a68cdbfdee0867ea761",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r10-restore-optimized.json",
+      "sha256": "94c0a8a04144a78aeaf1acc676847dc3cfb6f56c3a8b1747d2ebdb3688115e94"
+    },
+    {
+      "bytes": 3941,
+      "git_blob": "416a7abbdc4cb30f94af1e52c2f881f64672d279",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r17-parent-normal.json",
+      "sha256": "eb8cc3ce23ae70c9f0fa54868936de6780909caa5faf7e4360aabb187714d515"
+    },
+    {
+      "bytes": 3944,
+      "git_blob": "a1bfa39b36a219b2d3402a0f4812b0a6f712bbed",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r17-parent-optimized.json",
+      "sha256": "0987510ec5d11e55cf64d1217178282b00961c6b62801689666dec470785908d"
+    },
+    {
+      "bytes": 3252,
+      "git_blob": "e22ca1c5b304c518f6e0a7c6dada9c35cfe8ce18",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r9-shared-normal.json",
+      "sha256": "63763b96a44c2ab398192352f1a9876a36c0ffa9bb9655bc32cd2d50e21dcdbc"
+    },
+    {
+      "bytes": 3255,
+      "git_blob": "bb88705374a569030f41a577f5060778f004ab56",
+      "path": "r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r9-shared-optimized.json",
+      "sha256": "1daf71d2c79e784b8093817011137badee7c7377d330aaa3ecfd69d582687850"
+    },
+    {
+      "bytes": 228220,
+      "git_blob": "2608a32eb170c45a482ee5317d0f705b439158a6",
+      "path": "r17-r5-result/r65-cycle-normal.json",
+      "sha256": "c3fcf850590071d25fc0040786363897edd26440c34fc4822219d130a38eee76"
+    },
+    {
+      "bytes": 226113,
+      "git_blob": "7276d384796d24ca4654b380429fa6db5c145d74",
+      "path": "r17-r5-result/r65-cycle-optimized.json",
+      "sha256": "fb847528d47f156751ff1e4f57b2da2e8a7296f9afbf6bee0eb4f6236bb20cc3"
+    },
+    {
+      "bytes": 6985,
+      "git_blob": "b312a0b6795763d3d625cd91d311eecc4dad8be6",
+      "path": "r17-r5-result/r66-r15-frozen.json",
+      "sha256": "d41503389ae2b412ceda3f804be99ec22cb3230ac13d700388e460d3264cb3fd"
+    },
+    {
+      "bytes": 44347,
+      "git_blob": "2ac5d5c38131a591d0d7b6b508ec842e60dc74b5",
+      "path": "r17-r5-result/r66-r15-heldout-normal.json",
+      "sha256": "9fed12bb89f6a758be5dcd1b600d01e999bf52b9622f2c4561fe9ddcc53ae70d"
+    },
+    {
+      "bytes": 44349,
+      "git_blob": "f3ece50e7a94eb09473ddcdd47e96a4dddf81374",
+      "path": "r17-r5-result/r66-r15-heldout-optimized.json",
+      "sha256": "56b8d7c2e34dfecea3c498c324cba23822d4e4bfb7da3bf4f5bed397ae9a4a74"
+    },
+    {
+      "bytes": 4664,
+      "git_blob": "22084168cd554a88efe888e0111517d25e6278ec",
+      "path": "r17-r5-result/r66-r15-live-plan.json",
+      "sha256": "f6e0728d8c83de0b5add41e63b92e7b4d4212462707b55826173bd8c48a6bec9"
+    },
+    {
+      "bytes": 48143,
+      "git_blob": "ad47824788061de538cdfbaba7ae592435f7324a",
+      "path": "r17-r5-result/r66-r15-train-normal.json",
+      "sha256": "9a4ac40bb93ea9c5269f84ad795e63c3cfe500f9a936dd8405fa7869ff171be8"
+    },
+    {
+      "bytes": 48145,
+      "git_blob": "d8a07e8d9e6c923462eddfd70bc33b7673857313",
+      "path": "r17-r5-result/r66-r15-train-optimized.json",
+      "sha256": "781b1edcb3c34d5d6e3cedc8aed61027dde7099da187729c4da0e54a4d242945"
+    },
+    {
+      "bytes": 22777,
+      "git_blob": "95f074ff6c71d1e0b44545191fd928d5f56d02c4",
+      "path": "r17-r5-result/r66-r17-child-frozen.json",
+      "sha256": "af03febbc7984d69fef0e2b62dbc0d55b66b3542f78a5bb0a2fca5ebd03ec083"
+    },
+    {
+      "bytes": 9004,
+      "git_blob": "1334069ac4a84a6d66f7e692ffc698aa3b563e1d",
+      "path": "r17-r5-result/r66-r17-child-live-plan.json",
+      "sha256": "6b470a3af38eec44d9040e0ae9dd63cdd91d2c30e2994d39f6500c6815df063e"
+    },
+    {
+      "bytes": 186544,
+      "git_blob": "7e47ddb0627789fc4147b31f39b3d4a93711c114",
+      "path": "r17-r5-result/r66-r17-heldout-normal.json",
+      "sha256": "b77a2f24dfb9502e309381509927b0647d25346c90ab461d881d39bf1557e533"
+    },
+    {
+      "bytes": 186551,
+      "git_blob": "3e21c4120df784c0c6c6b81baece05d5d7bcbc5c",
+      "path": "r17-r5-result/r66-r17-heldout-optimized.json",
+      "sha256": "a476263fb7ba1c34d4be4ee605ac82779e1f1c952d625bd4cbbae4475d81aae6"
+    },
+    {
+      "bytes": 3281,
+      "git_blob": "7bc081b12c4137e388b73a346e8b47ddf4ab0220",
+      "path": "r17-r5-result/r66-r17-r4-profile-binding.json",
+      "sha256": "73079b4e44ab3c48cb96ed532aa19834267a0b40104bf1a2bebddc49cba3388e"
+    },
+    {
+      "bytes": 5740,
+      "git_blob": "4ec274cac58c003e9312a9d8a7b7f8031c72b0d9",
+      "path": "r17-r5-result/r66-r17-r4-trial-outcome-audit.json",
+      "sha256": "94d3d4989b372a951a162e7fa62599334d005799f1e81d95cfe33e681f52ab39"
+    },
+    {
+      "bytes": 10778,
+      "git_blob": "43ac931d3a9601107fe19be4dbc0e82fadfe1326",
+      "path": "r17-r5-result/r66-r17-r4-trial-outcomes.json",
+      "sha256": "d9ce0e31bb6e39507e63453f80009fb2bb54e825d9bcf14b5d69f1ca7e1d019e"
+    },
+    {
+      "bytes": 1178,
+      "git_blob": "f97ab9581a1b2f0496b2c6193e4ecc3ce4bccdd6",
+      "path": "r17-r5-result/r66-r17-r5-parse-choice-admission.json",
+      "sha256": "5ce59864388c2114de1e46c1e2e9c81ecbe7ad62d72421ef780a344aa4ab6f34"
+    },
+    {
+      "bytes": 6461,
+      "git_blob": "42f42b0fbd8bf73425e3c45d6c6328774c160ad7",
+      "path": "r17-r5-result/r66-r17-result.json",
+      "sha256": "e5b371e59cac637adaaeaaa737d01b3068851dbe481ef1bcafeabdaf36aa4432"
+    },
+    {
+      "bytes": 1054750,
+      "git_blob": "23fec9c4b8cb39f6c61ba6e987773ace9613f99e",
+      "path": "r17-r5-result/r66-r17-train-normal.json",
+      "sha256": "053053d5f2d2bcb176478e445249e432caaad355c23e712165c2e295c94840a7"
+    },
+    {
+      "bytes": 1054743,
+      "git_blob": "792df06107a5996bd0ce3ee0d31d603560e9aab8",
+      "path": "r17-r5-result/r66-r17-train-optimized.json",
+      "sha256": "8d3371ae25aac3e1dd7069da7cfba01e680a6f5e7a781c7667fbb72f673423b2"
+    },
+    {
+      "bytes": 5493,
+      "git_blob": "d4fc1e93fc477cd9c76de53119024b0b0acf6878",
+      "path": "r17-r5-result/reexecution/replay/crash/r62-normal.json",
+      "sha256": "a342f0b05147957e69eadfb148615fade5555eb47a7b45d799019c2cb4eef1be"
+    },
+    {
+      "bytes": 5492,
+      "git_blob": "e1c1833918620cc730986eaee54fa554940989ec",
+      "path": "r17-r5-result/reexecution/replay/crash/r62-optimized.json",
+      "sha256": "d2d6e5d10d49345ab38362d81ee6cf8f277f3a21e95547b8a8acacfaaad6fc0a"
+    },
+    {
+      "bytes": 1188,
+      "git_blob": "fe9d5c5d6c0901bbe6ab5c0e4bfdb41e95afa812",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r10-restore-normal.json",
+      "sha256": "befb5ca10784b2750ec4d86d1749cab1257a25e15ee7c2ba76c4895bb5d14245"
+    },
+    {
+      "bytes": 1191,
+      "git_blob": "fb5312200c2f132e3ed105edab5ce7591ce1479c",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r10-restore-optimized.json",
+      "sha256": "bce77037e1e3d19b3f6204f5fc1dbd724b4a1a56b067648ecdfee731ecbe543e"
+    },
+    {
+      "bytes": 3950,
+      "git_blob": "5f1e5958033abfd396d75cbf8d4f563a57766380",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r17-parent-normal.json",
+      "sha256": "39ff689bda3abfc128dee83322d65fb8dab2a042a995038e6eae7902691113bf"
+    },
+    {
+      "bytes": 3953,
+      "git_blob": "357357b6f051b7dfa876486ba0153b039896360e",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r17-parent-optimized.json",
+      "sha256": "4cfd68c5554212654dc0ad3dfe500f63daa585813e61f6e1bb62ee666886668b"
+    },
+    {
+      "bytes": 3252,
+      "git_blob": "a086ad2148fc242698d09ef696d0efb459c40578",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r9-shared-normal.json",
+      "sha256": "700b2ab1220975a26dcba152206f8bb2ab9266cd1a26c454ac3dacd487cd372f"
+    },
+    {
+      "bytes": 3255,
+      "git_blob": "edc23192fd6792e56c7a90f8615f47a56dbb652e",
+      "path": "r17-r5-result/reexecution/replay/crash/r66-r9-shared-optimized.json",
+      "sha256": "4088e765583e21a994ee59789dbcd1077480a717730ab41f2452003a2f9f5156"
+    }
+  ],
+  "execution_permission": false,
+  "independent_runner_certified": false,
+  "joint_allocation_table": {
+    "NO_CHANGE": {
+      "child_bytes": 0,
+      "child_entries": 0,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 50331648,
+      "shared_entries": 480
+    },
+    "child_4mib_16entries": {
+      "child_bytes": 4194304,
+      "child_entries": 16,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 464
+    },
+    "child_4mib_32entries": {
+      "child_bytes": 4194304,
+      "child_entries": 32,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 448
+    },
+    "child_4mib_8entries": {
+      "child_bytes": 4194304,
+      "child_entries": 8,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 472
+    },
+    "child_8mib_16entries": {
+      "child_bytes": 8388608,
+      "child_entries": 16,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 464
+    },
+    "child_8mib_32entries": {
+      "child_bytes": 8388608,
+      "child_entries": 32,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 448
+    },
+    "child_8mib_8entries": {
+      "child_bytes": 8388608,
+      "child_entries": 8,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 472
+    }
+  },
+  "new_native_execution_started": false,
+  "next_scope_proposal": {
+    "cost_observations": [
+      {
+        "boundary": "Shared.encode / r6.fast_key",
+        "decision": "Whether entry pressure has meaningful CPU cost, and whether repeated key construction dominates despite a high hit count.",
+        "measure": "Actual key-construction calls and process CPU, split first key construction, post-miss mutation recheck, original encoder miss CPU, periodic/overlap recheck CPU, eviction work and by-site totals. Preserve every original check."
+      },
+      {
+        "boundary": "Copy/restore paths",
+        "decision": "Whether reused results merely move substantial work into decoding/copying rather than reducing it.",
+        "measure": "Measure fresh-object reconstruction and copy costs separately from immutable cache lookups; retain current alias/mutation and exact-output semantics."
+      },
+      {
+        "boundary": "Genuine Native worker replay / History.restore / codec.unpack",
+        "decision": "Whether the substantial remaining child CPU is in codec verification, template deepcopy/decode, replay, or another path. Distill=0 does not imply restore=0.",
+        "measure": "Observe the actual dependency_residency.History -> lazy_history.History.restore -> self.codec.unpack path and any directly imported aliases. Distinguish top-level memory_image module from research.minimal_core.r23.memory_image. Do not replace current reads, root/object hashes, SQLite, locks, Gate or qualification."
+      },
+      {
+        "boundary": "Original Wrapper parse while R15 is off",
+        "decision": "Whether R15 constructor-local selection misses a materially different Native cost distribution. Do not force the rejected R15 configuration; any broader experiment needs its own predeclared scope and unused observations.",
+        "measure": "Current invocation counts/CPU at pinned parse sites, if observation can stay bounded and its own cost is accounted for."
+      }
+    ],
+    "first_step": "Measure costs before selecting another allocation or retrying the failed whole cycle.",
+    "measurement_rules": [
+      "Use process-local bounded counters/timers; do not count nested inclusive times as additive.",
+      "Meter observer overhead with the outer process/cgroup envelope; sparse durable checkpoints remain bounded.",
+      "Retain zero/NO_DATA and incomplete prefixes; never extrapolate censored whole-cycle completion.",
+      "No synthetic replacement fixtures; only exact fixed-root originals and current original code paths."
+    ],
+    "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_AUTHORIZED_BY_THIS_REPORT",
+    "subsequent_finite_joint_experiment": {
+      "budget": "Keep 64 MiB / 512 entries across simultaneous Wrapper and child. Parse and restore reservations must be explicit; any release/reallocation is a new measured candidate, not an implicit consequence of NO_CHANGE.",
+      "candidate_family": "Retain NO_CHANGE and a finite declared set covering child entries 8/16/32 and 4/8 MiB if still justified after cost observation; do not preselect 8 or 16.",
+      "contexts": "Normal/-O, order sensitivity, observed old/fresh context and source/input identity must be explicit. Failed or incomplete contexts remain failed; they are not zero-cost observations.",
+      "freeze_and_reobserve": "Freeze all configurations, objective and candidate choice before a new unused heldout phase. Preserve the completed R5 heldout as historical evidence. Do not call reused input tuples globally unseen; distinguish input-disjoint microchecks from future unused Native events/cycles.",
+      "objective": "Feed canonical self-organization evaluator measured joint Wrapper+child work on equivalent bounded workloads, or an explicitly qualified aggregate of disjoint measured CPU intervals. Include actual displacement costs; do not replace them with hit-count heuristics.",
+      "promotion": "Only a completed successful Sandbox with byte-audited evidence can proceed to distinct-runner certification; then current-main/same-root requirements remain separate.",
+      "retention": "Require the declared 5 percent common-context margin, exact semantics, original fault injections and full original Native validation. Keep 135 CPU-second target, 180 CPU-second and 240-second caps unchanged. Failure returns NO_CHANGE with evidence."
+    }
+  },
+  "outcome": {
+    "NO_CHANGE_preserved": true,
+    "automatic_retry_authorized_or_started_here": false,
+    "candidate_certified": false,
+    "four_trials_CPU_BUDGET": true,
+    "full_adoption_gate_satisfied": false,
+    "full_original_native_oracle_completed": false,
+    "future_choice_not_selected_here": true,
+    "rollback_required": true,
+    "status": "R66_R17_R5_CANDIDATE_NATIVE_FAILURE",
+    "whole_cycle_performance_comparison": null
+  },
+  "parse_NO_CHANGE": {
+    "cannot_attribute_R3_to_R5_parent_CPU_difference_to_parse_alone": "Different runners and configurations; R5 original parse function CPU remains unobserved.",
+    "comparisons": {
+      "normal-observed": {
+        "candidate_cpu_ns": 18007641,
+        "original_cpu_ns": 19384979,
+        "retained_with_margin": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 18340124,
+        "original_cpu_ns": 19403277,
+        "retained_with_margin": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 18236914,
+        "original_cpu_ns": 19526007,
+        "retained_with_margin": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 18600043,
+        "original_cpu_ns": 19454338,
+        "retained_with_margin": false
+      }
+    },
+    "margin_percent": 5,
+    "optimized_reversed_reduction_percent": 4.391282807978358,
+    "original_plan_not_modified": true,
+    "parse_enabled": false,
+    "provisional": "capacity16_min4096",
+    "reservation_retained_bytes": 8388608,
+    "reservation_retained_entries": 16,
+    "rollback_performed": true,
+    "selected": null,
+    "status": "ROLLED_BACK"
+  },
+  "production_activation": false,
+  "provenance": {
+    "all_artifact_member_byte_audit_performed_by": "separate r23_inputs agent; this assessment hashes the source/evidence files it actually uses",
+    "artifact_id": "16625973096",
+    "boot": "d64f7edf-b415-4e34-9c84-8513634e8229",
+    "evidence_commit": "60b233753bb7b6615de4f10df762193279b52af2",
+    "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r5-native-child-restoration-48995441556-1/",
+    "evidence_subtree": "5a00fb347288f365a796adfda1b4eb45e6fa66dd",
+    "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+    "receipt": {
+      "bytes": 251915,
+      "git_blob": "2ddd57a59edfc38038ec56ddc9732d9d2ebedddb",
+      "path": "r17_r5_receipt.json",
+      "sha256": "c72d26e6233528c6bcbb5c8356908f1f44bb8943e9bb63a7cbc33788a085ae30"
+    },
+    "run_id": "48995441556",
+    "runner": "GitHub Actions 1000449238",
+    "tested_head": "2d5356fa3f686c67b374b08c60cc7aaddc0a63f0"
+  },
+  "saved_old_Wrapper_observations": {
+    "candidate-normal": {
+      "fresh_wrapper_final_report_present": false,
+      "parent": {
+        "audit_error": null,
+        "boot": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "child_config": {
+          "audit_every": 16,
+          "cap_bytes": 4194304,
+          "max_entries": 32
+        },
+        "parse_bytes": 8388608,
+        "parse_cache_enabled": false,
+        "parse_entries": 16,
+        "pid": 26700,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "selected_parse_config": null,
+        "shared_bytes": 46137344,
+        "shared_entries": 448,
+        "worker_cpu_ns": 69043777356,
+        "worker_exception": true
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "restoration_stats": {
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887
+      },
+      "scope": "completed old Wrapper saved final report; full cycle subsequently CPU-censored",
+      "shared_calls_by_site": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      }
+    },
+    "candidate-optimized": {
+      "fresh_wrapper_final_report_present": false,
+      "parent": {
+        "audit_error": null,
+        "boot": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "child_config": {
+          "audit_every": 16,
+          "cap_bytes": 4194304,
+          "max_entries": 32
+        },
+        "parse_bytes": 8388608,
+        "parse_cache_enabled": false,
+        "parse_entries": 16,
+        "pid": 27276,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "selected_parse_config": null,
+        "shared_bytes": 46137344,
+        "shared_entries": 448,
+        "worker_cpu_ns": 68093025054,
+        "worker_exception": true
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "restoration_stats": {
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887
+      },
+      "scope": "completed old Wrapper saved final report; full cycle subsequently CPU-censored",
+      "shared_calls_by_site": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      }
+    },
+    "control-normal": {
+      "fresh_wrapper_final_report_present": false,
+      "parent": {
+        "audit_error": null,
+        "boot": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "child_config": {
+          "audit_every": 16,
+          "cap_bytes": 0,
+          "max_entries": 0
+        },
+        "parse_bytes": 8388608,
+        "parse_cache_enabled": false,
+        "parse_entries": 16,
+        "pid": 26108,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "selected_parse_config": null,
+        "shared_bytes": 50331648,
+        "shared_entries": 480,
+        "worker_cpu_ns": 69065208938,
+        "worker_exception": true
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "restoration_stats": {
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887
+      },
+      "scope": "completed old Wrapper saved final report; full cycle subsequently CPU-censored",
+      "shared_calls_by_site": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      }
+    },
+    "control-optimized": {
+      "fresh_wrapper_final_report_present": false,
+      "parent": {
+        "audit_error": null,
+        "boot": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "child_config": {
+          "audit_every": 16,
+          "cap_bytes": 0,
+          "max_entries": 0
+        },
+        "parse_bytes": 8388608,
+        "parse_cache_enabled": false,
+        "parse_entries": 16,
+        "pid": 27860,
+        "restore_bytes": 8388608,
+        "restore_entries": 16,
+        "selected_parse_config": null,
+        "shared_bytes": 50331648,
+        "shared_entries": 480,
+        "worker_cpu_ns": 69117760104,
+        "worker_exception": true
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "restoration_stats": {
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887
+      },
+      "scope": "completed old Wrapper saved final report; full cycle subsequently CPU-censored",
+      "shared_calls_by_site": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      }
+    }
+  },
+  "schema": "r66-r17-r5-selection-displacement-assessment-v1",
+  "scope": "Read-only saved-evidence and pinned-source analysis; no new measurements, source changes, CI retry, or remote mutation.",
+  "selection": {
+    "NO_CHANGE_is_valid": true,
+    "all_six_training": {
+      "normal-observed": {
+        "child_4mib_16entries": {
+          "median_cpu_ns": 137681079,
+          "ratio_to_original": 0.4653023090155482,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            138699931,
+            136329781,
+            138155071,
+            136678859,
+            137681079
+          ]
+        },
+        "child_4mib_32entries": {
+          "median_cpu_ns": 135079803,
+          "ratio_to_original": 0.4565111247948992,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            133170122,
+            135079803,
+            136095424,
+            134604007,
+            135323956
+          ]
+        },
+        "child_4mib_8entries": {
+          "median_cpu_ns": 158537555,
+          "ratio_to_original": 0.5357881485456653,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            158707460,
+            155760820,
+            158453493,
+            160056875,
+            158537555
+          ]
+        },
+        "child_8mib_16entries": {
+          "median_cpu_ns": 134411137,
+          "ratio_to_original": 0.4542513238402583,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            133993506,
+            134411137,
+            133803113,
+            135282179,
+            138476574
+          ]
+        },
+        "child_8mib_32entries": {
+          "median_cpu_ns": 136684254,
+          "ratio_to_original": 0.46193347302476967,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            137439309,
+            136684254,
+            137643221,
+            136564290,
+            135008407
+          ]
+        },
+        "child_8mib_8entries": {
+          "median_cpu_ns": 157265446,
+          "ratio_to_original": 0.5314889720769839,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            157265446,
+            159147511,
+            156454098,
+            159709816,
+            157198727
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 295895972,
+          "ratio_to_original": 1.0,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            284824728,
+            290436772,
+            299244731,
+            295895972,
+            297074903
+          ]
+        }
+      },
+      "normal-reversed": {
+        "child_4mib_16entries": {
+          "median_cpu_ns": 135968244,
+          "ratio_to_original": 0.4600852998401798,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            136515537,
+            135762632,
+            135968244,
+            136337586,
+            132972532
+          ]
+        },
+        "child_4mib_32entries": {
+          "median_cpu_ns": 133910400,
+          "ratio_to_original": 0.4531220285210009,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            133098751,
+            134180756,
+            134990717,
+            133910400,
+            132982650
+          ]
+        },
+        "child_4mib_8entries": {
+          "median_cpu_ns": 156918505,
+          "ratio_to_original": 0.5309761698724134,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            156823102,
+            161767392,
+            156918505,
+            154958443,
+            162272673
+          ]
+        },
+        "child_8mib_16entries": {
+          "median_cpu_ns": 137235539,
+          "ratio_to_original": 0.4643735349670596,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            137920901,
+            134282523,
+            137235539,
+            137302079,
+            133769372
+          ]
+        },
+        "child_8mib_32entries": {
+          "median_cpu_ns": 133763753,
+          "ratio_to_original": 0.4526258087642343,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            132823345,
+            133703775,
+            134876799,
+            133763753,
+            134516226
+          ]
+        },
+        "child_8mib_8entries": {
+          "median_cpu_ns": 156772632,
+          "ratio_to_original": 0.5304825691538251,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            156772632,
+            158872473,
+            156735733,
+            155863440,
+            160557937
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 295528338,
+          "ratio_to_original": 1.0,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            292577777,
+            295528338,
+            296124237,
+            294444716,
+            296877535
+          ]
+        }
+      },
+      "optimized-observed": {
+        "child_4mib_16entries": {
+          "median_cpu_ns": 136565693,
+          "ratio_to_original": 0.46688788375731194,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            136565693,
+            136206870,
+            138914842,
+            135602400,
+            138413913
+          ]
+        },
+        "child_4mib_32entries": {
+          "median_cpu_ns": 135636649,
+          "ratio_to_original": 0.46371168790937356,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            134744142,
+            135038933,
+            135779324,
+            135636649,
+            136705081
+          ]
+        },
+        "child_4mib_8entries": {
+          "median_cpu_ns": 158193850,
+          "ratio_to_original": 0.5408297664474315,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            155408820,
+            158193850,
+            159479302,
+            160869975,
+            157221054
+          ]
+        },
+        "child_8mib_16entries": {
+          "median_cpu_ns": 136176888,
+          "ratio_to_original": 0.46555864550093473,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            134793190,
+            136176888,
+            136792705,
+            134896686,
+            139323349
+          ]
+        },
+        "child_8mib_32entries": {
+          "median_cpu_ns": 136765180,
+          "ratio_to_original": 0.46756988566585195,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            140446422,
+            135124210,
+            140481711,
+            135849332,
+            136765180
+          ]
+        },
+        "child_8mib_8entries": {
+          "median_cpu_ns": 157795015,
+          "ratio_to_original": 0.5394662378405921,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            156171002,
+            161241972,
+            157539990,
+            159599953,
+            157795015
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 292502114,
+          "ratio_to_original": 1.0,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            288801521,
+            292446489,
+            295763726,
+            292502114,
+            295875693
+          ]
+        }
+      },
+      "optimized-reversed": {
+        "child_4mib_16entries": {
+          "median_cpu_ns": 134330910,
+          "ratio_to_original": 0.45598143315110357,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            137379131,
+            133915741,
+            134330910,
+            137683463,
+            132551844
+          ]
+        },
+        "child_4mib_32entries": {
+          "median_cpu_ns": 134339180,
+          "ratio_to_original": 0.45600950536808,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            136072166,
+            135552087,
+            134250572,
+            133913221,
+            134339180
+          ]
+        },
+        "child_4mib_8entries": {
+          "median_cpu_ns": 157746531,
+          "ratio_to_original": 0.5354649148136865,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            157746531,
+            161695304,
+            156062620,
+            156062981,
+            160279527
+          ]
+        },
+        "child_8mib_16entries": {
+          "median_cpu_ns": 136521114,
+          "ratio_to_original": 0.46341600170135966,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            138658805,
+            135846793,
+            138168005,
+            136521114,
+            134432946
+          ]
+        },
+        "child_8mib_32entries": {
+          "median_cpu_ns": 134464472,
+          "ratio_to_original": 0.45643480454696866,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              14
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              272
+            ],
+            "misses": [
+              14
+            ],
+            "original_calls": [
+              32
+            ],
+            "peak_accounted_cache_bytes": [
+              2426798
+            ],
+            "recheck_calls": [
+              18
+            ]
+          },
+          "trial_cpu_ns": [
+            134464472,
+            135225620,
+            133933002,
+            133383038,
+            134803406
+          ]
+        },
+        "child_8mib_8entries": {
+          "median_cpu_ns": 157633836,
+          "ratio_to_original": 0.5350823756973434,
+          "stats_distinct_values": {
+            "calls": [
+              286
+            ],
+            "entries": [
+              8
+            ],
+            "evictions": [
+              19
+            ],
+            "hits": [
+              259
+            ],
+            "misses": [
+              27
+            ],
+            "original_calls": [
+              44
+            ],
+            "peak_accounted_cache_bytes": [
+              1561994
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            156556860,
+            159877987,
+            157633836,
+            157633820,
+            160045892
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 294597324,
+          "ratio_to_original": 1.0,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            294347871,
+            294986194,
+            292118057,
+            294724322,
+            294597324
+          ]
+        }
+      }
+    },
+    "candidate_8_16_32_table": {
+      "normal-observed": {
+        "32_vs_16_delta_ns": -2601276,
+        "32_vs_16_reduction_percent": 1.8893489351576043,
+        "child_4MiB_16_cpu_ns": 137681079,
+        "child_4MiB_32_cpu_ns": 135079803,
+        "child_4MiB_8_cpu_ns": 158537555,
+        "original_cpu_ns": 295895972
+      },
+      "normal-reversed": {
+        "32_vs_16_delta_ns": -2057844,
+        "32_vs_16_reduction_percent": 1.513473984410654,
+        "child_4MiB_16_cpu_ns": 135968244,
+        "child_4MiB_32_cpu_ns": 133910400,
+        "child_4MiB_8_cpu_ns": 156918505,
+        "original_cpu_ns": 295528338
+      },
+      "optimized-observed": {
+        "32_vs_16_delta_ns": -929044,
+        "32_vs_16_reduction_percent": 0.6802909131797837,
+        "child_4MiB_16_cpu_ns": 136565693,
+        "child_4MiB_32_cpu_ns": 135636649,
+        "child_4MiB_8_cpu_ns": 158193850,
+        "original_cpu_ns": 292502114
+      },
+      "optimized-reversed": {
+        "32_vs_16_delta_ns": 8270,
+        "32_vs_16_reduction_percent": -0.006156438603743547,
+        "child_4MiB_16_cpu_ns": 134330910,
+        "child_4MiB_32_cpu_ns": 134339180,
+        "child_4MiB_8_cpu_ns": 157746531,
+        "original_cpu_ns": 294597324
+      }
+    },
+    "canonical_ranking": [
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 1.1482241443663816,
+        "candidate": "child_4mib_8entries"
+      },
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 0.8540880852821444,
+        "candidate": "child_4mib_16entries"
+      },
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 0.836695178282292,
+        "candidate": "child_4mib_32entries"
+      },
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 1.141229254167287,
+        "candidate": "child_8mib_8entries"
+      },
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 0.8534862882219698,
+        "candidate": "child_8mib_16entries"
+      },
+      {
+        "admissible": true,
+        "aggregate_candidate_score": 0.8452069850436101,
+        "candidate": "child_8mib_32entries"
+      }
+    ],
+    "current_objective_scope": {
+      "Wrapper_CPU_measured_in_selector": false,
+      "child_boundary_measured": true,
+      "joint_native_speedup_certified": false,
+      "local_boundary_gain_only": true,
+      "shared_displacement_CPU_measured_in_selector": false,
+      "total_cache_bytes_and_entries": "protected fixed compliance coordinates; no measured displacement penalty"
+    },
+    "five_percent_gate": "Each finite candidate must beat original by at least 5 percent in all four training contexts; the frozen candidate must retain that margin in all four heldout contexts. It is not a test of 32 versus 16.",
+    "frozen_before_heldout": {
+      "chronological_scope": "The pinned workflow establishes execution order, and saved hashes bind those stages. No independent wall-clock ordering proof is claimed.",
+      "evidence_hash_bindings": {
+        "normal": {
+          "heldout_frozen_hash_matches": true,
+          "heldout_keys": 11,
+          "heldout_receipt_matches": true,
+          "heldout_warmed_before_freeze": false,
+          "keys_disjoint": true,
+          "only_frozen_candidate_and_original_measured_on_heldout": true,
+          "train_keys": 14,
+          "training_receipt_matches": true
+        },
+        "optimized": {
+          "heldout_frozen_hash_matches": true,
+          "heldout_keys": 11,
+          "heldout_receipt_matches": true,
+          "heldout_warmed_before_freeze": false,
+          "keys_disjoint": true,
+          "only_frozen_candidate_and_original_measured_on_heldout": true,
+          "train_keys": 14,
+          "training_receipt_matches": true
+        }
+      },
+      "heldout_retuning_observed": false,
+      "workflow_order": "train normal; train optimized; freeze; heldout normal; heldout optimized; prepare/qualify; live trials"
+    },
+    "frozen_candidate_heldout": {
+      "normal-observed": {
+        "child_4mib_32entries": {
+          "median_cpu_ns": 128358656,
+          "stats_distinct_values": {
+            "calls": [
+              279
+            ],
+            "entries": [
+              11
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              268
+            ],
+            "misses": [
+              11
+            ],
+            "original_calls": [
+              28
+            ],
+            "peak_accounted_cache_bytes": [
+              1975709
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            127342536,
+            127387754,
+            128472430,
+            128433528,
+            128358656
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 320834330,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            315988540,
+            317980075,
+            320834330,
+            324974056,
+            321724859
+          ]
+        }
+      },
+      "normal-reversed": {
+        "child_4mib_32entries": {
+          "median_cpu_ns": 128102698,
+          "stats_distinct_values": {
+            "calls": [
+              279
+            ],
+            "entries": [
+              11
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              268
+            ],
+            "misses": [
+              11
+            ],
+            "original_calls": [
+              28
+            ],
+            "peak_accounted_cache_bytes": [
+              1975709
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            127237226,
+            127626966,
+            131733832,
+            128202418,
+            128102698
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 319923557,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            318696323,
+            319434370,
+            324102179,
+            319923557,
+            320107530
+          ]
+        }
+      },
+      "optimized-observed": {
+        "child_4mib_32entries": {
+          "median_cpu_ns": 128240921,
+          "stats_distinct_values": {
+            "calls": [
+              279
+            ],
+            "entries": [
+              11
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              268
+            ],
+            "misses": [
+              11
+            ],
+            "original_calls": [
+              28
+            ],
+            "peak_accounted_cache_bytes": [
+              1975709
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            127778605,
+            128132707,
+            129577835,
+            129363876,
+            128240921
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 321198189,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            322623010,
+            320171192,
+            321073591,
+            322313608,
+            321198189
+          ]
+        }
+      },
+      "optimized-reversed": {
+        "child_4mib_32entries": {
+          "median_cpu_ns": 128475215,
+          "stats_distinct_values": {
+            "calls": [
+              279
+            ],
+            "entries": [
+              11
+            ],
+            "evictions": [
+              0
+            ],
+            "hits": [
+              268
+            ],
+            "misses": [
+              11
+            ],
+            "original_calls": [
+              28
+            ],
+            "peak_accounted_cache_bytes": [
+              1975709
+            ],
+            "recheck_calls": [
+              17
+            ]
+          },
+          "trial_cpu_ns": [
+            127490164,
+            127487515,
+            132541146,
+            128475215,
+            128818075
+          ]
+        },
+        "original": {
+          "median_cpu_ns": 320359171,
+          "stats_distinct_values": {},
+          "trial_cpu_ns": [
+            316941189,
+            322690924,
+            318119204,
+            320359171,
+            322219917
+          ]
+        }
+      }
+    },
+    "heldout_comparisons": {
+      "normal-observed": {
+        "candidate_cpu_ns": 128358656,
+        "original_cpu_ns": 320834330,
+        "retained_with_margin": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 128102698,
+        "original_cpu_ns": 319923557,
+        "retained_with_margin": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 128240921,
+        "original_cpu_ns": 321198189,
+        "retained_with_margin": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 128475215,
+        "original_cpu_ns": 320359171,
+        "retained_with_margin": true
+      }
+    },
+    "heldout_events": 279,
+    "heldout_unique_keys": 11,
+    "noise_and_capacity_distinction": {
+      "heldout_scope": "Heldout evaluates only the frozen 32-entry configuration against original. It does not compare 8 or 16, and must not be reused to tune this completed stage.",
+      "inference": "No additional cache hit or residency benefit of 32 over 16 is demonstrated by this 14-key training workload.",
+      "not_proved": "No statistical equivalence, causal noise-only explanation, universal 16-entry sufficiency, or superiority of 8/16 over 32 is proved. Full Native startup has 25 unique keys, unlike either disjoint microbenchmark subset.",
+      "observed": "16 and 32 entries, at both byte caps, have the same 272 hits / 14 misses / 0 evictions / 14 retained entries and 2426798-byte peak in every training trial. 8 entries has 259 hits / 27 misses / 19 evictions / 8 retained entries.",
+      "timing": "4 MiB/32 versus 4 MiB/16 medians differ by +1.88935%, +1.51347%, +0.68029%, and -0.006156% reduction across the four contexts. Timing variation is a plausible explanation; its cause is unmeasured."
+    },
+    "ranking_rule": "Canonical select_internal_candidate minimizes aggregate_candidate_score, then changed-coordinate count, then candidate digest among admissible candidates. The mutable coordinates are only the four Archive.restore boundary CPU ratios.",
+    "selected": "child_4mib_32entries",
+    "selected_config": {
+      "audit_every": 16,
+      "cap_bytes": 4194304,
+      "max_entries": 32
+    },
+    "six_finite_candidates": [
+      "child_4mib_16entries",
+      "child_4mib_32entries",
+      "child_4mib_8entries",
+      "child_8mib_16entries",
+      "child_8mib_32entries",
+      "child_8mib_8entries"
+    ],
+    "synthetic_workload": {
+      "actual_chronological_trace": false,
+      "exact_original_R23_bytes": true,
+      "heldout_inputs_warmed_before_freeze": false,
+      "heldout_repetition_observed_in_native": false,
+      "hot_keys": {
+        "heldout": "r18-independent/memorial",
+        "train": "r18-initial/memorial"
+      },
+      "input_disjoint_tuple_fields": [
+        "image_bytes",
+        "inventory_bytes",
+        "key"
+      ],
+      "kind": "EXACT_R23_BYTES_WITH_SYNTHETIC_REPETITION_SCHEDULE",
+      "observed_order_name_means": "source_ordered_startup_split_then_fixed_repetitions",
+      "original_R17_startup_NO_CHANGE_retained": true,
+      "original_selector_blob": "b260b36c27955dd8651412f83cb2c4199f727043",
+      "pilot_derived_from_minimum_observed_hot_calls": 5643,
+      "repetitions_per_phase": 256,
+      "reversed_order_means": "reverse_of_that_synthetic_schedule",
+      "schema": "r66-r17-r4-synthetic-workload-v1",
+      "source_startup_calls": 53,
+      "split_disjoint_by": "key",
+      "startup_events": {
+        "heldout": 23,
+        "train": 30
+      },
+      "substitute_fixture": false,
+      "synthetic_workload_schedule": true
+    },
+    "training_events": 286,
+    "training_unique_keys": 14
+  },
+  "source_file_bindings": [
+    {
+      "bytes": 38078,
+      "git_blob": "b719c859c447a6caf816855a8ba8d27119f715fb",
+      "path": "candidate/.github/workflows/central-core-native-r66-r17-r5-native-child-restoration.yml",
+      "sha256": "e3f5581e60c13a35f4d4ace4e9fca1277db3529c1b4f83325110dbb006a91de5"
+    },
+    {
+      "bytes": 21746,
+      "git_blob": "0cf44898cdafcadbb2dbd283384ea8f654a8a472",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r5_native_child_restoration.py",
+      "sha256": "f31b535e41fb5313c2fbf75bd90f287d5fed57057c07ef7fd6c2ccc970809384"
+    },
+    {
+      "bytes": 33697,
+      "git_blob": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r4_child_selection.py",
+      "sha256": "54a75b21d977f784c63715b79b796e6025fce60387968db18baaf7b0371017a7"
+    },
+    {
+      "bytes": 28416,
+      "git_blob": "15518ad69a54263d999828bc5b0b674406c334d5",
+      "path": "candidate/research/minimal_core/integration/r66_r17_child_exact_restore_cache.py",
+      "sha256": "25e19605821176b8e3281691305520c32e232f415e8ff106142022ce1dc1a320"
+    },
+    {
+      "bytes": 26140,
+      "git_blob": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r5_parse_choice.py",
+      "sha256": "e20f090840549c71ad11106b612ee38be2eb134e6916bdbe566756e4f47d96c1"
+    },
+    {
+      "bytes": 48795,
+      "git_blob": "d8a02cb6cc39de79d3168a2398962a5f382a0632",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r5_native_child_integration.py",
+      "sha256": "4126005ece395d15abbb12c262ce8cc0edc3346cea20dafee76f19c03cbb1a23"
+    },
+    {
+      "bytes": 23359,
+      "git_blob": "d2aab47bd8960c32e45251ff2b38c5bc2eadb3ea",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r5_trial_audit.py",
+      "sha256": "9c0d70dba91c165d3d1dd4372516b87f2fba1aca49d46dd8cac17bf6a8dcb04b"
+    },
+    {
+      "bytes": 14979,
+      "git_blob": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+      "path": "candidate/research/minimal_core/integration/r66_r17_r5_parent_worker_binding.py",
+      "sha256": "f6aa6914814c1db67d00c509ca6975b51398476db002c18a153710ac545e5d17"
+    },
+    {
+      "bytes": 117209,
+      "git_blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+      "path": "candidate/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py",
+      "sha256": "a3275a9985942bd71a2f65dea51b5d9c319a90fd281463ae113b10658693165a"
+    },
+    {
+      "bytes": 22634,
+      "git_blob": "70f8937d069d157c716ca61b987e2ba46099f273",
+      "path": "candidate/research/minimal_core/integration/r66_r10_exact_memory_restoration.py",
+      "sha256": "281a7fb9bfb7630e74b2de7229cec6348a69dcf5dffaff474039277225a86016"
+    },
+    {
+      "bytes": 66004,
+      "git_blob": "4fdd3f143792d888e8890eb8bfdddd77e3a97079",
+      "path": "candidate/research/minimal_core/integration/r66_r9_selected_overlap_native.py",
+      "sha256": "248f70c8af1bd5fdd38f3cf4c7eec27273bb7477282788b90cb2a71a62fe0013"
+    },
+    {
+      "bytes": 19235,
+      "git_blob": "569462266c2f0b9c665366a324bb8e5bc404bdcf",
+      "path": "candidate/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+      "sha256": "7f8b4d786fff873147a54548a11c688fbe6744e64dd68ff1600f0e8a4ab6653e"
+    },
+    {
+      "bytes": 11058,
+      "git_blob": "143209ae860586c251a05681093d23886ae9a005",
+      "path": "candidate/runtime/kuuos_self_organization_cycle_v0_78.py",
+      "sha256": "aa29a2a4708f6b6b81b41e534c09d7ce0504500969368ab8b7472297cd0e8be2"
+    },
+    {
+      "bytes": 7182,
+      "git_blob": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678",
+      "path": "candidate/runtime/kuuos_self_organization_types_v0_78.py",
+      "sha256": "69a2664242fbc5aacb66fbcefb2d76875ef3a0d9605dc0c010c9b4f5710938b7"
+    },
+    {
+      "bytes": 8072,
+      "git_blob": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+      "path": "candidate/runtime/kuuos_gauge_field_self_organization_types_v0_60.py",
+      "sha256": "d9f981e281bcc9207b2b5bf2f640170dcb1041dbbf7b85752f55935b67de8ef0"
+    },
+    {
+      "bytes": 22386,
+      "git_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+      "path": "candidate/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+      "sha256": "bc64e13bfc52f59d82b1937ffd5bad5da0ceb49c5ce8492db53eb10bec97cfe4"
+    },
+    {
+      "bytes": 10072,
+      "git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+      "path": "candidate/research/minimal_core/r33_r3/bound_archive.py",
+      "sha256": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d"
+    },
+    {
+      "bytes": 7975,
+      "git_blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+      "path": "candidate/research/minimal_core/r34/terminal_read.py",
+      "sha256": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25"
+    },
+    {
+      "bytes": 4090,
+      "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+      "path": "candidate/research/minimal_core/r23/memory_image.py",
+      "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+    },
+    {
+      "bytes": 6200,
+      "git_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+      "path": "selforg_review/research/minimal_core/memoryos/lazy_history.py",
+      "sha256": "5c3da4492c5bef09a4087de3841cdc6577ffbef614c1158dec6dc17d0bbf9912"
+    },
+    {
+      "bytes": 7332,
+      "git_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+      "path": "selforg_review/research/minimal_core/memoryos/dependency_residency.py",
+      "sha256": "96025dacf7340defa77433554a88c956ab064fb7f55e6bc088b2487572932607"
+    }
+  ]
+}

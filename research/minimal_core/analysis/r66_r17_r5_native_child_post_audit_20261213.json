@@ -1,0 +1,1749 @@
+{
+  "actual_native_child_prefixes": {
+    "candidate-normal-fresh": {
+      "archive": {
+        "bypasses": 0,
+        "calls": 3525,
+        "entries": 25,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 1131209842,
+        "hits": 3500,
+        "integrity_failures": 0,
+        "misses": 25,
+        "original_calls": 244,
+        "original_cpu_ns": 319385761,
+        "overflows": 0,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 219,
+        "recheck_cpu_ns": 277468014,
+        "source_guard_failures": 0,
+        "total_cpu_ns": 1533813754
+      },
+      "bytes": 466898,
+      "cgroup_final_report": "NO_DATA",
+      "checkpoint_cpu_ns_before": 17738635,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "context_count": 1,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 253725558,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 3475,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-3354584b62734d9f96f158a4852c09db",
+        "parent_pid": 26724,
+        "pid": 26726,
+        "start_ticks": 77213,
+        "thread_id": 140257140695168
+      },
+      "ipc_forwarded": {
+        "admin": 1,
+        "read": 5400
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 19618,
+        "read": 55220873
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 21349176505,
+      "parent_cpu": "NO_DATA",
+      "parent_final_report": "NO_DATA",
+      "parent_shared_final_counters": "NO_DATA",
+      "prefix_only": true,
+      "records": 23,
+      "snapshot_obstruction": null,
+      "stream": "reexecution/replay/fresh/r66-r17-child-normal-26726.jsonl",
+      "terminal": false
+    },
+    "candidate-normal-old": {
+      "archive": {
+        "bypasses": 0,
+        "calls": 5957,
+        "entries": 25,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 1940024956,
+        "hits": 5932,
+        "integrity_failures": 0,
+        "misses": 25,
+        "original_calls": 396,
+        "original_cpu_ns": 514998475,
+        "overflows": 0,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 371,
+        "recheck_cpu_ns": 472996090,
+        "source_guard_failures": 0,
+        "total_cpu_ns": 2597726984
+      },
+      "bytes": 772284,
+      "checkpoint_cpu_ns_before": 29453968,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "context_count": 2,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 251677191,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 5907,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-87b47d1682b94032a99a991d82391b11",
+        "parent_pid": 26700,
+        "pid": 26702,
+        "start_ticks": 66345,
+        "thread_id": 139937591566464
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9178
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 58933,
+        "read": 93830262
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 36085955394,
+      "prefix_only": true,
+      "records": 37,
+      "snapshot_obstruction": null,
+      "stream": "reexecution/replay/crash/r66-r17-child-normal-26702.jsonl",
+      "terminal": false
+    },
+    "candidate-optimized-fresh": {
+      "archive": {
+        "bypasses": 0,
+        "calls": 3321,
+        "entries": 25,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 1082000886,
+        "hits": 3296,
+        "integrity_failures": 0,
+        "misses": 25,
+        "original_calls": 232,
+        "original_cpu_ns": 291400307,
+        "overflows": 0,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 207,
+        "recheck_cpu_ns": 249898565,
+        "source_guard_failures": 0,
+        "total_cpu_ns": 1453012605
+      },
+      "bytes": 445104,
+      "cgroup_final_report": "NO_DATA",
+      "checkpoint_cpu_ns_before": 16798527,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "context_count": 1,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 512788731,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 3271,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-21097aa9ffb84a24b73b279527ec330d",
+        "parent_pid": 27303,
+        "pid": 27307,
+        "start_ticks": 95513,
+        "thread_id": 140131696111744
+      },
+      "ipc_forwarded": {
+        "admin": 1,
+        "read": 5082
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 19618,
+        "read": 51967080
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 20490964569,
+      "parent_cpu": "NO_DATA",
+      "parent_final_report": "NO_DATA",
+      "parent_shared_final_counters": "NO_DATA",
+      "prefix_only": true,
+      "records": 22,
+      "snapshot_obstruction": null,
+      "stream": "reexecution/replay/fresh/r66-r17-child-optimized-27307.jsonl",
+      "terminal": false
+    },
+    "candidate-optimized-old": {
+      "archive": {
+        "bypasses": 0,
+        "calls": 5982,
+        "entries": 25,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 1951232518,
+        "hits": 5957,
+        "integrity_failures": 0,
+        "misses": 25,
+        "original_calls": 398,
+        "original_cpu_ns": 507774268,
+        "overflows": 0,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 373,
+        "recheck_cpu_ns": 465791548,
+        "source_guard_failures": 0,
+        "total_cpu_ns": 2601912412
+      },
+      "bytes": 772427,
+      "checkpoint_cpu_ns_before": 30451413,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "context_count": 2,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 506875310,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 5932,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-3c4bbfa238cf453eab6bb212937f6f3c",
+        "parent_pid": 27276,
+        "pid": 27278,
+        "start_ticks": 84581,
+        "thread_id": 139722869694592
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9218
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 58933,
+        "read": 94240760
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 36552881590,
+      "prefix_only": true,
+      "records": 37,
+      "snapshot_obstruction": null,
+      "stream": "reexecution/replay/crash/r66-r17-child-optimized-27278.jsonl",
+      "terminal": false
+    },
+    "control-normal-fresh": {
+      "archive": {
+        "bypasses": 3266,
+        "calls": 3266,
+        "entries": 0,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "integrity_failures": null,
+        "misses": 0,
+        "original_calls": 3266,
+        "original_cpu_ns": 3610579515,
+        "overflows": null,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "source_guard_failures": null,
+        "total_cpu_ns": 3618509490
+      },
+      "bytes": 96635,
+      "cgroup_final_report": "NO_DATA",
+      "checkpoint_cpu_ns_before": 8208207,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 0,
+        "max_entries": 0
+      },
+      "context_count": 1,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 246397322,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 3216,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-5780fc2917704bcfbdab756fb06443a8",
+        "parent_pid": 26139,
+        "pid": 26141,
+        "start_ticks": 59418,
+        "thread_id": 140153444741248
+      },
+      "ipc_forwarded": {
+        "admin": 1,
+        "read": 4995
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 19618,
+        "read": 51069622
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 21945660613,
+      "parent_cpu": "NO_DATA",
+      "parent_final_report": "NO_DATA",
+      "parent_shared_final_counters": "NO_DATA",
+      "prefix_only": true,
+      "records": 22,
+      "snapshot_obstruction": null,
+      "stream": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-normal-26141.jsonl",
+      "terminal": false
+    },
+    "control-normal-old": {
+      "archive": {
+        "bypasses": 5901,
+        "calls": 5901,
+        "entries": 0,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "integrity_failures": null,
+        "misses": 0,
+        "original_calls": 5901,
+        "original_cpu_ns": 6571573006,
+        "overflows": null,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "source_guard_failures": null,
+        "total_cpu_ns": 6586922631
+      },
+      "bytes": 167515,
+      "checkpoint_cpu_ns_before": 14081288,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 0,
+        "max_entries": 0
+      },
+      "context_count": 2,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 232333176,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 5851,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-dfd08bd4eed64712b201f0190b5bd710",
+        "parent_pid": 26108,
+        "pid": 26110,
+        "start_ticks": 48163,
+        "thread_id": 139944408027264
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9092
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 58933,
+        "read": 92952320
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 39358200106,
+      "prefix_only": true,
+      "records": 38,
+      "snapshot_obstruction": null,
+      "stream": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-normal-26110.jsonl",
+      "terminal": false
+    },
+    "control-optimized-fresh": {
+      "archive": {
+        "bypasses": 3078,
+        "calls": 3078,
+        "entries": 0,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "integrity_failures": null,
+        "misses": 0,
+        "original_calls": 3078,
+        "original_cpu_ns": 3452210571,
+        "overflows": null,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "source_guard_failures": null,
+        "total_cpu_ns": 3460100032
+      },
+      "bytes": 92306,
+      "cgroup_final_report": "NO_DATA",
+      "checkpoint_cpu_ns_before": 7809230,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 0,
+        "max_entries": 0
+      },
+      "context_count": 1,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 487453721,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 3028,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-6bfd576a261c4d71a4b1c5aa17454b59",
+        "parent_pid": 27876,
+        "pid": 27878,
+        "start_ticks": 113996,
+        "thread_id": 139832262189184
+      },
+      "ipc_forwarded": {
+        "admin": 1,
+        "read": 4704
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 19618,
+        "read": 48101760
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 20945176132,
+      "parent_cpu": "NO_DATA",
+      "parent_final_report": "NO_DATA",
+      "parent_shared_final_counters": "NO_DATA",
+      "prefix_only": true,
+      "records": 21,
+      "snapshot_obstruction": null,
+      "stream": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-optimized-27878.jsonl",
+      "terminal": false
+    },
+    "control-optimized-old": {
+      "archive": {
+        "bypasses": 5910,
+        "calls": 5910,
+        "entries": 0,
+        "evictions": 0,
+        "exceptions": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "integrity_failures": null,
+        "misses": 0,
+        "original_calls": 5910,
+        "original_cpu_ns": 6599209444,
+        "overflows": null,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "source_guard_failures": null,
+        "total_cpu_ns": 6614363155
+      },
+      "bytes": 167706,
+      "checkpoint_cpu_ns_before": 14376030,
+      "complete_lifetime_claimed": false,
+      "configuration": {
+        "audit_every": 16,
+        "cap_bytes": 0,
+        "max_entries": 0
+      },
+      "context_count": 2,
+      "distill_calls": 0,
+      "first_process_cpu_ns": 490623630,
+      "hot_key": "r18-initial/memorial",
+      "hot_key_calls": 5860,
+      "identity": {
+        "boot_id": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "cgroup": "0::/kuuos-r37-0056d45f939745a38cf6bf02dd04f6c1",
+        "parent_pid": 27860,
+        "pid": 27862,
+        "start_ticks": 102593,
+        "thread_id": 140367755411584
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9106
+      },
+      "ipc_forwarded_bytes": {
+        "admin": 58933,
+        "read": 93095480
+      },
+      "last_event": "read_before_send",
+      "last_process_cpu_ns": 39975578729,
+      "prefix_only": true,
+      "records": 38,
+      "snapshot_obstruction": null,
+      "stream": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-optimized-27862.jsonl",
+      "terminal": false
+    }
+  },
+  "actual_old_wrapper_components": {
+    "candidate-normal": {
+      "actual_service_sigkill": true,
+      "completion_unconfirmed": true,
+      "component_termination_observed": true,
+      "full_original_oracle_completed": false,
+      "old_service_exit": -9,
+      "old_wrapper_cgroup_cpu_usec": 107547540,
+      "old_wrapper_cgroup_elapsed_ns": 107812836840,
+      "old_wrapper_cgroup_scope": "dedicated_cgroup_v2_invocation_including_descendants",
+      "old_wrapper_exit": 1,
+      "old_wrapper_refusal": "WORKER_NONZERO",
+      "original_R6_report_audit_passed": true,
+      "parent_report": "reexecution/replay/crash/r66-r17-parent-normal.json",
+      "parse_dispatch_installed": false,
+      "parse_enabled": false,
+      "parse_reservation": {
+        "bytes": 8388608,
+        "entries": 16
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "pid": 26700,
+      "report_audit_error": null,
+      "restore_stats": {
+        "accounted_cache_bytes": 1367887,
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "external_pickle_loaded": false,
+        "failed_results_cached": false,
+        "fresh_result_copy": true,
+        "full_immutable_input": true,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887,
+        "periodic_original_rechecks": 6,
+        "pins_checked_on_every_hit": true
+      },
+      "shared_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_reservation": {
+        "bytes": 46137344,
+        "entries": 448
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      },
+      "worker_cpu_ns": 69043777356,
+      "worker_cpu_scope": "parent process CPU around retained worker/integration plus finally checks; setup before timer excluded; child cumulative CPU excluded",
+      "worker_exception": true
+    },
+    "candidate-optimized": {
+      "actual_service_sigkill": true,
+      "completion_unconfirmed": true,
+      "component_termination_observed": true,
+      "full_original_oracle_completed": false,
+      "old_service_exit": -9,
+      "old_wrapper_cgroup_cpu_usec": 108394179,
+      "old_wrapper_cgroup_elapsed_ns": 108186544395,
+      "old_wrapper_cgroup_scope": "dedicated_cgroup_v2_invocation_including_descendants",
+      "old_wrapper_exit": 1,
+      "old_wrapper_refusal": "WORKER_NONZERO",
+      "original_R6_report_audit_passed": true,
+      "parent_report": "reexecution/replay/crash/r66-r17-parent-optimized.json",
+      "parse_dispatch_installed": false,
+      "parse_enabled": false,
+      "parse_reservation": {
+        "bytes": 8388608,
+        "entries": 16
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "pid": 27276,
+      "report_audit_error": null,
+      "restore_stats": {
+        "accounted_cache_bytes": 1367887,
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "external_pickle_loaded": false,
+        "failed_results_cached": false,
+        "fresh_result_copy": true,
+        "full_immutable_input": true,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887,
+        "periodic_original_rechecks": 6,
+        "pins_checked_on_every_hit": true
+      },
+      "shared_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_reservation": {
+        "bytes": 46137344,
+        "entries": 448
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      },
+      "worker_cpu_ns": 68093025054,
+      "worker_cpu_scope": "parent process CPU around retained worker/integration plus finally checks; setup before timer excluded; child cumulative CPU excluded",
+      "worker_exception": true
+    },
+    "control-normal": {
+      "actual_service_sigkill": true,
+      "completion_unconfirmed": true,
+      "component_termination_observed": true,
+      "full_original_oracle_completed": false,
+      "old_service_exit": -9,
+      "old_wrapper_cgroup_cpu_usec": 111248324,
+      "old_wrapper_cgroup_elapsed_ns": 111694152707,
+      "old_wrapper_cgroup_scope": "dedicated_cgroup_v2_invocation_including_descendants",
+      "old_wrapper_exit": 1,
+      "old_wrapper_refusal": "WORKER_NONZERO",
+      "original_R6_report_audit_passed": true,
+      "parent_report": "r17-control-evidence/reexecution/replay/crash/r66-r17-parent-normal.json",
+      "parse_dispatch_installed": false,
+      "parse_enabled": false,
+      "parse_reservation": {
+        "bytes": 8388608,
+        "entries": 16
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "pid": 26108,
+      "report_audit_error": null,
+      "restore_stats": {
+        "accounted_cache_bytes": 1367887,
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "external_pickle_loaded": false,
+        "failed_results_cached": false,
+        "fresh_result_copy": true,
+        "full_immutable_input": true,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887,
+        "periodic_original_rechecks": 6,
+        "pins_checked_on_every_hit": true
+      },
+      "shared_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_reservation": {
+        "bytes": 50331648,
+        "entries": 480
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      },
+      "worker_cpu_ns": 69065208938,
+      "worker_cpu_scope": "parent process CPU around retained worker/integration plus finally checks; setup before timer excluded; child cumulative CPU excluded",
+      "worker_exception": true
+    },
+    "control-optimized": {
+      "actual_service_sigkill": true,
+      "completion_unconfirmed": true,
+      "component_termination_observed": true,
+      "full_original_oracle_completed": false,
+      "old_service_exit": -9,
+      "old_wrapper_cgroup_cpu_usec": 113320747,
+      "old_wrapper_cgroup_elapsed_ns": 112832316716,
+      "old_wrapper_cgroup_scope": "dedicated_cgroup_v2_invocation_including_descendants",
+      "old_wrapper_exit": 1,
+      "old_wrapper_refusal": "WORKER_NONZERO",
+      "original_R6_report_audit_passed": true,
+      "parent_report": "r17-control-evidence/reexecution/replay/crash/r66-r17-parent-optimized.json",
+      "parse_dispatch_installed": false,
+      "parse_enabled": false,
+      "parse_reservation": {
+        "bytes": 8388608,
+        "entries": 16
+      },
+      "parse_stats": {
+        "accounted_cache_bytes": 0,
+        "active_sites": [],
+        "by_site": {},
+        "bypasses": null,
+        "calls": null,
+        "calls_observed": false,
+        "calls_status": "UNOBSERVED",
+        "current_reads_skipped": false,
+        "entries": 0,
+        "evictions": 0,
+        "hits": 0,
+        "json_loads_replaced": false,
+        "memo_created": false,
+        "metadata_reserved_bytes": 0,
+        "misses": 0,
+        "original_rechecks": 0,
+        "peak_accounted_cache_bytes": 0,
+        "qualification_results_cached": false,
+        "reservation_is_observed_usage": false,
+        "reserved_cap_bytes": 8388608,
+        "reserved_config": {
+          "max_entries": 16,
+          "min_input_bytes": 4096
+        },
+        "results_cached": false,
+        "schema": "r66-r17-r5-disabled-parse-stats-v1"
+      },
+      "pid": 27860,
+      "report_audit_error": null,
+      "restore_stats": {
+        "accounted_cache_bytes": 1367887,
+        "bypasses": 0,
+        "calls": 660,
+        "entries": 6,
+        "evictions": 0,
+        "external_pickle_loaded": false,
+        "failed_results_cached": false,
+        "fresh_result_copy": true,
+        "full_immutable_input": true,
+        "hits": 654,
+        "misses": 6,
+        "peak_accounted_cache_bytes": 1367887,
+        "periodic_original_rechecks": 6,
+        "pins_checked_on_every_hit": true
+      },
+      "shared_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "shared_reservation": {
+        "bytes": 50331648,
+        "entries": 480
+      },
+      "shared_stats": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      },
+      "worker_cpu_ns": 69117760104,
+      "worker_cpu_scope": "parent process CPU around retained worker/integration plus finally checks; setup before timer excluded; child cumulative CPU excluded",
+      "worker_exception": true
+    }
+  },
+  "allocation_table": {
+    "NO_CHANGE": {
+      "child_bytes": 0,
+      "child_entries": 0,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 50331648,
+      "shared_entries": 480
+    },
+    "child_4mib_16entries": {
+      "child_bytes": 4194304,
+      "child_entries": 16,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 464
+    },
+    "child_4mib_32entries": {
+      "child_bytes": 4194304,
+      "child_entries": 32,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 448
+    },
+    "child_4mib_8entries": {
+      "child_bytes": 4194304,
+      "child_entries": 8,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 472
+    },
+    "child_8mib_16entries": {
+      "child_bytes": 8388608,
+      "child_entries": 16,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 464
+    },
+    "child_8mib_32entries": {
+      "child_bytes": 8388608,
+      "child_entries": 32,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 448
+    },
+    "child_8mib_8entries": {
+      "child_bytes": 8388608,
+      "child_entries": 8,
+      "combined_bytes": 67108864,
+      "combined_entries": 512,
+      "parse_actual_cache_usage_R5": 0,
+      "parse_reserved_bytes": 8388608,
+      "parse_reserved_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 41943040,
+      "shared_entries": 472
+    }
+  },
+  "append_parent": "60b233753bb7b6615de4f10df762193279b52af2",
+  "append_parent_tree": "c5160e3ca281195d0fd8140f3c41aaef7e23079e",
+  "authority": false,
+  "candidate_certified": false,
+  "canonical_main_observation": {
+    "protected_PR_1558": {
+      "draft": true,
+      "modified": false,
+      "state": "open"
+    },
+    "sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "source": "GitHub MCP branches/main reobservation before post-audit composition",
+    "tree": "d1f9303f564da69af3b3d9681952a47230fe4779"
+  },
+  "child_local_selection": {
+    "NO_CHANGE_is_valid": true,
+    "current_objective_scope": {
+      "Wrapper_CPU_measured_in_selector": false,
+      "child_boundary_measured": true,
+      "joint_native_speedup_certified": false,
+      "local_boundary_gain_only": true,
+      "shared_displacement_CPU_measured_in_selector": false,
+      "total_cache_bytes_and_entries": "protected fixed compliance coordinates; no measured displacement penalty"
+    },
+    "five_percent_gate": "Each finite candidate must beat original by at least 5 percent in all four training contexts; the frozen candidate must retain that margin in all four heldout contexts. It is not a test of 32 versus 16.",
+    "frozen_before_heldout": {
+      "chronological_scope": "The pinned workflow establishes execution order, and saved hashes bind those stages. No independent wall-clock ordering proof is claimed.",
+      "evidence_hash_bindings": {
+        "normal": {
+          "heldout_frozen_hash_matches": true,
+          "heldout_keys": 11,
+          "heldout_receipt_matches": true,
+          "heldout_warmed_before_freeze": false,
+          "keys_disjoint": true,
+          "only_frozen_candidate_and_original_measured_on_heldout": true,
+          "train_keys": 14,
+          "training_receipt_matches": true
+        },
+        "optimized": {
+          "heldout_frozen_hash_matches": true,
+          "heldout_keys": 11,
+          "heldout_receipt_matches": true,
+          "heldout_warmed_before_freeze": false,
+          "keys_disjoint": true,
+          "only_frozen_candidate_and_original_measured_on_heldout": true,
+          "train_keys": 14,
+          "training_receipt_matches": true
+        }
+      },
+      "heldout_retuning_observed": false,
+      "workflow_order": "train normal; train optimized; freeze; heldout normal; heldout optimized; prepare/qualify; live trials"
+    },
+    "heldout_comparisons": {
+      "normal-observed": {
+        "candidate_cpu_ns": 128358656,
+        "original_cpu_ns": 320834330,
+        "retained_with_margin": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 128102698,
+        "original_cpu_ns": 319923557,
+        "retained_with_margin": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 128240921,
+        "original_cpu_ns": 321198189,
+        "retained_with_margin": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 128475215,
+        "original_cpu_ns": 320359171,
+        "retained_with_margin": true
+      }
+    },
+    "heldout_events": 279,
+    "heldout_unique_keys": 11,
+    "noise_and_capacity_distinction": {
+      "heldout_scope": "Heldout evaluates only the frozen 32-entry configuration against original. It does not compare 8 or 16, and must not be reused to tune this completed stage.",
+      "inference": "No additional cache hit or residency benefit of 32 over 16 is demonstrated by this 14-key training workload.",
+      "not_proved": "No statistical equivalence, causal noise-only explanation, universal 16-entry sufficiency, or superiority of 8/16 over 32 is proved. Full Native startup has 25 unique keys, unlike either disjoint microbenchmark subset.",
+      "observed": "16 and 32 entries, at both byte caps, have the same 272 hits / 14 misses / 0 evictions / 14 retained entries and 2426798-byte peak in every training trial. 8 entries has 259 hits / 27 misses / 19 evictions / 8 retained entries.",
+      "timing": "4 MiB/32 versus 4 MiB/16 medians differ by +1.88935%, +1.51347%, +0.68029%, and -0.006156% reduction across the four contexts. Timing variation is a plausible explanation; its cause is unmeasured."
+    },
+    "ranking_rule": "Canonical select_internal_candidate minimizes aggregate_candidate_score, then changed-coordinate count, then candidate digest among admissible candidates. The mutable coordinates are only the four Archive.restore boundary CPU ratios.",
+    "selected": "child_4mib_32entries",
+    "selected_config": {
+      "audit_every": 16,
+      "cap_bytes": 4194304,
+      "max_entries": 32
+    },
+    "six_finite_candidates": [
+      "child_4mib_16entries",
+      "child_4mib_32entries",
+      "child_4mib_8entries",
+      "child_8mib_16entries",
+      "child_8mib_32entries",
+      "child_8mib_8entries"
+    ],
+    "synthetic_workload": {
+      "actual_chronological_trace": false,
+      "exact_original_R23_bytes": true,
+      "heldout_inputs_warmed_before_freeze": false,
+      "heldout_repetition_observed_in_native": false,
+      "hot_keys": {
+        "heldout": "r18-independent/memorial",
+        "train": "r18-initial/memorial"
+      },
+      "input_disjoint_tuple_fields": [
+        "image_bytes",
+        "inventory_bytes",
+        "key"
+      ],
+      "kind": "EXACT_R23_BYTES_WITH_SYNTHETIC_REPETITION_SCHEDULE",
+      "observed_order_name_means": "source_ordered_startup_split_then_fixed_repetitions",
+      "original_R17_startup_NO_CHANGE_retained": true,
+      "original_selector_blob": "b260b36c27955dd8651412f83cb2c4199f727043",
+      "pilot_derived_from_minimum_observed_hot_calls": 5643,
+      "repetitions_per_phase": 256,
+      "reversed_order_means": "reverse_of_that_synthetic_schedule",
+      "schema": "r66-r17-r4-synthetic-workload-v1",
+      "source_startup_calls": 53,
+      "split_disjoint_by": "key",
+      "startup_events": {
+        "heldout": 23,
+        "train": 30
+      },
+      "substitute_fixture": false,
+      "synthetic_workload_schedule": true
+    },
+    "training_events": 286,
+    "training_unique_keys": 14
+  },
+  "claims_not_made": [
+    "No new Lean theorem or formal proof was produced by these Python performance experiments.",
+    "A selected or locally faster candidate is not a completed Native Sandbox certification.",
+    "No whole-cycle improvement, 135 CPU-second attainment, independent CI or current-main qualification is certified.",
+    "Historical R16 R2 diagnostic success remains intact and does not certify R17.",
+    "Different runner results or different stopped prefixes are not treated as causal speedups.",
+    "This nonadoption is revision-specific; it is not a permanent HOLD policy or impossibility proof."
+  ],
+  "component_comparisons": {
+    "normal": {
+      "causal_speedup_certified": false,
+      "do_not_add_parent_or_child_cpu_to_inclusive_cgroup": true,
+      "exact_input_sequence_equality_certified": false,
+      "full_projection_equality_certified": false,
+      "old_wrapper_cgroup_cpu_usec_candidate": 107547540,
+      "old_wrapper_cgroup_cpu_usec_candidate_minus_control": -3700784,
+      "old_wrapper_cgroup_cpu_usec_control": 111248324,
+      "parent_cpu_ns_candidate": 69043777356,
+      "parent_cpu_ns_candidate_minus_control": -21431582,
+      "parent_cpu_ns_control": 69065208938,
+      "same_source_call_counts": true,
+      "scope": "same-R5 completed old-wrapper component reports; expected protocol nonzero retained",
+      "shared_counter_delta": {
+        "bypasses": 0,
+        "cross_site_hits": -2,
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794,
+        "periodic_and_overlap_rechecks": -3
+      },
+      "shared_total_calls": 671626,
+      "whole_cycle_gain_certified": false
+    },
+    "optimized": {
+      "causal_speedup_certified": false,
+      "do_not_add_parent_or_child_cpu_to_inclusive_cgroup": true,
+      "exact_input_sequence_equality_certified": false,
+      "full_projection_equality_certified": false,
+      "old_wrapper_cgroup_cpu_usec_candidate": 108394179,
+      "old_wrapper_cgroup_cpu_usec_candidate_minus_control": -4926568,
+      "old_wrapper_cgroup_cpu_usec_control": 113320747,
+      "parent_cpu_ns_candidate": 68093025054,
+      "parent_cpu_ns_candidate_minus_control": -1024735050,
+      "parent_cpu_ns_control": 69117760104,
+      "same_source_call_counts": true,
+      "scope": "same-R5 completed old-wrapper component reports; expected protocol nonzero retained",
+      "shared_counter_delta": {
+        "bypasses": 0,
+        "cross_site_hits": -2,
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794,
+        "periodic_and_overlap_rechecks": -3
+      },
+      "shared_total_calls": 671626,
+      "whole_cycle_gain_certified": false
+    }
+  },
+  "created_at_JST": "2026-12-13T01:41:16.450964+09:00",
+  "created_at_UTC": "2026-12-12T16:41:16.450964+00:00",
+  "cross_report_consistency": {
+    "raw_identity": {
+      "bytes": 3465,
+      "git_blob": "90d41e422ef4a826e2aa76dc0d220b0068edc610",
+      "sha256": "670b7fcdf0f64ad2a7087cb2232bfbbf68fc818af9949a2d61afbc07cf389f2c"
+    },
+    "report": {
+      "CI_restarted": false,
+      "artifact": {
+        "bytes": 6445370,
+        "id": 16625973096,
+        "receipt_git_blob": "2ddd57a59edfc38038ec56ddc9732d9d2ebedddb",
+        "receipt_sha256": "c72d26e6233528c6bcbb5c8356908f1f44bb8943e9bb63a7cbc33788a085ae30",
+        "saved_commit": "60b233753bb7b6615de4f10df762193279b52af2",
+        "sha256": "0cb717957858a3cd46816fa6a90f019ebe3954404889efb651f7a98a938e5e67",
+        "subtree": "5a00fb347288f365a796adfda1b4eb45e6fa66dd"
+      },
+      "authority": false,
+      "candidate_certified": false,
+      "checks": {
+        "child_prefix": 249,
+        "cycle_CPU": 52,
+        "displacement": 38,
+        "member_bindings": 87,
+        "old_Wrapper": 160,
+        "parse_NO_CHANGE": 9,
+        "partial_scope": 31,
+        "provenance": 2,
+        "selection": 317,
+        "shared_budget": 14
+      },
+      "checks_total": 959,
+      "current_main_certified": false,
+      "errors": [],
+      "execution_permission": false,
+      "findings": [
+        "Four exact-limit cycles all ended CPU_BUDGET. Their stopping CPU differences do not establish completed-workload savings.",
+        "R15 ROLLED_BACK / original parse NO_CHANGE, preserved 8 MiB / 16-entry reservation and unobserved ordinary parser calls are stated consistently.",
+        "Old Wrapper shared misses +824 / evictions +856 at 448 versus 480 slots match saved counts. Additional-miss CPU and complete exact-input-sequence equality remain unknown.",
+        "Eight child streams and 238 prefix rows agree with reported CPU/cache statistics. Fresh Wrapper final reports are absent; terminal child lifetime completeness is not claimed.",
+        "All finite training and frozen heldout CPU samples, cache-count summaries, disjoint key domains, selected 4 MiB / 32 entries, and 64 MiB / 512-entry allocation agree with saved evidence.",
+        "Synthetic workload scope, local-only selection objective, nested CPU accounting and missing whole-cycle certification are explicitly retained in both analyses. No numeric mismatch or unsupported whole-cycle generalization found within this review."
+      ],
+      "floating_point_note": {
+        "absolute_difference": 4.440892098500626e-15,
+        "accepted_absolute_tolerance": 1e-12,
+        "field": "optimized_reversed_reduction_percent",
+        "reason": "Equivalent floating-point expression order; integer CPU values match exactly.",
+        "recomputed_from_integer_CPU_samples": 4.391282807978354,
+        "reported": 4.391282807978358
+      },
+      "full_original_native_oracle_completed": false,
+      "independent_runner_certified": false,
+      "prior_full_byte_audit": {
+        "files": 1338,
+        "path": "r17_r5_failure_byte_audit.json",
+        "sha256": "15209134cfa2bd21dabf3b53809e01f621ea5635f437b9dcb842d98003a6ca8e",
+        "status": "PASS"
+      },
+      "remote_mutation": false,
+      "reports": {
+        "native_integration/r17-r5-native-failure-analysis.json": {
+          "bytes": 57705,
+          "git_blob": "c25955f7714ac5a80cc79cf4f758e577293814e5",
+          "sha256": "ae18a0a8e1c3485fa4375780b98e8ce7e523d88d8d725979cca4ec0187f8d5e8"
+        },
+        "selforg_review/r17-r5-selection-displacement-assessment.json": {
+          "bytes": 79889,
+          "git_blob": "056a9ab676886e448e5c13743d4ab92ca67372f2",
+          "sha256": "2edd8ae9087d18295ccfa93a742744aad5faebe5ba89ead5fdfc90d94be87cec"
+        }
+      },
+      "schema": "r66-r17-r5-post-audit-consistency-v1",
+      "scope": "Read-only cross-check of two saved-evidence analyses against the existing 1338-file ZIP/receipt/Git byte audit. No full byte-audit repetition, Native rerun, candidate edit, CI restart or remote mutation.",
+      "status": "PASS"
+    }
+  },
+  "cross_trial_semantic_equality_certified": false,
+  "current_main_certified": false,
+  "cycle_interpretation": {
+    "all_four_CPU_censored": true,
+    "all_killed_groups_drained": true,
+    "censoring_is_not_a_proof_of_impossibility": true,
+    "elapsed_limit_reached": false,
+    "performance_ratio_from_stop_values": null,
+    "same_completed_workload_available": false
+  },
+  "cycle_results": {
+    "candidate-normal": {
+      "drained": true,
+      "elapsed_ns": 174510196917,
+      "inner_exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "status": "CENSORED_CPU_BUDGET",
+      "total_cpu_usec": 180023455
+    },
+    "candidate-optimized": {
+      "drained": true,
+      "elapsed_ns": 173216188254,
+      "inner_exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "status": "CENSORED_CPU_BUDGET",
+      "total_cpu_usec": 180026941
+    },
+    "control-normal": {
+      "drained": true,
+      "elapsed_ns": 174714508299,
+      "inner_exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "status": "CENSORED_CPU_BUDGET",
+      "total_cpu_usec": 180038381
+    },
+    "control-optimized": {
+      "drained": true,
+      "elapsed_ns": 173153623059,
+      "inner_exit_code": -9,
+      "refusal": "CPU_BUDGET",
+      "status": "CENSORED_CPU_BUDGET",
+      "total_cpu_usec": 180028358
+    }
+  },
+  "evidence": {
+    "CRC": "PASS",
+    "artifact_files": 1338,
+    "artifact_id": 16625973096,
+    "artifact_name": "central-core-native-r66-r17-r5-native-child-restoration",
+    "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r5-native-child-restoration-48995441556-1",
+    "evidence_subtree": "5a00fb347288f365a796adfda1b4eb45e6fa66dd",
+    "evidence_url": "https://github.com/itakura-hidetoshi/KuuOS/tree/60b233753bb7b6615de4f10df762193279b52af2/research/minimal_core/evidence/integration/central-core-native-r66-r17-r5-native-child-restoration-48995441556-1",
+    "exact_domains_match": true,
+    "extracted_byte_matches": 1338,
+    "git_blob_matches": 1338,
+    "git_files_including_receipt": 1339,
+    "receipt_git_blob": "2ddd57a59edfc38038ec56ddc9732d9d2ebedddb",
+    "receipt_sha256": "c72d26e6233528c6bcbb5c8356908f1f44bb8943e9bb63a7cbc33788a085ae30",
+    "receipt_sha256_matches": 1338,
+    "result_git_blob": "42f42b0fbd8bf73425e3c45d6c6328774c160ad7",
+    "result_sha256": "e5b371e59cac637adaaeaaa737d01b3068851dbe481ef1bcafeabdaf36aa4432",
+    "saved_commit": "60b233753bb7b6615de4f10df762193279b52af2",
+    "saved_commit_tree": "c5160e3ca281195d0fd8140f3c41aaef7e23079e",
+    "zip_bytes": 6445370,
+    "zip_sha256": "0cb717957858a3cd46816fa6a90f019ebe3954404889efb651f7a98a938e5e67"
+  },
+  "evidence_integrity_and_native_result_are_separate": {
+    "artifact_integrity_audit": "PASS_1338_OF_1338",
+    "artifact_integrity_does_not_convert_failure_to_success": true,
+    "native_candidate_result": "FAILURE",
+    "receipt_revision_and_status_preserved": {
+      "r17_revision": 5,
+      "status": "R66_R17_R5_CANDIDATE_NATIVE_FAILURE"
+    },
+    "receipt_schema_preserved": "r66-r17-r4-result-v1"
+  },
+  "execution_permission": false,
+  "fixed_execution_root": {
+    "differs_from_current_main": true,
+    "sha": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "source_compatibility_does_not_establish_current_qualification": true,
+    "tree": "f2d111b66287503712e4722eb736583a3f1213d7"
+  },
+  "formal_integration_performed": false,
+  "fresh_final_data": {
+    "fresh_cgroup_completion_reports": "NO_DATA",
+    "full_native_oracle_completion": false,
+    "parent_final_cache_counters": "NO_DATA",
+    "parent_final_reports": "NO_DATA",
+    "saved_child_prefixes_are_not_completed_runs": true
+  },
+  "full_adoption_gate_satisfied": false,
+  "full_original_native_oracle_completed": false,
+  "headroom_target_satisfied": false,
+  "historical_failures_preserved": true,
+  "independent_runner_certified": false,
+  "interpretation_limits": [
+    "No original Native oracle completion, full projection equality, wholecycle gain, adoption, independent certification or current-main qualification",
+    "Old Wrapper completed its reporting/cgroup termination after expected protocol exception; this is not a successful wholeNativeoracle",
+    "All childfinal rows are prefixes; calls/IPC counts differ between trials; no equalwork speedup claim from prefix differences",
+    "Parent worker and child process timers have distinct start scopes; cgroup includes descendants; do not sum nested/inclusive values",
+    "Original and guard are components of Archive total; recheck is part of original; final bounded bookkeeping excluded from percall timer but included in cycle",
+    "Missing fresh final counters stay NO_DATA; no extrapolation to full workload",
+    "Unattributed CPU cannot be assigned to JSON parse,replay_rows,codec,key formation or additional shared misses from these counters",
+    "R9, R10 and R17 parent intervals belong to the same Wrapper PID and are nested; do not add them.",
+    "The old Wrapper process CPU is included in its dedicated cgroup CPU; do not add them.",
+    "All four outer cycles are CPU-censored near 180 seconds. Differences between their stopping CPU values are not completed workload savings.",
+    "Fresh Wrapper final reports are absent. Child records remain prefixes unless an actual terminal record is present.",
+    "One old-protocol measurement per mode is a bounded observation, not a robust whole-cycle causal speedup result."
+  ],
+  "language_summary": {
+    "cache": "実Native childの保存区間では4 MiB・32 entriesが作動し、25 missの後に多数のhitと16 hitごとの元関数再計算を記録した。元の資格・SQLite・lock・Gate・実操作は再利用対象にしていない。",
+    "next_scope": "次はShared.encode・key生成・miss encoder・copyとNative replay_rows・qualified codec.unpack等の費用を測る。その後にWrapperとchildの共同配分を有限候補として評価する。次候補の実装・実行はこの事後監査に含まれない。",
+    "obstruction": "Wrapper Shared枠480→448に伴い、同じsite別呼出数の旧Wrapper区間で824追加missと856追加evictionを観測した。追加miss CPUと未帰属費用は未観測。局所selectorにはWrapper配分費用が含まれていない。",
+    "originals": "未取得だった固定R23原本3件を独立認証済みArtifactから取得し、指定SHA-256と実バイトを照合した。代替fixtureは使用していない。",
+    "result": "R17 R5の全4周期は180 CPU秒の上限で停止した。child復元再利用の作動は観測したが、元Native検証一式の完了・周期全体の意味的一致・性能改善・正式採用は未成立。",
+    "self_organization": "canonical自己組織化評価器で有限6候補とNO_CHANGEを評価し、候補凍結後に別キーのheldoutを評価した。学習・heldoutは厳密R23原本に基づく合成反復順序であり、実Nativeの時系列入力全体ではない。"
+  },
+  "next_scope": {
+    "CI_status": "NOT_STARTED",
+    "finite_joint_evaluation_conditions": {
+      "budget": "Keep 64 MiB / 512 entries across simultaneous Wrapper and child. Parse and restore reservations must be explicit; any release/reallocation is a new measured candidate, not an implicit consequence of NO_CHANGE.",
+      "candidate_family": "Retain NO_CHANGE and a finite declared set covering child entries 8/16/32 and 4/8 MiB if still justified after cost observation; do not preselect 8 or 16.",
+      "contexts": "Normal/-O, order sensitivity, observed old/fresh context and source/input identity must be explicit. Failed or incomplete contexts remain failed; they are not zero-cost observations.",
+      "freeze_and_reobserve": "Freeze all configurations, objective and candidate choice before a new unused heldout phase. Preserve the completed R5 heldout as historical evidence. Do not call reused input tuples globally unseen; distinguish input-disjoint microchecks from future unused Native events/cycles.",
+      "objective": "Feed canonical self-organization evaluator measured joint Wrapper+child work on equivalent bounded workloads, or an explicitly qualified aggregate of disjoint measured CPU intervals. Include actual displacement costs; do not replace them with hit-count heuristics.",
+      "promotion": "Only a completed successful Sandbox with byte-audited evidence can proceed to distinct-runner certification; then current-main/same-root requirements remain separate.",
+      "retention": "Require the declared 5 percent common-context margin, exact semantics, original fault injections and full original Native validation. Keep 135 CPU-second target, 180 CPU-second and 240-second caps unchanged. Failure returns NO_CHANGE with evidence."
+    },
+    "first_action": "Bounded exact-source cost observation before another allocation selection.",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "measured_hypothesis": "Old Wrapper own CPU is about68-69s with671626 Shared calls; selected old child Archive inclusive timers are about2.60s while child process prefixes are about36s. Dominant function attribution is still unknown.",
+    "measurement_order": [
+      {
+        "function": "Shared.encode",
+        "hypothesis": "Measure before attributing parent CPU to key generation, miss encoding, guards, or remaining wrapper work",
+        "known_function_cpu_ns": null,
+        "nested_source_blob": "bb303d47f3c80d37e4bef189d1d7df483e088b41",
+        "nested_target": "pinned r65_bounded_whole_cycle_native_r6.fast_key; miss encoder work; original rechecks",
+        "observed_basis": "Parent own measured worker CPU68-69s;671626 Shared calls per old component;~69k misses",
+        "order": 1,
+        "source": "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+        "source_blob": "569462266c2f0b9c665366a324bb8e5bc404bdcf",
+        "target": "Wrapper shared serialization cost attribution"
+      },
+      {
+        "function": "replay_rows",
+        "hypothesis": "Time unchanged replay_rows by actual input kind while preserving SQLite fetches, locks, authentication and Gate",
+        "known_function_cpu_ns": null,
+        "observed_basis": "Candidate old process CPU prefixes~36s; Archive inclusive timed calls~2.60s; other attribution unknown",
+        "order": 2,
+        "source": "research/minimal_core/r22/lifecycle_common.py",
+        "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+        "target": "Native child signed replay cost"
+      },
+      {
+        "function": "qualified memory_image.unpack; separately bare/qualified affected",
+        "hypothesis": "Measure the original calls; do not wrap bare unpack protected by ChildRestoreMemo guards or cache qualification",
+        "known_function_cpu_ns": null,
+        "observed_basis": "distill.restore0 in all8 prefixes; fixed source Cycle route uses lazy_history/dependency_residency and qualified codec",
+        "order": 3,
+        "source": "research/minimal_core/r23/memory_image.py",
+        "source_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+        "target": "Cycle restoration and dependency closure"
+      }
+    ],
+    "new_heldout_required_after_new_training_or_configuration": true,
+    "no_manual_preselection_of_8_or_16_entries": true,
+    "observer_rules": [
+      "Use process-local bounded counters/timers; do not count nested inclusive times as additive.",
+      "Meter observer overhead with the outer process/cgroup envelope; sparse durable checkpoints remain bounded.",
+      "Retain zero/NO_DATA and incomplete prefixes; never extrapolate censored whole-cycle completion.",
+      "No synthetic replacement fixtures; only exact fixed-root originals and current original code paths."
+    ],
+    "same_candidate_retry_is_not_a_repair": true
+  },
+  "originals_recovered": {
+    "files": [
+      {
+        "bytes": 130608,
+        "name": "memory-image.json",
+        "sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96"
+      },
+      {
+        "bytes": 3829,
+        "name": "provenance-image.json",
+        "sha256": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e"
+      },
+      {
+        "bytes": 2904,
+        "name": "root-inventory.json",
+        "sha256": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+      }
+    ],
+    "source_artifact_id": 15957991959,
+    "source_evidence_blob": "603453a8fd2e7c673a9815a95665d4c85b7499a9",
+    "source_files_verified": 12,
+    "source_run_id": "47580801634",
+    "source_zip_bytes": 39616,
+    "source_zip_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "substitute_fixture": false
+  },
+  "parse_NO_CHANGE": {
+    "budget": null,
+    "configuration": null,
+    "current_run_heldout_comparisons": {
+      "normal-observed": {
+        "candidate_cpu_ns": 18007641,
+        "original_cpu_ns": 19384979,
+        "retained_with_margin": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 18340124,
+        "original_cpu_ns": 19403277,
+        "retained_with_margin": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 18236914,
+        "original_cpu_ns": 19526007,
+        "retained_with_margin": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 18600043,
+        "original_cpu_ns": 19454338,
+        "retained_with_margin": false
+      }
+    },
+    "ordinary_parser_calls": "UNOBSERVED",
+    "plan_sha256": "f6e0728d8c83de0b5add41e63b92e7b4d4212462707b55826173bd8c48a6bec9",
+    "reservation_retained": {
+      "bytes": 8388608,
+      "entries": 16
+    },
+    "selected": null,
+    "status": "ROLLED_BACK"
+  },
+  "post_audit_executes_native_or_starts_ci": false,
+  "production_activation": false,
+  "repository": "itakura-hidetoshi/KuuOS",
+  "research_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "revision_history": [
+    {
+      "candidate": "0e1dfd6e960ea07ea80fae4e4f6b07dd3eab4cc5",
+      "cause": "Historical parent binding was incorrectly checked with current clock/boot; Native not reached.",
+      "evidence_commit": "903376a5e26df37e2f21a5349ecacc7357bc26d1",
+      "repair": "Separate pinned saved-clock historical evidence from current execution context.",
+      "revision": "R1",
+      "run_id": "48987068478",
+      "status": "FAILURE"
+    },
+    {
+      "candidate": "c17d4c40e5cdbc42b5b14404a0672cc909915d4b",
+      "cause": "Per-send child observation exhausted the 128-record limit.",
+      "evidence_commit": "6357826b93cfe7d4c4343a6334a9951afdb4736e",
+      "repair": "Sparse bounded checkpointing while preserving every original send and explicit overflow rejection.",
+      "revision": "R2",
+      "run_id": "48988529010",
+      "status": "FAILURE"
+    },
+    {
+      "candidate": "c312d93e6cec3b4fe25fa726c852fb2cdcb2ec5e",
+      "cause": "Optimized cycle reached 180035550 CPU microseconds; initial startup-only local selector returned NO_CHANGE.",
+      "evidence_commit": "20716fb842c51112423aaed2f2b908239162fed5",
+      "observed_normal_CPU_usec": 172437396,
+      "revision": "R3",
+      "run_id": "48990336797",
+      "status": "FAILURE",
+      "use_of_evidence": "Actual repeated Archive calls motivated a separately declared synthetic repetition experiment; no historical input is called globally unseen."
+    },
+    {
+      "candidate": "0705d925d8923806c2e64f466981a234f1cd4cf3",
+      "cause": "Original R15 heldout rejected the parse candidate; the new pipeline incorrectly required admission. Native not reached.",
+      "evidence_commit": "668046f29e18d8bf39c50eeaf49cf340547e22ff",
+      "repair": "Keep the rejected R15 plan and run original parser NO_CHANGE; retain reservation and all original conditions.",
+      "revision": "R4",
+      "run_id": "48993327349",
+      "separate_latent_issue": "New worker binding originally demanded no exception even for the intentional old-service SIGKILL protocol; R5 binds the expected failure to original oracle evidence rather than permitting arbitrary exceptions.",
+      "status": "FAILURE"
+    },
+    {
+      "candidate": "2d5356fa3f686c67b374b08c60cc7aaddc0a63f0",
+      "cause": "All four unchanged-limit control/candidate cycles reached CPU_BUDGET.",
+      "evidence_commit": "60b233753bb7b6615de4f10df762193279b52af2",
+      "native_child_cache_was_active": true,
+      "revision": "R5",
+      "run_id": "48995441556",
+      "status": "FAILURE"
+    }
+  ],
+  "rollback_required": true,
+  "run": {
+    "CI_conclusion": "failure",
+    "CI_status": "completed",
+    "completed_log_sha256": "b3e1e33fd3a6466de82708f80d94b01a612130df1099c5e17662ef497da6f66d",
+    "job_completed_at": "2026-12-12T16:27:12Z",
+    "job_id": 150699400204,
+    "run_attempt": 1,
+    "run_id": "48995441556",
+    "run_started_at": "2026-12-12T16:06:14Z",
+    "run_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48995441556",
+    "runner": "GitHub Actions 1000449238",
+    "tested_head": "2d5356fa3f686c67b374b08c60cc7aaddc0a63f0",
+    "tested_tree": "c86be6735403ecf002b766a6e83d7c7084dcf951"
+  },
+  "schema": "r66-r17-r5-native-child-post-audit-v1",
+  "status": "R66_R17_R5_CANDIDATE_NATIVE_FAILURE",
+  "supporting_analysis_files": [
+    {
+      "bytes": 390617,
+      "git_blob": "9ade4c7bf5729dbe1d8dfeb0c0090806a919cfb9",
+      "path": "research/minimal_core/analysis/r66_r17_r5_artifact_byte_audit_20261213.json",
+      "sha256": "15209134cfa2bd21dabf3b53809e01f621ea5635f437b9dcb842d98003a6ca8e"
+    },
+    {
+      "bytes": 57705,
+      "git_blob": "c25955f7714ac5a80cc79cf4f758e577293814e5",
+      "path": "research/minimal_core/analysis/r66_r17_r5_native_failure_analysis_20261213.json",
+      "sha256": "ae18a0a8e1c3485fa4375780b98e8ce7e523d88d8d725979cca4ec0187f8d5e8"
+    },
+    {
+      "bytes": 79889,
+      "git_blob": "056a9ab676886e448e5c13743d4ab92ca67372f2",
+      "path": "research/minimal_core/analysis/r66_r17_r5_selection_displacement_assessment_20261213.json",
+      "sha256": "2edd8ae9087d18295ccfa93a742744aad5faebe5ba89ead5fdfc90d94be87cec"
+    }
+  ],
+  "title": "R66 R17 R5 — Native Child Exact Restoration: Failure and Cost Post Audit",
+  "unchanged_contract": {
+    "NO_CHANGE_valid": true,
+    "Sandbox_before_independent": true,
+    "combined_cache_budget_bytes": 67108864,
+    "combined_cache_budget_entries": 512,
+    "cross_process_cache_transfer": false,
+    "cycle_CPU_limit_usec": 180000000,
+    "cycle_elapsed_limit_ns": 240000000000,
+    "future_only": true,
+    "headroom_research_target_usec": 135000000,
+    "inherited_cache_reuse": false,
+    "minimum_improvement_percent_each_context": 5,
+    "native_PID_and_thread_local": true,
+    "original_checks_retained": [
+      "current file reads",
+      "qualification",
+      "SQLite transactions",
+      "locks",
+      "Gate",
+      "real operations",
+      "original fault injections",
+      "exact source/function/codec/JSON guards",
+      "periodic original recomputation"
+    ]
+  },
+  "whole_cycle_performance_certified": false
+}
