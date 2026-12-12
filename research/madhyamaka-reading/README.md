@@ -232,3 +232,4 @@
 - 09.04：[一方向の分離と取得の譬え](readings/09-04.md)・[Lean単体検査](verification/09-04-lean-web-01.md)。
 - 09.05：[相互に顕れることと相互に生むこと](readings/09-05.md)・[Lean単体検査](verification/09-05-lean-web-01.md)。
 - 09.06：[働きの違いと先在の範囲](readings/09-06.md)・[Lean単体検査](verification/09-06-lean-web-01.md)。
+- 09.07：[部分と全体、知る者と先行者](readings/09-07.md)・[Lean単体検査](verification/09-07-lean-web-01.md)。
