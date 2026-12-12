@@ -1,0 +1,77 @@
+name: Central Core Native R66 R17 R9 recovery acceptance serialization diagnostic
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r9-recovery-acceptance-diagnostic.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r9-recovery-acceptance-diagnostic
+  cancel-in-progress: false
+jobs:
+  historical-byte-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind parent and fixed Native source without changing canonical root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '3ab8e450026318132a4fdc531f5b59a3be6e8062'
+          test "$(git rev-parse HEAD^^{tree})" = '8d2a6faba610482b31aef23a7cba0692746af2d9'
+          mkdir -p "$RUNNER_TEMP/r9-recovery"
+          cp "research/minimal_core/analysis/r66_r17_r9_recovery_acceptance_serialization_20261213/probe.py" "research/minimal_core/analysis/r66_r17_r9_recovery_acceptance_serialization_20261213/ci_driver.py" "$RUNNER_TEMP/r9-recovery/"
+          fixed=78697db8eae1471c7291e5d3c8d204175c529a73
+          git show "$fixed:research/minimal_core/r3/typed_handoff_adapter.py" > "$RUNNER_TEMP/r9-recovery/typed_handoff_adapter.py"
+          git show "$fixed:research/minimal_core/r23/memory_image.py" > "$RUNNER_TEMP/r9-recovery/memory_image.py"
+          git show "$fixed:research/minimal_core/r22/lifecycle_common.py" > "$RUNNER_TEMP/r9-recovery/lifecycle_common.py"
+          test "$(git hash-object "$RUNNER_TEMP/r9-recovery/typed_handoff_adapter.py")" = '2bb836f8c4970adc56c27d18b465452046af6093'
+          test "$(git hash-object "$RUNNER_TEMP/r9-recovery/memory_image.py")" = '558ea0c5707d87ec90b36b8e6944f6f909f1cfce'
+          test "$(git hash-object "$RUNNER_TEMP/r9-recovery/lifecycle_common.py")" = '2724d61bf605936d6fed48715a5c9215791dc265'
+          python3 --version > "$RUNNER_TEMP/r9-recovery/python-version.txt"
+      - name: Recover exact R23 historical archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15957991959/zip" > "$RUNNER_TEMP/r9-originals.zip"
+          test "$(sha256sum "$RUNNER_TEMP/r9-originals.zip" | cut -d' ' -f1)" = 'ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05'
+      - name: Evaluate finite historical serialization candidates in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/r9-recovery"
+          python3 -B ci_driver.py train "$RUNNER_TEMP/r9-originals.zip"
+          python3 -B -O ci_driver.py train "$RUNNER_TEMP/r9-originals.zip"
+      - name: Freeze selection and test unused exact keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/r9-recovery"
+          python3 -B ci_driver.py freeze
+          python3 -B ci_driver.py heldout "$RUNNER_TEMP/r9-originals.zip"
+          python3 -B -O ci_driver.py heldout "$RUNNER_TEMP/r9-originals.zip"
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(Path("ci-heldout-"+m+".json").read_text()) for m in ("normal","opt")]
+          plan=json.loads(Path("ci-frozen-plan.json").read_text())
+          ok=all(r["choice"]==plan["choice"] and r["roots_verified"]==25 and r["negative_cases"]==30 and r["original_module_bound"] and not r["authority"] and not r["native_cycle_executed"] for r in rows)
+          if not ok:raise ValueError("diagnostic_contract")
+          admitted=all(r["selected_pass_5_percent"] for r in rows)
+          Path("ci-verdict.json").write_text(json.dumps({"status":"LOCAL_PREFERENCE_ONLY" if admitted else "NO_CHANGE","native_cycle_adoption":False,"authority":False,"independent_native_certification":False,"headroom_135_certified":False},sort_keys=True)+"\n")
+          PY
+      - name: Retain diagnostic and any partial evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: r66-r17-r9-recovery-acceptance-diagnostic
+          path: ${{ runner.temp }}/r9-recovery/
+          if-no-files-found: error
