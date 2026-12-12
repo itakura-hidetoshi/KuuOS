@@ -1,0 +1,21 @@
+{
+  "compressed_bytes": 16852,
+  "compressed_sha256": "435bacb26b7decdc435d3dce6b3ff2e690b65e34a37d3dbc4323f5965865edff",
+  "files": {
+    "merge-binding.json": {
+      "bytes": 31052,
+      "sha256": "d448feff8624f08189d4db91e33606514802993e410427a21d29b359b9e4b159"
+    },
+    "postmerge-observation.json": {
+      "bytes": 145767,
+      "sha256": "b6e7146dc60f181860cf4bd06f7b9604d38ddfe3f431e6b4b747afa50fed360e"
+    },
+    "premerge-snapshot.json": {
+      "bytes": 114026,
+      "sha256": "a4235a6a234224b80ce248382c3ebfdc59b3a2fcc96a325434ed6a25bf6c2ef5"
+    }
+  },
+  "roundtrip_verified": true,
+  "uncompressed_bytes": 309625,
+  "uncompressed_sha256": "4f81c5bcfc16df58d8ff1fb021628d22d70b79ab54ec44a7fa00ccbbe63a6b0a"
+}

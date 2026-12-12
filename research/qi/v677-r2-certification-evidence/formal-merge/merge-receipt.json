@@ -1,0 +1,29 @@
+{
+  "canonical_publisher_run": 49002598631,
+  "codeai_index_run": 49002598460,
+  "evidence_parent_commit": "b50b3a1f0447aff9abd720c105badc842899c00b",
+  "governance_all_five_jobs_success": true,
+  "governance_run": 49000366677,
+  "main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "merge_method": "merge",
+  "merged_at_utc": "2026-12-12T17:15:27Z",
+  "observed_at_utc": "2026-12-12 17:17:29 UTC",
+  "parents": [
+    "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "061b374c7460c0324cccee7ff75cf475def9ecfb"
+  ],
+  "pr": 3761,
+  "premerge_gate_status": "FRESH_PREMERGE_SNAPSHOT_VERIFIED",
+  "protected_draft": true,
+  "protected_head": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+  "protected_pr": 1558,
+  "protected_state": "open",
+  "publication_success_claimed": false,
+  "repository": "itakura-hidetoshi/KuuOS",
+  "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "source_bytes": 8302,
+  "source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+  "source_test_merge_postmerge_tree_equal": true,
+  "status": "MERGED_EXACT_CERTIFIED_TREE_PUBLICATION_PENDING",
+  "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+}

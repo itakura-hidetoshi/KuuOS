@@ -1,0 +1,18 @@
+{
+  "governance_audit_sha256": "1e788680e518526a6b514223ef32bf3a3b026b7260918fa6f99e2f5393bd86c5",
+  "governance_run": 49000366677,
+  "head": "061b374c7460c0324cccee7ff75cf475def9ecfb",
+  "main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "merge_performed": false,
+  "observed_at_utc": "2026-12-12 17:15:17 UTC",
+  "pr": 3761,
+  "protected_head": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+  "protected_pr": 1558,
+  "scope": "Fresh read-only snapshot; authorization is the user request, not this receipt.",
+  "snapshot_sha256": "a4235a6a234224b80ce248382c3ebfdc59b3a2fcc96a325434ed6a25bf6c2ef5",
+  "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+  "status": "FRESH_PREMERGE_SNAPSHOT_VERIFIED",
+  "test_merge": "ed9d343430ca66d57a5d4174f9290db2b94f7139",
+  "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+}
