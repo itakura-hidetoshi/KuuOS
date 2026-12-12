@@ -1,0 +1,29 @@
+name: Qi v6.73 R1 saved evidence byte audit
+on:
+  push:
+    branches:
+      - validation/qi-v673-r1-archive-audit-20261212
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reobserve exact archived ZIP bytes and replay patch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/qi_v673_r1_archive_audit.py
+      - name: Preserve compact success or obstruction receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v673-r1-byte-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v673-archive-audit
+          if-no-files-found: error
+          retention-days: 14
