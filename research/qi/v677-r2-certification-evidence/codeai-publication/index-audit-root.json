@@ -1,0 +1,71 @@
+{
+  "artifact": 16629235073,
+  "auditor_sha256": "eaf22aaff36d6b8490b2feb615ec42707c905e50b6c55afab0bcfca6ea41148f",
+  "bytes": 5089474,
+  "catalog_digest": "3b509f5b9899abca8fd916bac900a5925b35d2439534e2c4379fbb48d579c5bf",
+  "crc_entries": 6,
+  "job": 150722611347,
+  "lean_source_files": 2894,
+  "mcp_binding_sha256": "d448feff8624f08189d4db91e33606514802993e410427a21d29b359b9e4b159",
+  "mcp_metadata_sha256": "5bd35f902cb4cab98b141b62a2fb981a246c3f1a4017f576dbc8cce371b3ae12",
+  "member_sha256": {
+    "c60-gauge.json": "eb584a1780aa15609110256dcf1975feaca7bac1c37884803be598a0d5e078a3",
+    "catalog.json.gz": "a821a7f44038d987ccc9935fa8956cf6ec183a6c9e3c9e84851201a4d40f5e12",
+    "higher-cell.json": "9c4848f55c40ac5fcc868a27171e6d9aba36aa0e0bbcbffd516f44b71ea8d4a9",
+    "living-engi.json": "566a9786852580a137018e950bbb2a8a6967229625f9a588900914bffdfd500a",
+    "observation.json": "30d06e44e8f364bb4d0470f544f294e1f39d3fdac5afbc5c690d8d9991fb84d6",
+    "summary.json": "cd6ff81a6e95b5a8c52b586ce454a932134f264c0f24390c9af11ca9d900295e"
+  },
+  "named_declaration_previews": 35240,
+  "novelty_certified": false,
+  "observed_at_utc": "2026-12-12T17:17:49.583328+00:00",
+  "parse_gaps": 0,
+  "prior_2893_file_entries_unchanged": true,
+  "proof_authority": false,
+  "regressions": {
+    "c60-gauge.json": {
+      "omitted_hits": 0,
+      "proof_authority": false,
+      "status": "REVIEW_REQUIRED",
+      "total_hits": 7
+    },
+    "higher-cell.json": {
+      "omitted_hits": 0,
+      "proof_authority": false,
+      "status": "REVIEW_REQUIRED",
+      "total_hits": 27
+    },
+    "living-engi.json": {
+      "omitted_hits": 0,
+      "proof_authority": false,
+      "status": "REVIEW_REQUIRED",
+      "total_hits": 26
+    }
+  },
+  "run": 49002598460,
+  "scope": "canonical exact-source lexical catalog; not kernel proof or novelty certification",
+  "source_head": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "source_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "status": "PASS",
+  "uncompressed_catalog_sha256": "b4160eb53ad44ac7e6850f286af32b8d9cb97f54445f93d017d9f0cf66530b4e",
+  "v677_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "v677_declarations": 12,
+  "v677_names": [
+    "selectedV677Weight",
+    "selectedV677WeightId",
+    "selectedV677WeightComp",
+    "selectedV677WeightStep",
+    "selectedV677Transport",
+    "selectedV677PreWeight",
+    "selectedV677PostWeight",
+    "selectedV677LeftWeight",
+    "selectedV677RightWeight",
+    "selectedV677BifunctorWeight",
+    "selectedV677ContextSeparated",
+    "selectedV677BifunctorSeparated"
+  ],
+  "v677_signature_previews_recomputed": 12,
+  "v677_source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+  "v677_theorems": 11,
+  "zip_sha256": "aa3bb597bb17e2af998183dc9e04afcf46a42003c035d0334d4f4890948252b2"
+}

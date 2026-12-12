@@ -1,0 +1,169 @@
+{
+  "axiom_queries_lexical": [
+    "selectedV677Weight",
+    "selectedV677WeightId",
+    "selectedV677WeightComp",
+    "selectedV677WeightStep",
+    "selectedV677Transport",
+    "selectedV677PreWeight",
+    "selectedV677PostWeight",
+    "selectedV677LeftWeight",
+    "selectedV677RightWeight",
+    "selectedV677BifunctorWeight",
+    "selectedV677ContextSeparated",
+    "selectedV677BifunctorSeparated"
+  ],
+  "blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "declarations": [
+    {
+      "id": "ab17bb16a19f28928ec93aa624a754fb83d11d10ba3161eee288d83517203b16",
+      "kind": "def",
+      "lexical_block_end_line": 38,
+      "line": 35,
+      "name_lexical": "selectedV677Weight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "372fdec5fbcb73c8ad4a6166e8a0bf0aff2d4a670c175528c292cf9533f789bf",
+      "signature_preview": "def selectedV677Weight {r s : Rte} (f g : Tri r s)\n    {X Y : S f g} (w : X ⟶ Y) : Nat ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "f1918d9c1f09689c4a1df114de429332d2ae3e4c1f8224207df4af03cc639d27",
+      "kind": "theorem",
+      "lexical_block_end_line": 43,
+      "line": 39,
+      "name_lexical": "selectedV677WeightId",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "106202fe3a22e80108e0838139da57ffefa21119dbe64be5c79b7028ddbde0f8",
+      "signature_preview": "theorem selectedV677WeightId {r s : Rte} (f g : Tri r s) (X : S f g) :\n    selectedV677Weight f g (𝟙 X) = 0 ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "ceb8369dd387ac1f8042c46c44753bae2ed06a6d6ed5c7ee77fe03616243d4ef",
+      "kind": "theorem",
+      "lexical_block_end_line": 50,
+      "line": 44,
+      "name_lexical": "selectedV677WeightComp",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "b75715a314b110f9386d573ab59ac562eea42185558023ff0d80f5a0cd3d29ea",
+      "signature_preview": "theorem selectedV677WeightComp {r s : Rte} (f g : Tri r s)\n    {X Y Z : S f g} (u : X ⟶ Y) (v : Y ⟶ Z) :\n    selectedV677Weight f g (u ≫ v) =\n      selectedV677Weight f g u + selectedV677Weight f g v ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "9659eacd9fb77ce4db4e123bf6c48591c24ba826f6c779b90d7ea24795218f2a",
+      "kind": "theorem",
+      "lexical_block_end_line": 58,
+      "line": 51,
+      "name_lexical": "selectedV677WeightStep",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "7242a6d881510c6546bafd6208a2fd85d831e14bbb87c64c82c69c2f5baf3e64",
+      "signature_preview": "theorem selectedV677WeightStep {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (w : Five alpha beta) :\n    selectedV677Weight f g (step w) = selectedV676Weight w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "31a14a375dd6bd734481ea8008f1e97ea7f9ba5373e9eb0acf02a28643f19e09",
+      "kind": "theorem",
+      "lexical_block_end_line": 73,
+      "line": 59,
+      "name_lexical": "selectedV677Transport",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "bddb8eb7e79f0e7a0e9479ba8fdac9f91ea8ab7e74a68ee6eb89795e5f2cebd4",
+      "signature_preview": "theorem selectedV677Transport {r s t u : Rte} (f g : Tri r s) (k l : Tri t u)\n    (F : S f g ⥤ S k l)\n    (hs : ∀ {alpha beta : Four f g} (w : Five alpha beta),\n      selectedV677Weight k l (F.map (step w)) = selectedV677Weight f g (step w)) :\n    ∀ {X Y : S f g} (w : X ⟶ Y),\n      selectedV677Weight k l (F.map w) = selectedV677Weight f g w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "e558e38c8b78978081c69bd45c652fbabe7b63cc6e4d2130625479af7f831669",
+      "kind": "theorem",
+      "lexical_block_end_line": 85,
+      "line": 74,
+      "name_lexical": "selectedV677PreWeight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "7d1de1bca8298e83f6a44144f576c7d6ec26697f28f210f2eca78cb1a4708c60",
+      "signature_preview": "theorem selectedV677PreWeight {r s t : Rte} (k : Tri r s) (f g : Tri s t)\n    {X Y : S f g} (w : X ⟶ Y) :\n    selectedV677Weight (.trans k f) (.trans k g) ((selectedV675Pre k f g).map w) =\n      selectedV677Weight f g w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "ff1b6a0c0837767f1822a149364ddb6f5480ee0bf05a0d2b4f5053977c21b67c",
+      "kind": "theorem",
+      "lexical_block_end_line": 97,
+      "line": 86,
+      "name_lexical": "selectedV677PostWeight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "904ad6c4569066377e8130af7cf89ec0ad2479178254ddae269005d93bc6914a",
+      "signature_preview": "theorem selectedV677PostWeight {r s t : Rte} (f g : Tri r s) (k : Tri s t)\n    {X Y : S f g} (w : X ⟶ Y) :\n    selectedV677Weight (.trans f k) (.trans g k) ((selectedV675Post f g k).map w) =\n      selectedV677Weight f g w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "b4560707685c3615d928028cce32bed40818fa1606ce84b3f9cbe51c7f574450",
+      "kind": "theorem",
+      "lexical_block_end_line": 110,
+      "line": 98,
+      "name_lexical": "selectedV677LeftWeight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "6de7f72102efbb45ba7f627f249feed6bddcf7fb9b6599e8c0d4feb8949d7c67",
+      "signature_preview": "theorem selectedV677LeftWeight {r s : Rte} (f g : Tri r s) {h : Tri r s}\n    (beta0 : Four g h) {X Y : S f g} (w : X ⟶ Y) :\n    selectedV677Weight f h ((selectedV675Left f g beta0).map w) =\n      selectedV677Weight f g w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "7f2230bd04b95cf2375f57be1ef0ca5e81994f7b1cf4872757d0d4edcf297c32",
+      "kind": "theorem",
+      "lexical_block_end_line": 124,
+      "line": 111,
+      "name_lexical": "selectedV677RightWeight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "8d88c3625817a723cfa992782f4f7827f132dd251cc55ed6d3ba4283e37ea44c",
+      "signature_preview": "theorem selectedV677RightWeight {r s : Rte} {f g : Tri r s}\n    (alpha0 : Four f g) (h : Tri r s) {X Y : S g h} (w : X ⟶ Y) :\n    selectedV677Weight f h ((selectedV675Right alpha0 h).map w) =\n      selectedV677Weight g h w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "576cf3ca14f737539b938b51cc66d80bd370bea0c95adb0202d8ec73833594a5",
+      "kind": "theorem",
+      "lexical_block_end_line": 139,
+      "line": 125,
+      "name_lexical": "selectedV677BifunctorWeight",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "a5e30f99ed9c1e54e686fc970f24331d66372d55c94626039be191dfd72de60d",
+      "signature_preview": "theorem selectedV677BifunctorWeight {r s : Rte} (f g h : Tri r s)\n    {A A' : S f g} {B B' : S g h} (u : A ⟶ A') (v : B ⟶ B') :\n    selectedV677Weight f h ((selectedV676Bifunctor f g h).map\n      (⟨u,v⟩ : (A,B) ⟶ (A',B'))) =\n      selectedV677Weight f g u + selectedV677Weight g h v ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "e6defc3dd0867350ad139f3bb9b00dc88cdec7fc73652f54ae586de0a456e5f5",
+      "kind": "theorem",
+      "lexical_block_end_line": 150,
+      "line": 140,
+      "name_lexical": "selectedV677ContextSeparated",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "d9001e9ea1a2887dfc75ea2c6c8c6c17d4efdb600f2f79abfcf5f7a49409991b",
+      "signature_preview": "theorem selectedV677ContextSeparated {r s t u : Rte} (f g : Tri r s) (k l : Tri t u)\n    (F : S f g ⥤ S k l)\n    (hF : ∀ {X Y : S f g} (w : X ⟶ Y),\n      selectedV677Weight k l (F.map w) = selectedV677Weight f g w)\n    {X Y : S f g} (v w : X ⟶ Y)\n    (hne : selectedV677Weight f g v ≠ selectedV677Weight f g w) :\n    F.map v ≠ F.map w ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    },
+    {
+      "id": "852646faffb8615d6aa86c5000fe56386792c97967604afe6e930f0e975a20c5",
+      "kind": "theorem",
+      "lexical_block_end_line": 178,
+      "line": 151,
+      "name_lexical": "selectedV677BifunctorSeparated",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "signature_boundary_seen": true,
+      "signature_digest": "c790f0d13923a703d06feb5bac69238c0fddeb59cdc9e95e4a1f3606e9323605",
+      "signature_preview": "theorem selectedV677BifunctorSeparated {r s : Rte} (f g h : Tri r s)\n    {A A' : S f g} {B B' : S g h}\n    (u u' : A ⟶ A') (v v' : B ⟶ B')\n    (hne : selectedV677Weight f g u + selectedV677Weight g h v ≠\n      selectedV677Weight f g u' + selectedV677Weight g h v') :\n    (selectedV676Bifunctor f g h).map (⟨u,v⟩ : (A,B) ⟶ (A',B')) ≠\n      (selectedV676Bifunctor f g h).map (⟨u',v'⟩ : (A,B) ⟶ (A',B')) ",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45"
+    }
+  ],
+  "imports": [
+    "KUOS.Architecture.QiC60StrictKuuHigherBifunctorObstructionV6_76"
+  ],
+  "module_path_lexical": "KUOS.Architecture.QiC60StrictKuuContextualObstructionTransportV6_77",
+  "parse_status": "LEXICAL_ONLY",
+  "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean"
+}
