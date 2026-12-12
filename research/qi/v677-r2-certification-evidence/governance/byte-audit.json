@@ -1,0 +1,173 @@
+{
+  "all_jobs_success": 5,
+  "artifacts": {
+    "16627654294": {
+      "bytes": 7281,
+      "crc_entries": 2,
+      "member_sha256": {
+        "audit-report.md": "e59d4776a64b6c90b2fcd460217a44fce90db4210912adf0b23bd945cf595273",
+        "audit-summary.json": "e37b093d7e0dde1b65241bd95febd988add474a362914c1b5d3191e23d6694b8"
+      },
+      "name": "audit-summary-49000366677-1",
+      "sha256": "3102b3691a4e12df8601a82547bb8e611d7ffd9d53ffd2056fc07840d768bd37"
+    },
+    "16627732709": {
+      "bytes": 918,
+      "crc_entries": 2,
+      "member_sha256": {
+        "workflow-integrity/check.log": "8bdc7b67d475deeeeef8605d926ccdf53d12517fc6242e9f403595e0df0027ee",
+        "workflow-integrity/receipt.json": "b47e669a203e8a80085ad6e69172e80c1c4a2d9fd2ecf9a3c89b4e587c661b98"
+      },
+      "name": "audit-check-workflow-integrity-49000366677-1",
+      "sha256": "9d5792aaeae44f085e58dc289868f61a4b27459364afcf0c948dc1d16a7e55e9"
+    },
+    "16627981143": {
+      "bytes": 5167,
+      "crc_entries": 1,
+      "member_sha256": {
+        "selection.json": "d5e8d4231e1cc035fa4131f3879f3e97904d298d41a7ea5e92a3c0afc9a763fd"
+      },
+      "name": "audit-selection-49000366677-1",
+      "sha256": "c003464671fdfb1e563768030f70b9be75e83ddcabd0345fae1ef65899cb0742"
+    },
+    "16628081341": {
+      "bytes": 24976,
+      "crc_entries": 2,
+      "member_sha256": {
+        "kuu-independent-foundation/check.log": "dba683bf84347b43dbee3be8dab2493b158aaa28a2f9a031d37b39079d52ac93",
+        "kuu-independent-foundation/receipt.json": "2931b278ea706ff8e208d07792b69fadac089198325a5e930ca64636e6423536"
+      },
+      "name": "audit-check-kuu-independent-foundation-49000366677-1",
+      "sha256": "b5ddff285336031bfe20b421c45f0baa67b1aa0f3e55e4d245cf8ede82468a97"
+    },
+    "16628319045": {
+      "bytes": 109705,
+      "crc_entries": 3,
+      "member_sha256": {
+        "lean-formal/base-overlay.json": "586fa1b3a89f1648829f01ba264e7e13cf8181e6b1fa3ead1441b7cf353065a0",
+        "lean-formal/check.log": "b2471d683cd6f05a2728d8bafcd5f58f76a2f979852bf7456c9ac53d8349cfad",
+        "lean-formal/receipt.json": "772132444d047a6a58262c1d76b6ad366e1985d2895eeace82b38461919dfb81"
+      },
+      "name": "audit-check-lean-formal-49000366677-1",
+      "sha256": "62c2efc4b21fec65fc57eac1947252263bbf70d7b70cb6f977cd4d2d56ed4fe8"
+    }
+  },
+  "axioms_equal_independent": true,
+  "base": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "base_overlay": {
+    "base": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "ci_authority": false,
+    "evidence": {
+      "artifact_digest": "aa3d46af31cc30f8fb9efa5ceb49b5f5b35c735936410decf703e96959410c00",
+      "artifact_id": 16615516044,
+      "artifact_size": 940783280,
+      "job_id": 150620340300,
+      "run_attempt": 1,
+      "run_id": 48970616996,
+      "scope_digest": "97fdd7a99c9b00803888ad687647baeb9705594f7f2a00e9483a786b1dbf8c2b",
+      "source_head": "0f1bc92f4460aec84d1265eb9a298633069d36a9"
+    },
+    "head": "061b374c7460c0324cccee7ff75cf475def9ecfb",
+    "merge": "ed9d343430ca66d57a5d4174f9290db2b94f7139",
+    "merge_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+    "new_lean_paths": [
+      "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean"
+    ],
+    "proof_authority": false,
+    "scope_digest": "97fdd7a99c9b00803888ad687647baeb9705594f7f2a00e9483a786b1dbf8c2b",
+    "status": "VERIFIED_BASE_OVERLAY_RESTORED",
+    "strict_lean_still_required": true
+  },
+  "errors": 0,
+  "exact_axiom_sets": {
+    "selectedV677BifunctorSeparated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677BifunctorWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677ContextSeparated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677LeftWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677PostWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677PreWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677RightWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Transport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Weight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightId": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightStep": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "head": "061b374c7460c0324cccee7ff75cf475def9ecfb",
+  "individual_theorems_from_independent": 11,
+  "jobs": {
+    "Governance gate and audit summary": 150720874842,
+    "Independent Kuu core and retained public proof API": 150715518415,
+    "Select impacted audit checks": 150715388381,
+    "Strict Lean formal validation": 150715518363,
+    "Workflow consolidation integrity": 150715518388
+  },
+  "lean_seconds": 767.433,
+  "main_reobservation_still_required_before_merge": true,
+  "merge_performed": false,
+  "new_declaration_axioms": 12,
+  "parent_declarations_from_independent": 540,
+  "pr": 3761,
+  "run": 49000366677,
+  "scope": "Downloaded current-base Governance artifacts and saved raw job log; no local Lean rerun",
+  "selected_module": "KUOS.Architecture.QiC60StrictKuuContextualObstructionTransportV6_77",
+  "selection_sha256": "d5e8d4231e1cc035fa4131f3879f3e97904d298d41a7ea5e92a3c0afc9a763fd",
+  "sorryAx": 0,
+  "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "source_only": true,
+  "source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+  "status": "V677_R2_CURRENT_BASE_GOVERNANCE_BYTES_VERIFIED",
+  "strict_command": [
+    "lake",
+    "-KleanArgs=-DwarningAsError=true",
+    "-KleanArgs=-DsorryAsError=true",
+    "build",
+    "KUOS.Architecture.QiC60StrictKuuContextualObstructionTransportV6_77"
+  ],
+  "strict_job_log_sha256": "0fcde6bbacdaa454c1fe65dd144fa9f7bbc6f064f06a8a3dda04066dabceacae",
+  "test_merge": "ed9d343430ca66d57a5d4174f9290db2b94f7139",
+  "test_merge_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "warnings": 0
+}

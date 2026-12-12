@@ -1,0 +1,10 @@
+{
+  "status": "ROOT_REPLAY_MATCHES_AGENT_AUDIT_BYTES",
+  "governance_run": 49000366677,
+  "summary_sha256": "1e788680e518526a6b514223ef32bf3a3b026b7260918fa6f99e2f5393bd86c5",
+  "five_artifacts_rehashed": true,
+  "all_zip_crc": true,
+  "exact_axioms_match_independent": true,
+  "no_local_lean_rerun": true,
+  "merge_performed": false
+}
