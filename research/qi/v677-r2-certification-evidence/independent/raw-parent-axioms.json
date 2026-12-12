@@ -1,0 +1,2527 @@
+{
+  "KUOS.Architecture.QiC60SharedEdgeV655H.SelectedV655HEndpoint": [],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.SelectedV655HRawCompatible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HAllDifferences": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HAtIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HCollapse": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HDifference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HEncode": [],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HEncode_difference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HEndpoint_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HFamily": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HFamily_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HFamily_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HFamily_raw_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HGlobalIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HLoop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HLoop_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HRaw_difference_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HRaw_residue": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HRaw_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HRaw_wordClass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HResidue": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HResidue_invariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HWeakRecovery_obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HWeakWordRecovery_obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HWordClass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV655H.selectedV655HWordClass_invariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.SelectedV656NOldOverlap": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.SelectedV656NStepData": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAcross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAllEdgesConnected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAnchor": [],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAppendFive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAtRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NAtRoot_common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NBetween": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NCommonWord": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NCrossObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NCrossWord": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NDartSlot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NDartToAnchor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NFormalWord": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NFromNorth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NFromOld": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NJointWord": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NNoDirect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NOldSites": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NOldSites_roundtrip": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NOverlapEquiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NPathFour": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NPhysicalPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NRealizeWord": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NReanchor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NReanchorRoundTrip": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NReverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NRootedRecovery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NShared_ext": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NSites": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NSites_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NStar_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NSwap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NToEdge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NToOld": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NViaSite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV656N.selectedV656NWithinPentagon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.SelectedV657Aligned": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.SelectedV657Potential": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657Bridge": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657BridgeCompose": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657BridgeReverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657BridgeUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657CyclePathIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657CyclePotential": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657CycleSteps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657CycleTermsDistinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657Existence_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657FromSteps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657HolonomyObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657LoopTrivial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657OwnAlignment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657PathAligned": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657PathIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV657.selectedV657Steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.SelectedV658FiniteCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.SelectedV658Generator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.SelectedV658Index": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.SelectedV658PathIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658AlignedOfFinite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658FaceDec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658FiniteOfPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658Finite_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658GeneratorCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658GeneratorEquiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658GeneratorFintype": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658GeneratorObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658Generators": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658IndexCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658MemStar": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658PathOfFinite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658RootIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658StarDec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV658.selectedV658StarEdges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.SelectedV659ArmCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.SelectedV659ArmIndex": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.SelectedV659SiteAnchor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.SelectedV659SiteCoherence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659AllStarsNonempty": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659Anchor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmIndexCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmIndexFintypeCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmPathSelf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmRootAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmRootEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659ArmTarget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659Arms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659FiniteOfLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659LocalOfPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659Local_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV659.selectedV659SiteObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.SelectedV660CycleCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.SelectedV660CycleIndex": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.SelectedV660Link": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660AlignedOfArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Anchor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660AnchorEdge": [],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660AnchorMem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ArmEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ArmWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660CycleArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660CycleArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660CycleCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660CycleObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660CycleOfPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Cycle_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Data": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660EquationAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660EquationAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Forward": [],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660LinkArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660LinkEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660LinkPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Parent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentFacts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentLabel": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentLink": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentLinkArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentRank": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660ParentSite": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Rank": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660Root": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeArmEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeLinkComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeParentInjective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreePath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreePathStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreePotential": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV660.selectedV660TreeSubset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.SelectedV661BoundaryPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.SelectedV661FaceComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.SelectedV661VertexCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661Adjacent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661AdjacentDec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661AdjacentWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661AnchorEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661BoundaryEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661CycleDisjoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661CyclePartition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661DartAt": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661DartStar": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661FaceArmCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661FaceArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661FaceHolonomy_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661FaceObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661FacePathData": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661IsFace": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661IsVertex": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661NoEdgeArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661Reach": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661ReachPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661ReachThree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661TreeVertexOnly": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexArmCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexCycleCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexCycles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexEquationAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV661.selectedV661VertexStepEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.SelectedV662Chain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.SelectedV662FaceCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.SelectedV662Label": [],
+  "KUOS.Architecture.QiC60SharedEdgeV662.SelectedV662Oriented": [],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662BoundaryChain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662ChainPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662ChainRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662Data": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662Earlier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662EarlierArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662Face": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662FaceArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662FaceBoundaryObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662FaceBoundary_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662FaceCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662Faces": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662FacesOfPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662From": [],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662LinkRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662OnFace": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662OtherArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662OtherSubset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotLabel": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotMem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662PivotOnFace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662To": [],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662VertexOfFaces": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkChain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkChecked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkLink": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkLinkLabel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkLinkLabelExportStatement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkOK": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WalkOKDec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662Word": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV662.selectedV662WordExact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.SelectedV663CornerCheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.SelectedV663CornerIndex": [],
+  "KUOS.Architecture.QiC60SharedEdgeV663.SelectedV663Rule": [],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Arm": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ArmsOfCorners": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663At": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornerCoherence_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornerCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornerCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornerFacts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornerObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663CornersOfPath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Dart": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ExactPair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Face": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663FaceBoundary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663FaceComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663FaceWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663FillArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663From": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Known": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663KnownDec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663KnownSound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Label": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663PathOfRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663PhysicalCorners": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663PhysicalCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Prev": [],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Replay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ReplayChecked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ReplayDec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ReplaySound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Retained": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663RootCorner": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663RootLabel": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663Schedule": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663ScheduleExact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663SourceArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663StepEquation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663StepRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663TargetArm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663To": [],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663TransferStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV663.selectedV663VertexWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.SelectedV664Rel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.SelectedV664Space": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Conditions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664CornerObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664GlobalDescent_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664GlobalRaw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664GlobalRespects_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664GlobalStrict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664GlobalStrict_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Map_exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Project": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Project_exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Relations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664RespectsOfFactor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664Respects_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664StrictPathIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV664.selectedV664StrictRestrict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.SelectedV665Compatible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.SelectedV665Components": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.SelectedV665FlagComparisons": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.SelectedV665GeneratorNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.SelectedV665Receiver": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665CheckCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665ComparisonEquiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Eval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665FaceReflect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665FlagEquiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665FlagLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665FlagRead": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift_app": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift_read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Lift_site_app": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665PathNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665RawComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Read_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Restrict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV665.selectedV665Unique_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Components": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666GeneratorClosed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666GlobalHorizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Global_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Global_interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Lift_horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Lift_interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666LocalHorizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Local_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Local_interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666NativeAssoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Receiver": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Restrict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Site_app": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666StrictAssoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666StrictInterchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666StrictLeftUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666StrictRightUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV666.selectedV666Unique_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Assoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocInvLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocRestrict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667AssocSite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667LeftLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667LeftLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667LeftSite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Pentagon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667PentagonLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667PentagonLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667RightLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667RightLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667RightSite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Triangle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667TriangleLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667TriangleLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV667.selectedV667Unit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.SelectedV668LocalReceiver": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.SelectedV668Object": [],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668AssocNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668Bicategory": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668Eval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668Eval_assoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668Eval_horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668FlagReflect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668GlobalHorizontalFunctor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668Hom_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668HorizontalLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LeftNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalCategory": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalFaceReflect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalFullyFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalHomEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalHomEquivalence_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalHorizontalFunctor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalLiftFunctor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668LocalSurjective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668NoNOne": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV668.selectedV668RightNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.SelectedV669Object": [],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Assoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669AssocRetained": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Bicategory": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Descent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669HomEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669HomEquivalence_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669HomFunctor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669LocalObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669MapOneSurjective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669ObjectSurjective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Prelax": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669ReadIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Reflect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV669.selectedV669Right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.SelectedV670Isomorphism": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Isomorphism": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Lift_comp_read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Lift_underlying": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670LocalObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670ReadCore": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670ReadHom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670ReadHom_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670ReadHorizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV670.selectedV670Read_comp_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.SelectedV671Coherent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.SelectedV671Raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.SelectedV671Squares": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.SelectedV671Steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.SelectedV671Witnessed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671ActualLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671ActualRead": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Compatible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671HorizontalRaw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Horizontal_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift_app": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift_eq_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift_horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Lift_read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Natural_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671NoNOne": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671OfNatural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671ReadRaw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671ReadRaw_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Read_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671StepsOf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV671.selectedV671Unique_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Horizontal_raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Lift_horizontal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Lift_interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672SameDescent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Squares": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Step_raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV672.selectedV672Steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.SelectedV673Parallel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673IsTrans": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673Parallel_not_subsingleton": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673PathDistinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673PathLeft": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673PathRight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV673.selectedV673StartsWithTrans": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.SelectedV674Obj": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.SelectedV674Rel": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.SelectedV674Space": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Arrow": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674InterchangeStillDistinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674ObserverUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Project": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Quiver": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674RawWeight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674RawWeight_arrow": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Relations": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Step": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Step_assoc": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Step_comp": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Step_exact": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Step_refl": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Weight": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674WeightObserver": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674WeightPrefunctor": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674WeightRespects": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Weight_sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV674.selectedV674Weight_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.SelectedV675Rel": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.SelectedV675Space": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Comp": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Exact": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675LeftPref": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675LeftRaw": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675LeftRespects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675LeftStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675MiddleFour": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675ObserverUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675OldPostObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675OldPreObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675OldToNew": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Post": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PostIdentity": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PostPref": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PostRaw": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PostRespects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PostStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Pre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PreIdentity": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PrePref": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PreRaw": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PreRespects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675PreStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Project": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Refl": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Relations": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675RightPref": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675RightRaw": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675RightRespects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675RightStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675SplitLR": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675SplitRL": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV675.selectedV675Step": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Bifunctor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676BifunctorStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Induction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Interchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676InterchangeStillDistinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676LeftInvariant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Observer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676ObserverStep": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676PostInvariant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676PreInvariant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676RawInvariant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676RawWeight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676RawWeightArrow": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676RetainsLoop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676RightInvariant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Square": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676SquareGenerator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676Weight": [
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676WeightPref": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676WeightRespects": [
+    "Quot.sound",
+    "propext"
+  ],
+  "KUOS.Architecture.QiC60SharedEdgeV676.selectedV676WeightSound": [
+    "Quot.sound",
+    "propext"
+  ]
+}

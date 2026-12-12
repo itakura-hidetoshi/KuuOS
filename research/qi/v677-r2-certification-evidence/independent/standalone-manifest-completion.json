@@ -1,0 +1,13 @@
+{
+  "status": "STANDALONE_PARENT_AXIOM_MANIFEST_COMPLETED",
+  "prior_commit": "ea39f52304946a22419655b60d320bc8a8c6e5d5",
+  "new_file": "research/qi/v677-r2-certification-evidence/independent/raw-parent-axioms.json",
+  "bytes": 66486,
+  "sha256": "c5506e9b4b888d08e3edeb8329f809aadcd8afc6cb6fa8157a42ca6444ef8f9c",
+  "blob": "2e7e2630ca607c1ef64bfb7b4aa0b815de490923",
+  "already_preserved_in_bundle": "root-observations/raw-parent-axioms.json",
+  "preservation_manifest_unmodified": true,
+  "proof_results_unmodified": true,
+  "source_unmodified": true,
+  "previous_eight_file_observation_preserved": true
+}
