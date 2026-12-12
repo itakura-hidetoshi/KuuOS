@@ -229,3 +229,4 @@
 - 09.01：[経験の帰属と担い手の先在](readings/09-01.md)・[Lean単体検査](verification/09-01-lean-web-01.md)。
 - 09.02：[同時の存在、先在、原因を分ける](readings/09-02.md)・[Lean単体検査](verification/09-02-lean-web-01.md)。
 - 09.03：[何により知り、何により仮設するか](readings/09-03.md)・[Lean単体検査](verification/09-03-lean-web-01.md)。
+- 09.04：[一方向の分離と取得の譬え](readings/09-04.md)・[Lean単体検査](verification/09-04-lean-web-01.md)。
