@@ -1,0 +1,138 @@
+{
+  "schema": "qi_v676_r6_formal_integration_observation_v1",
+  "status": "MERGED_PUBLICATION_PENDING",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "pr": 3760,
+  "merge_method": "merge",
+  "merged_commit": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "merged_at": "2026-12-12T11:48:46Z",
+  "parents": [
+    "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "50e126348a581b771c6a08ef4c51adbb51f5ee50"
+  ],
+  "source": {
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+    "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+    "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d",
+    "unchanged_from_independent": true
+  },
+  "tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "source_candidate_test_merge_integrated_tree_equal": true,
+  "governance": {
+    "status": "PASS",
+    "run": 48969213444,
+    "attempt": 1,
+    "base": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "head": "50e126348a581b771c6a08ef4c51adbb51f5ee50",
+    "test_merge": "5593334973c1ef76f461526ef135f28f9bee9794",
+    "tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+    "selection_sha256": "84609296904990f9fceaedb59102262dc76e2eb2df88c891370db96c28897232",
+    "lean_receipt_sha256": "a72bcdf85e94058a3ef7c57e57da17525faa3fe170a059cb718b0e065ffcc1ab",
+    "lean_log_sha256": "bf5fbc7bdca1e9442946a3b9e4ddf91eb13e3776315391da5246f00725709978",
+    "summary_sha256": "8922be5ce0d9a452a6410f03e85039ba165bf0611d4bcda87e896e2b7b3c420e",
+    "actual_lean_seconds": 557.795,
+    "all_21_axioms_equal_to_independent": true,
+    "errors": 0,
+    "warnings": 0,
+    "sorryAx": 0,
+    "selected_checks": [
+      "lean-formal",
+      "kuu-independent-foundation",
+      "workflow-integrity"
+    ],
+    "artifacts": [
+      {
+        "id": 16614627811,
+        "bytes": 5167,
+        "sha256": "237869cbce23a28c932ef431333d2d3a84506ad22a030f093f317a5bc6bc0bcd",
+        "crc_entries": 1
+      },
+      {
+        "id": 16615150150,
+        "bytes": 24975,
+        "sha256": "a1bfe0cec3a4a231ab21e7595d4d98d444a025e20207371dfe54a14a279e4716",
+        "crc_entries": 2
+      },
+      {
+        "id": 16614568248,
+        "bytes": 919,
+        "sha256": "69e587feb9415ca7fb3ca027b87ba8ef588e54fb06277ee12d858ac0ae718a66",
+        "crc_entries": 2
+      },
+      {
+        "id": 16614754550,
+        "bytes": 109281,
+        "sha256": "4ee8998aea3a365f96c165ce925bfc246c9dc74e7a302284400f79e0b524127c",
+        "crc_entries": 3
+      },
+      {
+        "id": 16615325916,
+        "bytes": 7272,
+        "sha256": "8b8b93acb96dae94ccf1db8b96904f62a6b5cc92e55fc64890c338cc612f64fb",
+        "crc_entries": 2
+      }
+    ]
+  },
+  "governance_jobs": [
+    {
+      "id": 150615921457,
+      "name": "Select impacted audit checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150616023446,
+      "name": "Independent Kuu core and retained public proof API",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150616023463,
+      "name": "Workflow consolidation integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150616023472,
+      "name": "Strict Lean formal validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150619811554,
+      "name": "Governance gate and audit summary",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "governance_statuses": [
+    {
+      "context": "chatgpt-ci-receipt/KuuOS Strict Lean formal validation",
+      "state": "success",
+      "target_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48969213444"
+    },
+    {
+      "context": "chatgpt-ci-receipt/KuuOS exact-head terminal",
+      "state": "success",
+      "target_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48969213444"
+    }
+  ],
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4"
+  },
+  "pins": {
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "lean_lsp_mcp": "0.30.0"
+  },
+  "publication": {
+    "canonical_cache_run": 48970616996,
+    "codeai_library_index_run": 48970617004,
+    "completed": false
+  },
+  "previous_evidence_commit": "e9c9f0f9bffdcf04aeffe61473dfcc5e2f5d6f82",
+  "authority_boundary": "Records retrieved execution evidence and completed Git operations; does not grant proof, global truth, or additional authority."
+}
