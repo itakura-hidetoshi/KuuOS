@@ -124,3 +124,38 @@ GitHubへの書き込みをして良い。ユーザーが指示した研究・�
 GitHub MCPによる候補保存、コミット、CI起動、証拠追記、正式PR作成を許可する。
 認証・Governanceを満たした正式統合も、ユーザーの指示の範囲で許可する。
 読み取り専用と明示された監査や権限外の操作は除く。
+
+## Observation scope is not a development-wide write prohibition (2026-12-13)
+
+The repository owner's 2026-12-13 instruction explicitly distinguishes
+read-only observation from authorized development.
+
+- **Observation-only scope:** read-only restrictions apply to the particular
+  audit, status observation, fixed evidence retrieval, or handoff preparation
+  for which they were specified. Preserve the original evidence and never
+  mutate a protected object during that observation.
+- **Development scope:** when the owner asks to proceed or continue active
+  KuuOS development or research (including 「進めて」「続けて」), GitHub
+  writes are permitted for ordinary operations in the established scope:
+  append-only candidate and evidence commits, isolated research branches,
+  Sandbox and separate-runner independent CI, repairs, formal PRs, and
+  formal merge commits after the applicable verification and governance gates.
+- A historical handoff sentence such as "this observation was read-only" or
+  "no new commits or CI were started in this turn" records the past action;
+  it is NOT a standing prohibition on subsequent authorized development.
+  Do not propagate an observation-specific read-only restriction to an entire
+  development workflow, or demand another confirmation solely because the
+  preceding observation was read-only.
+- A currently explicit read-only request, protected PR #1558, immutable
+  historical packets, fixed proof pins, unrelated branches, and the limits
+  of the actual connector permissions remain binding. No force push,
+  overwrite of immutable evidence, relaxation of proof conditions, or bypass
+  of CodeAI, Sandbox, independent CI, or governance is authorized by this
+  clarification. Observation does not confer proof or merge authority.
+
+観測のための読み取り専用規定は、その観測・監査工程だけに適用する。
+開発全体に誤って拡張しない。研究・開発の継続指示（「進めて」「続けて」）
+がある場合、確立済みの作業範囲内ではGitHubへの書き込み、候補保存、CI起動、
+修復、正式PR提出および認証・Governance成立後の正式統合を行ってよい。
+継承文中の過去の読み取り専用観測は、後続開発の恒久的な書き込み禁止ではない。
+現行の明示的な制約、保護対象、追記専用証拠、既存の認証規律は保持する。
