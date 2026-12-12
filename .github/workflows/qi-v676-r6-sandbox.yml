@@ -1,0 +1,224 @@
+name: Qi v6.76 R6 CodeAI higher bifunctor and obstruction preservation sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v676-r6-higher-bifunctor-20261212
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact parent archives and bind audited evaluation helpers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          retrieve() {
+            local label="$1" run="$2" art="$3" size="$4" digest="$5"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$RUNNER_TEMP/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$RUNNER_TEMP/$label.zip"
+            test "$(wc -c < "$RUNNER_TEMP/$label.zip")" = "$size"
+            echo "$digest  $RUNNER_TEMP/$label.zip" | sha256sum --check
+          }
+          retrieve v676-r5-failure 48954337825 16609235429 147479435 912312a2d108e5bccb93d42e42831e2d83419e3e6b1cef8d27d31aec0401c25e
+          retrieve v676-r4-failure 48951418456 16607394915 147458901 3c457820ed971f4530bc361a4aeeeecf45c86ca6c6bb096b546e69b81ccd7e0d
+          retrieve v676-r3-failure 48948840724 16606139218 589199165 a75a978e759c29751342b872b2ec95888c92a5bd3614fcb759403d48f7ad9fff
+          retrieve v676-r2-failure 48945775967 16605385288 294542118 353773bd06824c59b8bd579715af878a33e7dc858ed548d129bfc82c2744085a
+          retrieve v676-r1-failure 48942537967 16603912119 147424768 f86edad4102c19d7852c789420ce3a42b6721d423bb7aa33df4247025200f975
+          retrieve v675-independent 48935734192 16600359601 99101433 d3a745b753b21f1abb0b6e26bc62958a3d85a79e968a8e2abcb615bbe61de213
+          retrieve v675-r1-failure 48931482135 16599560586 24240842 abb057b2a4e565b91041b9c269ced1b400d436fa45cd777686aa7d4e508defcb
+          retrieve v674-independent 48926581306 16595504772 17106897 a008b4cd23b50d66792ef1079f7eea654bee9484295221410e4d390352727180
+          retrieve v674-r2-failure 48914229437 16589639110 3652654 bd16442c3d7739b5029c0429e93dc0faf8780ab51fc6d551d9c2a9484d4aa000
+          retrieve v674-r1-failure 48911542958 16590481288 1887428 33bf2b151f38977202d20fa46f995ba29e2e41e8ba9c0187c01d6c71c2897107
+          retrieve v673-independent 48902541964 16585192408 958263461 f4a2b7be793d5c8e62765b3e2291627a122f6844c9768648d1f08d132b6d569e
+          retrieve v673-archive-audit 48905967758 16585799785 180048 2f80e8d96d3b406dfba3b9d957d7472bacc1207d08e954f3b227bed44effa3da
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48898010529" > "$RUNNER_TEMP/v673-r1-sandbox-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16582820308" > "$RUNNER_TEMP/v673-r1-sandbox-artifact.json"
+          retrieve v672-independent 48876305329 16569289890 319082508 a835b18e405f54837bfbfc1658a5e1826ed501b2ba0a9428d6f32bbcd9b0d0fb
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48871063792" > "$RUNNER_TEMP/v672-r1-sandbox-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16568801214" > "$RUNNER_TEMP/v672-r1-sandbox-artifact.json"
+          retrieve v671-independent 48801679161 16534665668 81355044 42a8d8b06936cdfc09ec1c59abc3cc3ad8d2dc4c5cdf06390456d2b9a6472469
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48797761715" > "$RUNNER_TEMP/v671-r2-sandbox-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16530406247" > "$RUNNER_TEMP/v671-r2-sandbox-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48785405182" > "$RUNNER_TEMP/v671-r1-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16523816820" > "$RUNNER_TEMP/v671-r1-artifact.json"
+          retrieve v670-independent 48778649636 16520556162 76614333 fb6927fec3cb8fca898965acf934f37620fa33130e381bc053e6d89e39a8210d
+          retrieve v670-r2-sandbox 48775215579 16519831638 75091961 50455590e1e0b6ddc87b0e43d154140baeaf5eadcf45e576bdc65b73a7c92960
+          retrieve v670-r1 48772551737 16517667450 73563859 34d201a7cd17c246dbf0213049507f2a55b63283c3883255f399d49b49210c13
+          retrieve v669-independent 48763876059 16512372642 72460911 5c49fba49a5ed69d7baa0caab879d12821b09b3d804177fc2ed7ed73c1f1ec0c
+          retrieve v669-r3-sandbox 48760169180 16509848704 71019379 f3003121d9d6bbc87d62e638083bb5b0e16caa12db950405fad67e43d6f18f7d
+          retrieve v669-r2 48755636680 16507747252 35320097 12f202ffef62e745eb5b6141351acd6da8361b9c5189685961cbe862dec3198c
+          retrieve v669-r1 48752505064 16505775620 17708449 0c70a3a6c7c363b0ded8518bddec7ac21213c85cb20b184cdb77b1a721ab8883
+          retrieve v668-independent 48735066140 16497670596 9817951 2da35f035661d6c8faf202bc3001403b09f2068e99d96f94c5b3fbe85c3a7bdd
+          retrieve v668-r1 48721664005 16490164921 6995683 1c9295a01ac7036f4b20f14f04c6bb459a9b0677f30f727ceb1a833fde42b1c2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48721664005/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/v668-r1-jobs.json"
+          retrieve v667-independent 48716322361 16488163732 6128312 c2b7a1bbbb52a910507c6ee65f23fedb4c9dd1f4a6ec6483276b5443fe749ae4
+          retrieve v666-independent 48704119029 16483077309 3691539 10718a0705622a927f9cc1c13eb38ae6401ab2558d6c9beae122cd3b098e36e4
+          retrieve v665-independent 48673547127 16467904005 5820875 635d996d188370cc6a017706865c209085c95379a7cd7407f0c368d99e488c0a
+          retrieve v664-independent 48556461466 16411681099 1911908 6e058bbfa5eb1c9258ec2740a85a8e1574189595621c446e32771bf278be87ce
+          retrieve v663-independent 48539346297 16404081470 203475117 2a2ffe9377927dbef070dd3fd6afa2bdfd1213d8240f8768de04c8b72f68f2df
+          retrieve v656n-parent 48296381301 16280388982 227138240 e2cf89dc5d17332d8605e7f92a1f9394c0980f797615e3adf032fa4596b2ead3
+          retrieve v655h-parent 48266655091 16266580215 146303158 5491eb8f4c757ede906a31489de4cc88c8a886e9b452a4742844095146c06de2
+          mkdir "$RUNNER_TEMP/qi-v664-helpers"
+          git show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v657_r4_codeai_sandbox.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          git show a69fbe78ccb1866f77d99f0a03986231712cf6ce:scripts/qi_v663_r3_codeai_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/original-v663.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/original-v663.py")" = 5f66e7d39ef9495dfe9566c6ebd8f3149a985f1b
+          sed -e 's/V663/V664/g' -e 's/v663/v664/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v664_mcp_helper.py"
+          git show a74ea5bd6298a32e3aaf714511a87716afb86fc6:scripts/qi_v664_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v664_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v664_parent.py")" = 6973a4693c4afb2c024b9ec663bf0116caf868d7
+          sed -e 's/V663/V665/g' -e 's/v663/v665/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v665_mcp_helper.py"
+          git show 2c009b24f12f7b2547eaba740d9ca596c059a796:scripts/qi_v665_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v665_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v665_parent.py")" = f009182de852487c2144099c024294e1b05150db
+          sed -e 's/V663/V666/g' -e 's/v663/v666/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v666_mcp_helper.py"
+          git show 374260600c47d5be1d2801fd4fe036b76ded3ab9:scripts/qi_v666_r2_codeai_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v666_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v666_parent.py")" = 7263efe090e7a233aa94ca4b074d091a3519fb01
+          sed -e 's/V663/V667/g' -e 's/v663/v667/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v667_mcp_helper.py"
+          git show 50cea8a0bd40c7340781ba2bcc9bf060caed94ae:scripts/qi_v667_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v667_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v667_parent.py")" = 69b591761624803f0d9fb418a13136f247170b17
+          sed -e 's/V663/V668/g' -e 's/v663/v668/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v668_mcp_helper.py"
+          git show d9b170a1c899aa54c8f8a06b074baaa087a569b8:scripts/qi_v668_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v668_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v668_parent.py")" = 66fc65319de112c5c9e9c0ac198d0c1b9ad393d9
+          sed -e 's/V663/V669/g' -e 's/v663/v669/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v669_mcp_helper.py"
+          git show 218d0efc48eedb0a91b2c7673a6b3039af2d7b33:scripts/qi_v669_r3_codeai_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v669_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v669_parent.py")" = bdd91b9b435ff0d5bb8e4ea8e7ad79d657ce030a
+          sed -e 's/V663/V670/g' -e 's/v663/v670/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v670_mcp_helper.py"
+          git show fa9ddc5ebe8deda017f7538ea062f48e6108eb9e:scripts/qi_v670_r2_codeai_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v670_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v670_parent.py")" = 249cfb5b9e9bf29f872556810c4d8901f04f4235
+          sed -e 's/V663/V671/g' -e 's/v663/v671/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v671_mcp_helper.py"
+          git show c8f351a3b9015d05620d701b3cba2b8b4f445a5d:scripts/qi_v671_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v671_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v671_parent.py")" = ab907e2a093ab9a87d27e486d30687dc4be2646c
+          sed -e 's/V663/V672/g' -e 's/v663/v672/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v672_mcp_helper.py"
+          git show eda8fd466caf181bf0ddcda48f867e5885db3d90:scripts/qi_v672_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v672_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v672_parent.py")" = 92a7261213c3b901442428a4010c22eaa82c501f
+          sed -e 's/V663/V673/g' -e 's/v663/v673/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v673_mcp_helper.py"
+          git show 16a92ebbbfee67cb344295ea12b2ac8e113ce108:scripts/qi_v673_r1_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v673_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v673_parent.py")" = 31c962840347f3a418494faec8b5d5724a93d522
+          sed -e 's/V663/V674/g' -e 's/v663/v674/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v674_mcp_helper.py"
+          git show 7b4e953a03bd90817665b86d9e6c2c378bc48ca1:scripts/qi_v674_r3_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v674_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v674_parent.py")" = ce170f6cfec9be51c7021ce6a070b806e692ba89
+          sed -e 's/V663/V675/g' -e 's/v663/v675/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v675_mcp_helper.py"
+          git show 3b5d71c980b1c5186bb3411f408fbeddc3627585:scripts/qi_v675_r2_sandbox.py > "$RUNNER_TEMP/qi-v664-helpers/qi_v675_parent.py"
+          test "$(git hash-object "$RUNNER_TEMP/qi-v664-helpers/qi_v675_parent.py")" = ab07df02c7143bdac9ab2d14952089c2ec94175c
+          sed -e 's/V663/V676/g' -e 's/v663/v676/g' "$RUNNER_TEMP/qi-v664-helpers/original-v663.py" > "$RUNNER_TEMP/qi-v664-helpers/qi_v676_mcp_helper.py"
+          sha256sum "$RUNNER_TEMP/qi-v664-helpers/"*.py
+          python3 -m py_compile scripts/qi_v676_r6_sandbox.py "$RUNNER_TEMP/qi-v664-helpers/"*.py
+      - name: Exact canonical workspace
+        uses: actions/checkout@v4
+        with:
+          ref: cf3b8520b860678f4c0a6f7692124e187ffb11cf
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact canonical source
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = cf3b8520b860678f4c0a6f7692124e187ffb11cf
+          test "$(git rev-parse HEAD^{tree})" = fbf0606f6fa1137ca9f7791b2dbe0507b3feb30f
+          test "$(git hash-object formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean)" = 642ae38d31732e1a7afa8d32c1b245f724d71c17
+          echo "33b9637a9bcab2d86cbb278cd2b7fc247b63829f2c417f3f9cd14a28b41200d8  formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean" | sha256sum --check
+      - name: Restore trusted dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-cf3b8520b860678f4c0a6f7692124e187ffb11cf
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact v6.75 canonical cache from fixed publisher
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Bind only the fixed post-merge publisher. No fallback to unverified cache.
+          # Retrieval and checkout above run while the publisher is building.
+          for i in $(seq 1 48); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/48941869710" > "$RUNNER_TEMP/v675-cache-run.json"
+            test "$(jq -r .head_sha "$RUNNER_TEMP/v675-cache-run.json")" = cf3b8520b860678f4c0a6f7692124e187ffb11cf
+            if [ "$(jq -r .status "$RUNNER_TEMP/v675-cache-run.json")" = completed ]; then break; fi
+            sleep 15
+          done
+          test "$(jq -r .status "$RUNNER_TEMP/v675-cache-run.json")" = completed
+          test "$(jq -r .conclusion "$RUNNER_TEMP/v675-cache-run.json")" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48941869710/artifacts?per_page=100" > "$RUNNER_TEMP/v675-cache-artifacts.json"
+          jq -e '[.artifacts[] | select(.expired == false and (.name | startswith("kuuos-verified-lean-project-v1-")))] | if length == 1 then .[0] else error("ambiguous canonical artifact") end' "$RUNNER_TEMP/v675-cache-artifacts.json" > "$RUNNER_TEMP/v675-cache-artifact.json"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          a=json.loads((Path(os.environ["RUNNER_TEMP"])/"v675-cache-artifact.json").read_text())
+          assert a["workflow_run"]["id"]==48941869710 and a["workflow_run"]["head_sha"]=="cf3b8520b860678f4c0a6f7692124e187ffb11cf" and a["size_in_bytes"]>0 and re.fullmatch("sha256:[0-9a-f]{64}",a["digest"]) and not a["expired"]
+          PY
+          GITHUB_SHA=cf3b8520b860678f4c0a6f7692124e187ffb11cf python3 scripts/ci_verified_lean_project_cache_v1.py restore --base cf3b8520b860678f4c0a6f7692124e187ffb11cf 2>&1 | tee "$RUNNER_TEMP/qi-v675-cache.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$RUNNER_TEMP/qi-v675-cache.log" | grep -F "$(jq -r .id "$RUNNER_TEMP/v675-cache-artifact.json")"
+      - name: Fail closed on missing exact cache
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: test "$RESTORED" = true
+      - name: Exact external dependencies and actual Lean MCP launcher
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/qi-v664-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v664-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v664-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v664-pinned-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/qi-v664-pinned-bin/rg" --version | tee "$RUNNER_TEMP/v664-ripgrep-version.log"
+          grep -q '^ripgrep 15\.1\.0' "$RUNNER_TEMP/v664-ripgrep-version.log"
+      - name: CodeAI higher bifunctor and obstruction actual Lean evaluation
+        run: python3 scripts/qi_v676_r6_sandbox.py --root canonical --out "$RUNNER_TEMP/qi-v676"
+      - name: Preserve success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v676-r6-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v676
+            ${{ runner.temp }}/v676-r5-failure-*.json
+            ${{ runner.temp }}/v676-r4-failure-*.json
+            ${{ runner.temp }}/v676-r3-failure-*.json
+            ${{ runner.temp }}/v676-r2-failure-*.json
+            ${{ runner.temp }}/v676-r1-failure-*.json
+            ${{ runner.temp }}/v675-independent.zip
+            ${{ runner.temp }}/v675-r1-failure.zip
+            ${{ runner.temp }}/v675-r1-failure-*.json
+            ${{ runner.temp }}/v674-independent.zip
+            ${{ runner.temp }}/v674-r2-failure.zip
+            ${{ runner.temp }}/v674-r2-failure-*.json
+            ${{ runner.temp }}/v674-r1-failure.zip
+            ${{ runner.temp }}/v674-r1-failure-*.json
+            ${{ runner.temp }}/v673-archive-audit.zip
+            ${{ runner.temp }}/v673-independent*.json
+            ${{ runner.temp }}/v673-r1-sandbox-*.json
+            ${{ runner.temp }}/v673-archive-audit-*.json
+            ${{ runner.temp }}/v675-cache-*.json
+            ${{ runner.temp }}/qi-v675-cache.log
+            ${{ runner.temp }}/qi-v664-helpers
+            ${{ runner.temp }}/v6*-run.json
+            ${{ runner.temp }}/v6*-artifact.json
+            ${{ runner.temp }}/v664-ripgrep-version.log
+          if-no-files-found: warn
+          retention-days: 14
