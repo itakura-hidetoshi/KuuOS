@@ -1,0 +1,36 @@
+{
+  "status": "FULL_CACHE_DOWNLOAD_UNAVAILABLE",
+  "attempts": [
+    {
+      "attempt": 1,
+      "tool": "mcp__codex_apps__github_download_workflow_artifact",
+      "arguments": {
+        "repo_full_name": "itakura-hidetoshi/KuuOS",
+        "artifact_id": 16628448349,
+        "file_name": "qi-v677-canonical-cache-16628448349.zip"
+      },
+      "result": {
+        "error": "Action failed",
+        "error_code": "UNKNOWN"
+      }
+    },
+    {
+      "attempt": 2,
+      "tool": "mcp__codex_apps__github_download_workflow_artifact",
+      "arguments": {
+        "repo_full_name": "itakura-hidetoshi/KuuOS",
+        "artifact_id": 16628448349
+      },
+      "result": {
+        "error": "Action failed",
+        "error_code": "UNKNOWN"
+      }
+    }
+  ],
+  "full_archive_byte_audit": false,
+  "tar_membership_audit": false,
+  "leaf_binary_presence": "NOT_OBSERVED",
+  "access_control_workarounds_attempted": false,
+  "ci_dispatched": false
+}
+
