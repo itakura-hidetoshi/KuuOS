@@ -1,0 +1,779 @@
+{
+  "R6_metric_interpretation": [
+    {
+      "conditional_followup": "全体に占める比率が実測されて初めてSharedに追加研究を配分する。",
+      "metric": "shared_encode_inclusive",
+      "not_observed": "全Native周期の排他的CPUではない。",
+      "observes": "元Shared呼出を囲むprocess CPU。内側observerの費用も含む。"
+    },
+    {
+      "conditional_followup": "費用が実測上有意なら、exact-key materializationまたは事前に元serializerへ戻す有限eligibility候補を検討する。",
+      "metric": "fast_key_shared_first",
+      "not_observed": "key生成内部のallocation、走査、buffer copyの内訳。",
+      "observes": "Shared内の最初の元fast_keyの呼出数とCPU。"
+    },
+    {
+      "conditional_followup": "費用を把握しても再検査削除の根拠にはしない。immutable domainだけの新契約には独立した同値性条件が必要。",
+      "metric": "fast_key_shared_mutation_recheck",
+      "not_observed": "入力が将来も変化しないという保証。",
+      "observes": "miss後の元key再計算。"
+    },
+    {
+      "conditional_followup": "R40 replay key側の独立した契約・入力・再検査条件を研究対象として区別する。",
+      "metric": "fast_key_outside_shared",
+      "not_observed": "全outside callの機能別内訳と全域的な置換資格。",
+      "observes": "同じR6 moduleのShared外key呼出。"
+    },
+    {
+      "conditional_followup": "費用が高ければ、shared residencyとchild displacementを共同評価する動機になる。",
+      "metric": "encoder_shared_miss",
+      "not_observed": "追加824 missesそれぞれの同一入力CPU、各entryの将来利益。",
+      "observes": "Shared miss分岐内の元encoder呼出CPU。元例外も含み、成功だけの費用とは限らない。"
+    },
+    {
+      "conditional_followup": "有限eligibility候補の費用対効果を判断する。",
+      "metric": "encoder_shared_bypass",
+      "not_observed": "global dispatcherに入らなかった全serializerの費用。",
+      "observes": "Sharedのbypass分岐で元encoderへ進んだ費用。"
+    },
+    {
+      "conditional_followup": "追加計測の候補領域を示すだけに用いる。",
+      "metric": "shared_inclusive_minus_nested_ns",
+      "not_observed": "純粋なLRU費用、copy費用、exclusive原処理費用のいずれでもない。",
+      "observes": "Shared inclusiveから観測した内側原関数区間を引いた残差。"
+    },
+    {
+      "conditional_followup": "観測費用を元資源上限に含め、prefix範囲を記す。",
+      "metric": "progress_cpu_ns/setup_cpu_ns/process_cpu_since_install_ns",
+      "not_observed": "callback中snapshotの現在実行中callback費用、残り周期の費用。",
+      "observes": "観測setup・callback完了済み費用・process envelope。"
+    },
+    {
+      "conditional_followup": "必要性が実測から生じた場合に別の限定観測を構成する。",
+      "metric": "parser_cpu_ns/copy_cpu_ns",
+      "not_observed": "R15 offの差やShared残差からparse/copy費用を逆算しない。",
+      "observes": "今回のWrapper observerではNone／NO_DATA。"
+    }
+  ],
+  "assessment_language": "ja",
+  "authority": false,
+  "canonical_self_organization_connection": {
+    "adoption_gates": [
+      "通常/-Oのexact output／元例外／元Native fault tests",
+      "同じ文脈で5%以上の効果を保持",
+      "全周期の元Native oracleと180CPU秒／240経過秒を維持",
+      "135CPU秒目標を維持し未達を消さない",
+      "Sandbox成功と実バイト証拠監査の後にのみ別runner独立認証",
+      "固定実行rootと現行mainの適用資格を別に構成"
+    ],
+    "do_not_repeat_R5_local_objective_gap": "child/Wrapperいずれか単独の小さな優位でslot配分を決めない。重なり再利用と他方の追加miss費用が同じ資源文脈に含まれるようにする。",
+    "formal_artifacts_scope": {
+      "Lean_reexecution_performed_here": false,
+      "claim": "これらはValidに含めた条件からの形式的帰結。Python cache最適化の同値性や今回のNative実行費用が自動的に証明されたわけではない。",
+      "theorems_read": [
+        "valid_cycle_is_finite_and_source_bound",
+        "valid_adoption_is_shadow_and_reobservation_safe",
+        "valid_rollback_restores_source",
+        "valid_no_change_preserves_source",
+        "valid_cycle_does_not_expand_authority_or_write_host",
+        "valid_supervisor_has_finite_bound",
+        "valid_supervisor_closes_cycle_lineage"
+      ]
+    },
+    "freeze_future_only": "選択と全条件を凍結してから未使用の再評価を行う。R5で使用済みのheldoutを今の選択のために再調整しない。入力tupleのdisjoint性とfuture event/cycleの未使用性は異なる主張として記録する。",
+    "mutable_coordinates": "事前に固定した有限候補について、等しい仕事量の共同費用を測ったnormal/-O・順序・old/fresh等の文脈。低い局所費用を保護条件の成立と混同しない。",
+    "predeclare_before_measurement": [
+      "候補集合とNO_CHANGE",
+      "実入力とsource pins",
+      "境界とtiming費用の包含範囲",
+      "contextとaggregate objective",
+      "5%共通margin",
+      "共通予算配分",
+      "trainingと未使用heldoutの区切り",
+      "rollbackと失敗保存規則"
+    ],
+    "protected_coordinates": [
+      "exact immutable key/result and exception semantics",
+      "source/root/codec/JSON contracts",
+      "current reads and qualification checks",
+      "PID/thread locality",
+      "common cache 64 MiB / 512 entries",
+      "CPU 180 seconds / elapsed 240 seconds"
+    ],
+    "reuse_existing_runtime": {
+      "cycle": "runtime/kuuos_self_organization_cycle_v0_78.py",
+      "entrypoints": [
+        "StructureState",
+        "ObservationContext",
+        "FiniteStructureCandidate",
+        "diagnose_structure",
+        "evaluate_finite_candidates",
+        "select_internal_candidate"
+      ],
+      "types": "runtime/kuuos_self_organization_types_v0_78.py"
+    }
+  },
+  "conditional_finite_candidate_families": [
+    {
+      "budget_rule": "parse8 MiB/16、restore8 MiB/16を保つ場合、shared=(48 MiB-child bytes, 480-child entries)。全体64 MiB/512。parse不採用による予約解放も新候補として明示評価するまで行わない。",
+      "finite_domain_example": "NO_CHANGE、および既存child 4/8 MiB × 8/16/32 entriesの有限集合。R6費用を見た後に、実験前に集合を固定する。8や16を先に採用しない。",
+      "id": "F1",
+      "key_obstruction": "R5の32対16のtrainingは14キーでhit/missが同じだった。child局所CPUの小差だけで共通poolから32 slotsを取ることは全体改善の証拠にならない。",
+      "measurement_that_would_decide": "同等の仕事量における親と子の共同CPU、共有poolの追加miss/eviction費用、両モードとold/freshの条件。",
+      "name": "WrapperとNative childの共同entry／byte配分",
+      "required_compatibility": "元semantics、current read/qualification/checks、periodic complete recomputation、資源境界は不変。",
+      "source_basis": [
+        "K4",
+        "R5 saved counts",
+        "research/minimal_core/integration/r66_r17_r4_child_selection.py"
+      ],
+      "status": "設計可能性。候補選択・実装なし。"
+    },
+    {
+      "exactness_obligations": [
+        "全admitted入力で元protocol4/fast=Trueの完全bytes一致。digest一致だけにしない。",
+        "typed distinctions、辞書順、alias independence、unsupported reducers、cyclic入力・overflow・例外後の次呼出を検査。",
+        "retained bufferやpoolのresident bytesを共通資源予算に入れる。巨大入力後に予算外bufferを保持しない。",
+        "返すkeyは不変bytes。後続reset/writeで既存cache keyが変わるviewを返さない。",
+        "owner PID/thread外は元処理へ戻し、process間でpool/cacheを移送しない。"
+      ],
+      "finite_domain_example": "元のfresh BytesIO＋fresh StrictPicklerをNO_CHANGEとし、必要ならbounded stream reset＋fresh StrictPicklerなど、宣言済みの少数方法だけを評価する。Pickler自体の再利用は別候補であり同値性未確認。",
+      "id": "F2",
+      "key_obstruction": "ソースは毎回新しいwriterを構成しており、reset/reuse経路の状態独立性は現在の成果から導けない。Sharedのみの候補をglobal r6.fast_keyへ流用しない。",
+      "measurement_that_would_decide": "first-key／mutation-recheckの実CPUが対象に値するか。追加のallocation/copy内訳が必要か。",
+      "name": "同じtyped key bytesを作る限定materialization方法",
+      "source_basis": [
+        "K1",
+        "K2"
+      ],
+      "status": "同値性と資源条件が未成立。実装保留。"
+    },
+    {
+      "finite_domain_example": "既存R8のminimum-key候補128/256/1024とNO_CHANGEを再利用できる。また実費用が根拠になる場合のみ、元3site共通cacheのALL／特定siteを元serializerへ戻す少数maskを事前固定する。候補数を有限にし、各組合せを無制限に試さない。",
+      "id": "F3",
+      "key_obstruction": "minimum-key条件はkey生成後なのでfirst-key費用自体を除去しない。siteの分割は共有reuseを失う可能性があり、R7には局所改善が全体改善へつながらなかった保存反証がある。",
+      "measurement_that_would_decide": "site別Shared inclusiveと共通poolのcross-site hit/recheck、bypass/miss費用、候補全体のCPU。",
+      "name": "文脈・重なりを含む有限eligibility候補",
+      "required_compatibility": "対象外siteは元serializerを正規argsで実行。未対応入力・例外の挙動、元JSON設定・dispatcher identity・root/source pinsを保持。共通cacheとoverlap evidenceを分離して扱う。",
+      "source_basis": [
+        "K3",
+        "K4",
+        "K5",
+        "research/minimal_core/integration/r66_r7_contextual_self_organization.py",
+        "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py"
+      ],
+      "status": "条件付き研究候補。閾値やsiteの事前採用なし。"
+    },
+    {
+      "finite_domain_example": "元LRUをNO_CHANGEとし、必要ならsource-bound trainingから固定した少数admission/residency policyを比較する。static候補を設ける場合もempty/LRUを残す。",
+      "id": "F4",
+      "key_obstruction": "現在のR6 observerは全key別CPU・reuse-distance・実入力完全列を保存しない。集約counterからentry別優先度は導けない。trainingで頻出したkeyだけを実体化するとfuture入力で失敗しうる。",
+      "measurement_that_would_decide": "同じkeyの生成・miss encoder・周期再検査を含む実費用と未使用期間での再利用。hit回数だけをutilityにしない。",
+      "name": "費用を含む有限residency／eviction方策",
+      "required_compatibility": "追加metadata・key集合は共通予算内でboundedにし、hash-only lookupを禁止。現在の型、全bytes、JSON契約、再計算・rollback条件を保持。",
+      "source_basis": [
+        "K4",
+        "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py"
+      ],
+      "status": "現集約値だけでは選択不能。追加入力来歴が必要。"
+    }
+  ],
+  "current_main_certified": false,
+  "deferred_not_ready_as_finite_candidates": [
+    {
+      "idea": "immutableな型だけのkey短縮",
+      "why_not_ready": "strの完全value一致など限定境界は考えられるが、現R6は型別呼出分布や費用を測らない。bytes化でsurrogate/encoding例外を新たに作ること、bool/int・float符号・subclassを同一視することを避ける独立契約が必要。可変dict/listへ拡張しない。"
+    },
+    {
+      "idea": "serializer／codecの置換",
+      "why_not_ready": "現在のexact source/JSONEncoder/C encoder/settings契約を変える。R6のmiss費用観測だけでは別serializerのbyte同値・例外同値を導けない。"
+    },
+    {
+      "idea": "同じidに対するkey bytesの再利用",
+      "why_not_ready": "同じdict/listでもnested値が変化しうる。id、アドレス、hash、length、以前のsource認証だけで現在の全入力一致を代用できない。"
+    },
+    {
+      "idea": "key bytesからの復元によるmutation再検査の削除",
+      "why_not_ready": "R6はkey bytesをunpickleしない契約。R10のinternal result payload復元とは別であり、許容を流用しない。"
+    }
+  ],
+  "execution_permission": false,
+  "forbidden_promotions_or_shortcuts": [
+    "R6完了前にcost dominanceや採用候補を決める。",
+    "大量hit／call数をCPU節約量と同一視する。",
+    "Shared inclusiveとその内側key/encoderを加算してCPUを二重計上する。",
+    "Shared残差をcopyやhash単独費用と称する。",
+    "原keyの全bytesをhash値・id・len・pickleの異なるprotocolだけで代替する。",
+    "可変入力への再観測やmiss後key再計算、元serializerの定期再計算を省く。",
+    "global fast_key置換でR40 replay key契約まで無検証に変更する。",
+    "JSONのsort_keys、separators、ensure_ascii、allow_nan、encoder identityを緩める。",
+    "current file reread、root/object hash、資格、SQLite、lock、Gate、実操作をcacheする。",
+    "親・子・別PID間でcacheや復元結果を継承・転送する。",
+    "parse NO_CHANGEの予約を無評価で新cacheへ割り当てる。",
+    "CPU_BUDGETで打ち切られた周期の終端値差を完了仕事量の速度差にする。",
+    "追加観測やcache metadata、retained buffersを共通資源予算やouter CPU計測の外に置く。",
+    "既存R5失敗、R7局所対全体反証、R15rollback、R17最初の53call NO_CHANGEを消す。"
+  ],
+  "historical_evidence_bindings": [
+    {
+      "bytes": 3252,
+      "git_blob": "e22ca1c5b304c518f6e0a7c6dada9c35cfe8ce18",
+      "path": "/workspace/scratch/b6bdbf95e8d2/r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r9-shared-normal.json",
+      "sha256": "63763b96a44c2ab398192352f1a9876a36c0ffa9bb9655bc32cd2d50e21dcdbc"
+    },
+    {
+      "bytes": 3252,
+      "git_blob": "a086ad2148fc242698d09ef696d0efb459c40578",
+      "path": "/workspace/scratch/b6bdbf95e8d2/r17-r5-result/reexecution/replay/crash/r66-r9-shared-normal.json",
+      "sha256": "700b2ab1220975a26dcba152206f8bb2ab9266cd1a26c454ac3dacd487cd372f"
+    },
+    {
+      "bytes": 3255,
+      "git_blob": "bb88705374a569030f41a577f5060778f004ab56",
+      "path": "/workspace/scratch/b6bdbf95e8d2/r17-r5-result/r17-control-evidence/reexecution/replay/crash/r66-r9-shared-optimized.json",
+      "sha256": "1daf71d2c79e784b8093817011137badee7c7377d330aaa3ecfd69d582687850"
+    },
+    {
+      "bytes": 3255,
+      "git_blob": "edc23192fd6792e56c7a90f8615f47a56dbb652e",
+      "path": "/workspace/scratch/b6bdbf95e8d2/r17-r5-result/reexecution/replay/crash/r66-r9-shared-optimized.json",
+      "sha256": "4088e765583e21a994ee59789dbcd1077480a717730ab41f2452003a2f9f5156"
+    },
+    {
+      "bytes": 79889,
+      "git_blob": "056a9ab676886e448e5c13743d4ab92ca67372f2",
+      "path": "/workspace/scratch/b6bdbf95e8d2/selforg_review/r17-r5-selection-displacement-assessment.json",
+      "sha256": "2edd8ae9087d18295ccfa93a742744aad5faebe5ba89ead5fdfc90d94be87cec"
+    },
+    {
+      "bytes": 44585,
+      "git_blob": "c4894f42e04b34324f13eb0adef901a77514cdf5",
+      "path": "/workspace/scratch/b6bdbf95e8d2/selforg_review/r17-r3-wrapper-cost-review.json",
+      "sha256": "5048f2df353e04536750e88ccc7416875fe8ef97cad69f370afecad012e5b025"
+    }
+  ],
+  "independent_runner_certified": false,
+  "observed_R5_context": {
+    "normal": {
+      "additional_miss_cpu_ns": null,
+      "additional_miss_cpu_status": "NO_DATA",
+      "candidate_minus_control": {
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794
+      },
+      "candidate_shared": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      },
+      "control_shared": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      },
+      "scope": "R5 saved old Wrapper reports; not complete Native cycles",
+      "site_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "total_site_calls": 671626
+    },
+    "optimized": {
+      "additional_miss_cpu_ns": null,
+      "additional_miss_cpu_status": "NO_DATA",
+      "candidate_minus_control": {
+        "entries": -32,
+        "evictions": 856,
+        "hits": -824,
+        "misses": 824,
+        "peak_accounted_cache_bytes": -243794
+      },
+      "candidate_shared": {
+        "accounted_cache_bytes": 2979974,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7236,
+        "entries": 448,
+        "evictions": 68932,
+        "hits": 597438,
+        "misses": 69380,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2304
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            539
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6303759,
+        "periodic_and_overlap_rechecks": 2339
+      },
+      "control_shared": {
+        "accounted_cache_bytes": 3129808,
+        "bypasses": 4808,
+        "checked_overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py"
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py"
+          ]
+        ],
+        "cross_site_hits": 7238,
+        "entries": 480,
+        "evictions": 68076,
+        "hits": 598262,
+        "misses": 68556,
+        "overlap_pairs": [
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            4162
+          ],
+          [
+            "research/minimal_core/r23/memory_image.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            2485
+          ],
+          [
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            "research/minimal_core/r33_r3/bound_archive.py",
+            23
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r23/memory_image.py",
+            360
+          ],
+          [
+            "research/minimal_core/r33_r3/bound_archive.py",
+            "research/minimal_core/r3/typed_handoff_adapter.py",
+            208
+          ]
+        ],
+        "peak_accounted_cache_bytes": 6547553,
+        "periodic_and_overlap_rechecks": 2342
+      },
+      "scope": "R5 saved old Wrapper reports; not complete Native cycles",
+      "site_calls": {
+        "research/minimal_core/r23/memory_image.py": 91459,
+        "research/minimal_core/r3/typed_handoff_adapter.py": 13349,
+        "research/minimal_core/r33_r3/bound_archive.py": 566818
+      },
+      "total_site_calls": 671626
+    }
+  },
+  "open_questions_before_any_new_implementation": [
+    "R6の有効なprefixとterminalはどこまであり、元shared callsとのcounter照合が成立するか。",
+    "Shared内first key、postmiss key、encoder、Shared外keyの実費用分布はどうか。",
+    "観測器自身の費用はどこまで計上され、打切り時のscopeはどこまでか。",
+    "候補選択に必要な型・keyサイズ・重なり・entry別情報が現集約で足りるか。足りなければNO_DATAを保持する。",
+    "共同allocation／eligibility／materializationのどの有限familyが実測から支持されるか。現時点では選ばない。",
+    "可変入力・source/identity・codec/JSON契約を保持した同値性検査が具体的に構成できるか。"
+  ],
+  "performance_certified": false,
+  "production_activation": false,
+  "repository_binding": {
+    "R6_commit": "4babc2a089628f7d981329090b6ee9c2cadab445",
+    "R6_commit_URL": "https://github.com/itakura-hidetoshi/KuuOS/commit/4babc2a089628f7d981329090b6ee9c2cadab445",
+    "R6_commit_created_at_UTC": "2026-12-12T17:12:57Z",
+    "commit_metadata_observed_via": "read-only GitHub MCP fetch_commit",
+    "current_main_qualification_inferred": false,
+    "fixed_Native_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "fixed_Native_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+    "published_source_check": "GitHub MCPから取得した追加diffを復元し、R6 Wrapper observer／R6 mainのlocal内容と完全一致を確認。",
+    "published_source_text_matches_local": [
+      "research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+      "research/minimal_core/integration/r66_r17_r6_native_child_restoration.py"
+    ],
+    "repository": "itakura-hidetoshi/KuuOS"
+  },
+  "schema": "r66-r17-r6-next-wrapper-hypotheses-v1",
+  "scope": {
+    "R6_current_costs": "NO_DATA_IN_THIS_ASSESSMENT",
+    "R6_run_id_as_reported_by_parent": "49002350942",
+    "R6_run_result": "NOT_OBSERVED_HERE",
+    "activity": "固定コードと既存R5証拠の読み取り解析。新たな最適化の実装・試行・選択を行わない。",
+    "adoption_or_speedup_certified": false,
+    "automatic_retry": false,
+    "candidate_selected": null,
+    "new_GitHub_writes": false,
+    "new_benchmarks": false,
+    "new_source_changes": false
+  },
+  "source_bindings": [
+    {
+      "bytes": 19235,
+      "git_blob": "569462266c2f0b9c665366a324bb8e5bc404bdcf",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+      "repository_path": "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+      "sha256": "7f8b4d786fff873147a54548a11c688fbe6744e64dd68ff1600f0e8a4ab6653e"
+    },
+    {
+      "bytes": 66004,
+      "git_blob": "4fdd3f143792d888e8890eb8bfdddd77e3a97079",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r9_selected_overlap_native.py",
+      "repository_path": "research/minimal_core/integration/r66_r9_selected_overlap_native.py",
+      "sha256": "248f70c8af1bd5fdd38f3cf4c7eec27273bb7477282788b90cb2a71a62fe0013"
+    },
+    {
+      "bytes": 22634,
+      "git_blob": "70f8937d069d157c716ca61b987e2ba46099f273",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r10_exact_memory_restoration.py",
+      "repository_path": "research/minimal_core/integration/r66_r10_exact_memory_restoration.py",
+      "sha256": "281a7fb9bfb7630e74b2de7229cec6348a69dcf5dffaff474039277225a86016"
+    },
+    {
+      "bytes": 19583,
+      "git_blob": "a170328516b0bc3be8376716bc1a69ed1a45bc93",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r7_contextual_self_organization.py",
+      "repository_path": "research/minimal_core/integration/r66_r7_contextual_self_organization.py",
+      "sha256": "7b7a8c67c071ed8fbf036d730fcecbfaa60192ef402e849997c6e18823899534"
+    },
+    {
+      "bytes": 117209,
+      "git_blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py",
+      "repository_path": "research/minimal_core/integration/r66_r15_parse_slot_rebalance.py",
+      "sha256": "a3275a9985942bd71a2f65dea51b5d9c319a90fd281463ae113b10658693165a"
+    },
+    {
+      "bytes": 33697,
+      "git_blob": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r4_child_selection.py",
+      "repository_path": "research/minimal_core/integration/r66_r17_r4_child_selection.py",
+      "sha256": "54a75b21d977f784c63715b79b796e6025fce60387968db18baaf7b0371017a7"
+    },
+    {
+      "bytes": 41054,
+      "git_blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+      "repository_path": "research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+      "sha256": "f53acd97ef8a395dcb31e104f2a72554dbbee4753501f005a79e80a6585348a0"
+    },
+    {
+      "bytes": 24502,
+      "git_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_restoration.py",
+      "repository_path": "research/minimal_core/integration/r66_r17_r6_native_child_restoration.py",
+      "sha256": "f6535a123a69342e291e441a91fc063c7be7be15881fc719360ba0d5ac1ca7b4"
+    },
+    {
+      "bytes": 36100,
+      "git_blob": "bb303d47f3c80d37e4bef189d1d7df483e088b41",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/selforg_review/r6_observer_original_root/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+      "repository_path": "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+      "sha256": "60ff8ddbb2d5e3f17c56d5b97019eec131cf48e36c960980ac20dc511cf4cb70"
+    },
+    {
+      "bytes": 11058,
+      "git_blob": "143209ae860586c251a05681093d23886ae9a005",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/runtime/kuuos_self_organization_cycle_v0_78.py",
+      "repository_path": "runtime/kuuos_self_organization_cycle_v0_78.py",
+      "sha256": "aa29a2a4708f6b6b81b41e534c09d7ce0504500969368ab8b7472297cd0e8be2"
+    },
+    {
+      "bytes": 7182,
+      "git_blob": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/runtime/kuuos_self_organization_types_v0_78.py",
+      "repository_path": "runtime/kuuos_self_organization_types_v0_78.py",
+      "sha256": "69a2664242fbc5aacb66fbcefb2d76875ef3a0d9605dc0c010c9b4f5710938b7"
+    },
+    {
+      "bytes": 8072,
+      "git_blob": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/runtime/kuuos_gauge_field_self_organization_types_v0_60.py",
+      "repository_path": "runtime/kuuos_gauge_field_self_organization_types_v0_60.py",
+      "sha256": "d9f981e281bcc9207b2b5bf2f640170dcb1041dbbf7b85752f55935b67de8ef0"
+    },
+    {
+      "bytes": 3780,
+      "git_blob": "8473959da721138091ae9734bde580360f939fdc",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/formal/KUOS/WORLD/KuuOSSelfOrganizingImprovementLoopV0_78.lean",
+      "repository_path": "formal/KUOS/WORLD/KuuOSSelfOrganizingImprovementLoopV0_78.lean",
+      "sha256": "e03fa5517226e0406644899934e30df526075b2537b772489cfa3ba5a1611c30"
+    },
+    {
+      "bytes": 2051,
+      "git_blob": "1eeded52204a7e903247220eb7487888d5daa7c9",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean",
+      "repository_path": "formal/KUOS/WORLD/KuuOSBoundedSelfOrganizationSupervisorV0_78.lean",
+      "sha256": "553408f3de65787ecbf3e447bdcde8551da12f81f0e8249e00d02830af1f9341"
+    },
+    {
+      "bytes": 4090,
+      "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/r23/memory_image.py",
+      "repository_path": "research/minimal_core/r23/memory_image.py",
+      "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+    },
+    {
+      "bytes": 10072,
+      "git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+      "local_path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/r33_r3/bound_archive.py",
+      "repository_path": "research/minimal_core/r33_r3/bound_archive.py",
+      "sha256": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d"
+    }
+  ],
+  "source_verified_contracts": [
+    {
+      "id": "K1",
+      "key_bytes_unpickled": false,
+      "qualification": "ここでは固定ソースと既存検査内容を読んだ。新たなkey実装の同値性を証明したものではない。",
+      "required_distinctions": [
+        "True vs 1",
+        "1 vs 1.0",
+        "-0.0 vs 0.0",
+        "bytes vs str",
+        "list vs tuple",
+        "dictionary insertion order",
+        "nested typed values",
+        "None vs False"
+      ],
+      "source": "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+      "symbols": [
+        "StrictPickler.reducer_override",
+        "fast_key",
+        "key_selftest",
+        "verify_encoding"
+      ],
+      "verified_from_source": "fast_keyは毎回BytesIOとStrictPicklerを構成し、protocol=4、fast=Trueでdumpし、不変bytesを返す。key_selftestは型差・負のゼロ・辞書挿入順・alias有無・非対応入力を検査する。"
+    },
+    {
+      "id": "K2",
+      "implication": "Shared向けのkey変更をr6.fast_keyへ一括適用すると、異なる復元／replay契約も変更する。Shared内first/recheckとShared外の観測を分離して扱う。",
+      "source": "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+      "symbols": [
+        "adapt_cache",
+        "adapt_cache.init.exact"
+      ],
+      "verified_from_source": "同じfast_keyはterminal_read.replay_recordのR40由来keyにも使われる。そこで元key domainをmissごとに確認し、SAFE_OPS照合と512回ごとの完全型再検査を行う。"
+    },
+    {
+      "JSON_settings": {
+        "allow_nan": false,
+        "ensure_ascii": false,
+        "separators": [
+          ",",
+          ":"
+        ],
+        "sort_keys": true
+      },
+      "exceptions_cached": false,
+      "guard_mismatch_action": "元serializerへ戻す。",
+      "id": "K3",
+      "result_type": "immutable JSON str",
+      "source": "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+      "symbols": [
+        "Shared.__init__",
+        "Shared.encode"
+      ],
+      "verified_from_source": "SharedはPID/thread owner、元dumps、JSONEncoder、C encoderのidentityを確認する。eligible呼出は現在の入力から全typed key bytesを作る。hitではimmutable JSON strを返し、最初のhit・256hitごと・初のcross-site pairで元serializerを完全再実行する。missでは元encoderを実行した後、fast_keyを再計算して入力不変を確認する。"
+    },
+    {
+      "copy_scope": "Shared.encode自体はimmutable strを返す。R6の残差をdeepcopy費用と同一視する根拠はない。",
+      "id": "K4",
+      "input_length_threshold": "最低key bytes条件はkeyを生成した後の判定。上げても、その呼出で既に払ったfirst-key計算費用は省けない。",
+      "source": "research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py",
+      "symbols": [
+        "Shared.encode",
+        "Shared.report"
+      ],
+      "verified_from_source": "同一processの単一OrderedDictにsiteをまたいで共有する。site provenanceとcross-site再検査を別に保持し、full keyとresultとsiteに基づくcostでbyte/entry境界を検査し、LRU順にevictする。key長の上限は1 MiB。"
+    },
+    {
+      "id": "K5",
+      "implication": "global json.dumps/JSONEncoderの非限定変更やsite/rootの混同は、このsource契約を破る。",
+      "sites": [
+        "research/minimal_core/r23/memory_image.py",
+        "research/minimal_core/r3/typed_handoff_adapter.py",
+        "research/minimal_core/r33_r3/bound_archive.py"
+      ],
+      "source": "research/minimal_core/integration/r66_r9_selected_overlap_native.py",
+      "symbols": [
+        "JsonView",
+        "seal_worker",
+        "seal_sources"
+      ],
+      "verified_from_source": "dispatchは固定3siteのseal、正規kwargs、owner、single-thread、dispatcher/encoder identitiesが一致する場合だけSharedへ入る。他は元dumpsを実行する。JsonViewは元dumpsを保持し、正規dispatchの再帰を防ぐ。"
+    },
+    {
+      "id": "K6",
+      "implication": "R10の内部result pickle.loadsが許容される事実は、R6のtyped key bytesをunpickleしてよい根拠にならない。可変復元結果のcloneを省く根拠にもならない。",
+      "source": "research/minimal_core/integration/r66_r10_exact_memory_restoration.py",
+      "symbols": [
+        "RestoreMemo.active",
+        "RestoreMemo.__call__"
+      ],
+      "verified_from_source": "R10は別契約で、exact capsule bytesとpinsをkeyとし、hitでもhashを確認し、内部pickle payloadからfresh mutable dictを返す。"
+    }
+  ]
+}

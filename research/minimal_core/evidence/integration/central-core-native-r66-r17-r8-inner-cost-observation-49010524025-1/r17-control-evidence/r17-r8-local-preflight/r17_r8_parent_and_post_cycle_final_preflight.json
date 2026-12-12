@@ -1,0 +1,87 @@
+{
+  "Git_parent_archive_checks_executed_locally": false,
+  "actual_R7_child_prefix_records": 242,
+  "actual_R7_members_reaudited": 1576,
+  "actual_R7_original_oracle_rederived": true,
+  "actual_R7_parent_prefix_records": 234,
+  "current_main_certified": false,
+  "independent_runner_certified": false,
+  "new_Native_execution_performed": false,
+  "parent_negative_cases": 17,
+  "parent_normal_optimized_equal_except_mode": true,
+  "peer_review": {
+    "agent": "native_integration",
+    "scope": "parent roots/tree/CLI/pure historical calls; no blocker reported"
+  },
+  "performance_certified": false,
+  "post_cycle_actual_CPU_ns": null,
+  "post_timer_mechanism_cases": [
+    "waited child and grandchild",
+    "exit 7",
+    "SIGTERM to 143",
+    "5 invalid command shapes"
+  ],
+  "post_timer_normal_optimized_exact_equal": true,
+  "saved_R7_cycle_segment_test": {
+    "all_four_observed_cycle_scopes_verified": true,
+    "all_four_observed_cycles_CPU_ns": 703266178000,
+    "censored_cycles_remain_failures": true,
+    "records": {
+      "candidate-normal": {
+        "censored_value_is_completed_workload_CPU": false,
+        "completed_workload": true,
+        "git_blob": "ea37113cefbdbeebd971e4571c91bafaf19e2ef9",
+        "observed_CPU_usec": 171225084,
+        "path": "/workspace/scratch/b6bdbf95e8d2/r17-r7-result/r65-cycle-normal.json",
+        "refusal": null,
+        "scope_verified": true,
+        "sha256": "610b1bcf210c5c44e14fb9b5283f56472f7758925083c02b27647e3a4da8c2a4"
+      },
+      "candidate-optimized": {
+        "censored_value_is_completed_workload_CPU": false,
+        "completed_workload": true,
+        "git_blob": "fdad333e684ac68d0a23730116fe6cf150544b9f",
+        "observed_CPU_usec": 175632088,
+        "path": "/workspace/scratch/b6bdbf95e8d2/r17-r7-result/r65-cycle-optimized.json",
+        "refusal": null,
+        "scope_verified": true,
+        "sha256": "0ee885b81694395e50401858880080ce238a33f5b1d3ddd739e862d56b54bc78"
+      },
+      "control-normal": {
+        "censored_value_is_completed_workload_CPU": false,
+        "completed_workload": true,
+        "git_blob": "d9dd28aaa4a6a2e43539f0e38228e4beea2a1ab9",
+        "observed_CPU_usec": 176373822,
+        "path": "/workspace/scratch/b6bdbf95e8d2/r17-r7-result/r17-control-evidence/r65-cycle-normal.json",
+        "refusal": null,
+        "scope_verified": true,
+        "sha256": "fcadcf8d8850b7a6e4d80c35324c1bc1a9b82c8f2cb34ca59265a6124a8f4407"
+      },
+      "control-optimized": {
+        "censored_value_is_completed_workload_CPU": false,
+        "completed_workload": false,
+        "git_blob": "daec2be69c97e346bec7fe128bb9bdb76055aaca",
+        "observed_CPU_usec": 180035184,
+        "path": "/workspace/scratch/b6bdbf95e8d2/r17-r7-result/r17-control-evidence/r65-cycle-optimized.json",
+        "refusal": "CPU_BUDGET",
+        "scope_verified": true,
+        "sha256": "be074f07b36b30add2f82d95308078916c556425ac3ee7b5a1fbb9cd598990f7"
+      }
+    },
+    "sum_proves_native_success": false
+  },
+  "scope": "The cycle segment test explicitly uses saved R7 boot and saved end+1 only as a pure metadata comparator; it is not a current clock or new post-cycle CPU measurement.",
+  "source_files": {
+    "r66_r17_r8_parent.py": {
+      "bytes": 51383,
+      "git_blob": "8a73ed194cd81e326d25e96571600b6d02ebfcf9",
+      "sha256": "9fe8404d0e2f0f6abf11f5d262712f707097e2a5d9a7cb740abe0f4eef33d06d"
+    },
+    "r66_r17_r8_post_cycle_cpu.py": {
+      "bytes": 18521,
+      "git_blob": "3c124b22c3282af7f689dfe8085b02b6f360c7ed",
+      "sha256": "9f47800374e5da81fad1c26bedf50dc1f993556611d0010bdbb3c5e856f9a38b"
+    }
+  },
+  "status": "PASS"
+}
