@@ -1,0 +1,181 @@
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_integration.py", line 414, in run_child
+    result = runtime.serve(*args)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py", line 238, in serve
+    pipe.send_bytes(reply)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_integration.py", line 353, in send_bytes
+    self.checkpoints.append(self.channel + "_before_send", value)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_integration.py", line 307, in append
+    raise ValueError("r66r17child:snapshot_record_limit")
+ValueError: r66r17child:snapshot_record_limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 220, in child_entry
+    integration().run_child(payload, arguments)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_integration.py", line 419, in run_child
+    checkpoints.append("original_serve_exception" if failed else "original_serve_returned",
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_integration.py", line 307, in append
+    raise ValueError("r66r17child:snapshot_record_limit")
+ValueError: r66r17child:snapshot_record_limit
+R40 R4 historical reuse normal {"authority":false,"complete":false,"current_file_reads_cached":false,"current_owner_worker_clock_checks_cached":false,"execution_permission":false,"scope":"single_invocation_historical_reconstruction_only","source_main":"dae017a705a8edb3587db5dca916a91a24714855","source_modules_unchanged":true,"stats":[{"bypasses":0,"calls":361,"entries":25,"hit_decode_cpu_ns":821869,"hits":336,"key_cpu_ns":416186,"label":"Archive.restore","misses":25,"original_cpu_ns":33466042},{"bypasses":0,"calls":84,"entries":7,"hit_decode_cpu_ns":5788203,"hits":77,"key_cpu_ns":19716004,"label":"terminal_read.replay_record","misses":7,"original_cpu_ns":26544703}]}
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/r44/bounded_service.py", line 176, in _receive
+    raw=self._pipe.recv_bytes(MAX_MESSAGE)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 473, in <module>
+    worker(sys.argv[2], *(Path(x).resolve() for x in sys.argv[3:6]), *sys.argv[6:])
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 289, in worker
+    m.worker(kind, repo, root, out, mode, *args)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r10_exact_memory_restoration.py", line 214, in worker
+    r9.load=loader;r9.seal_worker(kind,repo,root,out,mode,*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 275, in wrapped_worker
+    return original_worker(*worker_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r9_selected_overlap_native.py", line 466, in seal_worker
+    try:r6.worker(kind,repo,root,out,mode,*args)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r10_exact_memory_restoration.py", line 200, in run
+    try:original(k,repo0,root0,out0,mode0,*a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py", line 400, in worker
+    with observe_actual_cache(root,records):m.worker(repo,root,out,mode,*args)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 452, in worker
+    old.worker(repo,root,out,mode,anchor_json,label,service_pid,protected_path,head)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 212, in worker
+    old.worker(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 147, in worker
+    try:old.worker(repo,root,out,mode,anchor_json)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 295, in worker
+    worker_inner(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 275, in worker_inner
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 186, in run
+    deny('wrong_R27_receipt',lambda:call(pa,ta,receipt=rb+b' '),'r28_R27_receipt')
+       ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 172, in positive
+    st,q,mp=data[p];ticket=bounds[mp].issue(bridges[mp],lives[mp],4)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py", line 139, in issue
+    _read_live(self._cert,bridge,live)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r21.py", line 112, in _read_live
+    data=r16.read_product(bridge,live.chain,live.adapter_store,live.adapter_pin,live.adapter_expected,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py", line 232, in read_product
+    prior=read_r13(bridge,*chain[:7]);parent=read_r12(bridge,*chain[:4],R12_WITNESS)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py", line 163, in read_product
+    parent=read_r11(bridge,parent_store,parent_pin,R11_WITNESS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py", line 202, in read_product
+    binding,sem,v,l=inputs(bridge)
+                    ^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py", line 57, in inputs
+    binding,lraw=qualified(bridge)
+                 ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r10.py", line 26, in qualified
+    view=bridge.read(VIEW,bridge.validate(VIEW))
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 180, in validate
+    ticket,_=self._checked(name,s,ready)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 173, in _checked
+    raw=self._materialize(name,v,state)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 168, in _materialize
+    return visit(name)
+           ^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 164, in visit
+    for p in d['parents']:visit(p)
+                          ^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 164, in visit
+    for p in d['parents']:visit(p)
+                          ^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 162, in visit
+    raw=read_native(self.port,d)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r9.py", line 109, in read_native
+    e=port.call(d['domain'],'scalar_validate',d['key'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r6.py", line 151, in call
+    return w.read.call(domain,op,*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/runtime/kuuos_minimal_core_reassembly_v9_r21_r3.py", line 196, in call
+    return self._channel.request('read',[domain,op,list(args)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/r44/bounded_service.py", line 194, in request
+    def request(self,op,args):return self.raw(seal(dict(op=op,args=args)))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/r44/bounded_service.py", line 193, in raw
+    return self._receive()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/r44/bounded_service.py", line 178, in _receive
+    self._closed=True;raise Missing('NO_DATA:worker_unavailable') from ex
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bound_archive.Missing: NO_DATA:worker_unavailable
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 470, in <module>
+    m.r9_at().cycle(command, *(Path(x).resolve() for x in sys.argv[2:5]),
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r9_selected_overlap_native.py", line 572, in cycle
+    v.inner(root,root,out,mode,uid,gid,args[0],args[1],int(args[2]))
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py", line 179, in inner
+    r.run(root,out/"reexecution",mode,uid,gid,home,head)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py", line 155, in run
+    old.run(root,crash,mode,uid,gid,home,head)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r62_live_native_service_crash_reentry_independent.py", line 296, in run
+    need(not forced0 and exit0==-signal.SIGKILL and d["result"]=="HOLD" and d["refusal"]=="WORKER_NONZERO" and d["exit_code"]!=0 and d["drained"] is True,"R62_actual_service_and_worker_death")
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r62_live_native_service_crash_reentry_independent.py", line 48, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: R62_actual_service_and_worker_death
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py", line 470, in <module>
+    m.r9_at().cycle(command, *(Path(x).resolve() for x in sys.argv[2:5]),
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r9_selected_overlap_native.py", line 560, in cycle
+    if op=="outer":v.outer(root,root,out,mode,uid,gid,*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py", line 237, in outer
+    need(reason==expected,"whole_cycle_result:"+str(reason))
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py", line 62, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: whole_cycle_result:WORKER_NONZERO
