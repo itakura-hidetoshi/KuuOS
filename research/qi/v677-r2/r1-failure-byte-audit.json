@@ -1,0 +1,195 @@
+{
+  "all_observed_axioms": {
+    "selectedV677BifunctorSeparated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677BifunctorWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677ContextSeparated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677LeftWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677PostWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677PreWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677RightWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "selectedV677Transport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Weight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightId": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightStep": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive_bytes": 2192876,
+  "archive_sha256": "cffc16b4055084d6c2b800c712eac226537da3b4aec32ce1f2a4a1f746b1002b",
+  "artifact_id": 16621372067,
+  "clean_axioms": {
+    "selectedV677ContextSeparated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Transport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Weight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightId": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightStep": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "crc_count": 261,
+  "declarations": 12,
+  "direct_diagnostics": [
+    {
+      "column": 52,
+      "lean_tags": null,
+      "line": 80,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  selectedV677Weight ?m.461 ?m.462 (step ?w)\nin the target expression\n  selectedV677Weight (k.trans f) (k.trans g) (step (NativeV621Five.pre k v)) = selectedV676Weight v\n\ncase hs\nD : Type uD\ninst✝¹ : Category.{vD, uD} D\nE : Type uE\ninst✝ : Category.{vE, uE} E\na b : D\nx y : E\np : Kuu.F112.Physical.Polygon\nn n' m m' : ℕ\nma mb : KuuNativeBlocks a b\npa pb : KuuNativeBlocks x y\nfirst : KuuNativeF45Tree p n m ma pa mb pb\nlast : KuuNativeF45Tree p n' m' ma pa mb pb\nr s t : Rte\nk : NativeF55StructuralComparison p r s\nf g : NativeF55StructuralComparison p s t\nX Y : S f g\nw : X ⟶ Y\nalpha beta : NativeV621Four f g\nv : NativeV621Five alpha beta\n⊢ selectedV677Weight (k.trans f) (k.trans g) (step (NativeV621Five.pre k v)) = selectedV676Weight v",
+      "severity": "error"
+    },
+    {
+      "column": 53,
+      "lean_tags": null,
+      "line": 88,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  selectedV677Weight ?m.461 ?m.462 (step ?w)\nin the target expression\n  selectedV677Weight (f.trans k) (g.trans k) (step (v.post k)) = selectedV676Weight v\n\ncase hs\nD : Type uD\ninst✝¹ : Category.{vD, uD} D\nE : Type uE\ninst✝ : Category.{vE, uE} E\na b : D\nx y : E\np : Kuu.F112.Physical.Polygon\nn n' m m' : ℕ\nma mb : KuuNativeBlocks a b\npa pb : KuuNativeBlocks x y\nfirst : KuuNativeF45Tree p n m ma pa mb pb\nlast : KuuNativeF45Tree p n' m' ma pa mb pb\nr s t : Rte\nf g : NativeF55StructuralComparison p r s\nk : NativeF55StructuralComparison p s t\nX Y : S f g\nw : X ⟶ Y\nalpha beta : NativeV621Four f g\nv : NativeV621Five alpha beta\n⊢ selectedV677Weight (f.trans k) (g.trans k) (step (v.post k)) = selectedV676Weight v",
+      "severity": "error"
+    },
+    {
+      "column": 53,
+      "lean_tags": null,
+      "line": 96,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  selectedV677Weight ?m.375 ?m.376 (step ?w)\nin the target expression\n  selectedV677Weight f h (step (v.vcomp (NativeV621Five.refl beta0))) = selectedV676Weight v\n\ncase hs\nD : Type uD\ninst✝¹ : Category.{vD, uD} D\nE : Type uE\ninst✝ : Category.{vE, uE} E\na b : D\nx y : E\np : Kuu.F112.Physical.Polygon\nn n' m m' : ℕ\nma mb : KuuNativeBlocks a b\npa pb : KuuNativeBlocks x y\nfirst : KuuNativeF45Tree p n m ma pa mb pb\nlast : KuuNativeF45Tree p n' m' ma pa mb pb\nr s : Rte\nf g h : NativeF55StructuralComparison p r s\nbeta0 : NativeV621Four g h\nX Y : S f g\nw : X ⟶ Y\nalpha beta : NativeV621Four f g\nv : NativeV621Five alpha beta\n⊢ selectedV677Weight f h (step (v.vcomp (NativeV621Five.refl beta0))) = selectedV676Weight v",
+      "severity": "error"
+    },
+    {
+      "column": 54,
+      "lean_tags": null,
+      "line": 105,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  selectedV677Weight ?m.377 ?m.378 (step ?w)\nin the target expression\n  selectedV677Weight f h (step ((NativeV621Five.refl alpha0).vcomp v)) = selectedV676Weight v\n\ncase hs\nD : Type uD\ninst✝¹ : Category.{vD, uD} D\nE : Type uE\ninst✝ : Category.{vE, uE} E\na b : D\nx y : E\np : Kuu.F112.Physical.Polygon\nn n' m m' : ℕ\nma mb : KuuNativeBlocks a b\npa pb : KuuNativeBlocks x y\nfirst : KuuNativeF45Tree p n m ma pa mb pb\nlast : KuuNativeF45Tree p n' m' ma pa mb pb\nr s : Rte\nf g : NativeF55StructuralComparison p r s\nalpha0 : NativeV621Four f g\nh : NativeF55StructuralComparison p r s\nX Y : S g h\nw : X ⟶ Y\nalpha beta : NativeV621Four g h\nv : NativeV621Five alpha beta\n⊢ selectedV677Weight f h (step ((NativeV621Five.refl alpha0).vcomp v)) = selectedV676Weight v",
+      "severity": "error"
+    },
+    {
+      "column": 55,
+      "lean_tags": null,
+      "line": 116,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  selectedV677Weight ?m.523 ?h ((selectedV675Right ?alpha0 ?h).map ?w)\nin the target expression\n  selectedV677Weight f g u + selectedV677Weight f h ((selectedV675Right A'.as.val h).map v) =\n    selectedV677Weight f g u + selectedV677Weight g h v\n\nD : Type uD\ninst✝¹ : Category.{vD, uD} D\nE : Type uE\ninst✝ : Category.{vE, uE} E\na b : D\nx y : E\np : Kuu.F112.Physical.Polygon\nn n' m m' : ℕ\nma mb : KuuNativeBlocks a b\npa pb : KuuNativeBlocks x y\nfirst : KuuNativeF45Tree p n m ma pa mb pb\nlast : KuuNativeF45Tree p n' m' ma pa mb pb\nr s : Rte\nf g h : NativeF55StructuralComparison p r s\nA A' : S f g\nB B' : S g h\nu : A ⟶ A'\nv : B ⟶ B'\n⊢ selectedV677Weight f g u + selectedV677Weight f h ((selectedV675Right A'.as.val h).map v) =\n    selectedV677Weight f g u + selectedV677Weight g h v",
+      "severity": "error"
+    }
+  ],
+  "direct_failures": [
+    "selectedV677PreWeight",
+    "selectedV677PostWeight",
+    "selectedV677LeftWeight",
+    "selectedV677RightWeight",
+    "selectedV677BifunctorWeight"
+  ],
+  "downstream_blocked": [
+    "selectedV677BifunctorSeparated"
+  ],
+  "error_count": 5,
+  "failed_dependencies": [],
+  "independent_ci": false,
+  "input_external_count": 121,
+  "input_local_count": 1023,
+  "input_stable": true,
+  "live_lean_rerun": false,
+  "mcp_seconds": 681.060219556,
+  "member_sha256": {
+    "candidate-source.lean": "2c66b7704b58e62aa0fbd71f56ca62117fa28e8d32f1eb585ee3e71c2b5d4ab7",
+    "inputs-after-mcp.json": "fde84b6fc6949258f95442d313ec1272797a7e66fd5b789bd4d1fbe09814aba2",
+    "inputs-before.json": "fde84b6fc6949258f95442d313ec1272797a7e66fd5b789bd4d1fbe09814aba2",
+    "inventory.json": "43208f4e3092258d0704948bc4bdacb37153a3240527aaf38564dedec0e9c543",
+    "mcp-full.json": "74efcbb4783c7eef1495170b1e280dc897e31df4fa4474f3dd6c39063f86e449",
+    "mcp-init.json": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce",
+    "mcp-source.json": "f7d39170cac7316079a80aadeec7e94c4c0791099a44e7bce95a0f711febcc0e",
+    "parent-audit.json": "ddf0fa3897a6355f4b0ec85fb5d066ded1fd03c98d3d6e1faeb4b50e3350ef65",
+    "sandbox.json": "a0d7180e5c91276faf17f6617b767f97c3dfa86f48de36a2c23d8f9bccd02b44",
+    "source-declaration-observations.json": "2a0cfe384050ccac511b20d8c1345a70858a983b7c004f0544615b2bb9b1425d"
+  },
+  "merge_authority": false,
+  "old_head": "e74f28407ccc29e15291129056918694af1bf17e",
+  "old_run": 48983582969,
+  "old_status": "HOLD",
+  "old_tree": "fab748582bca912d2cd8644b4dfe6d88ef3d151c",
+  "parent_declarations": 540,
+  "partial": false,
+  "patch_replayed": true,
+  "patch_sha256": "78d85c595eb6fd2bd0ea74e27220d11d48b59e638be0bd34517a294aa8597371",
+  "raw_mcp_sha256": "74efcbb4783c7eef1495170b1e280dc897e31df4fa4474f3dd6c39063f86e449",
+  "repair_statements_checked": false,
+  "sorryAx_declarations": 6,
+  "source_blob": "733a471f4d1c45e622912424a6f76395301ccead",
+  "source_lines": 156,
+  "source_sha256": "2c66b7704b58e62aa0fbd71f56ca62117fa28e8d32f1eb585ee3e71c2b5d4ab7",
+  "statement_headers": {
+    "selectedV677BifunctorSeparated": "theorem selectedV677BifunctorSeparated {r s : Rte} (f g h : Tri r s) {A A' : S f g} {B B' : S g h} (u u' : A ⟶ A') (v v' : B ⟶ B') (hne : selectedV677Weight f g u + selectedV677Weight g h v ≠ selectedV677Weight f g u' + selectedV677Weight g h v') : (selectedV676Bifunctor f g h).map (⟨u,v⟩ : (A,B) ⟶ (A',B')) ≠ (selectedV676Bifunctor f g h).map (⟨u',v'⟩ : (A,B) ⟶ (A',B'))",
+    "selectedV677BifunctorWeight": "theorem selectedV677BifunctorWeight {r s : Rte} (f g h : Tri r s) {A A' : S f g} {B B' : S g h} (u : A ⟶ A') (v : B ⟶ B') : selectedV677Weight f h ((selectedV676Bifunctor f g h).map (⟨u,v⟩ : (A,B) ⟶ (A',B'))) = selectedV677Weight f g u + selectedV677Weight g h v",
+    "selectedV677ContextSeparated": "theorem selectedV677ContextSeparated {r s t u : Rte} (f g : Tri r s) (k l : Tri t u) (F : S f g ⥤ S k l) (hF : ∀ {X Y : S f g} (w : X ⟶ Y), selectedV677Weight k l (F.map w) = selectedV677Weight f g w) {X Y : S f g} (v w : X ⟶ Y) (hne : selectedV677Weight f g v ≠ selectedV677Weight f g w) : F.map v ≠ F.map w",
+    "selectedV677LeftWeight": "theorem selectedV677LeftWeight {r s : Rte} (f g : Tri r s) {h : Tri r s} (beta0 : Four g h) {X Y : S f g} (w : X ⟶ Y) : selectedV677Weight f h ((selectedV675Left f g beta0).map w) = selectedV677Weight f g w",
+    "selectedV677PostWeight": "theorem selectedV677PostWeight {r s t : Rte} (f g : Tri r s) (k : Tri s t) {X Y : S f g} (w : X ⟶ Y) : selectedV677Weight (.trans f k) (.trans g k) ((selectedV675Post f g k).map w) = selectedV677Weight f g w",
+    "selectedV677PreWeight": "theorem selectedV677PreWeight {r s t : Rte} (k : Tri r s) (f g : Tri s t) {X Y : S f g} (w : X ⟶ Y) : selectedV677Weight (.trans k f) (.trans k g) ((selectedV675Pre k f g).map w) = selectedV677Weight f g w",
+    "selectedV677RightWeight": "theorem selectedV677RightWeight {r s : Rte} {f g : Tri r s} (alpha0 : Four f g) (h : Tri r s) {X Y : S g h} (w : X ⟶ Y) : selectedV677Weight f h ((selectedV675Right alpha0 h).map w) = selectedV677Weight g h w",
+    "selectedV677Transport": "theorem selectedV677Transport {r s t u : Rte} (f g : Tri r s) (k l : Tri t u) (F : S f g ⥤ S k l) (hs : ∀ {alpha beta : Four f g} (w : Five alpha beta), selectedV677Weight k l (F.map (step w)) = selectedV677Weight f g (step w)) : ∀ {X Y : S f g} (w : X ⟶ Y), selectedV677Weight k l (F.map w) = selectedV677Weight f g w",
+    "selectedV677Weight": "def selectedV677Weight {r s : Rte} (f g : Tri r s) {X Y : S f g} (w : X ⟶ Y) : Nat",
+    "selectedV677WeightComp": "theorem selectedV677WeightComp {r s : Rte} (f g : Tri r s) {X Y Z : S f g} (u : X ⟶ Y) (v : Y ⟶ Z) : selectedV677Weight f g (u ≫ v) = selectedV677Weight f g u + selectedV677Weight f g v",
+    "selectedV677WeightId": "theorem selectedV677WeightId {r s : Rte} (f g : Tri r s) (X : S f g) : selectedV677Weight f g (𝟙 X) = 0",
+    "selectedV677WeightStep": "theorem selectedV677WeightStep {r s : Rte} {f g : Tri r s} {alpha beta : Four f g} (w : Five alpha beta) : selectedV677Weight f g (step w) = selectedV676Weight w"
+  },
+  "status": "R1_FAILURE_EVIDENCE_REOBSERVED",
+  "theorems": 11,
+  "timed_out": false,
+  "warning_count": 0
+}
