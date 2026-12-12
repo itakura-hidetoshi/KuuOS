@@ -219,3 +219,4 @@
 - 08.03：[異なる前件と同じ無因](readings/08-03.md)・[Lean単体検査](verification/08-03-lean-web-01.md)
 - 08.04：[因果と三役の認証範囲](readings/08-04.md)・[Lean単体検査](verification/08-04-lean-web-01.md)
 - 08.05：[善悪の成立と結果の帰属](readings/08-05.md)・[Lean単体検査](verification/08-05-lean-web-01.md)
+- 08.06：[果の不成立と道の有効性](readings/08-06.md)・[Lean単体検査](verification/08-06-lean-web-01.md)。
