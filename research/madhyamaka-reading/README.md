@@ -228,3 +228,4 @@
 - 08.12：[作と作者への論難を別の関係へ移す](readings/08-12.md)・[Lean単体検査](verification/08-12-lean-web-01.md)。観作作者品の最終偈（梵 MMK 8.13）。
 - 09.01：[経験の帰属と担い手の先在](readings/09-01.md)・[Lean単体検査](verification/09-01-lean-web-01.md)。
 - 09.02：[同時の存在、先在、原因を分ける](readings/09-02.md)・[Lean単体検査](verification/09-02-lean-web-01.md)。
+- 09.03：[何により知り、何により仮設するか](readings/09-03.md)・[Lean単体検査](verification/09-03-lean-web-01.md)。
