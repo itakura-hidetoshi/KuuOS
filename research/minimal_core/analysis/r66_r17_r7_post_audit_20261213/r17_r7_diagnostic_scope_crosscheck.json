@@ -1,0 +1,134 @@
+{
+  "artifact_id": 16630816161,
+  "artifact_sha256": "df6f073b3873720ef90ad4763d6c36d8687b482eccdad549b72607d6d5544bf3",
+  "authority": false,
+  "byte_audit_sha256": "159f4c9d9591bdb132f9c0b388d4f9462657e820ca4542dc0644d8fbdaede567",
+  "candidate_saved_original_oracle_complete": true,
+  "completed_control_performance_available": false,
+  "completed_job_log_sha256": "6e43a28423d16333f3bd4760abc7858f3f51dd06dd99d9e68d9155a9f08b3588",
+  "control_saved_original_oracle_complete": false,
+  "cost_observation": {
+    "child_records": 242,
+    "complete_lifetime_claimed": false,
+    "missing_final_reports_preserved_as_NO_DATA": true,
+    "native_NO_DATA_targets_preserved": true,
+    "pairs": 8,
+    "parent_records": 234,
+    "prefix_only": true,
+    "status": "PREFIX_COST_OBSERVATIONS_REDERIVED"
+  },
+  "current_main_certified": false,
+  "cycle_facts": {
+    "candidate-normal": {
+      "completed_workload_cpu": true,
+      "cpu_within_limit": true,
+      "cycle_sha256": "610b1bcf210c5c44e14fb9b5283f56472f7758925083c02b27647e3a4da8c2a4",
+      "drained": true,
+      "elapsed_ns": 170953267459,
+      "status": "FULL_CYCLE_RECORD",
+      "total_cpu_usec": 171225084,
+      "wall_within_limit": true
+    },
+    "candidate-optimized": {
+      "completed_workload_cpu": true,
+      "cpu_within_limit": true,
+      "cycle_sha256": "0ee885b81694395e50401858880080ce238a33f5b1d3ddd739e862d56b54bc78",
+      "drained": true,
+      "elapsed_ns": 174750592016,
+      "status": "FULL_CYCLE_RECORD",
+      "total_cpu_usec": 175632088,
+      "wall_within_limit": true
+    },
+    "control-normal": {
+      "completed_workload_cpu": true,
+      "cpu_within_limit": true,
+      "cycle_sha256": "fcadcf8d8850b7a6e4d80c35324c1bc1a9b82c8f2cb34ca59265a6124a8f4407",
+      "drained": true,
+      "elapsed_ns": 176562959687,
+      "status": "FULL_CYCLE_RECORD",
+      "total_cpu_usec": 176373822,
+      "wall_within_limit": true
+    },
+    "control-optimized": {
+      "completed_workload_cpu": false,
+      "cpu_within_limit": false,
+      "cycle_sha256": "be074f07b36b30add2f82d95308078916c556425ac3ee7b5a1fbb9cd598990f7",
+      "drained": true,
+      "elapsed_ns": 176584641620,
+      "status": "CENSORED_CPU_BUDGET",
+      "total_cpu_usec": 180035184,
+      "wall_within_limit": true
+    }
+  },
+  "diagnostic_completion_alone_authorizes_independent": false,
+  "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+  "evidence_subtree": "73bc055ae52323f862e0aae760e237894b4baa91",
+  "evidence_tree": "84b80e6ec1e2f47a8460ab2e47c20fdacea51c39",
+  "execution_permission": false,
+  "final_CI_conclusion": "success",
+  "final_CI_status": "completed",
+  "final_MCP_observation_sha256": "847f9c62ec1614fa5d3ae2862099a2b5fd550895ba435ca9813672f62627c157",
+  "final_observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "full_adoption_gate_satisfied": false,
+  "headroom_observed": false,
+  "headroom_target_usec": 135000000,
+  "independent_runner_certified": false,
+  "low_level_cycle_records_do_not_themselves_assert_original_oracle_completion": true,
+  "member_bindings": {
+    "r17-control-evidence/r65-cycle-normal.json": {
+      "bytes": 231161,
+      "git_blob": "d9dd28aaa4a6a2e43539f0e38228e4beea2a1ab9",
+      "sha256": "fcadcf8d8850b7a6e4d80c35324c1bc1a9b82c8f2cb34ca59265a6124a8f4407"
+    },
+    "r17-control-evidence/r65-cycle-optimized.json": {
+      "bytes": 231500,
+      "git_blob": "daec2be69c97e346bec7fe128bb9bdb76055aaca",
+      "sha256": "be074f07b36b30add2f82d95308078916c556425ac3ee7b5a1fbb9cd598990f7"
+    },
+    "r65-cycle-normal.json": {
+      "bytes": 223919,
+      "git_blob": "ea37113cefbdbeebd971e4571c91bafaf19e2ef9",
+      "sha256": "610b1bcf210c5c44e14fb9b5283f56472f7758925083c02b27647e3a4da8c2a4"
+    },
+    "r65-cycle-optimized.json": {
+      "bytes": 228364,
+      "git_blob": "fdad333e684ac68d0a23730116fe6cf150544b9f",
+      "sha256": "0ee885b81694395e50401858880080ce238a33f5b1d3ddd739e862d56b54bc78"
+    },
+    "r66-r17-r4-trial-outcome-audit.json": {
+      "bytes": 5580,
+      "git_blob": "f2d84a9f4f9ec667e31bad263a39efbf93bffd20",
+      "sha256": "927839617aca3c918f3649afa33cb1fae5ca1b1ffa6319175d74992fea503061"
+    },
+    "r66-r17-r4-trial-outcomes.json": {
+      "bytes": 14860,
+      "git_blob": "a6bc7ac7ff977a488ffef5d9a31926d218dd3312",
+      "sha256": "43626573abd7d72353ae3cfa4170316b4364cd72eae15c6f7632aecf44f6a6c7"
+    },
+    "r66-r17-r6-cost-audit.json": {
+      "bytes": 130084,
+      "git_blob": "5e284a770e2c1c5dce1b58f6a254d1a1a95926f0",
+      "sha256": "aa45c23e093db823731cedc5bdceb8fbad020dee977afd4587794ca95cc31a4c"
+    },
+    "r66-r17-result.json": {
+      "bytes": 6942,
+      "git_blob": "e8b7fc0e00e872e3b4b765afe2233c1f6315aa2b",
+      "sha256": "9c52b86f83cec6eb925eec493d7cc1fe6ef917ee56678920848465230ddc3724"
+    },
+    "r66-r17-trial-audit.json": {
+      "bytes": 154930,
+      "git_blob": "448b4b0a89b3e762ec1408791e390ebc2c115d30",
+      "sha256": "bcf98f8deef54c4c0ed7d59dcb05d98c507c57345c03495abf65b5a1e94386ba"
+    }
+  },
+  "new_Native_reexecution_performed": false,
+  "oracle_scope": "candidate_against_original_fixed_root_oracle",
+  "performance_certified": false,
+  "receipt_blob": "7b58a0095b67065cc2ea046aed89cdc97cd90f38",
+  "receipt_sha256": "206377e522d1ccf23b8385039403f8c704dea06e3d663a1aa6b83659005f63cf",
+  "saved_status": "R66_R17_R7_CANDIDATE_DIAGNOSTIC_COMPLETE",
+  "schema": "r66-r17-r7-diagnostic-scope-crosscheck-v1",
+  "scope": "Cross-binding of already byte-audited saved result/cycle/cost records; no Native oracle reexecution or independent certification.",
+  "status": "PASS",
+  "tested_head": "4a23e6c96bf8f21b2b25533032a7eb1d185839b0"
+}

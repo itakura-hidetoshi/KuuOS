@@ -1,0 +1,2198 @@
+{
+  "authority": false,
+  "benchmark_or_native_reexecution_performed_by_this_post_audit": false,
+  "boot": "add7c362-5e88-411a-842e-26afd7a43eb9",
+  "byte_audit": {
+    "CI_conclusion": "success",
+    "CI_status": "completed",
+    "CRC": "PASS",
+    "all_observed_tree_objects_recomputed": true,
+    "artifact_files": 1576,
+    "artifact_metadata_digest_match": true,
+    "audit_time_UTC": "2026-12-12T17:58:36.817196+00:00",
+    "auditor_git_blob": "0ba6aea2eecb0192a25268789ef581e0bd2557b5",
+    "auditor_sha256": "9137269ad09dd97e74dab1e73de6e67b11c4de064386286d5960d76f18e28a7d",
+    "current_main_certified_by_this_audit": false,
+    "evidence_status_preserved": {
+      "authority": false,
+      "boot": "add7c362-5e88-411a-842e-26afd7a43eb9",
+      "candidate_certified": false,
+      "candidate_config": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "candidate_live_executed": true,
+      "candidate_original_native_oracle_completed": true,
+      "control_original_native_oracle_completed": false,
+      "current_main_certified": false,
+      "current_native_execution_eligibility": "HOLD",
+      "execution_permission": false,
+      "full_adoption_gate_satisfied": false,
+      "full_original_native_oracle_completed": true,
+      "independent_runner_certified": false,
+      "obstructions": [
+        "control_CPU_BUDGET_failure_censors_whole_trial_comparison",
+        "135_CPU_second_headroom_not_established_in_both_modes"
+      ],
+      "performance_certified": false,
+      "runner": "GitHub Actions 1000449281",
+      "status": "R66_R17_R7_CANDIDATE_DIAGNOSTIC_COMPLETE",
+      "verification_step_outcome": "success"
+    },
+    "exact_domains_match": true,
+    "execution_permission_granted_by_this_audit": false,
+    "extracted_byte_matches": 1576,
+    "git_blob_matches": 1576,
+    "git_file_modes": [
+      "100644"
+    ],
+    "git_files_including_receipt": 1577,
+    "independent_runner_certified_by_this_audit": false,
+    "job_conclusion": "success",
+    "job_id": 150730138636,
+    "job_status": "completed",
+    "mcp_current_state_reobserved_by_this_script": false,
+    "mcp_git_subtree_truncated": false,
+    "native_qualification_certified_by_this_audit": false,
+    "native_reexecution_performed": false,
+    "receipt_exact_mcp_bytes_match": true,
+    "result_present": true,
+    "result_status": "R66_R17_R7_CANDIDATE_DIAGNOSTIC_COMPLETE",
+    "schema": "native-artifact-byte-audit-v1",
+    "scope": "Saved GitHub MCP metadata, immutable archive, receipt, Git objects and extracted bytes only; no Native reexecution or qualification performed by this audit.",
+    "sha256_matches": 1576,
+    "source_input_sha256": {
+      "fixed_bindings": "5005b292c6304ada7d50f13bce6c27fe131edf82d80699e0cb8969931aeece72",
+      "mcp_bundle": "d408a39f7681fe29ea31137c0f63de95db40befe31e27360232d0dee5616861d",
+      "receipt": "206377e522d1ccf23b8385039403f8c704dea06e3d663a1aa6b83659005f63cf",
+      "zip": "df6f073b3873720ef90ad4763d6c36d8687b482eccdad549b72607d6d5544bf3"
+    },
+    "spec_sha256": "fa2498a9aaa11efcbae4e9d873f6e5675909395b1aa153c27c78e3a5f68e6a0b",
+    "status": "PASS"
+  },
+  "byte_audit_file": {
+    "bytes": 448825,
+    "git_blob": "b32112683e33918aa3a2d85f3dc87b218134e05a",
+    "path": "r17_r7_artifact_byte_audit.json",
+    "sha256": "159f4c9d9591bdb132f9c0b388d4f9462657e820ca4542dc0644d8fbdaede567"
+  },
+  "candidate_headroom": {
+    "remaining_to_180_limit_usec": {
+      "normal": 8774916,
+      "optimized": 4367912
+    },
+    "still_required_reduction_usec": {
+      "normal": 36225084,
+      "optimized": 40632088
+    },
+    "target_usec": 135000000
+  },
+  "cost_observations": {
+    "bare_and_qualified_codec_contexts_kept_distinct": true,
+    "child_records": 242,
+    "exact_input_repetition_for_new_seal_candidate": "NO_DATA",
+    "pairs": {
+      "candidate-normal-fresh": {
+        "archive": {
+          "accounted_cache_bytes": 4140363,
+          "bypasses": 0,
+          "calls": 5999,
+          "entries": 25,
+          "exceptions": 0,
+          "guard_cpu_ns": 1390574349,
+          "hits": 5974,
+          "misses": 25,
+          "original_calls": 399,
+          "original_cpu_ns": 381171716,
+          "peak_accounted_cache_bytes": 4140363,
+          "recheck_calls": 374,
+          "recheck_cpu_ns": 348350493,
+          "total_cpu_ns": 1873709265
+        },
+        "budget": {
+          "child_bytes": 4194304,
+          "child_entries": 32,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 46137344,
+          "shared_entries": 448,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 26130,
+        "child_process_cpu_prefix_ns": 27638502012,
+        "child_terminal_observed": true,
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "normal",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3965,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3965,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 784089610,
+            "measured_calls": 3965,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3965,
+            "self_cpu_ns": 784089610
+          },
+          "qualified_affected": {
+            "calls": 10565,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10565,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 129794179,
+            "measured_calls": 10565,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10565,
+            "self_cpu_ns": 129794179
+          },
+          "qualified_unpack": {
+            "calls": 5280,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5280,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2162044527,
+            "measured_calls": 5280,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5280,
+            "self_cpu_ns": 2162044527
+          },
+          "replay_rows": {
+            "calls": 3986,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3986,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7372135406,
+            "measured_calls": 3986,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3986,
+            "self_cpu_ns": 7372135406
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 26128,
+        "parent_process_cpu_prefix_ns": 54152199617,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "candidate",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4810,
+            "cpu_ns": 44925941,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69420,
+            "cpu_ns": 4379751796,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4686,
+            "cpu_ns": 307792087,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 683577,
+            "cpu_ns": 3175727957,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69420,
+            "cpu_ns": 697822581,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 683757,
+            "cpu_ns": 12095741723,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 2854992,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7245,
+          "entries": 0,
+          "evictions": 68972,
+          "hits": 609527,
+          "misses": 69420,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4174
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2301
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              539
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6303759,
+          "periodic_and_overlap_rechecks": 2386
+        },
+        "wrapper_shared_cap_bytes": 46137344,
+        "wrapper_shared_entry_limit": 448,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91473,
+            "cpu_ns": 4749716566,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13437,
+            "cpu_ns": 531315555,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 578847,
+            "cpu_ns": 6814709602,
+            "errors": 0
+          }
+        }
+      },
+      "candidate-normal-old": {
+        "archive": {
+          "accounted_cache_bytes": 4140363,
+          "bypasses": 0,
+          "calls": 5927,
+          "entries": 25,
+          "exceptions": 0,
+          "guard_cpu_ns": 1388478950,
+          "hits": 5902,
+          "misses": 25,
+          "original_calls": 394,
+          "original_cpu_ns": 380394715,
+          "peak_accounted_cache_bytes": 4140363,
+          "recheck_calls": 369,
+          "recheck_cpu_ns": 347382319,
+          "total_cpu_ns": 1870557919
+        },
+        "budget": {
+          "child_bytes": 4194304,
+          "child_entries": 32,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 46137344,
+          "shared_entries": 448,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 26105,
+        "child_process_cpu_prefix_ns": 27405030443,
+        "child_terminal_observed": false,
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "normal",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3917,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3917,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 792028592,
+            "measured_calls": 3917,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3917,
+            "self_cpu_ns": 792028592
+          },
+          "qualified_affected": {
+            "calls": 10434,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10434,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 129876176,
+            "measured_calls": 10434,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10434,
+            "self_cpu_ns": 129876176
+          },
+          "qualified_unpack": {
+            "calls": 5215,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5215,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2151835791,
+            "measured_calls": 5215,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5215,
+            "self_cpu_ns": 2151835791
+          },
+          "replay_rows": {
+            "calls": 3938,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3938,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7320202545,
+            "measured_calls": 3938,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3938,
+            "self_cpu_ns": 7320202545
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 26103,
+        "parent_process_cpu_prefix_ns": 52985975526,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "candidate",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 45797978,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69380,
+            "cpu_ns": 4367810322,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 308159494,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3166059810,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69380,
+            "cpu_ns": 696290663,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12127579171,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 2979974,
+          "bypasses": 4808,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7236,
+          "entries": 0,
+          "evictions": 68932,
+          "hits": 597438,
+          "misses": 69380,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4162
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2304
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              539
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6303759,
+          "periodic_and_overlap_rechecks": 2339
+        },
+        "wrapper_shared_cap_bytes": 46137344,
+        "wrapper_shared_entry_limit": 448,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91459,
+            "cpu_ns": 4769813780,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13349,
+            "cpu_ns": 523212725,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 566818,
+            "cpu_ns": 6834552666,
+            "errors": 0
+          }
+        }
+      },
+      "candidate-optimized-fresh": {
+        "archive": {
+          "accounted_cache_bytes": 4140363,
+          "bypasses": 0,
+          "calls": 5999,
+          "entries": 25,
+          "exceptions": 0,
+          "guard_cpu_ns": 1442892459,
+          "hits": 5974,
+          "misses": 25,
+          "original_calls": 399,
+          "original_cpu_ns": 413938247,
+          "peak_accounted_cache_bytes": 4140363,
+          "recheck_calls": 374,
+          "recheck_cpu_ns": 380986842,
+          "total_cpu_ns": 1961743047
+        },
+        "budget": {
+          "child_bytes": 4194304,
+          "child_entries": 32,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 46137344,
+          "shared_entries": 448,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 26705,
+        "child_process_cpu_prefix_ns": 28244695856,
+        "child_terminal_observed": true,
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "optimized",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3965,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3965,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 807611238,
+            "measured_calls": 3965,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3965,
+            "self_cpu_ns": 807611238
+          },
+          "qualified_affected": {
+            "calls": 10565,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10565,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 131434589,
+            "measured_calls": 10565,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10565,
+            "self_cpu_ns": 131434589
+          },
+          "qualified_unpack": {
+            "calls": 5280,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5280,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2189341866,
+            "measured_calls": 5280,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5280,
+            "self_cpu_ns": 2189341866
+          },
+          "replay_rows": {
+            "calls": 3986,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3986,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7415512460,
+            "measured_calls": 3986,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3986,
+            "self_cpu_ns": 7415512460
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 26703,
+        "parent_process_cpu_prefix_ns": 55017648090,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "candidate",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4810,
+            "cpu_ns": 46695937,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69420,
+            "cpu_ns": 4412652721,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4686,
+            "cpu_ns": 337305359,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 683577,
+            "cpu_ns": 3201073240,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69420,
+            "cpu_ns": 706130776,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 683757,
+            "cpu_ns": 12175166208,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 2854992,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7245,
+          "entries": 0,
+          "evictions": 68972,
+          "hits": 609527,
+          "misses": 69420,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4174
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2301
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              539
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6303759,
+          "periodic_and_overlap_rechecks": 2386
+        },
+        "wrapper_shared_cap_bytes": 46137344,
+        "wrapper_shared_entry_limit": 448,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91473,
+            "cpu_ns": 4797056174,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13437,
+            "cpu_ns": 541856773,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 578847,
+            "cpu_ns": 6836253261,
+            "errors": 0
+          }
+        }
+      },
+      "candidate-optimized-old": {
+        "archive": {
+          "accounted_cache_bytes": 4140363,
+          "bypasses": 0,
+          "calls": 5802,
+          "entries": 25,
+          "exceptions": 0,
+          "guard_cpu_ns": 1366049367,
+          "hits": 5777,
+          "misses": 25,
+          "original_calls": 387,
+          "original_cpu_ns": 389599124,
+          "peak_accounted_cache_bytes": 4140363,
+          "recheck_calls": 362,
+          "recheck_cpu_ns": 356706620,
+          "total_cpu_ns": 1854975166
+        },
+        "budget": {
+          "child_bytes": 4194304,
+          "child_entries": 32,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 46137344,
+          "shared_entries": 448,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 26688,
+        "child_process_cpu_prefix_ns": 27020464791,
+        "child_terminal_observed": false,
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "optimized",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3834,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3834,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 757868701,
+            "measured_calls": 3834,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3834,
+            "self_cpu_ns": 757868701
+          },
+          "qualified_affected": {
+            "calls": 10212,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10212,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 130936090,
+            "measured_calls": 10212,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10212,
+            "self_cpu_ns": 130936090
+          },
+          "qualified_unpack": {
+            "calls": 5104,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5104,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2108759610,
+            "measured_calls": 5104,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5104,
+            "self_cpu_ns": 2108759610
+          },
+          "replay_rows": {
+            "calls": 3855,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3855,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7139191294,
+            "measured_calls": 3855,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3855,
+            "self_cpu_ns": 7139191294
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 26686,
+        "parent_process_cpu_prefix_ns": 53032220687,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "candidate",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 46682318,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69380,
+            "cpu_ns": 4380695844,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 316234403,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3170452259,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69380,
+            "cpu_ns": 694603986,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12126447690,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 2979974,
+          "bypasses": 4808,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7236,
+          "entries": 0,
+          "evictions": 68932,
+          "hits": 597438,
+          "misses": 69380,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4162
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2304
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              539
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6303759,
+          "periodic_and_overlap_rechecks": 2339
+        },
+        "wrapper_shared_cap_bytes": 46137344,
+        "wrapper_shared_entry_limit": 448,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91459,
+            "cpu_ns": 4799138034,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13349,
+            "cpu_ns": 523131154,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 566818,
+            "cpu_ns": 6804178502,
+            "errors": 0
+          }
+        }
+      },
+      "control-normal-fresh": {
+        "archive": {
+          "accounted_cache_bytes": 0,
+          "bypasses": 5999,
+          "calls": 5999,
+          "entries": 0,
+          "exceptions": 0,
+          "guard_cpu_ns": 0,
+          "hits": 0,
+          "misses": 0,
+          "original_calls": 5999,
+          "original_cpu_ns": 5111430899,
+          "peak_accounted_cache_bytes": 0,
+          "recheck_calls": 0,
+          "recheck_cpu_ns": 0,
+          "total_cpu_ns": 5121253564
+        },
+        "budget": {
+          "child_bytes": 0,
+          "child_entries": 0,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 50331648,
+          "shared_entries": 480,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 25552,
+        "child_process_cpu_prefix_ns": 30835968731,
+        "child_terminal_observed": true,
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "normal",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3965,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3965,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 739971070,
+            "measured_calls": 3965,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3965,
+            "self_cpu_ns": 739971070
+          },
+          "qualified_affected": {
+            "calls": 10565,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10565,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 132578241,
+            "measured_calls": 10565,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10565,
+            "self_cpu_ns": 132578241
+          },
+          "qualified_unpack": {
+            "calls": 5280,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5280,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2167452059,
+            "measured_calls": 5280,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5280,
+            "self_cpu_ns": 2167452059
+          },
+          "replay_rows": {
+            "calls": 3986,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3986,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7393001293,
+            "measured_calls": 3986,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3986,
+            "self_cpu_ns": 7393001293
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 25550,
+        "parent_process_cpu_prefix_ns": 53184704781,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "control",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4810,
+            "cpu_ns": 45196615,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 68595,
+            "cpu_ns": 4321215903,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4686,
+            "cpu_ns": 304238676,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 683577,
+            "cpu_ns": 3160461139,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 68595,
+            "cpu_ns": 688327679,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 683757,
+            "cpu_ns": 11922012214,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 3054865,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7249,
+          "entries": 0,
+          "evictions": 68115,
+          "hits": 610352,
+          "misses": 68595,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4174
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2484
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              360
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6547553,
+          "periodic_and_overlap_rechecks": 2390
+        },
+        "wrapper_shared_cap_bytes": 50331648,
+        "wrapper_shared_entry_limit": 480,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91473,
+            "cpu_ns": 4672389480,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13437,
+            "cpu_ns": 517076941,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 578847,
+            "cpu_ns": 6732545793,
+            "errors": 0
+          }
+        }
+      },
+      "control-normal-old": {
+        "archive": {
+          "accounted_cache_bytes": 0,
+          "bypasses": 5874,
+          "calls": 5874,
+          "entries": 0,
+          "exceptions": 0,
+          "guard_cpu_ns": 0,
+          "hits": 0,
+          "misses": 0,
+          "original_calls": 5874,
+          "original_cpu_ns": 4989863380,
+          "peak_accounted_cache_bytes": 0,
+          "recheck_calls": 0,
+          "recheck_cpu_ns": 0,
+          "total_cpu_ns": 4999477820
+        },
+        "budget": {
+          "child_bytes": 0,
+          "child_entries": 0,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 50331648,
+          "shared_entries": 480,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 25506,
+        "child_process_cpu_prefix_ns": 30147909959,
+        "child_terminal_observed": false,
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "normal",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3882,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3882,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 735440405,
+            "measured_calls": 3882,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3882,
+            "self_cpu_ns": 735440405
+          },
+          "qualified_affected": {
+            "calls": 10340,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10340,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 131025787,
+            "measured_calls": 10340,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10340,
+            "self_cpu_ns": 131025787
+          },
+          "qualified_unpack": {
+            "calls": 5168,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5168,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2112060824,
+            "measured_calls": 5168,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5168,
+            "self_cpu_ns": 2112060824
+          },
+          "replay_rows": {
+            "calls": 3903,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3903,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7245176065,
+            "measured_calls": 3903,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3903,
+            "self_cpu_ns": 7245176065
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 25503,
+        "parent_process_cpu_prefix_ns": 52582762702,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "control",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 45551167,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 68556,
+            "cpu_ns": 4356733826,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 306802897,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3156546326,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 68556,
+            "cpu_ns": 692255550,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12082574825,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 3129808,
+          "bypasses": 4808,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7238,
+          "entries": 0,
+          "evictions": 68076,
+          "hits": 598262,
+          "misses": 68556,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4162
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2485
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              360
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6547553,
+          "periodic_and_overlap_rechecks": 2342
+        },
+        "wrapper_shared_cap_bytes": 50331648,
+        "wrapper_shared_entry_limit": 480,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91459,
+            "cpu_ns": 4741507439,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13349,
+            "cpu_ns": 518107899,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 566818,
+            "cpu_ns": 6822959487,
+            "errors": 0
+          }
+        }
+      },
+      "control-optimized-fresh": {
+        "archive": {
+          "accounted_cache_bytes": 0,
+          "bypasses": 5766,
+          "calls": 5766,
+          "entries": 0,
+          "exceptions": 0,
+          "guard_cpu_ns": 0,
+          "hits": 0,
+          "misses": 0,
+          "original_calls": 5766,
+          "original_cpu_ns": 4994657021,
+          "peak_accounted_cache_bytes": 0,
+          "recheck_calls": 0,
+          "recheck_cpu_ns": 0,
+          "total_cpu_ns": 5004461548
+        },
+        "budget": {
+          "child_bytes": 0,
+          "child_entries": 0,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 50331648,
+          "shared_entries": 480,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 27272,
+        "child_process_cpu_prefix_ns": 30133464852,
+        "child_terminal_observed": false,
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "optimized",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3810,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3810,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 711465725,
+            "measured_calls": 3810,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3810,
+            "self_cpu_ns": 711465725
+          },
+          "qualified_affected": {
+            "calls": 10148,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10148,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 133491161,
+            "measured_calls": 10148,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10148,
+            "self_cpu_ns": 133491161
+          },
+          "qualified_unpack": {
+            "calls": 5072,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5072,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2115603260,
+            "measured_calls": 5072,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5072,
+            "self_cpu_ns": 2115603260
+          },
+          "replay_rows": {
+            "calls": 3831,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3831,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7114573889,
+            "measured_calls": 3831,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3831,
+            "self_cpu_ns": 7114573889
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 27270,
+        "parent_process_cpu_prefix_ns": 53031643655,
+        "parent_terminal_observed": false,
+        "prefix_only": true,
+        "trial": "control",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4719,
+            "cpu_ns": 45831375,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 66919,
+            "cpu_ns": 4302197142,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4583,
+            "cpu_ns": 329991737,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 658256,
+            "cpu_ns": 3104642400,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 66919,
+            "cpu_ns": 687992407,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 658432,
+            "cpu_ns": 11838801091,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 5800886,
+          "bypasses": 4719,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7063,
+          "entries": 480,
+          "evictions": 66439,
+          "hits": 586794,
+          "misses": 66919,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4073
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2430
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              352
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6547553,
+          "periodic_and_overlap_rechecks": 2297
+        },
+        "wrapper_shared_cap_bytes": 50331648,
+        "wrapper_shared_entry_limit": 480,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 89471,
+            "cpu_ns": 4687899235,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13016,
+            "cpu_ns": 528422149,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 555945,
+            "cpu_ns": 6622479707,
+            "errors": 0
+          }
+        }
+      },
+      "control-optimized-old": {
+        "archive": {
+          "accounted_cache_bytes": 0,
+          "bypasses": 5982,
+          "calls": 5982,
+          "entries": 0,
+          "exceptions": 0,
+          "guard_cpu_ns": 0,
+          "hits": 0,
+          "misses": 0,
+          "original_calls": 5982,
+          "original_cpu_ns": 5165271355,
+          "peak_accounted_cache_bytes": 0,
+          "recheck_calls": 0,
+          "recheck_cpu_ns": 0,
+          "total_cpu_ns": 5175416921
+        },
+        "budget": {
+          "child_bytes": 0,
+          "child_entries": 0,
+          "parent_cache_results_transferred": false,
+          "parse_bytes": 8388608,
+          "parse_entries": 16,
+          "restore_bytes": 8388608,
+          "restore_entries": 16,
+          "shared_bytes": 50331648,
+          "shared_entries": 480,
+          "simultaneous_wrapper_child": true
+        },
+        "child_pid": 27257,
+        "child_process_cpu_prefix_ns": 31148089454,
+        "child_terminal_observed": false,
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "measured_costs_are_optimization_savings": false,
+        "mode": "optimized",
+        "native_boundaries": {
+          "bare_affected": {
+            "calls": 3954,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3954,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 736694081,
+            "measured_calls": 3954,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3954,
+            "self_cpu_ns": 736694081
+          },
+          "qualified_affected": {
+            "calls": 10532,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10532,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 137117724,
+            "measured_calls": 10532,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10532,
+            "self_cpu_ns": 137117724
+          },
+          "qualified_unpack": {
+            "calls": 5264,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5264,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2197038268,
+            "measured_calls": 5264,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5264,
+            "self_cpu_ns": 2197038268
+          },
+          "replay_rows": {
+            "calls": 3975,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3975,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7358843936,
+            "measured_calls": 3975,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3975,
+            "self_cpu_ns": 7358843936
+          }
+        },
+        "native_clock": "thread_time_ns",
+        "native_self_definition": "inclusive CPU minus nested measured boundaries only; includes unobserved callees",
+        "nested_or_cross_process_cpu_added": false,
+        "parent_pid": 27255,
+        "parent_process_cpu_prefix_ns": 53943871415,
+        "parent_terminal_observed": true,
+        "prefix_only": true,
+        "trial": "control",
+        "unmeasured_parser_or_copy_cost": "NO_DATA",
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 45935540,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 68556,
+            "cpu_ns": 4387744555,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 342817487,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3191993320,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 68556,
+            "cpu_ns": 696609879,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12242125343,
+            "errors": 0
+          }
+        },
+        "wrapper_shared_cache_stats": {
+          "accounted_cache_bytes": 3129808,
+          "bypasses": 4808,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 7238,
+          "entries": 0,
+          "evictions": 68076,
+          "hits": 598262,
+          "misses": 68556,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              4162
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2485
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              23
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              360
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 6547553,
+          "periodic_and_overlap_rechecks": 2342
+        },
+        "wrapper_shared_cap_bytes": 50331648,
+        "wrapper_shared_entry_limit": 480,
+        "wrapper_site_costs": {
+          "research/minimal_core/r23/memory_image.py": {
+            "calls": 91459,
+            "cpu_ns": 4833050474,
+            "errors": 0
+          },
+          "research/minimal_core/r3/typed_handoff_adapter.py": {
+            "calls": 13349,
+            "cpu_ns": 535313914,
+            "errors": 0
+          },
+          "research/minimal_core/r33_r3/bound_archive.py": {
+            "calls": 566818,
+            "cpu_ns": 6873760955,
+            "errors": 0
+          }
+        }
+      }
+    },
+    "parent_child_pairs": 8,
+    "parent_records": 234,
+    "replay_rows_inner_pure_seal_cpu": "NO_DATA",
+    "whole_wrapper_outside_shared_attribution": "NO_DATA"
+  },
+  "current_main_certified": false,
+  "cycles": [
+    {
+      "candidate_original_oracle_complete": false,
+      "censored_workload_cpu": false,
+      "completed_workload_cpu": true,
+      "control_full_two_mode_oracle_complete": false,
+      "cpu_limit_usec": 180000000,
+      "cpu_usec": 176373822,
+      "elapsed_ns": 176562959687,
+      "inner_exit_code": 0,
+      "mode": "normal",
+      "native_qualification_certified": false,
+      "performance_comparison_certified": false,
+      "refusal": null,
+      "status": "FULL_CYCLE_RECORD",
+      "trial": "control",
+      "wall_limit_ns": 240000000000
+    },
+    {
+      "candidate_original_oracle_complete": false,
+      "censored_workload_cpu": true,
+      "completed_workload_cpu": false,
+      "control_full_two_mode_oracle_complete": false,
+      "cpu_limit_usec": 180000000,
+      "cpu_usec": 180035184,
+      "elapsed_ns": 176584641620,
+      "inner_exit_code": -9,
+      "mode": "optimized",
+      "native_qualification_certified": false,
+      "performance_comparison_certified": false,
+      "refusal": "CPU_BUDGET",
+      "status": "CENSORED_CPU_BUDGET",
+      "trial": "control",
+      "wall_limit_ns": 240000000000
+    },
+    {
+      "candidate_original_oracle_complete": true,
+      "censored_workload_cpu": false,
+      "completed_workload_cpu": true,
+      "control_full_two_mode_oracle_complete": false,
+      "cpu_limit_usec": 180000000,
+      "cpu_usec": 171225084,
+      "elapsed_ns": 170953267459,
+      "inner_exit_code": 0,
+      "mode": "normal",
+      "native_qualification_certified": false,
+      "performance_comparison_certified": false,
+      "refusal": null,
+      "status": "FULL_CYCLE_RECORD",
+      "trial": "candidate",
+      "wall_limit_ns": 240000000000
+    },
+    {
+      "candidate_original_oracle_complete": true,
+      "censored_workload_cpu": false,
+      "completed_workload_cpu": true,
+      "control_full_two_mode_oracle_complete": false,
+      "cpu_limit_usec": 180000000,
+      "cpu_usec": 175632088,
+      "elapsed_ns": 174750592016,
+      "inner_exit_code": 0,
+      "mode": "optimized",
+      "native_qualification_certified": false,
+      "performance_comparison_certified": false,
+      "refusal": null,
+      "status": "FULL_CYCLE_RECORD",
+      "trial": "candidate",
+      "wall_limit_ns": 240000000000
+    }
+  ],
+  "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+  "evidence_commit_is_not_formal_integration": true,
+  "execution_permission": false,
+  "fixed_root_differs_from_main": true,
+  "full_adoption_gate_satisfied": false,
+  "independent_certification_started": false,
+  "independent_runner_certified": false,
+  "job_id": 150730138636,
+  "measurement_boundary": {
+    "CI_step_wall_time_is_CPU": false,
+    "R16_R2_external_observer_launcher_upper_bound_is_identical_measurement": false,
+    "measured": "R65 outer whole-cycle CPU envelope, including in-cycle workers, observers, checkpoints and outer monitor",
+    "post_cycle_audit_CPU_ns": null,
+    "post_cycle_audit_CPU_status": "NO_DATA_NOT_TIMED_SEPARATELY",
+    "post_cycle_cost_prefix_and_original_oracle_audit_is_in_cycle_cpu": false,
+    "training_heldout_boundary_scripts_and_publication_in_cycle_cpu": false
+  },
+  "native_qualification_certified": false,
+  "next_research": {
+    "native_missing_conditions": [
+      "Exact real input sequence and typed-byte duplicates",
+      "Nested pure-function CPU and guard/key overhead",
+      "Shared Wrapper/child budget evaluation",
+      "Both-mode unused-input reobservation",
+      "Completed original whole-cycle comparisons and headroom"
+    ],
+    "native_priority": "Observe the pure serialization calls inside replay_rows, without caching replay_rows or authentication results.",
+    "retain_current_reads_authentication_sqlite_locks_gate_and_real_effects": true,
+    "retain_no_change": true,
+    "same_180_cpu_240_wall_limit": true,
+    "sandbox_required_before_independent": true,
+    "status": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_CERTIFIED",
+    "target_135_cpu": true,
+    "wrapper_priority": "Reevaluate finite joint byte/entry allocations using canonical self-organization; observe parser/copy costs before attributing the large unmeasured remainder."
+  },
+  "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "observed_main_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "obstructions": [
+    "control_CPU_BUDGET_failure_censors_whole_trial_comparison",
+    "135_CPU_second_headroom_not_established_in_both_modes"
+  ],
+  "original_native": {
+    "additional_negative_fixture_refusals": 14,
+    "candidate_two_mode_oracle_completed": true,
+    "current_reads_retained": true,
+    "faults": {
+      "cpu": {
+        "record_blob": "f3a154e8366f2b26148c2e9ad32cfcca327064c5",
+        "refusal": "CPU_BUDGET"
+      },
+      "nonzero": {
+        "record_blob": "3cc115dc2d56886be12896cda55d5e95f8a0ce45",
+        "refusal": "WORKER_NONZERO"
+      },
+      "wall": {
+        "record_blob": "0a7e635ac99b6d0b05f358ab5a0903fd4a91cd62",
+        "refusal": "WALL_BUDGET"
+      }
+    },
+    "oracle_scope": "candidate_against_original_fixed_root_oracle",
+    "original_resource_limits_retained": true,
+    "raw_projection": {
+      "actual_old_crash": true,
+      "actual_refusals": 9,
+      "actual_stale_request_refused": true,
+      "authority": false,
+      "current_native_execution_eligibility": "HOLD",
+      "execution_permission": false,
+      "fresh_completion": true,
+      "old_completion_unconfirmed": true,
+      "old_retry": false,
+      "post_reobserved": true,
+      "production_activation": false,
+      "qualified_fresh_peer": true,
+      "raw_rows": 10,
+      "refusal_before_fresh_intent": true
+    },
+    "raw_request_rows_audited": 20
+  },
+  "performance_certified": false,
+  "pins": {
+    "artifact_files": 1576,
+    "artifact_id": 16630816161,
+    "artifact_name": "central-core-native-r66-r17-r7-main-bound-cost-observation",
+    "attempt": 1,
+    "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+    "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r7-main-bound-cost-observation-49004925079-1",
+    "evidence_subtree": "73bc055ae52323f862e0aae760e237894b4baa91",
+    "evidence_tree": "84b80e6ec1e2f47a8460ab2e47c20fdacea51c39",
+    "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+    "receipt_git_blob": "7b58a0095b67065cc2ea046aed89cdc97cd90f38",
+    "receipt_sha256": "206377e522d1ccf23b8385039403f8c704dea06e3d663a1aa6b83659005f63cf",
+    "repository": "itakura-hidetoshi/KuuOS",
+    "run_id": 49004925079,
+    "tested_head": "4a23e6c96bf8f21b2b25533032a7eb1d185839b0",
+    "tested_tree": "b92ca187337e39e4a94b0696ce4e54edfbb898a6",
+    "workflow_path": ".github/workflows/central-core-native-r66-r17-r7-main-bound-cost-observation.yml",
+    "zip_bytes": 7352528,
+    "zip_sha256": "df6f073b3873720ef90ad4763d6c36d8687b482eccdad549b72607d6d5544bf3"
+  },
+  "prior_failures_retained": {
+    "R17_R5": "All four observed cycles reached CPU_BUDGET; censored values are not completed-workload comparisons.",
+    "R17_R6": "Main lease changed before the first real cycle; no cycle CPU observed."
+  },
+  "production_activation": false,
+  "protected_PR_1558": {
+    "changed_by_this_work": false,
+    "draft": true,
+    "state": "open"
+  },
+  "repository": "itakura-hidetoshi/KuuOS",
+  "research_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "run_id": 49004925079,
+  "run_last_updated_JST": "2026-12-13T02:56:58+09:00",
+  "run_last_updated_UTC": "2026-12-12T17:56:58Z",
+  "runner": "GitHub Actions 1000449281",
+  "schema": "r66-r17-r7-native-cost-post-audit-v1",
+  "scope_crosscheck_file": {
+    "bytes": 5643,
+    "git_blob": "37047de69ca0f478a0e07e077efb6f379d7a5650",
+    "path": "r17_r7_diagnostic_scope_crosscheck.json",
+    "sha256": "7ec3b0023d6fdc74e04823bab381392e6e69db2bc442a4e36ffcddf78a6a2c1f"
+  },
+  "self_organization": {
+    "active_now": false,
+    "budget": {
+      "child_bytes": 4194304,
+      "child_entries": 32,
+      "parent_cache_results_transferred": false,
+      "parse_bytes": 8388608,
+      "parse_entries": 16,
+      "restore_bytes": 8388608,
+      "restore_entries": 16,
+      "shared_bytes": 46137344,
+      "shared_entries": 448,
+      "simultaneous_wrapper_child": true
+    },
+    "canonical_evaluator": "runtime/kuuos_self_organization_cycle_v0_78.py",
+    "canonical_evaluator_blob": "143209ae860586c251a05681093d23886ae9a005",
+    "current_runner_train_freeze_and_heldout": true,
+    "finite_candidates": {
+      "child_4mib_16entries": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 16
+      },
+      "child_4mib_32entries": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 32
+      },
+      "child_4mib_8entries": {
+        "audit_every": 16,
+        "cap_bytes": 4194304,
+        "max_entries": 8
+      },
+      "child_8mib_16entries": {
+        "audit_every": 16,
+        "cap_bytes": 8388608,
+        "max_entries": 16
+      },
+      "child_8mib_32entries": {
+        "audit_every": 16,
+        "cap_bytes": 8388608,
+        "max_entries": 32
+      },
+      "child_8mib_8entries": {
+        "audit_every": 16,
+        "cap_bytes": 8388608,
+        "max_entries": 8
+      }
+    },
+    "future_only": true,
+    "heldout_comparisons": {
+      "normal-observed": {
+        "candidate_cpu_ns": 98556077,
+        "original_cpu_ns": 248090175,
+        "retained_with_margin": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 99127549,
+        "original_cpu_ns": 248052938,
+        "retained_with_margin": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 98642553,
+        "original_cpu_ns": 251339531,
+        "retained_with_margin": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 98852564,
+        "original_cpu_ns": 250731217,
+        "retained_with_margin": true
+      }
+    },
+    "heldout_keys": [
+      "r18-independent/basis",
+      "r18-independent/journal",
+      "r18-independent/memorial",
+      "r22-first-g4/basis",
+      "r22-first-g4/journal",
+      "r22-first-g4/memorial",
+      "r22-first-g4/profile",
+      "r22-independent-g4/basis",
+      "r22-independent-g4/journal",
+      "r22-independent-g4/memorial",
+      "r22-independent-g4/profile"
+    ],
+    "input_disjoint": true,
+    "no_change_permitted": true,
+    "parse_enabled": true,
+    "parse_selected": "capacity16_min4096",
+    "resource_contract": {
+      "combined_cache_bytes": 67108864,
+      "combined_cache_entries": 512,
+      "cpu_limit_usec": 180000000,
+      "headroom_target_usec": 135000000,
+      "resident_cache_only": true,
+      "transient_allocations_included": false,
+      "wall_limit_ns": 240000000000
+    },
+    "selected": "child_4mib_32entries",
+    "selected_config": {
+      "audit_every": 16,
+      "cap_bytes": 4194304,
+      "max_entries": 32
+    },
+    "selection_is_not_adoption": true,
+    "train_keys": [
+      "r18-initial/basis",
+      "r18-initial/journal",
+      "r18-initial/memorial",
+      "r21/basis",
+      "r21/journal",
+      "r21/memorial",
+      "r22-first-g3/basis",
+      "r22-first-g3/journal",
+      "r22-first-g3/memorial",
+      "r22-first-g3/profile",
+      "r22-independent-g3/basis",
+      "r22-independent-g3/journal",
+      "r22-independent-g3/memorial",
+      "r22-independent-g3/profile"
+    ],
+    "workload": {
+      "actual_chronological_trace": false,
+      "exact_original_R23_bytes": true,
+      "heldout_inputs_warmed_before_freeze": false,
+      "heldout_repetition_observed_in_native": false,
+      "hot_keys": {
+        "heldout": "r18-independent/memorial",
+        "train": "r18-initial/memorial"
+      },
+      "input_disjoint_tuple_fields": [
+        "image_bytes",
+        "inventory_bytes",
+        "key"
+      ],
+      "kind": "EXACT_R23_BYTES_WITH_SYNTHETIC_REPETITION_SCHEDULE",
+      "observed_order_name_means": "source_ordered_startup_split_then_fixed_repetitions",
+      "original_R17_startup_NO_CHANGE_retained": true,
+      "original_selector_blob": "b260b36c27955dd8651412f83cb2c4199f727043",
+      "pilot_derived_from_minimum_observed_hot_calls": 5643,
+      "repetitions_per_phase": 256,
+      "reversed_order_means": "reverse_of_that_synthetic_schedule",
+      "schema": "r66-r17-r4-synthetic-workload-v1",
+      "source_startup_calls": 53,
+      "split_disjoint_by": "key",
+      "startup_events": {
+        "heldout": 23,
+        "train": 30
+      },
+      "substitute_fixture": false,
+      "synthetic_workload_schedule": true
+    }
+  },
+  "source_record_files": [
+    {
+      "bytes": 6942,
+      "git_blob": "e8b7fc0e00e872e3b4b765afe2233c1f6315aa2b",
+      "path": "r17-r7-result/r66-r17-result.json",
+      "sha256": "9c52b86f83cec6eb925eec493d7cc1fe6ef917ee56678920848465230ddc3724"
+    },
+    {
+      "bytes": 130084,
+      "git_blob": "5e284a770e2c1c5dce1b58f6a254d1a1a95926f0",
+      "path": "r17-r7-result/r66-r17-r6-cost-audit.json",
+      "sha256": "aa45c23e093db823731cedc5bdceb8fbad020dee977afd4587794ca95cc31a4c"
+    },
+    {
+      "bytes": 154930,
+      "git_blob": "448b4b0a89b3e762ec1408791e390ebc2c115d30",
+      "path": "r17-r7-result/r66-r17-trial-audit.json",
+      "sha256": "bcf98f8deef54c4c0ed7d59dcb05d98c507c57345c03495abf65b5a1e94386ba"
+    },
+    {
+      "bytes": 9000,
+      "git_blob": "3ea83c3297890406797ef775ce0e5e8963eb9af4",
+      "path": "r17-r7-result/r66-r17-child-live-plan.json",
+      "sha256": "291a22941abee26ac40dbcc06eef0d9981def02d1d5d41824b99619e6a608172"
+    },
+    {
+      "bytes": 1241,
+      "git_blob": "7ba792ea7206deb1c5dcfcca04c60bd23e95db99",
+      "path": "r17-r7-result/r66-r17-r5-parse-choice-admission.json",
+      "sha256": "5f6cd03e85763db7f8936d221edc8d861a9aea7236e118163527a31c175779d6"
+    }
+  ],
+  "source_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "source_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "status": "SANDBOX_GREEN_DIAGNOSTIC_ONLY_BYTES_AUDITED",
+  "user_facing_date_JST": "2026-12-13",
+  "written_at_UTC": "2026-12-12T18:02:27.096314+00:00"
+}

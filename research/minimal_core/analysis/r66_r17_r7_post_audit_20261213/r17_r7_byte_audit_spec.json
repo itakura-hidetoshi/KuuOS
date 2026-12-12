@@ -1,0 +1,40 @@
+{
+  "context_notes_only": {
+    "cost_audit_path": "r66-r17-r6-cost-audit.json",
+    "cost_mechanism": "R6 retained",
+    "job_id": 150730138636,
+    "result_engine": "R7",
+    "result_path": "r66-r17-result.json",
+    "semantic_interpretation": "Path names identify separate revision scopes; byte audit alone does not certify Native execution."
+  },
+  "paths": {
+    "extract": "r17-r7-result",
+    "fixed_bindings": "r17_r7_mcp_fixed_bindings.json",
+    "mcp_bundle": "r17_r7_mcp_raw_bundle.json",
+    "output": "r17_r7_artifact_byte_audit.json",
+    "receipt": "r17_r7_receipt.json",
+    "zip": "r17-r7-result.zip"
+  },
+  "pins": {
+    "artifact_files": 1576,
+    "artifact_id": 16630816161,
+    "artifact_name": "central-core-native-r66-r17-r7-main-bound-cost-observation",
+    "attempt": 1,
+    "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+    "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r7-main-bound-cost-observation-49004925079-1",
+    "evidence_subtree": "73bc055ae52323f862e0aae760e237894b4baa91",
+    "evidence_tree": "84b80e6ec1e2f47a8460ab2e47c20fdacea51c39",
+    "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+    "receipt_git_blob": "7b58a0095b67065cc2ea046aed89cdc97cd90f38",
+    "receipt_sha256": "206377e522d1ccf23b8385039403f8c704dea06e3d663a1aa6b83659005f63cf",
+    "repository": "itakura-hidetoshi/KuuOS",
+    "run_id": 49004925079,
+    "tested_head": "4a23e6c96bf8f21b2b25533032a7eb1d185839b0",
+    "tested_tree": "b92ca187337e39e4a94b0696ce4e54edfbb898a6",
+    "workflow_path": ".github/workflows/central-core-native-r66-r17-r7-main-bound-cost-observation.yml",
+    "zip_bytes": 7352528,
+    "zip_sha256": "df6f073b3873720ef90ad4763d6c36d8687b482eccdad549b72607d6d5544bf3"
+  },
+  "schema": "native-artifact-byte-audit-input-v1"
+}

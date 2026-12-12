@@ -1,0 +1,1379 @@
+{
+  "GitHub_written_here": false,
+  "all_eight_scope_bindings_validated": true,
+  "artifact_integrity": {
+    "CRC": "PASS",
+    "Git_blob_matches": 1576,
+    "SHA256_matches": 1576,
+    "extracted_bytes_matches": 1576,
+    "files": 1576,
+    "status": "PASS",
+    "this_analysis_checked_consumed_member_SHA256": true,
+    "this_analysis_reran_whole_artifact_byte_audit": false
+  },
+  "authority": false,
+  "byte_audit": {
+    "bytes": 448825,
+    "git_blob": "b32112683e33918aa3a2d85f3dc87b218134e05a",
+    "path": "r17_r7_artifact_byte_audit.json",
+    "sha256": "159f4c9d9591bdb132f9c0b388d4f9462657e820ca4542dc0644d8fbdaede567"
+  },
+  "candidate_gap_to_135_CPU_seconds": {
+    "normal": 36.225084,
+    "optimized": 40.632088
+  },
+  "candidate_head": "4a23e6c96bf8f21b2b25533032a7eb1d185839b0",
+  "candidate_margin_to_180_CPU_seconds": {
+    "normal": 8.774916,
+    "optimized": 4.367912
+  },
+  "candidate_tree": "b92ca187337e39e4a94b0696ce4e54edfbb898a6",
+  "current_main_certified": false,
+  "current_main_reobserved_here": false,
+  "cycles": [
+    {
+      "CPU_measurement_scope": "R65 outer inclusive cycle cgroup plus external outer monitor; excludes later finish() saved-evidence/oracle audit",
+      "CPU_seconds": 176.373822,
+      "censored": false,
+      "complete_cycle_gain": null,
+      "cycle_file": {
+        "bytes": 231161,
+        "git_blob": "d9dd28aaa4a6a2e43539f0e38228e4beea2a1ab9",
+        "path": "r17-control-evidence/r65-cycle-normal.json",
+        "receipt_SHA256_matched": true,
+        "sha256": "fcadcf8d8850b7a6e4d80c35324c1bc1a9b82c8f2cb34ca59265a6124a8f4407"
+      },
+      "elapsed_seconds": 176.562959687,
+      "exit_code": 0,
+      "saved_evidence_audit_CPU_included": false,
+      "status": "FULL_CYCLE_RECORD",
+      "trial_mode": "control-normal"
+    },
+    {
+      "CPU_measurement_scope": "R65 outer inclusive cycle cgroup plus external outer monitor; excludes later finish() saved-evidence/oracle audit",
+      "CPU_seconds": 171.225084,
+      "censored": false,
+      "complete_cycle_gain": null,
+      "cycle_file": {
+        "bytes": 223919,
+        "git_blob": "ea37113cefbdbeebd971e4571c91bafaf19e2ef9",
+        "path": "r65-cycle-normal.json",
+        "receipt_SHA256_matched": true,
+        "sha256": "610b1bcf210c5c44e14fb9b5283f56472f7758925083c02b27647e3a4da8c2a4"
+      },
+      "elapsed_seconds": 170.953267459,
+      "exit_code": 0,
+      "saved_evidence_audit_CPU_included": false,
+      "status": "FULL_CYCLE_RECORD",
+      "trial_mode": "candidate-normal"
+    },
+    {
+      "CPU_measurement_scope": "R65 outer inclusive cycle cgroup plus external outer monitor; excludes later finish() saved-evidence/oracle audit",
+      "CPU_seconds": 175.632088,
+      "censored": false,
+      "complete_cycle_gain": null,
+      "cycle_file": {
+        "bytes": 228364,
+        "git_blob": "fdad333e684ac68d0a23730116fe6cf150544b9f",
+        "path": "r65-cycle-optimized.json",
+        "receipt_SHA256_matched": true,
+        "sha256": "0ee885b81694395e50401858880080ce238a33f5b1d3ddd739e862d56b54bc78"
+      },
+      "elapsed_seconds": 174.750592016,
+      "exit_code": 0,
+      "saved_evidence_audit_CPU_included": false,
+      "status": "FULL_CYCLE_RECORD",
+      "trial_mode": "candidate-optimized"
+    },
+    {
+      "CPU_measurement_scope": "R65 outer inclusive cycle cgroup plus external outer monitor; excludes later finish() saved-evidence/oracle audit",
+      "CPU_seconds": 180.035184,
+      "censored": true,
+      "complete_cycle_gain": null,
+      "cycle_file": {
+        "bytes": 231500,
+        "git_blob": "daec2be69c97e346bec7fe128bb9bdb76055aaca",
+        "path": "r17-control-evidence/r65-cycle-optimized.json",
+        "receipt_SHA256_matched": true,
+        "sha256": "be074f07b36b30add2f82d95308078916c556425ac3ee7b5a1fbb9cd598990f7"
+      },
+      "elapsed_seconds": 176.58464162,
+      "exit_code": -9,
+      "saved_evidence_audit_CPU_included": false,
+      "status": "CENSORED_CPU_BUDGET",
+      "trial_mode": "control-optimized"
+    }
+  ],
+  "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+  "evidence_subtree": "73bc055ae52323f862e0aae760e237894b4baa91",
+  "evidence_tree": "84b80e6ec1e2f47a8460ab2e47c20fdacea51c39",
+  "execution_permission": false,
+  "finding_scope": "The candidate normal and optimized R65 outer cycles completed under their original measured cycle limits; the original oracle audit of those saved cycle records also completed afterward in workflow step 31. These are distinct stages.",
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "interpretation": [
+    "The reported 171.225084/175.632088 seconds are R65 outer-cycle CPU, including in-cycle observers/checkpoints and the outer monitor. Step 31 saved cost-prefix/original-oracle audits, boundary scripts, training/heldout and publication are outside this counter; step 31 audit CPU remains NO_DATA.",
+    "All four target functions were available in all eight child reports, and all fourteen alias checks were VERIFIED. scope_complete denotes these four configured targets, not coverage of all Native work.",
+    "replay_rows is the largest observed boundary in every child. Its self time includes uninstrumented callees; no statement identifies seal or signature verification as the dominant component.",
+    "All observed nested_measured_cpu_ns are zero for these four boundaries in these saved prefixes. The analyzer nevertheless preserves the general inclusive/nonadditive rule and sums only self within each owner thread.",
+    "Every old child lacks a terminal report because the original fault protocol intentionally cuts that worker. This is distinct from failure of the completed candidate Native oracle.",
+    "Control optimized fresh was killed at the original CPU limit; its last read-before-send is an observed prefix, not completed work or proof that the in-flight IPC was delivered.",
+    "distill.restore has bound counters with zero calls in all eight prefixes: UNUSED, not an absent observation and not evidence for a useful distill cache.",
+    "Candidate Archive cache activation is directly observed: 25 misses/resident entries, thousands of hits and 362–374 original rechecks per child. Its measured total includes guard cost. Counts differ among killed prefixes, so raw total differences are not whole-lifetime savings.",
+    "The fresh normal pair has the same observed Archive call count 5999 and terminal serve checkpoints, but this single local boundary contrast is not the full two-mode adoption comparison.",
+    "Process CPU is a different and larger interval/clock domain than thread function timers; no subtraction is assigned to unknown functions and no overlapped cost components are summed."
+  ],
+  "job_id": "150730138636",
+  "measurement_boundary": {
+    "R16_R2_boundary_equivalent": false,
+    "R16_R2_scope_difference": "R16 R2 reported an external process-observer plus launcher-validation CPU upper bound. R7 outer-cycle CPU including in-cycle observers and the outer monitor is not the same accounting boundary.",
+    "additional_observer_overhead_outside_cycle_must_not_be_claimed_included": true,
+    "candidate_cycle_completed": true,
+    "counter": "R65 outer total_cpu_usec = inclusive cycle cgroup usage_usec + external outer monitor CPU_usec",
+    "cross_revision_speedup_inferred": false,
+    "elapsed_time_converted_to_CPU": false,
+    "included": [
+      "Native work inside the original bounded cycle cgroup",
+      "in-cycle Wrapper/Native cost observers and sparse checkpoints, including their in-cycle source checks and bookkeeping",
+      "R65 external outer cycle monitor CPU"
+    ],
+    "limits_apply_to_reported_outer_cycles": {
+      "CPU_seconds": 180,
+      "elapsed_seconds": 240
+    },
+    "not_included": [
+      "workflow step 31 finish(): saved cost-prefix audit",
+      "workflow step 31 finish(): original Native oracle audit and final saved-evidence checks",
+      "pre-cycle and post-cycle boundary scripts",
+      "training, finite candidate evaluation and heldout phases",
+      "artifact publication and post-run evidence/byte audits"
+    ],
+    "reported_candidate_cycle_CPU_seconds": {
+      "normal": 171.225084,
+      "optimized": 175.632088
+    },
+    "saved_candidate_original_oracle_audit_completed_after_cycle": true,
+    "step31_audit_CPU_seconds": null,
+    "step31_audit_CPU_status": "NO_DATA_NOT_SEPARATELY_TIMED",
+    "step31_elapsed_nine_seconds_is_not_CPU_evidence": true,
+    "whole_pipeline_CPU_seconds": null,
+    "whole_pipeline_CPU_status": "NO_DATA"
+  },
+  "missing_final_reports": [
+    "r17-control-evidence/reexecution/replay/fresh/r66-r17-parent-optimized.json"
+  ],
+  "native_diagnostic": {
+    "candidate_bounded_cycles_completed": true,
+    "candidate_certified": false,
+    "candidate_original_native_oracle_completed": true,
+    "control_original_native_oracle_completed": false,
+    "current_main_certified": false,
+    "full_adoption_gate_satisfied": false,
+    "independent_runner_certified": false,
+    "obstructions": [
+      "control_CPU_BUDGET_failure_censors_whole_trial_comparison",
+      "135_CPU_second_headroom_not_established_in_both_modes"
+    ],
+    "oracle_scope": "candidate_against_original_fixed_root_oracle",
+    "original_oracle_audit_CPU_in_reported_cycle": false,
+    "original_oracle_audit_CPU_seconds": null,
+    "original_oracle_completion_stage": "workflow step 31 finish(), auditing saved candidate evidence after both bounded cycles",
+    "performance_certified": false,
+    "status": "R66_R17_R7_CANDIDATE_DIAGNOSTIC_COMPLETE",
+    "whole_cycle_comparison": null
+  },
+  "native_prefixes": [
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 0,
+        "bypasses": 5874,
+        "calls": 5874,
+        "entries": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "misses": 0,
+        "original_calls": 5874,
+        "original_cpu_ns": 4989863380,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "total_cpu_ns": 4999477820
+      },
+      "archive_guard_share_of_measured_total_percent": 0.0,
+      "coordinate": "control-normal-old",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-874e99addee24456aca66ef2e9fbc030",
+        "parent_pid": 25503,
+        "pid": 25506,
+        "start_ticks": 42533,
+        "thread_id": 140341577224320
+      },
+      "ipc_attempted": {
+        "admin": 3,
+        "read": 9051
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9050
+      },
+      "ipc_in_flight": 1,
+      "kind": "old",
+      "last_process_cpu_ns": 30147909959,
+      "last_process_cpu_seconds": 30.147909959,
+      "measured_self_sum_ns": 10223703081,
+      "measured_self_sum_seconds": 10.223703081,
+      "mode": "normal",
+      "native_terminal_observed": false,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8359632,
+        "obstructions": [],
+        "report_calls": 30,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 24810916
+      },
+      "original_fault_protocol": "old worker intentionally cut by the retained fault/recovery protocol",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "r17-control-evidence/reexecution/replay/crash/r66-r17-parent-normal.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 52442448338,
+        "worker_exception": true
+      },
+      "process_minus_functions_attributed": false,
+      "records": 30,
+      "sampling_skipped_records": 9025,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 299365,
+        "git_blob": "473017aca747ef667519fa09177c4f89b4609706",
+        "path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-normal-25506.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 30,
+        "sha256": "931d9dc3489173477011c054dd90b415f820e2149062b64c09c2866e8fe191c8"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3882,
+          "inclusive_cpu_ns": 735440405,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 735440405,
+          "self_cpu_seconds": 0.735440405
+        },
+        "qualified_affected": {
+          "calls": 10340,
+          "inclusive_cpu_ns": 131025787,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 131025787,
+          "self_cpu_seconds": 0.131025787
+        },
+        "qualified_unpack": {
+          "calls": 5168,
+          "inclusive_cpu_ns": 2112060824,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2112060824,
+          "self_cpu_seconds": 2.112060824
+        },
+        "replay_rows": {
+          "calls": 3903,
+          "inclusive_cpu_ns": 7245176065,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7245176065,
+          "self_cpu_seconds": 7.245176065
+        }
+      },
+      "trial": "control"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 0,
+        "bypasses": 5999,
+        "calls": 5999,
+        "entries": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "misses": 0,
+        "original_calls": 5999,
+        "original_cpu_ns": 5111430899,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "total_cpu_ns": 5121253564
+      },
+      "archive_guard_share_of_measured_total_percent": 0.0,
+      "coordinate": "control-normal-fresh",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-f3b363c8a90041ee84e8b8df0c3941c0",
+        "parent_pid": 25550,
+        "pid": 25552,
+        "start_ticks": 51195,
+        "thread_id": 140118893281408
+      },
+      "ipc_attempted": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_forwarded": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_in_flight": 0,
+      "kind": "fresh",
+      "last_process_cpu_ns": 30835968731,
+      "last_process_cpu_seconds": 30.835968731,
+      "measured_self_sum_ns": 10433002663,
+      "measured_self_sum_seconds": 10.433002663,
+      "mode": "normal",
+      "native_terminal_observed": true,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8397390,
+        "obstructions": [],
+        "report_calls": 32,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 26651523
+      },
+      "original_fault_protocol": "fresh original serve returned",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "r17-control-evidence/reexecution/replay/fresh/r66-r17-parent-normal.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 53045103467,
+        "worker_exception": false
+      },
+      "process_minus_functions_attributed": false,
+      "records": 32,
+      "sampling_skipped_records": 9222,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 319437,
+        "git_blob": "0cf4ec7f4b30f9bc41ab92cb4e7d5f50274b968c",
+        "path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-normal-25552.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 32,
+        "sha256": "960b2fd8d5942276ad4d5f72f4debff910db273f03780264a3bda5b23e28a812"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3965,
+          "inclusive_cpu_ns": 739971070,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 739971070,
+          "self_cpu_seconds": 0.73997107
+        },
+        "qualified_affected": {
+          "calls": 10565,
+          "inclusive_cpu_ns": 132578241,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 132578241,
+          "self_cpu_seconds": 0.132578241
+        },
+        "qualified_unpack": {
+          "calls": 5280,
+          "inclusive_cpu_ns": 2167452059,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2167452059,
+          "self_cpu_seconds": 2.167452059
+        },
+        "replay_rows": {
+          "calls": 3986,
+          "inclusive_cpu_ns": 7393001293,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7393001293,
+          "self_cpu_seconds": 7.393001293
+        }
+      },
+      "trial": "control"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 4140363,
+        "bypasses": 0,
+        "calls": 5927,
+        "entries": 25,
+        "guard_cpu_ns": 1388478950,
+        "hits": 5902,
+        "misses": 25,
+        "original_calls": 394,
+        "original_cpu_ns": 380394715,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 369,
+        "recheck_cpu_ns": 347382319,
+        "total_cpu_ns": 1870557919
+      },
+      "archive_guard_share_of_measured_total_percent": 74.22806510809784,
+      "coordinate": "candidate-normal-old",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-6fc9646ffafc4d6696320e926775284a",
+        "parent_pid": 26103,
+        "pid": 26105,
+        "start_ticks": 60699,
+        "thread_id": 140302028669056
+      },
+      "ipc_attempted": {
+        "admin": 3,
+        "read": 9133
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9132
+      },
+      "ipc_in_flight": 1,
+      "kind": "old",
+      "last_process_cpu_ns": 27405030443,
+      "last_process_cpu_seconds": 27.405030443,
+      "measured_self_sum_ns": 10393943104,
+      "measured_self_sum_seconds": 10.393943104,
+      "mode": "normal",
+      "native_terminal_observed": false,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8396816,
+        "obstructions": [],
+        "report_calls": 29,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 23465361
+      },
+      "original_fault_protocol": "old worker intentionally cut by the retained fault/recovery protocol",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "reexecution/replay/crash/r66-r17-parent-normal.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 52846014432,
+        "worker_exception": true
+      },
+      "process_minus_functions_attributed": false,
+      "records": 29,
+      "sampling_skipped_records": 9108,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 758735,
+        "git_blob": "92fb6250642396bf18ea544ab426381b999ef616",
+        "path": "reexecution/replay/crash/r66-r17-child-normal-26105.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 29,
+        "sha256": "008f1143df664dc6c2730bb4e6d991461b85018b756a94f17933999c8cfa0d14"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3917,
+          "inclusive_cpu_ns": 792028592,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 792028592,
+          "self_cpu_seconds": 0.792028592
+        },
+        "qualified_affected": {
+          "calls": 10434,
+          "inclusive_cpu_ns": 129876176,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 129876176,
+          "self_cpu_seconds": 0.129876176
+        },
+        "qualified_unpack": {
+          "calls": 5215,
+          "inclusive_cpu_ns": 2151835791,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2151835791,
+          "self_cpu_seconds": 2.151835791
+        },
+        "replay_rows": {
+          "calls": 3938,
+          "inclusive_cpu_ns": 7320202545,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7320202545,
+          "self_cpu_seconds": 7.320202545
+        }
+      },
+      "trial": "candidate"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 4140363,
+        "bypasses": 0,
+        "calls": 5999,
+        "entries": 25,
+        "guard_cpu_ns": 1390574349,
+        "hits": 5974,
+        "misses": 25,
+        "original_calls": 399,
+        "original_cpu_ns": 381171716,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 374,
+        "recheck_cpu_ns": 348350493,
+        "total_cpu_ns": 1873709265
+      },
+      "archive_guard_share_of_measured_total_percent": 74.21505432968011,
+      "coordinate": "candidate-normal-fresh",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-69afa61d71ff4d82a7ea1e776153b8f8",
+        "parent_pid": 26128,
+        "pid": 26130,
+        "start_ticks": 69095,
+        "thread_id": 140441448501376
+      },
+      "ipc_attempted": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_forwarded": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_in_flight": 0,
+      "kind": "fresh",
+      "last_process_cpu_ns": 27638502012,
+      "last_process_cpu_seconds": 27.638502012,
+      "measured_self_sum_ns": 10448063722,
+      "measured_self_sum_seconds": 10.448063722,
+      "mode": "normal",
+      "native_terminal_observed": true,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8335096,
+        "obstructions": [],
+        "report_calls": 30,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 24212466
+      },
+      "original_fault_protocol": "fresh original serve returned",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "reexecution/replay/fresh/r66-r17-parent-normal.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 54014161502,
+        "worker_exception": false
+      },
+      "process_minus_functions_attributed": false,
+      "records": 30,
+      "sampling_skipped_records": 9224,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 786037,
+        "git_blob": "ddffe525f7bdd9045b42abf7c331b3c60ac7fd75",
+        "path": "reexecution/replay/fresh/r66-r17-child-normal-26130.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 30,
+        "sha256": "3efe0efd261c2e72dfffb9b729bf92f9e5eb2c55992963eee56e4d8309f80c0e"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3965,
+          "inclusive_cpu_ns": 784089610,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 784089610,
+          "self_cpu_seconds": 0.78408961
+        },
+        "qualified_affected": {
+          "calls": 10565,
+          "inclusive_cpu_ns": 129794179,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 129794179,
+          "self_cpu_seconds": 0.129794179
+        },
+        "qualified_unpack": {
+          "calls": 5280,
+          "inclusive_cpu_ns": 2162044527,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2162044527,
+          "self_cpu_seconds": 2.162044527
+        },
+        "replay_rows": {
+          "calls": 3986,
+          "inclusive_cpu_ns": 7372135406,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7372135406,
+          "self_cpu_seconds": 7.372135406
+        }
+      },
+      "trial": "candidate"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 4140363,
+        "bypasses": 0,
+        "calls": 5802,
+        "entries": 25,
+        "guard_cpu_ns": 1366049367,
+        "hits": 5777,
+        "misses": 25,
+        "original_calls": 387,
+        "original_cpu_ns": 389599124,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 362,
+        "recheck_cpu_ns": 356706620,
+        "total_cpu_ns": 1854975166
+      },
+      "archive_guard_share_of_measured_total_percent": 73.64246120586608,
+      "coordinate": "candidate-optimized-old",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-85f6d9c9ac694d2fb2a099a93bc4d6e9",
+        "parent_pid": 26686,
+        "pid": 26688,
+        "start_ticks": 78365,
+        "thread_id": 140565558931584
+      },
+      "ipc_attempted": {
+        "admin": 3,
+        "read": 8939
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 8938
+      },
+      "ipc_in_flight": 1,
+      "kind": "old",
+      "last_process_cpu_ns": 27020464791,
+      "last_process_cpu_seconds": 27.020464791,
+      "measured_self_sum_ns": 10136755695,
+      "measured_self_sum_seconds": 10.136755695,
+      "mode": "optimized",
+      "native_terminal_observed": false,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8454628,
+        "obstructions": [],
+        "report_calls": 29,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 23651896
+      },
+      "original_fault_protocol": "old worker intentionally cut by the retained fault/recovery protocol",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "reexecution/replay/crash/r66-r17-parent-optimized.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 52748424048,
+        "worker_exception": true
+      },
+      "process_minus_functions_attributed": false,
+      "records": 29,
+      "sampling_skipped_records": 8914,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 758868,
+        "git_blob": "505cdd9f2e3ff4cb4a057521b7b396a13e3e9052",
+        "path": "reexecution/replay/crash/r66-r17-child-optimized-26688.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 29,
+        "sha256": "1e40c5788fc6f7f14579366b1ecbb9f4e2c785990b34a87ad725a9c9829d7ea1"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3834,
+          "inclusive_cpu_ns": 757868701,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 757868701,
+          "self_cpu_seconds": 0.757868701
+        },
+        "qualified_affected": {
+          "calls": 10212,
+          "inclusive_cpu_ns": 130936090,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 130936090,
+          "self_cpu_seconds": 0.13093609
+        },
+        "qualified_unpack": {
+          "calls": 5104,
+          "inclusive_cpu_ns": 2108759610,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2108759610,
+          "self_cpu_seconds": 2.10875961
+        },
+        "replay_rows": {
+          "calls": 3855,
+          "inclusive_cpu_ns": 7139191294,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7139191294,
+          "self_cpu_seconds": 7.139191294
+        }
+      },
+      "trial": "candidate"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 4140363,
+        "bypasses": 0,
+        "calls": 5999,
+        "entries": 25,
+        "guard_cpu_ns": 1442892459,
+        "hits": 5974,
+        "misses": 25,
+        "original_calls": 399,
+        "original_cpu_ns": 413938247,
+        "peak_accounted_cache_bytes": 4140363,
+        "recheck_calls": 374,
+        "recheck_cpu_ns": 380986842,
+        "total_cpu_ns": 1961743047
+      },
+      "archive_guard_share_of_measured_total_percent": 73.55155208560808,
+      "coordinate": "candidate-optimized-fresh",
+      "cycle_status": "FULL_CYCLE_RECORD",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-e9211d2878a0431eb1f3c6b62059ba85",
+        "parent_pid": 26703,
+        "pid": 26705,
+        "start_ticks": 86943,
+        "thread_id": 140182582247552
+      },
+      "ipc_attempted": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_forwarded": {
+        "admin": 6,
+        "read": 9246
+      },
+      "ipc_in_flight": 0,
+      "kind": "fresh",
+      "last_process_cpu_ns": 28244695856,
+      "last_process_cpu_seconds": 28.244695856,
+      "measured_self_sum_ns": 10543900153,
+      "measured_self_sum_seconds": 10.543900153,
+      "mode": "optimized",
+      "native_terminal_observed": true,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8392562,
+        "obstructions": [],
+        "report_calls": 31,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 25030549
+      },
+      "original_fault_protocol": "fresh original serve returned",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "reexecution/replay/fresh/r66-r17-parent-optimized.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 54733292865,
+        "worker_exception": false
+      },
+      "process_minus_functions_attributed": false,
+      "records": 31,
+      "sampling_skipped_records": 9223,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 813565,
+        "git_blob": "a6e18d6d20134a6f2ccf1760ca19ddd631beeed5",
+        "path": "reexecution/replay/fresh/r66-r17-child-optimized-26705.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 31,
+        "sha256": "a1793db491ba86767ec6f7c419d49908353503a287974e79c1b6e58887479a00"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3965,
+          "inclusive_cpu_ns": 807611238,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 807611238,
+          "self_cpu_seconds": 0.807611238
+        },
+        "qualified_affected": {
+          "calls": 10565,
+          "inclusive_cpu_ns": 131434589,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 131434589,
+          "self_cpu_seconds": 0.131434589
+        },
+        "qualified_unpack": {
+          "calls": 5280,
+          "inclusive_cpu_ns": 2189341866,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2189341866,
+          "self_cpu_seconds": 2.189341866
+        },
+        "replay_rows": {
+          "calls": 3986,
+          "inclusive_cpu_ns": 7415512460,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7415512460,
+          "self_cpu_seconds": 7.41551246
+        }
+      },
+      "trial": "candidate"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 0,
+        "bypasses": 5982,
+        "calls": 5982,
+        "entries": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "misses": 0,
+        "original_calls": 5982,
+        "original_cpu_ns": 5165271355,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "total_cpu_ns": 5175416921
+      },
+      "archive_guard_share_of_measured_total_percent": 0.0,
+      "coordinate": "control-optimized-old",
+      "cycle_status": "CENSORED_CPU_BUDGET",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-6abe25d9ebbf4919b4f59b335fd5cf46",
+        "parent_pid": 27255,
+        "pid": 27257,
+        "start_ticks": 96339,
+        "thread_id": 140190603108480
+      },
+      "ipc_attempted": {
+        "admin": 3,
+        "read": 9219
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 9218
+      },
+      "ipc_in_flight": 1,
+      "kind": "old",
+      "last_process_cpu_ns": 31148089454,
+      "last_process_cpu_seconds": 31.148089454,
+      "measured_self_sum_ns": 10429694009,
+      "measured_self_sum_seconds": 10.429694009,
+      "mode": "optimized",
+      "native_terminal_observed": false,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8623663,
+        "obstructions": [],
+        "report_calls": 31,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 26235558
+      },
+      "original_fault_protocol": "old worker intentionally cut by the retained fault/recovery protocol",
+      "parent_final_report": {
+        "complete_native_oracle_inferred": false,
+        "file": "r17-control-evidence/reexecution/replay/crash/r66-r17-parent-optimized.json",
+        "status": "SAVED_FINAL_REPORT_BOUND",
+        "worker_cpu_ns": 53660819993,
+        "worker_exception": true
+      },
+      "process_minus_functions_attributed": false,
+      "records": 31,
+      "sampling_skipped_records": 9192,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 309507,
+        "git_blob": "f4ec2944c103ad8b719dfa2a4e100c0d4120cdf8",
+        "path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-optimized-27257.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 31,
+        "sha256": "e16466b1797ac836372629fc7c82aca9ad317008a00692321e107075f142450d"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3954,
+          "inclusive_cpu_ns": 736694081,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 736694081,
+          "self_cpu_seconds": 0.736694081
+        },
+        "qualified_affected": {
+          "calls": 10532,
+          "inclusive_cpu_ns": 137117724,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 137117724,
+          "self_cpu_seconds": 0.137117724
+        },
+        "qualified_unpack": {
+          "calls": 5264,
+          "inclusive_cpu_ns": 2197038268,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2197038268,
+          "self_cpu_seconds": 2.197038268
+        },
+        "replay_rows": {
+          "calls": 3975,
+          "inclusive_cpu_ns": 7358843936,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7358843936,
+          "self_cpu_seconds": 7.358843936
+        }
+      },
+      "trial": "control"
+    },
+    {
+      "IPC_delivery_not_inferred_from_pre_send": true,
+      "archive": {
+        "accounted_cache_bytes": 0,
+        "bypasses": 5766,
+        "calls": 5766,
+        "entries": 0,
+        "guard_cpu_ns": 0,
+        "hits": 0,
+        "misses": 0,
+        "original_calls": 5766,
+        "original_cpu_ns": 4994657021,
+        "peak_accounted_cache_bytes": 0,
+        "recheck_calls": 0,
+        "recheck_cpu_ns": 0,
+        "total_cpu_ns": 5004461548
+      },
+      "archive_guard_share_of_measured_total_percent": 0.0,
+      "coordinate": "control-optimized-fresh",
+      "cycle_status": "CENSORED_CPU_BUDGET",
+      "distill_calls": 0,
+      "distill_state": "UNUSED",
+      "identity": {
+        "boot_id": "add7c362-5e88-411a-842e-26afd7a43eb9",
+        "cgroup": "0::/kuuos-r37-8dcf8ae49d7a40888da14c93c7756d11",
+        "parent_pid": 27270,
+        "pid": 27272,
+        "start_ticks": 105257,
+        "thread_id": 139651778134144
+      },
+      "ipc_attempted": {
+        "admin": 3,
+        "read": 8883
+      },
+      "ipc_forwarded": {
+        "admin": 3,
+        "read": 8882
+      },
+      "ipc_in_flight": 1,
+      "kind": "fresh",
+      "last_process_cpu_ns": 30133464852,
+      "last_process_cpu_seconds": 30.133464852,
+      "measured_self_sum_ns": 10075134035,
+      "measured_self_sum_seconds": 10.075134035,
+      "mode": "optimized",
+      "native_terminal_observed": false,
+      "observer": {
+        "all_aliases": {
+          "bare_qualified_distinct": "VERIFIED",
+          "bare_render_unchanged": "VERIFIED",
+          "bare_unpack_unchanged": "VERIFIED",
+          "core_codec": "VERIFIED",
+          "core_seal": "VERIFIED",
+          "inherited_history_restore": "VERIFIED",
+          "lazy_qualified_codec": "VERIFIED",
+          "replay_archive": "VERIFIED",
+          "run_common_core": "VERIFIED",
+          "runtime_authenticated_archive": "VERIFIED",
+          "runtime_qualified_codec": "VERIFIED",
+          "terminal_bare_codec": "VERIFIED",
+          "terminal_core": "VERIFIED",
+          "terminal_run_common": "VERIFIED"
+        },
+        "all_original_calls_executed": true,
+        "clock": "thread_time_ns",
+        "install_cpu_ns": 8447377,
+        "obstructions": [],
+        "report_calls": 30,
+        "source_contract_ok": true,
+        "source_scope_complete": true,
+        "sparse_report_cpu_ns": 25362016
+      },
+      "original_fault_protocol": "fresh cycle CPU censor; final report absent",
+      "parent_final_report": {
+        "reason": "parent_final_report_absent",
+        "status": "NO_DATA"
+      },
+      "process_minus_functions_attributed": false,
+      "records": 30,
+      "sampling_skipped_records": 8857,
+      "scope": "saved prefix through the reported checkpoint; not full process lifetime",
+      "stream": {
+        "bytes": 299576,
+        "git_blob": "52301e1acc235279a1e85ace7f9ca9ff3d23f16c",
+        "path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-optimized-27272.jsonl",
+        "receipt_SHA256_matched": true,
+        "records": 30,
+        "sha256": "43ab07193b1d9daef09815410bb5e35e8cf4f6e4716a0ad4b1c1ddc34c1e0382"
+      },
+      "targets": {
+        "bare_affected": {
+          "calls": 3810,
+          "inclusive_cpu_ns": 711465725,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 711465725,
+          "self_cpu_seconds": 0.711465725
+        },
+        "qualified_affected": {
+          "calls": 10148,
+          "inclusive_cpu_ns": 133491161,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 133491161,
+          "self_cpu_seconds": 0.133491161
+        },
+        "qualified_unpack": {
+          "calls": 5072,
+          "inclusive_cpu_ns": 2115603260,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 2115603260,
+          "self_cpu_seconds": 2.11560326
+        },
+        "replay_rows": {
+          "calls": 3831,
+          "inclusive_cpu_ns": 7114573889,
+          "nested_measured_cpu_ns": 0,
+          "self_cpu_ns": 7114573889,
+          "self_cpu_seconds": 7.114573889
+        }
+      },
+      "trial": "control"
+    }
+  ],
+  "new_Native_execution_performed": false,
+  "new_optimization_implemented": false,
+  "new_source_MCP_retrieval": {
+    "bytes": 49596,
+    "git_blob": "3f789eebf9b7a5eeafddbe968ae4b1a725f45bc9",
+    "path": "native_integration/r17-r7-next-native-source-mcp.json",
+    "sha256": "1824b55f7190cd340bbc14c793446c9802f3b5a6a7d3808575a911a140007d9e"
+  },
+  "next_research_design": {
+    "NO_DATA": [
+      "seal function CPU, call counts and exact repeated-input population",
+      "authentication versus signature/acceptance versus transition versus serialization cost inside replay_rows",
+      "current state-copy versus typed-validation versus encoder cost",
+      "exact potential hit count, saved CPU and memory-pressure effects for a seal candidate",
+      "full lifetime CPU of intentionally killed old children and CPU-censored control optimized fresh child",
+      "exclusive attribution of the gap between thread function intervals and process CPU counters",
+      "completed control -O workload and cross-trial semantic equality/performance",
+      "new-runner selection, independent certification and present-main Native qualification",
+      "workflow step 31 saved-prefix and original-oracle audit CPU, which was not separately timed",
+      "total pipeline CPU including boundary, training/heldout, saved-evidence audit and publication phases"
+    ],
+    "common_budget": {
+      "R7_allocation": {
+        "Shared_bytes": 46137344,
+        "Shared_entries": 448,
+        "child_archive_bytes": 4194304,
+        "child_archive_entries": 32,
+        "parse_reserved_bytes": 8388608,
+        "parse_reserved_entries": 16,
+        "restore_bytes": 8388608,
+        "restore_entries": 16
+      },
+      "R7_observed_child_cap_bytes": 4194304,
+      "R7_observed_child_entries": 25,
+      "R7_observed_child_entry_cap": 32,
+      "R7_observed_child_peak_bytes": 4140363,
+      "accounted_storage": "Full input snapshot bytes, output bytes, keys, entry metadata and bounded auxiliary resident cache state count against assigned caps; no extra worker cache outside the joint envelope. The existing contract is resident-cache allocation, not total process RSS; transient allocations remain in cgroup CPU/wall accounting.",
+      "allocation_certified_for_new_candidate": false,
+      "new_seal_allocation_rule": "Shared_bytes = 48 MiB - selected_child_archive_bytes - selected_seal_bytes; Shared_entries = 480 - selected_child_archive_entries - selected_seal_entries. Source selection and all concurrently resident caches are included. Keep parser reservation even if its current choice is NO_CHANGE, unless a separately frozen joint comparison changes the allocation.",
+      "total_bytes": 67108864,
+      "total_entries": 512
+    },
+    "explicit_non_candidates": [
+      {
+        "boundary": "replay_rows whole result",
+        "reason": "Contains current row iteration (including SQLite cursor consumption), signature and acceptance HMAC verification, chain/parent/sequence/time checks, expected-tip checks and mutable state/seen output. All remain original every call."
+      },
+      {
+        "boundary": "authenticate / tag / checked_keys / policy_for / current qualification",
+        "reason": "Authentication and current source reads cannot be skipped or converted to cached authorization."
+      },
+      {
+        "boundary": "step whole mutable result",
+        "reason": "Copies the current state and may embed input component/observation/basis objects; whole-result reuse can change freshness and alias semantics."
+      },
+      {
+        "boundary": "qualified unpack whole result / History.restore",
+        "reason": "Active lazy-history Table access, counters, residency and deep-copy effects remain; original object/root hash checks execute every restore."
+      },
+      {
+        "boundary": "TerminalReadBoundary.checked / Ledger.tx-view-replay / Gate / current provider",
+        "reason": "Current SQLite, lock, exact journal, external point, epoch, revocation and witness conditions must execute. No reuse of Gate, authority, qualification or filesystem-currentness."
+      }
+    ],
+    "new_CI_started": false,
+    "new_benchmark_performed": false,
+    "new_candidate_certified": false,
+    "new_candidate_implementation_performed": false,
+    "primary_next_observation": {
+      "actual_callable_identity": "At installation verify fixed module name/path/Git blob, compiled original code, globals, builtins, closure/defaults, codec and JSON settings. core.seal is typed_handoff_adapter.seal at the original import boundary. If a scoped measurement wrapper is attached, bind both aliases to the same reviewed wrapper to preserve core_seal; report other copied aliases such as run_common.seal as separately covered or unobserved. Do not change global json.dumps/loads or bare memory_image.unpack/render.",
+      "clock": "thread_time_ns as in R7; never add intervals from the Archive process_time_ns observer or Wrapper process CPU.",
+      "implementation_or_run_started": false,
+      "nesting": "Use one owner-thread bounded timer stack with replay_rows / step / authenticate / seal labels. Record inclusive and self separately. Attribute seal calls by enclosing measured label rather than saving arguments or inspecting arbitrary objects.",
+      "overhead": "Aggregate counters only, bounded targets/depth, no per-call I/O or input retention. Publish through existing 3-second sparse checkpoints. All in-cycle observation and bookkeeping costs remain in original R65 outer 180 CPU-second / 240 elapsed-second accounting. Later saved-prefix/oracle audits and boundary scripts are separate; their CPU must not be claimed included. Additional observer overhead and post-cycle audit CPU are NO_DATA until separately measured.",
+      "scope": "Only the actual Native child PID/thread, after original R8 imports and before serve. Every original function executes. No parent cache inheritance or payload/result transfer.",
+      "targets": [
+        {
+          "attribute": "seal",
+          "module": "lifecycle_common",
+          "original_callable": "typed_handoff_adapter.seal",
+          "purpose": "Measure pure representation generation within replay and separately outside replay; do not assume it is the dominant replay component.",
+          "source": "research/minimal_core/r3/typed_handoff_adapter.py"
+        },
+        {
+          "attribute": "step",
+          "module": "lifecycle_common",
+          "purpose": "Measure original state transition, including current state deep-copy serialization; never memoize the mutable returned state.",
+          "source": "research/minimal_core/r22/lifecycle_common.py"
+        },
+        {
+          "attribute": "authenticate",
+          "module": "lifecycle_common",
+          "purpose": "Measure authentication cost only; original JSON parse, canonical-image comparison, scope/time and HMAC checks execute on every call.",
+          "source": "research/minimal_core/r22/lifecycle_common.py"
+        }
+      ]
+    },
+    "reason_for_priority": "replay_rows is the largest of the four actually measured Native boundaries in every saved R7 child prefix; its internal cost distribution is still NO_DATA.",
+    "seal_exact_reuse_candidate": {
+      "cache_hits": null,
+      "conservative_initial_domain": "Strict builtin acyclic JSON trees with string keys. Before admission, specify bounded depth/node/byte limits. A first candidate may bypass floats, unusual strings, excessively large integers or unsupported/mutated inputs until exact original semantics and measurement justify support. bool/int, list/tuple, float/int and signed zero must not be conflated. Do not coerce unsupported inputs.",
+      "current_input_validation": "Retain original _json_type checking for each call in the first conservative candidate. Build a complete owned bounded snapshot; do not retain caller containers. If a stable exact snapshot cannot be demonstrated, execute the original seal. No output is reused after input mutation, thread/process change or source/settings drift.",
+      "function_CPU_saved": null,
+      "mandatory_new_observations": [
+        "CPU/call/byte-size distribution of seal within replay, step and authenticate",
+        "exact repeated input values under current fixed source/context, not merely repeated shapes or equal digests",
+        "full snapshot/typed comparison cost, output size, guard cost, recheck cost, entry residency/evictions and displacement cost against existing Shared allocation",
+        "a changed-current-input case proving that a prior object identity never produces a stale hit"
+      ],
+      "miss_hit_exception_contract": "Every miss executes the original source function. Cache only successful immutable bytes. On first hit and at least each 16 hits, execute original seal and compare full bytes; mismatch disables reuse and preserves obstruction. Exceptions, unsupported values, capacity/shape overflow and foreign ownership use the original path, without caching exceptions or altering error types/precedence.",
+      "nonmutation": "The cached value is bytes. No mutable parsed document/state is shared with a caller. Fresh json.loads output in step remains fresh on every execution; state/receipt aliases remain original.",
+      "not_an_immutable_argument_function": "The return value is bytes, but the input dictionaries/lists are mutable. The R7 Archive bytes-key contract cannot be copied directly to seal. Mutable-object identity, Python == alone, a hash or cached authority is insufficient.",
+      "profitability_not_established": "Snapshot/type/byte comparison and per-call validation may cost as much as serialization. NO_CHANGE is the required outcome if guard and allocation costs remove the gain.",
+      "prospective_exact_input_key": [
+        "PID/thread owner and fixed source/module/function/dependency/settings identity",
+        "complete bounded type-tagged immutable snapshot bytes of the current input, preserving list order, complete string keys and scalar types",
+        "all compared bytes and full typed shape checked on lookup; digest may only select a bucket",
+        "configuration/context identity including normal/-O contract and supported input domain"
+      ],
+      "pure_contract_from_source": "typed_handoff_adapter.seal first runs _json_type; only exact builtin dict with string keys, list, str, int, float, bool and None are accepted; then json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False).encode(utf-8) returns immutable bytes.",
+      "status": "CONDITIONAL_FUTURE_CANDIDATE_NOT_IMPLEMENTED",
+      "whole_cycle_gain": null,
+      "why_authentication_remains_original": "authenticate still parses current raw bytes, checks the canonical seal image against those bytes, validates policy/role/time and computes/compares the signature. The candidate can only reuse representation bytes of an exactly equal current input; it cannot reuse p, authenticated=True, role/acceptance HMAC results, checkpoint or qualification decisions."
+    },
+    "secondary_measurement_candidates": [
+      {
+        "boundary": "qualified memory_image.unpack -> lazy_history.History.template/_decode -> dependency_residency.History.template",
+        "priority": 2,
+        "reason": "About 2.1–2.2 seconds per observed child belongs to aggregate unpack. Decode versus object/root verification versus rendering is unobserved. Reuse the existing finite static/LRU/empty dependency residency evaluator only if narrower measurements justify a change. Preserve current plan hash bound into CyclePoint."
+      },
+      {
+        "boundary": "bare and qualified memory_image.affected",
+        "priority": 3,
+        "reason": "Together about 0.845–0.939 seconds per child prefix. Pure finite closure is a possible later exact graph+revocation snapshot reuse site, with fresh set output; actual identical-input frequency and snapshot/copy cost remain unobserved."
+      },
+      {
+        "boundary": "ChildRestoreMemo guard",
+        "priority": "separate existing-cache diagnostic",
+        "reason": "Observed guard is about 73.55–74.23 percent of candidate Archive measured total. This warrants possible narrower guard-cost observation but gives no permission to omit source reads, function/settings checks or rechecks. No guard weakening is proposed."
+      }
+    ],
+    "self_organization_connection": {
+      "downstream": "Only after qualifying Sandbox and exact evidence audit may independent-runner certification proceed, then current-main same-root/current qualification and governance integration. Source compatibility is not current execution qualification.",
+      "finite_matrix": "Declare NO_CHANGE and a bounded set of exact seal/input-support and shared-allocation configurations after the cost/input study, before candidate training. Capacity choices are evaluation coordinates, not manual final picks. Do not rerun until a preferred choice passes.",
+      "local_gate": "Require original exact results and strict >=5 percent measured local margin after guard, snapshot, recheck and memory-displacement costs in every required context. If no finite candidate qualifies, NO_CHANGE. Any heldout failure rolls back without erasing failure evidence.",
+      "protected_coordinates": [
+        "source/function/codec/JSON contract",
+        "current reads and all authentication/qualification",
+        "exact input/output bytes and exception/nonmutation contract",
+        "PID/thread locality and no inherited/transferred results",
+        "64 MiB and 512 combined resident-cache limits",
+        "180 CPU-second and 240 elapsed-second limits",
+        "original Native oracle and both mode semantics"
+      ],
+      "reuse_existing_not_new_theory": [
+        "runtime.kuuos_self_organization_types_v0_78.py: StructureState / ObservationContext / FiniteStructureCandidate / SelfOrganizationPolicy",
+        "runtime.kuuos_self_organization_cycle_v0_78.py: observe_structure -> diagnose_structure -> evaluate_finite_candidates -> select_internal_candidate; reobservation with NO_CHANGE or rollback",
+        "R17 R4 selector _derive / qualify: actual ordinary/-O and observed/reversed measured ratios, exact protected coordinates, five-percent local gate, untouched heldout before freezing"
+      ],
+      "training_and_heldout": "Use exact original R23-derived inputs/current journal bytes through the canonical path. Freeze on training contexts only; retain unused exact values/events, both modes and orders for reobservation. Input-disjoint and event-only splits must be reported separately. Synthetic replay of a measured sequence is labelled synthetic and never called a Native lifetime trace.",
+      "whole_cycle_gate": "After a new candidate is implemented and all local conditions hold, same-runner complete control and candidate outer cycles must both run ordinary/-O with original 180/240 limits. The unchanged full Native/fault oracle must also validate their saved evidence; this subsequent oracle-audit stage is separate from outer-cycle CPU. Keep >=5 percent in both complete measured modes and <=135 outer-cycle CPU seconds before adoption. A censored control preserves diagnostic scope and cannot supply a completed comparison. Any claim about total pipeline/audit CPU requires separate measurement."
+    },
+    "status": "PROPOSED_RESEARCH_DESIGN_ONLY_NOT_IMPLEMENTED_NOT_CERTIFIED"
+  },
+  "normal_cycle_arithmetic_only": {
+    "causal_speedup_certified": false,
+    "complete_two_mode_original_oracle_comparison_available": false,
+    "control_minus_candidate_seconds": 5.148738,
+    "five_percent_formal_performance_gate_satisfied": false,
+    "percent_of_control": 2.919218930346704
+  },
+  "observation_obstructions": [],
+  "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "observed_main_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "prior_hypotheses": {
+    "bytes": 43488,
+    "git_blob": "6122f0954f80a919bd4539be77d9607ce1097b57",
+    "path": "native_integration/r17-r6-next-native-hypotheses.json",
+    "sha256": "925f5898e49be9a26d371f2f462ccf56d095a70e34a51c10f429f4106b7fbe2e"
+  },
+  "production_activation": false,
+  "raw_analysis": {
+    "bytes": 427369,
+    "git_blob": "93e46508e170a506737f1bf533ed8fbf5f8a7008",
+    "path": "native_integration/r17-r7-native-cost-analysis.json",
+    "sha256": "c0784d09b28c84e8761bfd440aebb19aa7e32c26754c154efbbf81ad2f9cb14b"
+  },
+  "receipt": {
+    "bytes": 284994,
+    "git_blob": "7b58a0095b67065cc2ea046aed89cdc97cd90f38",
+    "path": "r17_r7_receipt.json",
+    "sha256": "206377e522d1ccf23b8385039403f8c704dea06e3d663a1aa6b83659005f63cf"
+  },
+  "repository": "itakura-hidetoshi/KuuOS",
+  "run_id": "49004925079",
+  "saved_result": {
+    "bytes": 6942,
+    "git_blob": "e8b7fc0e00e872e3b4b765afe2233c1f6315aa2b",
+    "path": "r17-r7-result/r66-r17-result.json",
+    "sha256": "9c52b86f83cec6eb925eec493d7cc1fe6ef917ee56678920848465230ddc3724"
+  },
+  "schema": "r66-r17-r7-native-cost-findings-and-next-design-v1",
+  "status": "SAVED_R7_COST_DIAGNOSIS_WITH_PROSPECTIVE_RESEARCH_DESIGN"
+}

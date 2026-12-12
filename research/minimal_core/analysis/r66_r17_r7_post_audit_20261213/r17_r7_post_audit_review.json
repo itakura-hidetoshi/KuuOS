@@ -1,0 +1,149 @@
+{
+  "Native_reexecution_performed": false,
+  "artifact_sha256": "df6f073b3873720ef90ad4763d6c36d8687b482eccdad549b72607d6d5544bf3",
+  "authority": false,
+  "automated_saved_data_crosschecks": 288,
+  "blocking_findings": [],
+  "byte_audit": {
+    "bytes": 448825,
+    "git_blob": "b32112683e33918aa3a2d85f3dc87b218134e05a",
+    "path": "r17_r7_artifact_byte_audit.json",
+    "sha256": "159f4c9d9591bdb132f9c0b388d4f9462657e820ca4542dc0644d8fbdaede567"
+  },
+  "current_main_certified": false,
+  "detailed_crosscheck_record": {
+    "bytes": 14910,
+    "git_blob": "1e6f475648f80dcc9c87d36bea33e8ed3185bd5c",
+    "path": "r17_r7_post_audit_review_checks.json",
+    "sha256": "45f50f30f1acc0b81e0bd06a3a0f015ebde5d69973649f3d5a21b15ab12860ed"
+  },
+  "evidence_commit": "1e40a98406db0f775e34c2e0cb3cd6df111600c2",
+  "evidence_subtree": "73bc055ae52323f862e0aae760e237894b4baa91",
+  "execution_permission": false,
+  "full_adoption_gate_satisfied": false,
+  "independent_runner_certified": false,
+  "measurement_boundary": {
+    "CI_step_wall_time_is_CPU": false,
+    "R16_R2_external_observer_launcher_upper_bound_is_identical_measurement": false,
+    "measured": "R65 outer whole-cycle CPU envelope, including in-cycle workers, observers, checkpoints and outer monitor",
+    "post_cycle_audit_CPU_ns": null,
+    "post_cycle_audit_CPU_status": "NO_DATA_NOT_TIMED_SEPARATELY",
+    "post_cycle_cost_prefix_and_original_oracle_audit_is_in_cycle_cpu": false,
+    "training_heldout_boundary_scripts_and_publication_in_cycle_cpu": false
+  },
+  "next_research_status": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_CERTIFIED",
+  "performance_certified": false,
+  "protected_PR_observation": {
+    "draft": true,
+    "html_url": "https://github.com/itakura-hidetoshi/KuuOS/pull/1558",
+    "number": 1558,
+    "state": "open",
+    "updated_at": "2026-09-08T11:08:29Z"
+  },
+  "remote_mutation": false,
+  "resolved_findings": [
+    {
+      "confirmed": true,
+      "initial_issue": "The original sentence could place the later original-oracle audit within the 180 CPU / 240 wall bounded cycle.",
+      "location": "Markdown opening / measurement boundary; JSON measurement_boundary",
+      "resolution": "The revised text separates completed bounded cycles from the later saved-evidence oracle audit. Post-cycle audit CPU is null/NO_DATA; CI step wall time is not used as CPU; R16 R2 external-observer upper-bound scope is kept separate."
+    }
+  ],
+  "reviewed_at_UTC": "2026-12-12T18:08:30.550458+00:00",
+  "reviewed_target_files_modified_by_reviewer": false,
+  "reviewed_targets": {
+    "JSON": {
+      "bytes": 75367,
+      "git_blob": "479c6d5968fc1bd0d456fbcef005274c9b883e61",
+      "path": "candidate/research/minimal_core/analysis/r66_r17_r7_native_cost_post_audit_20261213.json",
+      "sha256": "bb935f8c0181664aff3f1dde532be05ab6422f730b3cf2a5c93fcc4e73330e5e"
+    },
+    "Markdown": {
+      "bytes": 13765,
+      "git_blob": "ae29ee96e735dbdec3a719f079efed7907262205",
+      "path": "candidate/research/minimal_core/analysis/r66_r17_r7_native_cost_post_audit_20261213.md",
+      "sha256": "9eee1fb622bc4c4744a2e4358ce6a663fc3bcbba399b86fa653e0f28c2861952"
+    },
+    "builder": {
+      "bytes": 11326,
+      "git_blob": "3baf0b914021e12939bfb09547dfa784d1e12ba5",
+      "path": "build_r17_r7_post_audit.py",
+      "sha256": "68ba6f5fdef4b930a03d71a8c5d9cce721b65312b969d5290cb4c7872e8a2d04"
+    }
+  },
+  "schema": "r66-r17-r7-post-audit-read-only-review-v1",
+  "scope_crosscheck": {
+    "bytes": 5643,
+    "git_blob": "37047de69ca0f478a0e07e077efb6f379d7a5650",
+    "path": "r17_r7_diagnostic_scope_crosscheck.json",
+    "sha256": "7ec3b0023d6fdc74e04823bab381392e6e69db2bc442a4e36ffcddf78a6a2c1f"
+  },
+  "source_contract_review": {
+    "cache_source_blob": "15518ad69a54263d999828bc5b0b674406c334d5",
+    "exact_immutable_input_and_output_contract_retained": true,
+    "inner_seal_cost_and_duplicate_input_sequence_remain_NO_DATA": true,
+    "lifecycle_source_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+    "miss_original_execution_and_periodic_hit_recheck_match_source": true,
+    "no_complete_lifetime_or_cross_process_CPU_sum_claim": true,
+    "original_raw_reader": {
+      "bytes": 18275,
+      "git_blob": "fed17406b94d10b8f67648fc94f10431caa1e92d",
+      "path": "r17_r7_review_original_raw_reader.py",
+      "sha256": "1fc094e29f9944fdb01f00006a539295dbf93ff3c2525238abb4eee2516e6a7d"
+    },
+    "original_raw_reader_MCP_blob": "fed17406b94d10b8f67648fc94f10431caa1e92d",
+    "owner_PID_thread_and_source_codec_JSON_guard_claim_matches_source": true,
+    "replay_rows_whole_function_cache_not_proposed": true,
+    "status": "CONSISTENT_WITH_PINNED_SOURCE_AND_SAVED_SCOPE"
+  },
+  "status": "PASS",
+  "verified_facts": {
+    "actual_IPC_reply_scope": {
+      "per_mode_refusals": 9,
+      "per_mode_successes": 1
+    },
+    "actual_IPC_rows": 20,
+    "actual_IPC_rows_by_mode": {
+      "normal": 10,
+      "optimized": 10
+    },
+    "additional_negative_fixture_refusals": 14,
+    "additional_negative_fixture_refusals_by_mode": {
+      "normal": 7,
+      "optimized": 7
+    },
+    "additional_negative_fixtures_are_not_extra_actual_IPC_rows": true,
+    "candidate_fresh_archive_by_mode": {
+      "normal": {
+        "accounted_cache_bytes": 4140363,
+        "calls": 5999,
+        "entries": 25,
+        "hits": 5974,
+        "misses": 25,
+        "recheck_calls": 374
+      },
+      "optimized": {
+        "accounted_cache_bytes": 4140363,
+        "calls": 5999,
+        "entries": 25,
+        "hits": 5974,
+        "misses": 25,
+        "recheck_calls": 374
+      }
+    },
+    "child_records": 242,
+    "control_optimized_fresh_final_report_NO_DATA": true,
+    "fresh_candidate_terminal_checkpoints_observed": true,
+    "full_cycle_comparisons": null,
+    "headroom_target_unmet": true,
+    "headroom_target_usec": 135000000,
+    "heldout_keys": 11,
+    "keys_disjoint": true,
+    "old_child_prefix_only": true,
+    "old_completion_unconfirmed": true,
+    "parent_child_pairs": 8,
+    "parent_records": 234,
+    "train_keys": 14
+  },
+  "whole_1576_file_byte_audit_repeated_in_this_review": false
+}
