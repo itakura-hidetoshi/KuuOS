@@ -1,0 +1,21 @@
+mount: /sys/fs/cgroup: none already mounted on /sys/fs/pstore.
+       dmesg(1) may have more information after failed mount system call.
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r65_bounded_whole_cycle_native.py", line 243, in <module>
+    elif op=="inner":inner(*(Path(x).resolve() for x in sys.argv[2:5]),sys.argv[5],int(sys.argv[6]),int(sys.argv[7]),sys.argv[8],sys.argv[9],int(sys.argv[10]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r65_bounded_whole_cycle_native.py", line 101, in inner
+    subprocess.run(["/usr/bin/mount","-t","cgroup2","none","/sys/fs/cgroup"],check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/mount', '-t', 'cgroup2', 'none', '/sys/fs/cgroup']' returned non-zero exit status 32.
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r65_bounded_whole_cycle_native.py", line 242, in <module>
+    elif op=="outer":outer(*(Path(x).resolve() for x in sys.argv[2:5]),sys.argv[5],int(sys.argv[6]),int(sys.argv[7]),*sys.argv[8:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r65_bounded_whole_cycle_native.py", line 189, in outer
+    need(reason==expected,"whole_cycle_result:"+str(reason))
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r65_bounded_whole_cycle_native.py", line 48, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: whole_cycle_result:WORKER_NONZERO
