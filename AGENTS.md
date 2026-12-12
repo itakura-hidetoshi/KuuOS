@@ -105,3 +105,22 @@ gates. Direct references are not the transitive dependency closure.
 Neither a match nor a miss certifies novelty or authority. See
 `docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md`. The deterministic provider replay is a synthetic
 scope/review fixture only, not an external model call or proof.
+
+## User-authorized GitHub write operations (2026-12-13, additive)
+
+GitHub MCP write operations are permitted for user-directed KuuOS research,
+development, repairs, evidence publication and CI execution, including creating
+commits on research branches, opening pull requests, and performing authorized
+merges after the applicable verification and governance requirements are met.
+A request to continue an active development task authorizes the ordinary
+write operations within its established scope; do not impose a blanket
+read-only restriction on such tasks. Read-only audits, explicitly restricted
+requests, and operations outside the user's authorization remain read-only.
+Preserve append-only evidence, fixed source pins, existing certification gates,
+protected PR #1558, and unrelated repository contents. Write permission is not
+proof, execution qualification, or permission to bypass governance.
+
+GitHubへの書き込みをして良い。ユーザーが指示した研究・開発・修復の範囲で、
+GitHub MCPによる候補保存、コミット、CI起動、証拠追記、正式PR作成を許可する。
+認証・Governanceを満たした正式統合も、ユーザーの指示の範囲で許可する。
+読み取り専用と明示された監査や権限外の操作は除く。
