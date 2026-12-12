@@ -1,0 +1,412 @@
+{
+  "all_axioms": {
+    "selectedV676Bifunctor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676BifunctorStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676Induction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676Interchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676InterchangeStillDistinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676LeftInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676Observer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676ObserverStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676PostInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676PreInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676RawInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676RawWeight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676RawWeightArrow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676RetainsLoop": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676RightInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676Square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676SquareGenerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676Weight": [
+      "propext"
+    ],
+    "selectedV676WeightPref": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676WeightRespects": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV676WeightSound": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_contained_zips": {
+    "14f77d01fd06c53c4779615460f09caeec18647e5b625af00db680a0e23f0d54": {
+      "bytes": 8625497,
+      "crc_entries": 238,
+      "label": "independent!v676-r6-sandbox.zip!v674-independent.zip!v674-r3-sandbox.zip"
+    },
+    "2f80e8d96d3b406dfba3b9d957d7472bacc1207d08e954f3b227bed44effa3da": {
+      "bytes": 180048,
+      "crc_entries": 20,
+      "label": "independent!v676-r6-sandbox.zip!v673-archive-audit.zip"
+    },
+    "33bf2b151f38977202d20fa46f995ba29e2e41e8ba9c0187c01d6c71c2897107": {
+      "bytes": 1887428,
+      "crc_entries": 199,
+      "label": "independent!v676-r6-sandbox.zip!v674-independent.zip!v674-r1-failure.zip"
+    },
+    "8b2cd53f22cff364539d888ae588be5700cb6ab948fd4513fe03b1505e99884f": {
+      "bytes": 166219457,
+      "crc_entries": 306,
+      "label": "independent"
+    },
+    "a008b4cd23b50d66792ef1079f7eea654bee9484295221410e4d390352727180": {
+      "bytes": 17106897,
+      "crc_entries": 241,
+      "label": "independent!v676-r6-sandbox.zip!v674-independent.zip"
+    },
+    "a10c75ac3bedbf73ffea74b17774f92d08d2357e92854dcf75c0af68e6ec064d": {
+      "bytes": 49637040,
+      "crc_entries": 261,
+      "label": "independent!v676-r6-sandbox.zip!v675-independent.zip!v675-r2-sandbox.zip"
+    },
+    "abb057b2a4e565b91041b9c269ced1b400d436fa45cd777686aa7d4e508defcb": {
+      "bytes": 24240842,
+      "crc_entries": 220,
+      "label": "independent!v676-r6-sandbox.zip!v675-independent.zip!v675-r1-failure.zip"
+    },
+    "bd16442c3d7739b5029c0429e93dc0faf8780ab51fc6d551d9c2a9484d4aa000": {
+      "bytes": 3652654,
+      "crc_entries": 208,
+      "label": "independent!v676-r6-sandbox.zip!v674-independent.zip!v674-r2-failure.zip"
+    },
+    "d3a745b753b21f1abb0b6e26bc62958a3d85a79e968a8e2abcb615bbe61de213": {
+      "bytes": 99101433,
+      "crc_entries": 261,
+      "label": "independent!v676-r6-sandbox.zip!v675-independent.zip"
+    },
+    "e7b1b07ba215152654f9641cf92f541a9a560347a06ba78a0b767e0711e9876b": {
+      "bytes": 155951813,
+      "crc_entries": 311,
+      "label": "independent!v676-r6-sandbox.zip"
+    }
+  },
+  "checks_failed": [],
+  "checks_total": 7731,
+  "completed_at_utc": "2026-12-12T11:32:19.675322+00:00",
+  "declarations": 21,
+  "errors": 0,
+  "fresh_github_job_binding": true,
+  "full_report_sha256": "f8f44919d3c435ba618b786ab34ee1050a1de493654cf5117ed125ee264463af",
+  "head": "d1ad03ffef980b16b53a4b069935fa00056e2952",
+  "historical_clean_counts": {
+    "1": 4,
+    "2": 0,
+    "3": 5,
+    "4": 21,
+    "5": 21
+  },
+  "independent_archive": {
+    "artifact": 16612471927,
+    "bytes": 166219457,
+    "crc_entries": 306,
+    "sha256": "8b2cd53f22cff364539d888ae588be5700cb6ab948fd4513fe03b1505e99884f"
+  },
+  "independent_conditions": 10,
+  "limitations": [
+    "This is a fresh byte-and-evidence audit of archived executions, not a fresh Lean execution.",
+    "Historical R1-R5 full ZIP archives are not contained in R6; their saved replay receipts, available raw evidence, and source histories are checked here."
+  ],
+  "oleans": {
+    "candidate.olean": "5eb56b161520fcf1cad9a331a4241768493dc38d38a142e73fa44bd447bbec85",
+    "import.olean": "170a3a646605cec8573a9c63faa533577c229e0117854a439dc98ac59cf921b3"
+  },
+  "parent_declarations": 519,
+  "patch_replayed": true,
+  "patch_sha256": "cc12afcd0f710d07a1ca925add94f3bf4d4b2c30fb1e8f6db336ce7e1ca0289a",
+  "run": 48962531673,
+  "runner": {
+    "distinct": true,
+    "independent_job": 150594807791,
+    "independent_run": 48962531673,
+    "independent_runner": 1000449174,
+    "sandbox_job": 150577204634,
+    "sandbox_run": 48956991380,
+    "sandbox_runner": 1000449169
+  },
+  "sandbox_archive": {
+    "artifact": 16610249330,
+    "bytes": 155951813,
+    "crc_entries": 311,
+    "sha256": "e7b1b07ba215152654f9641cf92f541a9a560347a06ba78a0b767e0711e9876b"
+  },
+  "schema": "qi_v676_r6_downloaded_bytes_audit_v1",
+  "scope_correction_record": {
+    "all_axioms": {
+      "selectedV676Bifunctor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676BifunctorStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676Induction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676Interchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676InterchangeStillDistinct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676LeftInvariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676Observer": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676ObserverStep": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676PostInvariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676PreInvariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676RawInvariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676RawWeight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676RawWeightArrow": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676RetainsLoop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676RightInvariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676Square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676SquareGenerator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676Weight": [
+        "propext"
+      ],
+      "selectedV676WeightPref": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676WeightRespects": [
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV676WeightSound": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "audit_scope_corrections": [
+      {
+        "cause": "The initial auditor applied the new-candidate native_decide token ban to all cached historical dependency replay text.",
+        "correction": "Retain a global Lean error/warning/sorryAx scan; independently parse and require allowed axioms for all 21 candidate and 519 audited parent declarations. Historical native_decide axiom names outside this scope remain recorded; no old theorem is changed.",
+        "file": "audit-result-initial-scope-diagnostic.json",
+        "sha256": "30504a50f01b10872f110c9a1f653b841dc092b79f859000fba48c1592eef863"
+      },
+      {
+        "cause": "The initial parser rejected repeated historical #print axioms entries in cached Lake replay text.",
+        "correction": "Permit only exact duplicate axiom sets in aggregate replay text. Candidate and direct/import records retain strict unique declaration checks.",
+        "file": "audit-result-replayed-duplicates-diagnostic.json",
+        "sha256": "01ea4386d747b9fcc6fdb994a6c5e30372cb0f7aa2a994cc594b1b0de2b3c77a"
+      }
+    ],
+    "completed_at_utc": "2026-12-12T11:32:31.108238+00:00",
+    "declarations": 21,
+    "errors": 0,
+    "finalizer_sha256": "25ec1d03151ab4930dc9961715bc05c461d542a476a3a5ecabc0a8638d96cbb4",
+    "fresh_mcp_binding": {
+      "file": "../mcp_fixed_details.json",
+      "independent_run_success": true,
+      "jobs": {
+        "indJobs": {
+          "conclusion": "success",
+          "head_sha": "d1ad03ffef980b16b53a4b069935fa00056e2952",
+          "id": 150594807791,
+          "run_id": 48962531673,
+          "runner_id": 1000449174,
+          "status": "completed"
+        },
+        "sbJobs": {
+          "conclusion": "success",
+          "head_sha": "0ee2cfeec86231a1710180b56ff766d3e3320a41",
+          "id": 150577204634,
+          "run_id": 48956991380,
+          "runner_id": 1000449169,
+          "status": "completed"
+        }
+      },
+      "sha256": "4a94d31ce48871b9577446e431fc2ae51c48a21d9448016392b4ccb86c353ce2"
+    },
+    "head": "d1ad03ffef980b16b53a4b069935fa00056e2952",
+    "historical_clean_counts": {
+      "1": 4,
+      "2": 0,
+      "3": 5,
+      "4": 21,
+      "5": 21
+    },
+    "historical_dependency_replay_scope": {
+      "independent": {
+        "all_outside_candidate": true,
+        "declarations_with_native_decide_axiom_names": 766
+      },
+      "sandbox": {
+        "all_outside_candidate": true,
+        "declarations_with_native_decide_axiom_names": 766
+      }
+    },
+    "independent_archive": {
+      "artifact": 16612471927,
+      "bytes": 166219457,
+      "crc_entries": 306,
+      "sha256": "8b2cd53f22cff364539d888ae588be5700cb6ab948fd4513fe03b1505e99884f"
+    },
+    "independent_conditions": 10,
+    "limitations": [
+      "This is a fresh byte-and-evidence audit of archived executions, not a fresh Lean execution.",
+      "Historical R1-R5 full ZIP archives are not contained in R6; their saved replay receipts, available raw evidence, and source histories are checked here."
+    ],
+    "oleans": {
+      "candidate.olean": "5eb56b161520fcf1cad9a331a4241768493dc38d38a142e73fa44bd447bbec85",
+      "import.olean": "170a3a646605cec8573a9c63faa533577c229e0117854a439dc98ac59cf921b3"
+    },
+    "parent_declarations": 519,
+    "patch_replayed": true,
+    "patch_sha256": "cc12afcd0f710d07a1ca925add94f3bf4d4b2c30fb1e8f6db336ce7e1ca0289a",
+    "raw_audit": {
+      "checks_failed": 0,
+      "checks_passed": 7731,
+      "file": "audit-result.json",
+      "sha256": "24e52bdef4feace29ba715fda02a20ce383aa3ab3f728d0ecc0349d9ecaf7a0d"
+    },
+    "run": 48962531673,
+    "runner": {
+      "distinct": true,
+      "independent_job": 150594807791,
+      "independent_run": 48962531673,
+      "independent_runner": 1000449174,
+      "sandbox_job": 150577204634,
+      "sandbox_run": 48956991380,
+      "sandbox_runner": 1000449169
+    },
+    "sandbox_archive": {
+      "artifact": 16610249330,
+      "bytes": 155951813,
+      "crc_entries": 311,
+      "sha256": "e7b1b07ba215152654f9641cf92f541a9a560347a06ba78a0b767e0711e9876b"
+    },
+    "schema": "qi_v676_r6_downloaded_bytes_audit_v1",
+    "script_sha256": "4c5db52d2c8e023a51390ab83138cb62b5c7174ba1e7d194180b8212369b988f",
+    "sorryAx": 0,
+    "source": {
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "bytes": 22773,
+      "lines": 446,
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d"
+    },
+    "status": "PASS",
+    "theorems": 16,
+    "warnings": 0
+  },
+  "script_sha256": "4c5db52d2c8e023a51390ab83138cb62b5c7174ba1e7d194180b8212369b988f",
+  "sorryAx": 0,
+  "source": {
+    "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+    "bytes": 22773,
+    "lines": 446,
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+    "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d"
+  },
+  "status": "PASS",
+  "theorems": 16,
+  "warnings": 0
+}
