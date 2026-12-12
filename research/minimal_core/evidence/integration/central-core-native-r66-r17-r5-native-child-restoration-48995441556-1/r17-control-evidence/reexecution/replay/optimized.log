@@ -1,0 +1,114 @@
+R40 R4 historical reuse optimized {"authority":false,"complete":false,"current_file_reads_cached":false,"current_owner_worker_clock_checks_cached":false,"execution_permission":false,"scope":"single_invocation_historical_reconstruction_only","source_main":"dae017a705a8edb3587db5dca916a91a24714855","source_modules_unchanged":true,"stats":[{"bypasses":0,"calls":18589,"entries":25,"hit_decode_cpu_ns":65003457,"hits":18564,"key_cpu_ns":29056808,"label":"Archive.restore","misses":25,"original_cpu_ns":45458839},{"bypasses":0,"calls":4641,"entries":7,"hit_decode_cpu_ns":548187666,"hits":4634,"key_cpu_ns":597082230,"label":"terminal_read.replay_record","misses":7,"original_cpu_ns":34273145}]}
+
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r5_native_child_restoration.py", line 427, in <module>
+    worker(sys.argv[2], *(Path(x).resolve() for x in sys.argv[3:6]), *sys.argv[6:])
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r5_native_child_restoration.py", line 254, in worker
+    m.worker(kind, repo, root, out, mode, *args)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r10_exact_memory_restoration.py", line 214, in worker
+    r9.load=loader;r9.seal_worker(kind,repo,root,out,mode,*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r5_native_child_restoration.py", line 239, in wrapped_worker
+    return original_worker(*worker_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r9_selected_overlap_native.py", line 466, in seal_worker
+    try:r6.worker(kind,repo,root,out,mode,*args)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r10_exact_memory_restoration.py", line 200, in run
+    try:original(k,repo0,root0,out0,mode0,*a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py", line 400, in worker
+    with observe_actual_cache(root,records):m.worker(repo,root,out,mode,*args)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 452, in worker
+    old.worker(repo,root,out,mode,anchor_json,label,service_pid,protected_path,head)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 212, in worker
+    old.worker(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 147, in worker
+    try:old.worker(repo,root,out,mode,anchor_json)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 295, in worker
+    worker_inner(repo,root,out,mode,anchor_json)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 275, in worker_inner
+    try:r39.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 168, in worker
+    try:old.worker(repo,root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r38_native_clock_sandbox.py", line 131, in worker
+    try:r4.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r37_r4_immutable_validation.py", line 169, in worker
+    env["run"](root,out/("live-"+mode))
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 290, in run
+    exec(compile(code,str(src),'exec'),env);env['run'](repo,out/'fresh')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 193, in run
+    exec(compile(code,str(path),'exec'),env);env['run'](repo,out/'replay');forbidden.assert_not_called()
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 210, in run
+    tip=h(lines[i+2].rstrip(b'\n'));cfg=dual['legacy']
+       ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_live_archival_connection_v9_r21_r28.py", line 177, in positive
+    observations.append(z);return ticket
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/probe_native_integration_v9_r21_r36.py", line 131, in hook
+    obs,meas=m.inspect(*args)
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/reconcile_native_integration_v9_r21_r36_independent.py", line 234, in actual
+    obs,measurement=m.inspect(*args)
+                    ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r38_native_clock_sandbox.py", line 115, in wrap
+    obs,meas=real(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r39_native_condition_sandbox_r2.py", line 159, in wrapped
+    obs,measurement=original(*args,**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r40_native_resource_policy_sandbox_r4.py", line 260, in wrapped
+    obs,meas=original(*args,**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 144, in wrapped
+    session.observe(owner,w,obs,meas)
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 178, in observe
+    return super().observe(owner,w,obs,meas)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r53_same_native_worker_qualification.py", line 92, in observe
+    self.qt,issue=self.qual.apply(self.rt,self.qt,dict(kind="issue",id=i,window_ns=500000000 if idx==1 else 2000000000))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 170, in qa
+    v=oq(*a);self.checkpoint();return v
+             ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 189, in checkpoint
+    u=call("verify",self.cp);need(u["ok"] is True,"r57_verify:"+str(u))
+      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 187, in call
+    return request(label,dict(op=op,scope=sc,expected=expected,reservation=rb.hex(),qualification=qb.hex(),context=self.ctx),service_pid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 436, in wrapped
+    ans=send("execute",req);used_request=req
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r60_scoped_native_read_execution.py", line 424, in send
+    ans=request0(label0,v,pid)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 54, in request
+    conn.sendall(raw(v));conn.shutdown(socket.SHUT_WR);return receive(conn)
+                                                              ^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 48, in receive
+    need(0<len(b)<=MAX and b.endswith(b"\n"),"HOLD:r57_message_domain")
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r57_live_native_qualification_checkpoint.py", line 18, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: HOLD:r57_message_domain
+R62 optimized SIGKILL after actual read; fresh service refused old requests; total CPU 117058253
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r5_native_child_restoration.py", line 424, in <module>
+    m.r9_at().cycle(command, *(Path(x).resolve() for x in sys.argv[2:5]),
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r9_selected_overlap_native.py", line 560, in cycle
+    if op=="outer":v.outer(root,root,out,mode,uid,gid,*args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py", line 237, in outer
+    need(reason==expected,"whole_cycle_result:"+str(reason))
+  File "/home/runner/work/_temp/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py", line 62, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: whole_cycle_result:CPU_BUDGET

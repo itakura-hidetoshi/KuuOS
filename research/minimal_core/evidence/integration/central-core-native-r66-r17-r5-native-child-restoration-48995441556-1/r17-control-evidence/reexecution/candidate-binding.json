@@ -1,0 +1,19 @@
+{
+  "R1_archive_members": 5,
+  "R63_independent_members": 638,
+  "authority": false,
+  "base": "1ed442fbe647f3b99f1e81e2ded643d5a92f710e",
+  "candidate_commit": "2b55074611f0b5bc300714f33975c9033892435c",
+  "candidate_tree": "eb12826b3ea259e30d17fd4135be8b514cb11166",
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "fixture_members": 17416,
+  "historical_reference_head": "c53b65f98183731810f8a66b15c7adc141a6c3d4",
+  "historical_reference_root": "/home/runner/work/_temp/r64-old-main",
+  "manifest_blob": "84a9e4fc6f698887747a588270c00fc7e2b7385c",
+  "production_activation": false,
+  "retained_sources": 167,
+  "root": "/home/runner/work/_temp/r64-review",
+  "source_members": 9,
+  "verification_head": "2d5356fa3f686c67b374b08c60cc7aaddc0a63f0"
+}
