@@ -1,0 +1,54 @@
+{
+  "archive_member_files": 97,
+  "axiom_set_equality_required": true,
+  "binary_identity_required": false,
+  "binary_oleans_omitted": {
+    "qi-v677/candidate.olean": {
+      "bytes": 761152,
+      "sha256": "054a2a9edee59bb096272d6870eb06b8ccb3b297807c713155ff02b1bc14cb98"
+    },
+    "qi-v677/import.olean": {
+      "bytes": 752240,
+      "sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081"
+    }
+  },
+  "bundle_roundtrip_verified": true,
+  "bundled_archive_members_sha256_verified": true,
+  "compressed_bytes": 257656,
+  "compressed_sha256": "a1efe852babb18494836bf96ae22f51324d7d4f623708369c6f11fffccd6f792",
+  "compression": "xz",
+  "declarations": 12,
+  "file": "raw-proof-evidence.json.xz",
+  "files": 104,
+  "files_sha256": {
+    "audit_r2_independent.py": "a2caf898bef2f4c4305632857efb8e36e31849485c6784a875cbf1068b936a1e",
+    "audit_r2_sandbox.py": "edcaf1cf5f2aac28e2906acfe0774a473d6453cca6e90c04a7981894f726a698",
+    "bundled-member-sha256.json": "feceea46bf9cbca00751476552596ad482cd8ea632c0e3dc628a9c2254e936ed",
+    "byte-audit.json": "dc0e06843cd980fbc2d7781eaef7257e3ee1d70aa689fcee1064e3cb1981555a",
+    "member-sha256.json": "7e35b9c2115d4481edc2f1d89e1f8a7b38bd8ef36a7f5cad1660505b04471e7f",
+    "raw-parent-axioms.json": "c5506e9b4b888d08e3edeb8329f809aadcd8afc6cb6fa8157a42ca6444ef8f9c",
+    "raw-proof-evidence.json.xz": "a1efe852babb18494836bf96ae22f51324d7d4f623708369c6f11fffccd6f792",
+    "replay_r1_failure.py": "7d0b1088187b8022d01f2c95a1932232c06edfcd77067fb9207e16a8f621bfa4"
+  },
+  "github_mutations_in_packaging": false,
+  "independent_artifact": 16627009702,
+  "independent_artifact_bytes": 3193888,
+  "independent_artifact_crc_entries": 305,
+  "independent_artifact_sha256": "4c4d4771802b2ec4cd8e9c6aa3c77b9f74d5ae898cb13c9a0fa8192698171ea4",
+  "independent_checks": 11,
+  "independent_head": "c059a9faa95149c573ce9528b1639ddbcc9604fe",
+  "independent_run": 48997898075,
+  "independent_runner": 1000449245,
+  "independent_status_at_recording": "completed/success",
+  "independent_tree": "b203681473cd8224af67084d4bd06ccadcba5fec",
+  "individual_theorems": 11,
+  "merge_authority": false,
+  "parent_declarations": 540,
+  "parent_raw_logs": 14,
+  "raw_utf8_bundle_bytes": 5142976,
+  "raw_utf8_bundle_sha256": "d7d532cbdc30011cd5d596b07d0a132d3aaed25e758e293f7f68a0704ee72f61",
+  "root_observation_files": 7,
+  "sandbox_artifact": 16626871283,
+  "sandbox_run": 48995602163,
+  "sandbox_runner": 1000449239
+}
