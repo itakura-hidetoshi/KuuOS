@@ -1,0 +1,16 @@
+{
+  "authority": false,
+  "candidate_commit": "2b55074611f0b5bc300714f33975c9033892435c",
+  "candidate_tree": "eb12826b3ea259e30d17fd4135be8b514cb11166",
+  "code_root": "/home/runner/work/_temp/r63-candidate",
+  "current_native_execution_eligibility": "HOLD",
+  "entrypoint": "/home/runner/work/_temp/r63-candidate/research/minimal_core/integration/r63_fresh_native_invocation_after_crash_r2.py",
+  "execution_permission": false,
+  "fixture_members": 17416,
+  "label": "normal-before",
+  "native_root": "/home/runner/work/_temp/r63-candidate",
+  "production_activation": false,
+  "root": "/home/runner/work/_temp/r63-candidate",
+  "source_members": 9,
+  "verification_head": "0f914aa760d57a98f42b0aaa0788d4da939f6ba2"
+}

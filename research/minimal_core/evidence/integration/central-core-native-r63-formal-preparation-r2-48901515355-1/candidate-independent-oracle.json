@@ -1,0 +1,39 @@
+{
+  "actual_old_and_new_read_recomputed": 4,
+  "additional_negative_fixtures": 6,
+  "authority": false,
+  "boot": "7e62346b-a557-4de0-8fc1-7fde5e1bf6ad",
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "modes": {
+    "normal": {
+      "negative_fixtures": 3,
+      "new_completed": true,
+      "new_completion": "d1297e426beafdd86e5832318c8f8883c55b6395b1799e2c6978f92f350c255f",
+      "new_cpu_usec": 99476763,
+      "new_read_sha256": "4c45372374ba7c7395ec91b5339c8b4f1e5605171f07cc5fe6a24d7dc867d827",
+      "new_supervisor_cpu_usec": 2973793,
+      "offline_old_request_refused": true,
+      "old_completion_unconfirmed": true,
+      "old_cpu_usec": 99052525,
+      "old_intent": "be8310cad9e96cc600092e91bafe7e61c7ef3b4f25080b3fac8f445ca667e290",
+      "old_read_sha256": "9f2c8373345fac0cee2e1f04a6bc697179dabe3633fe1f59239f6514b8d99c33",
+      "old_supervisor_cpu_usec": 3091246
+    },
+    "optimized": {
+      "negative_fixtures": 3,
+      "new_completed": true,
+      "new_completion": "cfa75e9082ea88362a95d36882c6d21f7633fa6ac3c9bb55871e1ccdd77d57bc",
+      "new_cpu_usec": 101268735,
+      "new_read_sha256": "89b2f490cd9208c1357e055b941c05554c29758130536285bd85f0a7b7f5b1b8",
+      "new_supervisor_cpu_usec": 3076587,
+      "offline_old_request_refused": true,
+      "old_completion_unconfirmed": true,
+      "old_cpu_usec": 100609547,
+      "old_intent": "23b2ecd2a9de8d596e030995c1e4776df6b073d97df89dcd9b0935154808068a",
+      "old_read_sha256": "38c03b8be1c30806d2d1967d8bad290da9662fed21d8d975516c9de6378c1ab7",
+      "old_supervisor_cpu_usec": 3000744
+    }
+  },
+  "production_activation": false
+}
