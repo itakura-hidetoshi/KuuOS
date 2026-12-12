@@ -1,0 +1,29 @@
+{
+  "CI_restart_performed": false,
+  "Native_execution_performed": false,
+  "actual_R8_artifact_audit": "NO_DATA_ARTIFACT_NOT_RECEIVED",
+  "corrected_reader": {
+    "bytes": 31085,
+    "git_blob": "2b5b7a8a774dc6d77ada8e3044ed13d67eb7b596",
+    "path": "/workspace/scratch/b6bdbf95e8d2/audit_r17_r8_post_cycle_saved.py",
+    "sha256": "cf56ff3dd80ebfd3a42269e5c5b2d26553e6c913cb75abf7093e734c5f75210f"
+  },
+  "invalidated_reader": {
+    "affected_preparation": "r17_r8_saved_report_auditor_preparation.json",
+    "bytes": 30856,
+    "git_blob": "5fd1a663747af154dc8883bbd037afcbaf8df8a7",
+    "path": "r17_r8_saved_report_reader_superseded_84b9fb6d.py",
+    "sha256": "84b9fb6dc116794856f21eb6a39f89efdafe86a8ebf1e9531bd4bebcd22c78e1"
+  },
+  "obstruction": "Prepared offline reader used the historical R6 cost filename while pinned R8 live cost module OUTPUT is r66-r17-r8-cost-audit.json. No actual R8 artifact audit had been performed by that reader.",
+  "published_CI_candidate_unchanged": true,
+  "source_contract": {
+    "all_main_helper_sources_checked": true,
+    "cost_blob": "50c2d16227f70f8f079ff3f7bd91a7cf36f2eee5",
+    "cost_output_from_pinned_module": "r66-r17-r8-cost-audit.json",
+    "legacy_R6_cost_output_literals_remaining": 0,
+    "main_blob": "e71002bfab463ccffe6b6d3c6a96c6684d76ab59",
+    "reader_uses_pinned_OUTPUT_expression": true
+  },
+  "status": "CORRECTED_READER_SOURCE_CONTRACT_PASS_NOT_ACTUAL_R8_REPORT_AUDIT"
+}

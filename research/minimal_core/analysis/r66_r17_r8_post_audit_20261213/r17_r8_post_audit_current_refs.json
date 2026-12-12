@@ -1,0 +1,51 @@
+{
+  "main_ref": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOSaEoBa9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/refs/heads/main",
+    "object": {
+      "sha": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits/6ba7288aae9eec6727efaa905d28cbab7125fe8a"
+    }
+  },
+  "protected_pr": {
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/pull/1558",
+    "number": 1558,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "Validation-only stacked Draft PR. Base is the preceding one-file validation branch so changed-target CI sees only the v1.32 repair. The repair keeps coherent quasi-inverse data universe-polymorphic, tightens only the bundled scaled-Duskin layer to the same-universe boundary already required by v1.29, and states oplax naturality in Mathlib's native composite-map form. This PR must not be merged.",
+    "title": "Validate coherent scaled model equivalence under Lean 4.31",
+    "base": "validation/lean431-v131-explicit-E-v6",
+    "base_sha": "624f04110390bb97b187f212ac1dfd55b1f24077",
+    "head": "validation/lean431-v132-coherent-universe-v7",
+    "head_sha": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+    "head_repo_id": 1235298309,
+    "head_repo_full_name": "itakura-hidetoshi/KuuOS",
+    "merge_commit_sha": "952259ba230990c4ff9e653b9e6b117200fd30d0",
+    "user": {
+      "login": "itakura-hidetoshi",
+      "name": "itakura-hidetoshi",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+      "id": 216274897
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-08-30T01:10:46Z",
+    "updated_at": "2026-09-08T11:08:29Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 438,
+    "changed_files": 91,
+    "additions": 10147,
+    "deletions": 4765,
+    "display_url": "https://github.com/itakura-hidetoshi/KuuOS/pull/1558",
+    "display_title": "Validate coherent scaled model equivalence under Lean 4.31"
+  },
+  "source": "GitHub MCP reobservation after R8 byte/scope audits"
+}

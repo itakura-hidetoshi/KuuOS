@@ -1,0 +1,1752 @@
+{
+  "candidate_commit": {
+    "author": {
+      "date": "2026-12-12T18:31:49Z",
+      "email": "hidetoshi.itakura@gmail.com",
+      "name": "Hidetoshi Itakura"
+    },
+    "committer": {
+      "date": "2026-12-12T18:31:49Z",
+      "email": "hidetoshi.itakura@gmail.com",
+      "name": "Hidetoshi Itakura"
+    },
+    "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/16d5fd81d36e1b5f37ffd37a9955d3bec754c8e1",
+    "message": "research: R66 R17 R8 exact Native replay and Wrapper cost observations\n\nExtend source-bound owner-process observations to replay step, authentication and seal, and existing Wrapper parse/restore memos. Preserve original calls, current reads, joint cache budget and all Native gates. Reaudit R7 diagnostic bytes without performance promotion; measure post-cycle audit CPU separately and retain local harness obstruction.",
+    "node_id": "C_kwDOSaEoBdoAKDE2ZDVmZDgxZDM2ZTFiNWYzN2ZmZDM3YTk5NTVkM2JlYzc1NGM4ZTE",
+    "parents": [
+      {
+        "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/35b84f92f4764595c4f4a8b641cd83dba7dd7efb",
+        "sha": "35b84f92f4764595c4f4a8b641cd83dba7dd7efb",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits/35b84f92f4764595c4f4a8b641cd83dba7dd7efb"
+      }
+    ],
+    "sha": "16d5fd81d36e1b5f37ffd37a9955d3bec754c8e1",
+    "tree": {
+      "sha": "e6a8f62fb4650ffb21050a4d13460c16a7066c45",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e6a8f62fb4650ffb21050a4d13460c16a7066c45"
+    },
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits/16d5fd81d36e1b5f37ffd37a9955d3bec754c8e1",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "candidate_root_tree": {
+    "sha": "e6a8f62fb4650ffb21050a4d13460c16a7066c45",
+    "tree": [
+      {
+        "mode": "040000",
+        "path": ".devcontainer",
+        "sha": "47ee307e8c1eac8a4ccf7db46af13f83f8da9199",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/47ee307e8c1eac8a4ccf7db46af13f83f8da9199"
+      },
+      {
+        "mode": "040000",
+        "path": ".github",
+        "sha": "e48cb9d0797738fc4e11776dded90c276ec36eab",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e48cb9d0797738fc4e11776dded90c276ec36eab"
+      },
+      {
+        "mode": "100644",
+        "path": "AGENTS.md",
+        "sha": "23fddd712fb23ef54b37da84c3ab28d97ce218c0",
+        "size": 8595,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/23fddd712fb23ef54b37da84c3ab28d97ce218c0"
+      },
+      {
+        "mode": "100644",
+        "path": "CITATION.cff",
+        "sha": "52addb6eb964c10f8a8bace65e07ea56608cb2f6",
+        "size": 1186,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/52addb6eb964c10f8a8bace65e07ea56608cb2f6"
+      },
+      {
+        "mode": "100644",
+        "path": "CONTRIBUTING.md",
+        "sha": "660d82ebadd3bb94feaa1f5787268af9d34b9371",
+        "size": 2953,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/660d82ebadd3bb94feaa1f5787268af9d34b9371"
+      },
+      {
+        "mode": "100644",
+        "path": "COPYRIGHT.md",
+        "sha": "60fd42c372cd4c9e7b5cd2ef1ef06b8b49187e4b",
+        "size": 2925,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/60fd42c372cd4c9e7b5cd2ef1ef06b8b49187e4b"
+      },
+      {
+        "mode": "100644",
+        "path": "GOVERNANCE.md",
+        "sha": "c006b5a2ad7eb3cdc459b1b4bba7088e828b1aff",
+        "size": 3768,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c006b5a2ad7eb3cdc459b1b4bba7088e828b1aff"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_ATOMIC_CHECKPOINT_CREATION_v1_02.md",
+        "sha": "4c47485a2d49e60e6e20c9018974a3b096606057",
+        "size": 3910,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4c47485a2d49e60e6e20c9018974a3b096606057"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_ATOMIC_REFERENCE_UPDATE_v0_97.md",
+        "sha": "99913bc42059c1929c3c076650c8c74c75e1740e",
+        "size": 2452,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/99913bc42059c1929c3c076650c8c74c75e1740e"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_CHECKPOINT_CREATION_RECEIPT_v1_03.md",
+        "sha": "ef9015e6045b444f97164df2dc0dc5cfe2e6bb6d",
+        "size": 1611,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ef9015e6045b444f97164df2dc0dc5cfe2e6bb6d"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_CHECKPOINT_AUTHORIZATION_v1_01.md",
+        "sha": "7a491d441ac0b1b56e2a9ffd65835edb7d9a9d9e",
+        "size": 4002,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7a491d441ac0b1b56e2a9ffd65835edb7d9a9d9e"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_FINALITY_v1_00.md",
+        "sha": "822a3f2b98c502c615b591a7e867184fd137886c",
+        "size": 3256,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/822a3f2b98c502c615b591a7e867184fd137886c"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_REFERENCE_STABILITY_REACHABILITY_v0_99.md",
+        "sha": "fb28748d7f7cb51ad971dbaf25b9b38c21a90bf9",
+        "size": 2980,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/fb28748d7f7cb51ad971dbaf25b9b38c21a90bf9"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_AUTHORIZATION_v0_96.md",
+        "sha": "91865cb07db002b68e5c3bf45beb5812e1c2c40b",
+        "size": 1589,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/91865cb07db002b68e5c3bf45beb5812e1c2c40b"
+      },
+      {
+        "mode": "100644",
+        "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_RECEIPT_v0_98.md",
+        "sha": "c80710059b881e0a263804f2be275797dab34dce",
+        "size": 2229,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c80710059b881e0a263804f2be275797dab34dce"
+      },
+      {
+        "mode": "100644",
+        "path": "LICENSE",
+        "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "size": 11357,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      {
+        "mode": "100644",
+        "path": "Makefile",
+        "sha": "2ce5f031c2d985a17e42d31d7f6de9a545ce80b0",
+        "size": 12189,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/2ce5f031c2d985a17e42d31d7f6de9a545ce80b0"
+      },
+      {
+        "mode": "100644",
+        "path": "NOTICE",
+        "sha": "1e0e325e05f9878c71251b794d476429335ca565",
+        "size": 408,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/1e0e325e05f9878c71251b794d476429335ca565"
+      },
+      {
+        "mode": "100644",
+        "path": "README.md",
+        "sha": "303fcd0ca0c9a04d71f5d9687338cace1f797713",
+        "size": 15393,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/303fcd0ca0c9a04d71f5d9687338cace1f797713"
+      },
+      {
+        "mode": "100644",
+        "path": "RELEASE_NOTES_EMPTINESS_SUPERPOSITION_NON_COLLAPSE_v0_2.md",
+        "sha": "e7ac5ab8537a761b06c818d6add91906246708b5",
+        "size": 2939,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e7ac5ab8537a761b06c818d6add91906246708b5"
+      },
+      {
+        "mode": "100644",
+        "path": "RELEASE_NOTES_v0_1.md",
+        "sha": "46ed9cf255da19c94a34f9e7823ef7ed82848d2a",
+        "size": 4311,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/46ed9cf255da19c94a34f9e7823ef7ed82848d2a"
+      },
+      {
+        "mode": "100644",
+        "path": "ROADMAP.md",
+        "sha": "af8eb58f9a53d9664d378ae81c2918502dcda2db",
+        "size": 22982,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/af8eb58f9a53d9664d378ae81c2918502dcda2db"
+      },
+      {
+        "mode": "100644",
+        "path": "SECURITY.md",
+        "sha": "af58ab525183469e875ccea671293cc49d41bcc2",
+        "size": 1289,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/af58ab525183469e875ccea671293cc49d41bcc2"
+      },
+      {
+        "mode": "100644",
+        "path": "SELF_ORGANIZATION.md",
+        "sha": "c6f8a5ebbf8cf502f59f75fe7532747f55b17c6a",
+        "size": 2225,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c6f8a5ebbf8cf502f59f75fe7532747f55b17c6a"
+      },
+      {
+        "mode": "040000",
+        "path": "benchmarks",
+        "sha": "e30120bc303a974ad527ec5f221f135f240d22f6",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e30120bc303a974ad527ec5f221f135f240d22f6"
+      },
+      {
+        "mode": "040000",
+        "path": "chain_indexes",
+        "sha": "49872c9e5c32f473688f28e4320a42e76b8d34ea",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/49872c9e5c32f473688f28e4320a42e76b8d34ea"
+      },
+      {
+        "mode": "040000",
+        "path": "ci",
+        "sha": "ad157259a75796146ed33969f1f45fcc9fb688f1",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/ad157259a75796146ed33969f1f45fcc9fb688f1"
+      },
+      {
+        "mode": "040000",
+        "path": "contracts",
+        "sha": "d9f139d0c749fbafd954ffa635b20fe1fc00ee5d",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/d9f139d0c749fbafd954ffa635b20fe1fc00ee5d"
+      },
+      {
+        "mode": "040000",
+        "path": "deploy",
+        "sha": "4669614a815c9d9d6b156701c1e980913389592c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/4669614a815c9d9d6b156701c1e980913389592c"
+      },
+      {
+        "mode": "040000",
+        "path": "docs",
+        "sha": "3b1c1573ab8fdc4856be1dae41dc7d4e4a9b868b",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/3b1c1573ab8fdc4856be1dae41dc7d4e4a9b868b"
+      },
+      {
+        "mode": "040000",
+        "path": "examples",
+        "sha": "d27954e2b97ca9d312eb595af9a570355774c4a5",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/d27954e2b97ca9d312eb595af9a570355774c4a5"
+      },
+      {
+        "mode": "040000",
+        "path": "formal",
+        "sha": "4d89d1e218ddee4d2cc1b625ab04754e8712ca7c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/4d89d1e218ddee4d2cc1b625ab04754e8712ca7c"
+      },
+      {
+        "mode": "040000",
+        "path": "integrations",
+        "sha": "94539ff65334d783390b5a5ffb401c0b8f666067",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/94539ff65334d783390b5a5ffb401c0b8f666067"
+      },
+      {
+        "mode": "100644",
+        "path": "lake-manifest.json",
+        "sha": "4b795033645fd37e42e67014abc3e0d5925a227c",
+        "size": 3151,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4b795033645fd37e42e67014abc3e0d5925a227c"
+      },
+      {
+        "mode": "100644",
+        "path": "lakefile.toml",
+        "sha": "947bac41f9535a7ba2ef03a93081cdfbc1b946f7",
+        "size": 11575,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/947bac41f9535a7ba2ef03a93081cdfbc1b946f7"
+      },
+      {
+        "mode": "100644",
+        "path": "lean-toolchain",
+        "sha": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26",
+        "size": 29,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+      },
+      {
+        "mode": "040000",
+        "path": "lean",
+        "sha": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+      },
+      {
+        "mode": "040000",
+        "path": "legacy",
+        "sha": "c50668254ab870fc51d7f2b4a58b371dc93299d0",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/c50668254ab870fc51d7f2b4a58b371dc93299d0"
+      },
+      {
+        "mode": "040000",
+        "path": "manifests",
+        "sha": "06c39ef2a910e3976c8f00adb9bc53ba80d56343",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/06c39ef2a910e3976c8f00adb9bc53ba80d56343"
+      },
+      {
+        "mode": "040000",
+        "path": "mcp_bridge",
+        "sha": "803b794a1f62fdb8518426ea8497447a7c0462f2",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/803b794a1f62fdb8518426ea8497447a7c0462f2"
+      },
+      {
+        "mode": "040000",
+        "path": "memoryos",
+        "sha": "0495c11f0fb419c24c8ca2436366860f0e38f147",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/0495c11f0fb419c24c8ca2436366860f0e38f147"
+      },
+      {
+        "mode": "100644",
+        "path": "mkdocs.yml",
+        "sha": "5a46284c2c1fda32c502d2aa2a67ecdac358753a",
+        "size": 2553,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/5a46284c2c1fda32c502d2aa2a67ecdac358753a"
+      },
+      {
+        "mode": "040000",
+        "path": "packets",
+        "sha": "633a721d031b894bbe29bdbedcab919bb099895c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/633a721d031b894bbe29bdbedcab919bb099895c"
+      },
+      {
+        "mode": "040000",
+        "path": "policies",
+        "sha": "b911d525ed9d628f97d79f37c808d18d070878c0",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/b911d525ed9d628f97d79f37c808d18d070878c0"
+      },
+      {
+        "mode": "040000",
+        "path": "receipts",
+        "sha": "567d641a119b4a756b589ef00b5e5443bea1f1df",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/567d641a119b4a756b589ef00b5e5443bea1f1df"
+      },
+      {
+        "mode": "040000",
+        "path": "research",
+        "sha": "b0b1e4f84ccf72d076023ea7b179b7131c816c7c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/b0b1e4f84ccf72d076023ea7b179b7131c816c7c"
+      },
+      {
+        "mode": "040000",
+        "path": "roadmap",
+        "sha": "3b9878355a4e991f57339d5b012c7b0b9c6e3e1c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/3b9878355a4e991f57339d5b012c7b0b9c6e3e1c"
+      },
+      {
+        "mode": "040000",
+        "path": "runtime",
+        "sha": "f7a5486fbcad62eaebfaa27a7fb7bd9457a28bdf",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/f7a5486fbcad62eaebfaa27a7fb7bd9457a28bdf"
+      },
+      {
+        "mode": "040000",
+        "path": "schemas",
+        "sha": "cec3b035d14235e8ae18ee1dc427c8b35b08988a",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/cec3b035d14235e8ae18ee1dc427c8b35b08988a"
+      },
+      {
+        "mode": "040000",
+        "path": "scripts",
+        "sha": "f9ff020545c257350ed96c6d96f8d2657a14e7e2",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/f9ff020545c257350ed96c6d96f8d2657a14e7e2"
+      },
+      {
+        "mode": "040000",
+        "path": "specs",
+        "sha": "dc898d584f6818e9fcea93d272365e4e4a4160c1",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/dc898d584f6818e9fcea93d272365e4e4a4160c1"
+      },
+      {
+        "mode": "040000",
+        "path": "src",
+        "sha": "0ab1fdb3d75d61879ef1e5fa440d6bcf16bb4b0e",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/0ab1fdb3d75d61879ef1e5fa440d6bcf16bb4b0e"
+      },
+      {
+        "mode": "040000",
+        "path": "status",
+        "sha": "b9e9ed51527e6cd1d16fb6455daab5b71a0e931b",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/b9e9ed51527e6cd1d16fb6455daab5b71a0e931b"
+      },
+      {
+        "mode": "040000",
+        "path": "tests",
+        "sha": "47ba34aff84fd934e24d5374a564c13ce37c6a42",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/47ba34aff84fd934e24d5374a564c13ce37c6a42"
+      },
+      {
+        "mode": "040000",
+        "path": "theorem_maps",
+        "sha": "4665ba80f9425d1acb9798e945c99df92ee9914a",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/4665ba80f9425d1acb9798e945c99df92ee9914a"
+      },
+      {
+        "mode": "040000",
+        "path": "tools",
+        "sha": "14c03062fa5d60c702136ab45159f1458c11f370",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/14c03062fa5d60c702136ab45159f1458c11f370"
+      },
+      {
+        "mode": "040000",
+        "path": "validation",
+        "sha": "cfed8191cee2371d1e645cafb0f61a4461434952",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/cfed8191cee2371d1e645cafb0f61a4461434952"
+      },
+      {
+        "mode": "040000",
+        "path": "validation_cases",
+        "sha": "6723c939c8e81b5123c7808f89930f3583a5345c",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/6723c939c8e81b5123c7808f89930f3583a5345c"
+      },
+      {
+        "mode": "040000",
+        "path": "validators",
+        "sha": "e443e309c9ddede903264115b883fbb52bcce42d",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e443e309c9ddede903264115b883fbb52bcce42d"
+      }
+    ],
+    "truncated": false,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e6a8f62fb4650ffb21050a4d13460c16a7066c45"
+  },
+  "evidence_root_tree": {
+    "sha": "e5b8279ff28ba11672cad3cfec3a5f3291dcdd63",
+    "tree": [
+      {
+        "mode": "040000",
+        "path": "r17-control-evidence",
+        "sha": "0e7e94aced695d372fb66403b6af5c14ef700ae1",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/0e7e94aced695d372fb66403b6af5c14ef700ae1"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r2-failure-repair-audit.json",
+        "sha": "e86d66e7de77ad38463b3255bbf3f585568bd284",
+        "size": 7816,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e86d66e7de77ad38463b3255bbf3f585568bd284"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r3-failure-repair-audit.json",
+        "sha": "c6a0902afe44f1061094145dce2ed2171de3e3fa",
+        "size": 91750,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c6a0902afe44f1061094145dce2ed2171de3e3fa"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r4-repetition-and-failure-audit.json",
+        "sha": "b475b62e6d6c9b0f49e05ece1e0ae22ac69c29ba",
+        "size": 1267813,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b475b62e6d6c9b0f49e05ece1e0ae22ac69c29ba"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r5-native-child-post-audit.json",
+        "sha": "6b51f1e348e699dfecda8d5ce832439ad5b0f61e",
+        "size": 67599,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6b51f1e348e699dfecda8d5ce832439ad5b0f61e"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r5-nochange-and-original-worker-audit.json",
+        "sha": "4a29bfb7c6b4dc05bccc11e3f9554e0926a2c6be",
+        "size": 209535,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4a29bfb7c6b4dc05bccc11e3f9554e0926a2c6be"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r6-cost-observation-design.json",
+        "sha": "ca5f32eb8a4016121d7777e63303de9237fb2c36",
+        "size": 157699,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ca5f32eb8a4016121d7777e63303de9237fb2c36"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r7-main-binding-repair.json",
+        "sha": "76776c64c4fc963c4c7478108ae40590c57ef418",
+        "size": 187870,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/76776c64c4fc963c4c7478108ae40590c57ef418"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r7-native-cost-post-audit.json",
+        "sha": "479c6d5968fc1bd0d456fbcef005274c9b883e61",
+        "size": 75367,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/479c6d5968fc1bd0d456fbcef005274c9b883e61"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-r8-inner-cost-observation-design.json",
+        "sha": "8282793b120605964c7d69a219a1985bc829dca6",
+        "size": 24463,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8282793b120605964c7d69a219a1985bc829dca6"
+      },
+      {
+        "mode": "040000",
+        "path": "r17-r8-local-preflight",
+        "sha": "ff6080f5b19cfe07985a9ae5f5436f56acbd7348",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/ff6080f5b19cfe07985a9ae5f5436f56acbd7348"
+      },
+      {
+        "mode": "100644",
+        "path": "r17-source-and-local-audit.json",
+        "sha": "113fc1d4c870285dd8b0a9900dbbce4116994275",
+        "size": 775781,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/113fc1d4c870285dd8b0a9900dbbce4116994275"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-cycle-cpu.json",
+        "sha": "323e64309402b4f32c9872eaa3f07004f5198783",
+        "size": 1592,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/323e64309402b4f32c9872eaa3f07004f5198783"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-cycle-nonzero.json",
+        "sha": "a8ba91fa9039c30b0bc77b1b2af78544f0081286",
+        "size": 1172,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a8ba91fa9039c30b0bc77b1b2af78544f0081286"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-cycle-normal.json",
+        "sha": "68dd5a2e0fb113c89c57085f1514b79be98b7678",
+        "size": 226976,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/68dd5a2e0fb113c89c57085f1514b79be98b7678"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-cycle-optimized.json",
+        "sha": "6ecf074d0ce3f74d930a6a7263815ea5cc52a34a",
+        "size": 225085,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6ecf074d0ce3f74d930a6a7263815ea5cc52a34a"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-cycle-wall.json",
+        "sha": "4fa4e97e29a22a6ad36a7aa337e4c397e6414202",
+        "size": 2148,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4fa4e97e29a22a6ad36a7aa337e4c397e6414202"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-fault-cpu.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-fault-nonzero.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-fault-wall.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-boundary-normal-after.json",
+        "sha": "024d357eea8afff7cd4c60514a788dd680e041d3",
+        "size": 622,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/024d357eea8afff7cd4c60514a788dd680e041d3"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-boundary-normal-before.json",
+        "sha": "3944a8b1354c34c134e305f6550f00e256697f7d",
+        "size": 623,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/3944a8b1354c34c134e305f6550f00e256697f7d"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-boundary-optimized-after.json",
+        "sha": "a7fe508c8eb71a11aacc1121875d69d00e760d38",
+        "size": 625,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a7fe508c8eb71a11aacc1121875d69d00e760d38"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-boundary-optimized-before.json",
+        "sha": "07d53dc8393c5e4bd31d5118985e3e77d657f2ee",
+        "size": 626,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/07d53dc8393c5e4bd31d5118985e3e77d657f2ee"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-candidate-binding.json",
+        "sha": "358d219de2ea6df5dc45bb899f46092f239e23e6",
+        "size": 901,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/358d219de2ea6df5dc45bb899f46092f239e23e6"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-inner-binding-normal.json",
+        "sha": "b7a7630ebc333639513d0a0d393bf9cf38ded935",
+        "size": 941,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b7a7630ebc333639513d0a0d393bf9cf38ded935"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-inner-binding-optimized.json",
+        "sha": "e1e68966c0be46b9770f1d19bb9223fa44e5deab",
+        "size": 941,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e1e68966c0be46b9770f1d19bb9223fa44e5deab"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-formal-prior-audit.json",
+        "sha": "eee7024762a2af810ed769bcaca7021ef2830c18",
+        "size": 11834,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/eee7024762a2af810ed769bcaca7021ef2830c18"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-fresh-admission-normal.json",
+        "sha": "356e328e9c00d7ac01a51aea3f31bd9f12aea167",
+        "size": 383,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/356e328e9c00d7ac01a51aea3f31bd9f12aea167"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-fresh-admission-optimized.json",
+        "sha": "57a397e7e60a7a1b1567b630f12d2242273b5f43",
+        "size": 383,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/57a397e7e60a7a1b1567b630f12d2242273b5f43"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-inner-cpu.json",
+        "sha": "8c16bacd038b50f3cc5cf604a02458904a837e38",
+        "size": 405,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8c16bacd038b50f3cc5cf604a02458904a837e38"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-inner-nonzero.json",
+        "sha": "7de6edc4d8cea072e3cf8e29da7b68566c4dffb0",
+        "size": 408,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7de6edc4d8cea072e3cf8e29da7b68566c4dffb0"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-inner-normal.json",
+        "sha": "9862e919dc72077ddb4e2581838f08f97068dfe4",
+        "size": 410,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9862e919dc72077ddb4e2581838f08f97068dfe4"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-inner-optimized.json",
+        "sha": "a1a4899df554319df6322a15550fb9a87dc753b0",
+        "size": 413,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a1a4899df554319df6322a15550fb9a87dc753b0"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-inner-wall.json",
+        "sha": "8af3cfab9f4d9e968b4e894f07da9573ffb91831",
+        "size": 405,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8af3cfab9f4d9e968b4e894f07da9573ffb91831"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-after-cpu.json",
+        "sha": "05ca957cb57abe8652d0a59417f7b632d490b170",
+        "size": 733,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/05ca957cb57abe8652d0a59417f7b632d490b170"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-after-nonzero.json",
+        "sha": "8db21c5576dcef6ebc56c340d7293ea8003ac515",
+        "size": 733,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8db21c5576dcef6ebc56c340d7293ea8003ac515"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-after-normal.json",
+        "sha": "20b6686f3e0f42dd3848768d0fffeba681ff33d3",
+        "size": 733,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/20b6686f3e0f42dd3848768d0fffeba681ff33d3"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-after-optimized.json",
+        "sha": "099152efabb1fdc9cc14ecb84ec802e0a8f96b80",
+        "size": 733,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/099152efabb1fdc9cc14ecb84ec802e0a8f96b80"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-after-wall.json",
+        "sha": "d9ad9d635304138d5c0f6d8af83060a985ca6a7c",
+        "size": 733,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d9ad9d635304138d5c0f6d8af83060a985ca6a7c"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-before-cpu.json",
+        "sha": "ebe52c75db7d48dd907db15819930570824cf383",
+        "size": 712,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ebe52c75db7d48dd907db15819930570824cf383"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-before-nonzero.json",
+        "sha": "5495db58d73abef0b237a82f601ae70887ffa65f",
+        "size": 712,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/5495db58d73abef0b237a82f601ae70887ffa65f"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-before-normal.json",
+        "sha": "53dc8d0d68a88710779c375ec92f8719f5270038",
+        "size": 712,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/53dc8d0d68a88710779c375ec92f8719f5270038"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-before-optimized.json",
+        "sha": "7ae123ecb3f36c528de9bbe4d7a38092322647a2",
+        "size": 712,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7ae123ecb3f36c528de9bbe4d7a38092322647a2"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-mount-before-wall.json",
+        "sha": "b8b40df41997cefd62deb79e985540f61ed74054",
+        "size": 712,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b8b40df41997cefd62deb79e985540f61ed74054"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-parent-audit.json",
+        "sha": "e3e16188db94cbe88ce5b6f2d40883aa12ed6e8b",
+        "size": 1237,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e3e16188db94cbe88ce5b6f2d40883aa12ed6e8b"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r1-failure-audit.json",
+        "sha": "78678afb7e5b388ad59279375829446a7dedfb89",
+        "size": 636,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/78678afb7e5b388ad59279375829446a7dedfb89"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r2-failure-audit.json",
+        "sha": "38c53a52c3ddb8ef48b704a0f237da8b9a9fb99f",
+        "size": 1516,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/38c53a52c3ddb8ef48b704a0f237da8b9a9fb99f"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r3-fault-preflight.json",
+        "sha": "e65f62116ba7a4043337a665b89c06b5c7f49c2c",
+        "size": 1052,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e65f62116ba7a4043337a665b89c06b5c7f49c2c"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r3-runner-observation.json",
+        "sha": "66f6ec765916df98efb61e472193f6e43d985042",
+        "size": 405,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/66f6ec765916df98efb61e472193f6e43d985042"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r4-prior-R3-audit.json",
+        "sha": "717ab292129f44c41c41b0d68ec5ef3c860d5ea4",
+        "size": 659,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/717ab292129f44c41c41b0d68ec5ef3c860d5ea4"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r5-prior-R4-audit.json",
+        "sha": "21025682df3a75a9866e914f1d29f458b8058bb3",
+        "size": 788,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/21025682df3a75a9866e914f1d29f458b8058bb3"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r6-archive-preflight.json",
+        "sha": "260cac1305c2b75e490a91dfc04fbd4952671bf5",
+        "size": 1367,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/260cac1305c2b75e490a91dfc04fbd4952671bf5"
+      },
+      {
+        "mode": "100644",
+        "path": "r65-r6-prior-R5-audit.json",
+        "sha": "c858e8a5edb2d38ae1bb1bf277ca5547c04d3911",
+        "size": 1053,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c858e8a5edb2d38ae1bb1bf277ca5547c04d3911"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-prior-formal-audit.json",
+        "sha": "380682feb86fccba25a5ddfdd3b30e7989444ba6",
+        "size": 6306,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/380682feb86fccba25a5ddfdd3b30e7989444ba6"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-frozen-plan.json",
+        "sha": "d2202c3f09267438b4768f406c762c3fbe9ab8c9",
+        "size": 1885,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d2202c3f09267438b4768f406c762c3fbe9ab8c9"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-heldout-normal.json",
+        "sha": "fd7b19251c72dd35767fc9ff965b482e917e0b4b",
+        "size": 3682,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/fd7b19251c72dd35767fc9ff965b482e917e0b4b"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-heldout-optimized.json",
+        "sha": "c8bbcc27249172c38ff5bcb8f848253a59709e17",
+        "size": 3685,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c8bbcc27249172c38ff5bcb8f848253a59709e17"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-independent-prior-audit.json",
+        "sha": "26bf04f2866549e1cf695c9dd38a995380e0a1d2",
+        "size": 16679,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/26bf04f2866549e1cf695c9dd38a995380e0a1d2"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-live-plan.json",
+        "sha": "77dc78680b47286069305f8d550a8508b5f48869",
+        "size": 1237,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/77dc78680b47286069305f8d550a8508b5f48869"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-parent-audit.json",
+        "sha": "3c1d3222e536bdec807d1926b0d5fc8ffaaf20c1",
+        "size": 1867,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/3c1d3222e536bdec807d1926b0d5fc8ffaaf20c1"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-summary.json",
+        "sha": "73e83f9bab7fc0a191c6f2d4bdc7e0bd490eb3d8",
+        "size": 2794,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/73e83f9bab7fc0a191c6f2d4bdc7e0bd490eb3d8"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-train-normal.json",
+        "sha": "aa8b1fb321083ba6cac70b73d52113082df0599a",
+        "size": 3612,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/aa8b1fb321083ba6cac70b73d52113082df0599a"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r10-train-optimized.json",
+        "sha": "b44ddd0c3503d1968d00a3a1ac1232bc6e978eb9",
+        "size": 3615,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b44ddd0c3503d1968d00a3a1ac1232bc6e978eb9"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r11-parent-audit.json",
+        "sha": "7911d54eb9479fafd2eb9439c6c2b71205d131da",
+        "size": 2353,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7911d54eb9479fafd2eb9439c6c2b71205d131da"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r12-parent-audit.json",
+        "sha": "a88dc00ba9aeb423af8de9eb308bce0ed9198392",
+        "size": 1373,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a88dc00ba9aeb423af8de9eb308bce0ed9198392"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r13-main-change-scope.json",
+        "sha": "b5bf7d1e02717d92202c42a4b5fa482d4d6b7a34",
+        "size": 786,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b5bf7d1e02717d92202c42a4b5fa482d4d6b7a34"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r13-parent-audit.json",
+        "sha": "efe4a06f92f77960e2403e20631fccea430a3b18",
+        "size": 3156,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/efe4a06f92f77960e2403e20631fccea430a3b18"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r14-main-change-scope.json",
+        "sha": "d423b319e71be5d0159d3a0356b7ab60e1beb3e1",
+        "size": 915,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d423b319e71be5d0159d3a0356b7ab60e1beb3e1"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r14-parent-audit.json",
+        "sha": "96945e0560712f61d0b8794c7951be21111ab2e9",
+        "size": 5964,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/96945e0560712f61d0b8794c7951be21111ab2e9"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-frozen.json",
+        "sha": "ffc45a6ba035fe7b9bdb5994db9e7b0f6475e47e",
+        "size": 6982,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ffc45a6ba035fe7b9bdb5994db9e7b0f6475e47e"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-heldout-normal.json",
+        "sha": "9cd5e9b46523f5dca55762e6300ff0e93e47b645",
+        "size": 44347,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9cd5e9b46523f5dca55762e6300ff0e93e47b645"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-heldout-optimized.json",
+        "sha": "ec33fe4d98262672a7103f1413e9915bc8f68725",
+        "size": 44350,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ec33fe4d98262672a7103f1413e9915bc8f68725"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-live-plan.json",
+        "sha": "25ad93e57fb622de924c0c402a8aeab83440d406",
+        "size": 4665,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/25ad93e57fb622de924c0c402a8aeab83440d406"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-main-change-scope.json",
+        "sha": "9eb02a9de15b6209bfd37462aad14b5658122ba2",
+        "size": 1044,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9eb02a9de15b6209bfd37462aad14b5658122ba2"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-parent-audit.json",
+        "sha": "e99912dbf1182721557d69b738a57004f685e36b",
+        "size": 13113,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e99912dbf1182721557d69b738a57004f685e36b"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-r14-raw-oracle.json",
+        "sha": "7f8861e2c89616375f5871669c65aab4c93cd8ad",
+        "size": 16680,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7f8861e2c89616375f5871669c65aab4c93cd8ad"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-selftest-normal.json",
+        "sha": "663e81f66e877fbedb6e32e278a77ffaee270220",
+        "size": 1011,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/663e81f66e877fbedb6e32e278a77ffaee270220"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-selftest-optimized.json",
+        "sha": "663e81f66e877fbedb6e32e278a77ffaee270220",
+        "size": 1011,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/663e81f66e877fbedb6e32e278a77ffaee270220"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-train-normal.json",
+        "sha": "5a455dad83b6b1ee932ab8d1c71e3a8624d48f5d",
+        "size": 48143,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/5a455dad83b6b1ee932ab8d1c71e3a8624d48f5d"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r15-train-optimized.json",
+        "sha": "b650eab0385b880b90301b23407d3a2764004e73",
+        "size": 48145,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b650eab0385b880b90301b23407d3a2764004e73"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r16-main-change-scope.json",
+        "sha": "3025547f88cd44628801ac3cec5327e28ddc277f",
+        "size": 1173,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/3025547f88cd44628801ac3cec5327e28ddc277f"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r16-parent-audit.json",
+        "sha": "942c88304574144b939122fab0f8716574c7813d",
+        "size": 13280,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/942c88304574144b939122fab0f8716574c7813d"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r16-r15-raw-oracle.json",
+        "sha": "ab08cacd58d7931657072b5231b72426479295ff",
+        "size": 16679,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ab08cacd58d7931657072b5231b72426479295ff"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r16-r2-parent-audit.json",
+        "sha": "4e95f06bffe784db53e3ff6066dd19a6f8803810",
+        "size": 3435,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4e95f06bffe784db53e3ff6066dd19a6f8803810"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r16-r2-prior-failure-audit.json",
+        "sha": "1d9bfb873ac18624a9a66065bf7478689777d45b",
+        "size": 39877,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/1d9bfb873ac18624a9a66065bf7478689777d45b"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-R23-originals.json",
+        "sha": "6027be24131088f198f6d5881b10d7006c2c2d4e",
+        "size": 2583,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6027be24131088f198f6d5881b10d7006c2c2d4e"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-child-frozen.json",
+        "sha": "9678c2e300797c4558e9b9690dbcb897d6ceab45",
+        "size": 22773,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9678c2e300797c4558e9b9690dbcb897d6ceab45"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-child-live-plan.json",
+        "sha": "92cc6b112e4c57c3222ae5c266dda3884276732a",
+        "size": 9004,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/92cc6b112e4c57c3222ae5c266dda3884276732a"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-heldout-normal.json",
+        "sha": "f4407487f936c5ef048269e21259dff80de00fb4",
+        "size": 186541,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f4407487f936c5ef048269e21259dff80de00fb4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-heldout-optimized.json",
+        "sha": "8719f7c7f087712c3243c024fd5c3959e8223d7c",
+        "size": 186553,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8719f7c7f087712c3243c024fd5c3959e8223d7c"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-before-candidate-normal.json",
+        "sha": "60dc2a9240272a15dc2d782c05f4fbffb41d19c0",
+        "size": 1552,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/60dc2a9240272a15dc2d782c05f4fbffb41d19c0"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-before-candidate-optimized.json",
+        "sha": "a188b7d9c190864b511e95771741ce3cbe36d3cc",
+        "size": 1555,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a188b7d9c190864b511e95771741ce3cbe36d3cc"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-before-control-normal.json",
+        "sha": "7cf66c6119fab46aaee668cc0c23af27a6f73d01",
+        "size": 1550,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7cf66c6119fab46aaee668cc0c23af27a6f73d01"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-before-control-optimized.json",
+        "sha": "f36ab9407ccb483f196605f38a6b780592d4bdc2",
+        "size": 1553,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f36ab9407ccb483f196605f38a6b780592d4bdc2"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-cycle-candidate-normal.json",
+        "sha": "dd60c82d1605225419e736426c8e77879de981b0",
+        "size": 3568,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/dd60c82d1605225419e736426c8e77879de981b0"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-cycle-candidate-optimized.json",
+        "sha": "c06f52105760b6a7c1c4df4dbd643cc6299d311a",
+        "size": 3571,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c06f52105760b6a7c1c4df4dbd643cc6299d311a"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-cycle-control-normal.json",
+        "sha": "0c347036f5e27a06fd92410b72bf1232b807acd6",
+        "size": 3566,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0c347036f5e27a06fd92410b72bf1232b807acd6"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-cycle-control-optimized.json",
+        "sha": "bb9c6caa2fe896f7307088019f651d91be96638e",
+        "size": 3569,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/bb9c6caa2fe896f7307088019f651d91be96638e"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-profile-binding.json",
+        "sha": "7bc081b12c4137e388b73a346e8b47ddf4ab0220",
+        "size": 3281,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7bc081b12c4137e388b73a346e8b47ddf4ab0220"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-trial-outcome-audit.json",
+        "sha": "634166ede400e369f58a77c6f911b5bafff8f61c",
+        "size": 6139,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/634166ede400e369f58a77c6f911b5bafff8f61c"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r4-trial-outcomes.json",
+        "sha": "ff6f4693a5ac94f0b41baeb31b336bef5075627e",
+        "size": 15965,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ff6f4693a5ac94f0b41baeb31b336bef5075627e"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r5-parse-choice-admission.json",
+        "sha": "f719d89dc90323cbabe9643cad24d3d55e4c9be0",
+        "size": 1178,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f719d89dc90323cbabe9643cad24d3d55e4c9be0"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r5-parse-choice-selftest-normal.json",
+        "sha": "8dfef7688c18c59c15690f34edeaf4424eb5ecb4",
+        "size": 8028,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8dfef7688c18c59c15690f34edeaf4424eb5ecb4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r5-parse-choice-selftest-optimized.json",
+        "sha": "8dfef7688c18c59c15690f34edeaf4424eb5ecb4",
+        "size": 8028,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8dfef7688c18c59c15690f34edeaf4424eb5ecb4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r5-worker-binding-selftest-normal.json",
+        "sha": "7b92ebc307a2780bb0e8459fda8848f7a4165706",
+        "size": 10496,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7b92ebc307a2780bb0e8459fda8848f7a4165706"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r5-worker-binding-selftest-optimized.json",
+        "sha": "7b92ebc307a2780bb0e8459fda8848f7a4165706",
+        "size": 10496,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7b92ebc307a2780bb0e8459fda8848f7a4165706"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-cost-identity-selftest-normal.json",
+        "sha": "93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5",
+        "size": 3586,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-cost-identity-selftest-optimized.json",
+        "sha": "93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5",
+        "size": 3586,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-native-cost-selftest-normal.json",
+        "sha": "d21ce824472b51e879401e6f5cffaf1cd1c0ef8f",
+        "size": 2720,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d21ce824472b51e879401e6f5cffaf1cd1c0ef8f"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-native-cost-selftest-optimized.json",
+        "sha": "d21ce824472b51e879401e6f5cffaf1cd1c0ef8f",
+        "size": 2720,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d21ce824472b51e879401e6f5cffaf1cd1c0ef8f"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-parent-selftest-normal.json",
+        "sha": "79c1c40292601cc1748052f42af1eacd47f6f5f8",
+        "size": 1157,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/79c1c40292601cc1748052f42af1eacd47f6f5f8"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-parent-selftest-optimized.json",
+        "sha": "1c42ce3feae00e9a8ad27c25025bb81e72d91fe4",
+        "size": 1160,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/1c42ce3feae00e9a8ad27c25025bb81e72d91fe4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-wrapper-cost-selftest-normal.json",
+        "sha": "f6add4466d96108a8c9487fec01de8be7fd32155",
+        "size": 3029,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f6add4466d96108a8c9487fec01de8be7fd32155"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-wrapper-cost-selftest-optimized.json",
+        "sha": "f6add4466d96108a8c9487fec01de8be7fd32155",
+        "size": 3029,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f6add4466d96108a8c9487fec01de8be7fd32155"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-wrapper-probe-normal.json",
+        "sha": "a6dfc5d43f697ab346abe5bbda0db73612a170e4",
+        "size": 25030,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a6dfc5d43f697ab346abe5bbda0db73612a170e4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r6-wrapper-probe-optimized.json",
+        "sha": "da0984cf446685074311e51add4cc4df2d347aeb",
+        "size": 25042,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/da0984cf446685074311e51add4cc4df2d347aeb"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r7-parent-selftest-normal.json",
+        "sha": "29714c81fe02a78f71bb84d081774bbe7a52568c",
+        "size": 1753,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/29714c81fe02a78f71bb84d081774bbe7a52568c"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r7-parent-selftest-optimized.json",
+        "sha": "b5ef7a75aec7adc6a139d509d3fd6933fdf92a08",
+        "size": 1756,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/b5ef7a75aec7adc6a139d509d3fd6933fdf92a08"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-cost-audit.json",
+        "sha": "88ade16cedc9d06a6a410ec64521da4a40122ecd",
+        "size": 197698,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/88ade16cedc9d06a6a410ec64521da4a40122ecd"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-native-cost-selftest-normal.json",
+        "sha": "9b43d1ced1c5a6bb64abe489e89148a514e6283f",
+        "size": 3327,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9b43d1ced1c5a6bb64abe489e89148a514e6283f"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-native-cost-selftest-optimized.json",
+        "sha": "9b43d1ced1c5a6bb64abe489e89148a514e6283f",
+        "size": 3327,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9b43d1ced1c5a6bb64abe489e89148a514e6283f"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-parent-audit.json",
+        "sha": "eeabd0efdceb2d32d7299fb5087230742151bf2d",
+        "size": 6293,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/eeabd0efdceb2d32d7299fb5087230742151bf2d"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-parent-selftest-normal.json",
+        "sha": "8ad663e086c660b2980b75045dd38d324dd3b860",
+        "size": 1672,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8ad663e086c660b2980b75045dd38d324dd3b860"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-parent-selftest-optimized.json",
+        "sha": "fa44c00e7b592be439739329b5748c21f4c4dea4",
+        "size": 1675,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/fa44c00e7b592be439739329b5748c21f4c4dea4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-post-cycle-cpu.json",
+        "sha": "20d358ee744e83ef2df812c1f169169d219f1c98",
+        "size": 6554,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/20d358ee744e83ef2df812c1f169169d219f1c98"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-post-cycle-timer-selftest-normal.json",
+        "sha": "aa2e248c976badc031a566c70ca330018f5538da",
+        "size": 840,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/aa2e248c976badc031a566c70ca330018f5538da"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-post-cycle-timer-selftest-optimized.json",
+        "sha": "aa2e248c976badc031a566c70ca330018f5538da",
+        "size": 840,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/aa2e248c976badc031a566c70ca330018f5538da"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-prior-audit.json",
+        "sha": "9ff703366ebe295a4abad40732a392666db8e611",
+        "size": 27838,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/9ff703366ebe295a4abad40732a392666db8e611"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-wrapper-aux-selftest-normal.json",
+        "sha": "6855ebf9b964bc312e9a518f7179771e6ce5d3f6",
+        "size": 1971,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6855ebf9b964bc312e9a518f7179771e6ce5d3f6"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-r8-wrapper-aux-selftest-optimized.json",
+        "sha": "6855ebf9b964bc312e9a518f7179771e6ce5d3f6",
+        "size": 1971,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6855ebf9b964bc312e9a518f7179771e6ce5d3f6"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-result.json",
+        "sha": "6206067efe14bf4ea8532c452b7f7fdcd9770e1c",
+        "size": 7059,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6206067efe14bf4ea8532c452b7f7fdcd9770e1c"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-selftest-normal.json",
+        "sha": "0495a870da7671b864e37e79fc5913315faf06cf",
+        "size": 3099,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0495a870da7671b864e37e79fc5913315faf06cf"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-selftest-optimized.json",
+        "sha": "0495a870da7671b864e37e79fc5913315faf06cf",
+        "size": 3099,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0495a870da7671b864e37e79fc5913315faf06cf"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-summary.json",
+        "sha": "badeda02002e9b06f962b2590ff5637658b214f0",
+        "size": 339,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/badeda02002e9b06f962b2590ff5637658b214f0"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-train-normal.json",
+        "sha": "cbce5d243b63fb6df957d9477974cae898ab1e01",
+        "size": 1054762,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/cbce5d243b63fb6df957d9477974cae898ab1e01"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-train-optimized.json",
+        "sha": "a0b4eb2e4b3e0af33809844cbd32fe5b6535d973",
+        "size": 1054951,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a0b4eb2e4b3e0af33809844cbd32fe5b6535d973"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r17-trial.json",
+        "sha": "83421c2fab69694ad1a62a738fa0d5bdd8fac690",
+        "size": 543,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/83421c2fab69694ad1a62a738fa0d5bdd8fac690"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r2-prior-R1-audit.json",
+        "sha": "e67b32d726e30bc7fd3cd17b0326b67ac452f1a8",
+        "size": 729,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e67b32d726e30bc7fd3cd17b0326b67ac452f1a8"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r3-prior-R2-audit.json",
+        "sha": "7862e0bc1429e375df736a1b862d319a37c2777b",
+        "size": 674,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/7862e0bc1429e375df736a1b862d319a37c2777b"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r4-prior-R3-audit.json",
+        "sha": "ac1fee3062484d8401c4155c608e351a520984c8",
+        "size": 771,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/ac1fee3062484d8401c4155c608e351a520984c8"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r5-prior-R4-audit.json",
+        "sha": "5c7c1946d412520c5e07c03d199a7aaa80787fa1",
+        "size": 711,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/5c7c1946d412520c5e07c03d199a7aaa80787fa1"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r5-profile-rank-audit.json",
+        "sha": "024779f73280a7b71f3f7ecf21af81990791970c",
+        "size": 76642,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/024779f73280a7b71f3f7ecf21af81990791970c"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r6-prior-R5-audit.json",
+        "sha": "dd005505dcc6c4acf81700a654c76688064326a4",
+        "size": 2629,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/dd005505dcc6c4acf81700a654c76688064326a4"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r7-parent-audit.json",
+        "sha": "6be6665e59d010e85e467954b4c1132bcd94d288",
+        "size": 709,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6be6665e59d010e85e467954b4c1132bcd94d288"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r8-parent-audit.json",
+        "sha": "14280e13d0e752332588c1f27de2d9d7dc97e997",
+        "size": 1779,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/14280e13d0e752332588c1f27de2d9d7dc97e997"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r9-admission.json",
+        "sha": "6362f61df82955ed5144914e02c0cf93c891e252",
+        "size": 2436,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6362f61df82955ed5144914e02c0cf93c891e252"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r9-preflight-normal.json",
+        "sha": "3c84b06594f67ea46acb00850db1246d77ffdf94",
+        "size": 10313,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/3c84b06594f67ea46acb00850db1246d77ffdf94"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r9-preflight-optimized.json",
+        "sha": "a6e808f80d4ac9fb9836d8bc2f54dbb02b16d1dc",
+        "size": 10316,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/a6e808f80d4ac9fb9836d8bc2f54dbb02b16d1dc"
+      },
+      {
+        "mode": "100644",
+        "path": "r66-r9-shared-summary.json",
+        "sha": "8aaa8b69851542eaacea2810991e60c9e1bd2eb0",
+        "size": 6962,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8aaa8b69851542eaacea2810991e60c9e1bd2eb0"
+      },
+      {
+        "mode": "100644",
+        "path": "r66_r17_r6_artifact_byte_audit_20261213.json",
+        "sha": "bf1d2c8dab90d5af38eec4c7dcc155fdb684ad91",
+        "size": 55997,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/bf1d2c8dab90d5af38eec4c7dcc155fdb684ad91"
+      },
+      {
+        "mode": "100644",
+        "path": "r66_r17_r6_main_change_failure_scope_20261213.json",
+        "sha": "5cea7ae8fd6434860107ec8823cbf22071fd03ca",
+        "size": 7149,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/5cea7ae8fd6434860107ec8823cbf22071fd03ca"
+      },
+      {
+        "mode": "100644",
+        "path": "r66_r17_r6_next_native_hypotheses_20261213.json",
+        "sha": "6122f0954f80a919bd4539be77d9607ce1097b57",
+        "size": 43488,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/6122f0954f80a919bd4539be77d9607ce1097b57"
+      },
+      {
+        "mode": "100644",
+        "path": "r66_r17_r6_next_wrapper_hypotheses_20261213.json",
+        "sha": "8e21330eda3db009e0ec4dc147c229c50228aec1",
+        "size": 38882,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/8e21330eda3db009e0ec4dc147c229c50228aec1"
+      },
+      {
+        "mode": "100644",
+        "path": "r66_r17_r7_current_main_compatibility_20261213.json",
+        "sha": "0465e602d71ca9f37a4ce99ff6159cf90df5652c",
+        "size": 24692,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0465e602d71ca9f37a4ce99ff6159cf90df5652c"
+      },
+      {
+        "mode": "100644",
+        "path": "receipt.json",
+        "sha": "4f77a369b7f9504446ecffd2bd750e2528ba02f9",
+        "size": 262134,
+        "type": "blob",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/4f77a369b7f9504446ecffd2bd750e2528ba02f9"
+      },
+      {
+        "mode": "040000",
+        "path": "reexecution",
+        "sha": "09042c25b92e4ec8fc67dd8d4bbec46ea288caa5",
+        "type": "tree",
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/09042c25b92e4ec8fc67dd8d4bbec46ea288caa5"
+      }
+    ],
+    "truncated": false,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees/e5b8279ff28ba11672cad3cfec3a5f3291dcdd63"
+  },
+  "observed_at": "2026-12-12T18:53:58.647958+00:00",
+  "observed_main_ref": {
+    "object": {
+      "sha": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+      "type": "commit"
+    },
+    "ref": "refs/heads/main"
+  },
+  "observed_main_ref_source": "receipt observed_main_at_publication; direct MCP reobservation recorded separately"
+}

@@ -1,0 +1,32 @@
+{
+  "paths": {
+    "extract": "r17-r8-result",
+    "fixed_bindings": "r17_r8_mcp_fixed_bindings.json",
+    "mcp_bundle": "r17_r8_mcp_raw_bundle.json",
+    "output": "r17_r8_artifact_byte_audit.json",
+    "receipt": "r17_r8_receipt.json",
+    "zip": "r17-r8-result.zip"
+  },
+  "pins": {
+    "artifact_files": 1406,
+    "artifact_id": 16632962847,
+    "artifact_name": "central-core-native-r66-r17-r8-inner-cost-observation",
+    "attempt": 1,
+    "evidence_commit": "4ab017693add2117133e29dbfe50fa5fa1cf2d38",
+    "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r8-inner-cost-observation-49010524025-1",
+    "evidence_subtree": "e5b8279ff28ba11672cad3cfec3a5f3291dcdd63",
+    "evidence_tree": "c53b48a898e20dbb893a1861547be9240b16c184",
+    "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+    "receipt_git_blob": "4f77a369b7f9504446ecffd2bd750e2528ba02f9",
+    "receipt_sha256": "1c0260016549f19b7cd910778cdbfd2607fa963e18e53a750159d505b89c5c9e",
+    "repository": "itakura-hidetoshi/KuuOS",
+    "run_id": 49010524025,
+    "tested_head": "16d5fd81d36e1b5f37ffd37a9955d3bec754c8e1",
+    "tested_tree": "e6a8f62fb4650ffb21050a4d13460c16a7066c45",
+    "workflow_path": ".github/workflows/central-core-native-r66-r17-r8-inner-cost-observation.yml",
+    "zip_bytes": 7042103,
+    "zip_sha256": "fad85f71f642f04e1f7ad2df3266abf145c4718aa496505f1ad1b103c9478d96"
+  },
+  "schema": "native-artifact-byte-audit-input-v1"
+}
