@@ -1,0 +1,32 @@
+{
+  "R64": {
+    "evidence_commit": "88c78612e09cc0ee59ee4c3cd967231e4b484275",
+    "members": 652,
+    "receipt_blob": "9a52f6dc628d1488e94216ceeb3964cb4222121f",
+    "receipt_sha256": "1204c151a9d4bc302805e38b0d9a21d6bf2c333d04cd4eacad0171d317c48421",
+    "run_id": "48909665469",
+    "status": "R64_R1_LIVE_STALE_REQUEST_REJECTION_INDEPENDENT_PASS",
+    "tested_head": "e32e91eb6b03c0a30ab531c69b0a83aa66ba6a80",
+    "zip_sha256": "735095b5f63a324c9bab633baab9fa001e81d5498fbdd5453e98dac07cd6ddc4"
+  },
+  "R65": {
+    "evidence_commit": "4a3b3c6f79f358c4f82e618a3d6af1c54e9504d6",
+    "members": 694,
+    "receipt_blob": "1f108ad3dfafb32e5a0c881e1780f52ed3c1c350",
+    "receipt_sha256": "7861dfeee1a7923afbe33c2b8a7e975fabe8448a4faca9fe11067531f99e2207",
+    "run_id": "48932802407",
+    "status": "R65_R6_BOUNDED_WHOLE_CYCLE_NATIVE_INDEPENDENT_PASS",
+    "tested_head": "4255760b0d699e47d170ed8339d4a04a2ef9c3fc",
+    "zip_sha256": "61a60205a276016d0b97049a8179b2dcf92e3e425c53109e78a4c9754a7ddddf"
+  },
+  "R65-Sandbox": {
+    "evidence_commit": "1c805f1cd1d5aab912b3726d6177de241fb94c73",
+    "members": 691,
+    "receipt_blob": "852e1a2b2639bdf7375a931bf24267e1a8c895dd",
+    "receipt_sha256": "93357473f38ba04c549cf7b169104d46c06fe33827cac986a31aaf14648e02c3",
+    "run_id": "48931342304",
+    "status": "R65_R6_BOUNDED_WHOLE_CYCLE_NATIVE_SANDBOX_PASS",
+    "tested_head": "29f25121b8ec7dff9b7b8d5768a26a58075ed43d",
+    "zip_sha256": "a703a58b0b21d3a698f9ec8b4d1d6f72f34ae6ff120897384b0a34f9cfbd4236"
+  }
+}

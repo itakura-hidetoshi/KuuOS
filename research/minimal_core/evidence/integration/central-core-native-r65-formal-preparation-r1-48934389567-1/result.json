@@ -1,0 +1,33 @@
+{
+  "authority": false,
+  "base": "071957504b510c9e92544f9b7f08d1f2c5f2b318",
+  "base_tree": "ddfcd09f741e299d4731ccebd99e3e08dad03e76",
+  "candidate_commit": "7866fa132c5eba34ce34863304330960bba92bac",
+  "candidate_live_reexecution_certified": false,
+  "candidate_manifest_blob": "5b353dedea054d75cd20815ee9439622e2da4b1f",
+  "candidate_manifest_sha256": "5629b11a0432a5d7fa548149fadb44cbb92c98f2ece4aa4b052e63076555a730",
+  "candidate_tree": "e21f376d187f8e0c20d29c076c4c3dec2a6e4acb",
+  "current_native_execution_eligibility": "HOLD",
+  "deletions": 0,
+  "execution_permission": false,
+  "failed_historical_variants_retained": 5,
+  "formal_candidate_ready_for_governance_review": false,
+  "governance_certified": false,
+  "independent_archive_members": 1346,
+  "manifest_additions": 1,
+  "normal_import_probes": 9,
+  "normal_optimized_import_projection_exact": true,
+  "optimized_import_probes": 9,
+  "production_activation": false,
+  "replacements": 0,
+  "retained_prior_source_members": {
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json": 72,
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R61_R63_CANDIDATE.json": 9,
+    "docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json": 95
+  },
+  "sandbox_archive_members": 691,
+  "source_additions": 9,
+  "source_review_certified": true,
+  "status": "R65_FORMAL_PREPARATION_R1_SOURCE_REVIEW_PASS",
+  "total_audited_archive_members": 2037
+}
