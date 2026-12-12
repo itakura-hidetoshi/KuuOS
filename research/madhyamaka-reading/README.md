@@ -218,3 +218,4 @@
 - 08.02：[一覧の成立と対応の成立](readings/08-02.md)・[Lean単体検査](verification/08-02-lean-web-01.md)
 - 08.03：[異なる前件と同じ無因](readings/08-03.md)・[Lean単体検査](verification/08-03-lean-web-01.md)
 - 08.04：[因果と三役の認証範囲](readings/08-04.md)・[Lean単体検査](verification/08-04-lean-web-01.md)
+- 08.05：[善悪の成立と結果の帰属](readings/08-05.md)・[Lean単体検査](verification/08-05-lean-web-01.md)
