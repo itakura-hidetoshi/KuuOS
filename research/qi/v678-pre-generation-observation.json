@@ -1,0 +1,304 @@
+{
+  "repository": "itakura-hidetoshi/KuuOS",
+  "source_head": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "source_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "scope": "canonical_main",
+  "truncated": false,
+  "root_entries": [
+    {
+      "path": ".devcontainer",
+      "mode": "040000",
+      "sha": "47ee307e8c1eac8a4ccf7db46af13f83f8da9199"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "sha": "872092053447f46e2a862551ccddb4a171342acb"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "sha": "23fddd712fb23ef54b37da84c3ab28d97ce218c0"
+    },
+    {
+      "path": "CITATION.cff",
+      "mode": "100644",
+      "sha": "52addb6eb964c10f8a8bace65e07ea56608cb2f6"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "sha": "660d82ebadd3bb94feaa1f5787268af9d34b9371"
+    },
+    {
+      "path": "COPYRIGHT.md",
+      "mode": "100644",
+      "sha": "60fd42c372cd4c9e7b5cd2ef1ef06b8b49187e4b"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "mode": "100644",
+      "sha": "c006b5a2ad7eb3cdc459b1b4bba7088e828b1aff"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_ATOMIC_CHECKPOINT_CREATION_v1_02.md",
+      "mode": "100644",
+      "sha": "4c47485a2d49e60e6e20c9018974a3b096606057"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_ATOMIC_REFERENCE_UPDATE_v0_97.md",
+      "mode": "100644",
+      "sha": "99913bc42059c1929c3c076650c8c74c75e1740e"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_CHECKPOINT_CREATION_RECEIPT_v1_03.md",
+      "mode": "100644",
+      "sha": "ef9015e6045b444f97164df2dc0dc5cfe2e6bb6d"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_CHECKPOINT_AUTHORIZATION_v1_01.md",
+      "mode": "100644",
+      "sha": "7a491d441ac0b1b56e2a9ffd65835edb7d9a9d9e"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_FINALITY_v1_00.md",
+      "mode": "100644",
+      "sha": "822a3f2b98c502c615b591a7e867184fd137886c"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_REFERENCE_STABILITY_REACHABILITY_v0_99.md",
+      "mode": "100644",
+      "sha": "fb28748d7f7cb51ad971dbaf25b9b38c21a90bf9"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_AUTHORIZATION_v0_96.md",
+      "mode": "100644",
+      "sha": "91865cb07db002b68e5c3bf45beb5812e1c2c40b"
+    },
+    {
+      "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_RECEIPT_v0_98.md",
+      "mode": "100644",
+      "sha": "c80710059b881e0a263804f2be275797dab34dce"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "sha": "2ce5f031c2d985a17e42d31d7f6de9a545ce80b0"
+    },
+    {
+      "path": "NOTICE",
+      "mode": "100644",
+      "sha": "1e0e325e05f9878c71251b794d476429335ca565"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "a4bf7a5cd5c4f170fc958c6c1e6efba072343c68"
+    },
+    {
+      "path": "RELEASE_NOTES_EMPTINESS_SUPERPOSITION_NON_COLLAPSE_v0_2.md",
+      "mode": "100644",
+      "sha": "e7ac5ab8537a761b06c818d6add91906246708b5"
+    },
+    {
+      "path": "RELEASE_NOTES_v0_1.md",
+      "mode": "100644",
+      "sha": "46ed9cf255da19c94a34f9e7823ef7ed82848d2a"
+    },
+    {
+      "path": "ROADMAP.md",
+      "mode": "100644",
+      "sha": "86bbc6e2a07e3da6023812b49caca3ce5ff80173"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "sha": "af58ab525183469e875ccea671293cc49d41bcc2"
+    },
+    {
+      "path": "SELF_ORGANIZATION.md",
+      "mode": "100644",
+      "sha": "c6f8a5ebbf8cf502f59f75fe7532747f55b17c6a"
+    },
+    {
+      "path": "benchmarks",
+      "mode": "040000",
+      "sha": "e30120bc303a974ad527ec5f221f135f240d22f6"
+    },
+    {
+      "path": "chain_indexes",
+      "mode": "040000",
+      "sha": "49872c9e5c32f473688f28e4320a42e76b8d34ea"
+    },
+    {
+      "path": "ci",
+      "mode": "040000",
+      "sha": "78c851384eeb58426441cbbfe020c70a1cc9ec7c"
+    },
+    {
+      "path": "contracts",
+      "mode": "040000",
+      "sha": "d9f139d0c749fbafd954ffa635b20fe1fc00ee5d"
+    },
+    {
+      "path": "deploy",
+      "mode": "040000",
+      "sha": "4669614a815c9d9d6b156701c1e980913389592c"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "sha": "093b89f2d0f4ed51d9f7a67f5df1a66b608d57a3"
+    },
+    {
+      "path": "examples",
+      "mode": "040000",
+      "sha": "d27954e2b97ca9d312eb595af9a570355774c4a5"
+    },
+    {
+      "path": "formal",
+      "mode": "040000",
+      "sha": "7ec96d0038919bded842144684d2e2a2fb7457b3"
+    },
+    {
+      "path": "integrations",
+      "mode": "040000",
+      "sha": "94539ff65334d783390b5a5ffb401c0b8f666067"
+    },
+    {
+      "path": "lake-manifest.json",
+      "mode": "100644",
+      "sha": "4b795033645fd37e42e67014abc3e0d5925a227c"
+    },
+    {
+      "path": "lakefile.toml",
+      "mode": "100644",
+      "sha": "947bac41f9535a7ba2ef03a93081cdfbc1b946f7"
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "sha": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+    },
+    {
+      "path": "lean",
+      "mode": "040000",
+      "sha": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    {
+      "path": "legacy",
+      "mode": "040000",
+      "sha": "c50668254ab870fc51d7f2b4a58b371dc93299d0"
+    },
+    {
+      "path": "manifests",
+      "mode": "040000",
+      "sha": "06c39ef2a910e3976c8f00adb9bc53ba80d56343"
+    },
+    {
+      "path": "mcp_bridge",
+      "mode": "040000",
+      "sha": "803b794a1f62fdb8518426ea8497447a7c0462f2"
+    },
+    {
+      "path": "memoryos",
+      "mode": "040000",
+      "sha": "0495c11f0fb419c24c8ca2436366860f0e38f147"
+    },
+    {
+      "path": "mkdocs.yml",
+      "mode": "100644",
+      "sha": "5a46284c2c1fda32c502d2aa2a67ecdac358753a"
+    },
+    {
+      "path": "packets",
+      "mode": "040000",
+      "sha": "633a721d031b894bbe29bdbedcab919bb099895c"
+    },
+    {
+      "path": "policies",
+      "mode": "040000",
+      "sha": "b911d525ed9d628f97d79f37c808d18d070878c0"
+    },
+    {
+      "path": "receipts",
+      "mode": "040000",
+      "sha": "567d641a119b4a756b589ef00b5e5443bea1f1df"
+    },
+    {
+      "path": "research",
+      "mode": "040000",
+      "sha": "20a5ffce9df5079cd5ae844b19be911448657368"
+    },
+    {
+      "path": "roadmap",
+      "mode": "040000",
+      "sha": "3b9878355a4e991f57339d5b012c7b0b9c6e3e1c"
+    },
+    {
+      "path": "runtime",
+      "mode": "040000",
+      "sha": "4abfa196829d7a6788bb80690e3f9eec07426c92"
+    },
+    {
+      "path": "schemas",
+      "mode": "040000",
+      "sha": "cec3b035d14235e8ae18ee1dc427c8b35b08988a"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "sha": "f9ff020545c257350ed96c6d96f8d2657a14e7e2"
+    },
+    {
+      "path": "specs",
+      "mode": "040000",
+      "sha": "dc898d584f6818e9fcea93d272365e4e4a4160c1"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "sha": "0ab1fdb3d75d61879ef1e5fa440d6bcf16bb4b0e"
+    },
+    {
+      "path": "status",
+      "mode": "040000",
+      "sha": "b9e9ed51527e6cd1d16fb6455daab5b71a0e931b"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "sha": "2e86c3467bdbe309af518360e0be18cac53a74ae"
+    },
+    {
+      "path": "theorem_maps",
+      "mode": "040000",
+      "sha": "4665ba80f9425d1acb9798e945c99df92ee9914a"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "sha": "14c03062fa5d60c702136ab45159f1458c11f370"
+    },
+    {
+      "path": "validation",
+      "mode": "040000",
+      "sha": "cfed8191cee2371d1e645cafb0f61a4461434952"
+    },
+    {
+      "path": "validation_cases",
+      "mode": "040000",
+      "sha": "6723c939c8e81b5123c7808f89930f3583a5345c"
+    },
+    {
+      "path": "validators",
+      "mode": "040000",
+      "sha": "e443e309c9ddede903264115b883fbb52bcce42d"
+    }
+  ]
+}

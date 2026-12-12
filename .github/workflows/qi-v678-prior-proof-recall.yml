@@ -1,0 +1,35 @@
+name: Qi v6.78 exact canonical pre-generation prior-proof recall
+on:
+  push:
+    branches:
+      - validation/qi-v678-prior-proof-recall-20261213
+permissions:
+  contents: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: proposal
+      - uses: actions/checkout@v6
+        with:
+          ref: 6ba7288aae9eec6727efaa905d28cbab7125fe8a
+          persist-credentials: false
+          path: canonical
+      - name: Bind fixed canonical source and execute actual v0.1-v0.5 prior-proof retrieval
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = 6ba7288aae9eec6727efaa905d28cbab7125fe8a
+          test "$(git -C canonical rev-parse HEAD^{tree})" = f0baa0e62b510d38c47a91c415c259fd613aab38
+          python3 proposal/scripts/qi_v678_prior_proof_recall.py --root canonical --observation proposal/research/qi/v678-pre-generation-observation.json --out "$RUNNER_TEMP/qi-v678-prior-recall"
+      - name: Preserve retrieval and HOLD evidence without candidate authority
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-pre-generation-recall-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v678-prior-recall/
+          if-no-files-found: warn
+          retention-days: 30
