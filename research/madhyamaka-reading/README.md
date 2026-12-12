@@ -212,3 +212,4 @@
 - 07.31：[有と無を重ねる範囲](readings/07-31.md)・[Lean単体検査](verification/07-31-lean-web-01.md)
 - 07.32：[対象の不在と終了記録](readings/07-32.md)・[Lean単体検査](verification/07-32-lean-web-01.md)
 - 07.33：[説明の二枝とその網羅性](readings/07-33.md)・[Lean単体検査](verification/07-33-lean-web-01.md)
+- 07.34：[三相から有為・無為への二つの橋](readings/07-34.md)・[Lean単体検査](verification/07-34-lean-web-01.md)
