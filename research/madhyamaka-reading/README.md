@@ -214,3 +214,4 @@
 - 07.33：[説明の二枝とその網羅性](readings/07-33.md)・[Lean単体検査](verification/07-33-lean-web-01.md)
 - 07.34：[三相から有為・無為への二つの橋](readings/07-34.md)・[Lean単体検査](verification/07-34-lean-web-01.md)
 - 07.35：[同じ言葉、異なる依拠](readings/07-35.md)・[Lean単体検査](verification/07-35-lean-web-01.md)。観三相品の最終偈。
+- 08.01：[主体の先在と作者役](readings/08-01.md)・[Lean単体検査](verification/08-01-lean-web-01.md)
