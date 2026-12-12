@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_native_child_restoration.py", line 498, in <module>
+    live_plan(out)
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_native_child_restoration.py", line 166, in live_plan
+    choice, serializer_sha = serializer_context(out, trial["trial"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_native_child_restoration.py", line 118, in serializer_context
+    plan, plan_sha = serializer_live(out)
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_native_child_restoration.py", line 113, in serializer_live
+    return helper("r66_r17_r10_serializer_selection.py").live(out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 576, in live
+    need(raw(result) == raw(_derive_plan(Path(result["source_root"]), out)), "live_plan_rederived")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 523, in _derive_plan
+    frozen = _verified_frozen(root, out)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 514, in _verified_frozen
+    need(type(frozen_at) is int and frozen_at > 0 and raw(derived) == raw(_derive(root, out)),
+                                                                          ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 480, in _derive
+    reports = _reports(root, out, "train", CHOICES)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 384, in _reports
+    need(row["boot"] == boot() and row["runner"] == runner()
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r10_serializer_selection.py", line 82, in need
+    raise ValueError("r66r17r10_selection:" + reason)
+ValueError: r66r17r10_selection:observation_runner_time

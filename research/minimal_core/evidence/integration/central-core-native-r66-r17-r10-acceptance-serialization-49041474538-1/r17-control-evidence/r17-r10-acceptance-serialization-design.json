@@ -1,0 +1,147 @@
+{
+  "R9_generic_counterexample": {
+    "R9_output": "RecursionError",
+    "depth_is_harness_dependent": true,
+    "environment": "Python3.12.16, recursion_limit1000, exact ci_driver.bind",
+    "modes": [
+      0,
+      1
+    ],
+    "observed_depths": [
+      995,
+      996
+    ],
+    "original_output_bytes": [
+      1991,
+      1993
+    ]
+  },
+  "authority": false,
+  "candidate_saved_or_CI_started_by_this_local_record": false,
+  "candidate_scope": "Exact original replay_rows acceptance seal call; original authentication, HMAC, replay code, step and SQLite/IPC retained",
+  "comparison_arms": "Identical parse/restoration/observer settings; only serializer choice differs",
+  "complete_signed_replay_training_ratios": [
+    1.073324,
+    1.068191,
+    1.072994,
+    1.064914
+  ],
+  "coordinate_order": [
+    "normal-observed",
+    "normal-reversed",
+    "optimized-observed",
+    "optimized-reversed"
+  ],
+  "date_JST": "2026-12-13",
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_native_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "guarded_boundary_training_ratios": [
+    2.319682,
+    2.411887,
+    2.415788,
+    2.467262
+  ],
+  "heldout_materialization_after_frozen_plan_verification": true,
+  "heldout_measured_atomic_keys": 17,
+  "independent_native_certification": false,
+  "latest_main_update": {
+    "AGENTS_blob": "ebd3c63700bf9c1ba0dd05116e71a94b3371c0bb",
+    "Native_source_delta": false,
+    "additions": 35,
+    "changed_files": [
+      "AGENTS.md"
+    ],
+    "deletions": 0,
+    "parent": "b02718461035da0ce216a69e4986744f53129e45"
+  },
+  "local_final": {
+    "boundary_ratios": {
+      "normal-observed": 2.3196821755746133,
+      "normal-reversed": 2.4118867510594977,
+      "optimized-observed": 2.4157884491723687,
+      "optimized-reversed": 2.467262181026167
+    },
+    "canonical_gate_selftests_normal_optimized_passed": true,
+    "full_journal_acceptance_overlap_count": 7,
+    "heldout_acceptance_count": 17,
+    "heldout_materialized_after_freeze": [
+      true,
+      true
+    ],
+    "live_rederived": true,
+    "missing_freeze_refused_before_unpack": true,
+    "native_cycle_executed": false,
+    "plan_sha256": "c184025eb7d99a17bc638b925909a043a7f9a38143d4ae630230ceb1800e3b61",
+    "refused": [
+      {
+        "case": "forged_frozen_choice",
+        "reason": "r66r17r10_selection:frozen_selection_rederived"
+      },
+      {
+        "case": "forged_training_median",
+        "reason": "r66r17r10_selection:median_rederived:boundary"
+      },
+      {
+        "case": "heldout_atomic_overlap",
+        "reason": "r66r17r10_selection:atomic_partition"
+      },
+      {
+        "case": "heldout_before_freeze",
+        "reason": "r66r17r10_selection:heldout_frozen_binding"
+      },
+      {
+        "case": "transplanted_observer_context",
+        "reason": "r66r17r10_selection:actual_dispatch_report_binding"
+      }
+    ],
+    "schema": "r66-r17-r10-selector-local-final-check-v1",
+    "source_receipts": {
+      "r66_r17_r10_acceptance_serialization.py": {
+        "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+        "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+      },
+      "r66_r17_r10_native_cost_observer.py": {
+        "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+        "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+      },
+      "r66_r17_r10_serializer_selection.py": {
+        "git_blob": "5a3a97b63a8ffd3507bc7ba27c031703c35c0be4",
+        "sha256": "78ab6bbf24967147397b2b4d68941cdd2f7a9f2fde1d18568a8d7e4c3b114656"
+      }
+    },
+    "status": "NO_CHANGE",
+    "training_acceptance_count": 24,
+    "whole_replay_ratios": {
+      "normal-observed": 1.0733235002067925,
+      "normal-reversed": 1.0681910447401437,
+      "optimized-observed": 1.0729942890773019,
+      "optimized-reversed": 1.0649137002477738
+    }
+  },
+  "local_selected": null,
+  "local_status": "NO_CHANGE",
+  "native_full_cycle_executed_locally": false,
+  "native_limits": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "cpu_usec": 180000000,
+    "headroom_target_usec": 135000000,
+    "wall_ns": 240000000000
+  },
+  "new_result_cache_bytes": 0,
+  "new_result_cache_entries": 0,
+  "not_generic_seal_equivalence": true,
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "observed_main_tree": "57741fbcd5075cad151a5a8b3700e6e0305bccf0",
+  "parent": "366803c2d14c39f3c2f172dc3780b4992fd09e93",
+  "performance_certified": false,
+  "permission_source": "User explicitly changed GitHub write instruction; main AGENTS.md b02718461035da0ce216a69e4986744f53129e45",
+  "pilot_is_final_source_verification": false,
+  "pilot_preserved": true,
+  "rerun_reason": "Explicit provenance/exception/accounting corrections; parameters and selection threshold unchanged; no retry-until-pass",
+  "sandbox_policy": "Re-measure once on current runner; frozen NO_CHANGE skips candidate; control still must satisfy original full-cycle oracle or preserve failure",
+  "schema": "r66-r17-r10-acceptance-serialization-design-v1",
+  "selection_uses_actual_canonical_evaluator": true,
+  "train_atomic_keys": 24,
+  "whole_journal_overlap_atomic_keys": 7
+}

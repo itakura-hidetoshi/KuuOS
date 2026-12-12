@@ -1,0 +1,177 @@
+{
+  "CI_conclusion": "failure",
+  "CI_status": "completed",
+  "MCP_bundle_sha256": "49889a5c2ac524511c1c51032f7b5207e6848b906626a33bf0177702de9c26d0",
+  "MCP_fixed_bindings_sha256": "c2c7ba4c75c15c644cf04a9f3063b2936253ef03d00189a9306382b984567dec",
+  "R6_Native_cycle_status": "NO_DATA_NOT_STARTED",
+  "R6_new_function_CPU_observations": "NO_DATA",
+  "actual_parent_child_cost_prefix_count": 0,
+  "artifact_files": 235,
+  "artifact_id": 16628579516,
+  "artifact_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+  "byte_audit_file": "r17_r6_failure_byte_audit.json",
+  "byte_audit_sha256": "141bd037bd91bf13a01550e567ee60154ddec7e25dc3765386783e68aa50042e",
+  "completed_job_log_sha256": "573b0d178b90179e499ce9173f30c0a82dcc6f0d42f45d1c20111b9d1541c5c5",
+  "completed_step_observations": [
+    {
+      "conclusion": "success",
+      "name": "Reaudit all R5 failure bytes and retain historical R17 obstructions",
+      "number": 16
+    },
+    {
+      "conclusion": "success",
+      "name": "Reobserve R15 heldout and honor admission or exact original-parser NO_CHANGE",
+      "number": 23
+    },
+    {
+      "conclusion": "success",
+      "name": "Reobserve disjoint inputs and retain NO_CHANGE when required",
+      "number": 27
+    },
+    {
+      "conclusion": "success",
+      "name": "Prepare independent control and candidate output namespaces",
+      "number": 29
+    },
+    {
+      "conclusion": "failure",
+      "name": "Observe Wrapper and child costs in all selected bounded trials",
+      "number": 30
+    },
+    {
+      "conclusion": "skipped",
+      "name": "Audit bound cost prefixes and retain every original Native adoption gate",
+      "number": 31
+    },
+    {
+      "conclusion": "success",
+      "name": "Preserve both trials and all measured obstruction prefixes",
+      "number": 32
+    },
+    {
+      "conclusion": "failure",
+      "name": "Persist R66 evidence or obstruction append-only",
+      "number": 33
+    },
+    {
+      "conclusion": "success",
+      "name": "Run actions/upload-artifact@v6",
+      "number": 34
+    }
+  ],
+  "current_main_qualification_constructed": false,
+  "evidence_commit": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+  "evidence_subtree": "b798acdfcadcc8dea83c1e7cc03f903b1034ab44",
+  "evidence_tree": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+  "execution_permission": false,
+  "failure_location": {
+    "classification": "PRE_NATIVE_MAIN_LEASE_MISMATCH",
+    "derivation": "Published workflow/log places the remote-main equality guard before any trial record or bounded cycle; publication main differs from the fixed lease, completed log exits at the first live step, and exact retained domain has no before/outcome/cycle/cost-prefix evidence.",
+    "guard": "observe() main equality test before first trial_records before / outer invocation",
+    "step_number": 30
+  },
+  "git_files_including_receipt": 236,
+  "independent_runner_certified": false,
+  "job_id": 150721820161,
+  "missing_actual_cycle_records": [
+    "r65-cycle-normal.json",
+    "r65-cycle-optimized.json",
+    "r66-r17-r6-cost-audit.json",
+    "r66-r17-result.json",
+    "r66-r17-r4-trial-outcomes.json",
+    "r17-control-evidence/r65-cycle-normal.json",
+    "r17-control-evidence/r65-cycle-optimized.json",
+    "r17-control-evidence/r66-r17-r6-cost-audit.json",
+    "r17-control-evidence/r66-r17-result.json",
+    "r17-control-evidence/r66-r17-r4-trial-outcomes.json",
+    "r66-r17-r4-before-control-normal.json",
+    "r66-r17-r4-after-control-normal.json",
+    "r66-r17-r4-before-control-optimized.json",
+    "r66-r17-r4-after-control-optimized.json",
+    "r66-r17-r4-before-candidate-normal.json",
+    "r66-r17-r4-after-candidate-normal.json",
+    "r66-r17-r4-before-candidate-optimized.json",
+    "r66-r17-r4-after-candidate-optimized.json"
+  ],
+  "negative_test_cycle_files_preserved": [
+    "r17-control-evidence/r65-cycle-cpu.json",
+    "r17-control-evidence/r65-cycle-nonzero.json",
+    "r17-control-evidence/r65-cycle-wall.json",
+    "r65-cycle-cpu.json",
+    "r65-cycle-nonzero.json",
+    "r65-cycle-wall.json"
+  ],
+  "parent_context": {
+    "boot": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+    "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+    "live_source_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+    "main_observation_scope": "Pinned checkout refs/remotes/origin/main binding; not a fresh network observation at live-trial start.",
+    "new_native_oracle_executed": false,
+    "observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "observed_main_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+    "parent_source_blob": "440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8",
+    "runner": "GitHub Actions 1000449261",
+    "source": "r66-r17-r6-parent-audit.json",
+    "source_binding": {
+      "bytes": 2516,
+      "git_blob": "e10f2db3eb77ea3fb864a1a40edaad8a25fae3e5",
+      "sha256": "35faf42919371145cdca53835aad9f329817c65d59d662c05b6f4637f04ab1d4"
+    },
+    "verification_head": "4babc2a089628f7d981329090b6ee9c2cadab445"
+  },
+  "preflight_child": {
+    "local_selection_only": true,
+    "selected": "child_4mib_32entries",
+    "selected_config": {
+      "audit_every": 16,
+      "cap_bytes": 4194304,
+      "max_entries": 32
+    },
+    "source_binding": {
+      "bytes": 9004,
+      "git_blob": "b08b69d0a2ca66ce155ff2f29b8cda03aa9c1273",
+      "sha256": "c553cec00f7bc7fcd82179a43cacba361400a238801d9c2d60cbe977c7ca522c"
+    },
+    "status": "ADMITTED_FOR_BOUNDED_NATIVE_TRIAL"
+  },
+  "preflight_parse": {
+    "original_plan_status": "ADMITTED_FOR_BOUNDED_LIVE_TRIAL",
+    "parse_enabled_for_future_trial": true,
+    "selected": "capacity16_min4096",
+    "selected_config": {
+      "max_entries": 16,
+      "min_input_bytes": 4096
+    },
+    "source_binding": {
+      "bytes": 1241,
+      "git_blob": "3b1b24764a15987eeb64b56af5f10a8c60f9c910",
+      "sha256": "bac5a415c621f8825167da703425042790529ecf7d193b014191bb05d5a29872"
+    },
+    "status": "PARSE_CANDIDATE_RETAINED"
+  },
+  "publication": {
+    "artifact_upload": "success",
+    "current_main_commit_time": "2026-12-12T17:15:26Z",
+    "evidence_commit_created_and_pushed": true,
+    "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+    "observed_main_lease_matches": false,
+    "observed_main_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+    "persist_step_final_status": "failure_after_evidence_push"
+  },
+  "receipt_absent_fields": [
+    "boot",
+    "fixed_execution_tree"
+  ],
+  "receipt_git_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+  "receipt_not_modified": true,
+  "receipt_sha256": "fc1048108df9d53a59b9e492ae8341885adf8307f0ff4e3c626e13d50a89e26d",
+  "receipt_status": "R66_R17_R6_NOT_COMPLETED",
+  "run_id": 49002350942,
+  "schema": "r66-r17-r6-actual-failure-scope-audit-v1",
+  "scope": "Byte-bound R6 pre-cycle obstruction and saved preflight context; no new Native cycle certificate.",
+  "status": "PASS",
+  "tested_head": "4babc2a089628f7d981329090b6ee9c2cadab445",
+  "tested_tree": "28e3227256f44f887249d6941167595c13cf33ab",
+  "verification_step_outcome": "skipped"
+}
