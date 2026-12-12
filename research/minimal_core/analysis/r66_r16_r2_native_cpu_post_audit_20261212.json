@@ -1,0 +1,823 @@
+{
+  "actual_resource_observations": {
+    "normal": {
+      "cpu_limit_usec": 180000000,
+      "cpu_pass": true,
+      "headroom_observed": false,
+      "headroom_target_usec": 135000000,
+      "inclusive_cpu_upper_usec": 171280057,
+      "measured_scope": "original Native cycle plus sampler own lifetime and launcher CPU through stream validation; ledger publication excluded",
+      "native_cpu_usec": 170989780,
+      "observer_cpu_upper_ns": 290276571,
+      "observer_ledger_wall_ns": 171256638892,
+      "wall_limit_ns": 240000000000,
+      "wall_pass": true
+    },
+    "optimized": {
+      "cpu_limit_usec": 180000000,
+      "cpu_pass": true,
+      "headroom_observed": false,
+      "headroom_target_usec": 135000000,
+      "inclusive_cpu_upper_usec": 177052183,
+      "measured_scope": "original Native cycle plus sampler own lifetime and launcher CPU through stream validation; ledger publication excluded",
+      "native_cpu_usec": 176758776,
+      "observer_cpu_upper_ns": 293406174,
+      "observer_ledger_wall_ns": 175260340103,
+      "wall_limit_ns": 240000000000,
+      "wall_pass": true
+    }
+  },
+  "authority": false,
+  "candidate": "806578133165d53aa2d3699a8f5408d69efe481b",
+  "candidate_certified": false,
+  "candidate_tree": "0585508ce562613bc78d3ba6ade69f2257f7e1fa",
+  "comparison_limits": {
+    "all_descendant_cpu_complete": false,
+    "all_sampled_process_sets_equal": false,
+    "causal_cpu_speedup_certified": false,
+    "child_counters_added_to_own_cpu": false,
+    "function_phase_cpu_observed": false,
+    "launcher_start_ticks": "NO_DATA_NOT_RECORDED",
+    "required_eight_role_coverage_preserved": true,
+    "role_own_cpu_values_are_quantized_lower_bounds": true,
+    "same_runner_counterfactual_executed": false
+  },
+  "current_live_reexecution_performed_by_post_audit": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "diagnosis": {
+    "current_interval_ms": 1000,
+    "only_observation_interval_changed": true,
+    "original_R16_byte_audit": {
+      "CRC": "PASS",
+      "Git_blobs_matched": 754,
+      "current_main_certified": false,
+      "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+      "members": 754,
+      "observed_main_at_publication": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "observed_main_lease_matches": true,
+      "receipt_Git_blob": "e8f253461d6a464df0c58b49aac197aa4617bac5",
+      "receipt_sha256s_matched": 754,
+      "receipt_status": "R66_R16_HOLD",
+      "run_id": "48981133872",
+      "runner": "GitHub Actions 1000449222",
+      "tested_head": "7eb7bf0547f09bda202f4f869741e61bc7f7bf35",
+      "zip_bytes": 3816335,
+      "zip_sha256": "126e1dcbf3e2a93159baca068af8f766a450317777d0de748e54fdd1b88713e8"
+    },
+    "original_R16_failure_evidence_commit": "74ecc59c3830426f5be0c2b27ff0bfe348298a3f",
+    "original_R16_failure_preserved": true,
+    "original_R16_failure_run": 48981133872,
+    "original_R16_inclusive_cpu_usec": {
+      "normal": 175104459,
+      "optimized": 181599459
+    },
+    "original_R16_optimized_cpu_excess_usec": 1599459,
+    "original_native_source_or_limits_changed": false,
+    "prior_interval_ms": 100,
+    "status": "R66_R16_R2_DIAGNOSTIC_COMPLETE"
+  },
+  "evidence": {
+    "artifact_id": 16621220513,
+    "byte_audit": {
+      "CRC": "PASS",
+      "Git_blobs_matched": 774,
+      "current_main_certified": false,
+      "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+      "members": 774,
+      "observed_main_at_publication": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "observed_main_lease_matches": true,
+      "receipt_Git_blob": "9c99dcd25738c7c197793cc1095f2619fe759433",
+      "receipt_sha256s_matched": 774,
+      "receipt_status": "R66_R16_R2_DIAGNOSTIC_COMPLETE",
+      "run_id": "48983192308",
+      "runner": "GitHub Actions 1000449227",
+      "tested_head": "806578133165d53aa2d3699a8f5408d69efe481b",
+      "zip_bytes": 2999830,
+      "zip_sha256": "5e421180d06ee92b1e18f2731950950085b32850e5f10692cd1bf37040109e9b"
+    },
+    "commit": "20404b200b9a7a325c1e7f391374fb69e0f290ca",
+    "prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r16-r2-native-process-cpu-observation-48983192308-1",
+    "subtree": "7da266fedc95d489c402cd4dccaaf0d43393939d",
+    "tree": "2205d8a79b487bf7c92867e72c0e6700f5a70bcd"
+  },
+  "execution_permission": false,
+  "existing_self_organization": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "future_only_selection_retained": true,
+    "new_child_cache_installed": false,
+    "same_runner_training_and_heldout_reperformed": true,
+    "selected_R15_config": {
+      "max_entries": 16,
+      "min_input_bytes": 4096
+    },
+    "selected_plan_sha256": "e29ec6c5affa1566b71b3df1a180e5da16b565268ac56e4a2bd0eae64b3fa6bb"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "formal_compatibility_bridge_certified": false,
+  "independent_runner_certified": false,
+  "input_audit_record_sha256": {
+    "r16_artifact_audit.json": "73c54c74657f793be5a05e722a58450dc9f0bcc4e097920a458393f78cfaa424",
+    "r16_child_restore_input_availability.json": "2ffc85d7d584948f150b6c92bc7bf4d9feff1e86fd092c786768a58f5473c8fa",
+    "r16_child_restore_source_hypothesis.json": "df7bea0933c9b9e55a7759cc65a8cdd000ba2c6539d846b4973d4834265337f8",
+    "r16_r2_artifact_audit.json": "b5c911289eaa82a7865b4d7abdef9886cb400a1aac00e1f9dda1d6a847388538",
+    "r16_r2_saved_native_audit_result.json": "e7f9b0f9c9d3a83743e74894846da6bae971c2ca6ab0aa74b60289d57c274457",
+    "r16_r2_saved_observation_audit_result.json": "afb8d0605498f5611feab05f88e82b4befbdab403d41233022fa6385184a59ed",
+    "r16_r2_saved_role_audit_result.json": "5f1902d6bb8f4ecac920322bc004af13ca6a95404995d330976ad1618ee65040",
+    "r16_r2_saved_stride10_coverage.json": "ebeada1d2ec49f351f3fce57e0b8d6180c4ac3df6dd034e2b9e33333220d6199"
+  },
+  "next_candidate_input_availability": {
+    "Native_service_started": false,
+    "authority": false,
+    "cache_speedup_estimated": false,
+    "cost_ns": null,
+    "exact_R23_input_bytes_available_for_measurement": false,
+    "exact_named_workspace_files_found": [],
+    "execution_permission": false,
+    "fixtures_created_or_reconstructed": false,
+    "full_new_archive_integrity_audit_performed": false,
+    "lookup_scope": "existing local scratch and saved R66 archives only; no new downloads",
+    "observed_child_phase_CPU": false,
+    "original_function_cost_measurement_performed": false,
+    "performance_certified": false,
+    "qualification_certified": false,
+    "required_original_inputs": {
+      "memory-image.json": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+      "provenance-image.json": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e",
+      "root-inventory.json": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+    },
+    "saved_archives_checked": [
+      {
+        "matching_input_basenames": [],
+        "members": 51,
+        "path": "r66-r11-failure.zip"
+      },
+      {
+        "matching_input_basenames": [],
+        "members": 338,
+        "path": "r66-r12-observation.zip"
+      },
+      {
+        "matching_input_basenames": [],
+        "members": 57,
+        "path": "r66-r13-failure.zip"
+      },
+      {
+        "matching_input_basenames": [],
+        "members": 755,
+        "path": "r66-r14-artifact.zip"
+      },
+      {
+        "matching_input_basenames": [],
+        "members": 758,
+        "path": "r66-r15-artifact.zip"
+      },
+      {
+        "matching_input_basenames": [],
+        "members": 754,
+        "path": "r66-r16-artifact.zip"
+      }
+    ],
+    "saved_receipt_hash_maps_checked": [
+      {
+        "exact_input_sha256_matches": [],
+        "files": 755,
+        "path": "r14_receipt.json",
+        "sha256": "748dc552a3734d3dcd4319baa56d1591b0733f31c821048a9f61312b3be2a4bc"
+      },
+      {
+        "exact_input_sha256_matches": [],
+        "files": 758,
+        "path": "r15_receipt.json",
+        "sha256": "b43fe834eb2dfff34448f2c7fe928e522c6aa94dab31427d9d1588a6575a2566"
+      },
+      {
+        "exact_input_sha256_matches": [],
+        "files": 754,
+        "path": "r16_receipt.json",
+        "sha256": "ed3a0cf00ec70b2fd128dc3a689fed6accefd54b239e2d4f421b85a0ba896482"
+      }
+    ],
+    "schema": "r66-child-restore-input-availability-v1",
+    "source_git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+    "source_path": "research/minimal_core/r33_r3/bound_archive.py",
+    "status": "NO_DATA_FOR_ORIGINAL_FUNCTION_COST_MEASUREMENT"
+  },
+  "next_candidate_source_hypothesis": {
+    "actual_child_cache_hits": null,
+    "actual_child_function_timing": null,
+    "authority": false,
+    "candidate": {
+      "active_now": false,
+      "adopted": false,
+      "boundary": "bound_archive.Archive.restore in the spawned Native worker only",
+      "future_only": true,
+      "input_key": [
+        "full exact bytes: self._image_bytes",
+        "full exact bytes: self._inventory_bytes",
+        "exact built-in str: key"
+      ],
+      "key_uses_digest_equality": false,
+      "output": "original immutable bytes; no external pickle and no shared mutable result",
+      "status": "UNQUALIFIED_SOURCE_HYPOTHESIS",
+      "would_skip_current_observation_or_authority_checks": false
+    },
+    "candidate_certified": false,
+    "current_main_certified": false,
+    "execution_permission": false,
+    "independent_runner_certified": false,
+    "joint_native_speedup_certified": false,
+    "next_stage_conditions": [
+      "First complete byte/receipt audit of R16; role CPU may motivate the child experiment but cannot attribute a function hotspot.",
+      "Collect bounded child-bound call/reuse and input-size evidence or benchmark the exact original boundary; do not reuse parent-only timing as child timing.",
+      "Evaluate a finite future-only candidate set using unchanged original checks, normal/-O and heldout evidence; no common improvement permits NO_CHANGE.",
+      "Full original Native oracle and observer-inclusive resource accounting remain mandatory; constructor-local gain does not certify joint Native improvement."
+    ],
+    "observed_CPU": false,
+    "observed_cache_hits": false,
+    "performance_certified": false,
+    "production_activation": false,
+    "purity_exclusions": [
+      "Whole terminal_read.replay_record or run_common.restore: mode=new reaches policy_for source reads.",
+      "Whole R8/R5 unified verify: candidate-record load touches base.store.",
+      "Whole GraveArchive.verify: receipt, member and profile/source checks.",
+      "Whole bootstrap or current Gate/owner/SQLite qualification: current reads, processes, locks or effects."
+    ],
+    "qualification_certified": false,
+    "record_kind": "source_hypothesis_only",
+    "required_budget": {
+      "account_full_keys_values_and_metadata_conservatively": true,
+      "additional_unbudgeted_child_pool_allowed": false,
+      "child_cap_or_entry_count_selected": null,
+      "child_pool_must_be_carved_from_existing_simultaneous_wrapper_child_allocation": true,
+      "combined_candidate_entries": 512,
+      "combined_candidate_resident_cache_bytes": 67108864,
+      "original_native_cpu_limit_usec": 180000000,
+      "original_native_wall_limit_ns": 240000000000,
+      "research_headroom_target_usec": 135000000,
+      "resident_cache_only": true,
+      "transient_allocations_included": false
+    },
+    "required_guards": [
+      "Exact Archive class and expected codec module; preserve original method binding and bypass instance/class method shadowing.",
+      "Pinned module bytes plus guarded original function identities/code/defaults and applicable JSON decoder/scanner/encoder settings; changed contracts fall back to original.",
+      "Fresh child PID/thread ownership; no parent memo inheritance and no cross-process cache result transfer.",
+      "Exact built-in immutable key inputs; unsupported or oversized inputs execute original; cache successes only and preserve exception type/message.",
+      "Original computation on each miss, periodic full original-result comparison on hits, and input/result integrity checks.",
+      "All source/member/directory reads in construction, Gate checks, current owner/worker qualification, SQLite locks/reads and bootstrap effects remain original."
+    ],
+    "schema": "r66-r16-child-restore-source-hypothesis-v1",
+    "source_access": "GitHub MCP pinned-source reads; materialized local modules cross-checked against exact R15 PARSE_SOURCES where present",
+    "source_commit": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "source_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+    "sources": [
+      {
+        "basis": "Native child initializes its own archive and kernels.",
+        "git_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+        "path": "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+        "ranges": {
+          "serve_initialization": [
+            111,
+            152
+          ],
+          "spawn_boundary": [
+            243,
+            249
+          ]
+        }
+      },
+      {
+        "basis": "The proposed boundary reads immutable in-memory image/inventory bytes; fresh filesystem and current gate checks are outside it.",
+        "git_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+        "path": "research/minimal_core/r33_r3/bound_archive.py",
+        "ranges": {
+          "candidate_restore": [
+            121,
+            124
+          ],
+          "constructor_fresh_read_prefix": [
+            52,
+            67
+          ],
+          "current_gate_check": [
+            155,
+            168
+          ],
+          "current_gate_read": [
+            173,
+            178
+          ],
+          "initial_25_restore_requests": [
+            68,
+            71
+          ],
+          "inventory": [
+            112,
+            112
+          ]
+        }
+      },
+      {
+        "basis": "Seven fixed labels generate 28 subsequent restore requests over 21 distinct keys.",
+        "git_blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+        "path": "research/minimal_core/r34/terminal_read.py",
+        "ranges": {
+          "authenticated_constructor": [
+            47,
+            85
+          ],
+          "historical_replay_wrapper": [
+            27,
+            34
+          ]
+        }
+      },
+      {
+        "basis": "Checks version, expected root, references and reconstructed bytes; result is immutable bytes.",
+        "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+        "path": "research/minimal_core/r23/memory_image.py",
+        "ranges": {
+          "unpack": [
+            52,
+            72
+          ]
+        }
+      },
+      {
+        "basis": "Whole restore calls replay_archive, whose new-mode path rereads source files.",
+        "git_blob": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+        "path": "research/minimal_core/r22/run_common.py",
+        "ranges": {
+          "fresh_inputs": [
+            31,
+            60
+          ],
+          "restore": [
+            61,
+            65
+          ]
+        }
+      },
+      {
+        "basis": "replay_archive line181 calls policy_for for mode=new; whole replay is not a read-free cache boundary.",
+        "git_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+        "path": "research/minimal_core/r22/lifecycle_common.py",
+        "ranges": {
+          "replay_archive": [
+            174,
+            188
+          ],
+          "source_reading_policy_for": [
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "basis": "check_candidate reads base.store via load; do not cache whole unified verification.",
+        "git_blob": "ba3506b644f1a5b7d805d5a6d5fd2d301649b1ca",
+        "path": "runtime/kuuos_minimal_core_reassembly_v9_r21_r5.py",
+        "ranges": {
+          "stored_candidate_check": [
+            63,
+            70
+          ],
+          "verify": [
+            73,
+            104
+          ]
+        }
+      },
+      {
+        "basis": "Fresh directory/member/source evidence checks are retained, not memoized wholesale.",
+        "git_blob": "a29b643c676971f3a58417d63e52956ef729e7ac",
+        "path": "research/minimal_core/r43/grave_transfer.py",
+        "ranges": {
+          "load": [
+            29,
+            34
+          ],
+          "verify": [
+            36,
+            62
+          ]
+        }
+      },
+      {
+        "basis": "Sequential dispatches compact bootstrap, which performs real witness and projection work.",
+        "git_blob": "9a216e8f28d2151c8b9d5dca890e29ade78d952a",
+        "path": "research/minimal_core/r52/common_service.py",
+        "ranges": {
+          "boot_dispatch": [
+            94,
+            101
+          ]
+        }
+      },
+      {
+        "basis": "Current witness submissions, projection synchronization, tokens and owner checks cannot be cached as a result.",
+        "git_blob": "a15f3a4d8fae8121a536f1d767056cc2939229a8",
+        "path": "research/minimal_core/r48/compact_boot.py",
+        "ranges": {
+          "bootstrap": [
+            95,
+            126
+          ]
+        }
+      },
+      {
+        "basis": "Existing parent helper is design evidence only: its whole installer includes the read-sensitive replay branch and lacks a resident-byte cap.",
+        "git_blob": "465786849f520def39f9f8054ac9c9ef6428f13b",
+        "path": "research/minimal_core/integration/r40_exact_historical_decode_reuse.py",
+        "ranges": {
+          "archive_key": [
+            94,
+            99
+          ],
+          "install": [
+            109,
+            118
+          ],
+          "memo": [
+            26,
+            57
+          ],
+          "replay_key": [
+            100,
+            103
+          ]
+        }
+      }
+    ],
+    "static_constructor_request_derivation": {
+      "actual_hits_not_inferred": true,
+      "cache_capacity_eviction_guard_bypass_and_input_residency_not_measured": true,
+      "counts_derived_from_fixed_source_not_runtime_trace": true,
+      "distinct_subsequent_keys": 21,
+      "distinct_subsequent_keys_already_in_initial_inventory": 21,
+      "duplicate_requests_within_subsequent_requests": 7,
+      "fixed_new_labels": [
+        "r22-first-g3",
+        "r22-first-g4",
+        "r22-independent-g3",
+        "r22-independent-g4"
+      ],
+      "fixed_old_labels": [
+        "r18-initial",
+        "r18-independent",
+        "r21"
+      ],
+      "initial_inventory_request_count": 25,
+      "scope": "one successful unchanged Archive.__init__ followed by AuthenticatedArchive.__init__, on the same archive instance",
+      "subsequent_new_label_requests": 12,
+      "subsequent_old_label_requests": 9,
+      "subsequent_request_count": 28,
+      "subsequent_terminal_memorial_requests": 7,
+      "total_restore_requests_in_this_constructor_scope": 53
+    }
+  },
+  "observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "observed_main_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "original_R15_headroom_error": "r66r15:insufficient_cycle_headroom",
+  "performance_certified": false,
+  "production_activation": false,
+  "qualification_certified": false,
+  "record_kind": "derived_saved_evidence_analysis",
+  "result_sha256": "8a468d4adabb7aacc7229f6260c89b80473bd7fdf3750936236fc9029ac44ecc",
+  "retained_R16_source_blob": "cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3",
+  "run": {
+    "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+    "conclusion": "success",
+    "id": 48983192308,
+    "runner": "GitHub Actions 1000449227",
+    "status": "completed",
+    "updated_at": "2026-12-12T14:15:36Z",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/48983192308"
+  },
+  "saved_observation_audit": {
+    "explicit_saved_boot": true,
+    "observer_inclusive_cpu_recomputed": true,
+    "present_local_clock_used": false,
+    "prior_R16_failed_outcome_rederived": true,
+    "status": "SAVED_R16_R2_OBSERVATION_AUDIT_PASS"
+  },
+  "saved_raw_native_oracle": {
+    "R14_history_equal": true,
+    "R14_restore_observations_equal": true,
+    "R14_semantic_projection_equal": true,
+    "R15_semantic_projection_comparison": {
+      "history": true,
+      "projection": true,
+      "restored": true
+    },
+    "current_live_reexecution": false,
+    "cycle_audit_sha256": "3ee777b6598502eb3c4f846878294aa12e70183f1144ff0f1b703cbc9c6c09c9",
+    "explicit_historical_identity": true,
+    "fresh_wire_hashes_differ_from_R15": {
+      "normal": true,
+      "optimized": true
+    },
+    "full_saved_raw_oracle_equal": true,
+    "independent_runner_certified": false,
+    "status": "SAVED_NATIVE_ORACLE_RECONSTRUCTED"
+  },
+  "saved_role_audit": {
+    "required_distinct_identities": 8,
+    "required_pairs": 4,
+    "role_audit_sha256": "a0c740caf571afb6d0f077d08e18d23faeaeaaa5eea386797356eeca1bd261b5",
+    "roles": {
+      "normal": {
+        "gap_records": 16,
+        "invocations": {
+          "fresh": {
+            "native_worker": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23561,
+                "start_ticks": 43974
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 30630000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23559,
+                "start_ticks": 43858
+              },
+              "samples": 84
+            },
+            "observed_native_descendants": [
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23562,
+                  "start_ticks": 44007
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 570000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23563,
+                  "start_ticks": 44007
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 570000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23564,
+                  "start_ticks": 44007
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 580000000
+              }
+            ],
+            "wrapper": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23559,
+                "start_ticks": 43858
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 50130000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23520,
+                "start_ticks": 35415
+              },
+              "samples": 87
+            }
+          },
+          "old": {
+            "native_worker": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23535,
+                "start_ticks": 35576
+              },
+              "last_state": "R",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 30690000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23533,
+                "start_ticks": 35461
+              },
+              "samples": 83
+            },
+            "observed_native_descendants": [
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23536,
+                  "start_ticks": 35609
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 540000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23537,
+                  "start_ticks": 35609
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 510000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 23538,
+                  "start_ticks": 35609
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 530000000
+              }
+            ],
+            "wrapper": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23533,
+                "start_ticks": 35461
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 49430000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 23520,
+                "start_ticks": 35415
+              },
+              "samples": 84
+            }
+          }
+        },
+        "native_worker_own_cpu_lower_bound_ns": 61320000000,
+        "sample_records": 1521,
+        "sample_rounds": 172,
+        "sampled_identities": 17,
+        "wrapper_own_cpu_lower_bound_ns": 99560000000
+      },
+      "optimized": {
+        "gap_records": 15,
+        "invocations": {
+          "fresh": {
+            "native_worker": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24134,
+                "start_ticks": 61905
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 31140000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24131,
+                "start_ticks": 61758
+              },
+              "samples": 85
+            },
+            "observed_native_descendants": [
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24135,
+                  "start_ticks": 61958
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 800000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24136,
+                  "start_ticks": 61958
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 710000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24137,
+                  "start_ticks": 61958
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 810000000
+              }
+            ],
+            "wrapper": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24131,
+                "start_ticks": 61758
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 51310000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24100,
+                "start_ticks": 53060
+              },
+              "samples": 89
+            }
+          },
+          "old": {
+            "native_worker": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24115,
+                "start_ticks": 53280
+              },
+              "last_state": "S",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 31220000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24113,
+                "start_ticks": 53136
+              },
+              "samples": 84
+            },
+            "observed_native_descendants": [
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24116,
+                  "start_ticks": 53332
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 820000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24117,
+                  "start_ticks": 53332
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 720000000
+              },
+              {
+                "exact_role": "NO_DATA",
+                "identity": {
+                  "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                  "pid": 24118,
+                  "start_ticks": 53332
+                },
+                "own_cpu_is_lower_bound": true,
+                "own_cpu_ns_floor": 810000000
+              }
+            ],
+            "wrapper": {
+              "identity": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24113,
+                "start_ticks": 53136
+              },
+              "last_state": "R",
+              "own_cpu_is_lower_bound": true,
+              "own_cpu_ns_floor": 50900000000,
+              "parent": {
+                "boot": "5c2ca1e4-5c07-4867-aebb-c5ea8b111ee3",
+                "pid": 24100,
+                "start_ticks": 53060
+              },
+              "samples": 87
+            }
+          }
+        },
+        "native_worker_own_cpu_lower_bound_ns": 62360000000,
+        "sample_records": 1551,
+        "sample_rounds": 176,
+        "sampled_identities": 16,
+        "wrapper_own_cpu_lower_bound_ns": 102210000000
+      }
+    },
+    "saved_record_exact_match": true,
+    "status": "SAVED_ROLE_AUDIT_PASS"
+  },
+  "schema": "central-core-native-r66-r16-r2-post-audit-v1",
+  "source_blob": "f427c60c1906c2c1718831634131334b36ade56a",
+  "unchanged_R15_source_blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+  "workflow_blob": "6d8d2450ccb347ac4265ff3bc0285e26013131e6"
+}
