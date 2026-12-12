@@ -1,0 +1,307 @@
+{
+  "active_now": false,
+  "attempt": "1",
+  "authority": false,
+  "candidate_reasons": {
+    "site_lru": "TRAINING_CPU_MARGIN_OR_R5_COMPARATOR"
+  },
+  "canonical_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "canonical_scoped_live_reexecution_certified": false,
+  "canonical_scoped_qualification_observed": false,
+  "canonical_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "current_base_matches": true,
+  "current_native_execution_eligibility": "HOLD",
+  "diagnosis": {
+    "mutable_pressures": [
+      [
+        "normal-0",
+        -1.0
+      ],
+      [
+        "normal-1",
+        -0.0
+      ],
+      [
+        "optimized-0",
+        -0.0
+      ],
+      [
+        "optimized-1",
+        -0.0
+      ]
+    ],
+    "observation_digest": "29247a719f5746d47eeac914020970019aca7e3c2d378096aa8daeb933d11170",
+    "pressures": [
+      [
+        "checks_preserved",
+        0.0
+      ],
+      [
+        "cpu_limit",
+        0.0
+      ],
+      [
+        "normal-0",
+        -1.0
+      ],
+      [
+        "normal-1",
+        -0.0
+      ],
+      [
+        "optimized-0",
+        -0.0
+      ],
+      [
+        "optimized-1",
+        -0.0
+      ],
+      [
+        "service_limit",
+        0.0
+      ],
+      [
+        "supervisor_limit",
+        0.0
+      ],
+      [
+        "wall_limit",
+        0.0
+      ]
+    ],
+    "protected_pressure_detected": false
+  },
+  "evaluated": [
+    {
+      "assessment": {
+        "admissible": true,
+        "aggregate_candidate_score": 2.4127866854400715,
+        "aggregate_source_score": 4.0,
+        "candidate_digest": "eb12d198b721765303934aee1ad74ffef020e7b9e61d9c0d440e66cea5be303e",
+        "candidate_state_digest": "90c0ccfcf943c860feb43544cd4cc20e0085f9416acfbaa0ffa647c7f9410c6b",
+        "nonworsening_in_all_contexts": true,
+        "protected_coordinates_preserved": true,
+        "strict_improvement_observed": true,
+        "worst_score_delta": -0.34018757198628713
+      },
+      "candidate": {
+        "candidate_id": "dependency_static",
+        "changes": [
+          [
+            "normal-0",
+            -0.19750808170472944
+          ],
+          [
+            "normal-1",
+            -0.2561951966928795
+          ],
+          [
+            "optimized-0",
+            -0.1877116103170544
+          ],
+          [
+            "optimized-1",
+            -0.25452337858629603
+          ]
+        ],
+        "rationale_digest": "41dfbe1b79689fd11299931f387fab98a6ade37d71003810416808ef587e2beb",
+        "source_state_digest": "88b72ccedb87c91c3c4926505381239001575021c9248badf94e75103b8b49f3"
+      },
+      "state": {
+        "coordinates": [
+          [
+            "checks_preserved",
+            1.0
+          ],
+          [
+            "cpu_limit",
+            1.0
+          ],
+          [
+            "normal-0",
+            0.8024919182952706
+          ],
+          [
+            "normal-1",
+            0.7438048033071205
+          ],
+          [
+            "optimized-0",
+            0.8122883896829456
+          ],
+          [
+            "optimized-1",
+            0.745476621413704
+          ],
+          [
+            "service_limit",
+            1.0
+          ],
+          [
+            "supervisor_limit",
+            1.0
+          ],
+          [
+            "wall_limit",
+            1.0
+          ]
+        ],
+        "lineage": [
+          "88b72ccedb87c91c3c4926505381239001575021c9248badf94e75103b8b49f3"
+        ],
+        "protected_coordinates": [
+          "checks_preserved",
+          "cpu_limit",
+          "service_limit",
+          "supervisor_limit",
+          "wall_limit"
+        ],
+        "revision": 1,
+        "version": "kuuos_self_organizing_improvement_loop_v0_78"
+      }
+    }
+  ],
+  "execution_permission": false,
+  "files": {
+    "r65-formal-candidate-binding.json": "2673b44f40ecd56b64fe5b3685583435d80d67d2e337b730701e5c24e469d57d",
+    "r65-formal-prior-audit.json": "3f7eaae9483cdf1c5cf0d3564b1155af05b6934d9c1d09cb9ad2d05c2a4108ec",
+    "r65-parent-audit.json": "c20cf68d3c4613e4c615016e9d3055ce222820d1595c871ebd1621401098e82b",
+    "r65-r1-failure-audit.json": "7b0b361af5b4e97599844a3a9ba18df58e3c668c17264bbbc65e97870181583c",
+    "r65-r2-failure-audit.json": "c46766a11bfe98092e3053f0b1300bc7fc13764085fe8feede2698df11140956",
+    "r65-r3-runner-observation.json": "303752a1b6557e07db7a2fbc3d3dd06f022aa3bd1689724d13d727e1af6e31c0",
+    "r65-r4-prior-R3-audit.json": "ad6ebde440ea302e7dd2ba551936a55ee05c679e4ab1d33bf3064b186369e0f8",
+    "r65-r5-prior-R4-audit.json": "7cf6e2207559a7065e7232ad569d92caa112f992b232267dba5894930d4ab11b",
+    "r65-r6-prior-R5-audit.json": "9e997a59ef6486f8ad7299e859e5d086706337afb88be0d7a2398baefeada56f",
+    "r66-prior-formal-audit.json": "f9176b9651e009e9aa7330404026a3d12f8e160be6c075254eb7b5d17f707608",
+    "r66-r2-prior-R1-audit.json": "24c6c8a341f1781b67b03432cc2b72483b1a70acf07e4e2236d991e32c975de0",
+    "r66-r3-prior-R2-audit.json": "c97fc864384496251f942a782fa99088786dc529dbe32b1775a062652a18def9",
+    "r66-r4-prior-R3-audit.json": "38b25970398777934ec9391c2735c8731fe27693270aba3bad17d55f23c654ed",
+    "r66-r5-prior-R4-audit.json": "972a3f3a4aa4c6c66d7fbc2b911942eb851e3beb66d8dd0f160a8cd25313a0c9",
+    "r66-r5-profile-rank-audit.json": "5e7e8ac3a4c858529cb1702a157cbc56cfefd30712fed275fbd4c6e6ec2ec4d6",
+    "r66-r6-prior-R5-audit.json": "62ad9e94afb19621cc4e32e3fe2ee9b8cec5fb57527578628b23fc8758dfe703",
+    "r66-r6-shadow-normal.json": "285e202a2832fdf12e90f217cce885aca3033a1a4aec81fb04cd61af1f91e28c",
+    "r66-r6-shadow-optimized.json": "98dd7794f174f7edc8a9a3c345fb804ad651673590e50a3877733ebbe4de32d0",
+    "r66-result.json": "ff28f2188ddc0b5fe37804ce9fc71d3f84e9076005e36e4ed166a68c0f927c42",
+    "reexecution/candidate-binding.json": "b08c7888e41d80fad92d94500821f79ad15b5bdbe0bb3345c855ec4c06c0d1f7",
+    "reexecution/candidate-fixture-inventory.json": "2838497aa5d9868131dbc7bf02c40b3819c49de5b81d5d52432715fa5740f184",
+    "reexecution/r63-main-compatibility.json": "eaaa512ec19f30b426af0fe983e8370a1afde437c2a295471291c38cb14ae353",
+    "reexecution/r63-r2-sandbox-audit.json": "cfb05053c7400a6515c4faf47ce3c75258929a30fb91eb0a24adfa1c9de80958",
+    "reexecution/r64-binding.json": "a7e6fda6eaf877c11e846def197de045dfbe4673fce0b2476c3c3758a61badd7",
+    "reexecution/r64-historical-binding.json": "eb9274cf2f1bd63f1b2f2064e5cb1cf8dc79fdfde1e560c65e63a2525feabdeb",
+    "reexecution/replay/crash/inputs.json": "e4dc94f1732097e6f4e5205a8875b38f0cdfc56a5e662d60e0e070fe234625fc",
+    "reexecution/replay/crash/parent-audit.json": "42da4ff68e276e3dc702720361e3748909e057eb1f780e96320512aae4c461a3",
+    "reexecution/replay/crash/r2-prior-failure-audit.json": "d3c5f8f8d0068a245c7984e03bd868d7a3a4ef487e026b6871a687a1e5c60286",
+    "reexecution/replay/crash/r2-sandbox-audit.json": "69949e57dcf825330d657f4f9968f51e7afeec1a9c8aaeae8cd37565699bf8ab",
+    "reexecution/replay/r63-parent-audit.json": "47f263b53f5ff3ce6a566329c1e2f1bb380366dbd57ccec6de0f53bc62effe36",
+    "reexecution/replay/r63-r1-failure-audit.json": "e1bb21e8b5f28314aa05f021faf67e14fb4b0048e539479ce64b459231534e70"
+  },
+  "full_live_workload_observed": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "initial_structure": {
+    "coordinates": [
+      [
+        "checks_preserved",
+        1.0
+      ],
+      [
+        "cpu_limit",
+        1.0
+      ],
+      [
+        "normal-0",
+        1.0
+      ],
+      [
+        "normal-1",
+        1.0
+      ],
+      [
+        "optimized-0",
+        1.0
+      ],
+      [
+        "optimized-1",
+        1.0
+      ],
+      [
+        "service_limit",
+        1.0
+      ],
+      [
+        "supervisor_limit",
+        1.0
+      ],
+      [
+        "wall_limit",
+        1.0
+      ]
+    ],
+    "lineage": [],
+    "protected_coordinates": [
+      "checks_preserved",
+      "cpu_limit",
+      "service_limit",
+      "supervisor_limit",
+      "wall_limit"
+    ],
+    "revision": 0,
+    "version": "kuuos_self_organizing_improvement_loop_v0_78"
+  },
+  "next_cycle_candidate": null,
+  "next_cycle_plan": null,
+  "observed_main_at_publication": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "optimization_speedup_certified": false,
+  "policy": {
+    "max_candidates": 2,
+    "max_changed_coordinates": 4,
+    "require_reobservation_nonworsening": true,
+    "require_shadow_nonworsening": true,
+    "require_strict_shadow_improvement": true,
+    "step_fractions": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "tolerance": 1e-09
+  },
+  "prior_R5_failure_members": 325,
+  "prior_R5_failure_revalidated": true,
+  "prior_R5_remains_failed": true,
+  "production_activation": false,
+  "provisional_candidate": "dependency_static",
+  "reobservation": {
+    "normal": {
+      "R5_cpu_ns": 17906165,
+      "candidate_cpu_ns": 30943901,
+      "nonworsening_with_margin": false,
+      "original_cpu_ns": 34368703
+    },
+    "optimized": {
+      "R5_cpu_ns": 15953321,
+      "candidate_cpu_ns": 30372872,
+      "nonworsening_with_margin": false,
+      "original_cpu_ns": 34842008
+    }
+  },
+  "resource_contract_changed": false,
+  "rollback_performed": true,
+  "run_id": "48953930217",
+  "runner": "GitHub Actions 1000449167",
+  "shadow_receipts": {
+    "normal": "285e202a2832fdf12e90f217cce885aca3033a1a4aec81fb04cd61af1f91e28c",
+    "optimized": "98dd7794f174f7edc8a9a3c345fb804ad651673590e50a3877733ebbe4de32d0"
+  },
+  "source_pins": {
+    "research/minimal_core/memoryos/adaptive_residency.py": "214e1fafd66d3aa3540badaf22586ccf160810b2",
+    "research/minimal_core/memoryos/dependency_residency.py": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+    "research/minimal_core/memoryos/inputs.py": "aca97f457aeccb2146d19eecbfed83e73f67b1d2",
+    "research/minimal_core/memoryos/lazy_history.py": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+    "runtime/kuuos_gauge_field_self_organization_types_v0_60.py": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+    "runtime/kuuos_minimal_core_reassembly_v9_r21_r20.py": "597e59756b0ce688615f56b1cf7abf10f4e0efce",
+    "runtime/kuuos_self_organization_cycle_v0_78.py": "143209ae860586c251a05681093d23886ae9a005",
+    "runtime/kuuos_self_organization_types_v0_78.py": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678"
+  },
+  "status": "R66_R6_SELF_ORGANIZATION_SHADOW_OBSERVED",
+  "tested_head": "8041b0d1eac14ac2d06c60504e8fbda39caf7734"
+}
