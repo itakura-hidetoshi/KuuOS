@@ -1,0 +1,20 @@
+{
+  "main_sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "base_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "existing_ancestor_trees_recomputed": {
+    "": true,
+    "formal": true,
+    "formal/KUOS": true,
+    "formal/KUOS/Architecture": true
+  },
+  "candidate_path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+  "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "expected_ancestor_trees": {
+    "formal/KUOS/Architecture": "1538f1d8ac378594cfa89829facf67bec70b514c",
+    "formal/KUOS": "560345d8002a0fb6f1a7086bf8d18e6eb5a51f06",
+    "formal": "7ec96d0038919bded842144684d2e2a2fb7457b3",
+    "": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+  },
+  "expected_integration_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "status": "PLANNED_ONLY_PENDING_SANDBOX_INDEPENDENT_AND_GOVERNANCE"
+}

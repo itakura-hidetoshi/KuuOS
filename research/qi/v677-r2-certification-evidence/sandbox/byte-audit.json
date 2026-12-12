@@ -1,0 +1,105 @@
+{
+  "actual_lean_mcp_seconds": 694.3993733969999,
+  "archive_sha256": "fdc943e11d7a840be9580bc054befd37fdc3a8669a4143279ebd0a286e3c67b4",
+  "artifact": 16626871283,
+  "axes_equal_across_mcp_direct_lake": true,
+  "base": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "base_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "bytes": 3189234,
+  "corresponding_binaries_audited": true,
+  "crc_entries": 305,
+  "declarations": 12,
+  "direct_lake_byte_equality_required": false,
+  "direct_olean_sha256": "054a2a9edee59bb096272d6870eb06b8ccb3b297807c713155ff02b1bc14cb98",
+  "direct_seconds": 7.033563021999953,
+  "errors": 0,
+  "exact_axiom_sets": {
+    "selectedV677BifunctorSeparated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677BifunctorWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677ContextSeparated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677LeftWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677PostWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677PreWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677RightWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Transport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677Weight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightId": [
+      "Quot.sound",
+      "propext"
+    ],
+    "selectedV677WeightStep": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "head": "0e0a61293d6a59fcf877730e9901d8fbc0966a34",
+  "import_olean_sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081",
+  "independent_certification": false,
+  "individual_mcp_seconds": 23.060538232,
+  "input_stable": true,
+  "inputs_external": 121,
+  "inputs_local": 1023,
+  "job": 150699925331,
+  "lake_import_seconds": 18.08903765700029,
+  "merge_authority": false,
+  "parent_declarations": 540,
+  "parent_raw_log_count": 14,
+  "patch_replayed": true,
+  "patch_sha256": "596a30aaa620f03f57d85887acf303ebb341f373f3a060d8f2b9339963c5dfc8",
+  "r1_clean_axioms_retained": 6,
+  "r1_direct_failures_repaired": 5,
+  "r1_downstream_failure_repaired": 1,
+  "r1_failure_replayed": true,
+  "r1_statements_retained": 12,
+  "raw_parent_declarations": 540,
+  "root_audit_scope": "downloaded immutable evidence bytes",
+  "root_executed_lean": false,
+  "run": 48995602163,
+  "runner": 1000449239,
+  "sorryAx_declarations": 0,
+  "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+  "source_bytes": 8302,
+  "source_lines": 177,
+  "source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+  "status": "R2_SANDBOX_BYTES_VERIFIED",
+  "theorems": 11,
+  "tree": "780076a59609dac692228ada238407595e15ae0b",
+  "warnings": 0
+}

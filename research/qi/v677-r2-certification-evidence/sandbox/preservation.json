@@ -1,0 +1,15 @@
+{
+  "raw_utf8_bundle_bytes": 4489114,
+  "raw_utf8_bundle_sha256": "ad84b3918c7c9dd8c337e292bffffb792a0e02b5087cbb098313af3d33870200",
+  "compressed_bytes": 220616,
+  "compressed_sha256": "4c3864dd2428ed9bc43426ab864be828cee00a687889050b3de2a19640e30682",
+  "files": 67,
+  "sandbox_run": 48995602163,
+  "independent_run": 48997898075,
+  "independent_status_at_recording": "in_progress",
+  "independent_head": "c059a9faa95149c573ce9528b1639ddbcc9604fe",
+  "formal_pr_submitted": false,
+  "merge_authority": false,
+  "compression": "xz",
+  "file": "raw-proof-evidence.json.xz"
+}
