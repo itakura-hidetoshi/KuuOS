@@ -224,3 +224,4 @@
 - 08.08：[同じ仕事の成立と別の仕事の成立](readings/08-08.md)・[Lean単体検査](verification/08-08-lean-web-01.md)。
 - 08.09：[論難の集約と範囲の被覆](readings/08-09.md)・[Lean単体検査](verification/08-09-lean-web-01.md)。
 - 08.10：[作者側の総括と不可得の射程](readings/08-10.md)・[Lean単体検査](verification/08-10-lean-web-01.md)。
+- 08.11：[無因を避け、作者と業の相依を読む](readings/08-11.md)・[Lean単体検査](verification/08-11-lean-web-01.md)。漢訳第十一偈に対する梵偈は MMK 8.12。
