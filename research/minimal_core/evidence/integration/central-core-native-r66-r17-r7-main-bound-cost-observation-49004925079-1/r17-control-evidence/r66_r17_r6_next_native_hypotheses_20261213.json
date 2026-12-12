@@ -1,0 +1,711 @@
+{
+  "R6_run_context": {
+    "cache_hit_predictions": null,
+    "created_at_UTC": "2026-12-12T17:13:10Z",
+    "current_run_status_reobserved_here": false,
+    "expected_cycle_gain": null,
+    "function_cost_records_consumed_here": 0,
+    "function_costs": null,
+    "run_id": 49002350942,
+    "status_from_saved_publication_receipt": "in_progress",
+    "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49002350942"
+  },
+  "authority": false,
+  "candidate_at_analysis": "4babc2a089628f7d981329090b6ee9c2cadab445",
+  "candidate_certified": false,
+  "candidate_selected_here": false,
+  "candidate_tree_at_analysis": "28e3227256f44f887249d6941167595c13cf33ab",
+  "canonical_main_context": {
+    "current_qualification_inferred": false,
+    "reobserved_here": false,
+    "same_as_fixed_execution_root": false,
+    "sha_from_publication_receipt": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "tree_from_publication_receipt": "d1f9303f564da69af3b3d9681952a47230fe4779"
+  },
+  "central_findings": [
+    "affected is the narrowest directly reusable computation in the observed set, conditional on a complete immutable graph/revocation snapshot and a newly returned mutable set. Gate/current-point checks must still run for each call.",
+    "replay_rows is deterministic on an exact closed input under fixed dependencies, but it combines signature authentication, receipt acceptance checks, transition checks and mutable result construction. It is a cost-observation boundary, not an admitted result-cache boundary.",
+    "Qualified unpack in the actual Cycle path receives lazy_history.Table roots/objects, not a passive JSON object. Reading these tables updates residency, statistics and deep-copy behavior. Whole-unpack reuse would skip these effects and per-restore original object/root integrity checks.",
+    "Existing dependency_residency/lazy_history template selection is the qualified-path reuse substrate: it already reuses decoded templates while the original codec verifies every reached object and root. Its plan is bound into the current CyclePoint; an unannounced local budget change is invalid.",
+    "A large replay_rows aggregate would justify narrower observation of pure serialization/transition work, not an assumption that signatures, parsing or step copying dominate. No function CPU or repeated-input quantity is inferred from static call sites."
+  ],
+  "ci_started_here": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "explicit_non_candidates": [
+    {
+      "boundary": "lifecycle_common.replay_rows whole result",
+      "current_action": "ORIGINAL_EVERY_CALL",
+      "reason": "Contains per-call signed receipt and acceptance authentication, chain/time/expected-tip checks, can consume a live SQLite cursor, and returns mutable state/seen structures. Pure determinism for a frozen closed tuple is not permission to skip these original checks."
+    },
+    {
+      "boundary": "lifecycle_common.step whole mutable result",
+      "current_action": "OBSERVE_ONLY_IF_REPLAY_COST_WARRANTS",
+      "reason": "Although state transition logic is described as pure, step appends or embeds input component/observation/basis objects into returned state for several branches. A generic deep-copy cache can change alias semantics. No immutable-result contract or measured benefit has been established."
+    },
+    {
+      "boundary": "core.authenticate / role tag and acceptance authentication",
+      "current_action": "ORIGINAL_EVERY_CALL",
+      "reason": "Authentication remains executed on each call; immutable raw bytes are not a current authorization or cached role decision."
+    },
+    {
+      "boundary": "qualified codec.unpack / History.restore whole result",
+      "current_action": "ORIGINAL_EVERY_CALL",
+      "reason": "Active lazy Table effects and original every-restore object/root digest requirements remain part of the contract."
+    },
+    {
+      "boundary": "run_common.restore / core.replay_archive / terminal_read.replay_record",
+      "current_action": "ORIGINAL_EVERY_CALL",
+      "reason": "Historical replay includes source-file reads through policy_for for new mode, key checks, exact archive bytes, schema/profile checks, signed replay and terminal-state comparisons. They are not equivalent to the limited R17 Archive.restore immutable-byte memo."
+    },
+    {
+      "boundary": "TerminalReadBoundary.checked, Ledger.tx/view/submit/replay wrappers, ReadKernel._frame",
+      "current_action": "NO_WHOLE_BOUNDARY_REUSE",
+      "reason": "These bind current SQLite contents, locks, current witness/projection/fence/checkpoint scope, transaction ordering and failure precedence."
+    },
+    {
+      "boundary": "Gate.check/revalidate/read; CycleReadKernel.frame/_sync/_Frame._check/read_evidence",
+      "current_action": "NO_AUTHORITY_OR_CHECKPOINT_CACHING",
+      "reason": "Current provider/frame/thread, context, revocation, source/root identity, plan, host/epoch continuity, evidence HMAC and stale-evidence checks remain dynamic. A dependency-closure entry never replaces these."
+    }
+  ],
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "hypotheses": [
+    {
+      "activation_evidence_needed": [
+        "R6 available and unobstructed cost/call prefixes show material affected cost in the relevant bare or qualified namespace",
+        "A subsequent bounded exact-input study establishes graph/revocation repetition, input sizes, snapshot and fresh-result-copy cost; aggregate calls alone do not establish reuse"
+      ],
+      "exact_input_contract": [
+        "Capture exact graph bytes from the authoritative in-memory immutable graph/case-inventory bytes where available, and confirm the actual passed plain graph has that exact decoded typed structure. Do not use graph digest alone.",
+        "Include the complete current revoked set as an immutable sorted tuple of strict strings, actual graph/domain bytes, bare/qualified domain stamp, fixed source/dependency/JSON configuration, PID and thread owner in the key contract.",
+        "Use an exact typed graph snapshot when no original raw graph image exists; preserve type/domain and full bytes, never repr or object id or a hash-only equality check. Include construction and comparison costs in the candidate.",
+        "Recheck actual input stability before insertion; unsupported/mutated inputs and every exception execute the original function and do not create an entry."
+      ],
+      "finite_candidates": "NO_CHANGE and independently eligible bare/qualified closure reuse, then both only if a shared-budget configuration survives heldout and full-cycle tests. Budget entries are frozen only after actual sizes/costs are available; no numeric capacity is selected here.",
+      "id": "H_AFFECTED_EXACT_CLOSURE",
+      "original_work_retained": [
+        "Fresh Gate point_provider and point equality, terminal/source/context/revocation schema, root binding, permission checks and post-read point recheck",
+        "Actual SQLite fetch/lock/projection/witness behavior before the closure call",
+        "Original closure on every miss, first hit and periodic full recomputation; disagreement clears/disables candidate and preserves obstruction"
+      ],
+      "prohibited_expansions": [
+        "No cached Gate.check/revalidate/read outcome, permission bit, active frame, point, evidence ticket or stale revocation result",
+        "No removal of unknown-subject, missing-parent or cycle refusal behavior",
+        "No parent-child or inter-child transfer of cache results"
+      ],
+      "references": [
+        {
+          "function": "affected",
+          "line_end": 90,
+          "line_start": 74,
+          "path": "research/minimal_core/r23/memory_image.py",
+          "source_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        },
+        {
+          "function": "Gate.check",
+          "line_end": 168,
+          "line_start": 155,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "Gate.read",
+          "line_end": 178,
+          "line_start": 173,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "_Frame._check",
+          "line_end": 147,
+          "line_start": 134,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+          "source_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75"
+        }
+      ],
+      "scope_limits": [
+        "Repeated revoke sets must be established from actual input equality; do not infer them from the 99-node graph or source call frequency",
+        "Small graphs may make snapshot/copy/guard work exceed saved closure work; this is an unresolved cost, not a presumed improvement"
+      ],
+      "source_purity": "For strict built-in dict[str,list[str]] and set[str] snapshots the function checks graph membership, missing parents and cycles, computes a finite closure, mutates only local sets/dicts and returns a newly created set. Custom mappings, subclasses, iterators or mutable concurrent inputs are outside this proposed contract.",
+      "status": "CONDITIONAL_FUTURE_CANDIDATE_NOT_IMPLEMENTED_OR_SELECTED",
+      "stored_output": "An internal immutable frozenset/tuple of strict strings; return a fresh set on every cache hit so callers cannot mutate a future result."
+    },
+    {
+      "activation_evidence_needed": [
+        "R6 qualified_unpack is observed and materially costly; UNUSED or NO_DATA does not justify activation",
+        "Actual Cycle archive/inventory bytes are independently obtained and pinned; original R23 test fixtures are not substituted",
+        "A bounded study measures template decoding vs repeated original object/root verification and returns exact original output bytes"
+      ],
+      "budget_obstruction": "Original History accounting counts canonical template payload, not complete Python retained memory or a 512-entry pool. It cannot be equated with the R66 global cache budget without a conservative charge for entries, retained decoded copies, keys, table references and metadata.",
+      "existing_pure_subwork": "lazy_history.History._decode converts a template value under fixed strings/hashes/codec.MARK. Existing History.template and dependency_residency.History.template already supply bounded decoded-template reuse with deep copies.",
+      "finite_candidates": "Existing empty/static/lru and original dependency_residency BUDGETS (0, 2048, 4096, 8192, 16384 payload bytes) are a recalled substrate, not an automatic selection. Joint actual retained-byte/entry accounting and actual CPU evaluation must supplement those original payload-only metrics.",
+      "id": "H_QUALIFIED_TEMPLATE_RESIDENCY",
+      "key_contract": [
+        "Exact compact archive bytes, exact root-inventory bytes, fixed History/codec sources, strings and hashes tables, template kind and key, and original template contents",
+        "PID/thread-owned model, current selected plan, exact configuration and independent result-copy semantics; no shared mutable decoded template escapes"
+      ],
+      "plan_binding": [
+        "CycleReadKernel._sync checks point.plan == h(seal(plan)); current source/epoch/host continuity and monotone revocation checks remain mandatory.",
+        "Use the existing host/self-organization path to form a future plan and a matching future point; do not silently replace a plan, alter current point hashes or call configure with an unbound budget.",
+        "Historical output/root equivalence does not establish permission to change the current bound plan. If the normal plan path cannot express the candidate without violating these conditions, NO_CHANGE is required."
+      ],
+      "preserved_call_boundary": "Keep qualified codec.unpack, History.restore and Table lookup on every restore. Every reached object digest and final root digest remain checked by the original codec; the additional History.restore root pin remains checked.",
+      "references": [
+        {
+          "function": "History._decode",
+          "line_end": 61,
+          "line_start": 52,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.template",
+          "line_end": 78,
+          "line_start": 62,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.restore",
+          "line_end": 84,
+          "line_start": 79,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.retire",
+          "line_end": 87,
+          "line_start": 85,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "plan",
+          "line_end": 77,
+          "line_start": 63,
+          "path": "research/minimal_core/memoryos/dependency_residency.py",
+          "source_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a"
+        },
+        {
+          "function": "History.configure",
+          "line_end": 93,
+          "line_start": 83,
+          "path": "research/minimal_core/memoryos/dependency_residency.py",
+          "source_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a"
+        },
+        {
+          "function": "History.template",
+          "line_end": 100,
+          "line_start": 94,
+          "path": "research/minimal_core/memoryos/dependency_residency.py",
+          "source_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a"
+        },
+        {
+          "function": "evaluate",
+          "line_end": 136,
+          "line_start": 117,
+          "path": "research/minimal_core/memoryos/dependency_residency.py",
+          "source_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a"
+        },
+        {
+          "function": "CycleReadKernel._sync",
+          "line_end": 96,
+          "line_start": 68,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+          "source_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75"
+        }
+      ],
+      "status": "REUSE_EXISTING_SUBSTRATE_ONLY_AFTER_COST_AND_PLAN_BINDING_CHECKS",
+      "why_whole_unpack_is_excluded": [
+        "p is a dict whose roots/objects may be active Table mappings. Key membership and item reads drive History.template, counters, LRU and copies. Cache-hit skipping would alter actual effects.",
+        "Whole result memoization bypasses object-hash checks required on every restore by the existing lazy-history contract. Immutable returned bytes alone do not remove this requirement.",
+        "A cached mutable decoded dictionary could be poisoned by a caller or change alias behavior."
+      ]
+    },
+    {
+      "activation_evidence_needed": [
+        "An unobstructed R6 replay_rows aggregate establishes material cost",
+        "A later nested measurement establishes that typed canonical serialization, rather than authentication, transition logic or other callees, is a material repeated pure cost",
+        "Exact typed-input repetition and snapshot/guard/bytes budget are observed with fresh heldout inputs"
+      ],
+      "conditional_pure_boundary": "typed_handoff_adapter.seal validates exact JSON-supported types and returns immutable UTF-8 bytes using sort_keys=True, separators=(comma,colon), ensure_ascii=False, allow_nan=False. Its bytes, not an authenticated decision or mutable replay state, are a possible future reuse result.",
+      "exact_input_contract": [
+        "Complete lossless strict typed input snapshot with bool/int, int/float, negative zero, Unicode, dictionary/list structure and supported-type distinctions preserved; full immutable snapshot bytes must be compared, not only a hash",
+        "Reject unsupported values, non-finite floats, custom objects, concurrent mutation and changed JSON settings to the original function. Original exceptions are never cached.",
+        "Do not retain or publish private keys, current request contents or mutable input objects in evidence; only bounded scalar aggregate reports and digests for authorized public inputs"
+      ],
+      "existing_self_organization_connection": "Recall existing exact typed serialization/overlap evaluation before adding a child site. Treat each child site as a measured context, include NO_CHANGE, actual key-building/rechecking cost and wrapper-child displacement in the finite joint choice.",
+      "id": "H_REPLAY_SUBORDINATE_IMMUTABLE_SERIALIZATION",
+      "prohibited_shortcut": "Do not turn a replay_rows aggregate into a seal CPU estimate, cache an entire replay result, cache authentication success or move work outside the live cgroup.",
+      "references": [
+        {
+          "function": "_json_type",
+          "line_end": 45,
+          "line_start": 38,
+          "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+          "source_blob": "2bb836f8c4970adc56c27d18b465452046af6093"
+        },
+        {
+          "function": "seal",
+          "line_end": 49,
+          "line_start": 47,
+          "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+          "source_blob": "2bb836f8c4970adc56c27d18b465452046af6093"
+        },
+        {
+          "function": "authenticate",
+          "line_end": 159,
+          "line_start": 153,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "replay_rows",
+          "line_end": 172,
+          "line_start": 164,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "step",
+          "line_end": 100,
+          "line_start": 31,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        }
+      ],
+      "required_identity": "lifecycle_common.seal is a from-import alias of typed_handoff_adapter.seal. Any scoped candidate must bind both actual callable identities/globals, _json_type source, JSON functions/settings and unchanged original dependency context; matching a filename alone is insufficient.",
+      "retained_original_work": [
+        "core.authenticate on every signed row, HMAC tag and compare_digest, executor acceptance authentication",
+        "seq/ref/parent/timestamp/expiry checks and expected_tip comparison",
+        "Original core.step, initial state, fresh result containers and alias behavior until a distinct verified contract permits a narrower change",
+        "All SQLite, current source reads, Gate, provider and effectful logic surrounding replay"
+      ],
+      "status": "NARROWER_MEASUREMENT_REQUIRED_NO_PREDICTIVE_IMPLEMENTATION"
+    }
+  ],
+  "independent_runner_certified": false,
+  "interpretation_limits": [
+    "No R6 CPU record was read for this document; no target is called dominant and no expected speedup or future cache-hit rate is asserted.",
+    "Source call sites and source-validated domain counts are not actual lifetime invocation counts, complete child process cost or causal benefit.",
+    "Native observer thread CPU intervals can nest; self excludes only measured nested boundaries. Archive and Wrapper process CPU intervals are different overlapping scopes and must not simply be summed.",
+    "Canonical main and fixed execution root differ. Compatibility of fixed sources or a later Sandbox success would not alone establish current-main execution qualification.",
+    "This document is a retained source-bound hypothesis map. It does not implement an optimization, select a future plan, alter R6 in flight or override any previous failure."
+  ],
+  "native_executed_here": false,
+  "negative_conditions_for_future_candidate": [
+    "Change one graph parent, add unknown revocation, missing parent, cycle, changed namespace/domain, changed current point or revoked set: original refusal/fresh result must remain.",
+    "Mutate a returned affected set and request again: future result must remain original; foreign PID/thread must execute original without inherited cache.",
+    "Lazy Table subclass/changed template plan/changed raw capsule or inventory/changed codec or JSON setting: original processing or refusal, never a cached result accepted by source hash alone.",
+    "Wrong role signature, acceptance tag, expected tip, altered timestamp/expired receipt, modified current SQLite rows: original verification must still reject.",
+    "Changed source/module/function globals, budget overflow, immutable-key mismatch, periodic full-recompute mismatch: original fallback plus durable obstruction and no adoption."
+  ],
+  "optimization_implemented": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "remote_writes": false,
+  "repository": "itakura-hidetoshi/KuuOS",
+  "schema": "r66-r17-r6-next-native-hypotheses-v1",
+  "selection_and_validation_path": [
+    "First consume real R6 saved prefix records with source/identity/monotone-counter and obstruction checks. Distinguish bound UNUSED=0, missing NO_DATA, complete old component and killed fresh prefix.",
+    "Choose only the observed costly boundary for a bounded actual-input equality/cost study. No measured function cost implies a hit rate; record input sizes and exact repetition separately without logging secrets or inventing fixture bytes.",
+    "Recall original R66 finite contextual/overlap self-organization and the existing dependency-residency candidate machinery. Enumerate a finite joint allocation including NO_CHANGE and preserve prior failures as constraints.",
+    "Freeze the candidate/source/input/context/configuration; evaluate normal and optimized, then disjoint unused keys or contexts plus reversed/interleaved order on the same runner. Retain the original strict >=5% local margins and decline a rollback plan without retry-until-pass.",
+    "Include key construction, fresh mutable output copies, integrity rechecks, mutation guards, cache eviction/displacement, observer costs and imports inside the measured allocation and original Native envelope.",
+    "Run all original Native tests/fault injection and full cycles under unchanged 180 CPU/240 wall. Censored CPU_BUDGET cycles remain failures and are not accepted performance or semantic comparisons.",
+    "Whole-cycle adoption still requires both control and candidate full completion, original semantic/oracle agreement, original comparison margins in both modes and the 135 CPU-second headroom goal. A diagnostic local gain is not adoption.",
+    "Only after Sandbox success and saved evidence exact-byte reconciliation may a separate runner certify. Current-main/same-root applicability and governance remain subsequent distinct obligations."
+  ],
+  "shared_code_modified": false,
+  "shared_resource_contract": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "cpu_limit_usec": 180000000,
+    "current_R6_selected_child_config": "NO_DATA_IN_THIS_ANALYSIS; current-run selector must be read after its recorded finite/heldout decision",
+    "equations": [
+      "Wrapper_restore + reserved_Wrapper_parse + Wrapper_shared + existing_Native_Archive + any_proposed_Native_reuse <= 64 MiB",
+      "The corresponding retained entry reservations sum to <= 512",
+      "Any new child allocation is subtracted from Wrapper_shared or reallocated within a frozen finite joint plan; it is not added beside the existing child cache"
+    ],
+    "exact_accounting_required": [
+      "Retained input bytes, output bytes or immutable closure members, metadata, dictionary/entry overhead and referenced data actually retained solely by a candidate",
+      "No use of template payload-only counters as proof of total accounted bytes",
+      "No sharing or result transfer from parent, previous worker, another process or a foreign thread",
+      "No cumulative capacity per namespace that secretly exceeds the shared allocation"
+    ],
+    "headroom_target_usec": 135000000,
+    "prior_R5_choice_not_reused_automatically": true,
+    "remaining_pool_before_child_allocations": {
+      "bytes": 50331648,
+      "entries": 480
+    },
+    "scope": "Simultaneous Wrapper and child retained candidate caches; original transient computation is still executed and all process CPU/wall cost remains inside the original cgroup. This is not an RSS bound.",
+    "wall_limit_ns": 240000000000,
+    "wrapper_parse_reservation": {
+      "bytes": 8388608,
+      "entries": 16,
+      "retained_even_when_original_parse_choice_is_NO_CHANGE": true
+    },
+    "wrapper_restore_reservation": {
+      "bytes": 8388608,
+      "entries": 16
+    }
+  },
+  "source_call_routes": [
+    {
+      "module": "lifecycle_common",
+      "references": [
+        {
+          "function": "authenticate",
+          "line_end": 159,
+          "line_start": 153,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "replay_rows",
+          "line_end": 172,
+          "line_start": 164,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "replay_archive",
+          "line_end": 188,
+          "line_start": 174,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "Ledger.replay",
+          "line_end": 222,
+          "line_start": 220,
+          "path": "research/minimal_core/r22/lifecycle_common.py",
+          "source_blob": "2724d61bf605936d6fed48715a5c9215791dc265"
+        },
+        {
+          "function": "replay_record",
+          "line_end": 34,
+          "line_start": 27,
+          "path": "research/minimal_core/r34/terminal_read.py",
+          "source_blob": "a98d3a45974c503e73422b000c701b77ae1f207c"
+        },
+        {
+          "function": "TerminalReadBoundary.checked",
+          "line_end": 149,
+          "line_start": 116,
+          "path": "research/minimal_core/r34/terminal_read.py",
+          "source_blob": "a98d3a45974c503e73422b000c701b77ae1f207c"
+        }
+      ],
+      "routes": [
+        "terminal_read.replay_record -> run_common.restore -> imported core.replay_archive -> core.replay_rows (the original replay_archive globals are lifecycle_common)",
+        "TerminalReadBoundary.checked, new-label branch -> actual SQLite BEGIN IMMEDIATE, current meta SELECT and journal fetchall -> core.replay_rows -> durable state/image comparison -> Gate",
+        "Ledger.replay -> SQLite SELECT cursor -> core.replay_rows; the cursor is consumed by the original function and must not be pre-consumed for a speculative key"
+      ],
+      "static_frequency_note": "AuthenticatedArchive loops over seven source-validated record domains and invokes replay_record for each. This is a constructor source structure; full worker counts and cache hits remain unobserved here.",
+      "target": "replay_rows"
+    },
+    {
+      "actual_input_domain_note": {
+        "R21_cycle_archive_sha256": "f9191ac5fb8de233ecc5a3864c562bcb57d4ed89cae44fc61083545570e9c32c",
+        "R21_cycle_inventory_sha256": "8ca8d91ca39778a59697b72660d4ebc344bc094082d7faa354917559f11e5958",
+        "R23_mechanism_selftest_does_not_certify_actual_cycle_input_domain": true,
+        "qualified_runtime_input_bytes_retrieved_or_audited_here": false,
+        "these_are_not_the_R23_original_memory_image_and_inventory": true
+      },
+      "module": "research.minimal_core.r23.memory_image",
+      "references": [
+        {
+          "function": "ScopedArchiveSession.read",
+          "line_end": 59,
+          "line_start": 49,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+          "source_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356"
+        },
+        {
+          "function": "Table.__getitem__",
+          "line_end": 27,
+          "line_start": 25,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.__init__",
+          "line_end": 47,
+          "line_start": 30,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.template",
+          "line_end": 78,
+          "line_start": 62,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "History.restore",
+          "line_end": 84,
+          "line_start": 79,
+          "path": "research/minimal_core/memoryos/lazy_history.py",
+          "source_blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0"
+        },
+        {
+          "function": "unpack",
+          "line_end": 72,
+          "line_start": 52,
+          "path": "research/minimal_core/r23/memory_image.py",
+          "source_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        }
+      ],
+      "routes": [
+        "CycleReadKernel._Frame._restore -> ScopedArchiveSession.read -> dependency_residency.History.restore (inherited from lazy_history.History) -> self.codec.unpack",
+        "lazy_history.History._image roots and objects are Table mappings; Table.__getitem__ -> current History.template -> _decode or cached deep copy",
+        "R20 and lazy_history use the qualified codec module; Archive/terminal_read use the separate bare memory_image module from the same fixed source file"
+      ],
+      "target": "qualified_unpack"
+    },
+    {
+      "module": "memory_image",
+      "references": [
+        {
+          "function": "Archive.__init__",
+          "line_end": 109,
+          "line_start": 52,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "Archive.graph",
+          "line_end": 111,
+          "line_start": 111,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "Gate.check",
+          "line_end": 168,
+          "line_start": 155,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "Gate.revalidate",
+          "line_end": 172,
+          "line_start": 169,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "Gate.read",
+          "line_end": 178,
+          "line_start": 173,
+          "path": "research/minimal_core/r33_r3/bound_archive.py",
+          "source_blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2"
+        },
+        {
+          "function": "affected",
+          "line_end": 90,
+          "line_start": 74,
+          "path": "research/minimal_core/r23/memory_image.py",
+          "source_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        }
+      ],
+      "routes": [
+        "Archive.__init__ -> affected(graph, empty set) validates the fixed 99-node graph",
+        "Gate.check -> fresh point provider, terminal/context/source/revocation/binding checks -> affected(archive.graph(), current point.revoked)"
+      ],
+      "static_frequency_note": "One visible call site in each listed source body is not a runtime call count. Revalidate/read can repeat these bodies; no cache-hit count follows.",
+      "target": "bare_affected"
+    },
+    {
+      "module": "research.minimal_core.r23.memory_image",
+      "references": [
+        {
+          "function": "ScopedArchiveSession.__init__",
+          "line_end": 33,
+          "line_start": 21,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+          "source_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356"
+        },
+        {
+          "function": "ScopedArchiveSession.require_route",
+          "line_end": 48,
+          "line_start": 43,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+          "source_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356"
+        },
+        {
+          "function": "ScopedArchiveSession.read",
+          "line_end": 59,
+          "line_start": 49,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+          "source_blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356"
+        },
+        {
+          "function": "_Frame._check",
+          "line_end": 147,
+          "line_start": 134,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+          "source_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75"
+        },
+        {
+          "function": "CycleReadKernel.frame",
+          "line_end": 112,
+          "line_start": 99,
+          "path": "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+          "source_blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75"
+        },
+        {
+          "function": "affected",
+          "line_end": 90,
+          "line_start": 74,
+          "path": "research/minimal_core/r23/memory_image.py",
+          "source_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        }
+      ],
+      "routes": [
+        "ScopedArchiveSession.__init__ validates its case graph with empty revocations",
+        "ScopedArchiveSession.require_route and read evaluate current revocations",
+        "CycleReadKernel._Frame._check evaluates point.revoked under the live owner-thread frame"
+      ],
+      "static_frequency_note": "Graph domain, active point and revocation tuples differ from the bare archival graph. Equal source or content does not establish equal context.",
+      "target": "qualified_affected"
+    }
+  ],
+  "source_observation": {
+    "level": "verified exact source observation; behavioral purity below is source analysis, not a formal theorem or live performance certificate",
+    "publication_receipt": {
+      "path": "/workspace/scratch/b6bdbf95e8d2/r17_r6_publication_receipt.json",
+      "sha256": "573be0d05230ef6648959d3feae5a2eb50f735d4ed51422e8112787d2fe956c4"
+    },
+    "retrieval_receipt": {
+      "path": "/workspace/scratch/b6bdbf95e8d2/native_integration/r17-r6-next-native-source-retrievals.json",
+      "sha256": "cd7ff548bd019279bc4281c6ba8530ad7a1d9c24d4e13f5958a370ca93a0c861"
+    },
+    "source_manifest": [
+      {
+        "blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+        "bytes": 18016,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r22/lifecycle_common.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/next_cost_sources/research/minimal_core/r22/lifecycle_common.py",
+        "path": "research/minimal_core/r22/lifecycle_common.py",
+        "provenance": "read-only GitHub MCP refetched here and exact text compared",
+        "sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1"
+      },
+      {
+        "blob": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+        "bytes": 20560,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r22/run_common.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/next_cost_sources/research/minimal_core/r22/run_common.py",
+        "path": "research/minimal_core/r22/run_common.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "ee1393383031c538b9e6c84d4e47dc4d769d8d8d846ac05676648ddf7f62da4d"
+      },
+      {
+        "blob": "1b4e315b3525397d425311cdf740a44ba4f5fb75",
+        "bytes": 7929,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/next_cost_sources/runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+        "path": "runtime/kuuos_minimal_core_reassembly_v9_r21.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "10cd1c66332cbaf26ffaabb810f413493a180a6fc898667d974296aa50ff3c1a"
+      },
+      {
+        "blob": "b26175cac21935887e04f1aacb13a91d722fb365",
+        "bytes": 6455,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r41/read_kernel.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/next_cost_sources/research/minimal_core/r41/read_kernel.py",
+        "path": "research/minimal_core/r41/read_kernel.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "525bbaad2f63927c0631e5a3f2986f5ea163dda85123288b24ef50cb538b109b"
+      },
+      {
+        "blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+        "bytes": 4090,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r23/memory_image.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/research/minimal_core/r23/memory_image.py",
+        "path": "research/minimal_core/r23/memory_image.py",
+        "provenance": "read-only GitHub MCP refetched here and exact text compared",
+        "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+      },
+      {
+        "blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+        "bytes": 7975,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r34/terminal_read.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/research/minimal_core/r34/terminal_read.py",
+        "path": "research/minimal_core/r34/terminal_read.py",
+        "provenance": "read-only GitHub MCP refetched here and exact text compared",
+        "sha256": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25"
+      },
+      {
+        "blob": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+        "bytes": 10072,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r33_r3/bound_archive.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/research/minimal_core/r33_r3/bound_archive.py",
+        "path": "research/minimal_core/r33_r3/bound_archive.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "a5100042f8275118a2a11c39a0d0174d239e0c142806e91633238f6d7786c06d"
+      },
+      {
+        "blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+        "bytes": 22386,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+        "path": "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "bc64e13bfc52f59d82b1937ffd5bad5da0ceb49c5ce8492db53eb10bec97cfe4"
+      },
+      {
+        "blob": "392206ff8913e4c0e98ab80d0e16b4bd101ce356",
+        "bytes": 3712,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/selforg_review/runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+        "path": "runtime/kuuos_minimal_core_reassembly_v9_r20.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "dad37482c57fdfe58e87dacdcd871aa5112e04f6984fd074cc1ed25cc0ea09f6"
+      },
+      {
+        "blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+        "bytes": 7332,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/memoryos/dependency_residency.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/selforg_review/research/minimal_core/memoryos/dependency_residency.py",
+        "path": "research/minimal_core/memoryos/dependency_residency.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "96025dacf7340defa77433554a88c956ab064fb7f55e6bc088b2487572932607"
+      },
+      {
+        "blob": "214e1fafd66d3aa3540badaf22586ccf160810b2",
+        "bytes": 2621,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/memoryos/adaptive_residency.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/selforg_review/research/minimal_core/memoryos/adaptive_residency.py",
+        "path": "research/minimal_core/memoryos/adaptive_residency.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "1e754ba63ea057a20155bdb9022856210f5a123fddcb1b64dc155918c74c8159"
+      },
+      {
+        "blob": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+        "bytes": 6200,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/memoryos/lazy_history.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/selforg_review/research/minimal_core/memoryos/lazy_history.py",
+        "path": "research/minimal_core/memoryos/lazy_history.py",
+        "provenance": "read-only GitHub MCP refetched here and exact text compared",
+        "sha256": "5c3da4492c5bef09a4087de3841cdc6577ffbef614c1158dec6dc17d0bbf9912"
+      },
+      {
+        "blob": "2bb836f8c4970adc56c27d18b465452046af6093",
+        "bytes": 10350,
+        "fixed_source_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/78697db8eae1471c7291e5d3c8d204175c529a73/research/minimal_core/r3/typed_handoff_adapter.py",
+        "local": "/workspace/scratch/b6bdbf95e8d2/native_integration/r6-observer-source-root/research/minimal_core/r3/typed_handoff_adapter.py",
+        "path": "research/minimal_core/r3/typed_handoff_adapter.py",
+        "provenance": "earlier fixed-root GitHub MCP source; exact local bytes rechecked here",
+        "sha256": "24ac64660173a7e532130ed1dc94892964e16227d297be1d808f1fb74142f331"
+      }
+    ]
+  },
+  "status": "SOURCE_BOUND_HYPOTHESES_ONLY_WAITING_FOR_R6_ACTUAL_COST_EVIDENCE"
+}
