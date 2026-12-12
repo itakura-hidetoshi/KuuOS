@@ -1,0 +1,278 @@
+name: Central Core Native R66 R12 native cost observation Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r12-native-cost-observation.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r12-native-cost-observation
+  cancel-in-progress: false
+jobs:
+  candidate-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact merged canonical source and historical verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '7b4b3ee8a18c32b52a94c162af4d08ada116d18b'
+          test "$(git rev-parse HEAD^^{tree})" = '9f2268d8b21a75b59ecc07ac4a2aa23ee98a1d3b'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r66_r12_native_cost_observation.py' '.github/workflows/central-core-native-r66-r12-native-cost-observation.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '78697db8eae1471c7291e5d3c8d204175c529a73'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '546d6cc832838db839c3ef01889830eed5ae16c3'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '071957504b510c9e92544f9b7f08d1f2c5f2b318'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git worktree add --detach "$RUNNER_TEMP/r64-formal" '0f914aa760d57a98f42b0aaa0788d4da939f6ba2'
+          git worktree add --detach "$RUNNER_TEMP/r64-old-main" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r64-history" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r64-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63-fixed" '3f9b5f656eb838cc17f09e5a498a2c393de010d3'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63i-fixed" '8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea'
+          git worktree add --detach "$RUNNER_TEMP/r64-fixed" 'b0853bd367fc6470fc3efcd86a62c12a23473302'
+          git worktree add --detach "$RUNNER_TEMP/r65-r2-fixed" 'c3b62c8234866c3c432b006294d568510e51b0a6'
+          git worktree add --detach "$RUNNER_TEMP/r65-r3-fixed" '72510e08f936b67c8c8a66571576b1913bc17223'
+          git worktree add --detach "$RUNNER_TEMP/r65-r4-fixed" '01e14f85fdc5338a898bd59dab5029a30454dab1'
+          git worktree add --detach "$RUNNER_TEMP/r65-r5-fixed" '07024ea410303a8a959da3eb54755350cf51afad'
+          git worktree add --detach "$RUNNER_TEMP/r65-r6-fixed" '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          git worktree add --detach "$RUNNER_TEMP/r66-r5-fixed" '3d86e63019c0fde9f5b4db87c49fb08941f367f8'
+          git worktree add --detach "$RUNNER_TEMP/r66-r6-fixed" '8041b0d1eac14ac2d06c60504e8fbda39caf7734'
+          git worktree add --detach "$RUNNER_TEMP/r66-r7-fixed" 'e1571064397e9a0fac3d1528e256180f70dbdd9c'
+          git worktree add --detach "$RUNNER_TEMP/r66-r8-fixed" '834e60c57df80e6502c6d6e67feda52e5826ba37'
+          git worktree add --detach "$RUNNER_TEMP/r66-r9-fixed" '34f32b1f1e52aa69d4074e0538e9c7732be0a277'
+          git worktree add --detach "$RUNNER_TEMP/r66-r10-fixed" '904b4664b4705f4e0337ab2a0ad7c3058ea20446'
+          git worktree add --detach "$RUNNER_TEMP/r66-r10i-fixed" '3a5f4bcaa62737ac9c9fe9f7c21b7c6bc9336b6f'
+          git worktree add --detach "$RUNNER_TEMP/r66-r11-fixed" '7ed344617e80a77b17c72fcaf6bdeee01a4b1208'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py')" = '8817bcef0e29eaa54227319ee943b61d009f30d9'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r10-fixed/research/minimal_core/integration/r66_r10_exact_memory_restoration.py")" = '70f8937d069d157c716ca61b987e2ba46099f273'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py')" = '70f8937d069d157c716ca61b987e2ba46099f273'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r9-fixed/research/minimal_core/integration/r66_r9_selected_overlap_native.py")" = '4fdd3f143792d888e8890eb8bfdddd77e3a97079'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r8-fixed/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py")" = '569462266c2f0b9c665366a324bb8e5bc404bdcf'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r7-fixed/research/minimal_core/integration/r66_r7_contextual_self_organization.py")" = 'a170328516b0bc3be8376716bc1a69ed1a45bc93'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r6-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r6_self_organization.py")" = 'ad0fc9d32d2d33d36cc8cffec482e832e78e70a0'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r5-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r5.py")" = '4fe6bbd50bdf36361ac907532bfd63af9981b8a2'
+          test "$(git hash-object "$RUNNER_TEMP/r65-r6-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py")" = 'bb303d47f3c80d37e4bef189d1d7df483e088b41'
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D/reexecution/replay/crash" "$D/reexecution/replay/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          for n in ('research/minimal_core/integration/r66_r10_exact_memory_restoration.py','research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py','research/minimal_core/integration/r66_r12_native_cost_observation.py'):
+              p=Path(n)
+              for o in (0,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          PY
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r61.zip
+          download 16568392191 r60r6.zip
+          download 16574097618 r62r1.zip
+          download 16575116970 r62r2.zip
+          download 16574134762 r62i.zip
+          download 16575659997 r63r1.zip
+          download 16578037870 r63r2.zip
+          download 16582106580 r63i.zip
+          download 16582930714 formalr1.zip
+          download 16584062674 formalr2.zip
+          download 16588835208 r64-independent.zip
+          download 16589066167 r65-r1-failure.zip
+          download 16590565811 r65-r2-failure.zip
+          download 16590263679 r65-r3-failure.zip
+          download 16596267595 r65-r4-failure.zip
+          download 16596553774 r65-r5-failure.zip
+          download 16598840860 r65-r6-sandbox.zip
+          download 16598569445 r65-r6-independent.zip
+          download 16599053046 r65-formal-r1.zip
+          download 16601106858 r65-formal-r2.zip
+          download 16603858913 r66-r1-failure.zip
+          download 16605096383 r66-r2-failure.zip
+          download 16605524236 r66-r3-failure.zip
+          download 16606479069 r66-r4-failure.zip
+          download 16606694127 r66-r5-failure.zip
+          download 16608830652 r66-r6-shadow.zip
+          download 16609577407 r66-r7-shadow.zip
+          download 16609453320 r66-r8-shadow.zip
+          download 16610846639 r66-r9-failure.zip
+          download 16611946239 r66-r10-sandbox.zip
+          download 16611059846 r66-r10-independent-failure.zip
+          download 16612774040 r66-r11-failure.zip
+      - name: Revalidate formal execution archive and restore canonical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-history" "$D/reexecution/replay/crash"
+          python3 -I -B "$RUNNER_TEMP/r65-r6-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py" stage "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r65-r5-fixed" "$RUNNER_TEMP/r65-r4-fixed" "$RUNNER_TEMP/r65-r3-fixed" "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r65-r2-failure.zip" "$RUNNER_TEMP/r65-r3-failure.zip" "$RUNNER_TEMP/r65-r4-failure.zip" "$RUNNER_TEMP/r65-r5-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r65-r2-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" stage "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r64-independent.zip" "$RUNNER_TEMP/r65-r1-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py" stage "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-formal" "$RUNNER_TEMP/r64-r63i-fixed" "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-r62-fixed" "$RUNNER_TEMP/r64-old-main" "$RUNNER_TEMP/r64-history" "$RUNNER_TEMP/r64-review" "$RUNNER_TEMP/r64-canonical" "$D/reexecution" "$RUNNER_TEMP/r61.zip" "$RUNNER_TEMP/r60r6.zip" "$RUNNER_TEMP/r62r1.zip" "$RUNNER_TEMP/r62r2.zip" "$RUNNER_TEMP/r62i.zip" "$RUNNER_TEMP/r63r1.zip" "$RUNNER_TEMP/r63r2.zip" "$RUNNER_TEMP/r63i.zip" "$RUNNER_TEMP/formalr1.zip" "$RUNNER_TEMP/formalr2.zip"
+      - name: Revalidate R1-R4 obstructions and deterministic full CPU counts; checkout exact canonical root
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r5-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r5.py" stage "$RUNNER_TEMP/r66-r5-fixed" "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r64-canonical" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r65-formal-r1.zip" "$RUNNER_TEMP/r65-r6-sandbox.zip" "$RUNNER_TEMP/r65-r6-independent.zip" "$RUNNER_TEMP/r65-formal-r2.zip" "$RUNNER_TEMP/r66-r1-failure.zip" "$RUNNER_TEMP/r66-r2-failure.zip" "$RUNNER_TEMP/r66-r3-failure.zip" "$RUNNER_TEMP/r66-r4-failure.zip"
+      - name: Revalidate R5 obstruction and exact R6 rollback evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r7-fixed/research/minimal_core/integration/r66_r7_contextual_self_organization.py" parent "$RUNNER_TEMP/r66-r7-fixed" "$RUNNER_TEMP/r66-r6-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r5-failure.zip" "$RUNNER_TEMP/r66-r6-shadow.zip"
+      - name: Revalidate exact R7 local-versus-global rollback evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r8-fixed/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py" parent "$RUNNER_TEMP/r66-r8-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r7-shadow.zip"
+      - name: Revalidate exact R8 evidence and rederive future-only selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r9-fixed/research/minimal_core/integration/r66_r9_selected_overlap_native.py" parent "$RUNNER_TEMP/r66-r9-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r8-shadow.zip"
+      - name: Revalidate R9 exact failure and actual shared-cache measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r10-fixed/research/minimal_core/integration/r66_r10_exact_memory_restoration.py" parent "$RUNNER_TEMP/r66-r10-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r9-failure.zip"
+      - name: Independently verify all fixed R10 Sandbox bytes and rederive raw evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py' stage "$RUNNER_TEMP/r66-r10i-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r10-sandbox.zip"
+      - name: Revalidate R10 failure and R11 non-adoption without rewriting either record
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r11-fixed/research/minimal_core/integration/r66_r11_dependency_residency.py" parent "$RUNNER_TEMP/r66-r11-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r10-independent-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r12_native_cost_observation.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r11-failure.zip"
+      - name: Exact historical constructor read-through preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py" archive-preflight "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence"
+      - name: Exact serialization reuse preflight on real historical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r9_selected_overlap_native.py' seal-preflight "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r9_selected_overlap_native.py' seal-preflight "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" optimized
+      - name: Train pure restoration on fixed historical products and freeze self-organization selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' train "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' train "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' freeze "$GITHUB_WORKSPACE" "$T" "$D"
+      - name: Reobserve on unused products and preserve combined cache budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' qualify "$D"
+      - name: Real nested fault tests before live cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in cpu wall nonzero; do
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$T/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" outer "$T" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "78697db8eae1471c7291e5d3c8d204175c529a73" 2>&1 | tee "$D/r65-fault-$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          done
+          "$PY" -I -B "$T/research/minimal_core/integration/r65_bounded_whole_cycle_native_r3.py" fault-preflight "$R" "$D"
+      - name: Observe actual R10 Native workload within unchanged CPU and wall limits
+        id: probe
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; PY="$(command -v python3)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          observe() {
+            test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '78697db8eae1471c7291e5d3c8d204175c529a73'
+          }
+          for mode in normal; do
+            observe
+            "$PY" -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' boundary "$T" "$D" "$mode-before"
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r12_native_cost_observation.py" outer "$T" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" '78697db8eae1471c7291e5d3c8d204175c529a73' 2>&1 | tee "$D/reexecution/replay/$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+            "$PY" -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' boundary "$T" "$D" "$mode-after"
+            observe
+          done
+          observe
+      - name: Summarize exact serialization reuse reports, including partial runs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          mkdir -p "$D"
+          sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' seal-summary "$D"
+      - name: Reconstruct bounded CPU and cache-pressure observations without qualification promotion
+        id: diagnose
+        if: always() && (steps.probe.outcome == 'success' || steps.probe.outcome == 'failure')
+        shell: bash
+        env:
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' boundary "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$D" normal-diagnostic-after
+          python3 -I -B 'research/minimal_core/integration/r66_r12_native_cost_observation.py' analyze "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$D"
+      - name: Persist R66 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.diagnose.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r12-native-cost-observation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r64-evidence" ]; then sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r64-evidence"; cp -r "$RUNNER_TEMP/r64-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r66-r12-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() and os.environ['VERIFY_OUTCOME']=='success' else dict(status='R66_R12_DIAGNOSTIC_HOLD',authority=False,execution_permission=False,production_activation=False,canonical_scoped_live_reexecution_certified=False,current_native_execution_eligibility='HOLD')
+          r.update(observed_main_at_publication=os.environ['OBSERVED'],current_base_matches=os.environ['OBSERVED']=='78697db8eae1471c7291e5d3c8d204175c529a73',tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          r['canonical_scoped_qualification_observed']=False
+          r['canonical_scoped_live_reexecution_certified']=False
+          r['independent_runner_certified']=False
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R12 bounded Native cost observation and prior non-adoption'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED" = '78697db8eae1471c7291e5d3c8d204175c529a73'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r12-native-cost-observation
+          path: ${{ runner.temp }}/r64-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
