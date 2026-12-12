@@ -1,0 +1,282 @@
+{
+  "schema": "qi_v676_r6_canonical_publication_observation_v1",
+  "status": "MERGED_PUBLISHED_CODEAI_INDEX_UPDATED",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "source_head": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "source_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "source_blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+  "source_sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d",
+  "formal_pr": 3760,
+  "merged_at": "2026-12-12T11:48:46Z",
+  "canonical_cache": {
+    "run": 48970616996,
+    "job": 150620340300,
+    "attempt": 1,
+    "head": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+    "status": "success",
+    "scope_digest": "97fdd7a99c9b00803888ad687647baeb9705594f7f2a00e9483a786b1dbf8c2b",
+    "artifact": {
+      "id": 16615516044,
+      "name": "kuuos-verified-lean-project-v1-97fdd7a99c9b00803888ad687647baeb9705594f7f2a00e9483a786b1dbf8c2b",
+      "size_in_bytes": 940783280,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16615516044",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16615516044/zip",
+      "expired": false,
+      "created_at": "2026-12-12T11:52:19Z",
+      "expires_at": "2027-01-11T11:52:14Z",
+      "updated_at": "2026-12-12T11:52:19Z",
+      "digest": "sha256:aa3d46af31cc30f8fb9efa5ceb49b5f5b35c735936410decf703e96959410c00",
+      "workflow_run": {
+        "id": 48970616996,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9"
+      }
+    },
+    "published_at": "2026-12-12T11:52:19Z",
+    "producer_upload_log_matches_artifact_metadata": true,
+    "archive_bytes_reaudited_in_this_session": false,
+    "compiled_target": "KuuOSFormal",
+    "mandatory_steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v6",
+        "conclusion": "success"
+      },
+      {
+        "name": "Observe exact canonical scope and existing artifact",
+        "conclusion": "success"
+      },
+      {
+        "name": "Restore trusted main dependency workspace",
+        "conclusion": "success"
+      },
+      {
+        "name": "Restore prior certified overlay for renewal",
+        "conclusion": "success"
+      },
+      {
+        "name": "Restore main-only unfinished project checkpoint",
+        "conclusion": "success"
+      },
+      {
+        "name": "Restore verified additive canonical parent overlay",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install exact pinned Lean",
+        "conclusion": "success"
+      },
+      {
+        "name": "Resolve exact pinned dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Compile full strict Lean project",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify exact source and pack certified overlay",
+        "conclusion": "success"
+      },
+      {
+        "name": "Publish canonical project artifact",
+        "conclusion": "success"
+      },
+      {
+        "name": "Preserve strict build diagnostics",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v6",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "diagnostics_byte_audit": {
+      "status": "PASS",
+      "artifact": 16615380748,
+      "sha256": "24d798814fab666de48b1932e2c7ee0fde64a2d62639a80f91a00af460cc70be",
+      "bytes": 237522,
+      "crc_entries": 1,
+      "log_sha256": "6b0186d2bd56a45a3f9c4855956eae5a22379c617d5f60de68e161ad449f31a6",
+      "build_jobs": 10433,
+      "build_completed": true,
+      "errors": 0,
+      "warnings": 0,
+      "sorryAx": 0,
+      "v676_leaf_occurs_in_build_log": false,
+      "archive_scope": "canonical KuuOSFormal project build; separate from leaf independent certification"
+    },
+    "scope_boundary": "The canonical KuuOSFormal project cache was published. Presence of the v6.76 leaf olean in that cache is not asserted; leaf certification is independently bound to the retained Sandbox/independent/Governance evidence."
+  },
+  "codeai_index": {
+    "artifact": {
+      "id": 16614889137,
+      "name": "prior-proof-library-v03-0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "size_in_bytes": 5087499,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16614889137",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16614889137/zip",
+      "expired": false,
+      "created_at": "2026-12-12T11:49:10Z",
+      "expires_at": "2027-01-11T11:49:09Z",
+      "updated_at": "2026-12-12T11:49:10Z",
+      "digest": "sha256:fed44c843eb891864d2d0bd5380775ecee81bf4682dbb09674561242e25873ee",
+      "workflow_run": {
+        "id": 48970617004,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9"
+      }
+    },
+    "audit": {
+      "artifact": 16614889137,
+      "bytes": 5087499,
+      "catalog_digest": "ccf771dbb1d186ac9a6092583acf3c89db3bfafa25711f588516b7842906da30",
+      "job": 150620339980,
+      "lean_source_files": 2893,
+      "mcp_metadata_sha256": "ae7cad6bc4e2cf689638e262891a7d06ac3a09d5d026565917957bc1e8bd1f17",
+      "mcp_source_binding_sha256": "0fe2e8eb15ce266eaae5a769ed0cd09414b96853dde122ddf4174ef74771533f",
+      "member_sha256": {
+        "c60-gauge.json": "924bc4deb716d6afb45c04bd533fac5d5f49ec2100ef75e272fb95bed78a29bc",
+        "catalog.json.gz": "4cd622e4d6cfa8aff5cd5c0b3efa74685db8946a879231b97021f6fca02e4dba",
+        "higher-cell.json": "ee8824e2887ca6d64a2a64e1545dfe90879a03fc64c14e81bd5a8fa86de3d049",
+        "living-engi.json": "cbd44a3fb7ed1b8bb9a3869916759efe361225dab4794d81498b9670dd5d12c7",
+        "observation.json": "3b1dd72ae7bef7b6c0b4b29b980b3671b6ace0c84e054ae271ef59023a0d982c",
+        "summary.json": "3429ebf69845392da56d63ddac1252e796d1377531b2024fd0c1a7bf493fe541"
+      },
+      "named_declaration_previews": 35228,
+      "novelty_certified": false,
+      "observed_at_utc": "2026-12-12T11:52:03.532498+00:00",
+      "parse_gaps": 0,
+      "proof_authority": false,
+      "regression_receipts": {
+        "c60-gauge.json": {
+          "limit": 500,
+          "omitted_hits": 0,
+          "proof_authority": false,
+          "status": "REVIEW_REQUIRED",
+          "total_hits": 7
+        },
+        "higher-cell.json": {
+          "limit": 500,
+          "omitted_hits": 0,
+          "proof_authority": false,
+          "status": "REVIEW_REQUIRED",
+          "total_hits": 27
+        },
+        "living-engi.json": {
+          "limit": 500,
+          "omitted_hits": 0,
+          "proof_authority": false,
+          "status": "REVIEW_REQUIRED",
+          "total_hits": 26
+        }
+      },
+      "run": 48970617004,
+      "scope": "post-merge source-bound lexical catalog; not proof certification",
+      "script_sha256": "68cce502ef3537989ab5b954b3733be93fe7677258432b68dd2af9101010756b",
+      "source_head": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "source_scope": "canonical_main",
+      "source_subtrees": {
+        "formal": "54937218d320a50deeef9f7cb231300d4af07f9b",
+        "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+      },
+      "source_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+      "status": "PASS",
+      "uncompressed_catalog_bytes": 27282552,
+      "uncompressed_catalog_sha256": "5efe1a02c236910b8fe567ccc56054890045f25736214bce2f1eeab83db0c4a4",
+      "v676_declarations": 21,
+      "v676_names": [
+        "selectedV676Induction",
+        "selectedV676SquareGenerator",
+        "selectedV676Square",
+        "selectedV676Bifunctor",
+        "selectedV676BifunctorStep",
+        "selectedV676Interchange",
+        "selectedV676Weight",
+        "selectedV676WeightPref",
+        "selectedV676RawWeight",
+        "selectedV676RawWeightArrow",
+        "selectedV676RawInvariant",
+        "selectedV676PreInvariant",
+        "selectedV676PostInvariant",
+        "selectedV676LeftInvariant",
+        "selectedV676RightInvariant",
+        "selectedV676WeightRespects",
+        "selectedV676Observer",
+        "selectedV676ObserverStep",
+        "selectedV676WeightSound",
+        "selectedV676RetainsLoop",
+        "selectedV676InterchangeStillDistinct"
+      ],
+      "v676_signature_previews_recomputed": 21,
+      "v676_source_blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "v676_source_path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "v676_theorems": 16,
+      "zip_crc_entries": 6,
+      "zip_sha256": "fed44c843eb891864d2d0bd5380775ecee81bf4682dbb09674561242e25873ee"
+    },
+    "root_reverified_zip_catalog_digest_source_inventory": true
+  },
+  "other_automatic_push_runs_as_observed": [
+    {
+      "id": 48970617028,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48970617004,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48970617077,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48970616996,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48970617020,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "remaining_observation": {
+    "run": 48970617028,
+    "name": "KuuOS Lean Formal Validation",
+    "status": "in_progress",
+    "step": "Compile pinned Lean 4 target without rewriting dependencies",
+    "scope": "Separate automatic post-merge workflow; do not claim it completed."
+  },
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4"
+  },
+  "previous_evidence_commit": "c5fddaa794442508718138adbbc4bf82f324c673",
+  "evidence_boundaries": [
+    "Fresh GitHub MCP metadata and publisher logs support the publication observation.",
+    "Independent source proof evidence is separate from lexical search indexing and dependency transport.",
+    "Original Actions artifact retention is unchanged; this commit preserves the reported observations.",
+    "No v6.77 mathematical candidate has been generated in this integration turn."
+  ]
+}
