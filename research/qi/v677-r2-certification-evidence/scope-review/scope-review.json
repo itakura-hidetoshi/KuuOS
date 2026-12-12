@@ -1,0 +1,348 @@
+{
+  "schema": "qi_v677_r2_retrospective_exact_source_scope_review_v1",
+  "status": "EXISTING_STATEMENT_REPAIR_AND_NECESSARY_TYPED_BRIDGE_REVIEW_ONLY",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "source_head": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "source_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "review_observed_at_utc": "2026-12-12T16:12:09Z",
+  "timing": "Performed after R1 candidate generation/failure and after R2 Sandbox 48995602163 was started. It is not a pre-generation admission receipt.",
+  "novelty_certified": false,
+  "proof_authority": false,
+  "merge_authority": false,
+  "candidate": {
+    "r1_head": "e74f28407ccc29e15291129056918694af1bf17e",
+    "r1_sha256": "2c66b7704b58e62aa0fbd71f56ca62117fa28e8d32f1eb585ee3e71c2b5d4ab7",
+    "r2_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+    "r2_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+    "declaration_count": 12,
+    "theorem_count": 11,
+    "all_statement_headers_unchanged": true
+  },
+  "catalog": {
+    "artifact_id": 16614889137,
+    "zip_sha256": "fed44c843eb891864d2d0bd5380775ecee81bf4682dbb09674561242e25873ee",
+    "crc_entries": 6,
+    "catalog_digest": "ccf771dbb1d186ac9a6092583acf3c89db3bfafa25711f588516b7842906da30",
+    "source_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+    "source_subtrees": {
+      "formal": "54937218d320a50deeef9f7cb231300d4af07f9b",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "files": 2893,
+    "declaration_previews": 35228,
+    "reported_parse_gaps": 0,
+    "semantic_search_complete": false
+  },
+  "subject_search": {
+    "mode": "All 2893 catalog files scanned by concept groups; no path-family exclusion. Literal substring AND-of-OR groups on path/signature previews; not the repository research-gate runtime.",
+    "query_counts": {
+      "observer_weight_quotient": 165,
+      "contextual_separation": 1187,
+      "product_composition": 465
+    },
+    "unique_hit_count": 1749,
+    "family_counts_overlap": {
+      "KUOS/Architecture": 715,
+      "Kuu/F112": 395,
+      "GK5_path": 706
+    },
+    "full_hits_file": "lexical-hits.json.gz",
+    "full_hits_uncompressed_sha256": "0702c9a9c19ea761aae1227775d459dacf93c4295e4b0a2e73967f351926860b",
+    "reviewed_actual_source_files": 11,
+    "reviewed_declarations": 62,
+    "unreviewed_hits": 1709,
+    "unreviewed_status": "HOLD_NO_DATA_FOR_NOVELTY_OR_GLOBAL_EQUIVALENCE",
+    "unreviewed_file": "unreviewed-lexical-hits.json.gz"
+  },
+  "comparison": [
+    {
+      "declaration": "selectedV677Weight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV676Observer"
+      ],
+      "scope": "Unwrap the already descended SingleObj (Multiplicative Nat) opposite-valued map into Nat on arbitrary quotient arrows; no new relation or observer kernel."
+    },
+    {
+      "declaration": "selectedV677WeightId",
+      "classification": "REUSE_EXISTING",
+      "uses": [
+        "selectedV676Observer",
+        "Functor.map_id"
+      ],
+      "scope": "Existing functor identity law transported through the Nat wrapper."
+    },
+    {
+      "declaration": "selectedV677WeightComp",
+      "classification": "REUSE_EXISTING",
+      "uses": [
+        "selectedV676Observer",
+        "Functor.map_comp"
+      ],
+      "scope": "Existing functor composition law transported through the Nat wrapper."
+    },
+    {
+      "declaration": "selectedV677WeightStep",
+      "classification": "REUSE_EXISTING",
+      "uses": [
+        "selectedV676ObserverStep"
+      ],
+      "scope": "Existing generator computation transported through the Nat wrapper."
+    },
+    {
+      "declaration": "selectedV677Transport",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV676Induction"
+      ],
+      "scope": "Specialize the existing quotient-arrow induction principle to preservation of this observer. Generator compatibility is an explicit hypothesis."
+    },
+    {
+      "declaration": "selectedV677PreWeight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV675PreStep",
+        "selectedV676PreInvariant",
+        "selectedV676Induction"
+      ],
+      "scope": "Lift the established raw pre-context invariant to all morphisms of the existing quotient functor."
+    },
+    {
+      "declaration": "selectedV677PostWeight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV675PostStep",
+        "selectedV676PostInvariant",
+        "selectedV676Induction"
+      ],
+      "scope": "Lift the established raw post-context invariant to all morphisms of the existing quotient functor."
+    },
+    {
+      "declaration": "selectedV677LeftWeight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV675LeftStep",
+        "selectedV676LeftInvariant",
+        "selectedV676Induction"
+      ],
+      "scope": "Lift established left-context raw weight invariance using the existing quotient-arrow induction."
+    },
+    {
+      "declaration": "selectedV677RightWeight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV675RightStep",
+        "selectedV676RightInvariant",
+        "selectedV676Induction"
+      ],
+      "scope": "Lift established right-context raw weight invariance using the existing quotient-arrow induction."
+    },
+    {
+      "declaration": "selectedV677BifunctorWeight",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV676Bifunctor",
+        "selectedV677WeightComp",
+        "selectedV677LeftWeight",
+        "selectedV677RightWeight"
+      ],
+      "scope": "Additivity for the already existing bifunctor map; does not construct another bifunctor or add interchange equations."
+    },
+    {
+      "declaration": "selectedV677ContextSeparated",
+      "classification": "REUSE_EXISTING",
+      "uses": [
+        "congrArg",
+        "Eq.trans"
+      ],
+      "scope": "Elementary equality transport under an explicitly weight-preserving functor and an explicit unequal-weight hypothesis. Does not claim general faithfulness."
+    },
+    {
+      "declaration": "selectedV677BifunctorSeparated",
+      "classification": "NECESSARY_TYPED_BRIDGE",
+      "uses": [
+        "selectedV677BifunctorWeight",
+        "congrArg"
+      ],
+      "scope": "Specialization of observational separation to unequal sums of the existing weights; equal sums give no equality or inequality conclusion."
+    }
+  ],
+  "prior_scope_distinctions": [
+    "v6.74 counts non-sequential constructors as atoms in its earlier quotient. v6.76 separately proves compatibility of its additive vcomp/pre/post weight with the larger v6.75 context-closed relation. These weight functions and quotient spaces are not identified.",
+    "Kuu.Presentation already gives observer existence/uniqueness only under Respects. No observer equality is used to enlarge declared replacement.",
+    "FiniteStrictKuu already proves holonomy descent under explicit weight compatibility, with a group-valued receiver and declared inverse relations. v6.77 uses the different existing NativeV621/v6.75 relation and Nat monoid observer, so the old group-inverse hypotheses cannot be silently imported.",
+    "v5.26 context actions increase a descended trace length by one and need not satisfy a unit law. They are different carriers and relations; v6.77 cannot claim arbitrary contexts preserve any observer.",
+    "v5.42 constructs distinct quotient classes with the same complete trace and a noninjective length boundary. It directly cautions against interpreting equal v6.77 weights as equal arrows.",
+    "GK5BF count/signed criteria hold for both compared classes while seam existence differs. Observer-qualified conditions do not certify arbitrary replacement or existence.",
+    "ContextualPeifferMiddleFour requires specified congruence/equivariance and an all-context replacement condition for strict interchange. v6.77 inherits the already proved v6.76 bifunctor; it does not prove arbitrary higher interchange.",
+    "GaugeHolonomyUniversalDescent already descends corrected history observations and computes whiskering on every quotient class. Its 13/14/15-cell group-valued carriers are distinct from the NativeV621 five-cell arrow category; no cross-carrier equality is inferred.",
+    "UniversalDescentCalibration requires observer injectivity to descend an injective value, and records historical-observer no-descent. No such injectivity is established by v6.77."
+  ],
+  "kernel_memory": {
+    "packets": {
+      "v0_4": {
+        "blob": "a1a52172f0c2c955d9da3d3b86a8f46679f81c6b",
+        "canonical_json_digest": "bfcf9fde9a27fea2e1bad35c44cf46544ae92f42bf54bed7db3f267327b1d271",
+        "source_head": "ffad0422d9d0c33a6c97064dc051eeebf163fc2f",
+        "source_tree": "8f7919f8291324602bbbc79a70711218ab47838e",
+        "source_subtrees": {
+          "formal": "facf2c867536127e655fefd379e4224ea98a8c4b",
+          "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+        },
+        "observations": 3
+      },
+      "v0_5": {
+        "blob": "7a17f627fbf6087d7f31d2e7ecac07e261325de5",
+        "canonical_json_digest": "23336f58b6613514063df5f1aad4e433fd9f98a461b2fae4152fd296054620ac",
+        "source_head": "1d40637574fb2cd2ba81a9a746172b937239e521",
+        "source_tree": "29277c9422d46c215796c05b1ab0efd163824610",
+        "source_subtrees": {
+          "formal": "facf2c867536127e655fefd379e4224ea98a8c4b",
+          "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+        },
+        "observations": 10
+      }
+    },
+    "total_observations": 13,
+    "matched_names_in_broad_search": [],
+    "current_formal_scope_matches_packets": false,
+    "status": "HOLD_REOBSERVE_KERNEL_FOR_HISTORICAL_PACKET_REUSE",
+    "v677_kernel_observation_from_packets": false,
+    "runtime_gate_executed_by_this_review": false
+  },
+  "provenance_gap": {
+    "r1_script_blob": "b99e4648295d4da8f84a487fb8848b44c9ba6a08",
+    "observed_entry": "synth.build_codeai_autonomous_structured_edit_synthesis",
+    "producer": "bounded authored strategy; not a live external model",
+    "combined_research_gate_called_in_r1_script": false,
+    "pre_generation_gate_receipt_verified": false,
+    "retrospective_review_repairs_chronology": false,
+    "assessment": "R1 generic provider path did not execute the mandatory combined research admission entry. This post-generation review records that gap; it cannot be relabeled as satisfying a pre-generation gate. R2 is confined to unchanged failed statements and proof repair. Future new mathematical generation must use the required source-reviewed gates."
+  },
+  "history": {
+    "canonical_research_tree": "20a5ffce9df5079cd5ae844b19be911448657368",
+    "canonical_research_tree_entries": 208,
+    "canonical_research_listing_truncated": false,
+    "canonical_research_qi_history_found": false,
+    "records_read": [
+      "memoryos/research_prior_proof_kernel_observation_v0_4.json",
+      "memoryos/research_prior_proof_kernel_observation_v0_5.json",
+      "memoryos/research_prior_proof_subject_index_v0_2.json",
+      "v677 R1 archived codeai/synthesis-input.json",
+      "research/qi/v676-r6-integration-evidence/canonical-publication-receipt.json at 8fa712df69f25664a637e6e6f08e0add578603f4"
+    ],
+    "additional_external_workbench_history": "NO_DATA_NOT_RETRIEVED"
+  },
+  "remaining_limits": [
+    "No actual Lean execution in this review. R2 live Sandbox and any later independent certification are separate.",
+    "Unreviewed lexical hits remain explicit, so no repository-wide semantic uniqueness or novelty claim.",
+    "Source comparisons are exact at the fixed head only; any main/source-scope drift requires reobservation.",
+    "The v0.5 packets are historical selected observations, not a complete dependency closure or substitute for v6.76/v6.77 certification.",
+    "No geometric six-cell existence, unlimited higher interchange, general faithfulness, or equality-from-weight-equality is established."
+  ],
+  "mcp_source_bindings": [
+    {
+      "path": "memoryos/research_prior_proof_kernel_observation_v0_4.json",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "a1a52172f0c2c955d9da3d3b86a8f46679f81c6b",
+      "sha256": "ec099d8555f4a5c3574a0fbbc0a505375e89b3fa1cc2d9d9220bd0a4860173b8"
+    },
+    {
+      "path": "memoryos/research_prior_proof_kernel_observation_v0_5.json",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "7a17f627fbf6087d7f31d2e7ecac07e261325de5",
+      "sha256": "5d852e7708a3ae081bcca0e0991d1ea9e3afa7ba4f9a63f20a3c8459e1cb77a8"
+    },
+    {
+      "path": "formal/Kuu/Presentation.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "b3d8ac68e70b3bc5086eefaca29f24316189095c",
+      "sha256": "393bac7f49ea3e1bebdcb10db6c33cbdfd13738d8564f14d69d07d7c6d9c4353"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteStrictKuu.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "e0e01028fd15a0ae9a7a669154878a859f259521",
+      "sha256": "ac733bea525f63c320b7fa32b66d205caaf7f1bc1d5dca364ee88040acf7d8e3"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BFDoubleInversionWeightObstruction.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "2908b97b9f0dd74865c0a765560766f7a81b4134",
+      "sha256": "c7878a21939f769f5a4a7e85f3fcc35a22aa071516461a9508c83b07231ef669"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77ContextActionLengthObstructionV5_26.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "450627eb781fb7af53e5df76a5f12692e555a628",
+      "sha256": "6c9124d9d3f9415c8cce52faf9ad55af5ce44928139a1285ecdce8805ad44a67"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77EqualTraceNineteenNonfaithfulnessV5_42.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "182ba0d4d7d5c745db7a19f2e3e138dd3c884d07",
+      "sha256": "46ca08d32e00c04978a408510cee449fdc8935af5449200cc17a6969f52df96f"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeUniversalDescentCalibration.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "34497d7badfbd786e4580820d13ddcc7bb2de1fa",
+      "sha256": "c7892f96de1099b63fc9a2c9682ac04ee8cc2a88e838aeb154f362b00710da16"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60ContextualPeifferMiddleFour.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "e8bce05773eef2882fe251d72d0b0f4d0c974c33",
+      "sha256": "e2204b6def4cd761c4a00af8f3fa868eb5db392b26998de02397a9d5a34565f5"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "c5971dcbdaf83828b6df62e094144bf8d1472082",
+      "sha256": "da39415a052b3b7d16868861ce4188049200ec46d9ed5271a29088f81daabf60"
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "23fddd712fb23ef54b37da84c3ab28d97ce218c0",
+      "sha256": "7c89bba31e6975b24d02494bc283d83b8a3ac6543b5d8f2427094a340bee3bfd"
+    },
+    {
+      "path": "memoryos/research_prior_proof_subject_index_v0_2.json",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "30e2d1d67f7af8560b752df376b71315a6c028fc",
+      "sha256": "1a88a894e816b5e65096e8139aafe81cbf07e814a656468b59e5d2f2ae87216b"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "sha256": "33b9637a9bcab2d86cbb278cd2b7fc247b63829f2c417f3f9cd14a28b41200d8"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "ref": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d"
+    },
+    {
+      "path": "scripts/qi_v677_r1_sandbox.py",
+      "ref": "e74f28407ccc29e15291129056918694af1bf17e",
+      "blob": "b99e4648295d4da8f84a487fb8848b44c9ba6a08",
+      "sha256": "59d3fd0591aab20167bee2dcfd79c20eff759c7ee567cd5143d083ca2269e866"
+    },
+    {
+      "path": "research/qi/v676-r6-integration-evidence/canonical-publication-receipt.json",
+      "ref": "8fa712df69f25664a637e6e6f08e0add578603f4",
+      "blob": "a2039a3bc79526ac86643a0130b8c5f40fabc3fb",
+      "sha256": "d241c95a31d41c66acc4cae973ff49910edf5ef479a6ef0087747343f206870f"
+    }
+  ],
+  "reviewed_signatures_file": "reviewed-signatures.json"
+}

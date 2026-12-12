@@ -1,0 +1,389 @@
+[
+  {
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+    "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+    "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d",
+    "declarations": [
+      {
+        "name": "selectedV676Induction",
+        "line": 49,
+        "signature": "theorem selectedV676Induction {r s : Rte} (f g : Tri r s)\n    (P : ∀ {X Y : S f g}, (X ⟶ Y) → Prop)\n    (hi : ∀ X : S f g, P (𝟙 X))\n    (hc : ∀ {X Y Z : S f g} (u : X ⟶ Y) (v : Y ⟶ Z), P u → P v → P (u ≫ v))\n    (hs : ∀ {alpha beta : Four f g} (w : Five alpha beta), P (step w)) :\n    ∀ {X Y : S f g} (w : X ⟶ Y), P w"
+      },
+      {
+        "name": "selectedV676Bifunctor",
+        "line": 150,
+        "signature": "def selectedV676Bifunctor {r s : Rte} (f g h : Tri r s) :\n    (S f g × S g h) ⥤ S f h where\n  obj X"
+      },
+      {
+        "name": "selectedV676Interchange",
+        "line": 202,
+        "signature": "theorem selectedV676Interchange {r s : Rte} (f g h : Tri r s)\n    {A B C : S f g} {X Y Z : S g h}\n    (u : A ⟶ B) (u' : B ⟶ C) (v : X ⟶ Y) (v' : Y ⟶ Z) :\n    (selectedV676Bifunctor f g h).map\n      (⟨u ≫ u', v ≫ v'⟩ : (A, X) ⟶ (C, Z)) =\n    (selectedV676Bifunctor f g h).map (⟨u,v⟩ : (A,X) ⟶ (B,Y)) ≫\n      (selectedV676Bifunctor f g h).map (⟨u',v'⟩ : (B,Y) ⟶ (C,Z))"
+      },
+      {
+        "name": "selectedV676Weight",
+        "line": 215,
+        "signature": "def selectedV676Weight {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (w : Five alpha beta) : Nat"
+      },
+      {
+        "name": "selectedV676RawInvariant",
+        "line": 242,
+        "signature": "theorem selectedV676RawInvariant {r s t u : Rte} {f g : Tri r s} {k l : Tri t u}\n    (F : Kuu.Raw (Obj f g) ⥤ Kuu.Raw (Obj k l))\n    (he : ∀ {alpha beta : Four f g} (w : Five alpha beta),\n      (selectedV676RawWeight k l).map (F.map (arr w)) =\n        (selectedV676RawWeight f g).map (arr w)) :\n    ∀ {X Y : Obj f g} (w : Quiver.Path X Y),\n      (selectedV676RawWeight k l).map (F.map w) = (selectedV676RawWeight f g).map w"
+      },
+      {
+        "name": "selectedV676PreInvariant",
+        "line": 262,
+        "signature": "theorem selectedV676PreInvariant {r s t : Rte} (k : Tri r s) (f g : Tri s t)\n    {X Y : Obj f g} (l : Quiver.Path X Y) :\n    (selectedV676RawWeight (.trans k f) (.trans k g)).map ((selectedV675PreRaw k f g).map l) =\n      (selectedV676RawWeight f g).map l"
+      },
+      {
+        "name": "selectedV676PostInvariant",
+        "line": 275,
+        "signature": "theorem selectedV676PostInvariant {r s t : Rte} (f g : Tri r s) (k : Tri s t)\n    {X Y : Obj f g} (l : Quiver.Path X Y) :\n    (selectedV676RawWeight (.trans f k) (.trans g k)).map ((selectedV675PostRaw f g k).map l) =\n      (selectedV676RawWeight f g).map l"
+      },
+      {
+        "name": "selectedV676LeftInvariant",
+        "line": 288,
+        "signature": "theorem selectedV676LeftInvariant {r s : Rte} (f g : Tri r s) {h : Tri r s} (beta₀ : Four g h)\n    {X Y : Obj f g} (l : Quiver.Path X Y) :\n    (selectedV676RawWeight f h).map ((selectedV675LeftRaw f g beta₀).map l) =\n      (selectedV676RawWeight f g).map l"
+      },
+      {
+        "name": "selectedV676RightInvariant",
+        "line": 302,
+        "signature": "theorem selectedV676RightInvariant {r s : Rte} {f g : Tri r s} (alpha₀ : Four f g) (h : Tri r s)\n    {X Y : Obj g h} (l : Quiver.Path X Y) :\n    (selectedV676RawWeight f h).map ((selectedV675RightRaw alpha₀ h).map l) =\n      (selectedV676RawWeight g h).map l"
+      },
+      {
+        "name": "selectedV676Observer",
+        "line": 372,
+        "signature": "def selectedV676Observer {r s : Rte} (f g : Tri r s) :\n    S f g ⥤ SingleObj (Multiplicative Nat)ᵐᵒᵖ"
+      },
+      {
+        "name": "selectedV676ObserverStep",
+        "line": 376,
+        "signature": "theorem selectedV676ObserverStep {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (w : Five alpha beta) :\n    (selectedV676Observer f g).map (step w) =\n      MulOpposite.op (Multiplicative.ofAdd (selectedV676Weight w))"
+      },
+      {
+        "name": "selectedV676WeightSound",
+        "line": 383,
+        "signature": "theorem selectedV676WeightSound {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (u v : Five alpha beta) (e : step u = step v) :\n    selectedV676Weight u = selectedV676Weight v"
+      },
+      {
+        "name": "selectedV676RetainsLoop",
+        "line": 394,
+        "signature": "theorem selectedV676RetainsLoop {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (w : Five alpha beta) :\n    step (.trans w (.symm w)) ≠ step (.refl alpha)"
+      },
+      {
+        "name": "selectedV676InterchangeStillDistinct",
+        "line": 408,
+        "signature": "theorem selectedV676InterchangeStillDistinct\n    {F G K : SelectedV665Receiver a b} {H I L : SelectedV665Receiver b c}\n    {A : SelectedV671Steps F} {B : SelectedV671Steps G} {E : SelectedV671Steps K}\n    {C : SelectedV671Steps H} {D : SelectedV671Steps I} {J : SelectedV671Steps L}\n    (W : SelectedV671Witnessed A B) (W' : SelectedV671Witnessed B E)\n    (V : SelectedV671Witnessed C D) (V' : SelectedV671Witnessed D J)\n    (g : SelectedV658Generator) (q : SelectedV623Flag) :\n    selectedV675Step (selectedV673PathLeft W W' V V' g q) ≠\n      selectedV675Step (selectedV673PathRight W W' V V' g q)"
+      }
+    ]
+  },
+  {
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+    "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+    "sha256": "33b9637a9bcab2d86cbb278cd2b7fc247b63829f2c417f3f9cd14a28b41200d8",
+    "declarations": [
+      {
+        "name": "selectedV675Relations",
+        "line": 147,
+        "signature": "def selectedV675Relations {r s : Rte} (f g : Tri r s) :\n    Kuu.Relations (Obj f g)"
+      },
+      {
+        "name": "selectedV675Pre",
+        "line": 204,
+        "signature": "def selectedV675Pre {r s t : Rte} (k : Tri r s) (f g : Tri s t) :\n    SelectedV675Space f g ⥤ SelectedV675Space (.trans k f) (.trans k g)"
+      },
+      {
+        "name": "selectedV675Post",
+        "line": 224,
+        "signature": "def selectedV675Post {r s t : Rte} (f g : Tri r s) (k : Tri s t) :\n    SelectedV675Space f g ⥤ SelectedV675Space (.trans f k) (.trans g k)"
+      },
+      {
+        "name": "selectedV675Left",
+        "line": 244,
+        "signature": "def selectedV675Left {r s : Rte} (f g : Tri r s) {h : Tri r s} (beta₀ : Four g h) :\n    SelectedV675Space f g ⥤ SelectedV675Space f h"
+      },
+      {
+        "name": "selectedV675Right",
+        "line": 264,
+        "signature": "def selectedV675Right {r s : Rte} {f g : Tri r s} (alpha₀ : Four f g) (h : Tri r s) :\n    SelectedV675Space g h ⥤ SelectedV675Space f h"
+      },
+      {
+        "name": "selectedV675PreStep",
+        "line": 208,
+        "signature": "theorem selectedV675PreStep {r s t : Rte} (k : Tri r s) (f g : Tri s t) {alpha beta : Four f g}\n    (w : Five alpha beta) :\n    (selectedV675Pre k f g).map (selectedV675Step w) =\n      selectedV675Step (.pre k w)"
+      },
+      {
+        "name": "selectedV675PostStep",
+        "line": 228,
+        "signature": "theorem selectedV675PostStep {r s t : Rte} (f g : Tri r s) (k : Tri s t) {alpha beta : Four f g}\n    (w : Five alpha beta) :\n    (selectedV675Post f g k).map (selectedV675Step w) =\n      selectedV675Step (.post w k)"
+      },
+      {
+        "name": "selectedV675LeftStep",
+        "line": 248,
+        "signature": "theorem selectedV675LeftStep {r s : Rte} (f g : Tri r s) {h : Tri r s} (beta₀ : Four g h) {alpha beta : Four f g}\n    (w : Five alpha beta) :\n    (selectedV675Left f g beta₀).map (selectedV675Step w) =\n      selectedV675Step (.vcomp w (.refl beta₀))"
+      },
+      {
+        "name": "selectedV675RightStep",
+        "line": 268,
+        "signature": "theorem selectedV675RightStep {r s : Rte} {f g : Tri r s} (alpha₀ : Four f g) (h : Tri r s) {alpha beta : Four g h}\n    (w : Five alpha beta) :\n    (selectedV675Right alpha₀ h).map (selectedV675Step w) =\n      selectedV675Step (.vcomp (.refl alpha₀) w)"
+      }
+    ]
+  },
+  {
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.lean",
+    "blob": "c5971dcbdaf83828b6df62e094144bf8d1472082",
+    "sha256": "da39415a052b3b7d16868861ce4188049200ec46d9ed5271a29088f81daabf60",
+    "declarations": [
+      {
+        "name": "selectedV674Weight",
+        "line": 120,
+        "signature": "def selectedV674Weight {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (w : Five alpha beta) : Nat"
+      },
+      {
+        "name": "selectedV674WeightObserver",
+        "line": 155,
+        "signature": "def selectedV674WeightObserver {r s : Rte} (f g : Tri r s) :\n    SelectedV674Space f g ⥤ SingleObj (Multiplicative Nat)ᵐᵒᵖ"
+      },
+      {
+        "name": "selectedV674Weight_sound",
+        "line": 169,
+        "signature": "theorem selectedV674Weight_sound {r s : Rte} {f g : Tri r s}\n    {alpha beta : Four f g} (u v : Five alpha beta)\n    (h : selectedV674Step u = selectedV674Step v) :\n    selectedV674Weight u = selectedV674Weight v"
+      },
+      {
+        "name": "selectedV674InterchangeStillDistinct",
+        "line": 186,
+        "signature": "theorem selectedV674InterchangeStillDistinct\n    {F G K : SelectedV665Receiver a b} {H I L : SelectedV665Receiver b c}\n    {A : SelectedV671Steps F} {B : SelectedV671Steps G} {E : SelectedV671Steps K}\n    {C : SelectedV671Steps H} {D : SelectedV671Steps I} {J : SelectedV671Steps L}\n    (W : SelectedV671Witnessed A B) (W' : SelectedV671Witnessed B E)\n    (V : SelectedV671Witnessed C D) (V' : SelectedV671Witnessed D J)\n    (g : SelectedV658Generator) (q : SelectedV623Flag) :\n    selectedV674Step (selectedV673PathLeft W W' V V' g q) ≠\n      selectedV674Step (selectedV673PathRight W W' V V' g q)"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/Presentation.lean",
+    "blob": "b3d8ac68e70b3bc5086eefaca29f24316189095c",
+    "sha256": "393bac7f49ea3e1bebdcb10db6c33cbdfd13738d8564f14d69d07d7c6d9c4353",
+    "declarations": [
+      {
+        "name": "project_exact",
+        "line": 28,
+        "signature": "theorem project_exact {V : Type u} [Quiver.{v} V] (r : Relations V)\n    {X Y : Raw V} (f g : X ⟶ Y) :\n    (project V r).map f = (project V r).map g ↔ Replaceable r f g"
+      },
+      {
+        "name": "replacement_context",
+        "line": 38,
+        "signature": "theorem replacement_context {V : Type u} [Quiver.{v} V] (r : Relations V)\n    {W X Y Z : Raw V} (l : W ⟶ X) (h : Y ⟶ Z)\n    {f g : X ⟶ Y} (e : Replaceable r f g) :\n    Replaceable r (l ≫ f ≫ h) (l ≫ g ≫ h)"
+      },
+      {
+        "name": "replacement_comp",
+        "line": 46,
+        "signature": "theorem replacement_comp {V : Type u} [Quiver.{v} V] (r : Relations V)\n    {X Y Z : Raw V} {f f' : X ⟶ Y} {g g' : Y ⟶ Z}\n    (hf : Replaceable r f f') (hg : Replaceable r g g') :\n    Replaceable r (f ≫ g) (f' ≫ g')"
+      },
+      {
+        "name": "Respects",
+        "line": 59,
+        "signature": "def Respects (F : Raw V ⥤ D) : Prop"
+      },
+      {
+        "name": "descend",
+        "line": 62,
+        "signature": "def descend (F : Raw V ⥤ D) (h : Respects r F) : Space V r ⥤ D"
+      },
+      {
+        "name": "observer_existsUnique",
+        "line": 74,
+        "signature": "theorem observer_existsUnique (F : Raw V ⥤ D) (h : Respects r F) :\n    ∃! G : Space V r ⥤ D, project V r ⋙ G = F"
+      },
+      {
+        "name": "identity_projection_reflects",
+        "line": 90,
+        "signature": "theorem identity_projection_reflects {X Y : Raw V} (f g : X ⟶ Y) :\n    (project V (identityRelations V)).map f =\n      (project V (identityRelations V)).map g ↔ f = g"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/F112/PolygonNativeC60FiniteStrictKuu.lean",
+    "blob": "e0e01028fd15a0ae9a7a669154878a859f259521",
+    "sha256": "ac733bea525f63c320b7fa32b66d205caaf7f1bc1d5dca364ee88040acf7d8e3",
+    "declarations": [
+      {
+        "name": "nativeC60AZStrictObserver_iff",
+        "line": 194,
+        "signature": "theorem nativeC60AZStrictObserver_iff {C : Type v} [Category.{w} C]\n    (F : Kuu.Raw (NativeC60AZStrictObj S) ⥤ C) :\n    (∃ G : NativeC60AZStrictSpace S R ⥤ C,\n      nativeC60AZStrictProject S R ⋙ G = F) ↔\n        Kuu.Respects (nativeC60AZStrictRelations S R) F"
+      },
+      {
+        "name": "nativeC60AZStrictObserver_unique",
+        "line": 217,
+        "signature": "theorem nativeC60AZStrictObserver_unique {C : Type v} [Category.{w} C]\n    (F : Kuu.Raw (NativeC60AZStrictObj S) ⥤ C)\n    (h : Kuu.Respects (nativeC60AZStrictRelations S R) F) :\n    ∃! G : NativeC60AZStrictSpace S R ⥤ C,\n      nativeC60AZStrictProject S R ⋙ G = F"
+      },
+      {
+        "name": "NativeC60AZWeightsRespect",
+        "line": 275,
+        "signature": "def NativeC60AZWeightsRespect : Prop"
+      },
+      {
+        "name": "nativeC60AZRawHolonomy_respects_iff",
+        "line": 280,
+        "signature": "theorem nativeC60AZRawHolonomy_respects_iff :\n    Kuu.Respects (nativeC60AZStrictRelations S R) (nativeC60AZRawHolonomy S weight) ↔\n      NativeC60AZWeightsRespect S R weight"
+      },
+      {
+        "name": "nativeC60AZStrictHolonomy",
+        "line": 361,
+        "signature": "def nativeC60AZStrictHolonomy (h : NativeC60AZWeightsRespect S R weight) :\n    NativeC60AZStrictSpace S R ⥤ SingleObj Gᵐᵒᵖ"
+      },
+      {
+        "name": "nativeC60AZStrictHolonomy_iff",
+        "line": 372,
+        "signature": "theorem nativeC60AZStrictHolonomy_iff :\n    (∃ F : NativeC60AZStrictSpace S R ⥤ SingleObj Gᵐᵒᵖ,\n      nativeC60AZStrictProject S R ⋙ F = nativeC60AZRawHolonomy S weight) ↔\n      NativeC60AZWeightsRespect S R weight"
+      },
+      {
+        "name": "nativeC60AZHigherHolonomy_iff",
+        "line": 389,
+        "signature": "theorem nativeC60AZHigherHolonomy_iff {L : NativeC60AXLayer.{u}}\n    (S : NativeC60AXSignature L)\n    (T : NativeC60AXSignature (nativeC60AXNext L S))\n    {G : Type v} [Group G] (weight : ∀ {x y}, S.Gen x y → G) :\n    NativeC60AZWeightsRespect S (nativeC60AZHigherRelations S T) weight ↔\n      NativeC60AYRespects T (nativeC60AZInternalObserver S weight)"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BFDoubleInversionWeightObstruction.lean",
+    "blob": "2908b97b9f0dd74865c0a765560766f7a81b4134",
+    "sha256": "c7878a21939f769f5a4a7e85f3fcc35a22aa071516461a9508c83b07231ef669",
+    "declarations": [
+      {
+        "name": "nativeGK5BFNorthSameFiber_quotient_gate_not_sufficient",
+        "line": 392,
+        "signature": "theorem nativeGK5BFNorthSameFiber_quotient_gate_not_sufficient :\n    nativeGK5BFCountSignedOnP77Class\n      nativeGK5BFNorthFirst nativeGK5BFNorthLast\n      northNativeF45PentagonLong northNativeF45PentagonShort\n      (nativeF55RawVerticalFourClass\n        nativeGK5BFNorthFirst nativeGK5BFNorthLast\n        nativeGK5AGNorthOriginalCell) ∧\n    nativeGK5BFCountSignedOnP77Class\n      nativeGK5BFNorthFirst nativeGK5BFNorthLast\n      northNativeF45PentagonLong northNativeF45PentagonShort\n      (nativeF55RawVerticalFourClass\n        nativeGK5BFNorthFirst nativeGK5BFNorthLast\n        nativeGK5BFNorthDoubleInverse) ∧\n    nativeGK5BDSeamExistsOnP77Class\n      nativeGK5BFNorthFirst nativeGK5BFNorthLast\n      northNativeF45PentagonLong northNativeF45PentagonShort\n      (nativeF55RawVerticalFourClass\n        nativeGK5BFNorthFirst nativeGK5BFNorthLast\n        nativeGK5AGNorthOriginalCell) ∧\n    ¬ nativeGK5BDSeamExistsOnP77Class\n      nativeGK5BFNorthFirst nativeGK5BFNorthLast\n      northNativeF45PentagonLong northNativeF45PentagonShort\n      (nativeF55RawVerticalFourClass\n        nativeGK5BFNorthFirst nativeGK5BFNorthLast\n        nativeGK5BFNorthDoubleInverse)"
+      }
+    ]
+  },
+  {
+    "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77ContextActionLengthObstructionV5_26.lean",
+    "blob": "450627eb781fb7af53e5df76a5f12692e555a628",
+    "sha256": "6c9124d9d3f9415c8cce52faf9ad55af5ce44928139a1285ecdce8805ad44a67",
+    "declarations": [
+      {
+        "name": "contextTraceLength",
+        "line": 41,
+        "signature": "def contextTraceLength (l r : W) (F : FramedEleven W l r) : Nat"
+      },
+      {
+        "name": "contextClosed_preservesTraceLength",
+        "line": 59,
+        "signature": "theorem contextClosed_preservesTraceLength (l r : W)\n    {F G : FramedEleven W l r}\n    (T : ContextClosedFramedTwelve W l r F G) :\n    contextTraceLength l r F = contextTraceLength l r G"
+      },
+      {
+        "name": "contextClosedTraceLength",
+        "line": 78,
+        "signature": "def contextClosedTraceLength (l r : W) :\n    Quotient (contextClosedSetoid W l r) → Nat"
+      },
+      {
+        "name": "contextLeftAction_traceLength",
+        "line": 125,
+        "signature": "theorem contextLeftAction_traceLength (l r : W) {w z : W}\n    {b c d : PentagonAdjoinedSixCell W l r w z}\n    (before : SevenRewrite W l r b c)\n    (q : Quotient (contextBoundarySetoid W l r c d)) :\n    contextBoundaryTraceLength l r b d\n      (contextClosedLeftAction l r before q) =\n      Nat.succ (contextBoundaryTraceLength l r c d q)"
+      },
+      {
+        "name": "contextRightAction_traceLength",
+        "line": 137,
+        "signature": "theorem contextRightAction_traceLength (l r : W) {w z : W}\n    {c d e : PentagonAdjoinedSixCell W l r w z}\n    (after : SevenRewrite W l r d e)\n    (q : Quotient (contextBoundarySetoid W l r c d)) :\n    contextBoundaryTraceLength l r c e\n      (contextClosedRightAction l r after q) =\n      Nat.succ (contextBoundaryTraceLength l r c d q)"
+      },
+      {
+        "name": "contextLeftReflexive_notIdentity",
+        "line": 150,
+        "signature": "theorem contextLeftReflexive_notIdentity (l r : W) {w z : W}\n    {c d : PentagonAdjoinedSixCell W l r w z}\n    (F : ContextFrameEleven W l r c d) :\n    contextClosedLeftAction l r (.refl c) (Quotient.mk _ F) ≠\n      (Quotient.mk _ F : Quotient (contextBoundarySetoid W l r c d))"
+      },
+      {
+        "name": "contextLeftAction_noUniversalUnit",
+        "line": 209,
+        "signature": "theorem contextLeftAction_noUniversalUnit (l r : W) {w z : W}\n    {c d : PentagonAdjoinedSixCell W l r w z}\n    (F : ContextFrameEleven W l r c d) :\n    ¬ (∀ q : Quotient (contextBoundarySetoid W l r c d),\n      contextClosedLeftAction l r (.refl c) q = q)"
+      }
+    ]
+  },
+  {
+    "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77EqualTraceNineteenNonfaithfulnessV5_42.lean",
+    "blob": "182ba0d4d7d5c745db7a19f2e3e138dd3c884d07",
+    "sha256": "46ca08d32e00c04978a408510cee449fdc8935af5449200cc17a6969f52df96f",
+    "declarations": [
+      {
+        "name": "selectedMixedLeftStrictPrepend_trace",
+        "line": 164,
+        "signature": "theorem selectedMixedLeftStrictPrepend_trace\n    (X : selectedMixedLeftNineteenRaw l r left F G J N right) :\n    selectedContextEighteenTrace l r\n        (selectedMixedLeftStrictPrepend l r left F G J N right X) =\n      selectedContextEighteenTrace l r X"
+      },
+      {
+        "name": "selectedMixedLeftStrictPrepend_classDistinct",
+        "line": 189,
+        "signature": "theorem selectedMixedLeftStrictPrepend_classDistinct\n    (M : SelectedContextualEighteen W l r J N) :\n    selectedNineteenClass l r\n        (selectedEighteenLeftAfterRight l r left F G M right) ≠\n      selectedNineteenClass l r\n        (selectedMixedLeftStrictPrepend l r left F G J N right\n          (selectedEighteenLeftAfterRight l r left F G M right))"
+      },
+      {
+        "name": "selectedMixedLengthDescend_eq_iff_traceLength",
+        "line": 247,
+        "signature": "theorem selectedMixedLengthDescend_eq_iff_traceLength\n    (M : SelectedContextualEighteen W l r J N)\n    (q₁ q₂ : selectedMixedLeftNineteenQuot l r left F G J N right) :\n    selectedMixedBoundaryDescend l r left F G J N right\n        (selectedMixedLengthBoundary l r left F G J N right M) q₁ =\n      selectedMixedBoundaryDescend l r left F G J N right\n        (selectedMixedLengthBoundary l r left F G J N right M) q₂ ↔\n      (selectedNineteenTraceOnQuotient l r _ _ q₁).length =\n        (selectedNineteenTraceOnQuotient l r _ _ q₂).length"
+      },
+      {
+        "name": "selectedMixedLengthDescend_notInjective",
+        "line": 304,
+        "signature": "theorem selectedMixedLengthDescend_notInjective\n    (M : SelectedContextualEighteen W l r J N) :\n    ¬ Function.Injective\n      (selectedMixedBoundaryDescend l r left F G J N right\n        (selectedMixedLengthBoundary l r left F G J N right M))"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/F112/PolygonNativeUniversalDescentCalibration.lean",
+    "blob": "34497d7badfbd786e4580820d13ddcc7bb2de1fa",
+    "sha256": "c7892f96de1099b63fc9a2c9682ac04ee8cc2a88e838aeb154f362b00710da16",
+    "declarations": [
+      {
+        "name": "nativeInjectiveValue_descends_iff_observerInjective",
+        "line": 43,
+        "signature": "theorem nativeInjectiveValue_descends_iff_observerInjective\n    {X : Type uX} {Y : Type uY} {Z : Type uZ}\n    [Inhabited Z] (observe : X → Y) (value : X → Z)\n    (hvalue : Function.Injective value) :\n    (∃ decode : Y → Z,\n      ∀ x : X, decode (observe x) = value x) ↔\n      Function.Injective observe"
+      },
+      {
+        "name": "nativeF41Split_noDescent_forAnyHistoricalObserver",
+        "line": 63,
+        "signature": "theorem nativeF41Split_noDescent_forAnyHistoricalObserver\n    {C : Type u} [Category.{v} C] {x y : C}\n    (p : KuuNativeBlocks x y)\n    {T : Type uT}\n    (observe : KuuNativeHistoricalAxisTrace 1\n      (nativeF41DoubleNilSource p) (nativeF41DoubleNilTarget p) → T) :\n    ¬ ∃ Q : T → Prop,\n        ∀ h : KuuNativeAxisTrace 1\n          (nativeF41DoubleNilSource p) (nativeF41DoubleNilTarget p),\n          (Q (observe h.toHistorical) ↔\n            h = nativeF41DoubleNilSplitTrace p)"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/F112/PolygonNativeC60ContextualPeifferMiddleFour.lean",
+    "blob": "e8bce05773eef2882fe251d72d0b0f4d0c974c33",
+    "sha256": "e2204b6def4cd761c4a00af8f3fa868eb5db392b26998de02397a9d5a34565f5",
+    "declarations": [
+      {
+        "name": "nativeC60BIStrictInterchange_iff_context",
+        "line": 90,
+        "signature": "theorem nativeC60BIStrictInterchange_iff_context {L : NativeC60AXLayer.{u}}\n    (S : NativeC60AXSignature L) (F : Bool → NativeC60BCFrame L)\n    (H : NativeC60BBWhiskering (nativeC60BCClosedSignature S F))\n    (hc : NativeC60BBWhiskeringCongruent (nativeC60BCClosedSignature S F)\n      (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H)\n    (hl : NativeC60BGWhiskeringEquivariant S F H [false])\n    (hr : NativeC60BGWhiskeringEquivariant S F H [true]) :\n    (∀ {a b c d : L.Total}\n      (f : (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨a⟩ ⟶\n        (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨b⟩)\n      (g : (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨c⟩ ⟶\n        (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨d⟩),\n      nativeC60BBStrictHorizontalRL (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H hc f g =\n        nativeC60BBStrictHorizontalLR (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H hc f g) ↔\n      NativeC60BIAllContextPeifferReplacement S F H"
+      },
+      {
+        "name": "nativeC60BIContextFailure_no_interchange",
+        "line": 165,
+        "signature": "theorem nativeC60BIContextFailure_no_interchange {L : NativeC60AXLayer.{u}}\n    (S : NativeC60AXSignature L) (F : Bool → NativeC60BCFrame L)\n    (H : NativeC60BBWhiskering (nativeC60BCClosedSignature S F))\n    (hc : NativeC60BBWhiskeringCongruent (nativeC60BCClosedSignature S F)\n      (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H)\n    (hl : NativeC60BGWhiskeringEquivariant S F H [false])\n    (hr : NativeC60BGWhiskeringEquivariant S F H [true])\n    (word : List Bool) (q r : NativeC60BGRawArrowBundle S F)\n    (hne : NativeC60BIContextPeifferFailure S F H word q r) :\n    ¬ (∀ {a b c d : L.Total}\n      (f : (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨a⟩ ⟶\n        (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨b⟩)\n      (g : (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨c⟩ ⟶\n        (nativeC60AZStrictProject (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F))).obj ⟨d⟩),\n      nativeC60BBStrictHorizontalRL (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H hc f g =\n        nativeC60BBStrictHorizontalLR (nativeC60BCClosedSignature S F)\n          (nativeC60AZNoRelations (nativeC60BCClosedSignature S F)) H hc f g)"
+      }
+    ]
+  },
+  {
+    "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+    "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+    "sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+    "declarations": [
+      {
+        "name": "nativeK5ARGaugeHistory",
+        "line": 276,
+        "signature": "def nativeK5ARGaugeHistory\n    (W : NativeK5StructuralThirteenCell p U V) :\n    NativeK5AQClasses W → NativeK5ARHistoryQuotient W"
+      },
+      {
+        "name": "nativeK5ARGaugeHistory_whiskerLeft",
+        "line": 294,
+        "signature": "theorem nativeK5ARGaugeHistory_whiskerLeft\n    (W : NativeK5StructuralThirteenCell p U V)\n    (q : NativeK5AQClasses W) :\n    nativeK5ARGaugeHistory W\n        (nativeK5AQWhiskerClass W true q) =\n      nativeK5ARWordClass W (nativeK5AQLeftFrame W).historyWord *\n        nativeK5ARGaugeHistory W q"
+      },
+      {
+        "name": "nativeK5ARGaugeHistory_whiskerRight",
+        "line": 311,
+        "signature": "theorem nativeK5ARGaugeHistory_whiskerRight\n    (W : NativeK5StructuralThirteenCell p U V)\n    (q : NativeK5AQClasses W) :\n    nativeK5ARGaugeHistory W\n        (nativeK5AQWhiskerClass W false q) =\n      nativeK5ARGaugeHistory W q *\n        nativeK5ARWordClass W (nativeK5AQRightFrame W).historyWord"
+      },
+      {
+        "name": "nativeK5ARCombinedObserver",
+        "line": 382,
+        "signature": "def nativeK5ARCombinedObserver\n    (W : NativeK5StructuralThirteenCell p U V) :\n    NativeK5AQClasses W → NativeK5ARHistoryQuotient W × ℤ"
+      },
+      {
+        "name": "nativeK5ARCombinedObserver_mk",
+        "line": 387,
+        "signature": "theorem nativeK5ARCombinedObserver_mk\n    (W : NativeK5StructuralThirteenCell p U V)\n    (R : NativeK5FifteenFourteenFiber W) :\n    nativeK5ARCombinedObserver W (nativeK5AQClass W R) =\n      (nativeK5ARWordClass W R.historyWord, R.squareCount)"
+      }
+    ]
+  }
+]
