@@ -1,0 +1,12 @@
+{
+  "compressed_bytes": 11824,
+  "compressed_sha256": "d36a52c3b42b57138d799b0c750116c3e3d114d12cc8acba85f5b77496f7a773",
+  "files": {
+    "completion.json": "a2809a04057c12803cced1119f698e9dc3c00d828efa304ffd30e581a94ae96c",
+    "completion.md": "eb7c5cd083be31734173958d03caad464887e383d16961f6998db192bd457c27",
+    "final-observation.json.xz": "d36a52c3b42b57138d799b0c750116c3e3d114d12cc8acba85f5b77496f7a773"
+  },
+  "observation_bytes": 151673,
+  "observation_sha256": "abee003e7ce73226d547b9e1ec214fa9c3d51695f631bd8e1cde57e493033ba2",
+  "roundtrip_verified": true
+}
