@@ -226,3 +226,4 @@
 - 08.10：[作者側の総括と不可得の射程](readings/08-10.md)・[Lean単体検査](verification/08-10-lean-web-01.md)。
 - 08.11：[無因を避け、作者と業の相依を読む](readings/08-11.md)・[Lean単体検査](verification/08-11-lean-web-01.md)。漢訳第十一偈に対する梵偈は MMK 8.12。
 - 08.12：[作と作者への論難を別の関係へ移す](readings/08-12.md)・[Lean単体検査](verification/08-12-lean-web-01.md)。観作作者品の最終偈（梵 MMK 8.13）。
+- 09.01：[経験の帰属と担い手の先在](readings/09-01.md)・[Lean単体検査](verification/09-01-lean-web-01.md)。
