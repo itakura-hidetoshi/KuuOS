@@ -1,0 +1,46 @@
+{
+  "schema": "kuuos.qi.v681.independent-r2a.comparator-failure-local-audit.v1",
+  "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "sandbox": {
+    "run": 49107697827,
+    "job": 151060018725,
+    "runner": 1000449469,
+    "artifact": 16674188334,
+    "sha256": "afc0ff7bef5d5fb3400ff3189614d53fcbd365034996585efabdf613ff26628b"
+  },
+  "failed": {
+    "head": "ccec061c7f13ae34c8f459629c63e9e6ef0c60ae",
+    "run": 49111846098,
+    "job": 151073193754,
+    "runner": 1000449475,
+    "artifact": 16675719900,
+    "zip_size": 38004693,
+    "zip_sha256": "282a8534d39bb44d078549b2027baa01fa9e890b93951cbcdf718f44d3ae021b",
+    "crc_count": 266,
+    "unique_entries": 266,
+    "crc_failures": 0,
+    "failure_record_sha256": "fbf3b414b623049b3f4b84489ccb743fd9c0c0e02c976192c3d57ead04424930",
+    "failure": "KeyError('success')",
+    "reobservation_step": "success",
+    "comparison_step": "failure"
+  },
+  "local": {
+    "compared_exact_members": 110,
+    "exact_map_digest": "3fe6b2b14b825c87d162cc2defea77891ff0d26677cd78d28269f529933c5a05",
+    "raw_mcp_exact_members": 125,
+    "raw_mcp_payload_checks_per_archive": 125,
+    "diagnostic_wrapper_count_per_archive": 21,
+    "hover_verify_pairs_per_archive": 52,
+    "malformed_envelope_refusals": 3,
+    "streamed_log_hashes": true,
+    "all_log_json_reparse": false
+  },
+  "repair": "Explicitly unwrap only diagnostic result envelope and require exact structured/text payload equality; reobserve on fresh distinct runner, replay historical failure and retain all original 110 exact comparisons, additionally require all 125 raw MCP bytes identical.",
+  "independent_ci": false,
+  "mathematical_review_complete": false,
+  "proof_authority": false,
+  "candidate_generated": false,
+  "novelty_certified": false,
+  "merge_authority": false
+}
