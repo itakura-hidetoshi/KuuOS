@@ -1,0 +1,34 @@
+{
+  "adoption": false,
+  "artifact_digest": "65c7b624b4a294d9186b4842f8c8725d307ae3ddbdbebf2e6282f68784052141",
+  "artifact_id": "16678378338",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "f434d36da6110348d2fcbdffc63666d3b89357bd",
+  "evidence_tree": "286f7e8867123737ce8001f641557a5662c70b30",
+  "execution_permission": false,
+  "files": {
+    "download-r2.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "e62da7b7bcca451512c2ab6a32da0d1b030670c781239de99d0fa662f6f49e65"
+  },
+  "independent_runner_certified": false,
+  "joint_preflight_certified": true,
+  "native_whole_cycle_executed": false,
+  "observed_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "original_conclusion": "failure",
+  "original_run": 49116037750,
+  "performance_certified": false,
+  "performance_remeasured": false,
+  "production_activation": false,
+  "r34_r1_conclusion": "failure",
+  "r34_r1_run": 49119507911,
+  "run_id": "49120442298",
+  "runner": "GitHub Actions 1000449492",
+  "status": "R34_JOINT_EVIDENCE_REPAIR_PASS",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "success",
+    "UPLOAD": "success"
+  },
+  "tested_head": "c44696d22bcf82155f87e9937b4030aa2085ef6f"
+}
