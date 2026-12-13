@@ -1,0 +1,211 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "measure-normal.json": "1fb040eea64cccdf550460864cc6fe824132addd96c073715254b034ec726a4d",
+    "measure-optimized.json": "2760f661a8785966f6895c657d5762c00219ed6c13a4ace7867d75e661ed5e61",
+    "prior-audit.json": "83634260ad53251a84ed820f42ffae74e9a05b9be607ed85096158c729aff119",
+    "r66_r17_r26_scoped_input_parse.py": "bff9cb4cb4c8720a69694364961709c7c6aa4606763a05e5d02bc85ff143e8c7",
+    "r66_r17_r26_scoped_input_parse_candidate_20261213.md": "5c6718e30d8865ed38410068403eee26e4d3751f369d724e238a7d58a1ee8846",
+    "result.json": "472eb5f43029e06b0fc45c8763118a56000cfa01e6aa889b64c7c5a5ddc8e9f2"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "native_cycle_executed": false,
+  "observed_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": {
+    "R21_R22_R23_NO_CHANGE_preserved": true,
+    "R24_limited_cold_result_preserved": true,
+    "R25_NO_CHANGE_preserved": true,
+    "active_now": false,
+    "actual_native_reuse_distance": "NO_DATA",
+    "authority": false,
+    "combined_native_resident_memory_certified": false,
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "execution_permission": false,
+    "full_original_native_oracle_completed": false,
+    "future_only": true,
+    "independent_runner_certified": false,
+    "native_cycle_executed": false,
+    "next_trial_candidate": "NO_CHANGE",
+    "performance_certified": false,
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "reports": {
+      "normal": "1fb040eea64cccdf550460864cc6fe824132addd96c073715254b034ec726a4d",
+      "optimized": "2760f661a8785966f6895c657d5762c00219ed6c13a4ace7867d75e661ed5e61"
+    },
+    "stats": {
+      "normal-observed": {
+        "R22_parse_demands": [
+          880,
+          880,
+          880
+        ],
+        "cold_cpu_ns": {
+          "candidate": 132278090,
+          "control": 132082785,
+          "gain": -0.0014786559807926647
+        },
+        "dedicated_parse_hits": [
+          870,
+          870,
+          870
+        ],
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "read_cpu_ns": {
+          "candidate": 188257197,
+          "control": 190118921,
+          "gain": 0.009792418293810945
+        },
+        "total_cpu_ns": {
+          "candidate": 1327114755,
+          "control": 1291718809,
+          "gain": -0.02740220685290029
+        },
+        "warm_cpu_ns": {
+          "candidate": 971623504,
+          "control": 933494925,
+          "gain": -0.04084497727719305
+        }
+      },
+      "normal-reversed": {
+        "R22_parse_demands": [
+          880,
+          880,
+          880
+        ],
+        "cold_cpu_ns": {
+          "candidate": 132406339,
+          "control": 131474140,
+          "gain": -0.007090360127094186
+        },
+        "dedicated_parse_hits": [
+          870,
+          870,
+          870
+        ],
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "read_cpu_ns": {
+          "candidate": 195124167,
+          "control": 195039938,
+          "gain": -0.0004318551413813321
+        },
+        "total_cpu_ns": {
+          "candidate": 1305664644,
+          "control": 1299759109,
+          "gain": -0.004543561156146403
+        },
+        "warm_cpu_ns": {
+          "candidate": 942549012,
+          "control": 938538602,
+          "gain": -0.004273036816444087
+        }
+      },
+      "optimized-observed": {
+        "R22_parse_demands": [
+          880,
+          880,
+          880
+        ],
+        "cold_cpu_ns": {
+          "candidate": 133510356,
+          "control": 133472267,
+          "gain": -0.00028537014359697466
+        },
+        "dedicated_parse_hits": [
+          870,
+          870,
+          870
+        ],
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "read_cpu_ns": {
+          "candidate": 191743490,
+          "control": 193095082,
+          "gain": 0.006999618975277677
+        },
+        "total_cpu_ns": {
+          "candidate": 1360678924,
+          "control": 1337758001,
+          "gain": -0.01713383361031373
+        },
+        "warm_cpu_ns": {
+          "candidate": 988211617,
+          "control": 976160821,
+          "gain": -0.012345092878911945
+        }
+      },
+      "optimized-reversed": {
+        "R22_parse_demands": [
+          880,
+          880,
+          880
+        ],
+        "cold_cpu_ns": {
+          "candidate": 134814380,
+          "control": 133448883,
+          "gain": -0.010232359906676702
+        },
+        "dedicated_parse_hits": [
+          870,
+          870,
+          870
+        ],
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "read_cpu_ns": {
+          "candidate": 198085902,
+          "control": 198061344,
+          "gain": -0.00012399188808887018
+        },
+        "total_cpu_ns": {
+          "candidate": 1314634637,
+          "control": 1310936647,
+          "gain": -0.00282087620974103
+        },
+        "warm_cpu_ns": {
+          "candidate": 946581544,
+          "control": 943686964,
+          "gain": -0.0030673095109110537
+        }
+      }
+    },
+    "status": "R26_SCOPED_INPUT_PARSE_COMPARISON_COMPLETE"
+  },
+  "run_id": "49082578204",
+  "runner": "GitHub Actions 1000449416",
+  "status": "R26_DIAGNOSTIC_COMPLETE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "success",
+    "MEASURE": "success"
+  },
+  "tested_head": "27ca127dbbdf4fea5eab394d5bb65c9343b95b90"
+}
