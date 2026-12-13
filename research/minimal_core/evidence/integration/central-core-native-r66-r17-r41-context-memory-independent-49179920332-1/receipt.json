@@ -1,0 +1,36 @@
+{
+  "adoption": false,
+  "attempt": "1",
+  "authority": false,
+  "files": {
+    "central-core-native-r66-r17-r41-context-memory-independent.yml": "433281d3df3be458c142f1eb20ce280e81b68c5c1b6ca11bdf8f96a23e2ae85d",
+    "download-independent.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "download-r41-sandbox.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "download-sandbox.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "independent-result.json": "a68af3777410c1502cd10fd748d8042d81516c201b26a91f101faa9e6753d397",
+    "kuuos_native_active_self_organization_context_v0_2.py": "5414cb64cea8ef258b321740f8408fec46feeed476ea08e3c66bacb7d52e714b",
+    "normal.json": "fb9d9c2121c6a6f95443290f5b176d169bb2a0adcadb94a377b1f2b7ed8a3d23",
+    "normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.json": "fb9d9c2121c6a6f95443290f5b176d169bb2a0adcadb94a377b1f2b7ed8a3d23",
+    "optimized.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r66_r17_r41_context_memory.py": "837b8d74a845120adbeebbf3def76192230824f0cad8936a22ea7336d8e582d5",
+    "r66_r17_r41_context_memory_independent.py": "4ad8f39eeefe5b0a70890206ef408d3e9479f3051db7c28a12d96a9c69b38fa0",
+    "sandbox-jobs.json": "8a12667a7bf11dd0816e8a698103e73fa3478afedf5d6bb1503d3a3964640a3a",
+    "sandbox-run.json": "310ab1815bd0f5268cdb0caa5dde6a8c59a20c6e903fe105e496cfd0888c8b54",
+    "sandbox-zip-audit.json": "2be0160511d6fcf57146ac637f2ef032ad4d9e46edebfc8805673e33b9e49cad"
+  },
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "new_worker_trials": 0,
+  "observed_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49179920332",
+  "runner": "GitHub Actions 1000449541",
+  "status": "R41_INDEPENDENT_PREUPLOAD_PASS",
+  "steps": {
+    "BIND": "success",
+    "REPLAY": "success"
+  },
+  "tested_head": "c65dde6069df5d95612d122bd060b250b76dcebd"
+}

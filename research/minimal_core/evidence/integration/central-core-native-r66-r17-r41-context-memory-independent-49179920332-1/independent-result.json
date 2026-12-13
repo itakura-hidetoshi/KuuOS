@@ -1,0 +1,240 @@
+{
+  "adoption": false,
+  "authority": false,
+  "boot_distinct_from_R40_history": true,
+  "context_oracles": [
+    {
+      "belief": [
+        0.9411764705882353,
+        0.05882352941176472
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "R39_WIDE",
+      "rho": 0.0,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1514036437299568
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473684
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "R39_WIDE",
+      "rho": 0.25,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0995219520937773
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8571428571428571,
+        0.1428571428571429
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "R39_WIDE",
+      "rho": 0.5,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0462608172201844
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.9411764705882353,
+        0.05882352941176472
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "optimized",
+      "profile": "R39_WIDE",
+      "rho": 0.0,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1519035137994014
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473684
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "optimized",
+      "profile": "R39_WIDE",
+      "rho": 0.25,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1000218221632219
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8571428571428571,
+        0.1428571428571429
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "optimized",
+      "profile": "R39_WIDE",
+      "rho": 0.5,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.046760687289629
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.9411764705882353,
+        0.05882352941176472
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.0,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1490155434521792
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473684
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.25,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0971338518159997
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8571428571428571,
+        0.1428571428571429
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.5,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0438727169424067
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.9411764705882353,
+        0.05882352941176472
+      ],
+      "counts": [
+        1,
+        2
+      ],
+      "mode": "optimized",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.0,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1495014527577347
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473684
+      ],
+      "counts": [
+        1,
+        2
+      ],
+      "mode": "optimized",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.25,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0976197611215552
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    },
+    {
+      "belief": [
+        0.8571428571428571,
+        0.1428571428571429
+      ],
+      "counts": [
+        1,
+        2
+      ],
+      "mode": "optimized",
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.5,
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0443586262479623
+      },
+      "selection": "REQUEST_MODE_DIAGNOSTIC"
+    }
+  ],
+  "contexts_checked": 12,
+  "current_boot": "40ed35c6-2d7e-4e01-9db3-ddb29fbd74cc",
+  "current_runner": "GitHub Actions 1000449541",
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "global_action": "NO_CHANGE",
+  "journal_head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+  "new_worker_trials": 0,
+  "old_new_normal_optimized_byte_identical": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "runner_name_distinct": true,
+  "sandbox_boot": "NO_DATA",
+  "sandbox_boot_comparison": "NO_DATA",
+  "sandbox_runner": "GitHub Actions 1000449540",
+  "status": "R41_INDEPENDENT_REPLAY_PASS",
+  "synthetic_reentry_only": true
+}
