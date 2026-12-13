@@ -1,0 +1,124 @@
+{
+  "adoption": false,
+  "authority": false,
+  "cases": {
+    "200_transport_failure": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "curl_exit": 18,
+          "http_status": "200"
+        }
+      ],
+      "delays_seconds": [
+        2,
+        4,
+        8,
+        16,
+        30
+      ],
+      "max_attempts": 6,
+      "retry_only_http_404": true,
+      "success": false
+    },
+    "403_fail_closed": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "curl_exit": 22,
+          "http_status": "403"
+        }
+      ],
+      "delays_seconds": [
+        2,
+        4,
+        8,
+        16,
+        30
+      ],
+      "max_attempts": 6,
+      "retry_only_http_404": true,
+      "success": false
+    },
+    "404_exhausted": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 2,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 3,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 4,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 5,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 6,
+          "curl_exit": 22,
+          "http_status": "404"
+        }
+      ],
+      "delays_seconds": [
+        2,
+        4,
+        8,
+        16,
+        30
+      ],
+      "max_attempts": 6,
+      "retry_only_http_404": true,
+      "success": false
+    },
+    "404_then_200": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 2,
+          "curl_exit": 22,
+          "http_status": "404"
+        },
+        {
+          "attempt": 3,
+          "curl_exit": 0,
+          "http_status": "200"
+        }
+      ],
+      "delays_seconds": [
+        2,
+        4,
+        8,
+        16,
+        30
+      ],
+      "max_attempts": 6,
+      "retry_only_http_404": true,
+      "success": true
+    }
+  },
+  "current_main_certified": false,
+  "execution_permission": false,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "status": "RETRY_SELFTEST_PASS"
+}
