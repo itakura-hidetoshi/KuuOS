@@ -1,0 +1,23 @@
+{
+  "Native_execution_performed": false,
+  "artifacts": {
+    "R12": {
+      "CRC": "PASS",
+      "artifact_id": 16649367396,
+      "bytes": 6208179,
+      "members": 968,
+      "sha256": "f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf"
+    },
+    "R23": {
+      "CRC": "PASS",
+      "artifact_id": 15957991959,
+      "bytes": 39616,
+      "members": 12,
+      "sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05"
+    }
+  },
+  "historical_environment_substituted": false,
+  "schema": "r66-r17-r14-input-artifacts-v1",
+  "status": "PASS",
+  "substitute_fixture": false
+}

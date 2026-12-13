@@ -1,0 +1,83 @@
+{
+  "actual_kernel_entrypoint_called": true,
+  "authority": false,
+  "continuous_domain_proof_claimed": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "current_reads_skipped": false,
+  "endpoint_agreement": true,
+  "endpoint_count": 8,
+  "endpoint_policy_set": [
+    "SLOW_DOWN_AND_REOBSERVE"
+  ],
+  "environment_unchanged": true,
+  "execution_permission": false,
+  "full_original_native_oracle_completed": false,
+  "future_only": true,
+  "grants_clinical_authority": false,
+  "grants_completed_identity_authority": false,
+  "grants_execution_authority": false,
+  "grants_final_commitment_authority": false,
+  "grants_memory_overwrite_authority": false,
+  "grants_theorem_authority": false,
+  "grants_truth_authority": false,
+  "hard_boundary_overrode_lower_proxy_energy": true,
+  "headroom_135_certified": false,
+  "historical_clock_substituted": false,
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "native_cycles_executed": false,
+  "native_selection_changed": false,
+  "negative_cases": [
+    "claimed_authority",
+    "claimed_Native_completion",
+    "claimed_performance",
+    "forged_saved_runner",
+    "source_status_unverified",
+    "forged_receipt_digest",
+    "unknown_overhead_replaced_with_zero",
+    "missing_overhead_observation",
+    "prefix_claimed_complete",
+    "removed_CPU_cutoff",
+    "changed_kernel_byte",
+    "changed_receipt_byte",
+    "missing_receipt",
+    "symlink_receipt",
+    "nonfinite_proxy",
+    "boolean_proxy",
+    "changed_prepared_advice",
+    "missing_prepared_advice"
+  ],
+  "original_sources_unchanged": true,
+  "performance_certified": false,
+  "prepared_advice_rederived_before_use": true,
+  "primary_selected_policy": "SLOW_DOWN_AND_REOBSERVE",
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "schema": "r66-r17-r14-active-observation-selftest-v1",
+  "serializer_selection_changed": false,
+  "source_pins": {
+    "research/minimal_core/analysis/r66_r17_r12_cost_findings_20261213.json": {
+      "git_blob": "4664728f7a9d24d4689135a230f311a333a0d7e9",
+      "sha256": "c5f5c10217a2ee0d9012e79e9ce6d25c54b6cfa00ecc2d6163834773a4296788"
+    },
+    "research/minimal_core/analysis/r66_r17_r13_completed_preflight_post_audit_20261213.json": {
+      "git_blob": "9cc38da63096b9d244539859b791355dc9b24de2",
+      "sha256": "c5527da1ca9f6cde3e0e7ad58c25c286a5fd3bebf6290a1da1dfa8345f2b7c0f"
+    },
+    "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/r66-r17-r13-result.json": {
+      "git_blob": "129eedd6a7208923119e7a43059e5b8d4e3f8ac6",
+      "sha256": "7333065a4956f5ea1fb145a5a4f64dceebed6abeb63161ab2e3d4af7cf35e677"
+    },
+    "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/receipt.json": {
+      "git_blob": "336d8af60b13aa769e6de8e7390129ac67cfd5f8",
+      "sha256": "7cad2a573171e897e8273622437431b6f33037bcab9bd84ae4587e7f05a81bb2"
+    },
+    "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py": {
+      "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+      "sha256": "628f42f87bb1fc4660e94823bd80cda04b0b06f8653b9a1df302cbe67d1dc7a1"
+    }
+  },
+  "status": "PASS",
+  "unknown_overhead_preserved": true
+}

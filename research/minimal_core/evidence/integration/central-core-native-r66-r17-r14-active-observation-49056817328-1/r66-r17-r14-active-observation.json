@@ -1,0 +1,915 @@
+{
+  "actual_retained_kernel_called": true,
+  "authority": false,
+  "automatic_adoption_permitted": false,
+  "candidate": {
+    "Native_cycles_requested": false,
+    "R23_archive_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "candidate_id": "MEASURE_NO_CHANGE_OBSERVER_OVERHEAD",
+    "description": "Measure NO_CHANGE observer overhead on fixed original signed journals",
+    "fixed_native_source_ref": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "measurement_executed": false,
+    "native_qualification_changed": false,
+    "original_replay_and_serializer_unchanged": true,
+    "original_resource_contract": {
+      "cpu_limit_usec": 180000000,
+      "headroom_target_usec": 135000000,
+      "wall_limit_ns": 240000000000
+    },
+    "serializer_adoption_requested": false,
+    "status": "UNEXECUTED_RESEARCH_PROPOSAL"
+  },
+  "continuous_domain_proof_claimed": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "current_reads_skipped": false,
+  "endpoint_agreement": true,
+  "endpoint_policy_set": [
+    "SLOW_DOWN_AND_REOBSERVE"
+  ],
+  "endpoint_scenarios": [
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.07,
+          "preference_misalignment": 0.32,
+          "risk": 0.25
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 0.85,
+          "preference_misalignment": 0.25,
+          "risk": 0.0
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.55,
+          "risk": 0.35
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.57,
+          "preference_misalignment": 0.12,
+          "risk": 0.0
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.2,
+          "expected_free_energy": 1.02,
+          "preference_misalignment": 0.45,
+          "risk": 0.0
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.15,
+          "preference_misalignment": 0.1,
+          "risk": 0.0
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 0.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 0.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 0.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 0,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.32,
+          "preference_misalignment": 0.32,
+          "risk": 0.25
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 0.85,
+          "preference_misalignment": 0.25,
+          "risk": 0.0
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.05,
+          "expected_free_energy": 1.4,
+          "preference_misalignment": 0.55,
+          "risk": 0.35
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.57,
+          "preference_misalignment": 0.12,
+          "risk": 0.0
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.2,
+          "expected_free_energy": 1.02,
+          "preference_misalignment": 0.45,
+          "risk": 0.0
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.15,
+          "preference_misalignment": 0.1,
+          "risk": 0.0
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 1.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 0.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 0.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 1,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.25,
+          "preference_misalignment": 0.5,
+          "risk": 0.25
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 0.85,
+          "preference_misalignment": 0.25,
+          "risk": 0.0
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.55,
+          "risk": 0.35
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.57,
+          "preference_misalignment": 0.12,
+          "risk": 0.0
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.5,
+          "expected_free_energy": 0.31,
+          "preference_misalignment": 0.04,
+          "risk": 0.0
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.15,
+          "preference_misalignment": 0.1,
+          "risk": 0.0
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 0.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 0.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 1.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 2,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.5,
+          "preference_misalignment": 0.5,
+          "risk": 0.25
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 0.85,
+          "preference_misalignment": 0.25,
+          "risk": 0.0
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.05,
+          "expected_free_energy": 1.4,
+          "preference_misalignment": 0.55,
+          "risk": 0.35
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.57,
+          "preference_misalignment": 0.12,
+          "risk": 0.0
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.5,
+          "expected_free_energy": 0.31,
+          "preference_misalignment": 0.04,
+          "risk": 0.0
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.15,
+          "preference_misalignment": 0.1,
+          "risk": 0.0
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 1.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 0.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 1.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 3,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.27,
+          "preference_misalignment": 0.32,
+          "risk": 0.45
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.68,
+          "preference_misalignment": 0.08,
+          "risk": 0.15
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.75,
+          "preference_misalignment": 0.55,
+          "risk": 0.65
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.3,
+          "expected_free_energy": 0.9,
+          "preference_misalignment": 0.35,
+          "risk": 0.25
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.2,
+          "expected_free_energy": 1.17,
+          "preference_misalignment": 0.45,
+          "risk": 0.15
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.25,
+          "preference_misalignment": 0.1,
+          "risk": 0.1
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 0.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 1.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 0.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 4,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.52,
+          "preference_misalignment": 0.32,
+          "risk": 0.45
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.68,
+          "preference_misalignment": 0.08,
+          "risk": 0.15
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.05,
+          "expected_free_energy": 1.7,
+          "preference_misalignment": 0.55,
+          "risk": 0.65
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.3,
+          "expected_free_energy": 0.9,
+          "preference_misalignment": 0.35,
+          "risk": 0.25
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.2,
+          "expected_free_energy": 1.17,
+          "preference_misalignment": 0.45,
+          "risk": 0.15
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.25,
+          "preference_misalignment": 0.1,
+          "risk": 0.1
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 1.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 1.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 0.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 5,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.5,
+          "risk": 0.45
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.68,
+          "preference_misalignment": 0.08,
+          "risk": 0.15
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.75,
+          "preference_misalignment": 0.55,
+          "risk": 0.65
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.3,
+          "expected_free_energy": 0.9,
+          "preference_misalignment": 0.35,
+          "risk": 0.25
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.5,
+          "expected_free_energy": 0.46,
+          "preference_misalignment": 0.04,
+          "risk": 0.15
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.25,
+          "preference_misalignment": 0.1,
+          "risk": 0.1
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 0.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 1.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 1.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 6,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    },
+    {
+      "hard_constraint_active": null,
+      "policy_free_energy_table": {
+        "BRANCH_EXPLORE_LIGHTLY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.4,
+          "epistemic_value": 0.0,
+          "expected_free_energy": 1.7,
+          "preference_misalignment": 0.5,
+          "risk": 0.45
+        },
+        "CONTINUE_AFTER_COMPACT": {
+          "ambiguity": 0.3,
+          "control_cost": 0.3,
+          "epistemic_value": 0.15,
+          "expected_free_energy": 0.68,
+          "preference_misalignment": 0.08,
+          "risk": 0.15
+        },
+        "CONTINUE_HARMONIZED": {
+          "ambiguity": 0.45,
+          "control_cost": 0.1,
+          "epistemic_value": 0.05,
+          "expected_free_energy": 1.7,
+          "preference_misalignment": 0.55,
+          "risk": 0.65
+        },
+        "CONTINUE_WITH_COMPACT_MONITOR": {
+          "ambiguity": 0.35,
+          "control_cost": 0.25,
+          "epistemic_value": 0.3,
+          "expected_free_energy": 0.9,
+          "preference_misalignment": 0.35,
+          "risk": 0.25
+        },
+        "HOLD_WITH_RECOVERY": {
+          "ambiguity": 0.35,
+          "control_cost": 0.42,
+          "epistemic_value": 0.5,
+          "expected_free_energy": 0.46,
+          "preference_misalignment": 0.04,
+          "risk": 0.15
+        },
+        "QUARANTINE_WITH_RETURN_PATH": {
+          "ambiguity": 0.35,
+          "control_cost": 0.55,
+          "epistemic_value": 0.25,
+          "expected_free_energy": 1.45,
+          "preference_misalignment": 0.65,
+          "risk": 0.15
+        },
+        "SLOW_DOWN_AND_REOBSERVE": {
+          "ambiguity": 0.15,
+          "control_cost": 0.35,
+          "epistemic_value": 0.45,
+          "expected_free_energy": 0.25,
+          "preference_misalignment": 0.1,
+          "risk": 0.1
+        }
+      },
+      "policy_selection_reason": "min_expected_free_energy",
+      "proxy_inputs": {
+        "action_drive": 1.0,
+        "boundary_pressure": 0.0,
+        "density_pressure": 1.0,
+        "nihilism_risk": 0.0,
+        "recovery_need": 1.0,
+        "uncertainty": 1.0
+      },
+      "scenario_index": 7,
+      "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+    }
+  ],
+  "endpoint_scope": "Exactly eight 0/1 endpoint combinations of density/recovery/action; nihilism stays the unused design neutral 0",
+  "evidence_source_ref": "5aebb154882dbb45e9972f50150a15af2afa6545",
+  "execution_permission": false,
+  "formal_theorem_claimed": false,
+  "full_original_native_oracle_completed": false,
+  "future_only": true,
+  "grants_clinical_authority": false,
+  "grants_completed_identity_authority": false,
+  "grants_execution_authority": false,
+  "grants_final_commitment_authority": false,
+  "grants_memory_overwrite_authority": false,
+  "grants_theorem_authority": false,
+  "grants_truth_authority": false,
+  "headroom_135_certified": false,
+  "historical_clock_substituted": false,
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "kernel_calls": 9,
+  "kernel_entrypoint": "select_policy_by_expected_free_energy",
+  "kernel_verified_at_main_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "module_source": {
+    "git_blob": "082d0eda5ede898073d32ee7fdd1f127260b1af4",
+    "sha256": "5f3eef821d8d9e02946f024e0b6103de95560ca945f15bde8989755183dc4b81"
+  },
+  "native_cycles_executed": false,
+  "native_selection_changed": false,
+  "observations": {
+    "Native_completion_observed": false,
+    "actual_observer_overhead_cpu_ns": null,
+    "evidence_scope": "Exact saved source/receipt bytes and their cross-bindings; no current Native qualification",
+    "full_historical_artifact_reaudit_executed_here": false,
+    "historical_CPU_cutoffs": [
+      {
+        "artifact_member_path": "r17-control-evidence/r65-cycle-normal.json",
+        "bytes": 232087,
+        "candidate_skipped_for_no_change": true,
+        "candidate_verification_head": "da9fd70bcaf9bf1a1176990ed2fed9c29c6229a2",
+        "cgroup_cpu_usec": 178495739,
+        "cpu_limit_usec": 180000000,
+        "drained": true,
+        "elapsed_ns": 177460011603,
+        "exit_code": -9,
+        "external_monitor_cpu_usec": 1544206,
+        "kill_issued": true,
+        "main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+        "mode": "normal",
+        "outcome_reference": {
+          "artifact_member_path": "r66-r17-r4-cycle-control-normal.json",
+          "bytes": 4287,
+          "sha256": "9f25d507e6fdbae85179432547e9a3cf4a6cfee8dba9def9882644ce1439682d"
+        },
+        "refusal": "CPU_BUDGET",
+        "remaining_child_groups": {
+          "kuuos-r37-cf6bb450a0d143b1aeba70937d65d1b2": {
+            "cpu": {
+              "system_usec": 6689191,
+              "usage_usec": 82660628,
+              "user_usec": 75971436
+            },
+            "inode": 7338,
+            "populated": 0
+          }
+        },
+        "remaining_child_groups_unpopulated": true,
+        "serializer_plan_sha256": "2445d9ac17b217224e060484e10f8a4a9dc4ae5ed747e52c8f12dd42cd85dc36",
+        "sha256": "7141904d9c755bc1c301ef98847564163f79cfa1818330ee06cdcf8f9fc167b5",
+        "total_cpu_usec": 180039945,
+        "wall_limit_ns": 240000000000
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/r65-cycle-optimized.json",
+        "bytes": 229926,
+        "candidate_skipped_for_no_change": true,
+        "candidate_verification_head": "da9fd70bcaf9bf1a1176990ed2fed9c29c6229a2",
+        "cgroup_cpu_usec": 178444188,
+        "cpu_limit_usec": 180000000,
+        "drained": true,
+        "elapsed_ns": 176146806113,
+        "exit_code": -9,
+        "external_monitor_cpu_usec": 1594238,
+        "kill_issued": true,
+        "main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+        "mode": "optimized",
+        "outcome_reference": {
+          "artifact_member_path": "r66-r17-r4-cycle-control-optimized.json",
+          "bytes": 4290,
+          "sha256": "3309393a8f02eb489e33422c08dd3602ee9a92e60734b83f46cd1c22c58d3c9f"
+        },
+        "refusal": "CPU_BUDGET",
+        "remaining_child_groups": {
+          "kuuos-r37-bbaaf739828a45088bd461506a315e9c": {
+            "cpu": {
+              "system_usec": 5910892,
+              "usage_usec": 81301483,
+              "user_usec": 75390591
+            },
+            "inode": 7562,
+            "populated": 0
+          }
+        },
+        "remaining_child_groups_unpopulated": true,
+        "serializer_plan_sha256": "2445d9ac17b217224e060484e10f8a4a9dc4ae5ed747e52c8f12dd42cd85dc36",
+        "sha256": "6b468bebdef4bc9ef86859a04d02367d3e33977b8b32c42ce754fd389cb94ab1",
+        "total_cpu_usec": 180038426,
+        "wall_limit_ns": 240000000000
+      }
+    ],
+    "historical_boot": "4e94d6d4-8651-4fc1-97c4-91c52b5d21cf",
+    "historical_identity_used_as_current": false,
+    "historical_runner": "GitHub Actions 1000449319",
+    "native_execution_eligibility": "HOLD",
+    "prefix_only": true,
+    "prefix_references": [
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-r10-parent-cost-normal-27509.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "mode": "normal",
+        "pid": 27509,
+        "sha256": "4249ee0abf2f9db1ec49331e7bbc2412233615d2c8c87823fa14c1e8e484c0ab"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-r10-parent-cost-optimized-28123.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "mode": "optimized",
+        "pid": 28123,
+        "sha256": "9e1babd2c3f68d222bf4337fad6e650b043dca34df0e70c8de5c8fb36bad1a7e"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-r10-parent-cost-normal-27537.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "mode": "normal",
+        "pid": 27537,
+        "sha256": "3dca4e9742b4fd899dff805562cf6059efb53019d7fdbab286be7a37559b260c"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-r10-parent-cost-optimized-28151.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "mode": "optimized",
+        "pid": 28151,
+        "sha256": "627daff5aaede52024601be9102f7ab706e8f7efe9e97633fc7d73d42e09a861"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-normal-27513.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "mode": "normal",
+        "pid": 27513,
+        "sha256": "bb7c0b7239f0234c609a2f914cce3df56e1776680ea0bb7a840d4978339e89bb"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-optimized-28127.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "old",
+        "mode": "optimized",
+        "pid": 28127,
+        "sha256": "46d8f55745a8c4e6a87022c28007cc2e2d45480c5abae42722fefdacb6a98c51"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-normal-27541.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "mode": "normal",
+        "pid": 27541,
+        "sha256": "8e28c06abd066483bf1b32b6bd11da8a22a115eb33c196454d58d169aa885e2e"
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-optimized-28155.jsonl",
+        "complete_lifetime_claimed": false,
+        "kind": "fresh",
+        "mode": "optimized",
+        "pid": 28155,
+        "sha256": "50bd6726734f7419e5ea4f4e3c084c8a81995433a6787cbadbdf9a4bb6d129e0"
+      }
+    ],
+    "saved_R13_diagnostic_status": "PASS_DIAGNOSTIC_EVIDENCE_REAUDIT",
+    "saved_R13_run_id": 49052378579,
+    "serializer_selection": "NO_CHANGE",
+    "unknown_observations": {
+      "actual_total_observer_overhead_cpu_ns": null,
+      "completed_full_native_oracle_result": null,
+      "helper_target_classification_overhead_cpu_ns": null,
+      "original_seal_exclusive_cpu_ns": null,
+      "parent_cross_observer_overlap_cpu_ns": null,
+      "per_call_frame_and_clock_overhead_cpu_ns": null,
+      "per_call_guard_overhead_cpu_ns": null,
+      "reason": "Existing counters intentionally mix original callees, guards, bookkeeping and observer overlap. Missing values remain NO_DATA.",
+      "unassigned_wrapper_cpu_ns": null,
+      "unrecorded_tail_cpu_ns": null
+    }
+  },
+  "performance_certified": false,
+  "policy_is_advisory_not_Native_choice": true,
+  "primary_advisory": {
+    "hard_constraint_active": null,
+    "policy_free_energy_table": {
+      "BRANCH_EXPLORE_LIGHTLY": {
+        "ambiguity": 0.35,
+        "control_cost": 0.4,
+        "epistemic_value": 0.25,
+        "expected_free_energy": 1.07,
+        "preference_misalignment": 0.32,
+        "risk": 0.25
+      },
+      "CONTINUE_AFTER_COMPACT": {
+        "ambiguity": 0.3,
+        "control_cost": 0.3,
+        "epistemic_value": 0.0,
+        "expected_free_energy": 0.85,
+        "preference_misalignment": 0.25,
+        "risk": 0.0
+      },
+      "CONTINUE_HARMONIZED": {
+        "ambiguity": 0.45,
+        "control_cost": 0.1,
+        "epistemic_value": 0.0,
+        "expected_free_energy": 1.45,
+        "preference_misalignment": 0.55,
+        "risk": 0.35
+      },
+      "CONTINUE_WITH_COMPACT_MONITOR": {
+        "ambiguity": 0.35,
+        "control_cost": 0.25,
+        "epistemic_value": 0.15,
+        "expected_free_energy": 0.57,
+        "preference_misalignment": 0.12,
+        "risk": 0.0
+      },
+      "HOLD_WITH_RECOVERY": {
+        "ambiguity": 0.35,
+        "control_cost": 0.42,
+        "epistemic_value": 0.2,
+        "expected_free_energy": 1.02,
+        "preference_misalignment": 0.45,
+        "risk": 0.0
+      },
+      "QUARANTINE_WITH_RETURN_PATH": {
+        "ambiguity": 0.35,
+        "control_cost": 0.55,
+        "epistemic_value": 0.25,
+        "expected_free_energy": 1.45,
+        "preference_misalignment": 0.65,
+        "risk": 0.15
+      },
+      "SLOW_DOWN_AND_REOBSERVE": {
+        "ambiguity": 0.15,
+        "control_cost": 0.35,
+        "epistemic_value": 0.45,
+        "expected_free_energy": 0.15,
+        "preference_misalignment": 0.1,
+        "risk": 0.0
+      }
+    },
+    "policy_selection_reason": "min_expected_free_energy",
+    "proxy_inputs": {
+      "action_drive": 0.0,
+      "boundary_pressure": 0.0,
+      "density_pressure": 0.0,
+      "nihilism_risk": 0.0,
+      "recovery_need": 0.0,
+      "uncertainty": 1.0
+    },
+    "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+  },
+  "production_activation": false,
+  "proxy_kind": "explicit_research_design_not_daemon_state",
+  "proxy_mapping": {
+    "action_drive": "0 is an unused-coordinate design neutral value, not an observed action state",
+    "boundary_pressure": "0 only after exact source/receipt/scope validation; corrupt or missing evidence refuses before kernel execution",
+    "density_pressure": "0 is an unused-coordinate design neutral value, not an observed density",
+    "nihilism_risk": "0 is an unused-coordinate design neutral value, not a claim about nihilism",
+    "recovery_need": "0 is an unused-coordinate design neutral value, not an observed recovery state",
+    "uncertainty": "1 is the design indicator for still-unseparated observer overhead in censored prefixes; not measured statistical uncertainty"
+  },
+  "proxy_units": "dimensionless_design_constants_not_probabilities_or_CPU_seconds",
+  "qualification_results_cached": false,
+  "scenario_disagreement_obstruction": null,
+  "schema": "r66-r17-r14-active-observation-v1",
+  "serializer_selection_changed": false,
+  "source_historical_audit_is_not_current_identity": true,
+  "source_pins": {
+    "research/minimal_core/analysis/r66_r17_r12_cost_findings_20261213.json": {
+      "git_blob": "4664728f7a9d24d4689135a230f311a333a0d7e9",
+      "sha256": "c5f5c10217a2ee0d9012e79e9ce6d25c54b6cfa00ecc2d6163834773a4296788"
+    },
+    "research/minimal_core/analysis/r66_r17_r13_completed_preflight_post_audit_20261213.json": {
+      "git_blob": "9cc38da63096b9d244539859b791355dc9b24de2",
+      "sha256": "c5527da1ca9f6cde3e0e7ad58c25c286a5fd3bebf6290a1da1dfa8345f2b7c0f"
+    },
+    "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/r66-r17-r13-result.json": {
+      "git_blob": "129eedd6a7208923119e7a43059e5b8d4e3f8ac6",
+      "sha256": "7333065a4956f5ea1fb145a5a4f64dceebed6abeb63161ab2e3d4af7cf35e677"
+    },
+    "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/receipt.json": {
+      "git_blob": "336d8af60b13aa769e6de8e7390129ac67cfd5f8",
+      "sha256": "7cad2a573171e897e8273622437431b6f33037bcab9bd84ae4587e7f05a81bb2"
+    },
+    "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py": {
+      "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+      "sha256": "628f42f87bb1fc4660e94823bd80cda04b0b06f8653b9a1df302cbe67d1dc7a1"
+    }
+  },
+  "status": "ADVISORY_MEASUREMENT_CANDIDATE",
+  "unknown_CPU_attribution_preserved": true
+}
