@@ -1,0 +1,147 @@
+{
+  "Git_blobs_including_receipt": 9,
+  "ZIP_CRC": "PASS",
+  "actual_argv_preflight": {
+    "Native_cycle_executed": false,
+    "finish_command_executed": false,
+    "main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+    "prior_audit_blob": "2c0dbd3d29827e8b403f7a7b9c4c8351c8877143",
+    "status": "PASS",
+    "timer_blob": "5277ac76d0cb0f25652ac632e87e4b087e0d9d40",
+    "verification_head": "e5aadb70cba3031c2c42b92cac622493eff3d43c",
+    "verification_tree": "454c70dbe8066ba1b601a974edd9bff3e980857d"
+  },
+  "all_member_receipt_SHA256_and_Git_bytes_match": true,
+  "artifact_bytes": 9740,
+  "artifact_id": 16650022000,
+  "artifact_members": 8,
+  "artifact_sha256": "fb82c937121888c5079a238aae0b84ab6c31fbb9bb8e3ec56cf314fcd7f2d74a",
+  "authority": false,
+  "candidate_commit": "e5aadb70cba3031c2c42b92cac622493eff3d43c",
+  "candidate_tree": "454c70dbe8066ba1b601a974edd9bff3e980857d",
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "diagnostic_only": true,
+  "evidence_commit": "5b0a0bace850ac551ef1e28ded7779159f5d82c1",
+  "evidence_subtree": "db10ab6c796f06bb0415e35a54af6ea652fcecc4",
+  "evidence_tree": "fe24283757d31586d1af0082d81924a38a905340",
+  "execution_permission": false,
+  "finish_command_executed": false,
+  "full_original_native_oracle_completed": false,
+  "headroom_135_certified": false,
+  "historical_R12_reaudit": {
+    "CPU_records_are_censored": true,
+    "Git_blobs_including_receipt": 969,
+    "artifact_id": 16649367396,
+    "artifact_members": 968,
+    "artifact_sha256": "f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf",
+    "boundary_positive_count": 4,
+    "boundary_refusal_count": 36,
+    "candidate_cycle_count": 0,
+    "candidate_sources": 29,
+    "control_normal_CPU_usec": 180039945,
+    "control_optimized_CPU_usec": 180038426,
+    "full_Git_checkout_audit_executed_in_R13_CI": true,
+    "normal_optimized_negative_cases": [
+      "changed_archive_byte",
+      "forged_historical_runner",
+      "forged_raw_median",
+      "truncated_boundary_journal",
+      "claimed_candidate_cycle",
+      "invented_post_cycle_timer",
+      "claimed_completed_control"
+    ],
+    "raw_selection_and_recorded_scope_equal_independent_local_reaudit": true,
+    "selection": "NO_CHANGE",
+    "status": "PASS"
+  },
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "job_conclusion": "success",
+  "job_id": 150884228146,
+  "member_bindings": {
+    "r66-r17-r13-prior-selftest-normal.json": {
+      "bytes": 866,
+      "git_blob": "ee483961e461a7129a15e7b34e7e1f59c76cbc58",
+      "sha256": "ba8bbab35b1fef7b905f645f23bfdc206aaa01a0b1de6c32fc74cd5d930c3fb8"
+    },
+    "r66-r17-r13-prior-selftest-optimized.json": {
+      "bytes": 866,
+      "git_blob": "ee483961e461a7129a15e7b34e7e1f59c76cbc58",
+      "sha256": "ba8bbab35b1fef7b905f645f23bfdc206aaa01a0b1de6c32fc74cd5d930c3fb8"
+    },
+    "r66-r17-r13-r12-prior-audit.json": {
+      "bytes": 9693,
+      "git_blob": "732766a97c727c6c148dc23cb0ddb4d49ccd4136",
+      "sha256": "18813b3581a0c4899e2bf0c6836ea59b785f4bd48279b60be089cbf03d5208fd"
+    },
+    "r66-r17-r13-result.json": {
+      "bytes": 1888,
+      "git_blob": "129eedd6a7208923119e7a43059e5b8d4e3f8ac6",
+      "sha256": "7333065a4956f5ea1fb145a5a4f64dceebed6abeb63161ab2e3d4af7cf35e677"
+    },
+    "r66-r17-r13-timer-selftest-normal.json": {
+      "bytes": 945,
+      "git_blob": "86f46dece7dfb1e38b14a70b37f154510e8f148b",
+      "sha256": "10e964905dc0f6b83a971d3359f0d062db6230f064969dc15c0825080a226008"
+    },
+    "r66-r17-r13-timer-selftest-optimized.json": {
+      "bytes": 945,
+      "git_blob": "86f46dece7dfb1e38b14a70b37f154510e8f148b",
+      "sha256": "10e964905dc0f6b83a971d3359f0d062db6230f064969dc15c0825080a226008"
+    },
+    "r66-r17-r13-workflow-preflight-normal.json": {
+      "bytes": 2244,
+      "git_blob": "ebc2de1a52c26c00f67a040cbe1320be50128136",
+      "sha256": "88a2f0c68ea88fdb8b69a8b1a7f7c3b4e3b565280b55eb783c426a158b0792cb"
+    },
+    "r66-r17-r13-workflow-preflight-optimized.json": {
+      "bytes": 2244,
+      "git_blob": "ebc2de1a52c26c00f67a040cbe1320be50128136",
+      "sha256": "88a2f0c68ea88fdb8b69a8b1a7f7c3b4e3b565280b55eb783c426a158b0792cb"
+    },
+    "receipt.json": {
+      "bytes": 2813,
+      "git_blob": "336d8af60b13aa769e6de8e7390129ac67cfd5f8",
+      "sha256": "7cad2a573171e897e8273622437431b6f33037bcab9bd84ae4587e7f05a81bb2"
+    }
+  },
+  "new_Native_cycles_executed": false,
+  "normal_optimized_reports_identical": [
+    "prior-selftest",
+    "timer-selftest",
+    "workflow-preflight"
+  ],
+  "performance_certified": false,
+  "post_cycle_CPU_measured": false,
+  "prior_R1_R11_chain_reexecuted": false,
+  "production_activation": false,
+  "run_conclusion": "success",
+  "run_id": 49052378579,
+  "schema": "r66-r17-r13-completed-diagnostic-post-audit-v1",
+  "status": "PASS_DIAGNOSTIC_EVIDENCE_REAUDIT",
+  "timer_selftest": {
+    "exit_7_preserved": true,
+    "measurement_is_Native_performance": false,
+    "negative_cases": [
+      "arbitrary_operation",
+      "relative_python",
+      "missing_isolation",
+      "other_main",
+      "previous_R8_main",
+      "unconfigured_R13_main",
+      "relative_argument",
+      "previous_R8_output",
+      "previous_R12_output",
+      "existing_output"
+    ],
+    "normal_optimized_identical": true,
+    "signal_15_status_143_preserved": true,
+    "status": "PASS"
+  },
+  "unresolved_obstructions": [
+    "R12 controls remain CPU_BUDGET failures",
+    "No completed Native performance comparison or 135 CPU-second headroom certificate",
+    "Timer actual source binding preflight is not finish execution"
+  ]
+}
