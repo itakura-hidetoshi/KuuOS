@@ -1,0 +1,39 @@
+{
+  "schema": "qi-v679-kernel-reobserve-r2-repair.v1",
+  "base": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "r1_failure": {
+    "run": 49064278870,
+    "artifact": 16655606147,
+    "sha256": "b311a4632564216685744f550b8e4fb1324cbc0a51190af2c99016a04339b46e",
+    "crc_count": 28
+  },
+  "old_packet": {
+    "artifact": 16647926737,
+    "crc_count": 19,
+    "sha256": "4bed862e52643d55470fdfde40a1859520a3ff1f86d6b7c7fbc65da4982dc3ed"
+  },
+  "old_independent": {
+    "artifact": 16646111095,
+    "sha256": "92c2599e97f16cb55eec1e3d5c6a6fbbf3ed1b7e32bec5b0addb138f111e63d6",
+    "crc_count_in_metadata": 334
+  },
+  "observed": {
+    "count": 11,
+    "all_pretty_types_equal": true,
+    "all_universe_parameters_equal": true,
+    "all_type_constants_equal": true,
+    "all_proof_constants_equal": true,
+    "all_axioms_equal": true,
+    "exact_raw_repr_change": "two occurrences per type of the scratch-module hygienic name prefix (no other differences in these 11 type strings)",
+    "old_direct_log_sha256": "4005dbe1e0b8a34d6d7454c29fc3dab1e81ebe53acda54aa8d236586b1a84d6b"
+  },
+  "repair": [
+    "recreate original scratch relative module path and original group indices 0-3",
+    "recreate original selected theorem order and require exact historical scratch file bytes",
+    "append new leaf as group 4",
+    "require original raw type SHA-256 and all prior strict comparison fields, no normalized acceptance",
+    "reaudit actual failed evidence and old independent archive in CI"
+  ],
+  "new_math_candidate": false,
+  "proof_authority": false
+}
