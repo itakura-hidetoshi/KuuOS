@@ -239,3 +239,4 @@
 - 09.11：[本住の否定はどこまで及ぶか](readings/09-11.md)・[Lean単体検査](verification/09-11-lean-web-01.md)。
 - 09.12：[三時の被覆と、各時の否定](readings/09-12.md)・[Lean単体検査](verification/09-12-lean-web-01.md)。観本住品の最終偈。
 - 10.01：[役割、別異性、独立性、言説](readings/10-01.md)・[Lean単体検査](verification/10-01-lean-web-01.md)。
+- 10.02：[一条件への非依存、常燃、人功、作用対象](readings/10-02.md)・[Lean単体検査](verification/10-02-lean-web-01.md)。
