@@ -249,3 +249,4 @@
 - 10.09：[既成のものを成立させるとは何か](readings/10-09.md)・[Lean単体検査](verification/10-09-lean-web-01.md)。
 - 10.10：[同時に成り立つことと互いを成立させること](readings/10-10.md)・[Lean単体検査](verification/10-10-lean-web-01.md)。
 - 10.11：[初成立と条件付きの維持](readings/10-11.md)・[Lean単体検査](verification/10-11-lean-web-01.md)。
+- 10.12：[依存と非依存を退ける理由](readings/10-12.md)・[Lean単体検査](verification/10-12-lean-web-01.md)。
