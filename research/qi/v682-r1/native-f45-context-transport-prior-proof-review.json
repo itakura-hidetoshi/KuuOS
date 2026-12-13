@@ -1,0 +1,239 @@
+{
+  "schema": "kuuos.qi.v682.native-f45-context-transport.research-review.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+  "kernel_packet_digest": "f4edff15c5d1e5de6e0c44b9925049f9b3874467fab36b14038f4b8af97f3877",
+  "kernel_packet_independent_receipt": "ddcda36ac4e31b09630ddbd43878073ecd1d5fa8af47f8ce99ce8da0141d9dbc",
+  "scope": "Existing proof comparison and proposed necessary bridge only. No fresh Lean theorem or original CodeAI provider run.",
+  "records": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "classification": "REUSE_EXISTING",
+      "items": "NativeF55P92AssocComparison.leftContext / rightContext and nativeF55P92AssocRouteClass_eq_iff",
+      "comparison": "P92B explicitly supplies tree context constructors for each proof, and quotient equality is precisely P92B comparison existence. It does not transport the additional structural tag."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "classification": "REUSE_EXISTING",
+      "items": "nativeF55P93LeftContextClass, nativeF55P93RightContextClass, nativeF55P93HorizontalClass, nativeF55P93TripleClass_assocNaturality",
+      "comparison": "All on P92B route quotient, not GK4E structural quotient. Naturality after P92B comparison does not establish category unit laws."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocFourCellCoherence.lean",
+      "blob": "7b86558938d42c2984ae3673b6a75268ba94bb60",
+      "classification": "REUSE_EXISTING",
+      "items": "nativeF55P93AssocFourClass_eq_iff",
+      "comparison": "Four-witness quotient of P92B proof terms with fixed raw parallel F54 routes, not the quotient of the routes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "classification": "REUSE_EXISTING",
+      "items": "nativeF55P94VerticalCategory, nativeF55P94Horizontal, nativeF55P94_interchange, nativeF55P94Horizontal_id",
+      "comparison": "Actual local vertical category and two-sided F45-tree context horizontal operation on P92B three-proofs modulo P94A four-cells. Not the desired extension to NativeF55StructuralComparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourCellPresentation.lean",
+      "blob": "a02df963e325c39fb7a64de00518eb0bfd3f18e7",
+      "classification": "PREREQUISITE",
+      "items": "NativeF55P94UnitFourCell",
+      "comparison": "New distinct four-cell signature preserves explicit generators; does not realize missing old source evidence."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94CGroupoidFourPresentation.lean",
+      "blob": "db62eaa9f1c953481ada9bdafa88c9d057677e81",
+      "classification": "PREREQUISITE",
+      "items": "nativeF55P94CGroupoid",
+      "comparison": "Inverse cancellation is separately adjoined for P92B proofs; it is not inferred for the full extended structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55ThreeCategory.lean",
+      "blob": "89e4d471e30a57f2ce459c08bb6605988ddf764b",
+      "classification": "SCOPE_DISTINCT",
+      "items": "nativeF55ThreeCategory, nativeF55ThreeEval_injective",
+      "comparison": "Quotient by shadow relation; not the independent explicit-replacement basis selected for this study."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "classification": "REUSE_EXISTING",
+      "items": "NativeF54StructuralSeam.leftContextCongruence / rightContextCongruence / leftContextTrans / rightContextTrans / leftContextUnit / rightContextUnit; NativeF55StructuralComparison",
+      "comparison": "Source grammar: original(P92B), structural(F54 seam), trans. Existing seam context laws are genuine typed witnesses, suitable for lifting without new generators."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "classification": "REUSE_EXISTING",
+      "items": "nativeGK4H_structuralPrecompose, nativeGK4H_structuralPostcompose, nativeGK4H_structuralCompose_assoc, nativeGK4H_structuralCompose_leftUnit, nativeGK4H_structuralCompose_rightUnit",
+      "comparison": "Pre/postcomposition transports are along F54 routes within fixed Blocks. Proposed bridge is outer F45 tree context (changes Blocks at an endpoint), not another pre/postcomposition."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "classification": "OBSTRUCTION_AND_REUSE",
+      "items": "nativeGK4EStructuralRouteClass_eq_iff, nativeGK4EP92ToStructural_surjective, nativeGK4EP92ToStructural_not_injective, nativeGK4ETowerClass_injective, nativeGK4ETowerClass_collapse",
+      "comparison": "Distinct structural route quotient is already constructed. At each fixed tree the P92B unit tower remains distinct but maps to one structural class. Never claim a faithful extension of old route classes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "classification": "REUSE_EXISTING",
+      "items": "NativeGK4IStage, nativeGK4IStructuralCategory, nativeGK4IGradingFunctor",
+      "comparison": "Actual category already on full F45 stage (two Nat depths and full tree) at fixed polygon and Blocks. Its Hom is GK4E structural route quotient. Do not re-prove this category."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "classification": "PROVED_OBSTRUCTION",
+      "items": "nativeGK4J_no_any_P92B_left_identity, nativeGK4J_no_any_P92B_right_identity, nativeGK4J_no_any_P92B_two_sided_identity, nativeGK4J_no_P92B_global_unit_assignment",
+      "comparison": "For any inhabited F45 tree and fixed GK4H P92B composition, no class can be left/right unit. Conditional zero-rotation leaf count gives leafCount(e)+1=1 against leafCount(e)>0. New structural presentation needed, no assumption weakening."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4StructuralP92ReturnGate.lean",
+      "blob": "f27b48114b33915c8ca67da964ebc48926d429a1",
+      "classification": "PROVED_CONDITIONAL_GATE",
+      "items": "nativeGK4Structural_return_nonempty_iff_seams",
+      "comparison": "A full structural-to-old-P92B return is equivalent to realization of every actual F54 seam in P92B; not unconditional."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5AYOriginalStructuralPhiSeamGate.lean",
+      "blob": "7a79c434b2c432fbac593b2863adba4e4347a6fc",
+      "classification": "CONDITIONAL_GATE_DISTINCT",
+      "items": "NativeGK5AYOriginalPhiSeam, transportP93, transportP89Old",
+      "comparison": "Seam concerns raw P92B.original versus constructor-recursive phi of original F55, conditional local 4-cell transport. Not an automatic global seam."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5CFOriginalPhiTypedPentagonComparison.lean",
+      "blob": "15e2b1026df6ba6ba7e4e7cac63989c4b9190101",
+      "classification": "OBSTRUCTION_AND_REUSE",
+      "items": "nativeGK5CFOriginalSeamPentagon_glue_iff, nativeGK5CFPentagonHigherComparison_iff, nativeGK5CFNoNumericalPentagonToSourceSeam",
+      "comparison": "Numerical RingHom pentagon is not evidence of the actual source seam; genuine seed and parallel higher comparison remain necessary."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellPeifferWordBridge.lean",
+      "blob": "cbac56224cbe0771912260fef19821092dcb0557",
+      "classification": "SCOPE_DISTINCT",
+      "items": "NativeK5StructuralFourCell.precompose_relator_transport, postcompose_relator_transport",
+      "comparison": "Actual four-cell pre/post whiskering and word descent, not outer-tree context lift of entire structural comparison grammar or its higher congruence."
+    },
+    {
+      "path": "formal/Kuu/Presentation.lean",
+      "blob": "b3d8ac68e70b3bc5086eefaca29f24316189095c",
+      "classification": "REUSE_EXISTING",
+      "items": "Kuu.project_exact, Kuu.replacement_context, Kuu.replacement_comp, Kuu.descend, Kuu.descend_unique",
+      "comparison": "Use declared replacement and universal descent, not observer kernel."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "classification": "PROVED_OBSTRUCTION",
+      "items": "selectedV620NativeNoAssoc, selectedV620NativeNoRightUnit",
+      "comparison": "Old native four-cell relation cannot implement structural 3-cell reassociation/units unconditionally; typed extension must remain separate."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "classification": "REUSE_EXISTING_DISTINCT_EXTENSION",
+      "items": "NativeV621Four, NativeV621Five, nativeV621NoOldRealizer",
+      "comparison": "Actual existing explicit formal four/five-cell extension over all raw F54 routes with fixed original F45 endpoints. Pre/post along Tri, not outer-tree context lift across F45 endpoints. Do not infer raw inverse cancellation or old geometric realizer."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeGlobalNativeBicategoryV6_26.lean",
+      "blob": "7e43341a5ecc461748f43f7cc72fc5972ae63d4f",
+      "classification": "SCOPE_DISTINCT",
+      "items": "selectedV626Bicategory",
+      "comparison": "Actual bicategory on selected Fin 9 route data and native flag products; not original global strict 3-category."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteStrictHorizontalPeiffer.lean",
+      "blob": "58beea7f15ecb37591c86e4555c4a3ca96b6e0b2",
+      "classification": "CONDITIONAL_GATE",
+      "items": "NativeC60BBWhiskering, nativeC60BBStrictInterchange_iff, nativeC60BBHorizontal_middleFour_iff",
+      "comparison": "Requires actual typed whiskerings, congruence and exact replacement; no fabricated horizontal composition."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteWhiskeringContextEquivariance.lean",
+      "blob": "f9231103805bef15ba8008e0747893dfc2257170",
+      "classification": "CONDITIONAL_GATE",
+      "items": "nativeC60BGWhiskeringEquivariant_all_iff_letters",
+      "comparison": "Finite context equivariance is conditional on actual frame gates; cannot derive binary horizontal action from unary actions."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60ContextualPeifferMiddleFour.lean",
+      "blob": "e8bce05773eef2882fe251d72d0b0f4d0c974c33",
+      "classification": "CONDITIONAL_GATE",
+      "items": "nativeC60BIMiddleFour_iff_context",
+      "comparison": "Full context Peiffer criterion requires actual typed operations and frame/functoriality hypotheses."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "classification": "REUSE_EXISTING_DIMENSION_DISTINCT",
+      "items": "SelectedV675Space, selectedV675Pre, selectedV675Post, selectedV675Left, selectedV675Right",
+      "comparison": "Contextual Kuu quotient on Four objects and Five arrow histories; does not identify lower raw F54 or Tri endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+      "blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+      "classification": "REUSE_EXISTING_DIMENSION_DISTINCT",
+      "items": "selectedV679IsIso_iff_weight_zero",
+      "comparison": "IsIso iff weight zero only on arrows of SelectedV675Space f g. Not classification of F54 or F55 inverses."
+    }
+  ],
+  "target": {
+    "classification": "PROPOSED_NECESSARY_TYPED_BRIDGE_NOT_ADMITTED",
+    "name": "F45 outer-tree context transport of the complete genuine NativeF55StructuralComparison and descent to the GK4E/GK4I structural route categories",
+    "stage_1": "At fixed p and independent D/E categories and all actual typed Blocks/Nat indices, given w : NativeF55StructuralComparison p r s and later F45 tree t at matching endpoints, construct a term NativeF55StructuralComparison p (.leftContext r t) (.leftContext s t); symmetric right context with earlier tree. Recursion over w: original -> original(P92B context constructor), structural -> structural(F54 seam context congruence), trans -> trans of recursively transported witnesses. No new constructor and no numerical quotient.",
+    "stage_2": "Descend left/right context operations to GK4E structural route quotient by actual witness existence. Package unary F45-tree context operations as functors between the appropriate existing GK4I fixed-Blocks categories, using actual F54 structural left/rightContextUnit and left/rightContextTrans witnesses. Preserve existing P92B-to-structural projection square by raw computation. Distinguish these functors from higher pre/post whiskering at fixed F45 endpoints.",
+    "stage_3": "Next separately study two-variable F45 horizontal composition and genuine middle-four evidence. Do not deduce it merely from unary functoriality. Then study transport of actual 4-cell and higher witnesses under outer contexts, witness-dependent coherence, and explicit obstruction preservation before any global strict 3-category claim."
+  },
+  "search": {
+    "catalog_artifact": 16663886099,
+    "source_files": 2896,
+    "declaration_previews": 35243,
+    "parse_gaps": 0,
+    "method": "Local scan of existing fixed catalog signature previews for NativeF55StructuralComparison and leftContext/rightContext or context/whisker/horizontal/precompose/postcompose in lexical declaration name; GitHub MCP exact source reads and targeted searches. The narrow signature filter returned GK4H pre/post, two specific K5 context faces, two relator transports and one pentagonator theorem. No generic outer-context map was established by this scan; negative lexical results do not prove absence or novelty.",
+    "additional_search_terms": [
+      "NativeF55StructuralComparison leftContext",
+      "NativeF55StructuralComparison rightContext",
+      "NativeF55StructuralComparison horizontal",
+      "NativeK5StructuralFourCell",
+      "NativeF55P94UnitFourClasses",
+      "NativeF55P92AssocRouteClasses",
+      "NativeF55StructuralComparison.reverse"
+    ],
+    "all_prior_math_review_complete": false
+  },
+  "obstruction_policy": {
+    "preserve": [
+      "GK4J all-unit no-go",
+      "GK4E noninjectivity and infinite collapse fiber",
+      "v6.20 old four-cell reassociation/unit obstruction",
+      "GK5 structural phi seam restrictions",
+      "v6.79 positive-weight arrow noninvertibility"
+    ],
+    "prohibit": [
+      "identify raw F45 trees by numerical equality",
+      "identify all parallel genuine 3-cells",
+      "promote P92B to category under unchanged composition",
+      "return all structural seams to old P92B",
+      "read v6.79 as F55 invertibility",
+      "deduce binary from unary whiskering",
+      "relabel an observation as proof or novelty"
+    ]
+  },
+  "remaining": "Compare remaining F73/F78/AX/BF/BI and Qi strictification/incidence sources against this exact proposed bridge, bind actual mathematical review to the v0.9 gate and original CodeAI request before Lean candidate generation. Full 770-hit review is not complete; no unconditional global strict3, strictn or hyperdescent.",
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "external_model_called": false,
+  "ci_started": false,
+  "canonical_mutation": false
+}
