@@ -1,0 +1,12 @@
+{
+  "schema": "kuuos.qi.v682.r2.transport-failure-observation.v1",
+  "run": 49176473639,
+  "job": 151279035286,
+  "head": "ed7745754bc5a0f72047ed99aa1eff71520f418b",
+  "artifact_count": 0,
+  "actual_log_observation": "the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway",
+  "scope": "Input acquisition only; exact candidate unchanged; previous R1 cache issue remains subject to actual R3 execution.",
+  "repair": "Use gh api --allow-escape-sequences only when redirecting raw job log bytes to a temporary file. Do not print them; parse and retain only digest and structured failure facts. Early acquisition marker is saved even if acquisition stops.",
+  "proof_authority": false,
+  "candidate_changed": false
+}
