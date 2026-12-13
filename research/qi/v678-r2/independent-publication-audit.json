@@ -1,0 +1,1643 @@
+{
+  "artifact_metadata": {
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16653051402/zip",
+    "created_at": "2026-12-13T02:57:31Z",
+    "digest": "sha256:5050a3725ebb9d104db5d299b548077dac4e5c13739aa2f589ee15bbce4de7a4",
+    "expired": false,
+    "expires_at": "2027-01-12T02:57:28Z",
+    "id": 16653051402,
+    "name": "qi-v678-zero-weight-r2-independent-49057498156-1",
+    "size_in_bytes": 21447071,
+    "updated_at": "2026-12-13T02:57:31Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16653051402",
+    "workflow_run": {
+      "head_branch": "validation/qi-v678-zero-weight-independent-r2-20261213",
+      "head_repository_id": 1235298309,
+      "head_sha": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+      "id": 49057498156,
+      "repository_id": 1235298309
+    }
+  },
+  "audit": {
+    "all_crc_verified": true,
+    "artifact": 16653051402,
+    "artifact_metadata_sha256": "7b394be1d7538cf521591902db866a1bd9f69538c77b89090ebab03d896d7def",
+    "axioms": {
+      "selectedV678ZeroWeightEqToHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV678ZeroWeightStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "candidate_bytes": 5472,
+    "candidate_independently_certified": true,
+    "compiler_output_comparison": {
+      "axiom_set_equality_required": true,
+      "direct_olean_equal": true,
+      "import_olean_equal": true,
+      "independent_direct_sha256": "3f8977cefb7b2390747f1d4dc14fce5f0e333918d37e8fb3ad86e4f2b0790917",
+      "independent_import_sha256": "f0a08066a1020626618ac96bef77e7303af6ff4d84590bde841ebfcf813ba7df",
+      "required": false,
+      "sandbox_direct_sha256": "3f8977cefb7b2390747f1d4dc14fce5f0e333918d37e8fb3ad86e4f2b0790917",
+      "sandbox_import_sha256": "f0a08066a1020626618ac96bef77e7303af6ff4d84590bde841ebfcf813ba7df"
+    },
+    "crc_entries": 224,
+    "crc_failures": 0,
+    "declarations": 2,
+    "evaluator_status": "QI_V678_ZERO_WEIGHT_R2_INDEPENDENT_LEAN_GREEN",
+    "execution_authority": false,
+    "full_transitive_proof_dependencies_verified": false,
+    "head": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+    "independent_ci": true,
+    "individual_theorems": 2,
+    "input_map_sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a",
+    "job": 150901041110,
+    "lean_errors": 0,
+    "lean_warnings": 0,
+    "member_hashes_verified": 224,
+    "merge_authority": false,
+    "novelty_certified": false,
+    "original_certified_capsules_restored": 73,
+    "parent_declarations": 552,
+    "patch_sha256": "0416d96c9cc7673646e18ef965e40c1a7587185691a03e5c97c158e109eb7f10",
+    "phase_seconds": {
+      "direct.json": 7.38609251399987,
+      "lake.json": 17.801273062000064,
+      "mcp-import.json": 26.27421683400007,
+      "mcp-source.json": 720.547854633,
+      "parent-audit.json": 8.185750990999992
+    },
+    "proof_authority": false,
+    "proof_evidence_audited": true,
+    "required_independent_checks": {
+      "actual_r1_failure_and_exact_repair_reobserved": true,
+      "direct_lean": true,
+      "distinct_actual_runner": true,
+      "exact_authored_source": true,
+      "fresh_original_codeai_admission": true,
+      "full_certified_input_map": true,
+      "input_bytes_unchanged": true,
+      "lake_and_import": true,
+      "parent_552_axiom_sets_equal": true,
+      "published_sandbox_actual_bytes": true,
+      "real_full_source_mcp": true,
+      "saved_patch_reapplied": true,
+      "two_individual_mcp_axiom_sets_equal": true
+    },
+    "research_candidate_admission": true,
+    "run": 49057498156,
+    "runner": 1000449330,
+    "runner_comparison": {
+      "distinct": true,
+      "independent_attempt": 1,
+      "independent_head": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+      "independent_job": 150901041110,
+      "independent_run": 49057498156,
+      "independent_runner": 1000449330,
+      "independent_runner_name": "GitHub Actions 1000449330",
+      "sandbox_job": 150894494853,
+      "sandbox_run": 49055515441,
+      "sandbox_runner": 1000449325
+    },
+    "saved_patch_reapplied": true,
+    "sha256": "5050a3725ebb9d104db5d299b548077dac4e5c13739aa2f589ee15bbce4de7a4",
+    "size": 21447071,
+    "sorryAx": 0,
+    "source_blob": "06faea4dacd4f35b34f03eab377892f483ed316d",
+    "source_sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e",
+    "status": "R2_PUBLISHED_INDEPENDENT_RAW_EVIDENCE_AUDIT_PASSED",
+    "tree": "3a9a451c36abc1cb4d461e76957599f5d09f76b6",
+    "uncompressed_bytes": 68986412,
+    "workflow_conclusion": "success"
+  },
+  "auditor": {
+    "bytes": 25872,
+    "git_blob": "2ee517fd659af6a8a7e7ebd60245a8f6cd58796b",
+    "path": "audit_zero_candidate_independent_r2.py",
+    "sha256": "5db3b09b383f11cdb0935d0d22fa0d27101150525381cbae113166256c77036b",
+    "source": "#!/usr/bin/env python3\n\"\"\"Audit the actual published Qi v6.78 R2 independent artifact locally.\n\nThe new artifact's ID, byte size, SHA and member count come from the supplied\nGitHub metadata and downloaded ZIP. No absent artifact values are fabricated.\nA failed run retains its byte audit and evaluator obstruction without a\nsuccessful proof or independent-certification claim.\n\"\"\"\nimport argparse\nimport hashlib\nimport json\nfrom pathlib import Path, PurePosixPath\nimport re\nimport subprocess\nimport sys\nimport tempfile\nimport zipfile\nimport zlib\n\nROOT = Path(__file__).resolve().parent\nPREFIX = \"qi-v678-candidate-independent-r2/\"\nRUN = 49057498156\nHEAD = \"2829dfce01bd848a87e6a074e582905d90ff0a8c\"\nTREE = \"3a9a451c36abc1cb4d461e76957599f5d09f76b6\"\nJOB = 150901041110\nRUNNER = 1000449330\nBASE = \"dac30d758687068bb4b3816d3847077323d26aa1\"\nBASE_TREE = \"57741fbcd5075cad151a5a8b3700e6e0305bccf0\"\nSOURCE_SHA = \"b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e\"\nSOURCE_BLOB = \"06faea4dacd4f35b34f03eab377892f483ed316d\"\nINPUT_SHA = \"52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a\"\nTARGET_PATH = \"formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityObstructionV6_78.lean\"\nNS = \"KUOS.Architecture.QiC60SharedEdgeV678.\"\nNAMES = [\"selectedV678ZeroWeightStep\", \"selectedV678ZeroWeightEqToHom\"]\nAX = {\"Classical.choice\", \"Quot.sound\", \"propext\"}\nBAD = re.compile(r\"(?im)^.*(?:(?:error|warning)(?:\\([^)]*\\))?:|PANIC at)\")\nSANDBOX = dict(run=49055515441, attempt=1, head=\"5c087911c3fb384d29169fd35b99bd400973fd1f\",\n    tree=\"822569e84bb5db68f559d5b915b25654ddff16c8\", job=150894494853, runner=1000449325,\n    artifact=16651359869, size=21275283, count=211,\n    sha256=\"13900804dca93e9b8ddf6bb1ec0107acaa894c01bd6388c71ee797f09fe9c6fa\")\nR1 = dict(run=49052905217, head=\"dd799b213f181f773e228eb3cf780f1bc08936f6\", job=150885917708,\n    runner=1000449322, artifact=16650314218, size=20005185, count=226,\n    sha256=\"9d366b5b7dfea4d5d3505a9761a5c7d3064b8518e6d187b465598521fa2b5bcd\")\nGREEN = \"QI_V678_ZERO_WEIGHT_R2_INDEPENDENT_LEAN_GREEN\"\nCHECKS = {\n    \"published_sandbox_actual_bytes\", \"distinct_actual_runner\", \"exact_authored_source\",\n    \"saved_patch_reapplied\", \"full_certified_input_map\", \"parent_552_axiom_sets_equal\",\n    \"actual_r1_failure_and_exact_repair_reobserved\", \"fresh_original_codeai_admission\",\n    \"real_full_source_mcp\", \"direct_lean\", \"lake_and_import\",\n    \"two_individual_mcp_axiom_sets_equal\", \"input_bytes_unchanged\",\n}\nNO_AUTHORITY = dict(proof_authority=False, novelty_certified=False, execution_authority=False,\n                    merge_authority=False, full_transitive_proof_dependencies_verified=False)\n\n\ndef need(ok, why):\n    if not ok:\n        raise RuntimeError(why)\n\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef blob(raw):\n    return hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest()\n\n\ndef digest(value):\n    return sha(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(\",\", \":\")).encode())\n\n\ndef save(path, value):\n    with path.open(\"x\", encoding=\"utf-8\") as stream:\n        json.dump(value, stream, ensure_ascii=False, sort_keys=True, indent=2)\n        stream.write(\"\\n\")\n\n\ndef structured(raw):\n    response = raw[\"result\"]\n    need(response[\"isError\"] is False, \"MCP_TRANSPORT_ERROR\")\n    data = response[\"structuredContent\"]\n    if set(data) == {\"result\"}:\n        data = data[\"result\"]\n    strings = [item[\"text\"] for item in response[\"content\"] if item[\"type\"] == \"text\"]\n    need(len(strings) == 1 and json.loads(strings[0]) == data, \"MCP_RAW_RESPONSE_SHAPES\")\n    return data\n\n\ndef axes(log, namespace=NS, names=NAMES):\n    pairs = re.findall(\"'\" + re.escape(namespace) + r\"(\\w+)' (?:does not depend on any axioms|depends on axioms: \\[([^\\]]*)\\])\", log)\n    need(len(pairs) == len(names) and len({name for name, _ in pairs}) == len(names)\n         and {name for name, _ in pairs} == set(names), \"EXACT_RAW_AXIOM_DECLARATION_INVENTORY\")\n    result = {name: sorted(x.strip() for x in value.split(\",\") if x.strip()) for name, value in pairs}\n    need(all(len(row) == len(set(row)) and set(row) <= AX for row in result.values()), \"STANDARD_AXIOMS_ONLY\")\n    return result\n\n\ndef normalized(value):\n    need(isinstance(value, list), \"INDIVIDUAL_AXIOM_LIST\")\n    result = []\n    for item in value:\n        if isinstance(item, str):\n            result.append(item)\n        else:\n            need(isinstance(item, dict) and isinstance(item.get(\"name\"), str), \"INDIVIDUAL_AXIOM_ITEM\")\n            result.append(item[\"name\"])\n    need(len(result) == len(set(result)) and set(result) <= AX, \"INDIVIDUAL_STANDARD_AXIOMS\")\n    return sorted(result)\n\n\ndef complete_clean_mcp(value):\n    need(value[\"success\"] is True and value[\"partial\"] is False and value[\"timed_out\"] is False\n         and value[\"failed_dependencies\"] == []\n         and all(item[\"severity\"] not in (\"error\", \"warning\") for item in value[\"items\"]),\n         \"COMPLETE_CLEAN_MCP\")\n\n\ndef sealed(value, field):\n    need(value[field] == digest({key: item for key, item in value.items() if key != field}), \"SEALED_RECORD:\" + field)\n\n\ndef replay_patch(raw_patch, source):\n    with tempfile.TemporaryDirectory(prefix=\"qi-v678-independent-byte-audit-\") as directory:\n        work = Path(directory)\n        patch = work / \"input.patch\"\n        patch.write_bytes(raw_patch)\n        repository = work / \"repository\"\n        repository.mkdir()\n        subprocess.run([\"git\", \"init\", \"-q\", str(repository)], check=True, capture_output=True)\n        subprocess.run([\"git\", \"-C\", str(repository), \"apply\", \"--check\", str(patch)], check=True, capture_output=True)\n        subprocess.run([\"git\", \"-C\", str(repository), \"apply\", str(patch)], check=True, capture_output=True)\n        files = {p.relative_to(repository).as_posix() for p in repository.rglob(\"*\")\n                 if p.is_file() and \".git\" not in p.relative_to(repository).parts}\n        need(files == {TARGET_PATH} and (repository / TARGET_PATH).read_bytes() == source,\n             \"SAVED_PATCH_EXACT_SINGLE_FILE_REPLAY\")\n\n\ndef audit_green(cert, text, manifest):\n    q = lambda name: json.loads(text[name])\n    member = lambda name: manifest[PREFIX + name]\n    need(cert[\"status\"] == GREEN and cert[\"head\"] == HEAD and cert[\"tree\"] == TREE and cert[\"run\"] == RUN\n         and cert[\"base\"] == BASE and cert[\"base_tree\"] == BASE_TREE and cert[\"revision\"] == \"R2\"\n         and cert[\"independent_ci\"] is True and cert[\"input_stable\"] is True\n         and cert[\"codeai_admitted\"] is True and cert[\"research_candidate_admission\"] is True\n         and cert[\"fresh_codeai_envelope_generated\"] is True and cert[\"source_authoring_reexecuted\"] is False\n         and cert[\"mathematical_source_regenerated\"] is False and cert[\"sandbox_source_materialized\"] is True\n         and cert[\"declarations\"] == cert[\"theorems\"] == 2 and all(cert[k] is False for k in NO_AUTHORITY),\n         \"INDEPENDENT_CERTIFICATE_SCOPE\")\n    need(set(cert[\"independent_checks\"]) == CHECKS\n         and all(value is True for value in cert[\"independent_checks\"].values()), \"REQUIRED_INDEPENDENT_CHECKS\")\n    runner = q(\"runner-binding.json\")\n    need(runner == cert[\"runner\"] and runner[\"sandbox_run\"] == SANDBOX[\"run\"]\n         and runner[\"sandbox_job\"] == SANDBOX[\"job\"] and runner[\"sandbox_runner\"] == SANDBOX[\"runner\"]\n         and runner[\"independent_run\"] == RUN and runner[\"independent_attempt\"] == 1\n         and runner[\"independent_head\"] == HEAD and runner[\"independent_job\"] == JOB\n         and runner[\"independent_runner\"] == RUNNER and RUNNER != SANDBOX[\"runner\"] and runner[\"distinct\"] is True,\n         \"ACTUAL_DISTINCT_RUNNER_BINDING\")\n    sr, sj, sa = [q(\"sandbox-\" + suffix + \".json\") for suffix in (\"run\", \"jobs\", \"artifact\")]\n    need(sr[\"id\"] == SANDBOX[\"run\"] and sr[\"head_sha\"] == SANDBOX[\"head\"] and sr[\"run_attempt\"] == 1\n         and sr[\"status\"] == \"completed\" and sr[\"conclusion\"] == \"success\"\n         and sj[\"total_count\"] == len(sj[\"jobs\"]) == 1, \"PUBLISHED_SANDBOX_RUN\")\n    sjob = sj[\"jobs\"][0]\n    need(sjob[\"id\"] == SANDBOX[\"job\"] and sjob[\"run_id\"] == SANDBOX[\"run\"]\n         and sjob[\"head_sha\"] == SANDBOX[\"head\"] and sjob[\"run_attempt\"] == 1\n         and sjob[\"runner_id\"] == SANDBOX[\"runner\"] and sjob[\"conclusion\"] == \"success\"\n         and sjob[\"status\"] == \"completed\", \"PUBLISHED_SANDBOX_JOB\")\n    need(sa[\"id\"] == SANDBOX[\"artifact\"] and sa[\"size_in_bytes\"] == SANDBOX[\"size\"]\n         and sa[\"digest\"] == \"sha256:\" + SANDBOX[\"sha256\"] and sa[\"expired\"] is False\n         and sa[\"workflow_run\"][\"id\"] == SANDBOX[\"run\"] and sa[\"workflow_run\"][\"head_sha\"] == SANDBOX[\"head\"],\n         \"PUBLISHED_SANDBOX_ARTIFACT\")\n    sb = q(\"historical-sandbox.json\")\n    sb_audit = q(\"sandbox-full-member-audit.json\")\n    sb_hashes = sb_audit[\"member_sha256\"]\n    sb_prefix = \"qi-v678-candidate-sandbox-r2/\"\n    need(sb_audit[\"publication\"] == SANDBOX and len(sb_hashes) == SANDBOX[\"count\"]\n         and sb_audit[\"all_crc_verified\"] is True and sb_audit[\"exact_patch_reapplied\"] is True\n         and sb_audit[\"raw_mcp_and_logs_reaudited\"] is True\n         and sha(text[\"historical-sandbox.json\"]) == sb_hashes[sb_prefix + \"sandbox.json\"]\n         and sb[\"status\"] == \"QI_V678_ZERO_WEIGHT_R2_SANDBOX_GREEN\" and sb[\"head\"] == SANDBOX[\"head\"]\n         and sb[\"tree\"] == SANDBOX[\"tree\"] and sb[\"run\"] == SANDBOX[\"run\"], \"PUBLISHED_SANDBOX_BYTES_CHAIN\")\n    source = text[\"candidate-source.lean\"]\n    need(len(source) == 5472 and sha(source) == SOURCE_SHA and blob(source) == SOURCE_BLOB\n         and source == text[\"authored-proposal.lean\"] == text[\"codeai/admitted-candidate.lean\"]\n         and cert[\"source_sha256\"] == sb[\"source_sha256\"] == SOURCE_SHA\n         and cert[\"source_blob\"] == sb[\"source_blob\"] == SOURCE_BLOB\n         and sb_hashes[sb_prefix + \"candidate-source.lean\"] == SOURCE_SHA, \"EXACT_INDEPENDENT_SOURCE\")\n    inventory = q(\"inventory.json\")\n    need([row[\"name\"] for row in inventory] == NAMES and all(row[\"kind\"] == \"theorem\" for row in inventory),\n         \"TWO_DECLARATIONS_AND_THEOREMS\")\n    expected = q(\"certified-input-bindings.json\")\n    need(sha(text[\"certified-input-bindings.json\"]) == INPUT_SHA\n         and expected == q(\"inputs-before.json\") == q(\"inputs-after-mcp.json\") == q(\"inputs-after-direct.json\")\n         and q(\"after-mcp-differences.json\") == q(\"after-direct-differences.json\") == []\n         and {k: len(v) for k, v in expected.items()} == dict(local=1024, external=121,\n             mathlib_sources=361, mathlib_oleans=530, mathlib_blobs=7, pins=3), \"FULL_ORIGINAL_INPUT_MAP\")\n    parent = q(\"parent-audit.json\")\n    need(parent[\"passed\"] is True and parent[\"declarations\"] == 552 and parent[\"processes\"] == 1\n         and sum(len(row[\"axioms\"]) for row in parent[\"results\"].values()) == 552,\n         \"FRESH_PARENT_552_INVENTORY\")\n    parent_log = text[\"parent-all.log\"].decode(\"utf-8\")\n    need(not BAD.search(parent_log), \"PARENT_RAW_DIAGNOSTICS\")\n    for namespace, row in parent[\"results\"].items():\n        need(row[\"passed\"] is True and all(not v for v in row[\"issues\"].values())\n             and axes(parent_log, namespace, list(row[\"axioms\"])) == row[\"axioms\"], \"PARENT_RAW_AXIOM_SETS\")\n    mp, direct, lake, individual = [q(name) for name in (\"mcp.json\", \"direct.json\", \"lake.json\", \"mcp-import.json\")]\n    observed = mp[\"axioms\"]\n    need(cert[\"mcp\"] == mp and cert[\"direct\"] == direct and cert[\"lake\"] == lake and cert[\"mcp_import\"] == individual\n         and observed == direct[\"axioms\"] == lake[\"axioms\"] == individual[\"theorems\"] == mp[\"theorems\"]\n         == sb[\"mcp\"][\"axioms\"] == sb[\"direct\"][\"axioms\"] == sb[\"lake\"][\"axioms\"] == sb[\"mcp_import\"][\"theorems\"]\n         and set(observed) == set(NAMES) and all(set(row) <= AX for row in observed.values())\n         and all(value[\"passed\"] is True for value in (mp, direct, lake, individual))\n         and not mp[\"errors\"] and not individual[\"errors\"] and not lake[\"inherited_rebuilds\"]\n         and individual[\"stable\"] is True and direct[\"exit_code\"] == lake[\"build_exit\"] == lake[\"import_exit\"] == 0,\n         \"ALL_RAW_PHASE_AXIOM_EQUALITY\")\n    full = structured(q(\"mcp-full.json\"))\n    complete_clean_mcp(full)\n    need(axes(\"\\n\".join(item[\"message\"] for item in full[\"items\"])) == observed, \"FULL_SOURCE_MCP_AXIOMS\")\n    print_lines = {m.group(1): source[:m.start()].count(b\"\\n\") + 1\n                   for m in re.finditer(rb\"(?m)^#print axioms (selectedV678\\w+)\\s*$\", source)}\n    need(set(print_lines) == {name.encode() for name in NAMES}\n         and all(any(item[\"line\"] == print_lines[name.encode()] and NS + name in item[\"message\"]\n                     for item in full[\"items\"]) for name in NAMES), \"RAW_MCP_BOUND_TO_SOURCE_PRINT_LINES\")\n    need(q(\"mcp-init.json\")[\"result\"][\"serverInfo\"][\"version\"]\n         == q(\"mcp-import-init.json\")[\"result\"][\"serverInfo\"][\"version\"] == \"0.30.0\",\n         \"ACTUAL_PINNED_MCP_SERVER_VERSION\")\n    source_mcp = q(\"mcp-source.json\")\n    need(source_mcp[\"passed\"] is True and source_mcp[\"axioms\"] == observed and source_mcp[\"errors\"] == [],\n         \"FULL_SOURCE_MCP_RECEIPT\")\n    observations = q(\"source-declaration-observations.json\")\n    need([row[\"name\"] for row in observations] == NAMES\n         and all(row[\"state\"] == \"standard_axioms_observed\" and row[\"print_observed\"] is True\n                 and not row[\"local_diagnostics\"] for row in observations), \"SOURCE_DECLARATION_COVERAGE\")\n    for name in (\"direct.log\", \"lake-import.log\"):\n        raw_log = text[name].decode(\"utf-8\")\n        need(axes(raw_log) == observed and not BAD.search(raw_log), \"RAW_LEAN_LOG:\" + name)\n    need(not BAD.search(text[\"lake-build.log\"].decode(\"utf-8\")), \"LAKE_RAW_BUILD_LOG\")\n    complete_clean_mcp(structured(q(\"mcp-import-diagnostics.json\")))\n    for index, name in enumerate(NAMES):\n        response = structured(q(f\"mcp-theorem-{index:02d}.json\"))\n        need(response[\"warnings\"] == [] and normalized(response[\"axioms\"]) == observed[name],\n             \"INDIVIDUAL_RAW_MCP:\" + name)\n    direct_sha = member(\"candidate.olean\")[\"sha256\"]\n    import_sha = member(\"import.olean\")[\"sha256\"]\n    need(direct_sha == direct[\"olean_sha256\"] and import_sha == lake[\"olean_sha256\"] == individual[\"import_olean_sha256\"]\n         and individual[\"source_sha256\"] == SOURCE_SHA\n         and individual[\"stub_sha256\"] == sha(text[\"mcp-import-source.lean\"]), \"ACTUAL_OUTPUT_HASHES\")\n    need(sb_hashes[sb_prefix + \"candidate.olean\"] == sb[\"direct\"][\"olean_sha256\"]\n         and sb_hashes[sb_prefix + \"import.olean\"] == sb[\"lake\"][\"olean_sha256\"], \"SANDBOX_OUTPUT_HASH_CHAIN\")\n    comparison = dict(required=False, axiom_set_equality_required=True,\n        direct_olean_equal=direct_sha == sb[\"direct\"][\"olean_sha256\"],\n        import_olean_equal=import_sha == sb[\"lake\"][\"olean_sha256\"],\n        independent_direct_sha256=direct_sha, independent_import_sha256=import_sha,\n        sandbox_direct_sha256=sb[\"direct\"][\"olean_sha256\"], sandbox_import_sha256=sb[\"lake\"][\"olean_sha256\"])\n    need(q(\"compiler-output-comparison.json\") == cert[\"compiler_output_comparison\"] == comparison,\n         \"INFORMATIONAL_OUTPUT_COMPARISON_ACCURACY\")\n    admission = q(\"codeai/candidate-admission-receipt.json\")\n    patch = text[\"codeai/candidate.patch\"]\n    need(admission[\"status\"] == \"QI_V678_R2_CODEAI_ADMITTED_NOT_CERTIFIED\"\n         and admission[\"source_sha256\"] == SOURCE_SHA and admission[\"source_blob\"] == SOURCE_BLOB\n         and admission[\"candidate_bytes\"] == 5472 and admission[\"research_candidate_admission\"] is True\n         and admission[\"proof_certified\"] is False and admission[\"provider_calls\"] == 1\n         and admission[\"saved_patch_reapplied_exactly\"] is True and admission[\"canonical_source_unchanged\"] is True\n         and admission[\"external_model_called\"] is False\n         and sha(patch) == admission[\"patch_sha256\"] == sb_hashes[sb_prefix + \"codeai/candidate.patch\"]\n         and patch == text[\"sandbox-candidate.patch\"], \"FRESH_CODEAI_EXACT_PATCH\")\n    replay_patch(patch, source)\n    codeai = q(\"codeai/codeai-admitted-candidate.json\")\n    candidate = codeai[\"patch_candidate\"]\n    request = q(\"codeai/generation-request.json\")\n    intent = q(\"codeai/generation-intent.json\")\n    source_receipt = q(\"codeai/generation-source-receipt.json\")\n    for obj, field in ((candidate, \"codeai_candidate_patch_digest\"), (intent, \"codeai_intent_packet_digest\"),\n                       (request, \"codeai_autonomous_structured_edit_synthesis_request_digest\"),\n                       (source_receipt, \"codeai_intent_repository_observation_receipt_digest\")):\n        sealed(obj, field)\n    need(codeai[\"patch_artifact\"].encode() == patch and candidate[\"changed_paths\"] == candidate[\"added_paths\"] == [TARGET_PATH]\n         and candidate[\"modified_paths\"] == candidate[\"deleted_paths\"] == []\n         and candidate[\"intent_packet_digest\"] == intent[\"codeai_intent_packet_digest\"] == admission[\"new_intent_digest\"]\n         and candidate[\"source_observation_receipt_digest\"] == source_receipt[\"codeai_intent_repository_observation_receipt_digest\"]\n         == admission[\"new_source_receipt_digest\"] and digest(request) == admission[\"generation_request_digest\"]\n         and codeai[\"candidate_receipt\"][\"codeai_disposition\"] == \"candidate_patch_supported\",\n         \"FRESH_ORIGINAL_CODEAI_SEALED_ENVELOPE\")\n    repair = q(\"repair-scope.json\")\n    need(repair == cert[\"repair_scope\"] == q(\"codeai/statement-preservation.json\")\n         and digest(repair) == admission[\"statement_preservation_digest\"]\n         and repair[\"r2_source_sha256\"] == SOURCE_SHA and repair[\"only_changed_line\"] == 76\n         and repair[\"theorem_statements_identical\"] is True and repair[\"main_theorem_proof_identical\"] is True,\n         \"EXACT_R1_STATEMENT_PRESERVING_REPAIR\")\n    history = q(\"r1-failure-and-repair-binding.json\")\n    need(history[\"failure_reobserved\"] is True and history[\"old_failure_reexecuted\"] is False\n         and history[\"failed_candidate_certified\"] is False and history[\"failed_candidate_axioms_used_as_certified\"] is False\n         and history[\"canonical_input_map_sha256\"] == INPUT_SHA and history[\"r1_failure_publication\"][\"sha256\"] == R1[\"sha256\"]\n         and cert[\"r1_failure_reobserved\"] is True and cert[\"r1_failure_archive_sha256\"] == R1[\"sha256\"]\n         and cert[\"old_candidate_failed_axioms_reused_as_certified\"] is False, \"R1_FAILURE_RETAINED\")\n    failure = q(\"r1-history/failure-audit/r1-failure/failure-archive-audit.json\")\n    need(failure[\"expected_conclusion\"] == \"failure\" and failure[\"actual_archive_sha256_verified\"] is True\n         and failure[\"all_crc_verified\"] is True and failure[\"crc_count\"] == len(failure[\"member_sha256\"]) == R1[\"count\"]\n         and failure[\"publication\"][\"sha256\"] == R1[\"sha256\"]\n         and failure[\"precise_diagnostics\"] == [{\"severity\": \"error\", \"message\": \"Unknown identifier `k`\", \"line\": 82, \"column\": 23}],\n         \"ACTUAL_R1_DIAGNOSTIC_CHAIN\")\n    recovery = q(\"dependency-recovery.json\")\n    need(recovery[\"initial_absent\"] == sorted(recovery[\"restored\"]) and recovery[\"still_missing\"] == []\n         and recovery[\"overwrites\"] == recovery[\"rebuilds_invoked\"] == 0, \"ABSENT_ONLY_DEPENDENCY_RECOVERY\")\n    for module, row in recovery[\"restored\"].items():\n        leaf = member(row[\"output_member\"])\n        need(row[\"output_member\"] == \"dependency-capsule/\" + module.replace(\".\", \"/\") + \".olean\"\n             and row[\"source_sha256\"] == expected[\"local\"][module][\"source\"]\n             and row[\"sha256\"] == expected[\"local\"][module][\"olean\"] == leaf[\"sha256\"]\n             and row[\"bytes\"] == leaf[\"bytes\"], \"CERTIFIED_FLAT_DEPENDENCY_BYTES:\" + module)\n    return dict(status=\"R2_PUBLISHED_INDEPENDENT_RAW_EVIDENCE_AUDIT_PASSED\", declarations=2,\n        individual_theorems=2, parent_declarations=552, axioms=observed, lean_errors=0,\n        lean_warnings=0, sorryAx=0, independent_ci=True, candidate_independently_certified=True,\n        research_candidate_admission=True, source_sha256=SOURCE_SHA, source_blob=SOURCE_BLOB,\n        candidate_bytes=5472, input_map_sha256=INPUT_SHA, runner_comparison=runner,\n        required_independent_checks=cert[\"independent_checks\"], saved_patch_reapplied=True,\n        patch_sha256=sha(patch), compiler_output_comparison=comparison,\n        original_certified_capsules_restored=len(recovery[\"restored\"]),\n        phase_seconds={name: q(name).get(\"seconds\") for name in\n            (\"parent-audit.json\", \"mcp-source.json\", \"direct.json\", \"lake.json\", \"mcp-import.json\")})\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--zip\", type=Path, default=ROOT / \"evidence/zero-independent-r2.zip\")\n    parser.add_argument(\"--metadata\", type=Path, default=ROOT / \"evidence/zero-independent-r2-metadata.json\")\n    parser.add_argument(\"--out\", type=Path, default=ROOT / \"evidence/zero-independent-r2-audit\")\n    args = parser.parse_args()\n    out = args.out.resolve()\n    out.mkdir(parents=True, exist_ok=False)\n    report = dict(status=\"HOLD\", independent_ci=False, candidate_independently_certified=False,\n                  proof_evidence_audited=False, **NO_AUTHORITY)\n    manifest, text = {}, {}\n    exit_code = 2\n    try:\n        meta = json.loads(args.metadata.read_bytes())\n        run, jobs, art = (meta[k] for k in (\"run\", \"jobs\", \"artifact\"))\n        need(run[\"id\"] == RUN and run[\"head_sha\"] == HEAD and run[\"run_attempt\"] == 1\n             and run[\"status\"] == \"completed\" and jobs[\"total_count\"] == len(jobs[\"jobs\"]) == 1,\n             \"OBSERVED_INDEPENDENT_RUN\")\n        job = jobs[\"jobs\"][0]\n        need(job[\"id\"] == JOB and job[\"runner_id\"] == RUNNER and job[\"head_sha\"] == HEAD\n             and job[\"run_id\"] == RUN and job[\"run_attempt\"] == 1 and job[\"status\"] == \"completed\"\n             and job[\"conclusion\"] == run[\"conclusion\"], \"OBSERVED_INDEPENDENT_JOB\")\n        with args.zip.open(\"rb\") as stream:\n            actual_sha = hashlib.file_digest(stream, \"sha256\").hexdigest()\n        actual_size = args.zip.stat().st_size\n        need(type(art[\"id\"]) is int and art[\"id\"] > 0 and actual_size == art[\"size_in_bytes\"]\n             and art[\"digest\"] == \"sha256:\" + actual_sha and art[\"expired\"] is False\n             and art[\"workflow_run\"][\"id\"] == RUN and art[\"workflow_run\"][\"head_sha\"] == HEAD,\n             \"ACTUAL_INDEPENDENT_ARTIFACT_BYTES\")\n        report.update(run=RUN, head=HEAD, tree=TREE, job=JOB, runner=RUNNER,\n                      artifact=art[\"id\"], size=actual_size, sha256=actual_sha,\n                      workflow_conclusion=run[\"conclusion\"], artifact_metadata_sha256=sha(args.metadata.read_bytes()))\n        with zipfile.ZipFile(args.zip) as archive:\n            infos = archive.infolist()\n            need(len(infos) == len({row.filename for row in infos}), \"DUPLICATE_ZIP_MEMBER\")\n            report[\"crc_entries\"] = len(infos)\n            report[\"crc_failures\"] = 0\n            for item in infos:\n                path = PurePosixPath(item.filename)\n                need(not path.is_absolute() and \"..\" not in path.parts and \"\\\\\" not in item.filename,\n                     \"UNSAFE_ZIP_MEMBER\")\n                mh, crc, size = hashlib.sha256(), 0, 0\n                try:\n                    with archive.open(item) as stream:\n                        for chunk in iter(lambda: stream.read(1048576), b\"\"):\n                            mh.update(chunk)\n                            crc = zlib.crc32(chunk, crc)\n                            size += len(chunk)\n                    need(size == item.file_size and crc == item.CRC, \"MEMBER_SIZE_OR_CRC\")\n                except Exception:\n                    report[\"crc_failures\"] += 1\n                    raise\n                manifest[item.filename] = dict(bytes=size, sha256=mh.hexdigest(), crc32=f\"{crc:08x}\")\n                if item.filename.startswith(PREFIX) and path.suffix in (\".json\", \".log\", \".lean\", \".patch\"):\n                    need(size < 32 * 1024 * 1024, \"BOUNDED_TEXT_MEMBER\")\n                    name = item.filename.removeprefix(PREFIX)\n                    raw = archive.read(item)\n                    destination = out / \"text\" / name\n                    destination.parent.mkdir(parents=True, exist_ok=True)\n                    with destination.open(\"xb\") as stream:\n                        stream.write(raw)\n                    text[name] = raw\n        report.update(all_crc_verified=True, member_hashes_verified=len(manifest),\n                      uncompressed_bytes=sum(row[\"bytes\"] for row in manifest.values()))\n        certificate = json.loads(text[\"independent.json\"]) if \"independent.json\" in text else None\n        report[\"evaluator_status\"] = certificate.get(\"status\") if certificate else None\n        if run[\"conclusion\"] != \"success\":\n            report.update(status=\"R2_INDEPENDENT_FAILURE_BYTES_AUDITED\",\n                obstruction=certificate.get(\"obstruction\") if certificate else None,\n                evaluator_receipt_present=certificate is not None,\n                proof_evidence_audited=False, independent_ci=False, candidate_independently_certified=False)\n            # A successful byte audit of a failed run is not proof certification.\n            exit_code = 0\n        else:\n            need(certificate is not None and certificate[\"status\"] == GREEN,\n                 \"SUCCESSFUL_WORKFLOW_WITHOUT_INDEPENDENT_GREEN_RECEIPT\")\n            report.update(audit_green(certificate, text, manifest), proof_evidence_audited=True)\n            exit_code = 0\n    except Exception as exc:\n        report.update(status=\"R2_INDEPENDENT_PUBLICATION_AUDIT_HOLD\", audit_obstruction=repr(exc),\n                      proof_evidence_audited=False, independent_ci=False, candidate_independently_certified=False)\n    finally:\n        save(out / \"member-manifest.json\", manifest)\n        save(out / \"byte-audit.json\", report)\n        print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))\n    return exit_code\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+  },
+  "candidate_independently_certified": true,
+  "execution_authority": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "independent_ci": true,
+  "input_file_bindings": {
+    "byte-audit.json": {
+      "bytes": 3581,
+      "git_blob": "5b6f28e4af900f996be4b803613d4f1c80a1f496",
+      "sha256": "ddf772d22663f2b783a4ef1d5dba05e2235a78bed67f113ff78ec76cbc7df394"
+    },
+    "github-metadata.json": {
+      "bytes": 20922,
+      "git_blob": "d0e06c621add4e7b324a6fbc281dd3cb5efc8090",
+      "sha256": "7b394be1d7538cf521591902db866a1bd9f69538c77b89090ebab03d896d7def"
+    },
+    "member-manifest.json": {
+      "bytes": 50005,
+      "git_blob": "fb4078ad859ca8b87a98c899082dabf0629c043e",
+      "sha256": "fb4a4dfea3bc570f13807a38b477c0be8dba8ec612c4011b8621ecddbddaa3e9"
+    }
+  },
+  "merge_authority": false,
+  "novelty_certified": false,
+  "observed_at": "2026-12-13T12:01:01.438497+09:00",
+  "proof_authority": false,
+  "raw_evidence_pack": {
+    "bytes": 4426271,
+    "files": 143,
+    "git_blob": "087a8d64c2cfb32ff429f418c5bc7d8960072795",
+    "path": "research/qi/v678-r2/independent-raw-evidence-pack.json",
+    "sha256": "ea03cab1cdf7418b856a92e6e832819b1bb95f7acfc404faa3460c3d6a233639",
+    "unique_contents": 96
+  },
+  "schema": "qi-v678-r2-published-independent-audit-v1",
+  "scope": "The fixed two-theorem candidate was independently reobserved on runner1000449330, distinct from Sandbox runner1000449325. Original input-byte and axiom-set comparisons are mandatory; matching compiler-output bytes remain informational.",
+  "workflow_jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/150901041110",
+        "completed_at": "2026-12-13T02:57:35Z",
+        "conclusion": "success",
+        "created_at": "2026-12-13T02:39:47Z",
+        "head_branch": "validation/qi-v678-zero-weight-independent-r2-20261213",
+        "head_sha": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+        "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49057498156/job/150901041110",
+        "id": 150901041110,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "independent",
+        "node_id": "CR_kwDOSaEoBc8AAAAjImcn1g",
+        "run_attempt": 1,
+        "run_id": 49057498156,
+        "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000449330,
+        "runner_name": "GitHub Actions 1000449330",
+        "started_at": "2026-12-13T02:39:49Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-13T02:39:50Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-13T02:39:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:40:01Z",
+            "conclusion": "success",
+            "name": "Exact authored proposal outside canonical formal source",
+            "number": 2,
+            "started_at": "2026-12-13T02:39:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:40:11Z",
+            "conclusion": "success",
+            "name": "Exact current canonical source",
+            "number": 3,
+            "started_at": "2026-12-13T02:40:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:40:13Z",
+            "conclusion": "success",
+            "name": "Observe live source scope and bind exact audited MCP helpers",
+            "number": 4,
+            "started_at": "2026-12-13T02:40:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:40:13Z",
+            "conclusion": "success",
+            "name": "Restore fixed dependency workspace",
+            "number": 5,
+            "started_at": "2026-12-13T02:40:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:40:27Z",
+            "conclusion": "success",
+            "name": "Install pinned Lean",
+            "number": 6,
+            "started_at": "2026-12-13T02:40:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:41:57Z",
+            "conclusion": "success",
+            "name": "Restore certified canonical cache with unchanged proof scope",
+            "number": 7,
+            "started_at": "2026-12-13T02:40:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:43:20Z",
+            "conclusion": "success",
+            "name": "Require certified cache and exact external pins",
+            "number": 8,
+            "started_at": "2026-12-13T02:41:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:57:27Z",
+            "conclusion": "success",
+            "name": "Audit published Sandbox and reobserve on a distinct actual runner",
+            "number": 9,
+            "started_at": "2026-12-13T02:43:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:57:31Z",
+            "conclusion": "success",
+            "name": "Preserve exact diagnostics and compact dependency capsule",
+            "number": 10,
+            "started_at": "2026-12-13T02:57:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:57:31Z",
+            "conclusion": "success",
+            "name": "Post Exact current canonical source",
+            "number": 19,
+            "started_at": "2026-12-13T02:57:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:57:31Z",
+            "conclusion": "success",
+            "name": "Post Exact authored proposal outside canonical formal source",
+            "number": 20,
+            "started_at": "2026-12-13T02:57:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:57:31Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-13T02:57:31Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/150901041110",
+        "workflow_name": "Qi v6.78 R2 zero-weight distinct-runner independent certification"
+      }
+    ],
+    "total_count": 1
+  },
+  "workflow_run": {
+    "actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+      "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+      "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+      "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+      "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/itakura-hidetoshi",
+      "id": 216274897,
+      "login": "itakura-hidetoshi",
+      "node_id": "U_kgDODOQX0Q",
+      "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+      "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+      "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/itakura-hidetoshi",
+      "user_view_type": "public"
+    },
+    "artifacts_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156/artifacts",
+    "cancel_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156/cancel",
+    "check_suite_id": 132622442750,
+    "check_suite_node_id": "CS_kwDOSaEoBc8AAAAe4Ong_g",
+    "check_suite_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-suites/132622442750",
+    "conclusion": "success",
+    "created_at": "2026-12-13T02:39:46Z",
+    "display_title": "ci(qi): certify v6.78 R2 zero-weight classification on a distinct runner",
+    "event": "push",
+    "head_branch": "validation/qi-v678-zero-weight-independent-r2-20261213",
+    "head_commit": {
+      "author": {
+        "email": "hidetoshi.itakura@gmail.com",
+        "name": "Hidetoshi Itakura"
+      },
+      "committer": {
+        "email": "hidetoshi.itakura@gmail.com",
+        "name": "Hidetoshi Itakura"
+      },
+      "id": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+      "message": "ci(qi): certify v6.78 R2 zero-weight classification on a distinct runner\n\nBind the successful Sandbox and its 211-member byte audit. Reapply the exact repaired candidate through fresh CodeAI admission, preserve R1 failure provenance, and require all Lean/MCP and axiom checks on a different actual runner.",
+      "timestamp": "2026-12-13T02:39:25Z",
+      "tree_id": "3a9a451c36abc1cb4d461e76957599f5d09f76b6"
+    },
+    "head_repository": {
+      "archive_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/comments{/number}",
+      "commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contributors",
+      "deployments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/deployments",
+      "description": null,
+      "downloads_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/downloads",
+      "events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/forks",
+      "full_name": "itakura-hidetoshi/KuuOS",
+      "git_commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/hooks",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS",
+      "id": 1235298309,
+      "issue_comment_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues{/number}",
+      "keys_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/labels{/name}",
+      "languages_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/languages",
+      "merges_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/merges",
+      "milestones_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/milestones{/number}",
+      "name": "KuuOS",
+      "node_id": "R_kgDOSaEoBQ",
+      "notifications_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+        "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+        "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/itakura-hidetoshi",
+        "id": 216274897,
+        "login": "itakura-hidetoshi",
+        "node_id": "U_kgDODOQX0Q",
+        "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+        "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+        "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/itakura-hidetoshi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/stargazers",
+      "statuses_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscribers",
+      "subscription_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscription",
+      "tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/tags",
+      "teams_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/teams",
+      "trees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees{/sha}",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS"
+    },
+    "head_sha": "2829dfce01bd848a87e6a074e582905d90ff0a8c",
+    "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49057498156",
+    "id": 49057498156,
+    "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156/jobs",
+    "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156/logs",
+    "name": "Qi v6.78 R2 zero-weight distinct-runner independent certification",
+    "node_id": "WFR_kwLOSaEoBc8AAAALbA4ELA",
+    "path": ".github/workflows/qi-v678-candidate-independent-r2.yml",
+    "previous_attempt_url": null,
+    "pull_requests": [],
+    "referenced_workflows": [],
+    "repository": {
+      "archive_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/comments{/number}",
+      "commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contributors",
+      "deployments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/deployments",
+      "description": null,
+      "downloads_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/downloads",
+      "events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/forks",
+      "full_name": "itakura-hidetoshi/KuuOS",
+      "git_commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/hooks",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS",
+      "id": 1235298309,
+      "issue_comment_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues{/number}",
+      "keys_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/labels{/name}",
+      "languages_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/languages",
+      "merges_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/merges",
+      "milestones_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/milestones{/number}",
+      "name": "KuuOS",
+      "node_id": "R_kgDOSaEoBQ",
+      "notifications_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+        "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+        "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/itakura-hidetoshi",
+        "id": 216274897,
+        "login": "itakura-hidetoshi",
+        "node_id": "U_kgDODOQX0Q",
+        "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+        "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+        "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/itakura-hidetoshi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/stargazers",
+      "statuses_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscribers",
+      "subscription_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscription",
+      "tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/tags",
+      "teams_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/teams",
+      "trees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees{/sha}",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS"
+    },
+    "rerun_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156/rerun",
+    "run_attempt": 1,
+    "run_number": 1,
+    "run_started_at": "2026-12-13T02:39:46Z",
+    "status": "completed",
+    "triggering_actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+      "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+      "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+      "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+      "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/itakura-hidetoshi",
+      "id": 216274897,
+      "login": "itakura-hidetoshi",
+      "node_id": "U_kgDODOQX0Q",
+      "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+      "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+      "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/itakura-hidetoshi",
+      "user_view_type": "public"
+    },
+    "updated_at": "2026-12-13T02:57:35Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49057498156",
+    "workflow_id": 451795030,
+    "workflow_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/workflows/451795030"
+  },
+  "zip_members": {
+    "qi-v678-candidate-independent-inputs-r2/canonical-cache-artifact.json": {
+      "bytes": 772,
+      "crc32": "29a66242",
+      "sha256": "72b0cda0c2a41d8bbc974ad798eaaf338dc448f6e1de73b0848a656f74b6fe45"
+    },
+    "qi-v678-candidate-independent-inputs-r2/canonical-cache-run.json": {
+      "bytes": 13719,
+      "crc32": "f35ff6a4",
+      "sha256": "5abafef0291edd367fa120ed492ae646395ca2ba1c8d8553e953c373af673a28"
+    },
+    "qi-v678-candidate-independent-inputs-r2/canonical-cache.log": {
+      "bytes": 389,
+      "crc32": "cdaec0d1",
+      "sha256": "12b202939302b275b3de4f00f81cf3fd2d88e88d3008961d31b78c7a32f83399"
+    },
+    "qi-v678-candidate-independent-r2/after-direct-differences.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-independent-r2/after-mcp-differences.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-independent-r2/authored-proposal.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-independent-r2/candidate-source.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-independent-r2/candidate.olean": {
+      "bytes": 1391712,
+      "crc32": "1c3660a5",
+      "sha256": "3f8977cefb7b2390747f1d4dc14fce5f0e333918d37e8fb3ad86e4f2b0790917"
+    },
+    "qi-v678-candidate-independent-r2/certified-capsule-routes.json": {
+      "bytes": 38484,
+      "crc32": "173fdee3",
+      "sha256": "2d0f27a440916ef4159341c48b9ac5f21958b6aff84a171b3e3c80060975d3ee"
+    },
+    "qi-v678-candidate-independent-r2/certified-input-bindings.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/codeai/admitted-candidate.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-independent-r2/codeai/authored-response.json": {
+      "bytes": 6436,
+      "crc32": "249cf684",
+      "sha256": "8e7cc96ef2e54b683e83c88f24a7eaacaf4439fc431024d76665eaa00fbf5bb8"
+    },
+    "qi-v678-candidate-independent-r2/codeai/candidate-admission-receipt.json": {
+      "bytes": 3249,
+      "crc32": "b61a8e11",
+      "sha256": "ef8e9dbcfa64fa4d763d0579785bede1926b2edd55117a943f25f1a43408d1a0"
+    },
+    "qi-v678-candidate-independent-r2/codeai/candidate.patch": {
+      "bytes": 5911,
+      "crc32": "76ee2870",
+      "sha256": "0416d96c9cc7673646e18ef965e40c1a7587185691a03e5c97c158e109eb7f10"
+    },
+    "qi-v678-candidate-independent-r2/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11508,
+      "crc32": "07dc81e7",
+      "sha256": "4b399ea96ec6b6eba2d839cbe61e218d519e4b5bd445f67d3d272f1af05ba930"
+    },
+    "qi-v678-candidate-independent-r2/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3628,
+      "crc32": "cade1342",
+      "sha256": "004cd343eaa171c1fdbd4b211d546a20e7408e6b98d6e4d97865b9e32e799391"
+    },
+    "qi-v678-candidate-independent-r2/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "ab5573f2",
+      "sha256": "6b07fd80df5ca59e7f5321e469569e0ab1156b47f502390a71c311426e26ab4e"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "8d916955",
+      "sha256": "d835e6e1e0dcaa1c8354f820c543fabf33d541c17df5f66dcfce7192e420c26b"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-intent.json": {
+      "bytes": 2643,
+      "crc32": "ae954981",
+      "sha256": "4422dc8a29f261c13a28f30e7bd890b1dffdeca4b380622b45615d912bbf9622"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-lineage.json": {
+      "bytes": 1664,
+      "crc32": "1ae7e739",
+      "sha256": "4a1c56072e3c96f8d0d4a7c3cecaf1bc1fb9e3cc28664b8316db79c7a8631454"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "8ce3b32a",
+      "sha256": "ddb7460154a1ca9bd5b1b74fd8886952ed925105bd5b70b1e41cf63b2f7fc8a1"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-request.json": {
+      "bytes": 298820,
+      "crc32": "d06baa7f",
+      "sha256": "8c3bebbbe858f5b4b59c7c7d7914f2c23bbeef30cefb42774e703eb805cf7651"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-source-input.json": {
+      "bytes": 9767,
+      "crc32": "a25aaf68",
+      "sha256": "7b2a1cef0abfd849a5b0474c500eafc5706894251a34b3d44c3bc83ed9dedd14"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-source-receipt.json": {
+      "bytes": 2185,
+      "crc32": "1a44d944",
+      "sha256": "a09694c0136a2e1af0a446c7c961d32ad22277e3d5790aa0c9bd75438ab9fbb5"
+    },
+    "qi-v678-candidate-independent-r2/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "c9b332ee",
+      "sha256": "83f74d01c203f856837506ee578f08138696cb35513919c715d2cdaeee0aedff"
+    },
+    "qi-v678-candidate-independent-r2/codeai/parent-publication-audits.json": {
+      "bytes": 43429,
+      "crc32": "941dcd5c",
+      "sha256": "0fe9c6dfa6acce58404c796c8545b104d005aa978370de77c78b66385f06bca3"
+    },
+    "qi-v678-candidate-independent-r2/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "e3c073d7",
+      "sha256": "7837cfde75f7321b8468e46b14e0db9b4474c1aaa3e018b79e74ec8e665f7c76"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/authored-proposal.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/candidate-source.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/admitted-candidate.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/authored-response.json": {
+      "bytes": 6395,
+      "crc32": "cf1a389f",
+      "sha256": "8655f4422f6780e555941a3b09e95552fd57a136bfecd116823163aa71bb067c"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/candidate-admission-receipt.json": {
+      "bytes": 2257,
+      "crc32": "896b4a9b",
+      "sha256": "a37607ac4e299896404eda90101941d0de2098d1a302ae3d69138aa1db87aa64"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11300,
+      "crc32": "811b342e",
+      "sha256": "592a7f5560d0dd17ba37f4a270535afe434b495e3b9ab06080c76fd066daedfd"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3621,
+      "crc32": "9410bc7d",
+      "sha256": "2c56c33fe3e046ec2394a15049b5c295c162e56b482765f8f7f5b20bbf79e86d"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "ea95f615",
+      "sha256": "c3543fbbdaa83b1eb619fc298cada69974d9e1dd43419cfd3026ac571fbf8af6"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "55aad24a",
+      "sha256": "9cf94927d056005bb2ad01d15a0c4cf52361593517c7c62d77173fe5019ae253"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-intent.json": {
+      "bytes": 2398,
+      "crc32": "dee00eca",
+      "sha256": "1758b4feeeb399328eba645ba7ccfc864aeda08084b6d9f952e352ce74ac0680"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-lineage.json": {
+      "bytes": 600,
+      "crc32": "7406e286",
+      "sha256": "b6a049225566c65b7adf5a64d8a852441b33ba799858987eaafde62a5ddfc580"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "10bb6e48",
+      "sha256": "f341a425ebfc52f8ee0c489232dfda941fa38f91bf1759189a7828cb3c4cd0d1"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-request.json": {
+      "bytes": 297871,
+      "crc32": "63a7d5b5",
+      "sha256": "95ce3ced6bf250a63c4082ed3a030fde0f1c05beba6871a59ef7c9a83a81a44f"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-source-input.json": {
+      "bytes": 9406,
+      "crc32": "71495756",
+      "sha256": "1bac2aa9db5b5a886fbcc1e5f7aee7fc5179d4f739f25696c89eaf8272aac809"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-source-receipt.json": {
+      "bytes": 2181,
+      "crc32": "5927e8ab",
+      "sha256": "ddcccbe2883222edef94c3008e3606c0cd53729e3b9326abf087e73d9f6ccd0f"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "94ca34f1",
+      "sha256": "816d78e03b46e7871b6fee653188c9a16d3e1bb194952ac47ada166a6bf2ae48"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/parent-publication-audits.json": {
+      "bytes": 5964,
+      "crc32": "2347f0c3",
+      "sha256": "bf4c15ba9a7645d53f39010fb3cb26c791f07533562e5686079de8b918af5c92"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "2ef3f705",
+      "sha256": "c51314e87c983a9f15f05f2cd7c2636e5c4ce130ef34e1006023818f23f5a6e9"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/failure-archive-audit.json": {
+      "bytes": 36892,
+      "crc32": "3bb137c1",
+      "sha256": "8f0f59bb1a5fa77f8919faccf4d0769c38e52242974f9ddd83444d50d6c1a5d4"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/mcp-full.json": {
+      "bytes": 1721,
+      "crc32": "2f1fb5f5",
+      "sha256": "64aeb827a196cf15e6c606055423d0578a49a52ae26520c6fffbeb493e6e4cfe"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/mcp-source.json": {
+      "bytes": 425,
+      "crc32": "83259ae3",
+      "sha256": "10ddda56d5f3e2924c3eef79509167974bd18ed13dd13dd38ee9a3ad98c7c592"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/sandbox.json": {
+      "bytes": 1500,
+      "crc32": "85e23ab6",
+      "sha256": "8dbd9fc4be5c9d25b7110a8031ea44d5170fa0509bfd4c189059fd611621db85"
+    },
+    "qi-v678-candidate-independent-r2/codeai/r1-failure/source-declaration-observations.json": {
+      "bytes": 520,
+      "crc32": "1fa7a133",
+      "sha256": "b2b7dfa486199f9d587a460cfa430e20cfa65bb5a3fc11fdde6554472eb139cf"
+    },
+    "qi-v678-candidate-independent-r2/codeai/statement-preservation.json": {
+      "bytes": 1250,
+      "crc32": "86c322b5",
+      "sha256": "a22f876e2fde0022905d51c180cdd62bbf7101def68e2ef29464c68fd655cc4d"
+    },
+    "qi-v678-candidate-independent-r2/compiler-output-comparison.json": {
+      "bytes": 493,
+      "crc32": "b41ffbeb",
+      "sha256": "05d77941fb427bf74dfd45b058979a52446d86f3fa3311ec6bcb5d91324bb685"
+    },
+    "qi-v678-candidate-independent-r2/current-jobs.json": {
+      "bytes": 2874,
+      "crc32": "356f4058",
+      "sha256": "38540f9bf13fdf6f157c0b1f89bb87f9d798a6bc7baa81e363a6aae590943ae8"
+    },
+    "qi-v678-candidate-independent-r2/current-run.json": {
+      "bytes": 13175,
+      "crc32": "d593b0ac",
+      "sha256": "ac49be14ed5dc738307f46cf7912a83a94b0f9aecd61571334dfc8e24cee0342"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60ExpandedFaceBoundaryV6_62.olean": {
+      "bytes": 1782240,
+      "crc32": "ac38297d",
+      "sha256": "f95d8e5b0dd3a579a236c317aafd87d9f9fbc0db8020ee02cfe6582faf1efb7d"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60FacewiseHigherAssemblyV6_9.olean": {
+      "bytes": 314464,
+      "crc32": "e2c7d0a5",
+      "sha256": "76d238fe99ee68ed6e3e65fbb607eca1740cb08639a4664e374942056d1bdcdf"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60FiniteWitnessedHolonomyV6_58.olean": {
+      "bytes": 404912,
+      "crc32": "a7a1df1a",
+      "sha256": "9691cd2485d33835cc863c2b9085692784577952a8787cc1cbbbd8845fb9d276"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.olean": {
+      "bytes": 385360,
+      "crc32": "30412630",
+      "sha256": "d369c7276f3df0d582ed762015faf1ee831ceeb0fc007b091f9a0f664c3e97c2"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60NativeRootedPathCoherenceV6_57.olean": {
+      "bytes": 313408,
+      "crc32": "2e26ae54",
+      "sha256": "ee887da45cb3ca57c8130a486ef904f0230e026ea09b2d40089216b07dc69127"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.olean": {
+      "bytes": 518936,
+      "crc32": "3b5dde0c",
+      "sha256": "3936d5f8f8b4cbe9124fac11b4d31eddbc1ac0dc0ec9d66f5408c6f0854c1403"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60PhysicalFaceHolonomyV6_61.olean": {
+      "bytes": 486248,
+      "crc32": "b3cc5ae1",
+      "sha256": "83ea4b99ab07329a23cb7e78549a48a643d7fd89427bc896bda5f067a202726b"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60RootedTreeHolonomyV6_60.olean": {
+      "bytes": 1454072,
+      "crc32": "b139359b",
+      "sha256": "a976ea66d22b222ef7635e240153c314ea86f15da7a037b7990098a612ec96c0"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryEndpointHomDescentV6_39.olean": {
+      "bytes": 277616,
+      "crc32": "9bc35a77",
+      "sha256": "f2c5257007a6606350cae0c4f043bde2904607ad3736a628c3aae0b5199a348c"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53.olean": {
+      "bytes": 1018792,
+      "crc32": "b2dda616",
+      "sha256": "0029e493c2917432aadb73051cc653c150c09d3834dabcdb510efa4769312bab"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictConeBicategoryV6_38.olean": {
+      "bytes": 2083176,
+      "crc32": "bd0b7ab2",
+      "sha256": "e3329b53e5a967e7e664d7f2d976e3714c6cf0ff97601cca437ebb716762f835"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictIsomorphismV6_40.olean": {
+      "bytes": 646672,
+      "crc32": "7b9ede31",
+      "sha256": "bad7e3531a5d58c101692d0fe4c4a6adfa1cc85a35ae279018f8a7fbb4076749"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.olean": {
+      "bytes": 648752,
+      "crc32": "f5e6111c",
+      "sha256": "8714b8711f3cc421ac3202e8b285d705b9c30a64b20e7345877260e0ae932e09"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoryIncidenceV6_27.olean": {
+      "bytes": 185392,
+      "crc32": "d5f22385",
+      "sha256": "3525aa70733880ba02e8de6e3c9ef3c006c38981261bd68b5a64b886f2c2454e"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBundledBicategoryV6_36.olean": {
+      "bytes": 308368,
+      "crc32": "674246ec",
+      "sha256": "fb422dcc0b51bcbeef104c8716130d498b4af3a0b39b3127a10ea6ad50ded195"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeCoherenceDescentV6_35.olean": {
+      "bytes": 412808,
+      "crc32": "d5479fe9",
+      "sha256": "25e2ed858e95b2d51afc2a623470ebd554ef98bcfb624b43d7e0b04290fba01c"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeFaceSupportedIncidenceDiagramV6_23.olean": {
+      "bytes": 711840,
+      "crc32": "1e80ef2c",
+      "sha256": "c7a312f4e4e7a83c50bbd50a048509da9e4f912f3ab88bfcc18dcce6d36a94eb"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeGlobalNativeBicategoryV6_26.olean": {
+      "bytes": 819856,
+      "crc32": "601dfb58",
+      "sha256": "49cfff5b16a15a88666cf641b6c3f8d70629b6f548266ce87315beda9cab2d89"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHigherTransportV6_10.olean": {
+      "bytes": 210616,
+      "crc32": "78f959d4",
+      "sha256": "3ef5055b87340dd30280310183bc36c50cc4bdee1310378540e6e0f92048009d"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHomCategoryEquivalenceV6_33.olean": {
+      "bytes": 511792,
+      "crc32": "c0653099",
+      "sha256": "f653de10f67d8cc6d1cf6dfe17360dcfcdb950710a69e168c3f511f42bcf58a8"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalDescentV6_34.olean": {
+      "bytes": 413032,
+      "crc32": "1836db3e",
+      "sha256": "4b2d7d1eccdbdc164c39c3be6b5785205186f7baead58a804a45033e76a5382a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.olean": {
+      "bytes": 221904,
+      "crc32": "d210f631",
+      "sha256": "ddcad3a8132267dd25001e48e885cc1c904017d2d3ddde405097b34dca6ff9b6"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeK5V6_12.olean": {
+      "bytes": 172808,
+      "crc32": "109656d4",
+      "sha256": "a525b2c79a353f03ee3dcdf029926bbd8785470ada44ae0de85dbf2a628abf8d"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeModificationDescentV6_32.olean": {
+      "bytes": 404112,
+      "crc32": "7220093a",
+      "sha256": "f12082c0f5e712a6ca76f263ce1a78a6b8e34f35a85282c315c7c51f0d48486f"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.olean": {
+      "bytes": 1862984,
+      "crc32": "f430e43e",
+      "sha256": "ea251bc098b96e79b9ed95b26c8668ca77446d0048ffea289c4a475d6f4cb843"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.olean": {
+      "bytes": 5915144,
+      "crc32": "9c802cf9",
+      "sha256": "d5dcd811c4ef15274f54f4c327bfc487b833c83f7e5b9de9d9cf046dba06bc10"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeIncidenceCoherenceV6_24.olean": {
+      "bytes": 277128,
+      "crc32": "d66aca21",
+      "sha256": "0429f732346729f1f99469a5bf503fa6cfe0da2804c9a915f5b93243b218e61a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.olean": {
+      "bytes": 721568,
+      "crc32": "117a98d0",
+      "sha256": "6cc8c6e1525d1945a16fa0c806abe9b7cc2faa344bac73169b06e66424bfd9e0"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictBicategoryV6_50.olean": {
+      "bytes": 126056,
+      "crc32": "fc206bc1",
+      "sha256": "a3972be7151cdcabc0912ddbf2167901ae5f20756ccd0a7c9b3ed696bd86b12a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictCoherenceDescentV6_49.olean": {
+      "bytes": 396400,
+      "crc32": "9a4e0138",
+      "sha256": "801056795e332c5f9124648d6de6cfc80485b4ab643670631fbff829d914c126"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHomCategoryEquivalenceV6_47.olean": {
+      "bytes": 480216,
+      "crc32": "8e1fa7be",
+      "sha256": "9dec7217c2397c9b9617aece04c498ddd8e6d0331b9264231d20ffadd7935b5a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHorizontalDescentV6_48.olean": {
+      "bytes": 391384,
+      "crc32": "12787a02",
+      "sha256": "f57f464cadc93d136bd3885c8dcbaa92fdee846b729096b831f7cfb853cc1097"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictIsomorphismV6_52.olean": {
+      "bytes": 391488,
+      "crc32": "f62596fa",
+      "sha256": "f5901e5b568b638a99d35fbea422a19a0a3d9612c6b274584463379eb732308e"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictLocalizationV6_51.olean": {
+      "bytes": 178472,
+      "crc32": "96d1fa31",
+      "sha256": "9bbaaa38cd5b5daaddf5309cfbd276d20519717ae11cd77512432acfae5971c0"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictModificationDescentV6_46.olean": {
+      "bytes": 372376,
+      "crc32": "97d10f95",
+      "sha256": "7ae5fc28b2de39e853cac702093303199d22d20b214c0dc87576b78dcbbbf78a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43.olean": {
+      "bytes": 905888,
+      "crc32": "99c7d3fb",
+      "sha256": "4e91473efc183d8fdf960b61f0a1e199687974ef1f5f66ce77ad7ae883ea0fcf"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.olean": {
+      "bytes": 957240,
+      "crc32": "548d3de8",
+      "sha256": "411e1553751602f23810d342ff71b98dffabb6a96f47836ff0de9c328dac90b5"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictStrongTransformationDescentV6_45.olean": {
+      "bytes": 665424,
+      "crc32": "421384b6",
+      "sha256": "f519e740d65d74632cbb9b14a0ec8cf63bd71ca89ccb1d4485af72aba53442d5"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.olean": {
+      "bytes": 243184,
+      "crc32": "1da60680",
+      "sha256": "abfda76440ce83b3bbcf5e06c0479d4777762968f62829bc6f231a8a2f42b479"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRawRecoveryBoundaryV6_55H.olean": {
+      "bytes": 383528,
+      "crc32": "5f591831",
+      "sha256": "53736db3bc71c0a76409ea0c3d236dde75c9e6a1c31b1f3072e4cea0cb09d31a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.olean": {
+      "bytes": 725496,
+      "crc32": "ee1fd451",
+      "sha256": "7a626b10ceecb61f5012cabdac868b00a89775a0bd8c94e052da81255d6468fc"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeDescentV6_29.olean": {
+      "bytes": 439448,
+      "crc32": "90b70f29",
+      "sha256": "291dd3a7668fe8c77b47053567e036e8bf50f24baea4b18073dad6408a850f91"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeNaturalityV6_30.olean": {
+      "bytes": 90200,
+      "crc32": "8276696c",
+      "sha256": "4a00fce43d19cc2558befd5523b26c552f65b4b2d12c09f27c1a1c00963c7906"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConePrelaxDescentV6_28.olean": {
+      "bytes": 639824,
+      "crc32": "d09f240c",
+      "sha256": "1089fa991d8607dada59dfabf7d8c3461a29b161ea55173872b7e52531ab311a"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictIncidenceLimitV6_25.olean": {
+      "bytes": 291264,
+      "crc32": "f2985961",
+      "sha256": "76e5fcded1121cd96f3f0c11a37a02055dbe859b4d8d414691925830876a6afd"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictInverseV6_37.olean": {
+      "bytes": 731632,
+      "crc32": "5e39cd09",
+      "sha256": "e319795a04c917e59e4f828427f28933fdefc6d98b74db916388e00018f7c882"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.olean": {
+      "bytes": 158184,
+      "crc32": "d391e64b",
+      "sha256": "fe3a8711249694fea611089777555e0587c73fb4d6a71be468cbf1b64026ab42"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.olean": {
+      "bytes": 733720,
+      "crc32": "3de81376",
+      "sha256": "70b2978e76efc5644267a9f6c47fba1911a0951200ce423b13f7b778f49303f7"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictPseudofunctorIncidenceV6_27.olean": {
+      "bytes": 565104,
+      "crc32": "b0ffbc44",
+      "sha256": "0f01fe2522e3894ba6b654acf5ef888cd7c1b973b4802a691542bf65eca6b9de"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrongTransformationDescentV6_31.olean": {
+      "bytes": 884888,
+      "crc32": "e1102db9",
+      "sha256": "9361c049a41da3b7abb4ea1ee3094b212162c0cd43d60f146021926981dde967"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.olean": {
+      "bytes": 1035696,
+      "crc32": "2d8a79ca",
+      "sha256": "dd41825bc42d972fe9423e970237566808a5045afd9c403783ea6bc11ab1ec82"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.olean": {
+      "bytes": 367040,
+      "crc32": "3f54b251",
+      "sha256": "50dfcf90db16c8f54d414d6cb060aa4a48fc1cb7b4986ff9c15979422cf3df69"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessDiagramV6_11.olean": {
+      "bytes": 325880,
+      "crc32": "7fcfa7ea",
+      "sha256": "b550ce45c68593f48695bb6cf4d99a96ec3c2ce2211f7b592b586db4e1416bd3"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.olean": {
+      "bytes": 321928,
+      "crc32": "4c7d1c78",
+      "sha256": "fe5e7f5e2eac6508e427f7ab9fb75c24286f669ec290eaeb25a093ad73241160"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60SiteAnchorHolonomyV6_59.olean": {
+      "bytes": 297648,
+      "crc32": "ee482cda",
+      "sha256": "79471f0be41fb8e709694d1cc76962e30f2007897e265b96d42269af62e3e54d"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.olean": {
+      "bytes": 354912,
+      "crc32": "257ba6a8",
+      "sha256": "b28c2afa2da956075b12576db5dbe59f92d5e35689cba2539cc131f76f40fdb8"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictCornerDescentV6_64.olean": {
+      "bytes": 288224,
+      "crc32": "bd9306a7",
+      "sha256": "4296b30a848ec52ee473b285143e106d94551c856d872d0aa6dcbededa22e9cd"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictHorizontalComparisonDescentV6_66.olean": {
+      "bytes": 286184,
+      "crc32": "29596a19",
+      "sha256": "3463d70802d7c450aad9e6a2de5e5f433e978c1de80de42349d8358f7537c36e"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.olean": {
+      "bytes": 752240,
+      "crc32": "c581de83",
+      "sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuEvidenceCoherentTransportV6_71.olean": {
+      "bytes": 338512,
+      "crc32": "5574181b",
+      "sha256": "92790e35bb2d7c89f60dc4ac60aaed62b7ed53a172a96aeb42ad100a7204edd5"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuExplicitHorizontalWitnessV6_72.olean": {
+      "bytes": 124248,
+      "crc32": "0f339671",
+      "sha256": "d0bd9b5e90f5b53ac71badf391583491604383f9f45ed51b8981eccf7f011ea8"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.olean": {
+      "bytes": 12101336,
+      "crc32": "dedd3c11",
+      "sha256": "170a3a646605cec8573a9c63faa533577c229e0117854a439dc98ac59cf921b3"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.olean": {
+      "bytes": 1883176,
+      "crc32": "8fca828a",
+      "sha256": "17a2d816d37116587a7e571a3eeac88115fa24ce1d15c1cae7791f9e2831208f"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.olean": {
+      "bytes": 1761280,
+      "crc32": "a36b0457",
+      "sha256": "a1f3f55971adafb036630de7d9679b8aed67ba1f8a5c62cc25ce03e9995a81d2"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWitnessPathCoherenceV6_73.olean": {
+      "bytes": 729144,
+      "crc32": "8f1003f6",
+      "sha256": "34ab0656ee577e0c84afa9baa203fa86dbd61d177bc2498b6defdef874ba7063"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictLocalBicategoryDescentV6_69.olean": {
+      "bytes": 320960,
+      "crc32": "839e2006",
+      "sha256": "e149592cba2d1863e3a8544f38f2f5c6034b5dff9592ed0e76d73b55f200bac3"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictLocalGlobalIsomorphismV6_70.olean": {
+      "bytes": 242768,
+      "crc32": "5aa86d74",
+      "sha256": "4391eef90caf8363aefecdba6bda5244332796d9872580e1be7e314520e4b46c"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictNativeCoherenceDescentV6_67.olean": {
+      "bytes": 282568,
+      "crc32": "e96bf231",
+      "sha256": "5aad442d76c8cbaa572c5b416d561717c648c30161d1d350f20d656b7f514767"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60StrictReceiverBicategoryDescentV6_68.olean": {
+      "bytes": 432880,
+      "crc32": "d571d17f",
+      "sha256": "6829a2c7d0683636f3d46c55940c0483c5182a6ac6f43c0bb6bd351a9c13ed61"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.olean": {
+      "bytes": 1254640,
+      "crc32": "583ff830",
+      "sha256": "a66afa8bf243ec2137a467a34a0dd6444e2a30adcea6bacd80b3b240f4805e10"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.olean": {
+      "bytes": 1355848,
+      "crc32": "b44e73f7",
+      "sha256": "12ca57ff08347d4ca059275820c48a59e0b3ed273f2e8ff14f54bb25eaf4f35c"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/DependentOriginationC60KuuNontrivialPhysicalStarSourceFunctorV5_264.olean": {
+      "bytes": 179216,
+      "crc32": "fcba993a",
+      "sha256": "f45c87cfc34c8567d62259228126321aa0b9c94bde5e4c83ec754f88babda921"
+    },
+    "qi-v678-candidate-independent-r2/dependency-capsule/KUOS/DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291.olean": {
+      "bytes": 137760,
+      "crc32": "7cfb5004",
+      "sha256": "6e801199997b7085da6e26c126b7b41767d19e485776ce8e71d170a368aa2e27"
+    },
+    "qi-v678-candidate-independent-r2/dependency-recovery.json": {
+      "bytes": 62489,
+      "crc32": "b509b710",
+      "sha256": "d63a09f566d18583b8cfdc95b39a4d3d09ae5d2836486b6a4f9c33995bc127ba"
+    },
+    "qi-v678-candidate-independent-r2/differences-after-recovery.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-independent-r2/differences-before-recovery.json": {
+      "bytes": 26547,
+      "crc32": "8a23f13d",
+      "sha256": "0a771c86d3a99f36ee749cc032ec2cea2b90c0a57900f8f3886b5f84c16aefc6"
+    },
+    "qi-v678-candidate-independent-r2/direct.json": {
+      "bytes": 389,
+      "crc32": "640b4dd1",
+      "sha256": "73d0424026de65e0f37384ca61bae7fae1184eb5b70d998ea4f2cb4ee8b11704"
+    },
+    "qi-v678-candidate-independent-r2/direct.log": {
+      "bytes": 259,
+      "crc32": "b570af78",
+      "sha256": "cd091edc65e516aa352605247f2f3b77ebbea21068373b3048323f148d1d2a23"
+    },
+    "qi-v678-candidate-independent-r2/gate-archive-audit.json": {
+      "bytes": 279,
+      "crc32": "7afd830e",
+      "sha256": "f9337350e2a1624b7b4e3fbbf8b51b5662706015f3e14b03aef4260418fee2bf"
+    },
+    "qi-v678-candidate-independent-r2/gate-artifact.json": {
+      "bytes": 774,
+      "crc32": "51779b25",
+      "sha256": "436b1864f808b80f1f067f7cc1263e4b0481b5810c5f6d7c188a11714720df71"
+    },
+    "qi-v678-candidate-independent-r2/gate-jobs.json": {
+      "bytes": 2592,
+      "crc32": "e1d5bb47",
+      "sha256": "c2af658ba2582c1540a373c72fd1f6e2838dc8ee99d78a428acc4dc8e7564d59"
+    },
+    "qi-v678-candidate-independent-r2/gate-run.json": {
+      "bytes": 13281,
+      "crc32": "bac68332",
+      "sha256": "f6a08534ed3e7ae80672bfc9243848348a296be2abe9c7d21145e73de6a9a180"
+    },
+    "qi-v678-candidate-independent-r2/historical-artifact-provenance.json": {
+      "bytes": 31162,
+      "crc32": "65e8df78",
+      "sha256": "e9559dc0ab6055a9f34ff7d815a6444d617e5497a92f6518f9a7ee675e7c2784"
+    },
+    "qi-v678-candidate-independent-r2/historical-sandbox.json": {
+      "bytes": 4513,
+      "crc32": "28205902",
+      "sha256": "72ae310a63a5e3d8002b39312a3a6e080b588254d87b3de35ab8d2b6d725cdd8"
+    },
+    "qi-v678-candidate-independent-r2/import-audit.lean": {
+      "bytes": 267,
+      "crc32": "1a151960",
+      "sha256": "684d83481a405412204041784da3149d864b9da7d0cff389580ee5f366bf77a7"
+    },
+    "qi-v678-candidate-independent-r2/import.olean": {
+      "bytes": 1382192,
+      "crc32": "39efdbd8",
+      "sha256": "f0a08066a1020626618ac96bef77e7303af6ff4d84590bde841ebfcf813ba7df"
+    },
+    "qi-v678-candidate-independent-r2/independent.json": {
+      "bytes": 5844,
+      "crc32": "f78d215e",
+      "sha256": "a70bec1f1d85248500f7c133839937d29db7d99786ab486abe9800538034b790"
+    },
+    "qi-v678-candidate-independent-r2/inputs-after-direct.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/inputs-after-mcp.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/inputs-after-recovery.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/inputs-before-recovery.json": {
+      "bytes": 325062,
+      "crc32": "c6abcbbc",
+      "sha256": "01ae065b7b7339aa34d3decc77bd3298034a1abad06d157811107dee645ce788"
+    },
+    "qi-v678-candidate-independent-r2/inputs-before.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-independent-r2/lake-build.log": {
+      "bytes": 1964537,
+      "crc32": "701aff79",
+      "sha256": "766c41af413b4984d02a93cdb2c67eb38e3b176cbd16460228b7c16b48f66e95"
+    },
+    "qi-v678-candidate-independent-r2/lake-import.log": {
+      "bytes": 259,
+      "crc32": "b570af78",
+      "sha256": "cd091edc65e516aa352605247f2f3b77ebbea21068373b3048323f148d1d2a23"
+    },
+    "qi-v678-candidate-independent-r2/lake.json": {
+      "bytes": 436,
+      "crc32": "1d6d09ba",
+      "sha256": "7315fb7efb5511c1b2e9f486e57a0bddcc02f3b515a507d5f2de42ba82ae73e8"
+    },
+    "qi-v678-candidate-independent-r2/main-before-admission.json": {
+      "bytes": 344,
+      "crc32": "f0c66781",
+      "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+    },
+    "qi-v678-candidate-independent-r2/main-ref.json": {
+      "bytes": 344,
+      "crc32": "f0c66781",
+      "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+    },
+    "qi-v678-candidate-independent-r2/mcp-full.json": {
+      "bytes": 1402,
+      "crc32": "eec53fa4",
+      "sha256": "9869cc34ab020fbc36910a3ee1dac1d8c87cc36e35c4199d1a152585701735b7"
+    },
+    "qi-v678-candidate-independent-r2/mcp-import-diagnostics.json": {
+      "bytes": 425,
+      "crc32": "f5839dd4",
+      "sha256": "c4b114ac3a4ecee03bd35fee682221068ac7ca12446e369efacb0a7aabcb8bd7"
+    },
+    "qi-v678-candidate-independent-r2/mcp-import-init.json": {
+      "bytes": 3446,
+      "crc32": "8ae75da8",
+      "sha256": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce"
+    },
+    "qi-v678-candidate-independent-r2/mcp-import-source.lean": {
+      "bytes": 106,
+      "crc32": "12071eee",
+      "sha256": "9fc8c2b976772a7ef99953fed2413a0f41ba7f3e111439b14f38f389450f9973"
+    },
+    "qi-v678-candidate-independent-r2/mcp-import.json": {
+      "bytes": 675,
+      "crc32": "3498a6b1",
+      "sha256": "0b4cb33049181ce1dbefdffe3831063b45cffa95cb6a5bdcddca694746015094"
+    },
+    "qi-v678-candidate-independent-r2/mcp-init.json": {
+      "bytes": 3446,
+      "crc32": "8ae75da8",
+      "sha256": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce"
+    },
+    "qi-v678-candidate-independent-r2/mcp-source.json": {
+      "bytes": 364,
+      "crc32": "057e2bf1",
+      "sha256": "3c8af0dfc08b6d2d69faf057ce19c4e7bb64627319c3da567177f800766f0452"
+    },
+    "qi-v678-candidate-independent-r2/mcp-theorem-00.json": {
+      "bytes": 309,
+      "crc32": "485b29ab",
+      "sha256": "a42756fd258370fb8e39b1c0abb627e13619630258ddf1f4e63761049129661b"
+    },
+    "qi-v678-candidate-independent-r2/mcp-theorem-01.json": {
+      "bytes": 309,
+      "crc32": "8a37fd79",
+      "sha256": "be1e9e4d9afa9a0f01137206a78162c9d04b7743d9eda30b57e0f3d8157a7d0a"
+    },
+    "qi-v678-candidate-independent-r2/mcp.json": {
+      "bytes": 519,
+      "crc32": "41348881",
+      "sha256": "fd442e5bc315085c3ab521c7c91fef865a57f43e38f5f0e1d8df71b63e0d4436"
+    },
+    "qi-v678-candidate-independent-r2/parent-all.lean": {
+      "bytes": 41848,
+      "crc32": "f4a23380",
+      "sha256": "2b7c09374f6966eb21e9cf09ac115d1235fdbb1f150b5063adf6b71c10a7821d"
+    },
+    "qi-v678-candidate-independent-r2/parent-all.log": {
+      "bytes": 65769,
+      "crc32": "ebd98244",
+      "sha256": "e42ac6f9b10258d40c557f45c062d0b011ebe41d3bc349d617f9cae195b108bd"
+    },
+    "qi-v678-candidate-independent-r2/parent-audit.json": {
+      "bytes": 41103,
+      "crc32": "3c8fe4dc",
+      "sha256": "5c998895c2418638945600a180ed82a3cb964b92c8e2986383f58ffae8f980c2"
+    },
+    "qi-v678-candidate-independent-r2/preflight-archive-audit.json": {
+      "bytes": 278,
+      "crc32": "236d86fd",
+      "sha256": "5b2e13f0fdb563c7fb8dbbd3f12905d87d2220997c75fb552917736c2e8f29f2"
+    },
+    "qi-v678-candidate-independent-r2/preflight-artifact.json": {
+      "bytes": 778,
+      "crc32": "b17b6db5",
+      "sha256": "5d3db7198bae1c03a9402ca8a3bf447f23f8c4ee68310d39c94d2c172d7546dd"
+    },
+    "qi-v678-candidate-independent-r2/preflight-jobs.json": {
+      "bytes": 2620,
+      "crc32": "518c0d04",
+      "sha256": "34b77f02baa06b38c500691d5c45e0c0c5fb4760a431a326fe14e23fb59134ff"
+    },
+    "qi-v678-candidate-independent-r2/preflight-run.json": {
+      "bytes": 13264,
+      "crc32": "b9d49282",
+      "sha256": "8388ab1b46d5ab697b3f513acffedd877a352af6e81c030de0492bc9a282afe7"
+    },
+    "qi-v678-candidate-independent-r2/protected-before-admission.json": {
+      "bytes": 17111,
+      "crc32": "387752c7",
+      "sha256": "aad018e7e96b6d8f59f8ac6c6d33c05980558a6e4a67c3148dd7341d37f3544c"
+    },
+    "qi-v678-candidate-independent-r2/protected-pr.json": {
+      "bytes": 17111,
+      "crc32": "387752c7",
+      "sha256": "aad018e7e96b6d8f59f8ac6c6d33c05980558a6e4a67c3148dd7341d37f3544c"
+    },
+    "qi-v678-candidate-independent-r2/r1-failure-and-repair-binding.json": {
+      "bytes": 940,
+      "crc32": "4a06f344",
+      "sha256": "5eb1b1b38ed72ecbcf344a54b675873f12932bc5f03d134f88d5290c15546533"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/certified-capsule-routes.json": {
+      "bytes": 38484,
+      "crc32": "173fdee3",
+      "sha256": "2d0f27a440916ef4159341c48b9ac5f21958b6aff84a171b3e3c80060975d3ee"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/certified-input-bindings.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/certified-parent-certificate.json": {
+      "bytes": 19413,
+      "crc32": "d1efa921",
+      "sha256": "ed8e8d7e5fe596485bbe0b4ebe40472f0bbf7bbd408a05eb97bc2213beaefe94"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failed-run-dependency-reuse.json": {
+      "bytes": 318,
+      "crc32": "2cf77401",
+      "sha256": "e4b5c0b1d562e4a849bd4a4aaf058f2396782098bcaf7574144c6dc86f9dd033"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/authored-proposal.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/candidate-source.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/admitted-candidate.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/authored-response.json": {
+      "bytes": 6395,
+      "crc32": "cf1a389f",
+      "sha256": "8655f4422f6780e555941a3b09e95552fd57a136bfecd116823163aa71bb067c"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/candidate-admission-receipt.json": {
+      "bytes": 2257,
+      "crc32": "896b4a9b",
+      "sha256": "a37607ac4e299896404eda90101941d0de2098d1a302ae3d69138aa1db87aa64"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11300,
+      "crc32": "811b342e",
+      "sha256": "592a7f5560d0dd17ba37f4a270535afe434b495e3b9ab06080c76fd066daedfd"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3621,
+      "crc32": "9410bc7d",
+      "sha256": "2c56c33fe3e046ec2394a15049b5c295c162e56b482765f8f7f5b20bbf79e86d"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "ea95f615",
+      "sha256": "c3543fbbdaa83b1eb619fc298cada69974d9e1dd43419cfd3026ac571fbf8af6"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "55aad24a",
+      "sha256": "9cf94927d056005bb2ad01d15a0c4cf52361593517c7c62d77173fe5019ae253"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-intent.json": {
+      "bytes": 2398,
+      "crc32": "dee00eca",
+      "sha256": "1758b4feeeb399328eba645ba7ccfc864aeda08084b6d9f952e352ce74ac0680"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-lineage.json": {
+      "bytes": 600,
+      "crc32": "7406e286",
+      "sha256": "b6a049225566c65b7adf5a64d8a852441b33ba799858987eaafde62a5ddfc580"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "10bb6e48",
+      "sha256": "f341a425ebfc52f8ee0c489232dfda941fa38f91bf1759189a7828cb3c4cd0d1"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-request.json": {
+      "bytes": 297871,
+      "crc32": "63a7d5b5",
+      "sha256": "95ce3ced6bf250a63c4082ed3a030fde0f1c05beba6871a59ef7c9a83a81a44f"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-source-input.json": {
+      "bytes": 9406,
+      "crc32": "71495756",
+      "sha256": "1bac2aa9db5b5a886fbcc1e5f7aee7fc5179d4f739f25696c89eaf8272aac809"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-source-receipt.json": {
+      "bytes": 2181,
+      "crc32": "5927e8ab",
+      "sha256": "ddcccbe2883222edef94c3008e3606c0cd53729e3b9326abf087e73d9f6ccd0f"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "94ca34f1",
+      "sha256": "816d78e03b46e7871b6fee653188c9a16d3e1bb194952ac47ada166a6bf2ae48"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/parent-publication-audits.json": {
+      "bytes": 5964,
+      "crc32": "2347f0c3",
+      "sha256": "bf4c15ba9a7645d53f39010fb3cb26c791f07533562e5686079de8b918af5c92"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "2ef3f705",
+      "sha256": "c51314e87c983a9f15f05f2cd7c2636e5c4ce130ef34e1006023818f23f5a6e9"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/failure-archive-audit.json": {
+      "bytes": 36892,
+      "crc32": "3bb137c1",
+      "sha256": "8f0f59bb1a5fa77f8919faccf4d0769c38e52242974f9ddd83444d50d6c1a5d4"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/mcp-full.json": {
+      "bytes": 1721,
+      "crc32": "2f1fb5f5",
+      "sha256": "64aeb827a196cf15e6c606055423d0578a49a52ae26520c6fffbeb493e6e4cfe"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/mcp-source.json": {
+      "bytes": 425,
+      "crc32": "83259ae3",
+      "sha256": "10ddda56d5f3e2924c3eef79509167974bd18ed13dd13dd38ee9a3ad98c7c592"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/sandbox.json": {
+      "bytes": 1500,
+      "crc32": "85e23ab6",
+      "sha256": "8dbd9fc4be5c9d25b7110a8031ea44d5170fa0509bfd4c189059fd611621db85"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/failure-audit/r1-failure/source-declaration-observations.json": {
+      "bytes": 520,
+      "crc32": "1fa7a133",
+      "sha256": "b2b7dfa486199f9d587a460cfa430e20cfa65bb5a3fc11fdde6554472eb139cf"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/historical-artifact-provenance.json": {
+      "bytes": 31162,
+      "crc32": "65e8df78",
+      "sha256": "e9559dc0ab6055a9f34ff7d815a6444d617e5497a92f6518f9a7ee675e7c2784"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/historical-observation-scope.json": {
+      "bytes": 1135,
+      "crc32": "a98e0ce3",
+      "sha256": "b372285828c8108f70b70e722aef98790ab497a70f215ac8db2ae54fd44e1c14"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/r1-failure-artifact.json": {
+      "bytes": 791,
+      "crc32": "dc4407d6",
+      "sha256": "cffc785d7422bac2a5f460eb37b0f779a2fde65424888b13c1adab80f5bb248a"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/r1-failure-jobs.json": {
+      "bytes": 3607,
+      "crc32": "4d17c5ab",
+      "sha256": "29b74b169f26fb296566a9912e36f010a018bbb590bea5ba7e78bccaf515bcfd"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/r1-failure-run.json": {
+      "bytes": 13693,
+      "crc32": "557b805d",
+      "sha256": "bf89096bb39c31b1b188de0599fa93d6a719513a56067850b7a62ed7247a09ed"
+    },
+    "qi-v678-candidate-independent-r2/r1-history/sandbox-candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-independent-r2/repair-scope.json": {
+      "bytes": 1182,
+      "crc32": "17757ee8",
+      "sha256": "8eae4dc440b0a4db8d53b9548a7b41ece1b3dc24797c42b80da8181539036b50"
+    },
+    "qi-v678-candidate-independent-r2/runner-binding.json": {
+      "bytes": 351,
+      "crc32": "466c7334",
+      "sha256": "016152096747ddb05e6e2a1598bd2e3aefcaa87d8c045a3f5239ef5b357f3ca6"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-archive-audit.json": {
+      "bytes": 393,
+      "crc32": "ed488dfb",
+      "sha256": "dd295e46ef2a47faeda8e4e0e706d1493ed34827d78f4499a83cd001576749e0"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-artifact.json": {
+      "bytes": 758,
+      "crc32": "44bd2262",
+      "sha256": "0ea1f93c1a083ac60627eefe074c40a077975361a0f9ec2b0770646e38c350a4"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-candidate.patch": {
+      "bytes": 5911,
+      "crc32": "76ee2870",
+      "sha256": "0416d96c9cc7673646e18ef965e40c1a7587185691a03e5c97c158e109eb7f10"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-full-member-audit.json": {
+      "bytes": 32544,
+      "crc32": "f20ebff6",
+      "sha256": "af45a7255d25c719ac0e1896ac18b61181be1ccfe5c94cc7d686c4044020707d"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-jobs.json": {
+      "bytes": 3416,
+      "crc32": "9e4b3cbb",
+      "sha256": "34d39caca4d127a934dc0f915ec131ffd7f1f5822a94fe6b2dea74c503de53b3"
+    },
+    "qi-v678-candidate-independent-r2/sandbox-run.json": {
+      "bytes": 13250,
+      "crc32": "12be1a82",
+      "sha256": "b0bd703b7bd87eac2e9b3159ba95051c36e048a6fcbdf927cafe03041f05cf66"
+    },
+    "qi-v678-candidate-independent-r2/source-declaration-observations.json": {
+      "bytes": 430,
+      "crc32": "4742188c",
+      "sha256": "034025f7c486568855fe2d1af399e6caa4ea9c12a7f791adaa4e215b23dfa9e3"
+    },
+    "qi-v678-fixed-helpers/original-v663.py": {
+      "bytes": 52130,
+      "crc32": "93f6bb1b",
+      "sha256": "6c5c5f8648554c31bedbfd1867a73527231e82968ff501f98ca405f1bb1a51e4"
+    },
+    "qi-v678-fixed-helpers/qi_v657_r4_codeai_sandbox.py": {
+      "bytes": 55913,
+      "crc32": "4978de6b",
+      "sha256": "381c857cfb3b4ed1792a78cac526816563c14640ab4d8c9b313947fa4a0359cb"
+    },
+    "qi-v678-fixed-helpers/qi_v678_mcp_helper.py": {
+      "bytes": 52130,
+      "crc32": "cd4165f8",
+      "sha256": "6c1783a4ec9dd51cd3eec6fdd8859b902b614dbd4276942c7c5347e376237927"
+    }
+  }
+}
