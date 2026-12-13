@@ -1,0 +1,490 @@
+{
+  "schema": "kuuos.qi.v682.root-charge.literal-source-review.v1",
+  "status": "FILE_COMPARISONS_PENDING_ACTUAL_GATE",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall_artifact": 16699203015,
+  "recall_zip_sha256": "1d8882db87690cfbee4f4aa71bb5ae9dae892fb37bed96f546830c6a495fbe34",
+  "literal_member": "literal-root-context-receipt.json",
+  "literal_member_sha256": "909ae837d8cd1db69d7c829833b402348c3dd79d6f4ed0e405a74494de0586a5",
+  "literal_receipt_digest": "a5619f14d781bdc428230220000cc053ec5268ed8bc1372d4371063d45860a69",
+  "ordered_path_blob_digest": "fab668a5e0afbc391e0912f0a9c42f6f1f7ab57988b489cf8f7a0761733c2760",
+  "previous_subject_assessment": {
+    "run": 49171663092,
+    "job": 151263654664,
+    "head": "c8020c74def57924b4b6b32b6eaf134a7bcc0e0e",
+    "artifact": 16700615451,
+    "zip_size": 144301,
+    "zip_sha256": "1b56f73f9a07dc24aec9960e82976ccd00a293817c771dcdaa93a420a4f30002",
+    "crc_count": 11,
+    "receipt_digest": "bfa6ab9da8f5db6c04396b10e483ff7036bc792c3a2d692ddf1cb1f125887be3",
+    "kernel_status": "CURRENT_KERNEL_REVIEW_HINT_ONLY",
+    "library_status": "LIBRARY_REVIEW_HINT_ONLY",
+    "subject_status": "BRIDGE_PROPOSAL_ONLY_NOT_NOVELTY",
+    "literal_status": "HOLD_UNREVIEWED"
+  },
+  "method": "Container verified actual two archives and receipt digests. Read literal hits and relevant declaration headers, typed boundaries, matched source lines, and proof paths for the 90 exact source files; compare to the specific root-local signed-charge obligation. Ordered ordinal binding is to the pinned literal receipt's full path+blob digest; subsequent CI must verify actual source bytes and every matched line. This is file-level v0.1 review, not a claim of individual review of all declarations in the supplemental 560 worklist.",
+  "entries": [
+    {
+      "ordinal": 0,
+      "relation": "prerequisite",
+      "reason": "selectedV609HexLeft uses actual squareLeftFirst on two chosen physical rotations for each face/sector. Facewise witnesses are valid on embedded-local boundaries, not an equivalence with route-level contexts."
+    },
+    {
+      "ordinal": 1,
+      "relation": "obstruction",
+      "reason": "GK5AO NorthHorizontalIdent is a reflexive P92B term at P90 horizontalRoute of actual units. Minimality concerns a P94A four-cell's horizontalUnit constructor, not two F54 route terms."
+    },
+    {
+      "ordinal": 2,
+      "relation": "obstruction",
+      "reason": "GK5AP NorthHorizontalIdent fixes the same P90 route boundary; context-unit minimality concerns old-vs-new four-witnesses, not a route embedding comparison."
+    },
+    {
+      "ordinal": 3,
+      "relation": "obstruction",
+      "reason": "GK5AR NorthHorizontalIdent occurs in parity-normal-form results for primitive four-cell context units. Cannot use this as a lower F54 comparison."
+    },
+    {
+      "ordinal": 4,
+      "relation": "obstruction",
+      "reason": "F65AtlasNerve_originalNonlift is the F64 nonlift applied to an arbitrary edge-side atlas. Its unavailable cell must attain a specified historical Gray-valued receiver; not bare Nonempty of the independent F55 structural comparison."
+    },
+    {
+      "ordinal": 5,
+      "relation": "obstruction",
+      "reason": "F120CrossEdgeBC_originalObstructions combines two independent odd-face exchanges, north curvature -5, and F112 cross-edge nonlift at historical square endpoints. Retain; does not compare independent F54 contextual constructors."
+    },
+    {
+      "ordinal": 6,
+      "relation": "obstruction",
+      "reason": "F112CrossEdgeOriginalF55_nonlift uses two independent mixed-face no-lifts; F112CrossEdge_withNorthCurvature adds the actual north curvature. These are historical calibrated receiver obstructions, not root cast charge."
+    },
+    {
+      "ordinal": 7,
+      "relation": "obstruction",
+      "reason": "F112IndependentFaceOriginalMixedFrame defines four-boundary frame with a real square; noF55Lift cancels calibration from required receiver equation and uses locked-source membership contradiction. Not no existence of the bare square witness."
+    },
+    {
+      "ordinal": 8,
+      "relation": "obstruction",
+      "reason": "F112MixedPhysicalLeft/Right_noOriginalF55Lift transport that mixed calibration obstruction along real C60 Quiver.Path and independent original F45 context. Distinct from NativeF55StructuralComparison in Kuu/F112."
+    },
+    {
+      "ordinal": 9,
+      "relation": "obstruction",
+      "reason": "F123LocalizedTotal_originalCurvedObstruction retains two no-lifts and curvature after witnessed localized total equivalence. Its assumptions on a physical overlap path are not the unrestricted independent route grammar."
+    },
+    {
+      "ordinal": 10,
+      "relation": "obstruction",
+      "reason": "F119OriginalF55NoLift specifies a historical calibrated face-to-rotation equality which no historical square-source cell realizes. Does not forbid the genuine disjointSquare cell itself."
+    },
+    {
+      "ordinal": 11,
+      "relation": "obstruction",
+      "reason": "F122WitnessedF47Totals_curvedSourceObstruction retains original receiver failures and nonzero north curvature under witnessed Grothendieck totals, not a new raw route equation."
+    },
+    {
+      "ordinal": 12,
+      "relation": "obstruction",
+      "reason": "F112WitnessedF47Path_originalF55Nonlift compares specified receiver values along witnessed overlap-path data. OriginalF45BracketTree rather than native F45 source; no root-charge observer."
+    },
+    {
+      "ordinal": 13,
+      "relation": "obstruction",
+      "reason": "F64PhysicalNerveOriginal_nonlift concerns historical square-source cells with prescribed face interchanger plus source value. No arbitrary NativeF55StructuralComparison conclusion."
+    },
+    {
+      "ordinal": 14,
+      "relation": "distinct",
+      "reason": "HigherCellTarget.originalF44 constructs an interpretation of historical square by F44ObservedCell.canonical. It is a target of old constructors, not a comparison between native contextual routes."
+    },
+    {
+      "ordinal": 15,
+      "relation": "distinct",
+      "reason": "OriginalF45BracketTree.HigherCellTarget asks for a typed disjointSquare field among nine operations. Conditional target structure does not generate a missing native bridge."
+    },
+    {
+      "ordinal": 16,
+      "relation": "prerequisite",
+      "reason": "Historical OriginalF45BracketTree.ofLocalRotation is a one-edge chain, squareLeft/RightFirst are trans of embedded contextual local rotations, with count and source difference theorems. Reuse the distinction, not a claim of source-type equality with KuuNativeF45Tree."
+    },
+    {
+      "ordinal": 17,
+      "relation": "distinct",
+      "reason": "OriginalC60CrossHexagonSquareWithF55Generator packages an actual historical physical edge and square witness. Existence of this witness says nothing about the separate P90 route-context construction."
+    },
+    {
+      "ordinal": 18,
+      "relation": "distinct",
+      "reason": "F48EveryRealEdgeMixedFrame gives a historical F47 mixed frame over actual edge and side. Different face and rotation receivers, not a root-local invariant."
+    },
+    {
+      "ordinal": 19,
+      "relation": "obstruction",
+      "reason": "F60PhysicalLeft/RightDirect_noOriginalF55Delta applies the historical F55 calibration nonlift to two nested physical contexts with direct composite paths. No native root charge in the assumptions/conclusion."
+    },
+    {
+      "ordinal": 20,
+      "relation": "obstruction",
+      "reason": "F55EveryActualMixedReceiver_noOriginalF55Cell and AllNinetyBothFaces_noOriginalLift exclude a requested receiver at all historical physical edge/side pairs, not bare independent square witness existence."
+    },
+    {
+      "ordinal": 21,
+      "relation": "obstruction",
+      "reason": "F58PhysicalLeft/RightContext_noOriginalF55Delta concern typed physical left/right whiskering of historical F47 mixed frame and unavailable original delta. Different target and source from raw native signed cast count."
+    },
+    {
+      "ordinal": 22,
+      "relation": "obstruction",
+      "reason": "F20OriginalSquareRoute selects one of actual historical local-rotation-embedded square orders; F20 square-only rigidity tests the repaired Gray labels in the selected original grammar. Not a root vs contextual embedding equivalence."
+    },
+    {
+      "ordinal": 23,
+      "relation": "obstruction",
+      "reason": "F59PhysicalLeft/RightTwoContext_noOriginalF55Delta composes two historical F47 physical context actions, retaining the unavailable delta. No transfer to independent F54 structural quotient."
+    },
+    {
+      "ordinal": 24,
+      "relation": "prerequisite",
+      "reason": "F36FullNinePentagonCharge_eq_rotationDifference derives total rotationCount difference as original F55 pentagon charge, hence fixed historical square has first charge zero and specified calibration no-lift. Raw rotationCount itself is not preserved under pentagon; root signed cast-minus-length is a different observation."
+    },
+    {
+      "ordinal": 25,
+      "relation": "distinct",
+      "reason": "F38PhysicalSquareSourceLift_iff_periodDvd characterizes realizable historical GradedThreeCell values via integer square period. Does not characterize native F54 structural comparison by any observer."
+    },
+    {
+      "ordinal": 26,
+      "relation": "distinct",
+      "reason": "F44All90OriginalF55FlagSquares_categorical constructs historical original square Hom arrows at actual edge flags, not a raw F54 embedding comparison."
+    },
+    {
+      "ordinal": 27,
+      "relation": "distinct",
+      "reason": "F47NorthActualMixedFrame is a concrete north historical mixed source frame; its square is the embedded-local one, not P90."
+    },
+    {
+      "ordinal": 28,
+      "relation": "distinct",
+      "reason": "F46PhysicalFlagOriginalF55Cell selects actual historical square by edge and F46PhysicalFlagOriginalF55Arrow includes it into a categorical Hom. No comparison with route-context wrapper."
+    },
+    {
+      "ordinal": 29,
+      "relation": "prerequisite",
+      "reason": "F43AllNinetyPhysicalFlags_haveGenuineF55Square witnesses a historical square for each physical flag with specified source image. Positive square boundary only."
+    },
+    {
+      "ordinal": 30,
+      "relation": "distinct",
+      "reason": "F37OriginalSquareAllNineLift_iff_coset gives exact historical target charge coset at original square-source pair with actual disjointSquare anchor. Not a classification of NativeF55StructuralComparison on arbitrary F54 routes."
+    },
+    {
+      "ordinal": 31,
+      "relation": "distinct",
+      "reason": "actualLiftSourceEtaC60FlagSquare and actualLiftTargetEpsilonC60FlagSquare specialize actual-lift eta/epsilon typed transport to historical square routes of count 2. Their assumptions on mate presentation and world are absent from proposed root charge."
+    },
+    {
+      "ordinal": 32,
+      "relation": "distinct",
+      "reason": "OriginalC60FlagSquareWithF55Generator retains actual historical route pair and squareCell; no relation of this cell to P90 contextual wrapper."
+    },
+    {
+      "ordinal": 33,
+      "relation": "prerequisite",
+      "reason": "PolygonBracketCells defines bracket-square orders and firstPastingTag, proves raw non-equality and actual PolygonBracketCell.disjointSquare. Its bracket-only source omits native Blocks and separate cast syntax."
+    },
+    {
+      "ordinal": 34,
+      "relation": "distinct",
+      "reason": "northTopHexagonBracketThreeHom is a bracket-level Hom for the square pair. Not a genuine independent double-Nat route comparison."
+    },
+    {
+      "ordinal": 35,
+      "relation": "prerequisite",
+      "reason": "PolygonDepthRoute.firstPastingTag proves general physical depth-square raw non-equality by distinct first tag. It is not invariant under all square comparisons and not signed cast count."
+    },
+    {
+      "ordinal": 36,
+      "relation": "distinct",
+      "reason": "PolygonDepthSquare defines zero-depth square orders and their erased bracket routes, proves counts and raw difference, constructs bracket raw cell and depth Hom. Erasure does not identify independent native route constructors."
+    },
+    {
+      "ordinal": 37,
+      "relation": "distinct",
+      "reason": "PolygonDepthSquareLeftGeneral_trace and polygonDepthSquareGeneralTraceCell compare physical traces with bracket source. Trace equality is not a native F54 witness or root charge preservation."
+    },
+    {
+      "ordinal": 38,
+      "relation": "prerequisite",
+      "reason": "GK4AA TripleStructural_class and TripleLaws use GK4W total signed charge, Boolean and backward count inherited across route contexts. Different depth sensitivity; no equivalence of embedded local rotation and route wrapper."
+    },
+    {
+      "ordinal": 39,
+      "relation": "prerequisite",
+      "reason": "GK4AD_horizontal and seam_sound observe ordered Heisenberg product, retaining inner context values. Existing soundness supplies counterexamples but does not detect every root embedding mismatch."
+    },
+    {
+      "ordinal": 40,
+      "relation": "prerequisite",
+      "reason": "GK4AE gk4aeADFirstPair and Quad_*_forget project ordered AD to total GK4W/GK4Z counts. Their first coordinates do not record root-local contribution."
+    },
+    {
+      "ordinal": 41,
+      "relation": "prerequisite",
+      "reason": "GK4AF_horizontal and seam_sound use ordered matrix multiplication through all structural seams. Context maps retain the whole matrix, not root-local cast contributions."
+    },
+    {
+      "ordinal": 42,
+      "relation": "prerequisite",
+      "reason": "GK4AH_horizontal and seam_sound similarly use alternative matrix product. Necessary matrix conditions only, not a source comparison constructor."
+    },
+    {
+      "ordinal": 43,
+      "relation": "prerequisite",
+      "reason": "GK4AU_horizontal and seam_sound retain entire parameter matrix family through contexts. No root-local distinction in the contextual branch."
+    },
+    {
+      "ordinal": 44,
+      "relation": "prerequisite",
+      "reason": "GK4AV_horizontal and seam_sound use polynomial matrix multiplication at original typed boundaries. Polynomial equality is not comparison existence."
+    },
+    {
+      "ordinal": 45,
+      "relation": "obstruction",
+      "reason": "GK4B_original_ne_structural, original_not_surjective, no_injective_original_preserving_return distinguish actual original and structural tags at same routes. No faithful unconditional return; not the proposed root-charge law."
+    },
+    {
+      "ordinal": 46,
+      "relation": "obstruction",
+      "reason": "GK4C_horizontal_unitCount is total positive identity-atom count and no_all_seam_P92B_of_tree forbids original P92B realization of all structural seams. Signed root casts minus rotation length differs and assigns zero to a zero chain."
+    },
+    {
+      "ordinal": 47,
+      "relation": "prerequisite",
+      "reason": "GK4DUnitTower_step/connect are actual leftUnit seam and its trans closure; proposed root count must vanish on inserted zero chains, as it does. Not the root cast count."
+    },
+    {
+      "ordinal": 48,
+      "relation": "prerequisite",
+      "reason": "GK4FPositiveTower_seam_to_backtrack composes structural seams from unit tower with actual backtrack, not a witness of arbitrary contextual embedding equality."
+    },
+    {
+      "ordinal": 49,
+      "relation": "prerequisite",
+      "reason": "GK4N rawComparison_sound and raw_factor_iff_two_generators are exact generic descent tests using P92B and seam soundness; option observer fails actual leftUnit. Apply existing criterion once root charge soundness proved, not re-prove universal descent."
+    },
+    {
+      "ordinal": 50,
+      "relation": "prerequisite",
+      "reason": "GK4OIsPrimitive, FullInvariant, PrimitiveInvariant and all_seams_of_seven reduce seam soundness under explicit congruence. Proposed root observer respects contexts by zero. GK4O_option_fails_primitive is a separate observer obstruction."
+    },
+    {
+      "ordinal": 51,
+      "relation": "prerequisite",
+      "reason": "GK4W gk4wCastCharge is total castCount minus rotationCount, inherited in both route contexts. Original F55/P92B/seam/structural soundness proves total charge, not rho=0 on context; reuse exact induction pattern."
+    },
+    {
+      "ordinal": 52,
+      "relation": "prerequisite",
+      "reason": "GK4WCastRoute_charge, ReflRoute_charge, CastTower_charge give total values 1,0,k, with actual raw casts. These supply concrete tests but no depth-sensitive separation theorem."
+    },
+    {
+      "ordinal": 53,
+      "relation": "distinct",
+      "reason": "GK4X ChargeP92/Structural and Enhanced_class/Laws use actual GK4W total charge and Boolean grade. Their context actions retain input values, unlike root-local charge."
+    },
+    {
+      "ordinal": 54,
+      "relation": "prerequisite",
+      "reason": "GK4ZBackward_horizontal and seam_sound count genuine backward RotationEdges; contexts inherit count and casts contribute zero. Root-local signed count counts both directions through chain length and adds cast weight."
+    },
+    {
+      "ordinal": 55,
+      "relation": "distinct",
+      "reason": "GK4ZBacktrack_charge, BalancedStep_charge, BalancedTower_charge compute total signed counts of real loops. They separate total-observer fibers, not root context."
+    },
+    {
+      "ordinal": 56,
+      "relation": "obstruction",
+      "reason": "GK5AO P93HorizontalUnit_noFourCell, requires_primitive, minimal_count give four-cell obstruction and exact minimum at SAME P90 F54 route. No comparison of distinct lower routes."
+    },
+    {
+      "ordinal": 57,
+      "relation": "distinct",
+      "reason": "GK5AR HorizontalUnit_contextParity_even constrains left/right context-unit primitive occurrences in P94A four-witness of horizontalUnit. Not F54 route context depth."
+    },
+    {
+      "ordinal": 58,
+      "relation": "distinct",
+      "reason": "GKP92AssocAtom imports structural seam code and encodes actual P92B naturality generators as typed atoms. Source codec is not an integer invariant on raw routes."
+    },
+    {
+      "ordinal": 59,
+      "relation": "prerequisite",
+      "reason": "GK2TransExact/LeftExact/RightExact/PreExact/PostExact and Decode_encodeStructural verify dependent seam decoder and countability. Actual context operations preserve tags, not equality with contextualized LocalRotation chain."
+    },
+    {
+      "ordinal": 60,
+      "relation": "distinct",
+      "reason": "GK2OriginalSeamTotal and PackSeam retain raw typed seam endpoints in Sigma and primitive atoms. Not a root observer or comparison between chain and route context."
+    },
+    {
+      "ordinal": 61,
+      "relation": "distinct",
+      "reason": "GK2EncodeStructural faithfully encodes the fourteen seam constructors with complete primitive arguments. Does not introduce an extra flattening relation."
+    },
+    {
+      "ordinal": 62,
+      "relation": "distinct",
+      "reason": "GKSeamTypedDecoder checks actual endpoints before reconstructing structural seam; import of seam code does not authorize new comparisons."
+    },
+    {
+      "ordinal": 63,
+      "relation": "distinct",
+      "reason": "GKEncodeStructural maps the fourteen actual seam constructors into finite grammar codes, keeping seam tag distinct from original P92B. No signed depth count."
+    },
+    {
+      "ordinal": 64,
+      "relation": "prerequisite",
+      "reason": "F54PentagonNaturality.mapAxes_ofLocalRotation is definitional equality of same one-edge embedding after axis functors, and mapAxes_assoc_physical compares physical roots. Does not relate chain of contextual LocalRotation to route-level context."
+    },
+    {
+      "ordinal": 65,
+      "relation": "distinct",
+      "reason": "F54RootStepNormalization is conditional same-type equality of transported cast/rotation packets under two axis functors, yielding earlier native three-Hom functor. Different transformation from adding F45 tree context."
+    },
+    {
+      "ordinal": 66,
+      "relation": "distinct",
+      "reason": "F54RootTransportCancellation cancels reindexing along the SAME equality of dependent root source; resulting root normalization is not a flattening law or a comparison of different route constructors."
+    },
+    {
+      "ordinal": 67,
+      "relation": "obstruction",
+      "reason": "P66 StructuralUnitQuotient_square_objects_distinct shows actual embedded-local square routes remain distinct objects in higher-hom quotient; genuine squareCell exists and retains odd phase. Does not supply lower P90 exchange."
+    },
+    {
+      "ordinal": 68,
+      "relation": "prerequisite",
+      "reason": "P90 defines horizontalRoute as two route contexts with trans and triple naturality with real assoc; count and first-tag distinguish raw routes. Proposed root charge zero on both contexts and assoc, unlike total rotationCount. No raw identity of different constructors."
+    },
+    {
+      "ordinal": 69,
+      "relation": "prerequisite",
+      "reason": "P91HorizontalClass and spec descend left-first P90 operation on old F55 witness-existence quotient by genuine context/prepost. No interchange assertion or embedding bridge."
+    },
+    {
+      "ordinal": 70,
+      "relation": "prerequisite",
+      "reason": "P93 actual P92B.horizontal and HorizontalClass/spec descend P90 operation on original assoc-expanded quotient using typed proof constructors. Not equality between local-rotation-embedded square and P90 route."
+    },
+    {
+      "ordinal": 71,
+      "relation": "prerequisite",
+      "reason": "K5 pentagon8/3 source and target seams distribute genuine route contexts over trans via actual leftContextTrans/rightContextTrans, then reassoc. They do NOT move a route context into LocalRotation inside a chain; all seams preserve root contribution."
+    },
+    {
+      "ordinal": 72,
+      "relation": "obstruction",
+      "reason": "NativeK5StructuralShellingSeamDatum requires explicit seams for actual face shelling; no_go uses square2 orientation obstruction. Specific source/target seam condition, not a universal comparison."
+    },
+    {
+      "ordinal": 73,
+      "relation": "obstruction",
+      "reason": "K5InterchangeFirst/SecondPasting are P92B three-proof words at fixed P90 routes. no_freeWord_descent_P94A/groupoid uses true four-witness quotient equality against noncommuting words. Not a raw F54 route observer."
+    },
+    {
+      "ordinal": 74,
+      "relation": "prerequisite",
+      "reason": "nativeK5StructuralGluedFace uses source/target seams with original face; pentagon5/6/4 seams built by actual reassoc/units/pre/post. No extra local-embedding normalization; all these are existing typed seam instances."
+    },
+    {
+      "ordinal": 75,
+      "relation": "prerequisite",
+      "reason": "nativeF54StructuralHorizontalLeftUnit/TwoUnits use actual contextUnit and leftUnit; K5 square0 local/global seams use those and explicit compositions. Positive unit comparisons, not general exchange or context flattening."
+    },
+    {
+      "ordinal": 76,
+      "relation": "prerequisite",
+      "reason": "nativeF54StructuralHorizontalRightUnit uses rightContextUnit then rightUnit; K5 square1 local/global seams with actual typed contexts and reassoc. Positive cases reusable, not a root charge theorem."
+    },
+    {
+      "ordinal": 77,
+      "relation": "obstruction",
+      "reason": "contextDepthTrace records ordered rotation depths, ignoring casts; NativeF54StructuralSeam.contextDepthTrace_sound proves all 14 seam branches preserve it. Two square2 orientation no-go results use actual trace mismatch. Cannot extend this unsigned trace through full original pentagon (3 vs 2); proposed signed root charge includes casts and all 35 branches."
+    },
+    {
+      "ordinal": 78,
+      "relation": "prerequisite",
+      "reason": "NativeF54StructuralSeam gives fourteen actual constructors and rotationCount_sound; NativeF55StructuralComparison three tags plus first pentagon7 seams. No flattening generator and no signed root observer. This is exact induction domain."
+    },
+    {
+      "ordinal": 79,
+      "relation": "distinct",
+      "reason": "P94 UnitFourCell explicitly adds unit four-witnesses at fixed raw route endpoints; HorizontalUnit_new_class_eq/shadow_eq and north witness compare P92B terms on the same P90 route. Different dimension."
+    },
+    {
+      "ordinal": 80,
+      "relation": "distinct",
+      "reason": "P94Horizontal_id and north horizontal_id_and_old_no_go concern strict higher identity law and old four-cell obstruction on P90 route, not equivalence of two F54 embeddings."
+    },
+    {
+      "ordinal": 81,
+      "relation": "prerequisite",
+      "reason": "PresentedCell's disjointSquare is typed exactly on squareLeftFirst/RightFirst, and nine constructors include pentagon and route context but no chain/context flattening. Primary source for full preservation induction."
+    },
+    {
+      "ordinal": 82,
+      "relation": "obstruction",
+      "reason": "P79 north left/right F54 unit-route examples are actual ofLocalRotation routes for old higher identity obstruction; no RawVerticalFourCell does not settle existence of a lower F55 comparison."
+    },
+    {
+      "ordinal": 83,
+      "relation": "prerequisite",
+      "reason": "NativeF55Square.ofLocalRotation is one-edge chain even for a contextual LocalRotation, squareLeft/RightFirst trans of two such routes. firstPastingTag proves raw inequality. Proposed rho=-2 on embedded orders vs 0 on P90 orders; no equality of these routes assumed."
+    },
+    {
+      "ordinal": 84,
+      "relation": "distinct",
+      "reason": "KuuNativeF55HigherCellTarget has a typed disjointSquare field on actual embedded-square routes. Interpreting nine constructors is conditional on provided operations, not a missing new witness."
+    },
+    {
+      "ordinal": 85,
+      "relation": "prerequisite",
+      "reason": "P67 SquareComparable explicitly admits reflexive/symmetric/transitive closure of genuine embedded-local squares, exact quotient and noninjectivity. Its class equality applies precisely to those routes, not to P90 wrappers."
+    },
+    {
+      "ordinal": 86,
+      "relation": "distinct",
+      "reason": "PolygonRotationSquare.firstPastingTag and polygonRotationInterchange_raw_ne are simpler physical square raw syntax distinction, not independent depth-cast signed observation."
+    },
+    {
+      "ordinal": 87,
+      "relation": "prerequisite",
+      "reason": "HistoricalP55 p55_originalF42QuotientF55SquareToF69 uses actual axis localization mapAxes, preserves embedded-square raw noncollapse. No equivalence of chain-context and route-context at same axes."
+    },
+    {
+      "ordinal": 88,
+      "relation": "distinct",
+      "reason": "HistoricalP56 rootStepNormalization and ThreeFunctor_shadow transport historical F42 localization along two axis functors through dependent casts. Not a same-category F45 node context or root-local invariant."
+    },
+    {
+      "ordinal": 89,
+      "relation": "distinct",
+      "reason": "KuuOSStrict is internal import aggregate containing root-step normalization. It declares no additional theorem or independent mathematical authority."
+    }
+  ],
+  "literal_review_count": 90,
+  "root_worklist_reviewed": 59,
+  "root_worklist_unresolved": 501,
+  "original_worklist_reviewed": 281,
+  "original_worklist_unresolved": 440,
+  "mathematical_review_complete": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "provider_called": false
+}
