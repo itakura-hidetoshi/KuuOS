@@ -1,0 +1,172 @@
+{
+  "CRC": "PASS",
+  "Git_blobs_including_receipt": 367,
+  "Git_verification": "read-only GitHub MCP exact SHA tree and actual downloaded bytes",
+  "Native_execution_performed_here": false,
+  "all_members_receipt_SHA256_and_Git_blob_match": true,
+  "artifact_bytes": 3410813,
+  "artifact_failure_scope": {
+    "CPU_budget_obstruction": false,
+    "all_40_cases_certified": false,
+    "candidate_Native_executed": false,
+    "candidate_admitted": false,
+    "control_Native_executed": false,
+    "exact_failed_case_from_artifact": "NO_DATA_NOT_RECORDED",
+    "fault_tests_are_Native_cycles": false,
+    "live_launch_records_present": false,
+    "original_Native_oracle_executed": false,
+    "original_normal_cycle_records": 0,
+    "original_optimized_cycle_records": 0,
+    "permissive_Native_launch_observed": false,
+    "post_cycle_CPU": "NO_DATA_NOT_EXECUTED",
+    "preserved_fault_tests": {
+      "cpu": {
+        "exit_code": -9,
+        "limits": {
+          "cpu_usec": 400000,
+          "wall_ns": 5000000000
+        },
+        "refusal": "CPU_BUDGET"
+      },
+      "nonzero": {
+        "exit_code": 9,
+        "limits": {
+          "cpu_usec": 180000000,
+          "wall_ns": 5000000000
+        },
+        "refusal": "WORKER_NONZERO"
+      },
+      "wall": {
+        "exit_code": -9,
+        "limits": {
+          "cpu_usec": 180000000,
+          "wall_ns": 1000000000
+        },
+        "refusal": "WALL_BUDGET"
+      }
+    },
+    "probe_complete_result": "NO_DATA_EMPTY",
+    "probe_stdout_bytes": 0,
+    "saved_per_case_journal": false,
+    "saved_positive_count": null,
+    "saved_refusal_count": null,
+    "specific_job_stderr_reaudited_here": false,
+    "status": "BOUNDARY_PROBE_INCOMPLETE_BEFORE_NATIVE_LIVE_STEP"
+  },
+  "artifact_id": 16648058095,
+  "artifact_members": 366,
+  "artifact_sha256": "574d1fd4393a49bc20dec1f360d57571d0cf0bb7e79a7d6c99938bc24e87118d",
+  "authority": false,
+  "candidate_source_pins": {
+    "r66_r17_r10_acceptance_semantics.py": "58f61b788f4ffe28953a9fef9f39f7724cad3770",
+    "r66_r17_r10_acceptance_serialization.py": "221528f7f25975945047eba0e6bf8cd0031310d8",
+    "r66_r17_r10_cost_audit.py": "226afb81120f89be70bf2ed19e20c05dbe2f996d",
+    "r66_r17_r10_native_child_integration.py": "b629ddddbfcde49438993786b0899d15ced4f9b0",
+    "r66_r17_r10_native_child_restoration.py": "d3f8fb9fe635567984f3f63a08768311c255319a",
+    "r66_r17_r10_native_cost_observer.py": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+    "r66_r17_r10_observer_faults.py": "d8253d6014af6ee4f1a0e754852086764e5eca93",
+    "r66_r17_r10_parent.py": "963934721d3a6ff9c14009b0f4a50b7599bc8abe",
+    "r66_r17_r10_parent_cost_checkpoints.py": "56d3650bcd0ee4f9899502d1546e156f0d6b9f47",
+    "r66_r17_r10_serializer_selection.py": "5a3a97b63a8ffd3507bc7ba27c031703c35c0be4",
+    "r66_r17_r10_trial_audit.py": "5fc5e7e336682a796d15bd734ba50c5c8ec978cc",
+    "r66_r17_r10_trial_records.py": "18117488ac9fc22dff44210c9f083a85b704ad13",
+    "r66_r17_r11_cost_audit.py": "53b8d1bc3faa77cac2af9e9fdcd6fb9e9e96f6ce",
+    "r66_r17_r11_native_child_integration.py": "11a973dcb66aafc5d5e0df366adf912466401d18",
+    "r66_r17_r11_native_child_restoration.py": "36492539575a1ebee5390a2766afe12ba1ab429c",
+    "r66_r17_r11_parent.py": "fb4eeaa6590b0bbf12c345c0e041dbaee4780cbc",
+    "r66_r17_r11_prior_r10_audit.py": "b184efb9093fc3586daa519aee275ed76981a1e5",
+    "r66_r17_r11_runner_boundary_probe.py": "fa6c1744f6e4d33beeef050621dfac557239b5ca",
+    "r66_r17_r11_serializer_selection.py": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+    "r66_r17_r11_trial_audit.py": "c1c56fb0c08e51dd460f15593e67a5a422a46ecc",
+    "r66_r17_r11_trial_records.py": "26378d012639a7c1019a97895ff1f9e3731fe1c6"
+  },
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "evidence_commit": "8d8aa1ca9f5122b2b91f9c57a04375bdfc8be340",
+  "evidence_subtree": "86e3e5b291a026d2824b8762f508f8754e513fec",
+  "evidence_tree": "b8bb40fdb8724f46b531a3ad37ad50cd3a48f544",
+  "external_GitHub_job_observation": {
+    "error": "ValueError: r66r17r11_runner_probe:mutation_not_refused_by_contract:missing_trial_context:normal",
+    "failed_steps": [
+      "Verify actual sanitized live entry and refuse stale delegated contexts in both modes"
+    ],
+    "job_conclusion": "failure",
+    "log_sha256": "344b06bd65b6bc5b1e6e8938470881cb6ed5cdf4a577ad53f36d86803938f303",
+    "metadata_sha256": "86e9abd5f22a37bff9faa526874c6ff2af1e1037f7ba3f6bcc2df9e02dcd5794",
+    "per_case_success_count": "NO_DATA_NOT_SAVED",
+    "skipped_steps": [
+      "Run serializer arms with identical parse and restoration in original bounded cycles",
+      "Audit bound cost prefixes and retain every original Native adoption gate"
+    ],
+    "source": "fresh read-only GitHub MCP job API and job logs"
+  },
+  "fixed_source_pins": {
+    "research/minimal_core/r22/lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+    "research/minimal_core/r22/run_common.py": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+    "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+    "research/minimal_core/r3/typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093",
+    "runtime/kuuos_gauge_field_self_organization_types_v0_60.py": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+    "runtime/kuuos_self_organization_cycle_v0_78.py": "143209ae860586c251a05681093d23886ae9a005",
+    "runtime/kuuos_self_organization_types_v0_78.py": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678"
+  },
+  "full_CLI_Git_walk_executed_locally": false,
+  "headroom_135_certified": false,
+  "helper_source_pins": {
+    "r66_r17_child_exact_restore_cache.py": "15518ad69a54263d999828bc5b0b674406c334d5",
+    "r66_r17_r10_acceptance_serialization.py": "221528f7f25975945047eba0e6bf8cd0031310d8",
+    "r66_r17_r10_native_cost_observer.py": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+    "r66_r17_r10_parent_cost_checkpoints.py": "56d3650bcd0ee4f9899502d1546e156f0d6b9f47",
+    "r66_r17_r11_cost_audit.py": "53b8d1bc3faa77cac2af9e9fdcd6fb9e9e96f6ce",
+    "r66_r17_r11_native_child_integration.py": "11a973dcb66aafc5d5e0df366adf912466401d18",
+    "r66_r17_r11_serializer_selection.py": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+    "r66_r17_r11_trial_audit.py": "c1c56fb0c08e51dd460f15593e67a5a422a46ecc",
+    "r66_r17_r4_child_selection.py": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+    "r66_r17_r5_parent_worker_binding.py": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+    "r66_r17_r5_parse_choice.py": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+    "r66_r17_r6_wrapper_cost_observer.py": "c02bc6922d7f239222a530db69f79b89da12a563",
+    "r66_r17_r8_wrapper_aux_cost_observer.py": "a5209776dbe7fcfea75deb5e655bb41a19f1f9c1"
+  },
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "job_id": 150870450908,
+  "native_cycle_adoption": false,
+  "negative_cases_rejected": [
+    "changed_archive_byte",
+    "forged_historical_runner",
+    "forged_raw_median",
+    "invented_complete_probe",
+    "claimed_Native_cycle"
+  ],
+  "normal_optimized_equal": true,
+  "performance_certified": false,
+  "prior_audit_source_blob": "e30e8c81cae18953a1b9d4ec69c7611f31ffa679",
+  "prior_audit_source_sha256": "7f5c012b3379a3b4d0a8af7d0a6a01ae159cd6cd699388b2ffa4a126269d3abc",
+  "receipt_git_blob": "5a512c09ae3ca9c81dddd98911da321431281ff5",
+  "receipt_sha256": "6f13a2638bc2e9d4aff6770b295c1421ccf150259ed26eb8c0a4c3e4fc4258c3",
+  "run_id": 49048143652,
+  "schema": "r66-r17-r11-completed-artifact-audit-v1",
+  "scope": "historical_archive_source_selection_and_incomplete_boundary_probe",
+  "selection": {
+    "boot": "37627626-a994-4697-897f-d90701415e4a",
+    "exact_frozen_and_plan_bytes_rederived": true,
+    "five_round_raw_medians_rederived": true,
+    "guarded_boundary_ratios": {
+      "normal-observed": 2.0330220227467857,
+      "normal-reversed": 2.040003544263656,
+      "optimized-observed": 2.024079997378674,
+      "optimized-reversed": 2.0487185128878727
+    },
+    "runner": "GitHub Actions 1000449308",
+    "saved_observer_reports_validated": 60,
+    "selected": null,
+    "status": "NO_CHANGE",
+    "whole_replay_ratios": {
+      "normal-observed": 1.0633478852402012,
+      "normal-reversed": 1.0560863816490156,
+      "optimized-observed": 1.0553254929691358,
+      "optimized-reversed": 1.0587561794708895
+    }
+  },
+  "status": "PASS",
+  "tested_head": "44a6cdcc737ba545af5f19b40c0368495def4ead"
+}

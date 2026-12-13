@@ -1,0 +1,12 @@
+2026-12-13T01:00:52.9490080Z Traceback (most recent call last):
+2026-12-13T01:00:52.9491202Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r11_runner_boundary_probe.py", line 262, in <module>
+2026-12-13T01:00:52.9493058Z     print(json.dumps(selftest(*sys.argv[2:]), sort_keys=True))
+2026-12-13T01:00:52.9493640Z                      ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T01:00:52.9494448Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r11_runner_boundary_probe.py", line 239, in selftest
+2026-12-13T01:00:52.9495189Z     need(code == 3 and response.get("status") == "REFUSED"
+2026-12-13T01:00:52.9495882Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r11_runner_boundary_probe.py", line 60, in need
+2026-12-13T01:00:52.9496571Z     raise ValueError("r66r17r11_runner_probe:" + label)
+2026-12-13T01:00:52.9497141Z ValueError: r66r17r11_runner_probe:mutation_not_refused_by_contract:missing_trial_context:normal
+2026-12-13T01:00:52.9645094Z ##[error]Process completed with exit code 1.
+2026-12-13T01:00:52.9728395Z ##[group]Run set -euo pipefail
+2026-12-13T01:00:52.9728710Z [36;1mset -euo pipefail[0m

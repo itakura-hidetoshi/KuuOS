@@ -1,0 +1,26 @@
+{
+  "Native_cycles_executed_locally": false,
+  "R10_serializer_exactly_retained": true,
+  "R11_selector_exactly_retained": true,
+  "compiled_normal_and_optimized": true,
+  "missing_marker_guard_precedes_read": true,
+  "new_helper_pins_match": true,
+  "new_python_sources": 8,
+  "original_historical_sources_overwritten": false,
+  "per_case_progress_persisted_before_assertions": true,
+  "probe_rejection_contract_not_relaxed": true,
+  "real_boundary_probe_required_in_CI": true,
+  "real_sanitized_main_boundary_probe_executed_locally": false,
+  "schema": "r66-r17-r12-local-assembly-check-v1",
+  "source_blobs": {
+    "r66_r17_r12_cost_audit.py": "c1bb7000601e5b4139eed7019a63a585111d903f",
+    "r66_r17_r12_native_child_integration.py": "3eb8cd8952233083b48d820a980e9bcd6b9e14bf",
+    "r66_r17_r12_native_child_restoration.py": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+    "r66_r17_r12_parent.py": "1946e8716f094b04dc64d8df97d2a07a20caa82b",
+    "r66_r17_r12_prior_r11_audit.py": "e30e8c81cae18953a1b9d4ec69c7611f31ffa679",
+    "r66_r17_r12_runner_boundary_probe.py": "a67d58c9587c930d29935e5d2dc7c1cba236ba21",
+    "r66_r17_r12_trial_audit.py": "44e160190470f727ac7a8282de7039d9bf982bf7",
+    "r66_r17_r12_trial_records.py": "eaf9beaee5c9a96c28132cb7a95a8183291155be"
+  },
+  "status": "PASS"
+}
