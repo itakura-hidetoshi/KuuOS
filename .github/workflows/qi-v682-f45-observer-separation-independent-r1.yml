@@ -1,0 +1,201 @@
+name: Qi v6.82 independent AD AF observer separation replay
+on:
+  push:
+    branches:
+      - validation/qi-v682-f45-observer-separation-independent-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 730b33cf5b0d3a567e45c336adda581b79dc8a37
+          path: prior
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recheck all 25 original evidence members and actual review sources
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-observer-independent"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          jq -e '.object.sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8"' "$e/main-ref.json"
+          test "$(git -C canonical rev-parse HEAD^{tree})" = fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3
+          test "$(git -C prior rev-parse HEAD)" = 730b33cf5b0d3a567e45c336adda581b79dc8a37
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49164899537" > "$e/original-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151242007184" > "$e/original-job.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16697800991" > "$e/original-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16697800991/zip" > "$RUNNER_TEMP/qi-v682-observer-original.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16681283448/zip" > "$RUNNER_TEMP/qi-v682-observer-recall.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"]); e=t/"qi-v682-observer-independent"
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def digest(x): return sha(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode())
+          def read(p): return json.loads(p.read_bytes())
+          a=read(Path("harness/research/qi/v682-r1/context-order-independent-local-byte-audit.json"))
+          pin=a["independent"]; r=read(e/"original-run.json"); j=read(e/"original-job.json"); m=read(e/"original-artifact.json")
+          assert r["id"]==pin["run"] and r["head_sha"]==pin["head"] and r["conclusion"]=="success" and r["run_attempt"]==1
+          assert j["id"]==pin["job"] and j["head_sha"]==pin["head"] and j["runner_id"]==pin["runner"] and j["conclusion"]=="success"
+          assert m["id"]==pin["artifact"] and m["workflow_run"]["id"]==pin["run"] and m["workflow_run"]["head_sha"]==pin["head"] and not m["expired"]
+          p=t/"qi-v682-observer-original.zip"
+          assert m["size_in_bytes"]==p.stat().st_size==pin["size"] and m["digest"]=="sha256:"+pin["sha256"] and sha(p.read_bytes())==pin["sha256"]
+          with zipfile.ZipFile(p) as z:
+              assert len(z.namelist())==len(set(z.namelist()))==25 and z.testzip() is None
+              assert digest({n:sha(z.read(n)) for n in z.namelist()})==pin["all_member_map_digest"]
+              for n,h in (("r2-independent-replay-receipt.json",pin["receipt_digest"]),("observer-separation-receipt.json",a["new_AF_diagnostic"]["receipt_digest"]),("diagnostic-receipt.json",a["original"]["receipt_digest"])):
+                  o=json.loads(z.read(n)); assert o["receipt_digest"]==h==digest({k:v for k,v in o.items() if k!="receipt_digest"})
+              assert sha(z.read("ContextObserverSeparationDiagnostic.lean"))==a["new_AF_diagnostic"]["source_sha256"]
+              assert z.read("ContextObserverSeparationDiagnostic.lean")==Path("prior/research/qi/v682-r1/ContextObserverSeparationDiagnostic.lean").read_bytes()
+              assert sha(z.read("observer-separation-direct-lean.log"))==a["new_AF_diagnostic"]["log_sha256"]
+              old=z.read("review-binding-167.json")
+              assert sha(old)==a["review_binding"]["member_sha256"]
+              old=json.loads(old)["bound"]
+          recall=t/"qi-v682-observer-recall.zip"
+          assert sha(recall.read_bytes())=="6b153e25198d1757782084c78b3edda05e19f663f5702ea0eac99ed4722e3104"
+          with zipfile.ZipFile(recall) as z:
+              assert len(z.namelist())==len(set(z.namelist()))==211 and z.testzip() is None
+              w=z.read("declaration-review-worklist.json")
+              assert sha(w)=="adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e"
+              work=json.loads(w)
+              def key(x): return (x["path"],x.get("source_blob",x.get("blob")),x.get("name_lexical",x.get("declaration")),x["line"])
+              idx={key(x):x for x in work}
+              assert len(idx)==len(work)==721 and len(old)==167
+              for x in old: assert idx[key(x["review"])]==x["worklist"]
+              rows=read(Path("harness/research/qi/v682-r1/declaration-review-batch4.json"))["reviewed_entries"]
+              assert len(rows)==65
+              joined=[x["review"] for x in old]+rows
+              assert len(joined)==len({key(x) for x in joined})==232
+              for x in joined:
+                  assert key(x) in idx
+                  raw=(Path("canonical")/x["path"]).read_bytes()
+                  assert raw==z.read("review-sources/"+x["path"])
+                  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()==x["blob"]
+              result={"status":"PARTIAL_REVIEW_BINDING_CHECKED","reviewed":232,"unresolved":489,"review_assertions_only":True,"research_admission_granted":False,"mathematical_review_complete":False,"bound":[{"review":x,"worklist":idx[key(x)]} for x in joined]}
+              (e/"review-binding-232.json").write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Restore fixed Lean dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact published canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-observer-independent"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49083969297" > "$e/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16663811178" > "$e/cache-artifact.json"
+          jq -e '.conclusion == "success" and .head_sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8"' "$e/cache-run.json"
+          jq -e '.size_in_bytes == 940783126 and .digest == "sha256:8428bdec98f5239ffe167b255fdf02da79b4915961440cc9d7371d360044353a" and .expired == false' "$e/cache-artifact.json"
+          GITHUB_SHA=393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 2>&1 | tee "$e/cache-restore.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$e/cache-restore.log" | grep -F 16663811178
+      - name: Initialize and verify missing pinned mathlib workspace
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-observer-independent"
+          {
+            test "$RESTORED" = true
+            if [[ ! -d .lake/packages/mathlib ]]; then
+              lake update
+            fi
+            if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+              lake exe cache get
+            fi
+            test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+            test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean
+            git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+            test "$(git rev-parse HEAD)" = 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+            test "$(git rev-parse HEAD^{tree})" = fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3
+            bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+            echo PINNED_DEPENDENCIES_READY
+          } 2>&1 | tee "$e/dependency-restore.log"
+          grep -Fx PINNED_DEPENDENCIES_READY "$e/dependency-restore.log"
+      - name: Replay exact original AD AF Lean diagnostic
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-observer-independent"
+          cp ../prior/research/qi/v682-r1/ContextObserverSeparationDiagnostic.lean "$e/ContextObserverSeparationDiagnostic.lean"
+          lake env lean --version | tee "$e/lean-version.log"
+          timeout 300 lake env lean "$e/ContextObserverSeparationDiagnostic.lean" 2>&1 | tee "$e/observer-separation-direct-lean.log"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Verify actual distinct runner and byte-identical replay
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-observer-independent"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$e/replay-jobs.json"
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile,re
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"]); e=t/"qi-v682-observer-independent"
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def digest(x): return sha(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode())
+          j=json.loads((e/"original-job.json").read_bytes())
+          own=[x for x in json.loads((e/"replay-jobs.json").read_bytes())["jobs"] if x["name"]==os.environ["GITHUB_JOB"] and x["run_id"]==int(os.environ["GITHUB_RUN_ID"]) and x["head_sha"]==os.environ["GITHUB_SHA"] and x["run_attempt"]==int(os.environ["GITHUB_RUN_ATTEMPT"])]
+          assert len(own)==1 and own[0]["status"]=="in_progress"
+          own=own[0]
+          assert type(own["runner_id"]) is int and own["runner_id"]>0 and own["runner_id"]!=j["runner_id"] and own["runner_id"]!=1000449500
+          with zipfile.ZipFile(t/"qi-v682-observer-original.zip") as z:
+              exact={}
+              for n in ("ContextObserverSeparationDiagnostic.lean","observer-separation-direct-lean.log","lean-version.log"):
+                  raw=(e/n).read_bytes()
+                  assert raw==z.read(n),"raw replay mismatch "+n
+                  exact[n]=sha(raw)
+              receipt=json.loads(z.read("observer-separation-receipt.json"))
+          log=(e/"observer-separation-direct-lean.log").read_text()
+          assert sum(x.strip()=="true" for x in log.splitlines())==6
+          assert "warning:" not in log and "error:" not in log and "sorryAx" not in log and "disjointSquare" in log
+          allowed={"Classical.choice","Quot.sound","propext"}
+          for n,ax in receipt["axioms"].items():
+              m=re.search(r"\x27[^\x27]*"+re.escape(n)+r"\x27 depends on axioms: \[([^\]]*)\]",log)
+              no=re.search(r"\x27[^\x27]*"+re.escape(n)+r"\x27 does not depend on any axioms",log)
+              assert m is not None or no is not None,n
+              actual=sorted(a.strip() for a in m.group(1).split(",") if a.strip()) if m else []
+              assert actual==ax and set(actual)<=allowed,n
+          result={"status":"AD_AF_DIAGNOSTIC_INDEPENDENT_REPLAY_GREEN","source_head":"393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8","source_tree":"fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3","original_head":"730b33cf5b0d3a567e45c336adda581b79dc8a37","original_run":j["run_id"],"original_job":j["id"],"original_runner":j["runner_id"],"original_receipt_digest":receipt["receipt_digest"],"replay_head":os.environ["GITHUB_SHA"],"replay_run":own["run_id"],"replay_job":own["id"],"replay_runner":own["runner_id"],"exact_member_count":len(exact),"exact_member_sha256":exact,"true_reductions":6,"existing_disjointSquare_witness_typechecked":True,"axioms":receipt["axioms"],"AD_both":receipt["AD_both"],"AF_left_then_right":receipt["AF_left_then_right"],"AF_right_then_left":receipt["AF_right_then_left"],"review_binding_sha256":sha((e/"review-binding-232.json").read_bytes()),"reviewed_count":232,"unresolved_count":489,"independent_ci":True,"new_theorems":0,"mathematical_review_complete":False,"research_admission_granted":False,"proof_authority":False}
+          result["receipt_digest"]=digest(result)
+          (e/"independent-observer-receipt.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+          print(json.dumps(result,sort_keys=True))
+          PY
+      - name: Preserve actual independent replay and review evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-observer-separation-independent-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-observer-independent/
+          if-no-files-found: error
+          retention-days: 30
