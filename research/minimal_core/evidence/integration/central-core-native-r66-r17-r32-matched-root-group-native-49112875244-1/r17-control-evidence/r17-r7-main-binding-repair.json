@@ -1,0 +1,3822 @@
+{
+  "R6_obstruction": {
+    "CPU_budget_failure": false,
+    "artifact_bytes": 2669055,
+    "artifact_id": 16628579516,
+    "artifact_members": 235,
+    "artifact_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+    "evidence_commit": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+    "evidence_push_completed_before_publication_lease_failure": true,
+    "evidence_subtree": "b798acdfcadcc8dea83c1e7cc03f903b1034ab44",
+    "failure_location": "first fresh remote main lease check, before trial_records before and outer",
+    "function_costs": "NO_DATA_NOT_STARTED",
+    "historical_parent_observed_main_is_checkout_tracking_ref": true,
+    "historical_parent_observed_main_is_fresh_remote_observation": false,
+    "job_id": 150721820161,
+    "native_cycle": "NO_DATA_NOT_STARTED",
+    "parent_context_separately_observed": {
+      "boot": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+      "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+      "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+      "live_source_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+      "main_observation_scope": "Pinned checkout refs/remotes/origin/main binding; not a fresh network observation at live-trial start.",
+      "new_native_oracle_executed": false,
+      "observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+      "observed_main_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+      "parent_source_blob": "440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8",
+      "runner": "GitHub Actions 1000449261",
+      "source": "r66-r17-r6-parent-audit.json",
+      "source_binding": {
+        "bytes": 2516,
+        "git_blob": "e10f2db3eb77ea3fb864a1a40edaad8a25fae3e5",
+        "sha256": "35faf42919371145cdca53835aad9f329817c65d59d662c05b6f4637f04ab1d4"
+      },
+      "verification_head": "4babc2a089628f7d981329090b6ee9c2cadab445"
+    },
+    "preserved_status": "R66_R17_R6_NOT_COMPLETED",
+    "receipt_git_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+    "receipt_sha256": "fc1048108df9d53a59b9e492ae8341885adf8307f0ff4e3c626e13d50a89e26d",
+    "run_id": 49002350942,
+    "tested_head": "4babc2a089628f7d981329090b6ee9c2cadab445",
+    "tested_tree": "28e3227256f44f887249d6941167595c13cf33ab",
+    "unchanged_missing_receipt_fields": [
+      "boot",
+      "fixed_execution_tree"
+    ],
+    "verification_step_outcome": "skipped"
+  },
+  "R7_Sandbox_started_at_document_creation": false,
+  "R7_native_executed_at_document_creation": false,
+  "artifact_byte_audit": {
+    "bytes": 55997,
+    "git_blob": "bf1d2c8dab90d5af38eec4c7dcc155fdb684ad91",
+    "path": "research/minimal_core/analysis/r66_r17_r6_artifact_byte_audit_20261213.json",
+    "sha256": "141bd037bd91bf13a01550e567ee60154ddec7e25dc3765386783e68aa50042e"
+  },
+  "authority": false,
+  "candidate_parent": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+  "candidate_parent_tree": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+  "completed_job_log": {
+    "bytes": 963223,
+    "git_blob": "3b31936fdc9bed9da1a993a3eb8bfc83eb023a7b",
+    "path": "research/minimal_core/analysis/r66_r17_r6_sandbox_job_log_20261213.log",
+    "sha256": "573b0d178b90179e499ce9173f30c0a82dcc6f0d42f45d1c20111b9d1541c5c5"
+  },
+  "current_main_certified": false,
+  "current_main_compatibility": {
+    "bytes": 24692,
+    "file": "native_integration/r17-r7-current-main-compatibility.json",
+    "git_blob": "0465e602d71ca9f37a4ce99ff6159cf90df5652c",
+    "report": {
+      "R6_failure_context_from_parent_task_only": {
+        "candidate": "4babc2a089628f7d981329090b6ee9c2cadab445",
+        "reported_obstruction": "current-main lease mismatch before actual full Native cycles",
+        "reported_obstruction_logs_independently_reaudited_here": false,
+        "run_id": 49002350942,
+        "saved_failure_must_remain_failure": true
+      },
+      "actual_changed_files": [
+        {
+          "blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+          "bytes": 8302,
+          "lines": 177,
+          "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+          "read_via_GitHub_MCP": true,
+          "recomputed_git_blob_equals_MCP_blob": true,
+          "sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0",
+          "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean"
+        },
+        {
+          "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+          "bytes": 22773,
+          "lines": 446,
+          "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+          "read_via_GitHub_MCP": true,
+          "recomputed_git_blob_equals_MCP_blob": true,
+          "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d",
+          "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean"
+        }
+      ],
+      "audit_artifacts": {
+        "MCP_retrievals": {
+          "bytes": 100478,
+          "git_blob": "b3917b7b1ee466aea364c7a23054b71e09fc7a97",
+          "path": "/workspace/scratch/b6bdbf95e8d2/native_integration/r17-r7-main-compatibility-mcp-retrievals.json",
+          "sha256": "b94e53de8557ee926921962405ab042ba36c0b1ddce5e5ab047a0e862274cd54"
+        },
+        "local_git_checkout_or_git_diff_claimed": false,
+        "source_of_GitHub_state": "read-only GitHub MCP; no web search or shell network substitution"
+      },
+      "authority": false,
+      "candidate_certified": false,
+      "change_interpretation": {
+        "all_actual_returned_Lean_bytes_blob_verified": true,
+        "commit_message_certification_claims_used_as_Native_evidence": false,
+        "fixed_root_to_new": "Two Lean files are added: QiC60StrictKuuHigherBifunctorObstructionV6_76.lean (446 lines) and QiC60StrictKuuContextualObstructionTransportV6_77.lean (177 lines). No changed existing file is reported.",
+        "formal_aggregate_build_config_identity": "lakefile.toml, lake-manifest.json and lean-toolchain are identical at all three roots. The comparison lists only the two individual added Lean source files; no build was run here.",
+        "mathematical_results_reproved_or_recertified_here": false,
+        "old_main_to_new": "Only formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean is added: 177 lines, no deletion in the compare response."
+      },
+      "ci_started_here": false,
+      "comparisons": {
+        "fixed_root_to_new": {
+          "ahead_by": 4,
+          "base": "78697db8eae1471c7291e5d3c8d204175c529a73",
+          "base_commit": {
+            "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/78697db8eae1471c7291e5d3c8d204175c529a73",
+            "sha": "78697db8eae1471c7291e5d3c8d204175c529a73",
+            "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/78697db8eae1471c7291e5d3c8d204175c529a73"
+          },
+          "behind_by": 0,
+          "files": [
+            {
+              "additions": 177,
+              "changes": 177,
+              "deletions": 0,
+              "filename": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+              "previous_filename": null,
+              "status": "added"
+            },
+            {
+              "additions": 446,
+              "changes": 446,
+              "deletions": 0,
+              "filename": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+              "previous_filename": null,
+              "status": "added"
+            }
+          ],
+          "head": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "merge_base_commit": {
+            "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/78697db8eae1471c7291e5d3c8d204175c529a73",
+            "sha": "78697db8eae1471c7291e5d3c8d204175c529a73",
+            "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/78697db8eae1471c7291e5d3c8d204175c529a73"
+          },
+          "repository_full_name": "itakura-hidetoshi/KuuOS",
+          "status": "ahead",
+          "too_large": null,
+          "total_commits": 4
+        },
+        "old_main_to_new": {
+          "ahead_by": 2,
+          "base": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+          "base_commit": {
+            "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/0f1bc92f4460aec84d1265eb9a298633069d36a9",
+            "sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+            "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/0f1bc92f4460aec84d1265eb9a298633069d36a9"
+          },
+          "behind_by": 0,
+          "files": [
+            {
+              "additions": 177,
+              "changes": 177,
+              "deletions": 0,
+              "filename": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+              "previous_filename": null,
+              "status": "added"
+            }
+          ],
+          "head": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "merge_base_commit": {
+            "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/0f1bc92f4460aec84d1265eb9a298633069d36a9",
+            "sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+            "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/0f1bc92f4460aec84d1265eb9a298633069d36a9"
+          },
+          "repository_full_name": "itakura-hidetoshi/KuuOS",
+          "status": "ahead",
+          "too_large": null,
+          "total_commits": 2
+        }
+      },
+      "compatibility_conclusion": {
+        "Native_source_or_runtime_patch_required_due_to_this_main_change": false,
+        "level": "VERIFIED exact source/tree identity for Native-related nonformal repository content",
+        "limited_R7_repair_supported": "Rebind the observed-current-main lease to the newly observed commit/tree in a new additive candidate, while retaining fixed execution root/source pins and all dynamic/source/resource/oracle gates. The actual candidate still needs its original Sandbox path.",
+        "limits": [
+          "The repository root commits and full trees differ because formal source additions are real. Do not label current main and fixed execution root same-root.",
+          "Source equality does not substitute for current qualification, current runner state, current files/receipts, original Native oracle success or resource compliance.",
+          "The R6 candidate overlay files live on the research branch and are not certified by equality of canonical runtime/research subtrees. Their exact source pins must remain separately bound.",
+          "No previous failure or completed preflight is relabeled as a successful full Native cycle.",
+          "A future main movement invalidates this observed lease and requires a fresh main/tree reobservation; these observations do not authorize bypassing the lease."
+        ],
+        "source_incompatibility_found": false
+      },
+      "critical_subtree_identities": {
+        ".github": {
+          "mode": "040000",
+          "sha": "872092053447f46e2a862551ccddb4a171342acb",
+          "type": "tree"
+        },
+        "research": {
+          "mode": "040000",
+          "sha": "20a5ffce9df5079cd5ae844b19be911448657368",
+          "type": "tree"
+        },
+        "runtime": {
+          "mode": "040000",
+          "sha": "4abfa196829d7a6788bb80690e3f9eec07426c92",
+          "type": "tree"
+        },
+        "scripts": {
+          "mode": "040000",
+          "sha": "f9ff020545c257350ed96c6d96f8d2657a14e7e2",
+          "type": "tree"
+        }
+      },
+      "current_main": {
+        "commit_title": "Merge pull request #3761: certified Qi v6.77 R2 contextual obstruction transport",
+        "first_parent": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+        "merge_timestamp_JST": "2026-12-13 02:15:26 JST",
+        "merge_timestamp_UTC": "2026-12-12T17:15:26Z",
+        "observed_twice_via_main_branch": true,
+        "second_parent": "061b374c7460c0324cccee7ff75cf475def9ecfb",
+        "sha": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+        "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+        "url": "https://github.com/itakura-hidetoshi/KuuOS/commit/6ba7288aae9eec6727efaa905d28cbab7125fe8a"
+      },
+      "current_main_certified": false,
+      "current_qualification": {
+        "R6_native_function_costs_established_by_this_analysis": false,
+        "current_main_Native_qualification_established": false,
+        "full_original_Native_oracle_executed_here": false,
+        "governance_or_merge_authorized_by_source_identity_alone": false,
+        "independent_runner_certification_established": false,
+        "same_root_current_main_execution_performed": false
+      },
+      "execution_permission": false,
+      "existing_sources_modified": false,
+      "fixed_execution_root": {
+        "is_current_main": false,
+        "sha": "78697db8eae1471c7291e5d3c8d204175c529a73",
+        "tree": "f2d111b66287503712e4722eb736583a3f1213d7"
+      },
+      "git_graph_binding": {
+        "compare_merge_bases_equal_requested_bases": true,
+        "fixed_is_first_parent_of_previous_main": true,
+        "previous_main_is_first_parent_of_current_main": true
+      },
+      "independent_runner_certified": false,
+      "native_executed_here": false,
+      "native_source_identity": {
+        "R6_research_candidate_overlay_not_part_of_canonical_main_subtrees": true,
+        "candidate_overlay_immutability_checked_here": false,
+        "individual_refetch_count": 6,
+        "proof_basis": "All 59 top-level Git-tree entries were returned without truncation. Canonical Git tree bytes were reconstructed and their SHA-1 checked against each exact root. The only differing top-level entry is formal. Equality of the runtime/research subtree object ids binds every descendant path, mode and blob, not only the six sampled files.",
+        "sampled_files_are_not_the_entire_scope_of_subtree_identity": true,
+        "six_relevant_files_refetched_at_current_main_and_exact_compared_to_fixed_sources": [
+          {
+            "bytes": 18016,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/research/minimal_core/r22/lifecycle_common.py",
+            "git_blob": "2724d61bf605936d6fed48715a5c9215791dc265",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/native_integration/next_cost_sources/research/minimal_core/r22/lifecycle_common.py",
+            "path": "research/minimal_core/r22/lifecycle_common.py",
+            "sha256": "766bc2695d3ef3132db776be622449e8f4a7bfb2dcedb5f07d545b1b4c8c84f1"
+          },
+          {
+            "bytes": 4090,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/research/minimal_core/r23/memory_image.py",
+            "git_blob": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/research/minimal_core/r23/memory_image.py",
+            "path": "research/minimal_core/r23/memory_image.py",
+            "sha256": "adaa7be971e5f6568350376b95be32b37a3c25be63ed7743090633a5f059c3e5"
+          },
+          {
+            "bytes": 7975,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/research/minimal_core/r34/terminal_read.py",
+            "git_blob": "a98d3a45974c503e73422b000c701b77ae1f207c",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/research/minimal_core/r34/terminal_read.py",
+            "path": "research/minimal_core/r34/terminal_read.py",
+            "sha256": "2610173d22a09b05b5455358b9f94bf79a5630fd355528b9698d6af24e87eb25"
+          },
+          {
+            "bytes": 22386,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+            "git_blob": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/native_integration/routing-source-root/runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+            "path": "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py",
+            "sha256": "bc64e13bfc52f59d82b1937ffd5bad5da0ceb49c5ce8492db53eb10bec97cfe4"
+          },
+          {
+            "bytes": 7332,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/research/minimal_core/memoryos/dependency_residency.py",
+            "git_blob": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/selforg_review/research/minimal_core/memoryos/dependency_residency.py",
+            "path": "research/minimal_core/memoryos/dependency_residency.py",
+            "sha256": "96025dacf7340defa77433554a88c956ab064fb7f55e6bc088b2487572932607"
+          },
+          {
+            "bytes": 36100,
+            "current_main_text_equals_fixed_local_bytes": true,
+            "current_main_url": "https://github.com/itakura-hidetoshi/KuuOS/blob/6ba7288aae9eec6727efaa905d28cbab7125fe8a/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+            "git_blob": "bb303d47f3c80d37e4bef189d1d7df483e088b41",
+            "local_fixed_source": "/workspace/scratch/b6bdbf95e8d2/selforg_review/r6_observer_original_root/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+            "path": "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py",
+            "sha256": "60ff8ddbb2d5e3f17c56d5b97019eec131cf48e36c960980ac20dc511cf4cb70"
+          }
+        ],
+        "whole_research_subtree_identical_at_fixed_old_new": true,
+        "whole_runtime_subtree_identical_at_fixed_old_new": true,
+        "whole_scripts_and_original_workflow_subtrees_identical": true
+      },
+      "observation_completed_near_JST": "2026-12-13 02:24:32 JST",
+      "observation_completed_near_UTC": "2026-12-12 17:24:32 UTC",
+      "performance_certified": false,
+      "previous_observed_main": {
+        "sha": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+        "tree": "d1f9303f564da69af3b3d9681952a47230fe4779"
+      },
+      "production_activation": false,
+      "remote_writes": false,
+      "repository": "itakura-hidetoshi/KuuOS",
+      "schema": "r66-r17-r7-current-main-source-compatibility-v1",
+      "scope": "Read-only GitHub MCP comparison of exact main commits and fixed Native execution root; no branch mutation, no Native run, no re-certification of Lean mathematics.",
+      "status": "EXACT_NATIVE_SOURCE_SUBTREES_UNCHANGED_CURRENT_QUALIFICATION_NOT_ESTABLISHED",
+      "top_level_changed_entries": {
+        "fixed_root_to_new": [
+          "formal"
+        ],
+        "old_main_to_new": [
+          "formal"
+        ]
+      },
+      "top_level_tree_verification": [
+        {
+          "PASS": true,
+          "api_truncated": false,
+          "commit": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "entries": 59,
+          "label": "new",
+          "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+          "tree_hash_reconstructed_from_all_returned_entries": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+        },
+        {
+          "PASS": true,
+          "api_truncated": false,
+          "commit": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+          "entries": 59,
+          "label": "old",
+          "tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+          "tree_hash_reconstructed_from_all_returned_entries": "d1f9303f564da69af3b3d9681952a47230fe4779"
+        },
+        {
+          "PASS": true,
+          "api_truncated": false,
+          "commit": "78697db8eae1471c7291e5d3c8d204175c529a73",
+          "entries": 59,
+          "label": "fixed",
+          "tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+          "tree_hash_reconstructed_from_all_returned_entries": "f2d111b66287503712e4722eb736583a3f1213d7"
+        }
+      ],
+      "unchanged_nonformal_entries_at_all_three_roots": [
+        {
+          "mode": "040000",
+          "path": ".devcontainer",
+          "sha": "47ee307e8c1eac8a4ccf7db46af13f83f8da9199",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": ".github",
+          "sha": "872092053447f46e2a862551ccddb4a171342acb",
+          "type": "tree"
+        },
+        {
+          "mode": "100644",
+          "path": "AGENTS.md",
+          "sha": "23fddd712fb23ef54b37da84c3ab28d97ce218c0",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "CITATION.cff",
+          "sha": "52addb6eb964c10f8a8bace65e07ea56608cb2f6",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "CONTRIBUTING.md",
+          "sha": "660d82ebadd3bb94feaa1f5787268af9d34b9371",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "COPYRIGHT.md",
+          "sha": "60fd42c372cd4c9e7b5cd2ef1ef06b8b49187e4b",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "GOVERNANCE.md",
+          "sha": "c006b5a2ad7eb3cdc459b1b4bba7088e828b1aff",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_ATOMIC_CHECKPOINT_CREATION_v1_02.md",
+          "sha": "4c47485a2d49e60e6e20c9018974a3b096606057",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_ATOMIC_REFERENCE_UPDATE_v0_97.md",
+          "sha": "99913bc42059c1929c3c076650c8c74c75e1740e",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_CHECKPOINT_CREATION_RECEIPT_v1_03.md",
+          "sha": "ef9015e6045b444f97164df2dc0dc5cfe2e6bb6d",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_CHECKPOINT_AUTHORIZATION_v1_01.md",
+          "sha": "7a491d441ac0b1b56e2a9ffd65835edb7d9a9d9e",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_LOCAL_FRONTIER_FINALITY_v1_00.md",
+          "sha": "822a3f2b98c502c615b591a7e867184fd137886c",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_REFERENCE_STABILITY_REACHABILITY_v0_99.md",
+          "sha": "fb28748d7f7cb51ad971dbaf25b9b38c21a90bf9",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_AUTHORIZATION_v0_96.md",
+          "sha": "91865cb07db002b68e5c3bf45beb5812e1c2c40b",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "KUUOS_REPOSITORY_REFERENCE_UPDATE_RECEIPT_v0_98.md",
+          "sha": "c80710059b881e0a263804f2be275797dab34dce",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "LICENSE",
+          "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "Makefile",
+          "sha": "2ce5f031c2d985a17e42d31d7f6de9a545ce80b0",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "NOTICE",
+          "sha": "1e0e325e05f9878c71251b794d476429335ca565",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "README.md",
+          "sha": "a4bf7a5cd5c4f170fc958c6c1e6efba072343c68",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "RELEASE_NOTES_EMPTINESS_SUPERPOSITION_NON_COLLAPSE_v0_2.md",
+          "sha": "e7ac5ab8537a761b06c818d6add91906246708b5",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "RELEASE_NOTES_v0_1.md",
+          "sha": "46ed9cf255da19c94a34f9e7823ef7ed82848d2a",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "ROADMAP.md",
+          "sha": "86bbc6e2a07e3da6023812b49caca3ce5ff80173",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "SECURITY.md",
+          "sha": "af58ab525183469e875ccea671293cc49d41bcc2",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "SELF_ORGANIZATION.md",
+          "sha": "c6f8a5ebbf8cf502f59f75fe7532747f55b17c6a",
+          "type": "blob"
+        },
+        {
+          "mode": "040000",
+          "path": "benchmarks",
+          "sha": "e30120bc303a974ad527ec5f221f135f240d22f6",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "chain_indexes",
+          "sha": "49872c9e5c32f473688f28e4320a42e76b8d34ea",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "ci",
+          "sha": "78c851384eeb58426441cbbfe020c70a1cc9ec7c",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "contracts",
+          "sha": "d9f139d0c749fbafd954ffa635b20fe1fc00ee5d",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "deploy",
+          "sha": "4669614a815c9d9d6b156701c1e980913389592c",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "docs",
+          "sha": "093b89f2d0f4ed51d9f7a67f5df1a66b608d57a3",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "examples",
+          "sha": "d27954e2b97ca9d312eb595af9a570355774c4a5",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "integrations",
+          "sha": "94539ff65334d783390b5a5ffb401c0b8f666067",
+          "type": "tree"
+        },
+        {
+          "mode": "100644",
+          "path": "lake-manifest.json",
+          "sha": "4b795033645fd37e42e67014abc3e0d5925a227c",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "lakefile.toml",
+          "sha": "947bac41f9535a7ba2ef03a93081cdfbc1b946f7",
+          "type": "blob"
+        },
+        {
+          "mode": "100644",
+          "path": "lean-toolchain",
+          "sha": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26",
+          "type": "blob"
+        },
+        {
+          "mode": "040000",
+          "path": "lean",
+          "sha": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "legacy",
+          "sha": "c50668254ab870fc51d7f2b4a58b371dc93299d0",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "manifests",
+          "sha": "06c39ef2a910e3976c8f00adb9bc53ba80d56343",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "mcp_bridge",
+          "sha": "803b794a1f62fdb8518426ea8497447a7c0462f2",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "memoryos",
+          "sha": "0495c11f0fb419c24c8ca2436366860f0e38f147",
+          "type": "tree"
+        },
+        {
+          "mode": "100644",
+          "path": "mkdocs.yml",
+          "sha": "5a46284c2c1fda32c502d2aa2a67ecdac358753a",
+          "type": "blob"
+        },
+        {
+          "mode": "040000",
+          "path": "packets",
+          "sha": "633a721d031b894bbe29bdbedcab919bb099895c",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "policies",
+          "sha": "b911d525ed9d628f97d79f37c808d18d070878c0",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "receipts",
+          "sha": "567d641a119b4a756b589ef00b5e5443bea1f1df",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "research",
+          "sha": "20a5ffce9df5079cd5ae844b19be911448657368",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "roadmap",
+          "sha": "3b9878355a4e991f57339d5b012c7b0b9c6e3e1c",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "runtime",
+          "sha": "4abfa196829d7a6788bb80690e3f9eec07426c92",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "schemas",
+          "sha": "cec3b035d14235e8ae18ee1dc427c8b35b08988a",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "scripts",
+          "sha": "f9ff020545c257350ed96c6d96f8d2657a14e7e2",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "specs",
+          "sha": "dc898d584f6818e9fcea93d272365e4e4a4160c1",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "src",
+          "sha": "0ab1fdb3d75d61879ef1e5fa440d6bcf16bb4b0e",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "status",
+          "sha": "b9e9ed51527e6cd1d16fb6455daab5b71a0e931b",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "tests",
+          "sha": "2e86c3467bdbe309af518360e0be18cac53a74ae",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "theorem_maps",
+          "sha": "4665ba80f9425d1acb9798e945c99df92ee9914a",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "tools",
+          "sha": "14c03062fa5d60c702136ab45159f1458c11f370",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "validation",
+          "sha": "cfed8191cee2371d1e645cafb0f61a4461434952",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "validation_cases",
+          "sha": "6723c939c8e81b5123c7808f89930f3583a5345c",
+          "type": "tree"
+        },
+        {
+          "mode": "040000",
+          "path": "validators",
+          "sha": "e443e309c9ddede903264115b883fbb52bcce42d",
+          "type": "tree"
+        }
+      ],
+      "unchanged_nonformal_entry_count": 58
+    },
+    "sha256": "3f8b597a03b0e7cf85669ae03babe6e0bfb0824931009ab928b2c8af088cdbaa"
+  },
+  "current_observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "current_observed_main_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+  "date_JST": "2026-12-13",
+  "execution_permission": false,
+  "failure_scope_audit": {
+    "bytes": 7149,
+    "git_blob": "5cea7ae8fd6434860107ec8823cbf22071fd03ca",
+    "path": "research/minimal_core/analysis/r66_r17_r6_main_change_failure_scope_20261213.json",
+    "sha256": "0f6e2a8ab6c61370770559302408e4cf04a70e44277729a39b12cb8325304ef7"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "independent_runner_certified": false,
+  "local_validation": {
+    "cost_identity": {
+      "equal_after_exact_mode_binding": true,
+      "normal": {
+        "bytes": 3586,
+        "file": "r17_r7_cost_identity_selftest_normal.json",
+        "git_blob": "93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5",
+        "report": {
+          "R6_cost_reports_available": false,
+          "actual_saved_R5_identity_cases": [
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-normal/context-0.json",
+                  "sha256": "13ef78172466f3ce556de9bf404e28d3cd880da86ab5a430390bdaf0ee99b468"
+                },
+                {
+                  "path": "r53-normal/context-1.json",
+                  "sha256": "3ae97f9052b0b232dcf538b3cc770babe0c7fb52beca12f8efb380f254119499"
+                }
+              ],
+              "mode": "normal",
+              "stream": {
+                "bytes": 167515,
+                "git_blob": "9edfb380693005bab54a8cdbb755d356f517ff8a",
+                "path": "r66-r17-child-normal-26110.jsonl",
+                "records": 38,
+                "sha256": "115e79637d05a7e2793c2faa82fa6aa408bcb4f3bcbfa8968820ce334f074b76"
+              },
+              "trial": "control"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-optimized/context-0.json",
+                  "sha256": "c649b7d8f5581fb5c0979ae70b0bca5c55369a7e829b2b0452f9aab1d9a7a43b"
+                },
+                {
+                  "path": "r53-optimized/context-1.json",
+                  "sha256": "87b890aa0298e40811e1a4ea7c3f5005706d0f2349ddb3bda85fb698e1096e70"
+                }
+              ],
+              "mode": "optimized",
+              "stream": {
+                "bytes": 167706,
+                "git_blob": "df55e79d4b352fa3442a4fbbf2149968ae986951",
+                "path": "r66-r17-child-optimized-27862.jsonl",
+                "records": 38,
+                "sha256": "2f3fc9e55476b085a3742d94485f585378ff55dcf0afeaaaa19b08f0c3aacb62"
+              },
+              "trial": "control"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-normal/context-0.json",
+                  "sha256": "7a6f55b61ab2f4e268f75af1166721863f0c14e55db2cab91b2d5c585a0ae38e"
+                },
+                {
+                  "path": "r53-normal/context-1.json",
+                  "sha256": "0e550a0d0ebd59b9ee708c8192d83a79c586f0a183adeb70c170a488fa1def0a"
+                }
+              ],
+              "mode": "normal",
+              "stream": {
+                "bytes": 772284,
+                "git_blob": "9586281c7f6373258d140b1662006c4e23405380",
+                "path": "r66-r17-child-normal-26702.jsonl",
+                "records": 37,
+                "sha256": "eb9e3eeb684b3ea940fb3ff426c84b59dbe646d6d6f0b3ea8c3a63824d5c49f1"
+              },
+              "trial": "candidate"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-optimized/context-0.json",
+                  "sha256": "4be1122e3ea1a98fb09d0d2bf15bc19aa2a4587b6aba122be185f0d67e08881b"
+                },
+                {
+                  "path": "r53-optimized/context-1.json",
+                  "sha256": "8792105a5d1e0107d38464b5717352892bb956c0004d04f9a795c52f1963af57"
+                }
+              ],
+              "mode": "optimized",
+              "stream": {
+                "bytes": 772427,
+                "git_blob": "d6f879f5c78915bc8ee744824d7259a196b81dcb",
+                "path": "r66-r17-child-optimized-27278.jsonl",
+                "records": 37,
+                "sha256": "3ddf7fd7ad1304fca460a264784a250807cd087d8eed4084a29e1e3d51470797"
+              },
+              "trial": "candidate"
+            }
+          ],
+          "authority": false,
+          "candidate_certified": false,
+          "completed_workload_equality_certified": false,
+          "current_main_certified": false,
+          "current_main_or_full_audit_executed": false,
+          "current_native_execution_eligibility": "HOLD",
+          "execution_permission": false,
+          "full_original_native_oracle_completed": false,
+          "identity_join_only": true,
+          "independent_runner_certified": false,
+          "native_execution_performed": false,
+          "negative_cases_rejected": [
+            "control-normal:pid",
+            "control-normal:parent_pid",
+            "control-normal:start_ticks",
+            "control-normal:cgroup",
+            "control-normal:boot_id",
+            "control-normal:parent_start_ticks",
+            "control-normal:parent_cgroup",
+            "control-optimized:pid",
+            "control-optimized:parent_pid",
+            "control-optimized:start_ticks",
+            "control-optimized:cgroup",
+            "control-optimized:boot_id",
+            "control-optimized:parent_start_ticks",
+            "control-optimized:parent_cgroup",
+            "candidate-normal:pid",
+            "candidate-normal:parent_pid",
+            "candidate-normal:start_ticks",
+            "candidate-normal:cgroup",
+            "candidate-normal:boot_id",
+            "candidate-normal:parent_start_ticks",
+            "candidate-normal:parent_cgroup",
+            "candidate-optimized:pid",
+            "candidate-optimized:parent_pid",
+            "candidate-optimized:start_ticks",
+            "candidate-optimized:cgroup",
+            "candidate-optimized:boot_id",
+            "candidate-optimized:parent_start_ticks",
+            "candidate-optimized:parent_cgroup"
+          ],
+          "original_native_oracle_completed": false,
+          "performance_certified": false,
+          "production_activation": false,
+          "schema": "r66-r17-r6-cost-audit-identity-selftest-v1",
+          "status": "PASS"
+        },
+        "sha256": "d72a2d14c4993e286de3ccce9568536b80322867a3b3fdb76a696b74d3816e85"
+      },
+      "only_mode_removed": false,
+      "optimized": {
+        "bytes": 3586,
+        "file": "r17_r7_cost_identity_selftest_optimized.json",
+        "git_blob": "93c9db349e6a5afd866f7fddfcb7024ba0d6ddc5",
+        "report": {
+          "R6_cost_reports_available": false,
+          "actual_saved_R5_identity_cases": [
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-normal/context-0.json",
+                  "sha256": "13ef78172466f3ce556de9bf404e28d3cd880da86ab5a430390bdaf0ee99b468"
+                },
+                {
+                  "path": "r53-normal/context-1.json",
+                  "sha256": "3ae97f9052b0b232dcf538b3cc770babe0c7fb52beca12f8efb380f254119499"
+                }
+              ],
+              "mode": "normal",
+              "stream": {
+                "bytes": 167515,
+                "git_blob": "9edfb380693005bab54a8cdbb755d356f517ff8a",
+                "path": "r66-r17-child-normal-26110.jsonl",
+                "records": 38,
+                "sha256": "115e79637d05a7e2793c2faa82fa6aa408bcb4f3bcbfa8968820ce334f074b76"
+              },
+              "trial": "control"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-optimized/context-0.json",
+                  "sha256": "c649b7d8f5581fb5c0979ae70b0bca5c55369a7e829b2b0452f9aab1d9a7a43b"
+                },
+                {
+                  "path": "r53-optimized/context-1.json",
+                  "sha256": "87b890aa0298e40811e1a4ea7c3f5005706d0f2349ddb3bda85fb698e1096e70"
+                }
+              ],
+              "mode": "optimized",
+              "stream": {
+                "bytes": 167706,
+                "git_blob": "df55e79d4b352fa3442a4fbbf2149968ae986951",
+                "path": "r66-r17-child-optimized-27862.jsonl",
+                "records": 38,
+                "sha256": "2f3fc9e55476b085a3742d94485f585378ff55dcf0afeaaaa19b08f0c3aacb62"
+              },
+              "trial": "control"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-normal/context-0.json",
+                  "sha256": "7a6f55b61ab2f4e268f75af1166721863f0c14e55db2cab91b2d5c585a0ae38e"
+                },
+                {
+                  "path": "r53-normal/context-1.json",
+                  "sha256": "0e550a0d0ebd59b9ee708c8192d83a79c586f0a183adeb70c170a488fa1def0a"
+                }
+              ],
+              "mode": "normal",
+              "stream": {
+                "bytes": 772284,
+                "git_blob": "9586281c7f6373258d140b1662006c4e23405380",
+                "path": "r66-r17-child-normal-26702.jsonl",
+                "records": 37,
+                "sha256": "eb9e3eeb684b3ea940fb3ff426c84b59dbe646d6d6f0b3ea8c3a63824d5c49f1"
+              },
+              "trial": "candidate"
+            },
+            {
+              "actual_identity_join": true,
+              "contexts": [
+                {
+                  "path": "r53-optimized/context-0.json",
+                  "sha256": "4be1122e3ea1a98fb09d0d2bf15bc19aa2a4587b6aba122be185f0d67e08881b"
+                },
+                {
+                  "path": "r53-optimized/context-1.json",
+                  "sha256": "8792105a5d1e0107d38464b5717352892bb956c0004d04f9a795c52f1963af57"
+                }
+              ],
+              "mode": "optimized",
+              "stream": {
+                "bytes": 772427,
+                "git_blob": "d6f879f5c78915bc8ee744824d7259a196b81dcb",
+                "path": "r66-r17-child-optimized-27278.jsonl",
+                "records": 37,
+                "sha256": "3ddf7fd7ad1304fca460a264784a250807cd087d8eed4084a29e1e3d51470797"
+              },
+              "trial": "candidate"
+            }
+          ],
+          "authority": false,
+          "candidate_certified": false,
+          "completed_workload_equality_certified": false,
+          "current_main_certified": false,
+          "current_main_or_full_audit_executed": false,
+          "current_native_execution_eligibility": "HOLD",
+          "execution_permission": false,
+          "full_original_native_oracle_completed": false,
+          "identity_join_only": true,
+          "independent_runner_certified": false,
+          "native_execution_performed": false,
+          "negative_cases_rejected": [
+            "control-normal:pid",
+            "control-normal:parent_pid",
+            "control-normal:start_ticks",
+            "control-normal:cgroup",
+            "control-normal:boot_id",
+            "control-normal:parent_start_ticks",
+            "control-normal:parent_cgroup",
+            "control-optimized:pid",
+            "control-optimized:parent_pid",
+            "control-optimized:start_ticks",
+            "control-optimized:cgroup",
+            "control-optimized:boot_id",
+            "control-optimized:parent_start_ticks",
+            "control-optimized:parent_cgroup",
+            "candidate-normal:pid",
+            "candidate-normal:parent_pid",
+            "candidate-normal:start_ticks",
+            "candidate-normal:cgroup",
+            "candidate-normal:boot_id",
+            "candidate-normal:parent_start_ticks",
+            "candidate-normal:parent_cgroup",
+            "candidate-optimized:pid",
+            "candidate-optimized:parent_pid",
+            "candidate-optimized:start_ticks",
+            "candidate-optimized:cgroup",
+            "candidate-optimized:boot_id",
+            "candidate-optimized:parent_start_ticks",
+            "candidate-optimized:parent_cgroup"
+          ],
+          "original_native_oracle_completed": false,
+          "performance_certified": false,
+          "production_activation": false,
+          "schema": "r66-r17-r6-cost-audit-identity-selftest-v1",
+          "status": "PASS"
+        },
+        "sha256": "d72a2d14c4993e286de3ccce9568536b80322867a3b3fdb76a696b74d3816e85"
+      }
+    },
+    "current_source_binding": {
+      "bytes": 1126,
+      "file": "r17_r7_current_source_binding_selftest.json",
+      "git_blob": "fa96b5b4d6c411ea5d853ebe16a6dd7b6119f43d",
+      "report": {
+        "current_main_certified": false,
+        "current_observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+        "current_observed_main_tree": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+        "helper_pins": {
+          "r66_r17_child_exact_restore_cache.py": "15518ad69a54263d999828bc5b0b674406c334d5",
+          "r66_r17_r4_child_selection.py": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+          "r66_r17_r5_parent_worker_binding.py": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+          "r66_r17_r5_parse_choice.py": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+          "r66_r17_r6_native_cost_observer.py": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+          "r66_r17_r6_parent_cost_checkpoints.py": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+          "r66_r17_r6_wrapper_cost_observer.py": "c02bc6922d7f239222a530db69f79b89da12a563",
+          "r66_r17_r7_cost_audit.py": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+          "r66_r17_r7_native_child_integration.py": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+          "r66_r17_r7_trial_audit.py": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9"
+        },
+        "main_blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+        "status": "PASS"
+      },
+      "sha256": "e4f8475dedaf51ecb7d4222f9e8763c58b4e844b4f675d4488d92088a356ff57"
+    },
+    "main": {
+      "equal_after_exact_mode_binding": true,
+      "normal": {
+        "bytes": 3099,
+        "file": "r17_r7_main_selftest_normal.json",
+        "git_blob": "66dc4a75ed10e53c852efcb00093139ef4bf5721",
+        "report": {
+          "authority": false,
+          "bounded_observer_mechanism": {
+            "authority": false,
+            "byte_cap": {
+              "actual_sends": 160,
+              "archive_report_calls": 3,
+              "forwarded_bytes": {
+                "admin": 365,
+                "read": 5435
+              },
+              "forwarded_counts": {
+                "admin": 10,
+                "read": 150
+              },
+              "fsync_calls": 2,
+              "log_records": 2,
+              "obstruction": "snapshot_byte_limit",
+              "obstruction_skipped_records": 160,
+              "original_bytes_equal": true,
+              "original_error_preserved": false,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 0,
+              "truncated": true
+            },
+            "capacity_obstructions_rejected_by_audit": true,
+            "controlled_test_clock_used": true,
+            "current_main_certified": false,
+            "dense_interval_and_changed_counter_rejected": true,
+            "execution_permission": false,
+            "generated_native_fixture_used": false,
+            "independent_runner_certified": false,
+            "native_execution_performed": false,
+            "native_qualification_certified": false,
+            "production_activation": false,
+            "real_multiprocessing_pipe_used": true,
+            "record_cap": {
+              "actual_sends": 200,
+              "archive_report_calls": 128,
+              "forwarded_bytes": {
+                "admin": 435,
+                "read": 6815
+              },
+              "forwarded_counts": {
+                "admin": 12,
+                "read": 188
+              },
+              "fsync_calls": 128,
+              "log_records": 128,
+              "obstruction": "snapshot_record_limit",
+              "obstruction_skipped_records": 75,
+              "original_bytes_equal": true,
+              "original_error_preserved": false,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 0,
+              "truncated": true
+            },
+            "schema": "r66-r17-r3-observer-mechanism-selftest-v1",
+            "sparse": {
+              "actual_sends": 512,
+              "archive_report_calls": 5,
+              "forwarded_bytes": {
+                "admin": 1147,
+                "read": 17413
+              },
+              "forwarded_counts": {
+                "admin": 31,
+                "read": 481
+              },
+              "fsync_calls": 5,
+              "log_records": 5,
+              "obstruction": null,
+              "obstruction_skipped_records": 0,
+              "original_bytes_equal": true,
+              "original_error_preserved": true,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 510,
+              "truncated": false
+            },
+            "status": "PASS"
+          },
+          "checks": {
+            "all_25_roots_exact_and_periodic_original_checks": true,
+            "both_full_input_bytes_distinguished": true,
+            "capacity_overflow_original_only": true,
+            "codec_and_json_settings_drift_fall_back": true,
+            "corrupt_entry_refused_and_cleared": true,
+            "forced_fingerprint_collision_cannot_alias_exact_keys": true,
+            "foreign_thread_original_only": true,
+            "fork_erases_inherited_entries_original_only": true,
+            "installed_method_restored": true,
+            "instance_shadow_code_and_defaults_drift_fall_back": true,
+            "source_bytes_drift_falls_back": true,
+            "unknown_key_same_exception_not_cached": true,
+            "unsupported_and_mutable_inputs_fall_back": true
+          },
+          "execution_permission": false,
+          "native_service_started": false,
+          "original_bytes": 510799,
+          "original_pins": {
+            "bound_archive": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+            "memory_image": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+          },
+          "original_roots": 25,
+          "parent_checkpoint_mechanism": {
+            "aggregate_fixture_only": true,
+            "authority": false,
+            "bounded_records_and_bytes": true,
+            "execution_permission": false,
+            "native_executed": false,
+            "observation_obstruction_rejected": true,
+            "reserved_obstruction_and_terminal": true,
+            "schema": "r66-r17-r6-parent-checkpoint-mechanism-selftest-v1",
+            "sparse_progress": true,
+            "status": "PASS"
+          },
+          "production_activation": false,
+          "schema": "r66_r17_child_exact_restore_selftest_v1",
+          "semantic_counts": {
+            "calls": 75,
+            "hits": 50,
+            "misses": 25,
+            "recheck_calls": 4
+          },
+          "source_or_fixture_replaced": false,
+          "status": "PASS"
+        },
+        "sha256": "ce6f2e3d417eab6d1833669cc607cc8003f9e130b55c5d43331bade36fdea971"
+      },
+      "only_mode_removed": false,
+      "optimized": {
+        "bytes": 3099,
+        "file": "r17_r7_main_selftest_optimized.json",
+        "git_blob": "66dc4a75ed10e53c852efcb00093139ef4bf5721",
+        "report": {
+          "authority": false,
+          "bounded_observer_mechanism": {
+            "authority": false,
+            "byte_cap": {
+              "actual_sends": 160,
+              "archive_report_calls": 3,
+              "forwarded_bytes": {
+                "admin": 365,
+                "read": 5435
+              },
+              "forwarded_counts": {
+                "admin": 10,
+                "read": 150
+              },
+              "fsync_calls": 2,
+              "log_records": 2,
+              "obstruction": "snapshot_byte_limit",
+              "obstruction_skipped_records": 160,
+              "original_bytes_equal": true,
+              "original_error_preserved": false,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 0,
+              "truncated": true
+            },
+            "capacity_obstructions_rejected_by_audit": true,
+            "controlled_test_clock_used": true,
+            "current_main_certified": false,
+            "dense_interval_and_changed_counter_rejected": true,
+            "execution_permission": false,
+            "generated_native_fixture_used": false,
+            "independent_runner_certified": false,
+            "native_execution_performed": false,
+            "native_qualification_certified": false,
+            "production_activation": false,
+            "real_multiprocessing_pipe_used": true,
+            "record_cap": {
+              "actual_sends": 200,
+              "archive_report_calls": 128,
+              "forwarded_bytes": {
+                "admin": 435,
+                "read": 6815
+              },
+              "forwarded_counts": {
+                "admin": 12,
+                "read": 188
+              },
+              "fsync_calls": 128,
+              "log_records": 128,
+              "obstruction": "snapshot_record_limit",
+              "obstruction_skipped_records": 75,
+              "original_bytes_equal": true,
+              "original_error_preserved": false,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 0,
+              "truncated": true
+            },
+            "schema": "r66-r17-r3-observer-mechanism-selftest-v1",
+            "sparse": {
+              "actual_sends": 512,
+              "archive_report_calls": 5,
+              "forwarded_bytes": {
+                "admin": 1147,
+                "read": 17413
+              },
+              "forwarded_counts": {
+                "admin": 31,
+                "read": 481
+              },
+              "fsync_calls": 5,
+              "log_records": 5,
+              "obstruction": null,
+              "obstruction_skipped_records": 0,
+              "original_bytes_equal": true,
+              "original_error_preserved": true,
+              "original_return_values_equal": true,
+              "sampling_skipped_records": 510,
+              "truncated": false
+            },
+            "status": "PASS"
+          },
+          "checks": {
+            "all_25_roots_exact_and_periodic_original_checks": true,
+            "both_full_input_bytes_distinguished": true,
+            "capacity_overflow_original_only": true,
+            "codec_and_json_settings_drift_fall_back": true,
+            "corrupt_entry_refused_and_cleared": true,
+            "forced_fingerprint_collision_cannot_alias_exact_keys": true,
+            "foreign_thread_original_only": true,
+            "fork_erases_inherited_entries_original_only": true,
+            "installed_method_restored": true,
+            "instance_shadow_code_and_defaults_drift_fall_back": true,
+            "source_bytes_drift_falls_back": true,
+            "unknown_key_same_exception_not_cached": true,
+            "unsupported_and_mutable_inputs_fall_back": true
+          },
+          "execution_permission": false,
+          "native_service_started": false,
+          "original_bytes": 510799,
+          "original_pins": {
+            "bound_archive": "d7d6f9d57e137c7df95295cef59a5a909a850bc2",
+            "memory_image": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+          },
+          "original_roots": 25,
+          "parent_checkpoint_mechanism": {
+            "aggregate_fixture_only": true,
+            "authority": false,
+            "bounded_records_and_bytes": true,
+            "execution_permission": false,
+            "native_executed": false,
+            "observation_obstruction_rejected": true,
+            "reserved_obstruction_and_terminal": true,
+            "schema": "r66-r17-r6-parent-checkpoint-mechanism-selftest-v1",
+            "sparse_progress": true,
+            "status": "PASS"
+          },
+          "production_activation": false,
+          "schema": "r66_r17_child_exact_restore_selftest_v1",
+          "semantic_counts": {
+            "calls": 75,
+            "hits": 50,
+            "misses": 25,
+            "recheck_calls": 4
+          },
+          "source_or_fixture_replaced": false,
+          "status": "PASS"
+        },
+        "sha256": "ce6f2e3d417eab6d1833669cc607cc8003f9e130b55c5d43331bade36fdea971"
+      }
+    },
+    "parent": {
+      "equal_after_exact_mode_binding": true,
+      "normal": {
+        "bytes": 1753,
+        "file": "r17_r7_parent_selftest_normal.json",
+        "git_blob": "29714c81fe02a78f71bb84d081774bbe7a52568c",
+        "report": {
+          "Git_archive_binding_executed_here": false,
+          "actual_R6_CPU_failure": false,
+          "actual_R6_members_verified": 235,
+          "actual_R6_state": "NO_DATA_NOT_STARTED",
+          "archive_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+          "authority": false,
+          "candidate_certified": false,
+          "current_environment_unchanged": true,
+          "current_main_certified": false,
+          "current_main_compatibility_executed_here": false,
+          "current_native_execution_eligibility": "HOLD",
+          "execution_permission": false,
+          "full_original_native_oracle_completed": false,
+          "historical_GITHUB_SHA_substituted": false,
+          "historical_parent_called": false,
+          "independent_runner_certified": false,
+          "mode": "normal",
+          "native_execution_performed": false,
+          "negative_cases_rejected": [
+            "receipt_status",
+            "receipt_observed_main_at_publication",
+            "receipt_observed_main_lease_matches",
+            "receipt_current_main_certified",
+            "receipt_verification_step_outcome",
+            "receipt_boot",
+            "receipt_fixed_execution_tree",
+            "saved_parent_current_boot",
+            "saved_parent_current_runner",
+            "saved_parent_observed_main",
+            "saved_parent_fixed_execution_root",
+            "saved_parent_new_native_oracle_executed",
+            "saved_parent_parent_source_blob",
+            "unexpected_live_file:r65-cycle-normal.json",
+            "unexpected_live_file:r17-control-evidence/r65-cycle-optimized.json",
+            "unexpected_live_file:r66-r17-r4-before-control-normal.json",
+            "unexpected_live_file:r66-r17-r6-parent-cost-normal-1.jsonl",
+            "unexpected_live_file:r66-r17-child-normal-1.jsonl",
+            "changed_receipt_bytes"
+          ],
+          "performance_certified": false,
+          "production_activation": false,
+          "pure_failure_audit_sha256": "589bd091cc9b8afa8827589fb3a8216ec83dc48842d0eb56ee907333b4257e5e",
+          "receipt_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+          "saved_boot_used": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+          "schema": "r66-r17-r7-parent-selftest-v1",
+          "status": "PASS"
+        },
+        "sha256": "165743bb9256fdbd2876da94f5be1131cec42ff77b0ee04078f9b02456a30c6f"
+      },
+      "only_mode_removed": true,
+      "optimized": {
+        "bytes": 1756,
+        "file": "r17_r7_parent_selftest_optimized.json",
+        "git_blob": "b5ef7a75aec7adc6a139d509d3fd6933fdf92a08",
+        "report": {
+          "Git_archive_binding_executed_here": false,
+          "actual_R6_CPU_failure": false,
+          "actual_R6_members_verified": 235,
+          "actual_R6_state": "NO_DATA_NOT_STARTED",
+          "archive_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+          "authority": false,
+          "candidate_certified": false,
+          "current_environment_unchanged": true,
+          "current_main_certified": false,
+          "current_main_compatibility_executed_here": false,
+          "current_native_execution_eligibility": "HOLD",
+          "execution_permission": false,
+          "full_original_native_oracle_completed": false,
+          "historical_GITHUB_SHA_substituted": false,
+          "historical_parent_called": false,
+          "independent_runner_certified": false,
+          "mode": "optimized",
+          "native_execution_performed": false,
+          "negative_cases_rejected": [
+            "receipt_status",
+            "receipt_observed_main_at_publication",
+            "receipt_observed_main_lease_matches",
+            "receipt_current_main_certified",
+            "receipt_verification_step_outcome",
+            "receipt_boot",
+            "receipt_fixed_execution_tree",
+            "saved_parent_current_boot",
+            "saved_parent_current_runner",
+            "saved_parent_observed_main",
+            "saved_parent_fixed_execution_root",
+            "saved_parent_new_native_oracle_executed",
+            "saved_parent_parent_source_blob",
+            "unexpected_live_file:r65-cycle-normal.json",
+            "unexpected_live_file:r17-control-evidence/r65-cycle-optimized.json",
+            "unexpected_live_file:r66-r17-r4-before-control-normal.json",
+            "unexpected_live_file:r66-r17-r6-parent-cost-normal-1.jsonl",
+            "unexpected_live_file:r66-r17-child-normal-1.jsonl",
+            "changed_receipt_bytes"
+          ],
+          "performance_certified": false,
+          "production_activation": false,
+          "pure_failure_audit_sha256": "589bd091cc9b8afa8827589fb3a8216ec83dc48842d0eb56ee907333b4257e5e",
+          "receipt_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+          "saved_boot_used": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+          "schema": "r66-r17-r7-parent-selftest-v1",
+          "status": "PASS"
+        },
+        "sha256": "b093cf8478ee127fd152edb47406ae1dce203805d3306d9fa5a17cebbc0ec3f5"
+      }
+    },
+    "workflow_syntax": {
+      "bytes": 9950,
+      "file": "r17_r7_final_workflow_syntax.json",
+      "git_blob": "71b976e6491931da4147a8e911f708fc7fabf14f",
+      "report": {
+        "bash_blocks": [
+          {
+            "bash_syntax": "PASS",
+            "index": 1,
+            "job": "candidate-live",
+            "name": "Bind fixed execution root, observed main and historical verification inputs"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 2,
+            "job": "candidate-live",
+            "name": "Revalidate formal execution archive and restore canonical fixtures"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 3,
+            "job": "candidate-live",
+            "name": "Revalidate R1-R4 obstructions and deterministic full CPU counts; checkout exact canonical root"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 4,
+            "job": "candidate-live",
+            "name": "Revalidate R5 obstruction and exact R6 rollback evidence"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 5,
+            "job": "candidate-live",
+            "name": "Revalidate exact R7 local-versus-global rollback evidence"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 6,
+            "job": "candidate-live",
+            "name": "Revalidate exact R8 evidence and rederive future-only selection"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 7,
+            "job": "candidate-live",
+            "name": "Revalidate R9 exact failure and actual shared-cache measurements"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 8,
+            "job": "candidate-live",
+            "name": "Independently verify all fixed R10 Sandbox bytes and rederive raw evidence"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 9,
+            "job": "candidate-live",
+            "name": "Revalidate R10 failure, R11 non-adoption and R12 diagnostic evidence"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 10,
+            "job": "candidate-live",
+            "name": "Revalidate R13 exact non-adoption and observed-main scope"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 11,
+            "job": "candidate-live",
+            "name": "Reconstruct R14 full raw oracle and retain its additional headroom obstruction"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 12,
+            "job": "candidate-live",
+            "name": "Reconstruct R15 raw evidence and preserve the headroom obstruction"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 13,
+            "job": "candidate-live",
+            "name": "Revalidate the original R16 observer-inclusive CPU obstruction"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 14,
+            "job": "candidate-live",
+            "name": "Reaudit exact R5 and pre-cycle R6 failures; bind the new observed main"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 15,
+            "job": "candidate-live",
+            "name": "Restore exact R23 originals and verify all twelve members"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 16,
+            "job": "candidate-live",
+            "name": "Exact historical constructor read-through preflight"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 17,
+            "job": "candidate-live",
+            "name": "Exact serialization reuse preflight on real historical fixtures"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 18,
+            "job": "candidate-live",
+            "name": "Train pure restoration on fixed historical products and freeze self-organization selection"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 19,
+            "job": "candidate-live",
+            "name": "Reobserve on unused products and preserve combined cache budget"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 20,
+            "job": "candidate-live",
+            "name": "Recheck R15 semantics and bind its measured parse slot plan"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 21,
+            "job": "candidate-live",
+            "name": "Reobserve R15 heldout and honor admission or exact original-parser NO_CHANGE"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 22,
+            "job": "candidate-live",
+            "name": "Validate child guards in both interpreter modes"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 23,
+            "job": "candidate-live",
+            "name": "Check transparent cost observers on exact original inputs in both modes"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 24,
+            "job": "candidate-live",
+            "name": "Evaluate finite candidates on exact originals under explicitly constructed repetition"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 25,
+            "job": "candidate-live",
+            "name": "Reobserve disjoint inputs and retain NO_CHANGE when required"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 26,
+            "job": "candidate-live",
+            "name": "Real nested fault tests before live cycles"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 27,
+            "job": "candidate-live",
+            "name": "Prepare independent control and candidate output namespaces"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 28,
+            "job": "candidate-live",
+            "name": "Observe Wrapper and child costs in all selected bounded trials"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 29,
+            "job": "candidate-live",
+            "name": "Audit bound cost prefixes and retain every original Native adoption gate"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 30,
+            "job": "candidate-live",
+            "name": "Preserve both trials and all measured obstruction prefixes"
+          },
+          {
+            "bash_syntax": "PASS",
+            "index": 31,
+            "job": "candidate-live",
+            "name": "Persist R66 evidence or obstruction append-only"
+          }
+        ],
+        "local_pins": [
+          {
+            "git_blob": "cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3",
+            "path": "research/minimal_core/integration/r66_r16_native_process_cpu_observation.py"
+          },
+          {
+            "git_blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+            "path": "research/minimal_core/integration/r66_r15_parse_slot_rebalance.py"
+          },
+          {
+            "git_blob": "5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d",
+            "path": "research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py"
+          },
+          {
+            "git_blob": "8817bcef0e29eaa54227319ee943b61d009f30d9",
+            "path": "research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py"
+          },
+          {
+            "git_blob": "70f8937d069d157c716ca61b987e2ba46099f273",
+            "path": "research/minimal_core/integration/r66_r10_exact_memory_restoration.py"
+          },
+          {
+            "git_blob": "f3bb1b06191aa46eb8b8e296ef4815fb58dc806b",
+            "path": "research/minimal_core/integration/r66_r17_r6_cost_audit.py"
+          },
+          {
+            "git_blob": "dc31b2683285dfc8c78fb04750b986fbbcf8bd4b",
+            "path": "research/minimal_core/integration/r66_r17_r6_native_child_integration.py"
+          },
+          {
+            "git_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+            "path": "research/minimal_core/integration/r66_r17_r6_native_child_restoration.py"
+          },
+          {
+            "git_blob": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+            "path": "research/minimal_core/integration/r66_r17_r6_native_cost_observer.py"
+          },
+          {
+            "git_blob": "440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8",
+            "path": "research/minimal_core/integration/r66_r17_r6_parent.py"
+          },
+          {
+            "git_blob": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+            "path": "research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py"
+          },
+          {
+            "git_blob": "f66127bf67728d6c865bea6e33f9cf7c3cb6d28c",
+            "path": "research/minimal_core/integration/r66_r17_r6_trial_audit.py"
+          },
+          {
+            "git_blob": "666172e54df920ecd390163c1e4c420ffbc004e4",
+            "path": "research/minimal_core/integration/r66_r17_r6_trial_records.py"
+          },
+          {
+            "git_blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+            "path": "research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py"
+          },
+          {
+            "git_blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+            "path": "research/minimal_core/integration/r66_r17_r7_cost_audit.py"
+          },
+          {
+            "git_blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+            "path": "research/minimal_core/integration/r66_r17_r7_native_child_integration.py"
+          },
+          {
+            "git_blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+            "path": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py"
+          },
+          {
+            "git_blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+            "path": "research/minimal_core/integration/r66_r17_r7_parent.py"
+          },
+          {
+            "git_blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+            "path": "research/minimal_core/integration/r66_r17_r7_trial_audit.py"
+          },
+          {
+            "git_blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+            "path": "research/minimal_core/integration/r66_r17_r7_trial_records.py"
+          },
+          {
+            "git_blob": "0ba6aea2eecb0192a25268789ef581e0bd2557b5",
+            "path": "research/minimal_core/analysis/r66_r17_r6_artifact_byte_auditor_20261213.py"
+          }
+        ],
+        "python_heredocs": [
+          {
+            "label": "PY",
+            "python_syntax": "PASS",
+            "step": 1
+          },
+          {
+            "label": "PYR6P",
+            "python_syntax": "PASS",
+            "step": 14
+          },
+          {
+            "label": "PYR7P",
+            "python_syntax": "PASS",
+            "step": 14
+          },
+          {
+            "label": "PYR23",
+            "python_syntax": "PASS",
+            "step": 15
+          },
+          {
+            "label": "PY",
+            "python_syntax": "PASS",
+            "step": 31
+          }
+        ],
+        "retained_historical_pins_not_fetched_locally": [
+          {
+            "expected_blob": "925db55ddc18d71f71c744cc90217e76b0a6f7ea",
+            "path": "research/minimal_core/integration/r66_r13_exact_json_parse.py",
+            "status": "NOT_FETCHED_LOCALLY_RETAINED_PRIOR_CHECK_REQUIRED_IN_CI"
+          },
+          {
+            "expected_blob": "3d72e94be2b5222a65122998c99d5b436ac21f08",
+            "path": "research/minimal_core/integration/r66_r12_native_cost_observation.py",
+            "status": "NOT_FETCHED_LOCALLY_RETAINED_PRIOR_CHECK_REQUIRED_IN_CI"
+          }
+        ],
+        "status": "PASS",
+        "workflow": "candidate/.github/workflows/central-core-native-r66-r17-r7-main-bound-cost-observation.yml",
+        "workflow_sha256": "bf50bd3e9c917e66362f9a86decc41d7df3cc52e7e1d73e8e092fecc061cc5aa"
+      },
+      "sha256": "389579e8939cfce66e3cef03971f1ed2253d0ed83f637806696da937893b201a"
+    }
+  },
+  "next_hypotheses": {
+    "R6_function_cost_basis": "NO_DATA_NOT_STARTED",
+    "implementation_performed": false,
+    "native": {
+      "bytes": 43488,
+      "git_blob": "6122f0954f80a919bd4539be77d9607ce1097b57",
+      "path": "research/minimal_core/analysis/r66_r17_r6_next_native_hypotheses_20261213.json",
+      "sha256": "925f5898e49be9a26d371f2f462ccf56d095a70e34a51c10f429f4106b7fbe2e"
+    },
+    "selection_performed": false,
+    "wrapper": {
+      "bytes": 38882,
+      "git_blob": "8e21330eda3db009e0ec4dc147c229c50228aec1",
+      "path": "research/minimal_core/analysis/r66_r17_r6_next_wrapper_hypotheses_20261213.json",
+      "sha256": "32314f72a1a353bbc74f0bab698896fad3151751bf3724c0405c5ef6fd8da301"
+    }
+  },
+  "parent_local_validation": {
+    "bytes": 5968,
+    "file": "r17_r7_parent_local_validation.json",
+    "git_blob": "957478eb8c1471ec3ba81bf40682e76411e256a7",
+    "report": {
+      "Native_reexecution_performed": false,
+      "actual_R5_reused_pure_selftest": {
+        "actual_R5_members_verified": 1338,
+        "actual_four_failures_rederived": true,
+        "actual_local_child_heldout_rederived": true,
+        "actual_parse_NO_CHANGE_rederived": true,
+        "archive_sha256": "0cb717957858a3cd46816fa6a90f019ebe3954404889efb651f7a98a938e5e67",
+        "authority": false,
+        "candidate_certified": false,
+        "current_environment_unchanged": true,
+        "current_main_certified": false,
+        "current_native_execution_eligibility": "HOLD",
+        "execution_permission": false,
+        "full_original_native_oracle_completed": false,
+        "git_archive_binding_executed_here": false,
+        "independent_runner_certified": false,
+        "mode": "normal",
+        "native_execution_performed": false,
+        "negative_cases_rejected": [
+          "foreign_boot",
+          "relaxed_CPU_limit",
+          "relaxed_wall_limit",
+          "CPU_accounting_change",
+          "missing_kill",
+          "undrained",
+          "changed_terminal",
+          "authority_promotion",
+          "elapsed_clock_mismatch",
+          "receipt_byte_change"
+        ],
+        "performance_certified": false,
+        "production_activation": false,
+        "pure_failure_audit_sha256": "642bbb730fdb56b2b98d15d5ddeaee9f92b7197945227b9a1d58f23e87f25e02",
+        "receipt_blob": "2ddd57a59edfc38038ec56ddc9732d9d2ebedddb",
+        "saved_boot_used": "d64f7edf-b415-4e34-9c84-8513634e8229",
+        "schema": "r66-r17-r6-parent-selftest-v1",
+        "status": "PASS"
+      },
+      "actual_R6_normal": {
+        "Git_archive_binding_executed_here": false,
+        "actual_R6_CPU_failure": false,
+        "actual_R6_members_verified": 235,
+        "actual_R6_state": "NO_DATA_NOT_STARTED",
+        "archive_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+        "authority": false,
+        "candidate_certified": false,
+        "current_environment_unchanged": true,
+        "current_main_certified": false,
+        "current_main_compatibility_executed_here": false,
+        "current_native_execution_eligibility": "HOLD",
+        "execution_permission": false,
+        "full_original_native_oracle_completed": false,
+        "historical_GITHUB_SHA_substituted": false,
+        "historical_parent_called": false,
+        "independent_runner_certified": false,
+        "mode": "normal",
+        "native_execution_performed": false,
+        "negative_cases_rejected": [
+          "receipt_status",
+          "receipt_observed_main_at_publication",
+          "receipt_observed_main_lease_matches",
+          "receipt_current_main_certified",
+          "receipt_verification_step_outcome",
+          "receipt_boot",
+          "receipt_fixed_execution_tree",
+          "saved_parent_current_boot",
+          "saved_parent_current_runner",
+          "saved_parent_observed_main",
+          "saved_parent_fixed_execution_root",
+          "saved_parent_new_native_oracle_executed",
+          "saved_parent_parent_source_blob",
+          "unexpected_live_file:r65-cycle-normal.json",
+          "unexpected_live_file:r17-control-evidence/r65-cycle-optimized.json",
+          "unexpected_live_file:r66-r17-r4-before-control-normal.json",
+          "unexpected_live_file:r66-r17-r6-parent-cost-normal-1.jsonl",
+          "unexpected_live_file:r66-r17-child-normal-1.jsonl",
+          "changed_receipt_bytes"
+        ],
+        "performance_certified": false,
+        "production_activation": false,
+        "pure_failure_audit_sha256": "589bd091cc9b8afa8827589fb3a8216ec83dc48842d0eb56ee907333b4257e5e",
+        "receipt_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+        "saved_boot_used": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+        "schema": "r66-r17-r7-parent-selftest-v1",
+        "status": "PASS"
+      },
+      "actual_R6_optimized": {
+        "Git_archive_binding_executed_here": false,
+        "actual_R6_CPU_failure": false,
+        "actual_R6_members_verified": 235,
+        "actual_R6_state": "NO_DATA_NOT_STARTED",
+        "archive_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b",
+        "authority": false,
+        "candidate_certified": false,
+        "current_environment_unchanged": true,
+        "current_main_certified": false,
+        "current_main_compatibility_executed_here": false,
+        "current_native_execution_eligibility": "HOLD",
+        "execution_permission": false,
+        "full_original_native_oracle_completed": false,
+        "historical_GITHUB_SHA_substituted": false,
+        "historical_parent_called": false,
+        "independent_runner_certified": false,
+        "mode": "optimized",
+        "native_execution_performed": false,
+        "negative_cases_rejected": [
+          "receipt_status",
+          "receipt_observed_main_at_publication",
+          "receipt_observed_main_lease_matches",
+          "receipt_current_main_certified",
+          "receipt_verification_step_outcome",
+          "receipt_boot",
+          "receipt_fixed_execution_tree",
+          "saved_parent_current_boot",
+          "saved_parent_current_runner",
+          "saved_parent_observed_main",
+          "saved_parent_fixed_execution_root",
+          "saved_parent_new_native_oracle_executed",
+          "saved_parent_parent_source_blob",
+          "unexpected_live_file:r65-cycle-normal.json",
+          "unexpected_live_file:r17-control-evidence/r65-cycle-optimized.json",
+          "unexpected_live_file:r66-r17-r4-before-control-normal.json",
+          "unexpected_live_file:r66-r17-r6-parent-cost-normal-1.jsonl",
+          "unexpected_live_file:r66-r17-child-normal-1.jsonl",
+          "changed_receipt_bytes"
+        ],
+        "performance_certified": false,
+        "production_activation": false,
+        "pure_failure_audit_sha256": "589bd091cc9b8afa8827589fb3a8216ec83dc48842d0eb56ee907333b4257e5e",
+        "receipt_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+        "saved_boot_used": "99bdddef-7256-49ef-b8c3-9f97f908ccb2",
+        "schema": "r66-r17-r7-parent-selftest-v1",
+        "status": "PASS"
+      },
+      "current_main_qualification_constructed": false,
+      "full_parent_git_checks_executed_locally": false,
+      "remote_mutation": false,
+      "schema": "r66-r17-r7-parent-local-validation-v1",
+      "source_git_blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+      "source_sha256": "bfbce78133ea8f7ec55f7d4ff1c1cf68a5d2993c768b79b14f45fc01b88fd7f8",
+      "status": "PASS"
+    },
+    "sha256": "451280774939a7d20c0401f16c0c08abf1aa549d4fddb75362df148d6e54688e"
+  },
+  "parent_peer_review": {
+    "bytes": 5876,
+    "file": "selforg_review/r17-r7-parent-review.json",
+    "git_blob": "74d132b4cd71e928384733c320388593c8c6a10d",
+    "report": {
+      "authority": false,
+      "current_main_certified": false,
+      "current_parent_direct_calls": [
+        "(out / 'r66-r17-r7-prior-failure-audit.json').read_bytes",
+        "OBSERVERS.items",
+        "Path",
+        "Path('/proc/sys/kernel/random/boot_id').read_text",
+        "Path('/proc/sys/kernel/random/boot_id').read_text().strip",
+        "archive",
+        "blob",
+        "dict",
+        "exact_file",
+        "failure_audit",
+        "h",
+        "main_compatibility",
+        "need",
+        "old.archive",
+        "old.failure_audit",
+        "old.fixed",
+        "old.raw",
+        "put",
+        "r5pins.items",
+        "r6pins.items",
+        "r9.candidate_check",
+        "r9.fixture_check",
+        "retained",
+        "rev"
+      ],
+      "execution_permission": false,
+      "findings": [
+        {
+          "basis": "retained(r6fixed / D) が固定 blob 440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8 をロードし、old.archive と old.failure_audit のみを保存 R5 監査として使う。ソース全体に attribute parent 呼出が無い。",
+          "claim": "旧 R6 parent() を呼ばない。"
+        },
+        {
+          "basis": "repo HEAD=実 GITHUB_SHA、HEAD^=R6 evidence 0e404878...、parent tree、R5/R6 detached worktree HEAD/tree、固定 Native root、現在 origin/main=6ba7288... と tree、旧 main treeを同時に検査する。boot/runner は R5/R6 保存値と異なることを要求し、最後に環境全体と実 boot 不変を再検査する。",
+          "claim": "現在 Git と実環境を新 R7 parent が結合する。"
+        },
+        {
+          "basis": "old.archive は固定 R5 EVIDENCE、旧 PARENT、現在 HEAD に同一 R5 subtree が残ることを要求する。現在 HEAD^ を旧値に偽装する条件は無い。R7 checkout が保持する歴史オブジェクトと R5 subtree をそのまま使用する。",
+          "claim": "旧 R6 pure archive と現在 repo の接続に矛盾を見つけなかった。"
+        },
+        {
+          "basis": "R5/R6 source は各固定 worktree の HEAD:path と実ファイル blob の両方を固定値と比較。current main/helper は現在 HEAD:path に結合。exact_file は regular file、非 symlink、resolve 完全一致を要求する。HERE は現在 repo/D 配下の実 source と一致する必要がある。",
+          "claim": "R5/R6 原本とローカルパスを Git へ結合する。"
+        },
+        {
+          "basis": "R6 archive は固定 ZIP SHA/容量、receipt SHA/blob、HEAD と R6 evidence の subtree、236 Git files の正確な domain、各実ファイル blob、元 R62 archive verifier を検査する。failure_audit は pretrial files 不在を確認し、NO_DATA_NOT_STARTED として出力する。",
+          "claim": "R6 ZIP と保存証拠を限定状態のまま監査する。"
+        },
+        {
+          "basis": "R6 parent 保存値は旧 main 0f1bc92... を保持し、そのスコープを checkout remote-tracking ref と明記。R6 公開 receipt の main 6ba7288...、lease mismatch、verification skipped を別々に保持。現在 boot への置換や current-main 資格への昇格は無い。",
+          "claim": "歴史 boot・旧 main・現在 main を分けている。"
+        },
+        {
+          "basis": "MAIN→OBSERVED_MAIN の exact2 formal additions、OLD_MAIN→OBSERVED_MAIN の exact1 addition、各追加 blob、runtime/research/scripts/.github の同一 subtree を検査する。結果は current_Native_qualification_constructed=False と same_source_is_same_root=False。",
+          "claim": "現在 main の source 互換性は資格から分離される。"
+        },
+        {
+          "basis": "観測器3 blob を現在 HEAD と固定 R6 で同一と要求する。historical R5 failure は fresh rederived canonical bytes SHA642bbb... と一致。R3 profile だけを両保存証拠の同一 bytes から復元し、fresh admission と既存 preflight を要求する。",
+          "claim": "観測・選択・資源規律への変更がない。"
+        }
+      ],
+      "historical_parent_attribute_calls": [],
+      "native_certified_by_this_review": false,
+      "necessary_existing_workflow_conditions": [
+        "R7 candidate の直接 parent を 0e404878f3109b4baaac88cc835f4e6c91c89f75 とする。",
+        "r5fixed、r6fixed、native_root は指定 SHA/tree の detached worktree を実パスで渡す。CLI は7 pathを resolve する。",
+        "現在 origin/main を新観測値へ取得し、Native前後・公開時の live lease guard を維持する。parent の local remote-tracking check 自体はライブ再照会ではない。",
+        "歴史的 R5/R6 Git subtree と ZIP、旧 research parent Git objects を保持し、新出力先は append-only。"
+      ],
+      "parent_API": [
+        "repo",
+        "r5fixed",
+        "r6fixed",
+        "native_root",
+        "out",
+        "r5zip",
+        "r6zip"
+      ],
+      "schema": "r66-r17-r7-parent-narrow-review-v1",
+      "scope": "最終固定 R7 parent の静的限定レビュー。旧 parent() 不呼出、純粋保存監査と現在 Git/パス結合だけを確認。テスト再実行・追加 MCP 再観測・共有ソース編集・GitHub 書込みなし。",
+      "source": {
+        "bytes": 28391,
+        "git_blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+        "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_parent.py",
+        "sha256": "bfbce78133ea8f7ec55f7d4ff1c1cf68a5d2993c768b79b14f45fc01b88fd7f8"
+      },
+      "status": "NO_CONCRETE_BLOCKER_FOUND",
+      "unverified_by_this_review": [
+        "actual R7 workflow execution",
+        "Native costs",
+        "full original Native oracle",
+        "current-main Native qualification"
+      ],
+      "validation": {
+        "historical_parent_call_AST_scan": "PASS",
+        "prior_test_results": "Agent reports R6 exact235files normal/-O with19 negativecases and R5 exact1338files plus saved failure SHA agreement; not rerun here.",
+        "reviewed_function_body": "parent plus retained/archive/failure_audit/main_compatibility/path helpers",
+        "source_blob_recomputed": true,
+        "tests_reexecuted": false
+      }
+    },
+    "sha256": "8c680507be89dba16124c3a01b4d46a1b2f36e5316a92d700ecabaf1761789eb"
+  },
+  "peer_review": {
+    "bytes": 52636,
+    "file": "selforg_review/r17-r7-main-binding-repair-review.json",
+    "git_blob": "82da431372fe7e9104aaaab2f4ff450cbb6c8abe",
+    "report": {
+      "R6_obstruction": {
+        "actual_full_cycle_cost_observations": "NO_DATA",
+        "archive_pins": {
+          "artifact_files": 235,
+          "artifact_id": 16628579516,
+          "artifact_name": "central-core-native-r66-r17-r6-native-cost-observation",
+          "attempt": 1,
+          "evidence_commit": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+          "evidence_prefix": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r6-native-cost-observation-49002350942-1",
+          "evidence_subtree": "b798acdfcadcc8dea83c1e7cc03f903b1034ab44",
+          "evidence_tree": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+          "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+          "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "receipt_git_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+          "receipt_sha256": "fc1048108df9d53a59b9e492ae8341885adf8307f0ff4e3c626e13d50a89e26d",
+          "repository": "itakura-hidetoshi/KuuOS",
+          "run_id": 49002350942,
+          "tested_head": "4babc2a089628f7d981329090b6ee9c2cadab445",
+          "tested_tree": "28e3227256f44f887249d6941167595c13cf33ab",
+          "workflow_path": ".github/workflows/central-core-native-r66-r17-r6-native-cost-observation.yml",
+          "zip_bytes": 2669055,
+          "zip_sha256": "9db3a296dfe056c3653c78d332116db946ce61d67c59307c620ee11652794f9b"
+        },
+        "before_trial_records": [],
+        "cache_selection_or_observer_algorithm_failure_inferred": false,
+        "captured_ref_caveat": {
+          "initial_lease_command_log_utc": "2026-12-12T17:13:25.9834219Z",
+          "new_main_commit_utc": "2026-12-12T17:15:26Z",
+          "parent_check_uses_local_remote_tracking_ref": true,
+          "parent_command_log_utc": "2026-12-12T17:19:28.8231408Z",
+          "parent_saved_observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+          "statement": "R6 parent の observed_main は checkout/fetch 時の origin/main と固定 old tree の整合性を検査している。17:19 の親監査がその瞬間の GitHub main を再照会したという意味ではない。新 R7 でも固定 lease とライブ再観測を分ける。"
+        },
+        "conclusion": "failure",
+        "evidence_commit_read_via_GitHub_MCP": true,
+        "expected_normal_optimized_cycle_files": [
+          {
+            "mode": "normal",
+            "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r65-cycle-normal.json",
+            "present": false,
+            "trial": "candidate"
+          },
+          {
+            "mode": "optimized",
+            "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r65-cycle-optimized.json",
+            "present": false,
+            "trial": "candidate"
+          },
+          {
+            "mode": "normal",
+            "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r17-control-evidence/r65-cycle-normal.json",
+            "present": false,
+            "trial": "control"
+          },
+          {
+            "mode": "optimized",
+            "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r17-control-evidence/r65-cycle-optimized.json",
+            "present": false,
+            "trial": "control"
+          }
+        ],
+        "first_failure": {
+          "failure_log_line": 7272,
+          "failure_utc": "2026-12-12T17:20:45.4739222Z",
+          "interpretation": "保存ファイルに before 記録と normal/optimized 周期が無く、公開受領書に lease 不一致が保存された。新 main は初期 lease 確認後に進んだと整合する。シェルは比較した値を live step のログへ出していないため、ライブ比較値そのものは公開受領書と区別する。",
+          "name": "Observe Wrapper and child costs in all selected bounded trials",
+          "source_gate": "observe() before the first trial_records.before() and Native outer call",
+          "workflow_step": 30
+        },
+        "job_id": 150721820161,
+        "observer_selftests_and_bounded_probes_are_separate": true,
+        "prior_byte_audit": {
+          "CRC": "PASS",
+          "attribution": "別担当の保存監査を読み取った。235 件の全監査を本レビューで再実行したとは主張しない。",
+          "files": 235,
+          "git_blob_matches": 235,
+          "sha256_matches": 235,
+          "status": "PASS"
+        },
+        "publication_failure": {
+          "evidence_push_preceded_failure": true,
+          "failure_log_line": 7560,
+          "failure_utc": "2026-12-12T17:20:51.1658816Z",
+          "interpretation": "R6 証拠 commit を push した後、旧 main lease の最後の test が非零で終わった。証拠保存成功を Native 成功へ昇格しない。",
+          "name": "Persist R66 evidence or obstruction append-only",
+          "workflow_step": 33
+        },
+        "receipt": {
+          "attempt": "1",
+          "authority": false,
+          "canonical_scoped_live_reexecution_certified": false,
+          "canonical_scoped_qualification_observed": false,
+          "current_base_matches": false,
+          "current_main_certified": false,
+          "current_native_execution_eligibility": "HOLD",
+          "execution_permission": false,
+          "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+          "independent_runner_certified": false,
+          "observed_main_at_publication": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "observed_main_lease_matches": false,
+          "production_activation": false,
+          "r17_revision": 6,
+          "run_id": "49002350942",
+          "runner": "GitHub Actions 1000449261",
+          "status": "R66_R17_R6_NOT_COMPLETED",
+          "tested_head": "4babc2a089628f7d981329090b6ee9c2cadab445",
+          "verification_step_outcome": "skipped"
+        },
+        "result_present": false,
+        "run_id": 49002350942,
+        "trial_outcomes_present": false
+      },
+      "authority": false,
+      "binding_inventory": [
+        {
+          "component": "R6 workflow",
+          "current_bindings": [
+            "HEAD parent/tree allowlist",
+            "initial remote main lease",
+            "live before/after every attempted cycle",
+            "publication research-HEAD lease and actual main snapshot",
+            "receipt lease boolean",
+            "post-push main lease test"
+          ],
+          "lines": [
+            {
+              "line": 28,
+              "text": "          test \"$(git rev-parse HEAD^)\" = '29cdb3f10e5486f864349691d753b878cb345695'"
+            },
+            {
+              "line": 29,
+              "text": "          test \"$(git rev-parse HEAD^^{tree})\" = '38dc268c4ad04af70478adf82f698eedcc452e8f'"
+            },
+            {
+              "line": 31,
+              "text": "          test \"$(git diff --name-only HEAD^ HEAD | sort)\" = \"$(printf '%s\\n' '.github/workflows/central-core-native-r66-r17-r6-native-cost-observation.yml' 'research/minimal_core/integration/r66_r17_r6_cost_audit.py' 'research/minimal_core/integration/r66_r17_r6_native_child_integration.py' 'research/minimal_core/integration/r66_r17_r6_native_child_restoration.py' 'research/minimal_core/integration/r66_r17_r6_native_cost_observer.py' 'research/minimal_core/integration/r66_r17_r6_parent.py' 'research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py' 'research/minimal_core/integration/r66_r17_r6_trial_audit.py' 'research/minimal_core/integration/r66_r17_r6_trial_records.py' 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py' 'research/minimal_core/analysis/r66_r17_r6_cost_observation_design_20261213.json' | sort)\""
+            },
+            {
+              "line": 34,
+              "text": "          test \"$(git -c http.https://github.com/.extraheader=\"AUTHORIZATION: basic $AUTH\" ls-remote --exit-code origin refs/heads/main | cut -f1)\" = '0f1bc92f4460aec84d1265eb9a298633069d36a9'"
+            },
+            {
+              "line": 39,
+              "text": "          git -c http.https://github.com/.extraheader=\"AUTHORIZATION: basic $AUTH\" fetch origin '0f1bc92f4460aec84d1265eb9a298633069d36a9'"
+            },
+            {
+              "line": 93,
+              "text": "          test \"$(git hash-object 'research/minimal_core/integration/r66_r17_r6_parent.py')\" = '440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8'"
+            },
+            {
+              "line": 224,
+              "text": "          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_parent.py' parent \"$GITHUB_WORKSPACE\" \"$RUNNER_TEMP/r17-r5-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r17-r5-failure.zip\""
+            },
+            {
+              "line": 233,
+              "text": "          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_parent.py' selftest \"$P5\" \"$P5/receipt.json\" \"$RUNNER_TEMP/r66-r17-r5-failure.zip\" > \"$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-normal.json\""
+            },
+            {
+              "line": 234,
+              "text": "          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r6_parent.py' selftest \"$P5\" \"$P5/receipt.json\" \"$RUNNER_TEMP/r66-r17-r5-failure.zip\" > \"$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-optimized.json\""
+            },
+            {
+              "line": 393,
+              "text": "            test \"$(git -c http.https://github.com/.extraheader=\"AUTHORIZATION: basic $AUTH\" ls-remote --exit-code origin refs/heads/main | cut -f1)\" = '0f1bc92f4460aec84d1265eb9a298633069d36a9'"
+            },
+            {
+              "line": 445,
+              "text": "          test \"$(git -c http.https://github.com/.extraheader=\"AUTHORIZATION: basic $AUTH\" ls-remote --exit-code origin \"refs/heads/$B\" | cut -f1)\" = \"$GITHUB_SHA\""
+            },
+            {
+              "line": 446,
+              "text": "          OBSERVED=\"$(git -c http.https://github.com/.extraheader=\"AUTHORIZATION: basic $AUTH\" ls-remote --exit-code origin refs/heads/main | cut -f1)\""
+            },
+            {
+              "line": 455,
+              "text": "          r.update(observed_main_at_publication=os.environ['OBSERVED'],current_base_matches=os.environ['OBSERVED']=='78697db8eae1471c7291e5d3c8d204175c529a73',tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})"
+            },
+            {
+              "line": 458,
+              "text": "          r['observed_main_lease_matches']=os.environ['OBSERVED']=='0f1bc92f4460aec84d1265eb9a298633069d36a9'"
+            }
+          ],
+          "repair": "新 R7 workflow の研究 parent/tree・追加ファイル allowlist・新 main lease・新 module 名/ピン/保存 namespace のみ更新し、過去 worktree と Native root を保持する。旧 main オブジェクトは歴史監査用に引き続き取得可能とする。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/.github/workflows/central-core-native-r66-r17-r6-native-cost-observation.yml"
+        },
+        {
+          "component": "R6 parent current entry",
+          "lines": [
+            {
+              "line": 21,
+              "text": "PARENT = \"29cdb3f10e5486f864349691d753b878cb345695\""
+            },
+            {
+              "line": 22,
+              "text": "PARENT_TREE = \"38dc268c4ad04af70478adf82f698eedcc452e8f\""
+            },
+            {
+              "line": 25,
+              "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+            },
+            {
+              "line": 26,
+              "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+            },
+            {
+              "line": 41,
+              "text": "R5_PARENT = \"r66_r17_r5_parent.py\""
+            },
+            {
+              "line": 315,
+              "text": "    current_sha, current_runner = environment[\"GITHUB_SHA\"], environment[\"RUNNER_NAME\"]"
+            },
+            {
+              "line": 316,
+              "text": "    need(rev(repo, \"HEAD\") == current_sha and rev(repo, \"HEAD^\") == PARENT"
+            },
+            {
+              "line": 320,
+              "text": "         and rev(repo, \"refs/remotes/origin/main\") == OBSERVED_MAIN"
+            },
+            {
+              "line": 338,
+              "text": "         \"current_environment_unchanged\")"
+            },
+            {
+              "line": 353,
+              "text": "        historical_GITHUB_SHA_substituted=False, historical_and_current_clocks_compared=False,"
+            },
+            {
+              "line": 354,
+              "text": "        current_environment_unchanged=True, new_native_oracle_executed=False,"
+            },
+            {
+              "line": 409,
+              "text": "        saved_boot_used=OLD_BOOT, current_environment_unchanged=True,"
+            }
+          ],
+          "repair": "R6.parent は旧 HEAD^ と旧 main lease を同時に要求するため R7 からそのまま呼ばない。新 R7 parent が実環境 GITHUB_SHA と新研究 parent、新 main/tree、固定実行 root を結合する。環境変数、boot、runner の歴史的偽装を行わない。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_parent.py"
+        },
+        {
+          "component": "R6 parent pure saved R5 audit",
+          "functions": [
+            "archive(repo,native_root,archive_path)",
+            "receipt_from_bytes(bytes)",
+            "failure_audit(prior,receipt_bytes,r5fixed_D)",
+            "selftest(prior,receipt,archive)"
+          ],
+          "necessary_conditions": [
+            "R5 ZIP/receipt/subtree の厳密な全バイト監査",
+            "旧 PARENT の Git オブジェクト利用可能",
+            "R5 fixed source を元 blob のままロード",
+            "純粋関数の定数や環境を変更しない",
+            "新 R7 parent が現在 HEAD と現在 lease を別途結合"
+          ],
+          "reuse": "固定 blob 440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8 のまま再利用可能。archive は R5 subtree が EVIDENCE・旧 PARENT・現在 HEAD で同一であることを要求し、HEAD^ や現在 main lease は要求しない。failure_audit は保存 R5 の旧 main 値を検証する。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_parent.py"
+        },
+        {
+          "component": "main module",
+          "lines": [
+            {
+              "line": 20,
+              "text": "PARENT = \"29cdb3f10e5486f864349691d753b878cb345695\""
+            },
+            {
+              "line": 21,
+              "text": "PARENT_TREE = \"38dc268c4ad04af70478adf82f698eedcc452e8f\""
+            },
+            {
+              "line": 24,
+              "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+            },
+            {
+              "line": 25,
+              "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+            },
+            {
+              "line": 41,
+              "text": "HELPER_PINS = {'r66_r17_r5_parse_choice.py': 'f7aa3e49425cc11030bc40dd467f40953b4ff749', 'r66_r17_r5_parent_worker_binding.py': 'f4656cad7aac1143d3ac8dffe491dc392cb8026b', 'r66_r17_r6_trial_audit.py': 'f66127bf67728d6c865bea6e33f9cf7c3cb6d28c', 'r66_r17_r4_child_selection.py': 'f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f', 'r66_r17_child_exact_restore_cache.py': '15518ad69a54263d999828bc5b0b674406c334d5', 'r66_r17_r6_native_child_integration.py': 'dc31b2683285dfc8c78fb04750b986fbbcf8bd4b', 'r66_r17_r6_native_cost_observer.py': '202762dc3d1fa631422ada8c67b22dbbc55b0573', 'r66_r17_r6_wrapper_cost_observer.py': 'c02bc6922d7f239222a530db69f79b89da12a563', 'r66_r17_r6_parent_cost_checkpoints.py': '73f68be98be07d60aae416100ccd74b2646b5c5d', 'r66_r17_r6_cost_audit.py': 'f3bb1b06191aa46eb8b8e296ef4815fb58dc806b'}"
+            },
+            {
+              "line": 349,
+              "text": "            observed_main=OBSERVED_MAIN, observed_main_tree=OBSERVED_MAIN_TREE,"
+            },
+            {
+              "line": 415,
+              "text": "        fixed_execution_root=MAIN, fixed_execution_tree=TREE, observed_main=OBSERVED_MAIN,"
+            },
+            {
+              "line": 426,
+              "text": "    helper(\"r66_r17_r6_cost_audit.py\").audit(sys.modules[__name__], root, out, control)"
+            },
+            {
+              "line": 427,
+              "text": "    return helper(\"r66_r17_r6_trial_audit.py\").finish_r4("
+            }
+          ],
+          "repair": "新 R7 main のメタデータと新 helper 接続のみ更新。R6 main の PARENT 定数は定義以外で使用されず、実際の HEAD lineage 判定は parent/workflow が担う。固定 MAIN/TREE・worker・inner/outer・selection・budget を変更しない。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_restoration.py"
+        },
+        {
+          "component": "trial records",
+          "lines": [
+            {
+              "line": 13,
+              "text": "MAIN_NAME = \"r66_r17_r6_native_child_restoration.py\""
+            },
+            {
+              "line": 14,
+              "text": "MAIN_BLOB = '3d522460841c54e8b7ae68dc0218b79f99f5065c'"
+            },
+            {
+              "line": 40,
+              "text": "    need(blob(main.HERE.read_bytes()) == MAIN_BLOB, \"main_source_recheck\")"
+            },
+            {
+              "line": 48,
+              "text": "    return dict(verification_head=os.environ[\"GITHUB_SHA\"], boot=main.boot(),"
+            }
+          ],
+          "repair": "新 main の filename と最終 blob を新 records に固定。verification_head は実 GITHUB_SHA をそのまま保存し、before/after と helper pins の完全一致を継続。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_records.py"
+        },
+        {
+          "component": "trial auditor",
+          "lines": [
+            {
+              "line": 19,
+              "text": "MAIN_FILE = \"r66_r17_r6_native_child_restoration.py\""
+            },
+            {
+              "line": 59,
+              "text": "    need(path.name == MAIN_FILE and path == retained.HERE and path.is_file() and not path.is_symlink(),"
+            },
+            {
+              "line": 143,
+              "text": "         and document[\"verification_head\"] == os.environ[\"GITHUB_SHA\"]"
+            },
+            {
+              "line": 217,
+              "text": "        observed_main=retained.OBSERVED_MAIN, observed_main_tree=retained.OBSERVED_MAIN_TREE,"
+            },
+            {
+              "line": 228,
+              "text": "        observed_main=retained.OBSERVED_MAIN, observed_main_tree=retained.OBSERVED_MAIN_TREE,"
+            }
+          ],
+          "repair": "新 main filename、版識別 status/error だけ変更。コード再コンパイル同一性、全 helper pins、現在 GITHUB_SHA、元周期上限・全 Native oracle・5%・135 秒判定は継続。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_audit.py"
+        },
+        {
+          "component": "cost auditor",
+          "lines": [
+            {
+              "line": 17,
+              "text": "MAIN_NAME = \"r66_r17_r6_native_child_restoration.py\""
+            },
+            {
+              "line": 18,
+              "text": "TRIAL_AUDIT = \"r66_r17_r6_trial_audit.py\""
+            },
+            {
+              "line": 22,
+              "text": "INTEGRATION = \"r66_r17_r6_native_child_integration.py\""
+            },
+            {
+              "line": 24,
+              "text": "OUTPUT = \"r66-r17-r6-cost-audit.json\""
+            },
+            {
+              "line": 272,
+              "text": "        verification_head=os.environ[\"GITHUB_SHA\"], boot=main.boot(), runner=os.environ[\"RUNNER_NAME\"],"
+            }
+          ],
+          "repair": "MAIN_NAME/TRIAL_AUDIT/INTEGRATION の参照名を新 R7 側に変更。R6 cost schema/output 名は reader と writer が一致するため継承可能。実 GITHUB_SHA と現在 main/helper blob を保持し、費用ドメインを加算しない。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_cost_audit.py"
+        },
+        {
+          "component": "Native integration auditor",
+          "lines": [
+            {
+              "line": 130,
+              "text": "    main_path = Path(child_entry.__code__.co_filename).resolve()"
+            },
+            {
+              "line": 146,
+              "text": "                  main_path=str(main_path), main_blob=blob(main_path.read_bytes()),"
+            },
+            {
+              "line": 688,
+              "text": "        \"candidate_main_blob\": blob((HERE.parent / \"r66_r17_r6_native_child_restoration.py\").read_bytes()),"
+            }
+          ],
+          "repair": "audit_prefixes の candidate_main_blob に旧 R6 main filename が一箇所固定されている。この一箇所の新 R7 copy が必要。spawn/ChildRestoreMemo/観測/IPC/上限の変更は不要。動的 child launch main_path だけを確認して integration 全体を無変更再利用可能と扱わない。",
+          "source": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_integration.py"
+        },
+        {
+          "component": "retained cost observers/checkpoints",
+          "observation": "OBSERVED_MAIN・GITHUB_SHA・main filename の固定参照は無い。親 context の main_blob/helpers と child launch の動的 main_blob を利用する。",
+          "repair": "3 モジュールを R6 固定 blob のまま継承し、新 main の helper pins で再検査する。",
+          "sources": [
+            "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+            "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_cost_observer.py",
+            "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py"
+          ]
+        }
+      ],
+      "current_git_observation": {
+        "main": {
+          "branch_tip": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "branch_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/branches/main",
+          "commit_time": "2026-12-12T17:15:26Z",
+          "commit_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "files": [
+            "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean"
+          ],
+          "parents": [
+            "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+            "061b374c7460c0324cccee7ff75cf475def9ecfb"
+          ],
+          "sha": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+        },
+        "observed_at_utc": "2026-12-12 17:25:51 UTC",
+        "r6_evidence": {
+          "commit_time": "2026-12-12T17:20:48Z",
+          "parents": [
+            "4babc2a089628f7d981329090b6ee9c2cadab445"
+          ],
+          "sha": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+          "tree": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+          "url": "https://github.com/itakura-hidetoshi/KuuOS/commit/0e404878f3109b4baaac88cc835f4e6c91c89f75"
+        },
+        "repo": "itakura-hidetoshi/KuuOS"
+      },
+      "current_main_certified": false,
+      "evidence_bindings": [
+        {
+          "bytes": 28239,
+          "git_blob": "c21e70ccce06d1d3719eee8b258226f560b38e4d",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17_r6_receipt.json",
+          "sha256": "fc1048108df9d53a59b9e492ae8341885adf8307f0ff4e3c626e13d50a89e26d"
+        },
+        {
+          "bytes": 55997,
+          "git_blob": "bf1d2c8dab90d5af38eec4c7dcc155fdb684ad91",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17_r6_failure_byte_audit.json",
+          "sha256": "141bd037bd91bf13a01550e567ee60154ddec7e25dc3765386783e68aa50042e"
+        },
+        {
+          "bytes": 963223,
+          "git_blob": "3b31936fdc9bed9da1a993a3eb8bfc83eb023a7b",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17_r6_completed_job.log",
+          "sha256": "573b0d178b90179e499ce9173f30c0a82dcc6f0d42f45d1c20111b9d1541c5c5"
+        },
+        {
+          "bytes": 2516,
+          "git_blob": "e10f2db3eb77ea3fb864a1a40edaad8a25fae3e5",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r17-r6-parent-audit.json",
+          "sha256": "35faf42919371145cdca53835aad9f329817c65d59d662c05b6f4637f04ab1d4"
+        },
+        {
+          "bytes": 10081,
+          "git_blob": "8a2501e40cc65131f48dd200584709ebb2a58f8c",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r17-r6-prior-failure-audit.json",
+          "sha256": "642bbb730fdb56b2b98d15d5ddeaee9f92b7197945227b9a1d58f23e87f25e02"
+        },
+        {
+          "bytes": 340,
+          "git_blob": "ca854f323e9f8caea4c7c99bd4856d61ce794d4d",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r17-summary.json",
+          "sha256": "bf98e03ac3c243ed2c5c58a825359a05438091bc9a5677e41d13994ecbf5877b"
+        },
+        {
+          "bytes": 543,
+          "git_blob": "ab7341643374a456483af7015cb2172945fc4e0d",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r17-trial.json",
+          "sha256": "b0f238b626118ac5db00447b9b1e07f01c6ba7b3da5422f25272d069dbab8f7b"
+        },
+        {
+          "bytes": 541,
+          "git_blob": "2f13cb1f2393612fc655d8754ed199d603dd2da7",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r17-control-evidence/r66-r17-trial.json",
+          "sha256": "40003b3236e4409135544e34f19cb4b4f54a44978a4cbe7d184f82484139876b"
+        },
+        {
+          "bytes": 9004,
+          "git_blob": "b08b69d0a2ca66ce155ff2f29b8cda03aa9c1273",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r17-child-live-plan.json",
+          "sha256": "c553cec00f7bc7fcd82179a43cacba361400a238801d9c2d60cbe977c7ca522c"
+        },
+        {
+          "bytes": 4865,
+          "git_blob": "a63be728acc320e59f383fa744ad698a1d2394ac",
+          "path": "/workspace/scratch/b6bdbf95e8d2/r17-r6-result/r66-r15-live-plan.json",
+          "sha256": "421baca0c72f5819258da22d65c2de0edae8218b39bb50a03e04dd8951db1836"
+        }
+      ],
+      "execution_permission": false,
+      "fixed_root_native_certified_by_this_review": false,
+      "independent_runner_certified": false,
+      "legacy_parents": {
+        "actual_new_R7_legacy_preflight_execution_in_this_review": false,
+        "conclusion": "R13/R14/R15/R16/R16 R2 の既存 parent は固定 worktree の lineage と固定 old main オブジェクト/保存証拠を検証する。ライブ origin/main 問合せは無い。歴史的な互換性・失敗監査として不変のまま再実行できる。",
+        "historical_outputs_must_not_be_relabelled_as_new_main_qualification": true,
+        "source_review": [
+          {
+            "current_main_ref_lookup_present": false,
+            "historical_main_values_not_rewritten": true,
+            "relevant_lines": [
+              {
+                "line": 25,
+                "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+              },
+              {
+                "line": 26,
+                "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+              },
+              {
+                "line": 129,
+                "text": "def parent(repo, root, out, archive):"
+              },
+              {
+                "line": 135,
+                "text": "    need(r.rev(repo, OBSERVED_MAIN + \"^{tree}\") == OBSERVED_MAIN_TREE"
+              },
+              {
+                "line": 136,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^\") == MAIN"
+              }
+            ],
+            "source": {
+              "bytes": 77097,
+              "git_blob": "925db55ddc18d71f71c744cc90217e76b0a6f7ea",
+              "github_mcp_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/925db55ddc18d71f71c744cc90217e76b0a6f7ea",
+              "repository_path": "research/minimal_core/integration/r66_r13_exact_json_parse.py",
+              "sha256": "394d6cd721516f7b1925bdf31a9b92d7db836d3ad28c9706f0d8ff5e5fe5b9d1"
+            }
+          },
+          {
+            "current_main_ref_lookup_present": false,
+            "historical_main_values_not_rewritten": true,
+            "relevant_lines": [
+              {
+                "line": 25,
+                "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+              },
+              {
+                "line": 26,
+                "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+              },
+              {
+                "line": 415,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^{tree}\") == OBSERVED_MAIN_TREE"
+              },
+              {
+                "line": 416,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^\") == MAIN"
+              }
+            ],
+            "source": {
+              "bytes": 104924,
+              "git_blob": "5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d",
+              "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py",
+              "sha256": "6f0ba26db5d06433f6c99d5dd3a2eae29811c56406dfc88c2d69c5fb63611c63"
+            }
+          },
+          {
+            "current_main_ref_lookup_present": false,
+            "historical_main_values_not_rewritten": true,
+            "relevant_lines": [
+              {
+                "line": 25,
+                "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+              },
+              {
+                "line": 26,
+                "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+              },
+              {
+                "line": 428,
+                "text": "         and previous.OBSERVED_MAIN == OBSERVED_MAIN"
+              },
+              {
+                "line": 429,
+                "text": "         and previous.OBSERVED_MAIN_TREE == OBSERVED_MAIN_TREE, \"R14_pinned_loader_scope\")"
+              },
+              {
+                "line": 535,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^{tree}\") == OBSERVED_MAIN_TREE"
+              },
+              {
+                "line": 536,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^\") == MAIN"
+              }
+            ],
+            "source": {
+              "bytes": 117209,
+              "git_blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+              "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py",
+              "sha256": "a3275a9985942bd71a2f65dea51b5d9c319a90fd281463ae113b10658693165a"
+            }
+          },
+          {
+            "current_main_ref_lookup_present": false,
+            "historical_main_values_not_rewritten": true,
+            "relevant_lines": [
+              {
+                "line": 22,
+                "text": "OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\""
+              },
+              {
+                "line": 23,
+                "text": "OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\""
+              },
+              {
+                "line": 417,
+                "text": "         and previous.OBSERVED_MAIN == OBSERVED_MAIN"
+              },
+              {
+                "line": 418,
+                "text": "         and previous.OBSERVED_MAIN_TREE == OBSERVED_MAIN_TREE, \"R15_pinned_loader_scope\")"
+              },
+              {
+                "line": 549,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^{tree}\") == OBSERVED_MAIN_TREE"
+              },
+              {
+                "line": 550,
+                "text": "         and r.rev(repo, OBSERVED_MAIN + \"^\") == MAIN"
+              },
+              {
+                "line": 1992,
+                "text": "             and ledger[\"verification_head\"] == os.environ[\"GITHUB_SHA\"]"
+              },
+              {
+                "line": 2051,
+                "text": "        verification_head=os.environ[\"GITHUB_SHA\"], unchanged_R15_source_blob=R15_BLOB,"
+              }
+            ],
+            "source": {
+              "bytes": 120912,
+              "git_blob": "cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3",
+              "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py",
+              "sha256": "32aff7bb2bbd23f842593ff451bd31f85f3edfc6440b96605e93a68099e1570e"
+            }
+          },
+          {
+            "current_main_ref_lookup_present": false,
+            "historical_main_values_not_rewritten": true,
+            "relevant_lines": [
+              {
+                "line": 245,
+                "text": "        and old_module.OBSERVED_MAIN == _R16R2_FAILED_MAIN"
+              },
+              {
+                "line": 246,
+                "text": "        and old_module.OBSERVED_MAIN_TREE == _R16R2_FAILED_MAIN_TREE"
+              },
+              {
+                "line": 499,
+                "text": "        verification_head=os.environ[\"GITHUB_SHA\"], retained_R16_source_blob=R16_BLOB,"
+              },
+              {
+                "line": 530,
+                "text": "         and audit[\"verification_head\"] == os.environ[\"GITHUB_SHA\"]"
+              }
+            ],
+            "source": {
+              "bytes": 34680,
+              "git_blob": "f427c60c1906c2c1718831634131334b36ade56a",
+              "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r16_r2_native_process_cpu_observation.py",
+              "sha256": "09858e37409c4dee6b5541e3ea04a27c0fe266d1e131381272412f4112b22e73"
+            }
+          }
+        ],
+        "workflow_invocation_lines": [
+          {
+            "line": 72,
+            "text": "          test \"$(git hash-object \"$RUNNER_TEMP/r66-r16-fixed/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py\")\" = 'cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3'"
+          },
+          {
+            "line": 74,
+            "text": "          test \"$(git hash-object \"$RUNNER_TEMP/r66-r15-fixed/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py\")\" = '5fcbecba09bdc4c777ce155e0117c4acd2a4559a'"
+          },
+          {
+            "line": 76,
+            "text": "          test \"$(git hash-object \"$RUNNER_TEMP/r66-r14-fixed/research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py\")\" = '5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d'"
+          },
+          {
+            "line": 78,
+            "text": "          test \"$(git hash-object \"$RUNNER_TEMP/r66-r13-fixed/research/minimal_core/integration/r66_r13_exact_json_parse.py\")\" = '925db55ddc18d71f71c744cc90217e76b0a6f7ea'"
+          },
+          {
+            "line": 199,
+            "text": "          python3 -I -B \"$RUNNER_TEMP/r66-r13-fixed/research/minimal_core/integration/r66_r13_exact_json_parse.py\" parent \"$RUNNER_TEMP/r66-r13-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r12-observation.zip\""
+          },
+          {
+            "line": 204,
+            "text": "          python3 -I -B \"$RUNNER_TEMP/r66-r14-fixed/research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py\" parent \"$RUNNER_TEMP/r66-r14-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r13-failure.zip\""
+          },
+          {
+            "line": 209,
+            "text": "          python3 -I -B \"$RUNNER_TEMP/r66-r15-fixed/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py\" parent \"$RUNNER_TEMP/r66-r15-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r14-failure.zip\""
+          },
+          {
+            "line": 214,
+            "text": "          python3 -I -B \"$RUNNER_TEMP/r66-r16-fixed/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py\" parent \"$RUNNER_TEMP/r66-r16-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r15-failure.zip\""
+          },
+          {
+            "line": 219,
+            "text": "          python3 -I -B \"$RUNNER_TEMP/r66-r16-r2-fixed/research/minimal_core/integration/r66_r16_r2_native_process_cpu_observation.py\" parent \"$RUNNER_TEMP/r66-r16-r2-fixed\" \"$RUNNER_TEMP/r65-formal-live/r64-fixed\" \"$RUNNER_TEMP/r64-evidence\" \"$RUNNER_TEMP/r66-r16-failure.zip\""
+          }
+        ]
+      },
+      "minimal_repair_conditions": [
+        "新 R7 候補は R6 証拠保存 commit/tree を parent として追記し、旧候補・失敗・receipt・old main 値を変更しない。",
+        "新 main lease は 6ba7288.../f0baa0... に固定し、開始前、各実周期の前後、公開時に現物と照合する。lease 変化時の中止と証拠保存を維持する。",
+        "現在の remote tracking ref を明示的に新 main に結合し、その tree を確認する。歴史的 old main オブジェクトの保持と現在 lease を混同しない。",
+        "新 parent が実 GITHUB_SHA=現在 HEAD と HEAD^/tree、実 boot/runner、固定 Native root、current-source blobs、R6 終了前証拠を結び付ける。R6.parent の実行条件を偽装しない。",
+        "R6 の純粋 archive/failure_audit は旧 R5 固定値を保持して再利用する。R6 の NOT_COMPLETED/verification skipped/lease mismatch と Native 周期不在を新監査へ追記する。",
+        "新 main/trial records/trial auditor/cost auditor/Native integration auditor の参照と final blob を全て一致させる。R6 observer/checkpoint/子 cache/selector/parse NO_CHANGE helper は同一 blob。",
+        "同一 runner で元の有限候補・凍結・未使用 heldout を再評価する。R6 の選択や bounded probe を R7 の現在資格として転用しない。",
+        "元の Native 実処理・読み取り・Gate・SQLite・lock・IPC・fault tests・full oracle、64 MiB/512 entries、180 CPU秒/240経過秒、5% と135 CPU秒を維持する。",
+        "固定実行 root 78697... と新 main 6ba7288... の相違を明記する。新 main の source 差分が追加 Lean ファイルのみという観測は現在 Native 資格の成立とは別である。"
+      ],
+      "new_helper_pin_recalculation": "PASS",
+      "observed_at_utc": "2026-12-12 17:25:51 UTC",
+      "performance_certified": false,
+      "production_activation": false,
+      "repository": "itakura-hidetoshi/KuuOS",
+      "review_status": "NO_CONCRETE_BLOCKER_IN_REVIEWED_FIVE_COPIES_WITH_CONDITIONS",
+      "reviewed_R7_copies": [
+        {
+          "after": {
+            "bytes": 24497,
+            "git_blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+            "sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296"
+          },
+          "allowed_substitutions": [
+            {
+              "after": "R66 R17 R7: rebind unchanged cost observations to the newly observed main.",
+              "before": "R66 R17 R6: Wrapper and Native function costs with original verification gates."
+            },
+            {
+              "after": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+              "before": "29cdb3f10e5486f864349691d753b878cb345695"
+            },
+            {
+              "after": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+              "before": "38dc268c4ad04af70478adf82f698eedcc452e8f"
+            },
+            {
+              "after": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+              "before": "0f1bc92f4460aec84d1265eb9a298633069d36a9"
+            },
+            {
+              "after": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+              "before": "d1f9303f564da69af3b3d9681952a47230fe4779"
+            },
+            {
+              "after": "r66_r17_r7_trial_audit.py",
+              "before": "r66_r17_r6_trial_audit.py"
+            },
+            {
+              "after": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+              "before": "f66127bf67728d6c865bea6e33f9cf7c3cb6d28c"
+            },
+            {
+              "after": "r66_r17_r7_native_child_integration.py",
+              "before": "r66_r17_r6_native_child_integration.py"
+            },
+            {
+              "after": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+              "before": "dc31b2683285dfc8c78fb04750b986fbbcf8bd4b"
+            },
+            {
+              "after": "r66_r17_r7_cost_audit.py",
+              "before": "r66_r17_r6_cost_audit.py"
+            },
+            {
+              "after": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+              "before": "f3bb1b06191aa46eb8b8e296ef4815fb58dc806b"
+            }
+          ],
+          "before": {
+            "bytes": 24502,
+            "git_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_restoration.py",
+            "sha256": "f6535a123a69342e291e441a91fc063c7be7be15881fc719360ba0d5ac1ca7b4"
+          },
+          "compiled_optimize_levels": [
+            0,
+            1,
+            2
+          ],
+          "exact_allowed_substitutions": true,
+          "name": "native_child_restoration"
+        },
+        {
+          "after": {
+            "bytes": 50027,
+            "git_blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_native_child_integration.py",
+            "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+          },
+          "allowed_substitutions": [
+            {
+              "after": "r66_r17_r7_native_child_restoration.py",
+              "before": "r66_r17_r6_native_child_restoration.py"
+            }
+          ],
+          "before": {
+            "bytes": 50027,
+            "git_blob": "dc31b2683285dfc8c78fb04750b986fbbcf8bd4b",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_integration.py",
+            "sha256": "9508d39ff0c3b0f45ab6b9fc163503acf5909096be1e7220010776fef4f53d3b"
+          },
+          "compiled_optimize_levels": [
+            0,
+            1,
+            2
+          ],
+          "exact_allowed_substitutions": true,
+          "name": "native_child_integration"
+        },
+        {
+          "after": {
+            "bytes": 23791,
+            "git_blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_trial_audit.py",
+            "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+          },
+          "allowed_substitutions": [
+            {
+              "after": "R66 R17 R7:",
+              "before": "R66 R17 R6:"
+            },
+            {
+              "after": "r66_r17_r7_native_child_restoration.py",
+              "before": "r66_r17_r6_native_child_restoration.py"
+            },
+            {
+              "after": "current_R7_main_path",
+              "before": "current_R6_main_path"
+            },
+            {
+              "after": "exact_R7_function:",
+              "before": "exact_R6_function:"
+            },
+            {
+              "after": "R66_R17_R7_",
+              "before": "R66_R17_R6_"
+            }
+          ],
+          "before": {
+            "bytes": 23791,
+            "git_blob": "f66127bf67728d6c865bea6e33f9cf7c3cb6d28c",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_audit.py",
+            "sha256": "e5a6db7e8c039335340048d35d528a4894fa8354e6c43d500b5411d73193efbc"
+          },
+          "compiled_optimize_levels": [
+            0,
+            1,
+            2
+          ],
+          "exact_allowed_substitutions": true,
+          "name": "trial_audit"
+        },
+        {
+          "after": {
+            "bytes": 22118,
+            "git_blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+            "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+          },
+          "allowed_substitutions": [
+            {
+              "after": "r66_r17_r7_native_child_restoration.py",
+              "before": "r66_r17_r6_native_child_restoration.py"
+            },
+            {
+              "after": "r66_r17_r7_trial_audit.py",
+              "before": "r66_r17_r6_trial_audit.py"
+            },
+            {
+              "after": "r66_r17_r7_native_child_integration.py",
+              "before": "r66_r17_r6_native_child_integration.py"
+            }
+          ],
+          "before": {
+            "bytes": 22118,
+            "git_blob": "f3bb1b06191aa46eb8b8e296ef4815fb58dc806b",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_cost_audit.py",
+            "sha256": "50449d2021af268d49fc286977a2b639963ba622e2e271b632ddb08b9d85c9d9"
+          },
+          "compiled_optimize_levels": [
+            0,
+            1,
+            2
+          ],
+          "exact_allowed_substitutions": true,
+          "name": "cost_audit"
+        },
+        {
+          "after": {
+            "bytes": 5758,
+            "git_blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_trial_records.py",
+            "sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d"
+          },
+          "allowed_substitutions": [
+            {
+              "after": "R17 R7 trials.",
+              "before": "R17 R6 trials."
+            },
+            {
+              "after": "r66_r17_r7_native_child_restoration.py",
+              "before": "r66_r17_r6_native_child_restoration.py"
+            },
+            {
+              "after": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+              "before": "3d522460841c54e8b7ae68dc0218b79f99f5065c"
+            }
+          ],
+          "before": {
+            "bytes": 5758,
+            "git_blob": "666172e54df920ecd390163c1e4c420ffbc004e4",
+            "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_records.py",
+            "sha256": "1b8484f693a0be7c484d0a1f4049115b16e22506a60b5a729dd2a05cc1c82695"
+          },
+          "compiled_optimize_levels": [
+            0,
+            1,
+            2
+          ],
+          "exact_allowed_substitutions": true,
+          "name": "trial_records"
+        }
+      ],
+      "root_domains": {
+        "R6_candidate": {
+          "commit": "4babc2a089628f7d981329090b6ee9c2cadab445",
+          "tree": "28e3227256f44f887249d6941167595c13cf33ab"
+        },
+        "fixed_native_execution": {
+          "changed": false,
+          "commit": "78697db8eae1471c7291e5d3c8d204175c529a73",
+          "tree": "f2d111b66287503712e4722eb736583a3f1213d7"
+        },
+        "historical_R5_R6_main_lease": {
+          "commit": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+          "history_must_remain_unchanged": true,
+          "tree": "d1f9303f564da69af3b3d9681952a47230fe4779"
+        },
+        "new_current_main_lease": {
+          "commit": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+          "independently_read_via_github_mcp": true,
+          "tree": "f0baa0e62b510d38c47a91c415c259fd613aab38"
+        },
+        "proposed_R7_research_parent": {
+          "commit": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+          "equals_R6_evidence_commit": true,
+          "tree": "1e7976db35c52c1f8207f0115e98fc4b0fea8605"
+        },
+        "same_root_native_qualification_on_new_main": false
+      },
+      "schema": "r66-r17-r7-main-binding-repair-review-v1",
+      "scope": "読み取り専用の固定ソース・保存証拠レビュー。R7 共有ソース編集、GitHub 書込み、CI 起動、Native 再実行は本レビューでは行っていない。",
+      "source_bindings": [
+        {
+          "bytes": 42895,
+          "git_blob": "cba653f4268d04f4a75771b13ac8199823796b26",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/.github/workflows/central-core-native-r66-r17-r6-native-cost-observation.yml",
+          "sha256": "e2ba2a2e086724d9b1e6ed8a116a34b91601459ca696d1c14f7d1f0a421a0bd0"
+        },
+        {
+          "bytes": 28416,
+          "git_blob": "15518ad69a54263d999828bc5b0b674406c334d5",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_child_exact_restore_cache.py",
+          "sha256": "25e19605821176b8e3281691305520c32e232f415e8ff106142022ce1dc1a320"
+        },
+        {
+          "bytes": 33697,
+          "git_blob": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r4_child_selection.py",
+          "sha256": "54a75b21d977f784c63715b79b796e6025fce60387968db18baaf7b0371017a7"
+        },
+        {
+          "bytes": 14979,
+          "git_blob": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r5_parent_worker_binding.py",
+          "sha256": "f6aa6914814c1db67d00c509ca6975b51398476db002c18a153710ac545e5d17"
+        },
+        {
+          "bytes": 26140,
+          "git_blob": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r5_parse_choice.py",
+          "sha256": "e20f090840549c71ad11106b612ee38be2eb134e6916bdbe566756e4f47d96c1"
+        },
+        {
+          "bytes": 22118,
+          "git_blob": "f3bb1b06191aa46eb8b8e296ef4815fb58dc806b",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_cost_audit.py",
+          "sha256": "50449d2021af268d49fc286977a2b639963ba622e2e271b632ddb08b9d85c9d9"
+        },
+        {
+          "bytes": 50027,
+          "git_blob": "dc31b2683285dfc8c78fb04750b986fbbcf8bd4b",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_integration.py",
+          "sha256": "9508d39ff0c3b0f45ab6b9fc163503acf5909096be1e7220010776fef4f53d3b"
+        },
+        {
+          "bytes": 24502,
+          "git_blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_child_restoration.py",
+          "sha256": "f6535a123a69342e291e441a91fc063c7be7be15881fc719360ba0d5ac1ca7b4"
+        },
+        {
+          "bytes": 39494,
+          "git_blob": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_native_cost_observer.py",
+          "sha256": "775aa92daf384e9ba9411f4cc5de5a66ecfdebd7409a2363f9adc5ded3cb4032"
+        },
+        {
+          "bytes": 24357,
+          "git_blob": "440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_parent.py",
+          "sha256": "1cc4b7db2f7aa76885d0a3375b9d863dcfe0435a1d20575c34bb0a779e3fa11e"
+        },
+        {
+          "bytes": 9633,
+          "git_blob": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py",
+          "sha256": "7494729c6bedb61c61f7746a8a232db2adad68787ab76c06ea5cf32438cdb2cf"
+        },
+        {
+          "bytes": 23791,
+          "git_blob": "f66127bf67728d6c865bea6e33f9cf7c3cb6d28c",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_audit.py",
+          "sha256": "e5a6db7e8c039335340048d35d528a4894fa8354e6c43d500b5411d73193efbc"
+        },
+        {
+          "bytes": 5758,
+          "git_blob": "666172e54df920ecd390163c1e4c420ffbc004e4",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_trial_records.py",
+          "sha256": "1b8484f693a0be7c484d0a1f4049115b16e22506a60b5a729dd2a05cc1c82695"
+        },
+        {
+          "bytes": 41054,
+          "git_blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+          "sha256": "f53acd97ef8a395dcb31e104f2a72554dbbee4753501f005a79e80a6585348a0"
+        },
+        {
+          "bytes": 22118,
+          "git_blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+          "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+        },
+        {
+          "bytes": 50027,
+          "git_blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_native_child_integration.py",
+          "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+        },
+        {
+          "bytes": 24497,
+          "git_blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296"
+        },
+        {
+          "bytes": 23791,
+          "git_blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_trial_audit.py",
+          "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+        },
+        {
+          "bytes": 5758,
+          "git_blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+          "path": "/workspace/scratch/b6bdbf95e8d2/candidate/research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d"
+        }
+      ],
+      "unchanged_source_pins": {
+        "r66_r17_child_exact_restore_cache.py": "15518ad69a54263d999828bc5b0b674406c334d5",
+        "r66_r17_r4_child_selection.py": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+        "r66_r17_r5_parent_worker_binding.py": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+        "r66_r17_r5_parse_choice.py": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+        "r66_r17_r6_native_cost_observer.py": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+        "r66_r17_r6_parent_cost_checkpoints.py": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+        "r66_r17_r6_wrapper_cost_observer.py": "c02bc6922d7f239222a530db69f79b89da12a563"
+      },
+      "unknowns": [
+        "R7 Sandbox result",
+        "actual R6/R7 full-cycle Wrapper/Native function costs",
+        "current-main Native qualification",
+        "separate-runner certification",
+        "new R7 parent/workflow final source after current five-file review"
+      ],
+      "validation": {
+        "all_new_helper_pins_exact": true,
+        "compile_modes": [
+          0,
+          1,
+          2
+        ],
+        "exact_substitution_checks": 5,
+        "full_R7_workflow_or_new_R7_parent_reviewed": false,
+        "live_refs_in_legacy_parent_sources": false,
+        "native_cycles_newly_executed": 0,
+        "retained_observer_cache_selector_sources_exact": true,
+        "root_reported_normal_optimized_main_selftest_pass": "Parent reported; not rerun by this review.",
+        "tests_or_microbenchmarks_newly_executed": 0
+      }
+    },
+    "sha256": "0b42e58c6249e386b9ca58c2cdfb2a6878656f240ee200abfde4e8a05b82ceac"
+  },
+  "performance_certified": false,
+  "preserved_observer_sources": {
+    "r66_r17_r6_native_cost_observer.py": {
+      "bytes": 39494,
+      "git_blob": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+      "sha256": "775aa92daf384e9ba9411f4cc5de5a66ecfdebd7409a2363f9adc5ded3cb4032"
+    },
+    "r66_r17_r6_parent_cost_checkpoints.py": {
+      "bytes": 9633,
+      "git_blob": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+      "sha256": "7494729c6bedb61c61f7746a8a232db2adad68787ab76c06ea5cf32438cdb2cf"
+    },
+    "r66_r17_r6_wrapper_cost_observer.py": {
+      "bytes": 41054,
+      "git_blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+      "sha256": "f53acd97ef8a395dcb31e104f2a72554dbbee4753501f005a79e80a6585348a0"
+    }
+  },
+  "prior_observed_main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "prior_observed_main_tree": "d1f9303f564da69af3b3d9681952a47230fe4779",
+  "production_activation": false,
+  "protected_PR_1558_modified": false,
+  "qualification_certified": false,
+  "repair_scope": {
+    "NO_CHANGE_retained": true,
+    "R5_1338_and_R6_235_member_reaudit_required_in_R7_Sandbox": true,
+    "algorithm_or_candidate_domain_modified": false,
+    "cache_logic_modified": false,
+    "current_main_bindings_updated_only_in_new_revision": true,
+    "fixed_root_source_compatibility_does_not_establish_current_qualification": true,
+    "fresh_current_runner_training_freeze_and_heldout_required": true,
+    "future_only": true,
+    "historical_GITHUB_SHA_substituted": false,
+    "observation_timer_logic_modified": false,
+    "old_R6_parent_entrypoint_reexecuted": false,
+    "old_sources_and_evidence_overwritten": false,
+    "preserved_R6_mechanism_schema_labels_are_not_current_main_certification": true,
+    "pure_pinned_R5_archive_and_failure_audit_reused": true,
+    "source_namespace_pins_updated": true
+  },
+  "repository": "itakura-hidetoshi/KuuOS",
+  "research_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "resource_and_adoption_contract": {
+    "common_cache_bytes": 67108864,
+    "common_cache_entries": 512,
+    "cpu_limit_usec": 180000000,
+    "headroom_goal_usec": 135000000,
+    "independent_only_after_Sandbox_success": true,
+    "observation_cost_in_outer_cycle": true,
+    "original_Native_oracle_required": true,
+    "wall_limit_ns": 240000000000,
+    "whole_cycle_minimum_gain_percent_each_mode": 5
+  },
+  "schema": "r66-r17-r7-main-binding-repair-v1",
+  "source_diffs": {
+    "bytes": 14991,
+    "file": "r17_r7_binding_source_diffs.json",
+    "git_blob": "82a43d10cd2c87d44dcdebf18e52843731ae97bd",
+    "report": {
+      "cost_audit": {
+        "candidate_sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db",
+        "diff": "--- r66_r17_r6_cost_audit.py\n+++ r66_r17_r7_cost_audit.py\n@@ -14,12 +14,12 @@\n import sys\n \n HERE = Path(__file__).resolve()\n-MAIN_NAME = \"r66_r17_r6_native_child_restoration.py\"\n-TRIAL_AUDIT = \"r66_r17_r6_trial_audit.py\"\n+MAIN_NAME = \"r66_r17_r7_native_child_restoration.py\"\n+TRIAL_AUDIT = \"r66_r17_r7_trial_audit.py\"\n CHECKPOINTS = \"r66_r17_r6_parent_cost_checkpoints.py\"\n WRAPPER = \"r66_r17_r6_wrapper_cost_observer.py\"\n NATIVE = \"r66_r17_r6_native_cost_observer.py\"\n-INTEGRATION = \"r66_r17_r6_native_child_integration.py\"\n+INTEGRATION = \"r66_r17_r7_native_child_integration.py\"\n CACHE = \"r66_r17_child_exact_restore_cache.py\"\n OUTPUT = \"r66-r17-r6-cost-audit.json\"\n FLAGS = dict(authority=False, execution_permission=False, production_activation=False,\n",
+        "original_sha256": "50449d2021af268d49fc286977a2b639963ba622e2e271b632ddb08b9d85c9d9"
+      },
+      "native_child_integration": {
+        "candidate_sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e",
+        "diff": "--- r66_r17_r6_native_child_integration.py\n+++ r66_r17_r7_native_child_integration.py\n@@ -685,7 +685,7 @@\n     current_candidate_blobs = {\n         \"candidate_helper_blob\": blob(HERE.read_bytes()),\n         \"candidate_cache_blob\": blob((HERE.parent / CACHE_FILE).read_bytes()),\n-        \"candidate_main_blob\": blob((HERE.parent / \"r66_r17_r6_native_child_restoration.py\").read_bytes()),\n+        \"candidate_main_blob\": blob((HERE.parent / \"r66_r17_r7_native_child_restoration.py\").read_bytes()),\n     }\n     previous = None\n     for index, row in enumerate(records):\n",
+        "original_sha256": "9508d39ff0c3b0f45ab6b9fc163503acf5909096be1e7220010776fef4f53d3b"
+      },
+      "native_child_restoration": {
+        "candidate_sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296",
+        "diff": "--- r66_r17_r6_native_child_restoration.py\n+++ r66_r17_r7_native_child_restoration.py\n@@ -1,4 +1,4 @@\n-\"\"\"R66 R17 R6: Wrapper and Native function costs with original verification gates.\n+\"\"\"R66 R17 R7: rebind unchanged cost observations to the newly observed main.\n \n Historical R16 R2 diagnostics are retained. Frozen canonical sources, current\n reads, Gate/SQLite/locks, real IPC and the original bounded Native oracle remain\n@@ -17,12 +17,12 @@\n \n HERE = Path(__file__).resolve()\n D = \"research/minimal_core/integration/\"\n-PARENT = \"29cdb3f10e5486f864349691d753b878cb345695\"\n-PARENT_TREE = \"38dc268c4ad04af70478adf82f698eedcc452e8f\"\n+PARENT = \"0e404878f3109b4baaac88cc835f4e6c91c89f75\"\n+PARENT_TREE = \"1e7976db35c52c1f8207f0115e98fc4b0fea8605\"\n MAIN = \"78697db8eae1471c7291e5d3c8d204175c529a73\"\n TREE = \"f2d111b66287503712e4722eb736583a3f1213d7\"\n-OBSERVED_MAIN = \"0f1bc92f4460aec84d1265eb9a298633069d36a9\"\n-OBSERVED_MAIN_TREE = \"d1f9303f564da69af3b3d9681952a47230fe4779\"\n+OBSERVED_MAIN = \"6ba7288aae9eec6727efaa905d28cbab7125fe8a\"\n+OBSERVED_MAIN_TREE = \"f0baa0e62b510d38c47a91c415c259fd613aab38\"\n R15_SOURCE = \"r66_r15_parse_slot_rebalance.py\"\n R15_BLOB = \"5fcbecba09bdc4c777ce155e0117c4acd2a4559a\"\n R16R2_SOURCE = \"r66_r16_r2_native_process_cpu_observation.py\"\n@@ -38,7 +38,7 @@\n OLD_RUNNER = \"GitHub Actions 1000449227\"\n MODES = (\"normal\", \"optimized\")\n HEADROOM = 135000000\n-HELPER_PINS = {'r66_r17_r5_parse_choice.py': 'f7aa3e49425cc11030bc40dd467f40953b4ff749', 'r66_r17_r5_parent_worker_binding.py': 'f4656cad7aac1143d3ac8dffe491dc392cb8026b', 'r66_r17_r6_trial_audit.py': 'f66127bf67728d6c865bea6e33f9cf7c3cb6d28c', 'r66_r17_r4_child_selection.py': 'f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f', 'r66_r17_child_exact_restore_cache.py': '15518ad69a54263d999828bc5b0b674406c334d5', 'r66_r17_r6_native_child_integration.py': 'dc31b2683285dfc8c78fb04750b986fbbcf8bd4b', 'r66_r17_r6_native_cost_observer.py': '202762dc3d1fa631422ada8c67b22dbbc55b0573', 'r66_r17_r6_wrapper_cost_observer.py': 'c02bc6922d7f239222a530db69f79b89da12a563', 'r66_r17_r6_parent_cost_checkpoints.py': '73f68be98be07d60aae416100ccd74b2646b5c5d', 'r66_r17_r6_cost_audit.py': 'f3bb1b06191aa46eb8b8e296ef4815fb58dc806b'}\n+HELPER_PINS = {'r66_r17_r5_parse_choice.py': 'f7aa3e49425cc11030bc40dd467f40953b4ff749', 'r66_r17_r5_parent_worker_binding.py': 'f4656cad7aac1143d3ac8dffe491dc392cb8026b', 'r66_r17_r7_trial_audit.py': '9c767502a2b3259db0254f56cfa17bc0ba6dd3a9', 'r66_r17_r4_child_selection.py': 'f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f', 'r66_r17_child_exact_restore_cache.py': '15518ad69a54263d999828bc5b0b674406c334d5', 'r66_r17_r7_native_child_integration.py': 'f074061f7db2fabe38fb7526d86e63d13de7dbbc', 'r66_r17_r6_native_cost_observer.py': '202762dc3d1fa631422ada8c67b22dbbc55b0573', 'r66_r17_r6_wrapper_cost_observer.py': 'c02bc6922d7f239222a530db69f79b89da12a563', 'r66_r17_r6_parent_cost_checkpoints.py': '73f68be98be07d60aae416100ccd74b2646b5c5d', 'r66_r17_r7_cost_audit.py': '0f102cfa8bc98f07f79eb9af144f47293daa36a2'}\n FLAGS = dict(authority=False, execution_permission=False, production_activation=False,\n              current_native_execution_eligibility=\"HOLD\", current_main_certified=False,\n              independent_runner_certified=False, qualification_certified=False)\n@@ -106,7 +106,7 @@\n \n \n def integration():\n-    return helper(\"r66_r17_r6_native_child_integration.py\")\n+    return helper(\"r66_r17_r7_native_child_integration.py\")\n \n \n def live_plan(out):\n@@ -423,8 +423,8 @@\n \n \n def finish(repo, ref, hist, root, out, control):\n-    helper(\"r66_r17_r6_cost_audit.py\").audit(sys.modules[__name__], root, out, control)\n-    return helper(\"r66_r17_r6_trial_audit.py\").finish_r4(\n+    helper(\"r66_r17_r7_cost_audit.py\").audit(sys.modules[__name__], root, out, control)\n+    return helper(\"r66_r17_r7_trial_audit.py\").finish_r4(\n         sys.modules[__name__], repo, ref, hist, root, out, control,\n         out / \"r66-r17-r4-trial-outcomes.json\")\n \n",
+        "original_sha256": "f6535a123a69342e291e441a91fc063c7be7be15881fc719360ba0d5ac1ca7b4"
+      },
+      "trial_audit": {
+        "candidate_sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4",
+        "diff": "--- r66_r17_r6_trial_audit.py\n+++ r66_r17_r7_trial_audit.py\n@@ -1,4 +1,4 @@\n-\"\"\"R66 R17 R6: distinguish completed candidate diagnostics from adoption.\n+\"\"\"R66 R17 R7: distinguish completed candidate diagnostics from adoption.\n \n All attempted cycles retain the original 180 CPU-second/240 elapsed-second\n limits. A control killed at the CPU limit is a censored failure, not a full\n@@ -16,7 +16,7 @@\n import sys\n import types\n \n-MAIN_FILE = \"r66_r17_r6_native_child_restoration.py\"\n+MAIN_FILE = \"r66_r17_r7_native_child_restoration.py\"\n ROOT = \"78697db8eae1471c7291e5d3c8d204175c529a73\"\n TREE = \"f2d111b66287503712e4722eb736583a3f1213d7\"\n MODES = (\"normal\", \"optimized\")\n@@ -57,14 +57,14 @@\n     need(type(retained) is types.ModuleType, \"retained_module_type\")\n     path = Path(retained.__file__).resolve()\n     need(path.name == MAIN_FILE and path == retained.HERE and path.is_file() and not path.is_symlink(),\n-         \"current_R6_main_path\")\n+         \"current_R7_main_path\")\n     data = path.read_bytes()\n     compiled = compile(data, str(path), \"exec\", dont_inherit=True, optimize=sys.flags.optimize)\n     codes = {x.co_name: x for x in compiled.co_consts if type(x) is types.CodeType}\n     for name in (\"audit_trial\", \"live_plan\", \"parse_live\", \"r15_at\", \"integration\"):\n         function = getattr(retained, name)\n         need(type(function) is types.FunctionType and function.__globals__ is retained.__dict__\n-             and function.__code__ == codes[name], \"exact_R6_function:\" + name)\n+             and function.__code__ == codes[name], \"exact_R7_function:\" + name)\n     need(retained.MAIN == ROOT and retained.TREE == TREE and retained.HEADROOM == HEADROOM\n          and tuple(retained.MODES) == MODES, \"unchanged_fixed_root_and_adoption_policy\")\n     for name, expected in retained.HELPER_PINS.items():\n@@ -223,7 +223,7 @@\n         trials=reports, original_native_oracle_called_here=False,\n         control_censor_is_not_completed_performance=True, **FLAGS)\n     retained.put(out / \"r66-r17-r4-trial-outcome-audit.json\", outcome_audit)\n-    result = dict(schema=\"r66-r17-r4-result-v1\", status=\"R66_R17_R6_UNFINISHED\",\n+    result = dict(schema=\"r66-r17-r4-result-v1\", status=\"R66_R17_R7_UNFINISHED\",\n         fixed_execution_root=ROOT, fixed_execution_tree=TREE,\n         observed_main=retained.OBSERVED_MAIN, observed_main_tree=retained.OBSERVED_MAIN_TREE,\n         verification_head=document[\"verification_head\"], boot=document[\"boot\"], runner=document[\"runner\"],\n@@ -252,15 +252,15 @@\n         raise ValueError(\"r66r17r4_trial:\" + reason)\n \n     if not cost_ok:\n-        failed(\"R66_R17_R6_COST_OBSERVATION_FAILURE\", \"cost_observation_not_rederived\")\n+        failed(\"R66_R17_R7_COST_OBSERVATION_FAILURE\", \"cost_observation_not_rederived\")\n     if not selected:\n         if not control_full:\n-            failed(\"R66_R17_R6_NO_CHANGE_CONTROL_FAILURE\", \"NO_CHANGE_control_not_complete_under_original_limits\")\n+            failed(\"R66_R17_R7_NO_CHANGE_CONTROL_FAILURE\", \"NO_CHANGE_control_not_complete_under_original_limits\")\n         try:\n             baseline = retained.audit_trial(repo, ref, hist, root, control)\n         except Exception as exc:\n-            failed(\"R66_R17_R6_NO_CHANGE_CONTROL_ORACLE_FAILURE\", \"control_original_oracle:\" + str(exc)[:2048])\n-        result.update(status=\"R66_R17_R6_NO_CHANGE_DIAGNOSTIC_COMPLETE\",\n+            failed(\"R66_R17_R7_NO_CHANGE_CONTROL_ORACLE_FAILURE\", \"control_original_oracle:\" + str(exc)[:2048])\n+        result.update(status=\"R66_R17_R7_NO_CHANGE_DIAGNOSTIC_COMPLETE\",\n             control_original_native_oracle_completed=True, full_original_native_oracle_completed=True,\n             completed_control_performance_available=True, oracle_scope=\"control_only\",\n             control_audit_sha256=sha((control / \"r66-r17-trial-audit.json\").read_bytes()),\n@@ -270,14 +270,14 @@\n         return result\n \n     if not candidate_full:\n-        failed(\"R66_R17_R6_CANDIDATE_NATIVE_FAILURE\", \"candidate_not_complete_under_original_limits\")\n+        failed(\"R66_R17_R7_CANDIDATE_NATIVE_FAILURE\", \"candidate_not_complete_under_original_limits\")\n     # Verify the candidate first. A censored control cannot prevent this\n     # independent check of the candidate against the original fixed-root\n     # Native oracle, and cannot supply missing comparison evidence either.\n     try:\n         candidate = retained.audit_trial(repo, ref, hist, root, out)\n     except Exception as exc:\n-        failed(\"R66_R17_R6_CANDIDATE_ORACLE_FAILURE\", \"candidate_original_oracle:\" + str(exc)[:2048])\n+        failed(\"R66_R17_R7_CANDIDATE_ORACLE_FAILURE\", \"candidate_original_oracle:\" + str(exc)[:2048])\n     result.update(candidate_original_native_oracle_completed=True, full_original_native_oracle_completed=True,\n         candidate_cpu_usec=candidate[\"whole_cycle_cpu_usec\"], headroom_observed=candidate[\"headroom_observed\"],\n         trial_audit_sha256=sha((out / \"r66-r17-trial-audit.json\").read_bytes()),\n@@ -289,9 +289,9 @@\n         try:\n             baseline = retained.audit_trial(repo, ref, hist, root, control)\n         except Exception as exc:\n-            failed(\"R66_R17_R6_CONTROL_ORACLE_FAILURE\", \"control_original_oracle:\" + str(exc)[:2048])\n+            failed(\"R66_R17_R7_CONTROL_ORACLE_FAILURE\", \"control_original_oracle:\" + str(exc)[:2048])\n         if candidate[\"raw_oracle\"][\"oracle\"][\"raw\"][\"projection\"] != baseline[\"raw_oracle\"][\"oracle\"][\"raw\"][\"projection\"]:\n-            failed(\"R66_R17_R6_MATCHED_SEMANTICS_FAILURE\", \"completed_trials_have_different_native_projection\")\n+            failed(\"R66_R17_R7_MATCHED_SEMANTICS_FAILURE\", \"completed_trials_have_different_native_projection\")\n         comparisons = {mode: dict(control_cpu_usec=baseline[\"whole_cycle_cpu_usec\"][mode],\n             candidate_cpu_usec=candidate[\"whole_cycle_cpu_usec\"][mode],\n             retained_with_margin=candidate[\"whole_cycle_cpu_usec\"][mode] * 100\n@@ -311,14 +311,14 @@\n     else:\n         allowed = {\"FULL_CYCLE_RECORD\", \"CENSORED_CPU_BUDGET\"}\n         if not all(row[\"status\"] in allowed for row in reports[\"control\"].values()):\n-            failed(\"R66_R17_R6_CONTROL_NONBUDGET_FAILURE\", \"control_failure_is_not_exact_CPU_BUDGET_censor\")\n+            failed(\"R66_R17_R7_CONTROL_NONBUDGET_FAILURE\", \"control_failure_is_not_exact_CPU_BUDGET_censor\")\n         result[\"obstructions\"].append(\"control_CPU_BUDGET_failure_censors_whole_trial_comparison\")\n         result[\"control_observed_cpu_usec\"] = {mode: reports[\"control\"][mode][\"total_cpu_usec\"] for mode in MODES}\n         result[\"control_censored_modes\"] = [mode for mode in MODES if reports[\"control\"][mode][\"status\"] == \"CENSORED_CPU_BUDGET\"]\n     if not candidate[\"headroom_observed\"]:\n         result[\"obstructions\"].append(\"135_CPU_second_headroom_not_established_in_both_modes\")\n-    result[\"status\"] = (\"R66_R17_R6_FIXED_ROOT_SANDBOX_PASS\" if result[\"full_adoption_gate_satisfied\"]\n-                        else \"R66_R17_R6_CANDIDATE_DIAGNOSTIC_COMPLETE\")\n+    result[\"status\"] = (\"R66_R17_R7_FIXED_ROOT_SANDBOX_PASS\" if result[\"full_adoption_gate_satisfied\"]\n+                        else \"R66_R17_R7_CANDIDATE_DIAGNOSTIC_COMPLETE\")\n     result[\"diagnostic_completion_is_not_adoption\"] = not result[\"full_adoption_gate_satisfied\"]\n     retained.put(out / \"r66-r17-result.json\", result)\n     return result\n",
+        "original_sha256": "e5a6db7e8c039335340048d35d528a4894fa8354e6c43d500b5411d73193efbc"
+      },
+      "trial_records": {
+        "candidate_sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d",
+        "diff": "--- r66_r17_r6_trial_records.py\n+++ r66_r17_r7_trial_records.py\n@@ -1,4 +1,4 @@\n-\"\"\"Append-only source and exit bindings for R17 R6 trials.\n+\"\"\"Append-only source and exit bindings for R17 R7 trials.\n \n No Native authority or resource limit changes.\n Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.\n@@ -10,8 +10,8 @@\n import sys\n \n HERE = Path(__file__).resolve()\n-MAIN_NAME = \"r66_r17_r6_native_child_restoration.py\"\n-MAIN_BLOB = '3d522460841c54e8b7ae68dc0218b79f99f5065c'\n+MAIN_NAME = \"r66_r17_r7_native_child_restoration.py\"\n+MAIN_BLOB = '6acac033dc47a5d92281daf451ad7ee4723a5136'\n ORDER = [(\"control\", \"normal\"), (\"candidate\", \"normal\"),\n          (\"candidate\", \"optimized\"), (\"control\", \"optimized\")]\n \n",
+        "original_sha256": "1b8484f693a0be7c484d0a1f4049115b16e22506a60b5a729dd2a05cc1c82695"
+      }
+    },
+    "sha256": "9b8a96e89c2099c67227bd71e7d66668fc7cb4b6198cece78ab627feceeffb00"
+  },
+  "source_files": [
+    {
+      "bytes": 46661,
+      "git_blob": "4302158562dc416d0e677fb5fd2b787bc5fdd435",
+      "path": ".github/workflows/central-core-native-r66-r17-r7-main-bound-cost-observation.yml",
+      "sha256": "bf50bd3e9c917e66362f9a86decc41d7df3cc52e7e1d73e8e092fecc061cc5aa"
+    },
+    {
+      "bytes": 22118,
+      "git_blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+      "path": "research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+      "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+    },
+    {
+      "bytes": 50027,
+      "git_blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+      "path": "research/minimal_core/integration/r66_r17_r7_native_child_integration.py",
+      "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+    },
+    {
+      "bytes": 24497,
+      "git_blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+      "path": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+      "sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296"
+    },
+    {
+      "bytes": 28391,
+      "git_blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+      "path": "research/minimal_core/integration/r66_r17_r7_parent.py",
+      "sha256": "bfbce78133ea8f7ec55f7d4ff1c1cf68a5d2993c768b79b14f45fc01b88fd7f8"
+    },
+    {
+      "bytes": 23791,
+      "git_blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+      "path": "research/minimal_core/integration/r66_r17_r7_trial_audit.py",
+      "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+    },
+    {
+      "bytes": 5758,
+      "git_blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+      "path": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+      "sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d"
+    },
+    {
+      "bytes": 18574,
+      "git_blob": "0ba6aea2eecb0192a25268789ef581e0bd2557b5",
+      "path": "research/minimal_core/analysis/r66_r17_r6_artifact_byte_auditor_20261213.py",
+      "sha256": "9137269ad09dd97e74dab1e73de6e67b11c4de064386286d5960d76f18e28a7d"
+    }
+  ],
+  "status": "LIMITED_MAIN_BINDING_REPAIR_LOCAL_CHECKED_SANDBOX_NOT_YET_RUN",
+  "workflow_peer_review": {
+    "bytes": 21010,
+    "file": "native_integration/r17-r7-workflow-preflight-review.json",
+    "git_blob": "bf3eceb5a7c29649296aea3ac6cea6757f58d72c",
+    "report": {
+      "argument_arities_match_source_dispatch": true,
+      "candidate_certified": false,
+      "checks": [
+        {
+          "evidence": "The workflow invokes new R7 parent with repo, R5 fixed checkout, R6 fixed checkout, fixed Native root, evidence out, R5 ZIP and R6 ZIP. len(argv)==9 matches seven arguments after parent.",
+          "name": "parent_entry",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Old R6 parent is called only with selftest. New parent loads pinned R6 code as pure archive/failure auditors, calls no historical parent(), substitutes no GITHUB_SHA/current boot and retains exact R5 CPU failures.",
+          "name": "historical_parent_not_reentered",
+          "result": "PASS"
+        },
+        {
+          "evidence": "R7 parent requires the actual R6 NOT_COMPLETED receipt, verification skipped, old parent main observation and new publication main with failed lease. It requires normal/optimized cycle, before/after/outcome and cost streams to be absent; classification is NO_DATA_NOT_STARTED and actual_native_CPU_failure=False. cpu/wall/nonzero preflight records are not treated as Native normal/optimized cycles.",
+          "name": "R6_not_started_not_CPU_censored",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Current main lease gates at setup, every trial before/after and publication use 6ba7288aae9eec6727efaa905d28cbab7125fe8a. Fixed Native execution argv/root/tree remain 78697db8eae1471c7291e5d3c8d204175c529a73 / f2d111b66287503712e4722eb736583a3f1213d7. Historical old-main comparisons remain 0f1bc92f4460aec84d1265eb9a298633069d36a9.",
+          "name": "current_main_vs_fixed_root",
+          "result": "PASS"
+        },
+        {
+          "evidence": "New parent checks exact two added Lean blobs from fixed root, exact one added Lean file from old main, and four unchanged Native-related subtree ids. Matches the independently saved current-main compatibility analysis; does not assert same-root qualification.",
+          "name": "current_main_source_compatibility",
+          "result": "PASS"
+        },
+        {
+          "evidence": "R7 main delegates to R7 integration/cost audit/trial audit. Integration audit binds candidate_main_blob to R7 filename; collector MAIN_NAME/MAIN_BLOB target exact R7 main; all ten helper blobs match actual files.",
+          "name": "live_source_routing",
+          "result": "PASS"
+        },
+        {
+          "evidence": "R6 native cost, Wrapper cost and parent-checkpoint modules retain exact published blobs. Diff of R6/R7 live files is limited to source bindings, filenames, context/status labels. Original 180000000 usec/240000000000 ns bounds and 135000000 usec adoption target are retained.",
+          "name": "unchanged_observers_and_original_limits",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Current runner repeats R10/R15 and child train/freeze/heldout; R6 saved local admission is audited only as history. Parser NO_CHANGE uses original-parser path and child NO_CHANGE skips candidate trials while control modes remain required.",
+          "name": "new_current_run_selection",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Order remains control-normal, candidate-normal, candidate-optimized, control-optimized. Outer exit is captured immediately through PIPESTATUS[0]; tee exit must be zero. Source boundaries, current plan binding, original caps and fully drained child groups are checked before advancing.",
+          "name": "trial_collection",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Cost audit precedes retained full Native trial audit. finish receives six paths; valid prefixes do not convert CPU-censored or missing cycles into full Native success. summary/persistence/upload remain always-run and preserve both namespaces and obstructions.",
+          "name": "finish_and_partial_evidence",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Receipt distinguishes observed_main_lease_matches against 6ba from current_base_matches against fixed execution root 78697. current_main_certified and canonical-scoped certification flags remain false. Publication retains failure evidence even if final main lease mismatches.",
+          "name": "publication_scope_flags",
+          "result": "PASS"
+        },
+        {
+          "evidence": "Workflow asserts HEAD parent/tree, additions-only diff and the exact 15-path commit allowlist. Evidence persistence uses separate append-only destination and branch lease; it does not modify original sources or protected PR.",
+          "name": "append_only_source_scope",
+          "result": "PASS"
+        }
+      ],
+      "checks_delegated_to_root": {
+        "GitHub_publication_and_CI_dispatch": true,
+        "full_Bash_heredoc_syntax_validation": true,
+        "new_candidate_and_main_lease_reobservation_at_publication": true
+      },
+      "ci_started_here": false,
+      "concrete_blockers": [],
+      "current_bindings": {
+        "MAIN": "78697db8eae1471c7291e5d3c8d204175c529a73",
+        "OBSERVED_MAIN": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+        "OBSERVED_MAIN_TREE": "f0baa0e62b510d38c47a91c415c259fd613aab38",
+        "PARENT": "0e404878f3109b4baaac88cc835f4e6c91c89f75",
+        "PARENT_TREE": "1e7976db35c52c1f8207f0115e98fc4b0fea8605",
+        "TREE": "f2d111b66287503712e4722eb736583a3f1213d7"
+      },
+      "current_main_certified": false,
+      "entrypoint_invocation_count": 19,
+      "entrypoints": [
+        {
+          "PASS": true,
+          "args_after_command": 7,
+          "command": "parent",
+          "expected": 7,
+          "source": "research/minimal_core/integration/r66_r17_r7_parent.py",
+          "step": 15
+        },
+        {
+          "PASS": true,
+          "args_after_command": 3,
+          "command": "selftest",
+          "expected": 3,
+          "source": "research/minimal_core/integration/r66_r17_r7_parent.py",
+          "step": 15
+        },
+        {
+          "PASS": true,
+          "args_after_command": 3,
+          "command": "selftest",
+          "expected": 3,
+          "source": "research/minimal_core/integration/r66_r17_r7_parent.py",
+          "step": 15
+        },
+        {
+          "PASS": true,
+          "args_after_command": 1,
+          "command": "selftest",
+          "expected": 1,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 23
+        },
+        {
+          "PASS": true,
+          "args_after_command": 1,
+          "command": "selftest",
+          "expected": 1,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 23
+        },
+        {
+          "PASS": true,
+          "args_after_command": 1,
+          "command": "selftest",
+          "expected": 1,
+          "source": "research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+          "step": 24
+        },
+        {
+          "PASS": true,
+          "args_after_command": 1,
+          "command": "selftest",
+          "expected": 1,
+          "source": "research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+          "step": 24
+        },
+        {
+          "PASS": true,
+          "args_after_command": 4,
+          "command": "train",
+          "expected": 4,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 25
+        },
+        {
+          "PASS": true,
+          "args_after_command": 4,
+          "command": "train",
+          "expected": 4,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 25
+        },
+        {
+          "PASS": true,
+          "args_after_command": 2,
+          "command": "freeze",
+          "expected": 2,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 25
+        },
+        {
+          "PASS": true,
+          "args_after_command": 4,
+          "command": "heldout",
+          "expected": 4,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 26
+        },
+        {
+          "PASS": true,
+          "args_after_command": 4,
+          "command": "heldout",
+          "expected": 4,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 26
+        },
+        {
+          "PASS": true,
+          "args_after_command": 2,
+          "command": "prepare-trials",
+          "expected": 2,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 28
+        },
+        {
+          "PASS": true,
+          "args_after_command": 4,
+          "command": "before",
+          "expected": 4,
+          "source": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "step": 29
+        },
+        {
+          "PASS": true,
+          "args_after_command": 8,
+          "command": "outer",
+          "expected": 8,
+          "source": "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 29
+        },
+        {
+          "PASS": true,
+          "args_after_command": 5,
+          "command": "after",
+          "expected": 5,
+          "source": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "step": 29
+        },
+        {
+          "PASS": true,
+          "args_after_command": 2,
+          "command": "finish",
+          "expected": 2,
+          "source": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "step": 29
+        },
+        {
+          "PASS": true,
+          "args_after_command": 6,
+          "command": "finish",
+          "expected": 6,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 30
+        },
+        {
+          "PASS": true,
+          "args_after_command": 2,
+          "command": "summary",
+          "expected": 2,
+          "source": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "step": 31
+        }
+      ],
+      "files_modified_by_reviewer": [
+        "native_integration/r17-r7-workflow-preflight-review.json"
+      ],
+      "historical_source_check_scope": "These two historical declarations are unchanged from the retained R6 workflow. Their actual checked-out bytes remain enforced by the same initial Git hash gates in CI; this review does not claim a fresh local byte audit for absent files.",
+      "historical_sources_not_materialized_in_local_candidate_subset": [
+        {
+          "blob": "925db55ddc18d71f71c744cc90217e76b0a6f7ea",
+          "declaration_identical_to_retained_R6_workflow": true,
+          "independent_local_byte_check": false,
+          "path": "research/minimal_core/integration/r66_r13_exact_json_parse.py"
+        },
+        {
+          "blob": "3d72e94be2b5222a65122998c99d5b436ac21f08",
+          "declaration_identical_to_retained_R6_workflow": true,
+          "independent_local_byte_check": false,
+          "path": "research/minimal_core/integration/r66_r12_native_cost_observation.py"
+        }
+      ],
+      "independent_runner_certified": false,
+      "limits": [
+        "Source review and argument/hash checks are not a live Native run.",
+        "No R7 performance, original Native oracle, current-main execution qualification or independent-runner certification is asserted.",
+        "The reviewed workflow/source hashes are exact snapshots; any subsequent file modification requires corresponding source-pin review."
+      ],
+      "main_helper_pins_verified": [
+        {
+          "blob": "f7aa3e49425cc11030bc40dd467f40953b4ff749",
+          "bytes": 26140,
+          "name": "r66_r17_r5_parse_choice.py",
+          "sha256": "e20f090840549c71ad11106b612ee38be2eb134e6916bdbe566756e4f47d96c1"
+        },
+        {
+          "blob": "f4656cad7aac1143d3ac8dffe491dc392cb8026b",
+          "bytes": 14979,
+          "name": "r66_r17_r5_parent_worker_binding.py",
+          "sha256": "f6aa6914814c1db67d00c509ca6975b51398476db002c18a153710ac545e5d17"
+        },
+        {
+          "blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+          "bytes": 23791,
+          "name": "r66_r17_r7_trial_audit.py",
+          "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+        },
+        {
+          "blob": "f48ec03f971ccb3bfebbcfb84a4345ac3a8b9b8f",
+          "bytes": 33697,
+          "name": "r66_r17_r4_child_selection.py",
+          "sha256": "54a75b21d977f784c63715b79b796e6025fce60387968db18baaf7b0371017a7"
+        },
+        {
+          "blob": "15518ad69a54263d999828bc5b0b674406c334d5",
+          "bytes": 28416,
+          "name": "r66_r17_child_exact_restore_cache.py",
+          "sha256": "25e19605821176b8e3281691305520c32e232f415e8ff106142022ce1dc1a320"
+        },
+        {
+          "blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+          "bytes": 50027,
+          "name": "r66_r17_r7_native_child_integration.py",
+          "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+        },
+        {
+          "blob": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+          "bytes": 39494,
+          "name": "r66_r17_r6_native_cost_observer.py",
+          "sha256": "775aa92daf384e9ba9411f4cc5de5a66ecfdebd7409a2363f9adc5ded3cb4032"
+        },
+        {
+          "blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+          "bytes": 41054,
+          "name": "r66_r17_r6_wrapper_cost_observer.py",
+          "sha256": "f53acd97ef8a395dcb31e104f2a72554dbbee4753501f005a79e80a6585348a0"
+        },
+        {
+          "blob": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+          "bytes": 9633,
+          "name": "r66_r17_r6_parent_cost_checkpoints.py",
+          "sha256": "7494729c6bedb61c61f7746a8a232db2adad68787ab76c06ea5cf32438cdb2cf"
+        },
+        {
+          "blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+          "bytes": 22118,
+          "name": "r66_r17_r7_cost_audit.py",
+          "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+        }
+      ],
+      "main_helper_pins_verified_count": 10,
+      "native_executed_here": false,
+      "new_R7_sources": [
+        {
+          "blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+          "bytes": 22118,
+          "path": "research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+          "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+        },
+        {
+          "blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+          "bytes": 50027,
+          "path": "research/minimal_core/integration/r66_r17_r7_native_child_integration.py",
+          "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+        },
+        {
+          "blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+          "bytes": 24497,
+          "path": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296"
+        },
+        {
+          "blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+          "bytes": 28391,
+          "path": "research/minimal_core/integration/r66_r17_r7_parent.py",
+          "sha256": "bfbce78133ea8f7ec55f7d4ff1c1cf68a5d2993c768b79b14f45fc01b88fd7f8"
+        },
+        {
+          "blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+          "bytes": 23791,
+          "path": "research/minimal_core/integration/r66_r17_r7_trial_audit.py",
+          "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+        },
+        {
+          "blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+          "bytes": 5758,
+          "path": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d"
+        }
+      ],
+      "parent_and_main_bindings_equal": true,
+      "performance_certified": false,
+      "remote_writes": false,
+      "review_scope": "Read-only entrypoint, argument, source/path/hash, historical/current-main and completion-classification review. No Native execution and no candidate mutation.",
+      "schema": "r66-r17-r7-workflow-preflight-review-v1",
+      "shared_code_modified": false,
+      "source_changes_requested": [],
+      "status": "PASS_NO_CONCRETE_BLOCKER_FOUND",
+      "workflow": {
+        "blob": "4302158562dc416d0e677fb5fd2b787bc5fdd435",
+        "bytes": 46661,
+        "path": "/workspace/scratch/b6bdbf95e8d2/candidate/.github/workflows/central-core-native-r66-r17-r7-main-bound-cost-observation.yml",
+        "sha256": "bf50bd3e9c917e66362f9a86decc41d7df3cc52e7e1d73e8e092fecc061cc5aa"
+      },
+      "workflow_literal_source_pins_locally_verified": [
+        {
+          "blob": "cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3",
+          "bytes": 120912,
+          "path": "research/minimal_core/integration/r66_r16_native_process_cpu_observation.py",
+          "sha256": "32aff7bb2bbd23f842593ff451bd31f85f3edfc6440b96605e93a68099e1570e"
+        },
+        {
+          "blob": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+          "bytes": 117209,
+          "path": "research/minimal_core/integration/r66_r15_parse_slot_rebalance.py",
+          "sha256": "a3275a9985942bd71a2f65dea51b5d9c319a90fd281463ae113b10658693165a"
+        },
+        {
+          "blob": "5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d",
+          "bytes": 104924,
+          "path": "research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py",
+          "sha256": "6f0ba26db5d06433f6c99d5dd3a2eae29811c56406dfc88c2d69c5fb63611c63"
+        },
+        {
+          "blob": "8817bcef0e29eaa54227319ee943b61d009f30d9",
+          "bytes": 14155,
+          "path": "research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py",
+          "sha256": "df526350a5e498f4bd7ab65b8b1ced939ad519a572fb572fbc6b1a4948647ecf"
+        },
+        {
+          "blob": "70f8937d069d157c716ca61b987e2ba46099f273",
+          "bytes": 22634,
+          "path": "research/minimal_core/integration/r66_r10_exact_memory_restoration.py",
+          "sha256": "281a7fb9bfb7630e74b2de7229cec6348a69dcf5dffaff474039277225a86016"
+        },
+        {
+          "blob": "f3bb1b06191aa46eb8b8e296ef4815fb58dc806b",
+          "bytes": 22118,
+          "path": "research/minimal_core/integration/r66_r17_r6_cost_audit.py",
+          "sha256": "50449d2021af268d49fc286977a2b639963ba622e2e271b632ddb08b9d85c9d9"
+        },
+        {
+          "blob": "dc31b2683285dfc8c78fb04750b986fbbcf8bd4b",
+          "bytes": 50027,
+          "path": "research/minimal_core/integration/r66_r17_r6_native_child_integration.py",
+          "sha256": "9508d39ff0c3b0f45ab6b9fc163503acf5909096be1e7220010776fef4f53d3b"
+        },
+        {
+          "blob": "3d522460841c54e8b7ae68dc0218b79f99f5065c",
+          "bytes": 24502,
+          "path": "research/minimal_core/integration/r66_r17_r6_native_child_restoration.py",
+          "sha256": "f6535a123a69342e291e441a91fc063c7be7be15881fc719360ba0d5ac1ca7b4"
+        },
+        {
+          "blob": "202762dc3d1fa631422ada8c67b22dbbc55b0573",
+          "bytes": 39494,
+          "path": "research/minimal_core/integration/r66_r17_r6_native_cost_observer.py",
+          "sha256": "775aa92daf384e9ba9411f4cc5de5a66ecfdebd7409a2363f9adc5ded3cb4032"
+        },
+        {
+          "blob": "440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8",
+          "bytes": 24357,
+          "path": "research/minimal_core/integration/r66_r17_r6_parent.py",
+          "sha256": "1cc4b7db2f7aa76885d0a3375b9d863dcfe0435a1d20575c34bb0a779e3fa11e"
+        },
+        {
+          "blob": "73f68be98be07d60aae416100ccd74b2646b5c5d",
+          "bytes": 9633,
+          "path": "research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py",
+          "sha256": "7494729c6bedb61c61f7746a8a232db2adad68787ab76c06ea5cf32438cdb2cf"
+        },
+        {
+          "blob": "f66127bf67728d6c865bea6e33f9cf7c3cb6d28c",
+          "bytes": 23791,
+          "path": "research/minimal_core/integration/r66_r17_r6_trial_audit.py",
+          "sha256": "e5a6db7e8c039335340048d35d528a4894fa8354e6c43d500b5411d73193efbc"
+        },
+        {
+          "blob": "666172e54df920ecd390163c1e4c420ffbc004e4",
+          "bytes": 5758,
+          "path": "research/minimal_core/integration/r66_r17_r6_trial_records.py",
+          "sha256": "1b8484f693a0be7c484d0a1f4049115b16e22506a60b5a729dd2a05cc1c82695"
+        },
+        {
+          "blob": "c02bc6922d7f239222a530db69f79b89da12a563",
+          "bytes": 41054,
+          "path": "research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py",
+          "sha256": "f53acd97ef8a395dcb31e104f2a72554dbbee4753501f005a79e80a6585348a0"
+        },
+        {
+          "blob": "0f102cfa8bc98f07f79eb9af144f47293daa36a2",
+          "bytes": 22118,
+          "path": "research/minimal_core/integration/r66_r17_r7_cost_audit.py",
+          "sha256": "a611aaea28720ba44c5039f2c9e95768458b0c00ff3eaaff24e192a5e65390db"
+        },
+        {
+          "blob": "f074061f7db2fabe38fb7526d86e63d13de7dbbc",
+          "bytes": 50027,
+          "path": "research/minimal_core/integration/r66_r17_r7_native_child_integration.py",
+          "sha256": "b8213a08e4c0350f30d8c144edccbe9daf2c02b4c3885e9d0d4715e97e3f3e6e"
+        },
+        {
+          "blob": "6acac033dc47a5d92281daf451ad7ee4723a5136",
+          "bytes": 24497,
+          "path": "research/minimal_core/integration/r66_r17_r7_native_child_restoration.py",
+          "sha256": "a39b618dc0a7c667625706f36e04179f0ace5932643ee64bdc946ef724a89296"
+        },
+        {
+          "blob": "48938870d56eab21ecd982bb3a630c6dc76f2063",
+          "bytes": 28391,
+          "path": "research/minimal_core/integration/r66_r17_r7_parent.py",
+          "sha256": "bfbce78133ea8f7ec55f7d4ff1c1cf68a5d2993c768b79b14f45fc01b88fd7f8"
+        },
+        {
+          "blob": "9c767502a2b3259db0254f56cfa17bc0ba6dd3a9",
+          "bytes": 23791,
+          "path": "research/minimal_core/integration/r66_r17_r7_trial_audit.py",
+          "sha256": "74bb9557b2e2c3a22ad37dca49ed6c026d1c47eefa68fb82dac06d062e6df0d4"
+        },
+        {
+          "blob": "399dd416bc0631cd619a7006e77ba2e56a630a28",
+          "bytes": 5758,
+          "path": "research/minimal_core/integration/r66_r17_r7_trial_records.py",
+          "sha256": "2ef718f4b2de0ea301d281a177d1905e6a3ac2988dad3989b0a0f68dbac0129d"
+        },
+        {
+          "blob": "0ba6aea2eecb0192a25268789ef581e0bd2557b5",
+          "bytes": 18574,
+          "path": "research/minimal_core/analysis/r66_r17_r6_artifact_byte_auditor_20261213.py",
+          "sha256": "9137269ad09dd97e74dab1e73de6e67b11c4de064386286d5960d76f18e28a7d"
+        }
+      ],
+      "workflow_literal_source_pins_locally_verified_count": 21
+    },
+    "sha256": "91cd85726753fc4759d691fb2339c4034ab47edf29c607c3907f11d9bafdce41"
+  }
+}

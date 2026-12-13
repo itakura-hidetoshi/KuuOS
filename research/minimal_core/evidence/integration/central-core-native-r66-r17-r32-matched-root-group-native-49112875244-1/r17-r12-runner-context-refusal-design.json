@@ -1,0 +1,36 @@
+{
+  "GitHub_job_log_excerpt": {
+    "artifact_member": false,
+    "job_id": 150870450908,
+    "path": "r66_r17_r11_probe_failure_log_excerpt_20261213.txt",
+    "run_id": 49048143652,
+    "sha256": "939cfef0b648a82e8e13ba9aa9916835dc048eb28834cbda4bf8933b3bf9b4ce",
+    "source": "GitHub MCP fetch_workflow_job_logs"
+  },
+  "Native_executed_locally": false,
+  "authority": false,
+  "candidate_saved_or_CI_started_by_this_local_record": false,
+  "cause_from_source": "live_plan attempted marker.read_bytes before its explicit context-file guard; missing marker produces FileNotFoundError",
+  "current_main_certified": false,
+  "date_JST": "2026-12-13",
+  "independent_runner_certified": false,
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "original_limits": {
+    "cpu_usec": 180000000,
+    "headroom_usec": 135000000,
+    "wall_ns": 240000000000
+  },
+  "original_startup_environment_changed": false,
+  "parent": "8d8aa1ca9f5122b2b91f9c57a04375bdfc8be340",
+  "performance_certified": false,
+  "prior_Native_cycles_executed": false,
+  "prior_candidate": "44a6cdcc737ba545af5f19b40c0368495def4ead",
+  "prior_failure": "Boundary probe rejected the missing-context case because the exception did not satisfy its ValueError contract",
+  "prior_full_probe_success_certified": false,
+  "prior_per_case_probe_journal_available": false,
+  "prior_probe_stdout_bytes": 0,
+  "prior_run": 49048143652,
+  "repair": "Require a regular non-symlink trial marker before reading it; persist each actual boundary response append-only before its acceptance assertion",
+  "schema": "r66-r17-r12-missing-context-refusal-design-v1",
+  "selector_or_serializer_changed": false
+}

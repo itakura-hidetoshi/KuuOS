@@ -1,0 +1,53 @@
+{
+  "R16_partial_cost_reobservations": [
+    {
+      "following_prior_ns": 14638330,
+      "partial_ns": 14460608,
+      "read_total_status": "NO_DATA",
+      "worker": "normal-old"
+    },
+    {
+      "following_prior_ns": 14395134,
+      "partial_ns": 14269500,
+      "read_total_status": "NO_DATA",
+      "worker": "normal-fresh"
+    },
+    {
+      "following_prior_ns": 24454445,
+      "partial_ns": 24296751,
+      "read_total_status": "NO_DATA",
+      "worker": "optimized-old"
+    },
+    {
+      "following_prior_ns": 23910660,
+      "partial_ns": 23758747,
+      "read_total_status": "NO_DATA",
+      "worker": "optimized-fresh"
+    }
+  ],
+  "R17_artifact_sha256": "62cdab923754616558ff4395140de7b099df345d3ac4c2bd018f74e7801b2257",
+  "R17_exact_Git_files": 11,
+  "R17_scope": "post-cycle saved-report validation only",
+  "R17_stats": {
+    "normal": {
+      "baseline_cpu_ns": 12429474.5,
+      "candidate_cpu_ns": 6668348.5,
+      "reduction_fraction": 0.463505194849549
+    },
+    "optimized": {
+      "baseline_cpu_ns": 12053053.5,
+      "candidate_cpu_ns": 6416202.5,
+      "reduction_fraction": 0.46766995599911676
+    }
+  },
+  "active_R16_controller_changed": false,
+  "authority": false,
+  "cold_warm_cost_confound_preserved": true,
+  "execution_permission": false,
+  "historical_failure_preserved": true,
+  "independent_runner_certified": false,
+  "new_native_cycles_executed_here": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "status": "PASS"
+}
