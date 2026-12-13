@@ -1,0 +1,157 @@
+name: Central Core Native R66 R17 R31 parent integration bridge preflight
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r31-parent-integration-bridge.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r31-parent-integration-bridge
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SRC: research/minimal_core/integration/r66_r17_r31_parent_integration_bridge.py
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact append-only candidate and fixed Native execution root
+        id: binding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r31-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = 'e2fb1b32482c4082dbe750aa0425f0b9ad6fc049'
+          test "$(git rev-parse HEAD^^{tree})" = '9ed73673c2f0408623ee613f3b37aa5a8d726093'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SRC" 'research/minimal_core/analysis/r66_r17_r31_parent_integration_bridge_20261213.md' '.github/workflows/central-core-native-r66-r17-r31-parent-integration-bridge.yml' | sort)"
+          test "$(git hash-object "$SRC")" = 'bc42abc33fe4b130d030ce3b610c562721c647e8'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r30_exact_image_group_demand_r2.py)" = '31206b96ef7c6c1243de45d5de9e7f1af09d9b55'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          for ref in '78697db8eae1471c7291e5d3c8d204175c529a73' '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8' '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9'; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r31-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          cp "$SRC" research/minimal_core/analysis/r66_r17_r31_parent_integration_bridge_20261213.md "$E/"
+          python3 -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ['SRC'])
+          for o in (0,1):compile(p.read_bytes(),str(p),'exec',dont_inherit=True,optimize=o)
+          PY
+      - name: Reaudit R30 independent exact Git and ZIP evidence
+        id: audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16673823573/zip" -o "$RUNNER_TEMP/r30-independent.zip"
+          python3 -I -B "$SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r30-independent.zip" "$RUNNER_TEMP/r31-evidence"
+      - name: Restore pinned historical inputs and inspect actual whole-cycle worker seams
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" stage "$RUNNER_TEMP/r31-fixed" "$RUNNER_TEMP/r31-evidence"
+          python3 -I -B "$SRC" source "$RUNNER_TEMP/r31-fixed" "$RUNNER_TEMP/r31-evidence"
+      - name: Verify original R9 dispatch and R6 observer compatibility over all finite partitions
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r31-fixed"; E="$RUNNER_TEMP/r31-evidence"
+          python3 -I -B "$SRC" preflight "$T" "$E/preflight-normal.json"
+          python3 -I -B -O "$SRC" preflight "$T" "$E/preflight-optimized.json"
+          test -z "$(git -C "$T" diff --name-only HEAD)"
+      - name: Reconcile preflight reports without a whole-cycle performance claim
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" finish "$RUNNER_TEMP/r31-evidence"
+      - name: Persist R31 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ steps.binding.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          MEASURE: ${{ steps.measure.outcome }}
+          FINISH: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r31-evidence"; mkdir -p "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r31-parent-integration-bridge-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={k:os.environ[k] for k in ('BINDING','AUDIT','STAGE','MEASURE','FINISH')}
+          r=json.loads((d/'result.json').read_bytes()) if (d/'result.json').is_file() else None
+          ok=all(v=='success' for v in steps.values()) and r is not None and r['status']=='R31_PARENT_BRIDGE_PREFLIGHT_COMPLETE' and os.environ['OBSERVED']=='393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          receipt=dict(status='R31_PARENT_BRIDGE_PREFLIGHT_COMPLETE' if ok else 'R31_PARENT_BRIDGE_PREFLIGHT_FAILURE',steps=steps,tested_head=os.environ['GITHUB_SHA'],
+              run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],
+              observed_main=os.environ['OBSERVED'],fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',
+              result=r,native_whole_cycle_executed=False,performance_certified=False,current_main_certified=False,independent_runner_certified=False,
+              authority=False,execution_permission=False,production_activation=False,
+              files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          with (d/'receipt.json').open('x') as f:f.write(json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R31 parent integration preflight evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))['status']!='R31_PARENT_BRIDGE_PREFLIGHT_COMPLETE':raise ValueError('R31_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r31-parent-integration-bridge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r31-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Independently check uploaded ZIP exact complete member domain
+        if: always() && steps.artifact.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" -o "$RUNNER_TEMP/r31-completed.zip"
+          python3 - "$RUNNER_TEMP/r31-evidence" "$RUNNER_TEMP/r31-completed.zip" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          p,z=map(Path,sys.argv[1:]);digest=hashlib.sha256(z.read_bytes()).hexdigest()
+          if digest!=os.environ['DIGEST'].removeprefix('sha256:'):raise ValueError('ZIP digest')
+          files={q.relative_to(p).as_posix():q for q in p.rglob('*') if q.is_file()}
+          with zipfile.ZipFile(z) as a:
+              ns=a.namelist()
+              if len(ns)!=len(set(ns)) or set(ns)!=set(files) or a.testzip() is not None:raise ValueError('ZIP domain/CRC')
+              for n in ns:
+                  if a.read(n)!=files[n].read_bytes():raise ValueError('ZIP bytes:'+n)
+          print(json.dumps(dict(artifact_id=os.environ['ARTIFACT'],sha256=digest,exact_member_count=len(files),
+                hidden_members=sum(any(x.startswith('.') for x in n.split('/')) for n in files),all_bytes_equal=True),sort_keys=True))
+          PY
