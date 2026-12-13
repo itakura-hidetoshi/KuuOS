@@ -1,0 +1,155 @@
+name: Central Core Native R66 R17 R23 exact key workspace Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r23-exact-key-workspace.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r23-exact-key-workspace
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, fixed Native root and observed main
+        id: binding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r23-evidence"; mkdir -p "$D"
+          test "$(git rev-parse HEAD^)" = '87eaf0bf69ab67ba04002e68a1e8bd6b0ec809c1'
+          test "$(git rev-parse HEAD^^{tree})" = '54d644236e9f78a834f50e72bcf814b10288f23a'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' research/minimal_core/integration/r66_r17_r23_prior_audit.py research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py .github/workflows/central-core-native-r66-r17-r23-exact-key-workspace.yml research/minimal_core/analysis/r66_r17_r23_reusable_exact_key_workspace_candidate_20261213.md | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r23_prior_audit.py')" = '30e9aa23dc0bb8f999b1d02425b35b4a26ac94ee'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py')" = '31bc993157e88b3895ab08c9290a4178a1d6e009'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r22_private_path_copy.py')" = '3f91a389efdb87ebf7899fa3fb0c437f96ec9d77'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r22_r2_prior_audit.py')" = '555a18474f18ac9c47ae8a0c7f3d299f9c8bbe10'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'e36c1ecb07fea51107cb4eeb7d1476aa445cc47f'
+          test "$(git rev-parse refs/remotes/origin/main)" = 'e36c1ecb07fea51107cb4eeb7d1476aa445cc47f'
+          test "$(git rev-parse 'e36c1ecb07fea51107cb4eeb7d1476aa445cc47f^{tree}')" = '066d0c86e6f54ee046e9eed844d64664b7b8c599'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r23-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          for name in ('research/minimal_core/integration/r66_r17_r23_prior_audit.py','research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py'):
+              p=Path(name)
+              for o in (0,1):
+                  compile(p.read_bytes(),str(p),'exec',dont_inherit=True,optimize=o)
+          PY
+          cp 'research/minimal_core/integration/r66_r17_r23_prior_audit.py' 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' 'research/minimal_core/analysis/r66_r17_r23_reusable_exact_key_workspace_candidate_20261213.md' "$D/"
+      - name: Reaudit R22 R2 NO_CHANGE and complete retained R21/R20 evidence
+        id: audit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r23-evidence"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16659074196/zip" -o "$RUNNER_TEMP/r20-failure.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15957991959/zip" -o "$RUNNER_TEMP/r23-originals.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16660513632/zip" -o "$RUNNER_TEMP/r21-completed.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16660019293/zip" -o "$RUNNER_TEMP/r22-r1-failure.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16660704491/zip" -o "$RUNNER_TEMP/r22-r2-completed.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r23_prior_audit.py' "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r22-r2-completed.zip" "$RUNNER_TEMP/r21-completed.zip" "$RUNNER_TEMP/r20-failure.zip" "$RUNNER_TEMP/r22-r1-failure.zip" > "$D/prior-audit.json"
+      - name: Compare original Shared with full recomputation in an owner-local key workspace
+        id: train
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r23-evidence"; T="$RUNNER_TEMP/r23-fixed"; Z="$RUNNER_TEMP/r23-originals.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' train "$T" "$Z" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' train "$T" "$Z" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' freeze "$D"
+      - name: Reobserve disjoint full typed key cohort after frozen admission
+        id: heldout
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r23-evidence"; T="$RUNNER_TEMP/r23-fixed"; Z="$RUNNER_TEMP/r23-originals.zip"
+          S="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["selected"] or "NO_CHANGE")' "$D/frozen.json")"
+          if [ "$S" = REUSABLE_EXACT_KEY_WORKSPACE ]; then
+            python3 -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' heldout "$T" "$Z" "$D" normal
+            python3 -O -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' heldout "$T" "$Z" "$D" optimized
+          else
+            test "$S" = NO_CHANGE
+          fi
+      - name: Recompute finite decision without Native adoption
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r23-evidence"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r23_reusable_exact_key_workspace.py' finish "$D"
+          python3 - "$D" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          a=json.loads((d/'prior-audit.json').read_bytes());r=json.loads((d/'result.json').read_bytes())
+          if a['R22_Git_files']!=10 or a['R20_prefix_rows']!={'parent':235,'child':243} or a['R20_active_observations']!=16 or a['R20_archive_members']!=1654 or a['status']!='R22_NO_CHANGE_AND_COMPLETE_PRIOR_REAUDITED' or a['R22_NO_CHANGE_preserved'] is not True:raise ValueError('R23_prior_scope')
+          if r['status']!='R23_SCOPED_REUSABLE_KEY_WORKSPACE_DIAGNOSTIC_COMPLETE' or r['native_cycle_executed'] is not False or r['full_native_performance_certified'] is not False:raise ValueError('R23_result_scope')
+          print(json.dumps(r,sort_keys=True))
+          PY
+      - name: Persist R23 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ steps.binding.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          TRAIN: ${{ steps.train.outcome }}
+          HELDOUT: ${{ steps.heldout.outcome }}
+          FINISH: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r23-exact-key-workspace-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          E="$RUNNER_TEMP/r23-evidence"; mkdir -p "$E"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={k:os.environ[k] for k in ('BINDING','AUDIT','TRAIN','HELDOUT','FINISH')}
+          r=json.loads((d/'result.json').read_bytes()) if (d/'result.json').is_file() else None
+          ok=all(v=='success' for v in steps.values()) and r is not None and os.environ['OBSERVED']=='e36c1ecb07fea51107cb4eeb7d1476aa445cc47f'
+          receipt=dict(status='R23_DIAGNOSTIC_COMPLETE' if ok else 'R23_DIAGNOSTIC_FAILURE',steps=steps,
+              tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+              runner=os.environ['RUNNER_NAME'],observed_main=os.environ['OBSERVED'],fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',
+              result=r,R23_attempt=1,R22_prior_reaudit_present=(d/'prior-audit.json').is_file() and (d/'prior-audit.json').stat().st_size>0,native_cycle_executed=False,full_original_native_oracle_completed=False,performance_certified=False,
+              current_main_certified=False,independent_runner_certified=False,authority=False,execution_permission=False,production_activation=False,
+              files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          (d/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R23 exact key-workspace diagnostic evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))['status']!='R23_DIAGNOSTIC_COMPLETE':raise ValueError('R23_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r23-exact-key-workspace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r23-evidence
+          if-no-files-found: error
