@@ -1,0 +1,22 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "arm": "original",
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "mode": "optimized",
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "original_R30_candidate": true,
+  "parent_process_cpu_ns": 46125021241,
+  "performance_certified": false,
+  "pid": 3855,
+  "production_activation": false,
+  "profile": null,
+  "qualification_results_cached": false,
+  "status": "PASS"
+}

@@ -1,0 +1,101 @@
+{
+  "active_now": false,
+  "actual_cgroup_cases": {
+    "direct-cpu": {
+      "cpu_usec": 21333,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 51145785,
+      "exit_code": -9,
+      "monitor_cpu_usec": 2480,
+      "refusal": "CPU_BUDGET"
+    },
+    "direct-nonzero": {
+      "cpu_usec": 15141,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 29441798,
+      "exit_code": 9,
+      "monitor_cpu_usec": 2223,
+      "refusal": "WORKER_NONZERO"
+    },
+    "direct-success": {
+      "cpu_usec": 38233,
+      "descendants_observed": 1,
+      "drained": true,
+      "elapsed_ns": 310070852,
+      "exit_code": 0,
+      "monitor_cpu_usec": 4272,
+      "refusal": null
+    },
+    "direct-wall": {
+      "cpu_usec": 12758,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 535095603,
+      "exit_code": -9,
+      "monitor_cpu_usec": 5407,
+      "refusal": "WALL_BUDGET"
+    },
+    "original-cpu": {
+      "cpu_usec": 21447,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 50323511,
+      "exit_code": -9,
+      "monitor_cpu_usec": 2769,
+      "refusal": "CPU_BUDGET"
+    },
+    "original-nonzero": {
+      "cpu_usec": 15791,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 27956292,
+      "exit_code": 9,
+      "monitor_cpu_usec": 2561,
+      "refusal": "WORKER_NONZERO"
+    },
+    "original-success": {
+      "cpu_usec": 37745,
+      "descendants_observed": 1,
+      "drained": true,
+      "elapsed_ns": 314436215,
+      "exit_code": 0,
+      "monitor_cpu_usec": 6190,
+      "refusal": null
+    },
+    "original-wall": {
+      "cpu_usec": 13032,
+      "descendants_observed": 0,
+      "drained": true,
+      "elapsed_ns": 537043215,
+      "exit_code": -9,
+      "monitor_cpu_usec": 7521,
+      "refusal": "WALL_BUDGET"
+    }
+  },
+  "adoption": false,
+  "all_members_reobserved_each_poll": true,
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "exact_counter_refusals": true,
+  "execution_permission": false,
+  "full_command_line_sha256_recomputed": true,
+  "future_only": true,
+  "identity_cpu_ns": {
+    "direct": 3535380,
+    "original": 11755555
+  },
+  "independent_runner_certified": false,
+  "monitor_helpers_restored": true,
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "original_observation_unchanged": true,
+  "performance_certified": false,
+  "poll_seconds": 0.02,
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "repeated_identity_comparisons": 300,
+  "status": "R37_R2_MONITOR_MECHANISM_PASS"
+}

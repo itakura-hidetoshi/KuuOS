@@ -1,0 +1,28 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "monitor_cpu_usec": {
+    "normal-original": 1396894,
+    "normal-sample13": 1266681,
+    "normal-sample23": 1139042,
+    "optimized-original": 1101620,
+    "optimized-sample13": 1209948,
+    "optimized-sample23": 1249746
+  },
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "original_R37_result": "R37_RESIDUAL_PARENT_OBSERVATION_COMPLETE",
+  "original_poll_and_checks_retained": true,
+  "performance_certified": false,
+  "prior_R1_failure_retained": true,
+  "prior_result_sha256": "ec322a53aad2ca2f0eef2715143bab661ef974070f5e41bd10fdc12f5696cd19",
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "status": "R37_R2_RESIDUAL_PARENT_OBSERVATION_COMPLETE"
+}
