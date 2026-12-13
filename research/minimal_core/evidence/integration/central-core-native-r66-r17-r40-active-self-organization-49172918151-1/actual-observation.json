@@ -1,0 +1,916 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "original_oracle_and_semantics_exact": true,
+  "pairs": {
+    "normal-1": {
+      "baseline": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "cpu_usec": 74435810,
+        "digest": null,
+        "meter_sha256": "0a05bb158991b8d3dd387ae3b6e82a21a9bd793117d6d52c6b1083701137a739",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4632433,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 384,
+          "evictions": 1822,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5957193,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "12429fd82c904a445e6d19c3dbf396915c5838c30f286e17b0e9d72c373d6c45"
+      },
+      "baseline_cpu_usec": 74435810,
+      "candidate": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "cpu_usec": 70264988,
+        "digest": {
+          "all_other_sha_calls_original": true,
+          "cycle_policy_not_cached": true,
+          "digest_only_key": false,
+          "full_byte_equality": true,
+          "guard_bypass": 0,
+          "length_only_index": true,
+          "min_bytes": 4096,
+          "original_alias_restored": true,
+          "outside_calls_original": 58760,
+          "peak_bytes": 1622391,
+          "peak_entries": 2,
+          "periodic_recheck_every": 128,
+          "process_local": true,
+          "stats": {
+            "calls": 13560,
+            "hit_bytes": 7326867093,
+            "hits": 9038,
+            "input_bytes": 7331394800,
+            "misses": 2,
+            "original_calls": 4593,
+            "rechecks": 71,
+            "size_bypass": 4520
+          },
+          "status": "EXACT_UNIFIED_ROOT_DIGEST_OBSERVED",
+          "unified_root_body_unchanged": true
+        },
+        "meter_sha256": "e725b95ede85518e7790bb429dc64ac2b7889ea00643adbdf5b7ca7754fdeb84",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4622401,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 382,
+          "evictions": 1824,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5947635,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "fb0a572bb5d92e060ee12d8caad897429bbae5d1d0a9fd8c9ea80573be4f09b8"
+      },
+      "candidate_cpu_usec": 70264988,
+      "gain": 0.056032466093940525,
+      "pass_margin": true
+    },
+    "normal-2": {
+      "baseline": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "cpu_usec": 73950235,
+        "digest": null,
+        "meter_sha256": "4cd19b1c0d33289440bd0e08477d508a9e452335ac08289f90f0d4fd501cf577",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4632433,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 384,
+          "evictions": 1822,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5957193,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "12429fd82c904a445e6d19c3dbf396915c5838c30f286e17b0e9d72c373d6c45"
+      },
+      "baseline_cpu_usec": 73950235,
+      "candidate": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "cpu_usec": 69359833,
+        "digest": {
+          "all_other_sha_calls_original": true,
+          "cycle_policy_not_cached": true,
+          "digest_only_key": false,
+          "full_byte_equality": true,
+          "guard_bypass": 0,
+          "length_only_index": true,
+          "min_bytes": 4096,
+          "original_alias_restored": true,
+          "outside_calls_original": 58760,
+          "peak_bytes": 1622391,
+          "peak_entries": 2,
+          "periodic_recheck_every": 128,
+          "process_local": true,
+          "stats": {
+            "calls": 13560,
+            "hit_bytes": 7326867093,
+            "hits": 9038,
+            "input_bytes": 7331394800,
+            "misses": 2,
+            "original_calls": 4593,
+            "rechecks": 71,
+            "size_bypass": 4520
+          },
+          "status": "EXACT_UNIFIED_ROOT_DIGEST_OBSERVED",
+          "unified_root_body_unchanged": true
+        },
+        "meter_sha256": "1a090343430b0538a097eedcdfa00ced9f6e45027afe7ced10c02e95bd546a04",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4622401,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 382,
+          "evictions": 1824,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5947635,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "fb0a572bb5d92e060ee12d8caad897429bbae5d1d0a9fd8c9ea80573be4f09b8"
+      },
+      "candidate_cpu_usec": 69359833,
+      "gain": 0.062074204361892815,
+      "pass_margin": true
+    },
+    "optimized-1": {
+      "baseline": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "cpu_usec": 74721317,
+        "digest": null,
+        "meter_sha256": "628225958a13d6efb580c5a2d1e3fb2d6a05230249b11a46045a97f3b16e1701",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4632433,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 384,
+          "evictions": 1822,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5957193,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "780221f885cd9c4585384ff223e52963f53e5ee6db009ec9a1cf2b2995712b2e"
+      },
+      "baseline_cpu_usec": 74721317,
+      "candidate": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "cpu_usec": 71519789,
+        "digest": {
+          "all_other_sha_calls_original": true,
+          "cycle_policy_not_cached": true,
+          "digest_only_key": false,
+          "full_byte_equality": true,
+          "guard_bypass": 0,
+          "length_only_index": true,
+          "min_bytes": 4096,
+          "original_alias_restored": true,
+          "outside_calls_original": 58760,
+          "peak_bytes": 1622391,
+          "peak_entries": 2,
+          "periodic_recheck_every": 128,
+          "process_local": true,
+          "stats": {
+            "calls": 13560,
+            "hit_bytes": 7326867093,
+            "hits": 9038,
+            "input_bytes": 7331394800,
+            "misses": 2,
+            "original_calls": 4593,
+            "rechecks": 71,
+            "size_bypass": 4520
+          },
+          "status": "EXACT_UNIFIED_ROOT_DIGEST_OBSERVED",
+          "unified_root_body_unchanged": true
+        },
+        "meter_sha256": "8fd072ed6a1133f6b1a8cc71a752f84d5c1d705903f59588185362ce2f394be2",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4622401,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 382,
+          "evictions": 1824,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5947635,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "7580a0c0a854b76db60493e63edd1b0d070cf28b06a7871e699c504a484847b6"
+      },
+      "candidate_cpu_usec": 71519789,
+      "gain": 0.04284624694181982,
+      "pass_margin": false
+    },
+    "optimized-2": {
+      "baseline": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "cpu_usec": 76029000,
+        "digest": null,
+        "meter_sha256": "cceeedc78ed65b28f07a666ebd863a185bf262a91ed9b66a41780e4f240c898b",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4632433,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 384,
+          "evictions": 1822,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5957193,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "780221f885cd9c4585384ff223e52963f53e5ee6db009ec9a1cf2b2995712b2e"
+      },
+      "baseline_cpu_usec": 76029000,
+      "candidate": {
+        "R6_private_digest_stats": {
+          "gitblob": {
+            "bypasses": 0,
+            "entries": 2,
+            "hits": 1324,
+            "key_bytes": 21437,
+            "misses": 2
+          },
+          "r22_sha": {
+            "bypasses": 0,
+            "entries": 28,
+            "hits": 21188,
+            "key_bytes": 381182,
+            "misses": 28
+          },
+          "sha": {
+            "bypasses": 0,
+            "entries": 12,
+            "hits": 9933,
+            "key_bytes": 161466,
+            "misses": 12
+          }
+        },
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "cpu_usec": 70977793,
+        "digest": {
+          "all_other_sha_calls_original": true,
+          "cycle_policy_not_cached": true,
+          "digest_only_key": false,
+          "full_byte_equality": true,
+          "guard_bypass": 0,
+          "length_only_index": true,
+          "min_bytes": 4096,
+          "original_alias_restored": true,
+          "outside_calls_original": 58760,
+          "peak_bytes": 1622391,
+          "peak_entries": 2,
+          "periodic_recheck_every": 128,
+          "process_local": true,
+          "stats": {
+            "calls": 13560,
+            "hit_bytes": 7326867093,
+            "hits": 9038,
+            "input_bytes": 7331394800,
+            "misses": 2,
+            "original_calls": 4593,
+            "rechecks": 71,
+            "size_bypass": 4520
+          },
+          "status": "EXACT_UNIFIED_ROOT_DIGEST_OBSERVED",
+          "unified_root_body_unchanged": true
+        },
+        "meter_sha256": "7418e6f1694aff219cc5642b6c17a5b2ac70e76e43f2ac15b3afe2103293300c",
+        "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc",
+        "shared": {
+          "accounted_cache_bytes": 4622401,
+          "bypasses": 4810,
+          "checked_overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py"
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py"
+            ]
+          ],
+          "cross_site_hits": 6501,
+          "entries": 382,
+          "evictions": 1824,
+          "hits": 587305,
+          "misses": 2206,
+          "overlap_pairs": [
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              3475
+            ],
+            [
+              "research/minimal_core/r23/memory_image.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              2784
+            ],
+            [
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              "research/minimal_core/r33_r3/bound_archive.py",
+              25
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r23/memory_image.py",
+              9
+            ],
+            [
+              "research/minimal_core/r33_r3/bound_archive.py",
+              "research/minimal_core/r3/typed_handoff_adapter.py",
+              208
+            ]
+          ],
+          "peak_accounted_cache_bytes": 5947635,
+          "periodic_and_overlap_rechecks": 2300
+        },
+        "worker_receipt_sha256": "7580a0c0a854b76db60493e63edd1b0d070cf28b06a7871e699c504a484847b6"
+      },
+      "candidate_cpu_usec": 70977793,
+      "gain": 0.06643789869655004,
+      "pass_margin": true
+    }
+  },
+  "performance_certified": false,
+  "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "status": "COMPLETE"
+}
