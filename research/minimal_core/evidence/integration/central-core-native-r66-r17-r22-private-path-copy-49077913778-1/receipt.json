@@ -1,0 +1,32 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "prior-audit.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r66_r17_r22_prior_audit.py": "235b7d29d0e82f2322ae5798b06a4b504b4f8e648fc68bf9b56bc7b31d7efe09",
+    "r66_r17_r22_private_path_copy.py": "fd6999f5f1d33bc8a7648f87b4bc9350663d9f94317c9de455de34236d0cac21",
+    "r66_r17_r22_private_path_copy_candidate_20261213.md": "bcc545089fe1bbd0976ed1b924209f0057a0e01e6aba5d167621fdeee61de4b6"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "native_cycle_executed": false,
+  "observed_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": null,
+  "run_id": "49077913778",
+  "runner": "GitHub Actions 1000449398",
+  "status": "R22_DIAGNOSTIC_FAILURE",
+  "steps": {
+    "AUDIT": "failure",
+    "BINDING": "success",
+    "FINISH": "skipped",
+    "HELDOUT": "skipped",
+    "TRAIN": "skipped"
+  },
+  "tested_head": "9be49c2f7fa3e7cef62410781960db9240171414"
+}
