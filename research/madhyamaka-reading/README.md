@@ -243,3 +243,4 @@
 - 10.03：[消火条件の被覆と常燃の条件](readings/10-03.md)・[Lean単体検査](verification/10-03-lean-web-01.md)。
 - 10.04：[可燃と呼ぶこと、焼く働きを説明すること](readings/10-04.md)・[Lean単体検査](verification/10-04-lean-web-01.md)。
 - 10.05：[不要・不達・不滅を分ける](readings/10-05.md)・[Lean単体検査](verification/10-05-lean-web-01.md)。
+- 10.06：[反例と類推を分ける](readings/10-06.md)・[Lean単体検査](verification/10-06-lean-web-01.md)。
