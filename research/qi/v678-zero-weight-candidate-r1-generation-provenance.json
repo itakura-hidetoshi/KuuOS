@@ -1,0 +1,120 @@
+{
+  "assumption_weakening": false,
+  "authorization": "User authorized continued development and GitHub writes. Parent agent explicitly released candidate authoring only after actual prior-review publication audit.",
+  "candidate_generated": true,
+  "canonical_commit": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "created_at_jst": "2026-12-13T10:34:56.648914+09:00",
+  "created_at_utc": "2026-12-13T01:34:56.648914+00:00",
+  "declarations": [
+    {
+      "kind": "theorem",
+      "name": "KUOS.Architecture.QiC60SharedEdgeV678.selectedV678ZeroWeightStep",
+      "role": "necessary_supporting_generator_lemma"
+    },
+    {
+      "kind": "theorem",
+      "name": "KUOS.Architecture.QiC60SharedEdgeV678.selectedV678ZeroWeightEqToHom",
+      "role": "single_requested_target"
+    }
+  ],
+  "direct_lean_checked": false,
+  "formal_subtree": "7ec96d0038919bded842144684d2e2a2fb7457b3",
+  "full_transitive_proof_dependencies_verified": false,
+  "independent_ci": false,
+  "isiso_iff_included": false,
+  "known_elaboration_risks": [
+    "Dependent native-five induction motive across variable r/s/f/g and source/target indices is not yet checked by Lean.",
+    "Dependent endpoint substitutions and definitional identification of projected objects with contextual-functor images are not yet checked by Lean.",
+    "Product-category identity reduction in the vcomp case is not yet checked by Lean."
+  ],
+  "lean_lsp_mcp_version": "0.30.0",
+  "lean_version": "v4.30.0-rc2",
+  "mathlib_commit": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "merge_authority": false,
+  "new_relations": false,
+  "next_action": "Bind this exact authored payload to a fresh actual CodeAI research request; require that candidate admission before Sandbox real Lean MCP and direct Lean/Lake checks.",
+  "novelty_certified": false,
+  "parent_preflight": {
+    "all_prior_review_gates_satisfied": true,
+    "prior_provider_result": "DEFER_WITH_ZERO_CANDIDATES",
+    "prior_receipt_is_not_admission_for_this_candidate": true,
+    "publication": {
+      "artifact": 16648534826,
+      "attempt": 1,
+      "completed_at": "2026-12-13T01:29:30Z",
+      "crc_entries": 28,
+      "crc_failures": 0,
+      "head": "75e4a7dd0cd2d4f9e6d5a9a86651ba34ed3ae13e",
+      "job": 150880299734,
+      "run": 49051155452,
+      "runner": 1000449317,
+      "sha256": "6e17dcb8b194a16e8a53233ab219b609bf0ea2e69e9ec02d91dfb7dbea2f13d0",
+      "size": 107893
+    },
+    "publication_audit_path": "research/qi/v678-current-research-preflight-r1-publication-audit.json",
+    "publication_audit_sha256": "175ee6d7fc7cbe2643b9462bfffb54ab2093e0c4767195f59abd71472f69ea6d",
+    "receipt_digest": "13be84c1642063c029efc15afc6548450a5bf9c02ed13f7cdb5489da950df17d",
+    "target_bound_review_hint": true
+  },
+  "pinned_api_reads": [
+    {
+      "api": "Nat.eq_zero_of_add_eq_zero",
+      "blob": "bd28e4a4374bd557d71cd5c7db2352c1b6a84f60",
+      "path": "src/Init/Data/Nat/Basic.lean",
+      "ref": "v4.30.0-rc2",
+      "repository": "leanprover/lean4"
+    },
+    {
+      "api": "CategoryTheory.eqToHom_trans and eqToHom_refl",
+      "path": "Mathlib/CategoryTheory/EqToHom.lean",
+      "ref": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+      "repository": "leanprover-community/mathlib4"
+    }
+  ],
+  "positive_weight_obstruction_included": false,
+  "proof_authority": false,
+  "proof_structure": [
+    "Analyze genuine NativeV621Five by structural induction, jointly producing equality of raw endpoints and equality of the projected arrow with eqToHom.",
+    "Use existing v6.75 composition and contextual functors and existing v6.76 genuine bifunctor map_id for the zero-capable constructors. All other constructors have weight one.",
+    "Use existing selectedV676Induction and selectedV677WeightComp/Step to pass to arbitrary arrows in the unchanged quotient."
+  ],
+  "real_mcp_checked": false,
+  "research_admission_granted": false,
+  "sandbox_executed": false,
+  "schema": "kuuos.qi.v678.zero_weight_candidate_generation_provenance.r1",
+  "source": {
+    "bytes": 5427,
+    "lines": 124,
+    "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityObstructionV6_78.lean",
+    "sha256": "2dc6fbce26ecc42f70a454219c3feb58dcfb8949fab7c7e4612c2ecf9fa77158"
+  },
+  "status": "AUTHORED_UNADMITTED_UNTESTED",
+  "target": "For any objects X,Y of the unchanged SelectedV675Space f g and any arrow u:X⟶Y, selectedV677Weight f g u=0 implies ∃h:X=Y, u=CategoryTheory.eqToHom h, using the actual NativeV621Five grammar and existing v6.75 relations only.",
+  "unchanged_source_dependencies": [
+    {
+      "git_blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "sha256": "7988990657a811990324eb247e7e082251df262d0ea579961df4eee804577e54"
+    },
+    {
+      "git_blob": "c5971dcbdaf83828b6df62e094144bf8d1472082",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.lean",
+      "sha256": "da39415a052b3b7d16868861ce4188049200ec46d9ed5271a29088f81daabf60"
+    },
+    {
+      "git_blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "sha256": "33b9637a9bcab2d86cbb278cd2b7fc247b63829f2c417f3f9cd14a28b41200d8"
+    },
+    {
+      "git_blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "sha256": "62efe56a05825fd33914d7f2c57be058ee58f993fb204fcc4b077bffd0789a2d"
+    },
+    {
+      "git_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0"
+    }
+  ]
+}

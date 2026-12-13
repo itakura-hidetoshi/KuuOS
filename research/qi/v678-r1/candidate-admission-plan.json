@@ -1,0 +1,64 @@
+{
+  "IsIso_iff_deferred": true,
+  "admitted_target_path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityObstructionV6_78.lean",
+  "authored_payload_path": "research/qi/v678-r1/candidate-source.lean",
+  "authored_source_bytes": 5431,
+  "authored_source_git_blob": "1386d134ac4a180208896e62d51b1d18a2e7a50d",
+  "authored_source_sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd",
+  "completed_preflight": {
+    "artifact": 16648534826,
+    "candidate_generated": false,
+    "receipt_digest": "13be84c1642063c029efc15afc6548450a5bf9c02ed13f7cdb5489da950df17d",
+    "research_admission_granted": false,
+    "run": 49051155452,
+    "sha256": "6e17dcb8b194a16e8a53233ab219b609bf0ea2e69e9ec02d91dfb7dbea2f13d0",
+    "unchanged": true
+  },
+  "corrected_local_admission_receipt_path": "research/qi/v678-r1/corrected-authored-admission-receipt.json",
+  "execution_authority": false,
+  "expected_declarations": [
+    "KUOS.Architecture.QiC60SharedEdgeV678.selectedV678ZeroWeightStep",
+    "KUOS.Architecture.QiC60SharedEdgeV678.selectedV678ZeroWeightEqToHom"
+  ],
+  "full_transitive_proof_dependencies_verified": false,
+  "initial_authored_history": {
+    "admission_receipt_path": "research/qi/v678-r1/initial-authored-admission-receipt.json",
+    "initial_admission_does_not_cover_corrected_bytes": true,
+    "source_bytes": 5427,
+    "source_path": "research/qi/v678-r1/initial-authored-source.lean",
+    "source_sha256": "2dc6fbce26ecc42f70a454219c3feb58dcfb8949fab7c7e4612c2ecf9fa77158",
+    "static_correction_path": "research/qi/v678-r1/static-correction-r1.json"
+  },
+  "local_admission_evidence_pack_path": "research/qi/v678-r1/local-codeai-admission-evidence-pack-r1.json",
+  "merge_authority": false,
+  "necessary_typed_helper": "Zero-weight native five-cells yield endpoint equality and the corresponding quotient-step identity transport.",
+  "novelty_certified": false,
+  "old_v05_gate_status": "HOLD_REOBSERVE_KERNEL",
+  "original_gate_path": [
+    "v0.6 current selected kernel review",
+    "v0.3 exact library review",
+    "v0.2 actual subject review",
+    "v0.1 source comparison",
+    "original CodeAI structured-edit synthesis",
+    "original candidate patch envelope"
+  ],
+  "patch_rule": "Exactly one ADD file; saved original CodeAI patch must reapply to identical authored bytes in an isolated directory before formal evaluation.",
+  "proof_authority": false,
+  "provider": "Authored exact-source structured ADD response returned by a local adapter. No live external model invocation is claimed.",
+  "schema": "kuuos.qi.v678.fresh_candidate_admission_plan.r1",
+  "source_context_files": 90,
+  "source_head": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "source_tree": "57741fbcd5075cad151a5a8b3700e6e0305bccf0",
+  "status": "PLAN_NOT_A_PROOF_CERTIFICATE",
+  "subsequent_requirements": [
+    "Real Lean MCP",
+    "Direct Lean",
+    "Lake/import check",
+    "Standard axiom audit",
+    "Separate-runner independent certification",
+    "Governance before merge"
+  ],
+  "target": "For arbitrary u:X⟶Y in unchanged SelectedV675Space f g, selectedV677Weight f g u=0 implies ∃h:X=Y, u=eqToHom h.",
+  "target_count": 1,
+  "transition": "A new user-authorized generation intent links the earlier preflight intent. The old no-generation restriction describes that preflight stage and is not rewritten."
+}

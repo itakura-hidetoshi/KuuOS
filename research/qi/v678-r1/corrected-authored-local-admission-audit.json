@@ -1,0 +1,90 @@
+{
+  "admission_receipt": {
+    "bytes": 2257,
+    "canonical_json_digest": "1fefa2c89f2b41ae5017538b1b1a5e6d30d509ec6861d9b031e66fa79fa602d0",
+    "git_blob": "fe96e0724db87ea05692101dbd1fdc52439800d4",
+    "repository_path": "research/qi/v678-r1/corrected-authored-admission-receipt.json",
+    "sha256": "80630858c4d277c0e77e7a2e9559cd546015d04267603f5fec11544d98e1e1e9"
+  },
+  "candidate_generated": true,
+  "canonical_source_unchanged": true,
+  "created_at_utc": "2026-12-13T01:44:05.088843+00:00",
+  "current_plan": {
+    "bytes": 3349,
+    "git_blob": "ef6fe51d291743727ef874d7e891e92e6841385d",
+    "repository_path": "research/qi/v678-r1/candidate-admission-plan.json",
+    "sha256": "c5a80e284f1b3a8a65133e57632c6d7a00af06071f4be79ad0183775fa7b37d2"
+  },
+  "direct_lean_checked": false,
+  "evidence_pack": {
+    "bytes": 1173428,
+    "git_blob": "a070cd3d20f03021cbcb3bc6052afcbc0a8a5cb9",
+    "raw_parent_metadata_records_verified": 4,
+    "reconstructed_raw_files_verified": 34,
+    "repository_path": "research/qi/v678-r1/local-codeai-admission-evidence-pack-r1.json",
+    "sha256": "8a3b25bfdb11009320b4b12dbeac1032f7968582982e0734b02f44feee664f24"
+  },
+  "execution_authority": false,
+  "external_model_called": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "gate_publication": {
+    "artifact": 16649011058,
+    "attempt": 1,
+    "crc_count": 19,
+    "head": "a0c3ee00403f10c9b9e1834cd6ddbfbb116f04bf",
+    "job": 150875830212,
+    "run": 49049792262,
+    "runner": 1000449312,
+    "sha256": "7331b9061f33c5208185f4dbdff1cb7cce051786b8db1b536a55696484fb1eaa",
+    "size": 114316
+  },
+  "generation_request_digest": "ac2262881a15cc65e3386b51b87f743a260cced090d493e18fae81b1b022cde2",
+  "helper": {
+    "bytes": 23774,
+    "git_blob": "297200fbbb975387dce35903d383ca2ce1692f7b",
+    "repository_path": "scripts/qi_v678_candidate_admission_r1.py",
+    "sha256": "18b32df3723798d89847ea9e1e8ecb427c9beed173bb1c57e2755b3a64083232"
+  },
+  "initial_evidence_unchanged": true,
+  "initial_receipt_sha256": "018dced03a7f8a134bb737a0160ecd948549ef19e125f3442f917647e885d69b",
+  "initial_source_sha256": "2dc6fbce26ecc42f70a454219c3feb58dcfb8949fab7c7e4612c2ecf9fa77158",
+  "local_execution_directory": "local-candidate-admission-static-r1",
+  "merge_authority": false,
+  "new_intent_digest": "c03e2ddcfb94ccf6147d90f8861947600a89b7e444d2ba9d886b4f8ad4f9f2d4",
+  "novelty_certified": false,
+  "observed_elapsed_seconds": 36.53145162600049,
+  "old_v05_gate_status": "HOLD_REOBSERVE_KERNEL",
+  "original_patch_sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a",
+  "preflight_publication": {
+    "artifact": 16648534826,
+    "attempt": 1,
+    "crc_count": 28,
+    "head": "75e4a7dd0cd2d4f9e6d5a9a86651ba34ed3ae13e",
+    "job": 150880299734,
+    "receipt_digest": "13be84c1642063c029efc15afc6548450a5bf9c02ed13f7cdb5489da950df17d",
+    "run": 49051155452,
+    "runner": 1000449317,
+    "sha256": "6e17dcb8b194a16e8a53233ab219b609bf0ea2e69e9ec02d91dfb7dbea2f13d0",
+    "size": 107893
+  },
+  "prepared_response_created_epoch": 1797126067,
+  "proof_authority": false,
+  "proof_certified": false,
+  "provider_callback_invoked_epoch": 1797126104,
+  "provider_calls": 1,
+  "real_mcp_checked": false,
+  "research_candidate_admission": true,
+  "saved_patch_reapplied_exactly": true,
+  "schema": "kuuos.qi.v678.corrected_local_admission_audit.r1",
+  "source": {
+    "bytes": 5431,
+    "git_blob": "1386d134ac4a180208896e62d51b1d18a2e7a50d",
+    "repository_path": "research/qi/v678-r1/candidate-source.lean",
+    "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+  },
+  "source_head": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "source_tree": "57741fbcd5075cad151a5a8b3700e6e0305bccf0",
+  "static_correction_sha256": "ba591b1a6d888c095b85f369d1e193f2d5deb274af4abaabe3cd2a4467309836",
+  "status": "CORRECTED_AUTHORED_BYTES_CODEAI_ADMITTED_NOT_CERTIFIED",
+  "supported_candidate_count": 1
+}
