@@ -241,3 +241,4 @@
 - 10.01：[役割、別異性、独立性、言説](readings/10-01.md)・[Lean単体検査](verification/10-01-lean-web-01.md)。
 - 10.02：[一条件への非依存、常燃、人功、作用対象](readings/10-02.md)・[Lean単体検査](verification/10-02-lean-web-01.md)。
 - 10.03：[消火条件の被覆と常燃の条件](readings/10-03.md)・[Lean単体検査](verification/10-03-lean-web-01.md)。
+- 10.04：[可燃と呼ぶこと、焼く働きを説明すること](readings/10-04.md)・[Lean単体検査](verification/10-04-lean-web-01.md)。
