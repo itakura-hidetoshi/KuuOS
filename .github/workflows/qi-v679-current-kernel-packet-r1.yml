@@ -1,0 +1,59 @@
+name: Qi v6.79 current-scope kernel packet v0.7 R1
+on:
+  push:
+    branches:
+      - validation/qi-v679-current-kernel-packet-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v6
+        with:
+          ref: e36c1ecb07fea51107cb4eeb7d1476aa445cc47f
+          path: canonical
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Retrieve exact successful archives and current GitHub main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v679-packet-v07"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" job="$3" artifact="$4"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$e/$label-job.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v679-packet-$label.zip"
+          }
+          retrieve sandbox 49068043262 150934884594 16657169577
+          retrieve independent 49070127004 150941515423 16658672839
+          retrieve predecessor 49047260475 150867576289 16647926737
+          git -C proposal show 0108034e650cd4a172f5653cd5f06519ec71c24f:runtime/kuuos_codeai_prior_proof_kernel_memory_v0_6.py > "$RUNNER_TEMP/fixed-v06-lookup.py"
+          test "$(git -C proposal hash-object "$RUNNER_TEMP/fixed-v06-lookup.py")" = c08ca756a95909063fa88cd72b3a7adffec6e8ee
+      - name: Rebuild all 29 selected source bindings and fixed v0.7 packet; test research route with HOLD only
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v679_current_kernel_packet_r1.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_7.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_7.py
+          python3 proposal/scripts/qi_v679_current_kernel_packet_r1.py canonical proposal
+      - name: Preserve packet, exact member audit and refusal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v679-current-kernel-packet-v07-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v679-packet-v07/
+          if-no-files-found: warn
+          retention-days: 30

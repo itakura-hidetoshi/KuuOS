@@ -1,0 +1,43 @@
+{
+  "schema": "qi-v679-v07-fixed-packet-local-reconstruction-v1",
+  "scope_head": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "scope_tree": "066d0c86e6f54ee046e9eed844d64664b7b8c599",
+  "catalog_digest": "df616864dbcb941e3d81c18d1574a226a6b1fc089670cd9f742bb9823b17ff44",
+  "packet_digest": "bbda8d33d1c98fc893c886f874ab9d568adc6862fc4a8a58a728d5511c088c71",
+  "packet_pin_basis": "locally reconstructed from fixed downloaded artifact bytes; CI reconstruction and gate certification still pending",
+  "archives": {
+    "sandbox": {
+      "run": 49068043262,
+      "artifact": 16657169577,
+      "size": 36408245,
+      "sha256": "482ca8fc85398cdc0cc742a18b65c4e7fc883bc776d7ef12df6af0f5f1f506a4",
+      "crc_count": 116
+    },
+    "independent": {
+      "run": 49070127004,
+      "artifact": 16658672839,
+      "size": 41661741,
+      "sha256": "4541e41c7ce8a63dd1241556926e6c8536e02c6b2ecab609baf0f370028b5dff",
+      "crc_count": 168
+    },
+    "predecessor": {
+      "run": 49047260475,
+      "artifact": 16647926737,
+      "size": 111889,
+      "sha256": "4bed862e52643d55470fdfde40a1859520a3ff1f86d6b7c7fbc65da4982dc3ed",
+      "crc_count": 19
+    }
+  },
+  "independent_comparison_digest": "3bb1dbd4df7c98fe7479ec5cec196c333de27b064d7e18e8fc681cc2d83c87e8",
+  "scope_refresh_digest": "488bf3116e50629ebf1fe973d5e9c22e7b23a510bd37051209ee3de14bcc57ec",
+  "sandbox_independent_exact_member_comparisons": 24,
+  "old_raw_observations_equal": 27,
+  "current_source_selection_count": 29,
+  "independent_zip_crc_count": 168,
+  "all_crc_verified": true,
+  "full_type_raw_logs_streamed": true,
+  "predecessor_packet_immutable": true,
+  "actual_mathematical_research_admission": false,
+  "candidate_generated": false,
+  "proof_authority": false
+}
