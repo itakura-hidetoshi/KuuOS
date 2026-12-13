@@ -236,3 +236,4 @@
 - 09.08：[同じ人、異なる作用、別の前提](readings/09-08.md)・[Lean単体検査](verification/09-08-lean-web-01.md)。
 - 09.09：[共在と同時活動は別](readings/09-09.md)・[Lean単体検査](verification/09-09-lean-web-01.md)。
 - 09.10：[先行条件と、それを取る者](readings/09-10.md)・[Lean単体検査](verification/09-10-lean-web-01.md)。
+- 09.11：[本住の否定はどこまで及ぶか](readings/09-11.md)・[Lean単体検査](verification/09-11-lean-web-01.md)。
