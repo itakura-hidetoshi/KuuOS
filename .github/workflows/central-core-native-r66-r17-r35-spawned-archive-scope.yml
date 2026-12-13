@@ -1,0 +1,198 @@
+name: Central Core Native R66 R17 R35 spawned archive scope Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r35-spawned-archive-scope.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SRC: research/minimal_core/integration/r66_r17_r35_spawned_archive_scope.py
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PIN_MAIN: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only candidate and reaudit R34 exact evidence
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r35-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = '33d7c58c328fdce11ea326096736bcac878ec0cd'
+          test "$(git rev-parse HEAD^^{tree})" = '3a499dea7146781f3293d2abb57409a06f74e431'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SRC" 'research/minimal_core/analysis/r66_r17_r35_spawned_archive_scope_20261214.md' '.github/workflows/central-core-native-r66-r17-r35-spawned-archive-scope.yml' | sort)"
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r34_joint_demand_preflight.py)" = '16e0de04aced4bec8ff6329f10251e08399f026d'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$PIN_MAIN"
+          for ref in 78697db8eae1471c7291e5d3c8d204175c529a73 17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          test "$(git rev-parse '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9^{tree}')" = 'bf336f0714dd747d2c0cfbbb184d1320e67882a3'
+          git worktree add --detach "$RUNNER_TEMP/r35-root" 78697db8eae1471c7291e5d3c8d204175c529a73
+          cp "$SRC" research/minimal_core/analysis/r66_r17_r35_spawned_archive_scope_20261214.md "$E/"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49120442298" -o "$RUNNER_TEMP/r34r2-run.json"
+          python3 - "$RUNNER_TEMP/r34r2-run.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          if not (x["id"]==49120442298 and x["head_sha"]=="c44696d22bcf82155f87e9937b4030aa2085ef6f" and x["conclusion"]=="success" and x["status"]=="completed"):raise ValueError("R34_scope")
+          PY
+          python3 -I -B "$REPAIR" download 16678378338 "$RUNNER_TEMP/r34r2.zip" "$E/download-r34.json"
+          python3 -I -B "$SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r34r2.zip" "$E/r34-audit.json"
+      - name: Restore exact historical source and fixture domain without overwriting root
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r35-evidence"; T="$RUNNER_TEMP/r35-root"
+          python3 -I -B research/minimal_core/integration/r66_r17_r31_parent_integration_bridge.py stage "$T" "$E"
+          test "$(git hash-object "$E/fixture-stage.json")" = '033634fb497937027221641e935b8ae940bfd042'
+          test -z "$(git -C "$T" diff --name-only HEAD)"
+      - name: Execute actual spawned archive startup and original current-read fixture boundaries
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r35-evidence"; T="$RUNNER_TEMP/r35-root"
+          python3 -I -B "$SRC" run "$T" "$E" normal
+          python3 -I -B -O "$SRC" run "$T" "$E" optimized
+          test -z "$(git -C "$T" diff --name-only HEAD)"
+      - name: Reconcile original, scope-only and cache arms against original performance baseline
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" finish "$RUNNER_TEMP/r35-evidence"
+      - name: Persist evidence-only repair or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          RETRY: ${{ steps.measure.outcome }}
+          AUDIT: ${{ steps.compare.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r35-evidence"; mkdir -p "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r35-spawned-archive-scope-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("BIND","STAGE","RETRY","AUDIT")}
+          a=json.loads((d/"result.json").read_bytes()) if (d/"result.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R35_SPAWNED_ARCHIVE_SCOPE_COMPLETE" and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R35_SPAWN_PREUPLOAD_REAUDIT_PASS" if ok else "R35_SPAWN_PREUPLOAD_FAILURE",
+                 steps=steps,tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+                 attempt=os.environ["GITHUB_RUN_ATTEMPT"],runner=os.environ["RUNNER_NAME"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",new_zip_certified=False, historical_performance_remeasured=False,
+                 original_candidate_changed=False,performance_remeasured=False,independent_runner_certified=False,
+                 native_whole_cycle_executed=False,performance_certified=False,authority=False,adoption=False,
+                 execution_permission=False,production_activation=False,
+                 files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file()})
+          with (d/"receipt.json").open("x") as f: f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R35 spawned archive scope evidence-only reaudit or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R35_SPAWN_PREUPLOAD_REAUDIT_PASS":raise ValueError("R35_SPAWN_preupload_failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r35-spawned-archive-scope-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r35-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Verify newly uploaded ZIP with bounded 404 retry and exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r35-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r35.zip" "$F/download-r2.json"
+          python3 -I -B "$REPAIR" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r35.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final ZIP verification receipt or obstruction separately
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r35-final"; mkdir -p "$F"
+          D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$F" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("PERSIST","UPLOAD","FINALZIP")}
+          a=json.loads((d/"final-zip-audit.json").read_bytes()) if (d/"final-zip-audit.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R33_R2_UPLOADED_ZIP_PASS" and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R35_SPAWN_EVIDENCE_REPAIR_PASS" if ok else "R35_SPAWN_EVIDENCE_REPAIR_FAILURE",steps=steps,
+                 tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                 runner=os.environ["RUNNER_NAME"],artifact_id=os.environ["ARTIFACT"],artifact_digest=os.environ["DIGEST"],
+                 evidence_commit=os.environ["COMMIT"],evidence_tree=os.environ["TREE"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",spawned_archive_scope_certified=ok,performance_remeasured=False,
+                 independent_runner_certified=False,performance_certified=False,native_whole_cycle_executed=False,
+                 adoption=False,authority=False,execution_permission=False,production_activation=False,
+                 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file()})
+          with (d/"receipt.json").open("x") as f:f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R35 spawned archive scope final ZIP audit receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R35_SPAWN_EVIDENCE_REPAIR_PASS":raise ValueError("R35_SPAWN_final_failure")
+          PY
