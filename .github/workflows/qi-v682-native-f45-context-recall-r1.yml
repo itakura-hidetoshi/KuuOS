@@ -1,0 +1,57 @@
+name: Qi v6.82 R1 exact native F45 context prior-proof recall
+on:
+  push:
+    branches:
+      - validation/qi-v682-native-f45-context-recall-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve independently certified v0.9 and fixed catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v682-recall-inputs"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" art="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$a/$label.zip"
+          }
+          retrieve packet 49119471898 16678522694
+          retrieve catalog 49083969331 16663886099
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151097234211" > "$a/packet-job.json"
+      - name: Rebuild actual canonical catalog and acquire all relevant review inputs
+        run: |
+          set -euo pipefail
+          python3 -m py_compile harness/scripts/qi_v682_native_f45_context_recall_r1.py
+          python3 harness/scripts/qi_v682_native_f45_context_recall_r1.py canonical harness "$RUNNER_TEMP/qi-v682-recall-inputs" "$RUNNER_TEMP/qi-v682-recall"
+      - name: Preserve actual review receipts and exact source texts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-f45-context-recall-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-recall/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
