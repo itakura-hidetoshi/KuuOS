@@ -1,0 +1,49 @@
+name: Qi v6.82 root charge reviewed gate assessment R1
+on:
+  push:
+    branches:
+      - validation/qi-v682-root-charge-reviewed-gate-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assessment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact root recall and independently certified v0.9
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v682-reviewed-gate-inputs"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16699203015/zip" > "$a/recall.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16678522694/zip" > "$a/packet.zip"
+      - name: Bind 59 reviewed declarations and assess actual research gates
+        run: |
+          set -euo pipefail
+          python3 -m py_compile harness/scripts/qi_v682_root_charge_reviewed_gate_r1.py
+          python3 harness/scripts/qi_v682_root_charge_reviewed_gate_r1.py canonical harness "$RUNNER_TEMP/qi-v682-reviewed-gate-inputs" "$RUNNER_TEMP/qi-v682-reviewed-gate"
+      - name: Preserve actual gate statuses and remaining review obligations
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-root-charge-reviewed-gate-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-reviewed-gate/
+          if-no-files-found: error
+          retention-days: 30
