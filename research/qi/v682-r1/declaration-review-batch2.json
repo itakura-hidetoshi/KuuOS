@@ -1,0 +1,313 @@
+{
+  "schema": "kuuos.qi.v682.declaration-review-batch2.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall_artifact": 16681283448,
+  "recall_receipt_digest": "cf9e970fb6ea6a85e98fcfddf456675a349499f12ae632ed595b39c441811f76",
+  "worklist_sha256": "adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e",
+  "previous_review_binding": {
+    "artifact": 16686715645,
+    "member": "partial-review-binding.json",
+    "sha256": "367a9257840f0d81882961e1507345e3919439a34f9b5109f7697f90ef8139d2",
+    "bound_count": 78
+  },
+  "method": "Read actual canonical source text in previous certified recall archive. Compare exact path, Git blob, declaration and line against saved worklist excluding 78 previously bound IDs. Each assertion is mathematical review, not new proof certification.",
+  "reviewed_entries": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 278,
+      "declaration": "nativeGK4AF_seam_sound",
+      "relation": "prerequisite",
+      "comparison": "Matrix invariant across all 14 structural seam constructors including both context congruences and distribution. Does not construct full F55 transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 314,
+      "declaration": "nativeGK4AF_structural_sound",
+      "relation": "prerequisite",
+      "comparison": "All three structural comparison tags preserve matrix value by actual induction. Another necessary obstruction test, not a sufficient condition for comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 337,
+      "declaration": "nativeGK4AFP92Value",
+      "relation": "distinct",
+      "comparison": "Quotient.lift of original matrix observer on P92B with its soundness, not context between original categories."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 349,
+      "declaration": "nativeGK4AFStructuralValue",
+      "relation": "prerequisite",
+      "comparison": "Existing structural-quotient matrix observation via actual full comparison soundness; can distinguish any concrete matrix-separated classes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 371,
+      "declaration": "nativeGK4AF_commutes",
+      "relation": "distinct",
+      "comparison": "P92B-to-structural observation square reduces on representatives; not an outer context square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AFMatrixInvariant.lean",
+      "blob": "d9f9ba75f4b8169e4035aacf63235267759f6e3a",
+      "line": 380,
+      "declaration": "nativeGK4AFStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Structural class composition maps to ordered matrix product, by induction on each quotient; does not equate opposite orders."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4FTwoInfiniteQuotientFibers.lean",
+      "blob": "bc47dd37a8d0f51e9820575526fe43fadc9abb9c",
+      "line": 151,
+      "declaration": "nativeGK4FStructural_zero_rotation_iff",
+      "relation": "prerequisite",
+      "comparison": "Full structural comparison preserves zero vs positive physical rotations, by original P92B and actual seam preservation. No claim exact positive rotation counts agree."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4FTwoInfiniteQuotientFibers.lean",
+      "blob": "bc47dd37a8d0f51e9820575526fe43fadc9abb9c",
+      "line": 213,
+      "declaration": "nativeGK4FPositiveTower_seam_to_backtrack",
+      "relation": "prerequisite",
+      "comparison": "Actual seam via precompose of unit tower comparison then rightUnit. Specific original endpoint transport, not arbitrary outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4FTwoInfiniteQuotientFibers.lean",
+      "blob": "bc47dd37a8d0f51e9820575526fe43fadc9abb9c",
+      "line": 242,
+      "declaration": "nativeGK4F_structural_quotient_not_subsingleton",
+      "relation": "obstruction",
+      "comparison": "Given witnessed LocalRotation, structural self-Hom contains distinct zero/positive classes; preserve this noncollapse."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4FTwoInfiniteQuotientFibers.lean",
+      "blob": "bc47dd37a8d0f51e9820575526fe43fadc9abb9c",
+      "line": 321,
+      "declaration": "nativeGK4F_physical_north_structural_not_subsingleton",
+      "relation": "obstruction",
+      "comparison": "Specializes previous no-subsingleton to genuine north rotation. Does not yet compare ordered left-right contexts."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+      "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+      "line": 224,
+      "declaration": "nativeGK4W_seam_charge_sound",
+      "relation": "prerequisite",
+      "comparison": "All explicit structural seams preserve signed cast-minus-rotation charge; context distribution and congruence use actual original syntax."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+      "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+      "line": 260,
+      "declaration": "nativeGK4W_structural_charge_sound",
+      "relation": "prerequisite",
+      "comparison": "Three-tag induction preserves signed charge for full structural comparison; equality alone supplies no witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 225,
+      "declaration": "nativeGK4ZBackward_seam_sound",
+      "relation": "prerequisite",
+      "comparison": "Actual all-seam recursion conserves backward count; context congruence invokes induction hypothesis."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 259,
+      "declaration": "nativeGK4ZBackward_structural_sound",
+      "relation": "prerequisite",
+      "comparison": "Full three-constructor comparison preserves count by original/seam preservation and transitivity."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 284,
+      "declaration": "nativeGK4ZBackwardP92",
+      "relation": "distinct",
+      "comparison": "Original P92B quotient observer to Nat via actual comparison soundness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 296,
+      "declaration": "nativeGK4ZBackwardStructural",
+      "relation": "prerequisite",
+      "comparison": "GK4E structural quotient observer to Nat by full witness soundness. Not a higher witness constructor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 316,
+      "declaration": "nativeGK4ZBackward_commutes",
+      "relation": "distinct",
+      "comparison": "Compatibility of backward-count observer with P92B-to-structural comparison, not outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ZBackwardCountInvariant.lean",
+      "blob": "3427e6fa922fbe0320fa1f323f1f383292019622",
+      "line": 327,
+      "declaration": "nativeGK4ZBackwardStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Backward count additive under actual structural composition. Commutative observation cannot alone distinguish the order of two contexts."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "line": 320,
+      "declaration": "NativeF55P92AssocRouteClasses",
+      "relation": "prerequisite",
+      "comparison": "Existing quotient on F54 by P92B witness existence, strictly distinct from larger GK4E relation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "line": 329,
+      "declaration": "nativeF55P92AssocRouteClass",
+      "relation": "prerequisite",
+      "comparison": "Existing raw-route projection into P92B quotient. Required for the context square, not an additional quotient definition."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 84,
+      "declaration": "nativeF55P93PrecomposeClass",
+      "relation": "distinct",
+      "comparison": "P92B quotient precomposition by prior F54 route, not outer F45 node context or full structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 105,
+      "declaration": "nativeF55P93PostcomposeClass",
+      "relation": "distinct",
+      "comparison": "P92B quotient postcomposition by suffix F54 route, not outer F45 node context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 126,
+      "declaration": "nativeF55P93LeftContextClass",
+      "relation": "prerequisite",
+      "comparison": "Existing old P92B left context map uses Quotient.liftOn and actual P92B leftContext. Reuse as old side of projection square; not GK4E map."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 147,
+      "declaration": "nativeF55P93RightContextClass",
+      "relation": "prerequisite",
+      "comparison": "Existing old P92B right context map uses actual rightContext witness. Reuse as old side of projection square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 169,
+      "declaration": "nativeF55P93HorizontalClass",
+      "relation": "distinct",
+      "comparison": "Two-factor P92B route-class operation is well-defined under actual horizontal proof. This is a function on pairs of classes, not strict bifunctorial interchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 217,
+      "declaration": "nativeF55P93TripleLeftClass",
+      "relation": "distinct",
+      "comparison": "One triple map uses left-associated horizontal classes followed by actual F54 associator. Not a strict equality of raw node objects."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 244,
+      "declaration": "nativeF55P93TripleRightClass",
+      "relation": "distinct",
+      "comparison": "Other triple map uses actual source F54 associator followed by right-associated horizontal. Same typed boundary but different raw route."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "line": 330,
+      "declaration": "nativeF55P93TripleClass_assocNaturality",
+      "relation": "prerequisite",
+      "comparison": "Quotient induction and explicit P92B assocNaturality identifies two triple maps at their common endpoints. Does not prove interchange of arbitrary independent routes or full structural witness transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 43,
+      "declaration": "NativeF54StructuralSeam",
+      "relation": "prerequisite",
+      "comparison": "Exact 14-constructor dependent seam grammar. left/rightContextCongruence, left/rightContextUnit, left/rightContextTrans already supplied."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 202,
+      "declaration": "NativeF54StructuralSeam.rotationCount_sound",
+      "relation": "prerequisite",
+      "comparison": "All structural seam constructors preserve raw rotation count exactly. Does not imply every full structural comparison preserves exact count."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 245,
+      "declaration": "NativeF55StructuralComparison",
+      "relation": "prerequisite",
+      "comparison": "Three-constructor Type-valued grammar original/structural/trans at exact raw route endpoints. Full context transport can recurse over precisely these tags."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 284,
+      "declaration": "NativeF55StructuralComparison.p94cGroupWord",
+      "relation": "prerequisite",
+      "comparison": "Ordered free group value from old original term, zero for structural seam, ordered sum for trans. Direct recursion proves preservation if transport is constructed."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 315,
+      "declaration": "nativeK5FirstSourceStructuralSeam",
+      "relation": "distinct",
+      "comparison": "Specific pentagon7 source seam uses actual reassociation and leftUnit. Not generic outer context on arbitrary comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 331,
+      "declaration": "nativeK5FirstTargetStructuralSeam",
+      "relation": "distinct",
+      "comparison": "Specific pentagon7 target seam uses two reassociations and leftUnit at genuine tagged routes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "line": 350,
+      "declaration": "nativeK5FirstExtendedTypedFace",
+      "relation": "distinct",
+      "comparison": "One explicit genuine structural comparison by source seam, original P92B face and reversed target seam. Does not supply generic left/right context."
+    }
+  ],
+  "additional_review_count": 35,
+  "cumulative_review_count": 113,
+  "remaining_declaration_count": 608,
+  "scope": "Additional 35 selected declarations. No claim subject anchor, full declaration, full proof dependency, or CodeAI admission complete.",
+  "derived_necessary_condition": {
+    "status": "MATHEMATICAL_DERIVATION_FROM_EXISTING_GK4AD_NOT_YET_LEAN_CERTIFIED",
+    "condition": "For parallel contextual pastings of any two routes with GK4AD values ((c,b),m) and ((d,e),n), equality of structural quotient classes implies c*(e:Int)=d*(b:Int). This follows from exact context invariance, trans composition and structural comparison soundness. Converse holds only for equality of this particular observer value, not for existence of a genuine structural comparison. If c*e != d*b, there can be no comparison under the unchanged grammar.",
+    "example": "The current R2 diagnostic tests the genuine north cast/backtrack instance; retain its original R1 infrastructure failure."
+  },
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "external_model_called": false
+}
