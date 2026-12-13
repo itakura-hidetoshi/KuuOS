@@ -1,0 +1,2110 @@
+{
+  "Native_execution_performed_here": false,
+  "all_required_workflow_steps": "SUCCESS",
+  "artifact_id": 16653708217,
+  "authority": false,
+  "byte_audit": {
+    "all_artifact_receipt_and_Git_bytes_match": true,
+    "artifact_bytes": 144730,
+    "artifact_members": 20,
+    "artifact_sha256": "f7e4c15cc83cb66a01239b6942f02374ca54e1b9c76e958aecd73f92eb54bff7",
+    "full_Git_inventory": {
+      "r66-r17-r15-active-plan.json": {
+        "bytes": 109455,
+        "git_blob": "d9719a8044ab83afcd7583535bafad7c73d85c5c",
+        "sha256": "0e2ac198adb44a622665b1413c6f422c29fbbdec9e567c832ef405989f014f79"
+      },
+      "r66-r17-r15-active-result.json": {
+        "bytes": 67278,
+        "git_blob": "8dab1ad1417235d65de2a9fd74a4ee3cc62abf56",
+        "sha256": "5cc933a5a7898c75fc2f42ca3c5f6091339a637904d7cebdc235ce6bc0beb1aa"
+      },
+      "r66-r17-r15-finish-stdout.json": {
+        "bytes": 237,
+        "git_blob": "b0d7e0472ecff57a6d469f5b72a86a8c3eda6a59",
+        "sha256": "d3f0aca151debbb393e57664e9999550b755b2280a489f38396469d591cd481b"
+      },
+      "r66-r17-r15-historical-audit-stdout.json": {
+        "bytes": 7091,
+        "git_blob": "7aae571bf7f1975951d56a551d73861d2868ede5",
+        "sha256": "07705c2621f36fa36f1e64f78b0b87cd13268ec4d304819913ad7b9410590ec1"
+      },
+      "r66-r17-r15-input-artifacts.json": {
+        "bytes": 609,
+        "git_blob": "de6ead48c344931637dc6cfe57151aede28729d3",
+        "sha256": "b0a5d839f9a406225cb2a77d0f32c8cefdbfc8de0c0e797d128e549c815f6a24"
+      },
+      "r66-r17-r15-lifecycle-anchor-normal.json": {
+        "bytes": 675560,
+        "git_blob": "dedbca954df27e32488e238ddaa88e760401c407",
+        "sha256": "8f2a1249378b3d35c5adc5cb913e3b560e3668092ebf70ef581a7a9ac04edc18"
+      },
+      "r66-r17-r15-lifecycle-anchor-optimized.json": {
+        "bytes": 675862,
+        "git_blob": "2f9b49261d1124737835a652c31082d4feee3afe",
+        "sha256": "76e2afd8a4c97370566a57fe851bf95b2f6517a5a6fe43d0a726d88ab0b8062e"
+      },
+      "r66-r17-r15-lifecycle-prospective-normal.json": {
+        "bytes": 684055,
+        "git_blob": "fcd2d0bee583f53e882f784df06be3f468a0ec79",
+        "sha256": "9278220deb6896d9e11ed363c75d9374423dfda9676544a016f1acbf09abcbf0"
+      },
+      "r66-r17-r15-lifecycle-prospective-optimized.json": {
+        "bytes": 684370,
+        "git_blob": "be2b6752de950e4a705a4bc2398967318bb4873c",
+        "sha256": "38dea9104aa37f3720c3b3ef9e06cf39121532793199782fff9c51a11b31ebc0"
+      },
+      "r66-r17-r15-prior-r14-audit.json": {
+        "bytes": 7091,
+        "git_blob": "7aae571bf7f1975951d56a551d73861d2868ede5",
+        "sha256": "07705c2621f36fa36f1e64f78b0b87cd13268ec4d304819913ad7b9410590ec1"
+      },
+      "r66-r17-r15-selftest-normal.json": {
+        "bytes": 3936,
+        "git_blob": "ff23853f08f7ee3be6fd0d7467b05a686438fbf3",
+        "sha256": "539e525af209076933d0a2a76d94868d334c348838eba302147e8c6d02c11016"
+      },
+      "r66-r17-r15-selftest-optimized.json": {
+        "bytes": 3936,
+        "git_blob": "ff23853f08f7ee3be6fd0d7467b05a686438fbf3",
+        "sha256": "539e525af209076933d0a2a76d94868d334c348838eba302147e8c6d02c11016"
+      },
+      "r66-r17-r15-stage-audit.json": {
+        "bytes": 2594,
+        "git_blob": "17fe3f85e5aa460bc6512a202566d0f619aaed50",
+        "sha256": "0a0a5ac3505d68734585945d4dfc13941de6672b79876fd8403956497c7f7f56"
+      },
+      "r66-r17-r15-stage-finish.json": {
+        "bytes": 2599,
+        "git_blob": "733d8af629ae4639c2200b19e8387bd909a2bba4",
+        "sha256": "9b7f3ec8cea7f5c3816003d55b0fef15c8ecd9d66900dfb90a6e62b5c65ad77d"
+      },
+      "r66-r17-r15-stage-observe-anchor-normal.json": {
+        "bytes": 2616,
+        "git_blob": "47ff29c0067181d428bd5cfb52d6141a71252e7e",
+        "sha256": "0901300db1c13be1a28a944676a4bfabc6496d56b791a6c919f3bf4545c597b7"
+      },
+      "r66-r17-r15-stage-observe-anchor-optimized.json": {
+        "bytes": 2619,
+        "git_blob": "1bcac331e4fda28fdcf9d54835e58f414ad1876f",
+        "sha256": "e8ce648a6a7d261a7cdfa012d635713cd7ddf3a68a779c3344648a769668499f"
+      },
+      "r66-r17-r15-stage-observe-prospective-normal.json": {
+        "bytes": 2621,
+        "git_blob": "f274e0b0185891462c7d1708fbce2e75c07a976f",
+        "sha256": "3b6ce4c717f3af8ae4af5a92f2a4fca9debd51233a4dec5c54195537fa12665c"
+      },
+      "r66-r17-r15-stage-observe-prospective-optimized.json": {
+        "bytes": 2624,
+        "git_blob": "9b83b716adefc22740fc2cf55e73e7c43d247ccd",
+        "sha256": "10ecc4dc16425df6f3e68dd0e0d5b26c7ec801c1149893dda3d99cb40786f142"
+      },
+      "r66-r17-r15-stage-plan.json": {
+        "bytes": 2597,
+        "git_blob": "e1624ae152a7620e5fc37962de2c7cc13138a58f",
+        "sha256": "3f3754dc95d4074c7f9fdcf61baadc20b8d0d573d1f5cc452f37436cf7fbbe1c"
+      },
+      "r66-r17-r15-workflow-result.json": {
+        "bytes": 3494,
+        "git_blob": "773537c06660915cc3e6e94f0f25aa51d9ec8110",
+        "sha256": "7a69a6f3f40ac3df7d87f459352292516ef376e851fa100c460ad974ed90a691"
+      },
+      "receipt.json": {
+        "bytes": 5774,
+        "git_blob": "a9135432142fb023822eda57dcc6d1ef2bf42081",
+        "sha256": "2471b9657a8d2bc86a6e8be361438998902afb668a80b07123d48d38d843166a"
+      }
+    },
+    "git_blobs": 21,
+    "method": "actual ZIP bytes, SHA256 receipt inventory and Git content-addressed blob hashes",
+    "receipt_blob": "a9135432142fb023822eda57dcc6d1ef2bf42081",
+    "receipt_sha256": "2471b9657a8d2bc86a6e8be361438998902afb668a80b07123d48d38d843166a",
+    "status": "PASS",
+    "zip_CRC": "PASS"
+  },
+  "candidate": "84535fa3ac774902a800c7602d61fd689d007070",
+  "candidate_tree": "fa7fbb1cb0bba5a557d9e087db28839d4667d099",
+  "completed_at_jst": "2026-12-13T12:22:18+09:00",
+  "completed_at_utc": "2026-12-13T03:22:18Z",
+  "current_main_certified": false,
+  "current_source_identities": {
+    "r66_r17_r10_acceptance_serialization.py": {
+      "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+      "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+    },
+    "r66_r17_r10_native_cost_observer.py": {
+      "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+      "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+    },
+    "r66_r17_r11_serializer_selection.py": {
+      "git_blob": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+      "sha256": "742bbaecb78dd42547ca09c3324949b63f8ae2e16b989d43432c9fc0ca0ca5bd"
+    },
+    "r66_r17_r14_native_cost_observer.py": {
+      "git_blob": "ef6edc70f2fcd93abbe4be69d73b65902ef7b283",
+      "sha256": "419e00c887bc5b96206f27904adfecd9838b390b06389a209456cf6a88ff5dc7"
+    },
+    "r66_r17_r14_observer_selection.py": {
+      "git_blob": "afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e",
+      "sha256": "5bfe34bc8e2ee83d8593b2a834ee657127bff681f261306100189083c973ccdc"
+    },
+    "r66_r17_r15_active_experiment.py": {
+      "git_blob": "273f8f336548da3a2a9d1c8ea1b683a1dce8eeeb",
+      "sha256": "3f68f8e5e8532341fc8f95e2ee0edcd3ee5e725692dffe3d37a5ef70ae2b2073"
+    },
+    "r66_r17_r15_active_experiment_model.py": {
+      "git_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+      "sha256": "e2f9dc7f7ffb933efc4cfdd58123afcdeade84485be8e95375ec8f54859c220b"
+    },
+    "r66_r17_r15_lifecycle_measurement.py": {
+      "git_blob": "51771532821f94577669eb64cba258389cf28d97",
+      "sha256": "b8a746bdcd2b2757e39a22a340d22cd60b12548d5b74a0573a72e9a37d9c1102"
+    },
+    "r66_r17_r8_native_cost_observer.py": {
+      "git_blob": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0",
+      "sha256": "aa05704db6a982675fb9137332143f4437acf3317bd89a56096c86e438a55e86"
+    }
+  },
+  "date_jst": "2026-12-13",
+  "evidence_commit": "baccbe0df644809674918666b55334d91f244793",
+  "evidence_directory": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r15-active-experiment-49060928676-1",
+  "evidence_tree": "02228743d998aef619662d9152d4c236dc6fce8f",
+  "finite_action_scores": {
+    "ANCHOR": {
+      "cost_penalty_nats": 0.1,
+      "cost_relative_to_anchor": 1.0,
+      "expected_information_gain_nats": 1.1555015454549384,
+      "obstruction": null,
+      "predicted_budget_eligible": true,
+      "predicted_cpu_ns": 22749624586,
+      "utility_nats": 1.0555015454549384
+    },
+    "LONG_LIFETIME": {
+      "cost_penalty_nats": 0.36354611315167135,
+      "cost_relative_to_anchor": 3.6354611315167134,
+      "expected_information_gain_nats": 5.76623991029471,
+      "obstruction": null,
+      "predicted_budget_eligible": true,
+      "predicted_cpu_ns": 82705375939,
+      "utility_nats": 5.402693797143039
+    },
+    "MORE_REPORTS": {
+      "cost_penalty_nats": 0.10429873158259423,
+      "cost_relative_to_anchor": 1.0429873158259422,
+      "expected_information_gain_nats": 3.802300838088095,
+      "obstruction": null,
+      "predicted_budget_eligible": true,
+      "predicted_cpu_ns": 23727569883,
+      "utility_nats": 3.698002106505501
+    },
+    "STOP": {
+      "cost_penalty_nats": 0.0,
+      "cost_relative_to_anchor": 0.0,
+      "expected_information_gain_nats": 0.0,
+      "obstruction": null,
+      "predicted_budget_eligible": true,
+      "predicted_cpu_ns": 0,
+      "utility_nats": 0.0
+    }
+  },
+  "headroom_135_certified": false,
+  "historical_R14_partial_replay_improvement_preserved": true,
+  "historical_clock_substituted": false,
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "job_id": 150912083139,
+  "local_preflight_counterevidence": {
+    "all_four_total_medians_improved": false,
+    "cost": {
+      "actual_cpu_ns": 59456483908,
+      "actual_exceeds_predicted_budget": false,
+      "actual_minus_predicted_cpu_ns": -14758430862,
+      "missing_actual_cost_kept_NO_DATA": false,
+      "observation_scope": "sum of supplied actual_cpu_ns for all four cohorts",
+      "predicted_cost_relabelled_as_measured": false,
+      "predicted_cpu_ns": 74214914770,
+      "relative_prediction_error": -0.1988607129407608
+    },
+    "cost_outcome": "PARTIAL_REPLAY_GAIN_RETAINED",
+    "independent_runner_certification": false,
+    "interpretation": "One local total median was +0.3031 percent; universal cross-environment improvement is not established.",
+    "original_record_digest": {
+      "bytes": 65902,
+      "git_blob": "e1239bfb6620ff9a80465fb5f30ce6f248881270",
+      "sha256": "178157ea24e4ac3954fbb61bfd4a2173246cc7a596c1adc32af09cd8ab116ddb"
+    },
+    "recorded_comparisons": {
+      "normal-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9365649.5,
+              "install": 34228591.0,
+              "output_checks": 10453755.0,
+              "replay": 1120497944.5,
+              "report_build": 1846212.5,
+              "report_validation": 18640148.5,
+              "uninstall": 887090.5
+            },
+            "residual_cpu_ns": 61209.5,
+            "total_cpu_ns": 1197754539.5
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 198953.0,
+              "install": 33844167.0,
+              "output_checks": 10703151.5,
+              "replay": 1170399680.0,
+              "report_build": 1923154.5,
+              "report_validation": 873648.0,
+              "uninstall": 849972.0
+            },
+            "residual_cpu_ns": 61594.0,
+            "total_cpu_ns": 1218646856.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -119936410,
+          18347225,
+          -30159542,
+          -8249840,
+          -46976886,
+          -23698712
+        ],
+        "replay_change_fraction": -0.042636491066026294,
+        "total_change_fraction": -0.01714386444041338
+      },
+      "normal-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9578085.5,
+              "install": 35002108.0,
+              "output_checks": 10953352.0,
+              "replay": 1161875309.0,
+              "report_build": 1834421.5,
+              "report_validation": 18546291.0,
+              "uninstall": 916205.5
+            },
+            "residual_cpu_ns": 61584.5,
+            "total_cpu_ns": 1236111411.5
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 183204.0,
+              "install": 33770561.5,
+              "output_checks": 11804132.0,
+              "replay": 1183400933.5,
+              "report_build": 1877470.0,
+              "report_validation": 867206.0,
+              "uninstall": 802310.0
+            },
+            "residual_cpu_ns": 59037.5,
+            "total_cpu_ns": 1232376115.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          60277876,
+          -3774374,
+          -6750978,
+          -86657058,
+          40893101,
+          -153943614
+        ],
+        "replay_change_fraction": -0.01818962947437963,
+        "total_change_fraction": 0.0030309711901548297
+      },
+      "optimized-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9466693.0,
+              "install": 33359937.0,
+              "output_checks": 10800699.5,
+              "replay": 1146636951.0,
+              "report_build": 1934919.5,
+              "report_validation": 18420619.5,
+              "uninstall": 940087.5
+            },
+            "residual_cpu_ns": 88340.5,
+            "total_cpu_ns": 1221888607.5
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 229044.5,
+              "install": 33701236.0,
+              "output_checks": 11681877.5,
+              "replay": 1194202935.5,
+              "report_build": 1991145.5,
+              "report_validation": 1063409.5,
+              "uninstall": 903518.5
+            },
+            "residual_cpu_ns": 67585.0,
+            "total_cpu_ns": 1241233330.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          27627469,
+          108050936,
+          -28038851,
+          -41896076,
+          -17216061,
+          -252224357
+        ],
+        "replay_change_fraction": -0.03983073821543126,
+        "total_change_fraction": -0.015585081412533452
+      },
+      "optimized-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 8791289.0,
+              "install": 34004654.0,
+              "output_checks": 10723923.5,
+              "replay": 1117417212.0,
+              "report_build": 1960877.5,
+              "report_validation": 19539001.0,
+              "uninstall": 860879.0
+            },
+            "residual_cpu_ns": 71800.0,
+            "total_cpu_ns": 1199213136.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 186978.5,
+              "install": 33623148.0,
+              "output_checks": 12284715.0,
+              "replay": 1184938553.0,
+              "report_build": 1628880.5,
+              "report_validation": 868229.0,
+              "uninstall": 800486.5
+            },
+            "residual_cpu_ns": 62876.0,
+            "total_cpu_ns": 1231289379.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -143913232,
+          -2139094,
+          -101143016,
+          -47324749,
+          -47035707,
+          -32686422
+        ],
+        "replay_change_fraction": -0.05698298939556912,
+        "total_change_fraction": -0.026050938174278282
+      }
+    },
+    "scope": "local prepublication mechanism test; separate from GitHub Sandbox",
+    "selected_action": "LONG_LIFETIME",
+    "status": "R15_ACTIVE_EXPERIMENT_COMPLETE",
+    "underlying_local_records": {
+      "r66-r17-r15-active-plan.json": {
+        "bytes": 108953,
+        "git_blob": "08eb63bb0021dd253f810209bf3d3d7af39716ba",
+        "sha256": "38042da28ab1f61ff43323f21e835b452b642d534d3edcdd19970ab8deb0c48e"
+      },
+      "r66-r17-r15-active-result.json": {
+        "bytes": 65902,
+        "git_blob": "e1239bfb6620ff9a80465fb5f30ce6f248881270",
+        "sha256": "178157ea24e4ac3954fbb61bfd4a2173246cc7a596c1adc32af09cd8ab116ddb"
+      },
+      "r66-r17-r15-lifecycle-anchor-normal.json": {
+        "bytes": 675184,
+        "git_blob": "53868e48891f4f6673a0fda8a43114db8ce9c7bc",
+        "sha256": "935c9c64e6346879b1091021f3d37cb969abe4af0521cb67e1f617902c651d16"
+      },
+      "r66-r17-r15-lifecycle-anchor-optimized.json": {
+        "bytes": 675393,
+        "git_blob": "2f0662772d68beb9f2b72edb354525a00d18f526",
+        "sha256": "d7ec04181d331513cb6938cdc36e5ce2d46ad8094dcfa06de9a6b1019420d25e"
+      },
+      "r66-r17-r15-lifecycle-prospective-normal.json": {
+        "bytes": 683481,
+        "git_blob": "eb27ca028d848d458b6e11b5966cba5805067a90",
+        "sha256": "184622c5b81b60d82a9efac403a9df6177a996b4dce32e253f19910457d91366"
+      },
+      "r66-r17-r15-lifecycle-prospective-optimized.json": {
+        "bytes": 683772,
+        "git_blob": "cb0e0c269db30dbb71252475f1d76dc71440c61b",
+        "sha256": "3c32c19fffed96b1e7b4adb1723e8844125fcf4901ce476c010ddd0d51c09615"
+      },
+      "r66-r17-r15-prior-r14-audit.json": {
+        "bytes": 7117,
+        "git_blob": "780e7d03cdbc066911759c2c4c0fd3fc64427c05",
+        "sha256": "dcc9eb3f6ae7389231e12346b0d341fc9dc0954afdaf1dcf1d0cdb2280a77f84"
+      },
+      "r66-r17-r15-stage-audit.json": {
+        "bytes": 2578,
+        "git_blob": "55005e7cb876fb3551bc299ad177022df42691bd",
+        "sha256": "545c7049daf49d70a3e531e336e95132fffa6acde6ea071e29ae263fcf1950d3"
+      },
+      "r66-r17-r15-stage-finish.json": {
+        "bytes": 2583,
+        "git_blob": "7c810f9984f588a9a80974ea0bf95fdbee602ca1",
+        "sha256": "8d1ac1fd5582569ed01f77b7d932d58bf52a7b727cd554719bc56bdf70b496c2"
+      },
+      "r66-r17-r15-stage-observe-anchor-normal.json": {
+        "bytes": 2600,
+        "git_blob": "1da61edd3df858155145e6b7c0872f41883c2e84",
+        "sha256": "7b9d89eef6bd0430b7639697f11a587fc38bdde637dc014688c045fb737526ef"
+      },
+      "r66-r17-r15-stage-observe-anchor-optimized.json": {
+        "bytes": 2601,
+        "git_blob": "96798425d15123e40c4e1df4fd991776ecc567f2",
+        "sha256": "2b9f51528c8f38c75eab84df0e2222b25bfee6c051c07bccc73d44f8a484e3f5"
+      },
+      "r66-r17-r15-stage-observe-prospective-normal.json": {
+        "bytes": 2605,
+        "git_blob": "4c92ac78fae31761cf1f86fe091cacbbf5893fa0",
+        "sha256": "d9b6e3aaabc66b402fef4ff1cad05b17521dd0db44c1c3980e7b22a5c73d4e78"
+      },
+      "r66-r17-r15-stage-observe-prospective-optimized.json": {
+        "bytes": 2608,
+        "git_blob": "eac01a6c7be640c20ac5c6fdcf2770fa4001a689",
+        "sha256": "eb792d82042a50bed337f62b2c09c3e0d71d94df64960f6a1378e941ffb7b9b3"
+      },
+      "r66-r17-r15-stage-plan.json": {
+        "bytes": 2581,
+        "git_blob": "8e07a1c89c766da13ba5eea4198e74e196f34679",
+        "sha256": "310ba4187a9d2451a8ede1b340c26900073c9e724c0017f8f03aa2baff7e8be0"
+      }
+    }
+  },
+  "mechanistic_interpretation": "Scoped measurements are consistent with replay savings amortizing constructor and report-validation costs. Different journal families and environments prevent a general causal or Native performance conclusion.",
+  "model_mismatch_observed": false,
+  "native_observer_adopted": false,
+  "next_research_scope": "Measure and reduce repeat source-module construction/validation cost while retaining current source checks and all guard/report semantics; then test a full original Native cycle on its original gates.",
+  "observed_main": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "old_R14_NO_CHANGE_preserved": true,
+  "original_Native_cycle_executed": false,
+  "original_model_plan_rederived": true,
+  "original_model_update_rederived": true,
+  "original_normalized_model_observations_are_not_prospective_performance_percentages": true,
+  "original_resource_contract": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "cpu_limit_usec": 180000000,
+    "extra_result_cache_bytes": 0,
+    "extra_result_cache_entries": 0,
+    "headroom_target_usec": 135000000,
+    "wall_limit_ns": 240000000000
+  },
+  "paired_rounds": 24,
+  "performance_certified": false,
+  "predictive_checks": {
+    "normal-observed": {
+      "entropy_reduction_nats": 1.4829831053631208,
+      "frozen_predictive_mass": 0.1612123929314763,
+      "model_mismatch": false,
+      "normalized_observation": -0.12510890464429789,
+      "posterior_entropy_nats": 2.8999909054540325,
+      "prior_entropy_nats": 4.382974010817153,
+      "realized_posterior_KL_nats": 1.4591678898755285
+    },
+    "normal-reversed": {
+      "entropy_reduction_nats": 1.1733571474271547,
+      "frozen_predictive_mass": 0.15515843594250225,
+      "model_mismatch": false,
+      "normalized_observation": -0.12050599767900014,
+      "posterior_entropy_nats": 3.729270071658813,
+      "prior_entropy_nats": 4.902627219085968,
+      "realized_posterior_KL_nats": 1.1663784121216723
+    },
+    "optimized-observed": {
+      "entropy_reduction_nats": 1.219071206488053,
+      "frozen_predictive_mass": 0.14556668396723269,
+      "model_mismatch": false,
+      "normalized_observation": -0.1199189708565088,
+      "posterior_entropy_nats": 3.6825518230440437,
+      "prior_entropy_nats": 4.901623029532097,
+      "realized_posterior_KL_nats": 1.2219576734222029
+    },
+    "optimized-reversed": {
+      "entropy_reduction_nats": 1.4988588234905174,
+      "frozen_predictive_mass": 0.16441396511503725,
+      "model_mismatch": false,
+      "normalized_observation": -0.10365379113151926,
+      "posterior_entropy_nats": 2.710349008417032,
+      "prior_entropy_nats": 4.209207831907549,
+      "realized_posterior_KL_nats": 1.46097632194822
+    }
+  },
+  "prior_R14_exact_bytes_reaudited": true,
+  "production_activation": false,
+  "prospective_comparison_table": [
+    {
+      "baseline_replay_CPU_ns": 1706489215.0,
+      "baseline_total_CPU_ns": 1760337992.0,
+      "cohort": "normal-observed",
+      "compact_replay_CPU_ns": 1618414671.5,
+      "compact_total_CPU_ns": 1702855764.0,
+      "phase_median_differences_ns": {
+        "constructor": 9719226.5,
+        "install": 360036.5,
+        "output_checks": -535584.5,
+        "replay": -88074543.5,
+        "report_build": 406038.0,
+        "report_validation": 19285068.5,
+        "uninstall": 204571.5
+      },
+      "replay_change_percent": -5.161154417257774,
+      "total_change_percent": -3.265408589784047
+    },
+    {
+      "baseline_replay_CPU_ns": 1706172497.5,
+      "baseline_total_CPU_ns": 1762779233.0,
+      "cohort": "normal-reversed",
+      "compact_replay_CPU_ns": 1623149462.0,
+      "compact_total_CPU_ns": 1709323423.0,
+      "phase_median_differences_ns": {
+        "constructor": 9589590.5,
+        "install": 168088.5,
+        "output_checks": 654235.5,
+        "replay": -83023035.5,
+        "report_build": 419763.0,
+        "report_validation": 19266664.5,
+        "uninstall": 215603.0
+      },
+      "replay_change_percent": -4.8660399591278765,
+      "total_change_percent": -3.0324733239014745
+    },
+    {
+      "baseline_replay_CPU_ns": 1709978058.5,
+      "baseline_total_CPU_ns": 1765576461.5,
+      "cohort": "optimized-observed",
+      "compact_replay_CPU_ns": 1619934839.0,
+      "compact_total_CPU_ns": 1706129139.0,
+      "phase_median_differences_ns": {
+        "constructor": 9724882.5,
+        "install": 222896.0,
+        "output_checks": 146944.0,
+        "replay": -90043219.5,
+        "report_build": 402742.0,
+        "report_validation": 19502228.0,
+        "uninstall": 217225.5
+      },
+      "replay_change_percent": -5.2657529172617785,
+      "total_change_percent": -3.3670205621961435
+    },
+    {
+      "baseline_replay_CPU_ns": 1712534341.0,
+      "baseline_total_CPU_ns": 1772540110.0,
+      "cohort": "optimized-reversed",
+      "compact_replay_CPU_ns": 1633018582.0,
+      "compact_total_CPU_ns": 1721378843.0,
+      "phase_median_differences_ns": {
+        "constructor": 9759687.5,
+        "install": 352018.0,
+        "output_checks": -353414.0,
+        "replay": -79515759.0,
+        "report_build": 426340.0,
+        "report_validation": 19274053.5,
+        "uninstall": 216293.5
+      },
+      "replay_change_percent": -4.643162890010622,
+      "total_change_percent": -2.8863249249688305
+    }
+  ],
+  "prospective_cost": {
+    "actual_cpu_ns": 83338575909,
+    "actual_exceeds_predicted_budget": false,
+    "actual_minus_predicted_cpu_ns": 633199970,
+    "missing_actual_cost_kept_NO_DATA": false,
+    "observation_scope": "sum of supplied actual_cpu_ns for all four cohorts",
+    "predicted_cost_relabelled_as_measured": false,
+    "predicted_cpu_ns": 82705375939,
+    "relative_prediction_error": 0.007656092035262851
+  },
+  "protected_PR": {
+    "draft": true,
+    "merged": false,
+    "number": 1558,
+    "state": "open"
+  },
+  "raw_phase_cost_prediction_rederived": true,
+  "result_cost_outcome": "SCOPED_TOTAL_GAIN_OBSERVED",
+  "result_sha256": "5cc933a5a7898c75fc2f42ca3c5f6091339a637904d7cebdc235ce6bc0beb1aa",
+  "run_attempt": 1,
+  "run_id": 49060928676,
+  "schema": "r66-r17-r15-completed-active-experiment-post-audit-v1",
+  "sealed_plan_sha256": "0e2ac198adb44a622665b1413c6f422c29fbbdec9e567c832ef405989f014f79",
+  "selected_action": "LONG_LIFETIME",
+  "selftest_summary": {
+    "measurement": {
+      "authority": false,
+      "benchmark_executed": false,
+      "case_count": 10,
+      "cases": [
+        "finite_action:ANCHOR",
+        "finite_action:LONG_LIFETIME",
+        "finite_action:MORE_REPORTS",
+        "balanced_AB_BA",
+        "reject_replay_count",
+        "reject_missing_start_report",
+        "reject_long_extra_report",
+        "reject_negative_residual",
+        "reject_overlap",
+        "reject_wrong_phase_total"
+      ],
+      "native_cycle_executed": false,
+      "schema": "r66-r17-r15-lifecycle-selftest-v1",
+      "status": "PASS"
+    },
+    "model": {
+      "authority": false,
+      "automatic_optimization_adoption": false,
+      "current_main_certified": false,
+      "current_native_execution_eligibility": "HOLD",
+      "current_reads_skipped": false,
+      "execution_permission": false,
+      "full_original_native_oracle_completed": false,
+      "future_only": true,
+      "grants_execution_authority": false,
+      "grants_truth_authority": false,
+      "headroom_135_certified": false,
+      "historical_clock_substituted": false,
+      "historical_environment_substituted": false,
+      "independent_runner_certified": false,
+      "native_cycle_adoption": false,
+      "native_cycle_executed": false,
+      "native_selection_changed": false,
+      "performance_certified": false,
+      "positive_cases": [
+        "exact_Bayes_fraction",
+        "uninformative_EIG_zero",
+        "noisy_output_is_not_information",
+        "expected_KL_equals_MI_equals_entropy_difference",
+        "EFE_two_forms_nonuniform_preferences",
+        "realized_entropy_reduction_can_be_negative",
+        "positive_tiny_support_KL_does_not_overflow",
+        "CDF_tails_and_bin_boundary_convention",
+        "245_states_24_fixed_sensitivity_cases",
+        "one_median_observation_not_six_iid",
+        "overbudget_actions_never_selected",
+        "update_retains_original_anchor_denominator",
+        "unmeasured_actual_cost_NO_DATA",
+        "low_predictive_mass_keeps_evidence_and_updates",
+        "measured_cost_prediction_error"
+      ],
+      "production_activation": false,
+      "real_workload_executed": false,
+      "rejected_cases": [
+        "NaN",
+        "zero_predictive_support",
+        "inconsistent_shapes",
+        "negative_probability",
+        "not_normalized",
+        "zero_preference_support",
+        "zero_noise",
+        "wrong_round_count",
+        "zero_anchor",
+        "nonfinite_context",
+        "tampered_plan_score",
+        "tampered_authority",
+        "STOP_has_no_observation",
+        "unselected_observation"
+      ],
+      "schema": "r66-r17-r15-active-experiment-model-selftest-v1",
+      "sensitivity_case_count": 24,
+      "serializer_selection_changed": false,
+      "state_count": 245,
+      "status": "PASS"
+    },
+    "normal_optimized_bytes_identical": true
+  },
+  "sensitivity_consensus": false,
+  "sensitivity_selection_counts": {
+    "ANCHOR": 12,
+    "LONG_LIFETIME": 12
+  },
+  "separate_agent_review_is_independent_runner_certification": false,
+  "separate_agent_saved_measurement_audit": {
+    "CPU_scopes": {
+      "r66-r17-r15-lifecycle-anchor-normal.json": {
+        "observation_total_cpu_ns": 11492833864,
+        "outer_stage_cpu_ns": 11783950243,
+        "phase_cpu_ns": {
+          "constructor": 117415345,
+          "install": 912613875,
+          "output_checks": 57155673,
+          "replay": 9920895244,
+          "report_build": 63904756,
+          "report_validation": 257086436,
+          "uninstall": 27737710
+        },
+        "total_trial_cpu_ns": 11358060257,
+        "unattributed_cpu_ns": 1251218,
+        "values_are_nested_and_not_summed": true
+      },
+      "r66-r17-r15-lifecycle-anchor-optimized.json": {
+        "observation_total_cpu_ns": 11632035644,
+        "outer_stage_cpu_ns": 11929143023,
+        "phase_cpu_ns": {
+          "constructor": 125308072,
+          "install": 898085379,
+          "output_checks": 62809201,
+          "replay": 9944390333,
+          "report_build": 63918685,
+          "report_validation": 267053654,
+          "uninstall": 28749960
+        },
+        "total_trial_cpu_ns": 11391564329,
+        "unattributed_cpu_ns": 1249045,
+        "values_are_nested_and_not_summed": true
+      },
+      "r66-r17-r15-lifecycle-prospective-normal.json": {
+        "observation_total_cpu_ns": 41931900824,
+        "outer_stage_cpu_ns": 43854798976,
+        "phase_cpu_ns": {
+          "constructor": 120103535,
+          "install": 908970731,
+          "output_checks": 324419297,
+          "replay": 39917365625,
+          "report_build": 64937222,
+          "report_validation": 260197788,
+          "uninstall": 29094083
+        },
+        "total_trial_cpu_ns": 41626584117,
+        "unattributed_cpu_ns": 1495836,
+        "values_are_nested_and_not_summed": true
+      },
+      "r66-r17-r15-lifecycle-prospective-optimized.json": {
+        "observation_total_cpu_ns": 42123787273,
+        "outer_stage_cpu_ns": 44057827747,
+        "phase_cpu_ns": {
+          "constructor": 121996523,
+          "install": 907109180,
+          "output_checks": 334424844,
+          "replay": 39990981531,
+          "report_build": 64691659,
+          "report_validation": 262133165,
+          "uninstall": 29162841
+        },
+        "total_trial_cpu_ns": 41711991792,
+        "unattributed_cpu_ns": 1492049,
+        "values_are_nested_and_not_summed": true
+      }
+    },
+    "all_CPU_ledgers_exact_and_nonoverlapping": true,
+    "all_retained_prefix_validators_passed": true,
+    "all_source_and_context_pins_bound": true,
+    "artifact_members_verified": 20,
+    "atomic_acceptance_overlap": 7,
+    "atomic_inputs_independent": false,
+    "authority": false,
+    "both_arms_common_original_counts_equal": true,
+    "comparisons": {
+      "anchor": {
+        "normal-observed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9556920.0,
+                "install": 37499117.5,
+                "output_checks": 2186996.5,
+                "replay": 398636183.0,
+                "report_build": 2793142.5,
+                "report_validation": 20068966.0,
+                "uninstall": 1269158.5
+              },
+              "residual_cpu_ns": 51557.5,
+              "total_cpu_ns": 472707054.5
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 180276.5,
+                "install": 37088977.5,
+                "output_checks": 2086900.0,
+                "replay": 423141252.5,
+                "report_build": 2370839.5,
+                "report_validation": 1175008.0,
+                "uninstall": 1049523.5
+              },
+              "residual_cpu_ns": 49727.0,
+              "total_cpu_ns": 467148351.5
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            -2052824,
+            7583742,
+            1769211,
+            5820,
+            7823671,
+            15718693
+          ],
+          "replay_change_fraction": -0.05791226772435765,
+          "total_change_fraction": 0.011899224266019859
+        },
+        "normal-reversed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9612919.0,
+                "install": 37787982.0,
+                "output_checks": 2396437.5,
+                "replay": 399637784.0,
+                "report_build": 2784967.5,
+                "report_validation": 20316778.5,
+                "uninstall": 1259395.5
+              },
+              "residual_cpu_ns": 52713.0,
+              "total_cpu_ns": 475676235.5
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 182395.5,
+                "install": 37229565.0,
+                "output_checks": 2458929.5,
+                "replay": 423631509.0,
+                "report_build": 2471873.0,
+                "report_validation": 1186669.5,
+                "uninstall": 1050235.0
+              },
+              "residual_cpu_ns": 48992.5,
+              "total_cpu_ns": 468412781.5
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            3255696,
+            -15636560,
+            -24066531,
+            5672306,
+            7026261,
+            10023084
+          ],
+          "replay_change_fraction": -0.05663819732540243,
+          "total_change_fraction": 0.015506523918370041
+        },
+        "optimized-observed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9838209.5,
+                "install": 37624642.5,
+                "output_checks": 2529947.0,
+                "replay": 403610216.0,
+                "report_build": 2882649.5,
+                "report_validation": 20375527.5,
+                "uninstall": 1269884.5
+              },
+              "residual_cpu_ns": 53816.0,
+              "total_cpu_ns": 477772807.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 185631.5,
+                "install": 37095375.0,
+                "output_checks": 2207740.0,
+                "replay": 422749547.5,
+                "report_build": 2404431.0,
+                "report_validation": 1184966.0,
+                "uninstall": 1061215.5
+              },
+              "residual_cpu_ns": 50130.0,
+              "total_cpu_ns": 466873749.5
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            32692909,
+            41148336,
+            9529392,
+            10899791,
+            10375722,
+            9159725
+          ],
+          "replay_change_fraction": -0.04527345236247715,
+          "total_change_fraction": 0.023344764000272855
+        },
+        "optimized-reversed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9702275.5,
+                "install": 37673523.5,
+                "output_checks": 2780083.0,
+                "replay": 401881245.0,
+                "report_build": 2836118.0,
+                "report_validation": 20242700.5,
+                "uninstall": 1279046.5
+              },
+              "residual_cpu_ns": 52136.0,
+              "total_cpu_ns": 476315111.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 177105.0,
+                "install": 37234483.5,
+                "output_checks": 2403890.5,
+                "replay": 425424926.5,
+                "report_build": 2428703.0,
+                "report_validation": 1200720.5,
+                "uninstall": 1051742.5
+              },
+              "residual_cpu_ns": 49635.5,
+              "total_cpu_ns": 469973553.5
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            7225746,
+            12633783,
+            6106545,
+            11401525,
+            5528326,
+            19932215
+          ],
+          "replay_change_fraction": -0.05534156565224202,
+          "total_change_fraction": 0.013493434796007175
+        }
+      },
+      "prospective": {
+        "normal-observed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9908430.0,
+                "install": 38013943.5,
+                "output_checks": 12670349.5,
+                "replay": 1618414671.5,
+                "report_build": 2908673.5,
+                "report_validation": 20484782.0,
+                "uninstall": 1318695.5
+              },
+              "residual_cpu_ns": 64035.0,
+              "total_cpu_ns": 1702855764.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 189203.5,
+                "install": 37653907.0,
+                "output_checks": 13205934.0,
+                "replay": 1706489215.0,
+                "report_build": 2502635.5,
+                "report_validation": 1199713.5,
+                "uninstall": 1114124.0
+              },
+              "residual_cpu_ns": 61881.0,
+              "total_cpu_ns": 1760337992.0
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            -65006901,
+            -40492774,
+            -31713536,
+            -64207535,
+            -89296403,
+            -52681302
+          ],
+          "replay_change_fraction": -0.05161154417257774,
+          "total_change_fraction": -0.03265408589784047
+        },
+        "normal-reversed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9780636.5,
+                "install": 37724553.5,
+                "output_checks": 14843394.5,
+                "replay": 1623149462.0,
+                "report_build": 2905000.5,
+                "report_validation": 20469714.5,
+                "uninstall": 1313922.0
+              },
+              "residual_cpu_ns": 62441.5,
+              "total_cpu_ns": 1709323423.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 191046.0,
+                "install": 37556465.0,
+                "output_checks": 14189159.0,
+                "replay": 1706172497.5,
+                "report_build": 2485237.5,
+                "report_validation": 1203050.0,
+                "uninstall": 1098319.0
+              },
+              "residual_cpu_ns": 57282.0,
+              "total_cpu_ns": 1762779233.0
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            -43891949,
+            -52401514,
+            -52805535,
+            -65180389,
+            -60087564,
+            -70281123
+          ],
+          "replay_change_fraction": -0.04866039959127877,
+          "total_change_fraction": -0.030324733239014745
+        },
+        "optimized-observed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9911150.5,
+                "install": 37871778.5,
+                "output_checks": 12658577.0,
+                "replay": 1619934839.0,
+                "report_build": 2890875.0,
+                "report_validation": 20715953.5,
+                "uninstall": 1311968.5
+              },
+              "residual_cpu_ns": 60907.0,
+              "total_cpu_ns": 1706129139.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 186268.0,
+                "install": 37648882.5,
+                "output_checks": 12511633.0,
+                "replay": 1709978058.5,
+                "report_build": 2488133.0,
+                "report_validation": 1213725.5,
+                "uninstall": 1094743.0
+              },
+              "residual_cpu_ns": 62949.0,
+              "total_cpu_ns": 1765576461.5
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            -83973887,
+            -53765103,
+            -42228835,
+            -64504366,
+            -57583760,
+            -54390279
+          ],
+          "replay_change_fraction": -0.05265752917261779,
+          "total_change_fraction": -0.033670205621961435
+        },
+        "optimized-reversed": {
+          "arms": {
+            "COMPACT_NO_CHANGE_OBSERVER": {
+              "phase_cpu_ns": {
+                "constructor": 9949777.5,
+                "install": 38039612.5,
+                "output_checks": 15336800.5,
+                "replay": 1633018582.0,
+                "report_build": 2913736.5,
+                "report_validation": 20492993.0,
+                "uninstall": 1316176.0
+              },
+              "residual_cpu_ns": 63405.0,
+              "total_cpu_ns": 1721378843.0
+            },
+            "RETAINED_R10_NO_CHANGE": {
+              "phase_cpu_ns": {
+                "constructor": 190090.0,
+                "install": 37687594.5,
+                "output_checks": 15690214.5,
+                "replay": 1712534341.0,
+                "report_build": 2487396.5,
+                "report_validation": 1218939.5,
+                "uninstall": 1099882.5
+              },
+              "residual_cpu_ns": 60008.0,
+              "total_cpu_ns": 1772540110.0
+            }
+          },
+          "medians_of_components_do_not_sum_to_median_total": true,
+          "paired_total_differences_ns": [
+            -31458126,
+            -30427310,
+            -44026617,
+            -72474865,
+            -72441816,
+            -53402464
+          ],
+          "replay_change_fraction": -0.046431628900106214,
+          "total_change_fraction": -0.028863249249688305
+        }
+      }
+    },
+    "cost_outcome": "SCOPED_TOTAL_GAIN_OBSERVED",
+    "current_host_eligibility_claimed": false,
+    "current_host_validation_attempted": false,
+    "current_native_execution_eligibility": "HOLD",
+    "freeze_order_verified": true,
+    "frozen_monotonic_ns": 123091246459,
+    "headroom_135_certified": false,
+    "historical_clock_substituted": false,
+    "historical_environment_substituted": false,
+    "historical_identities": {
+      "r66-r17-r15-lifecycle-anchor-normal.json": {
+        "boot": "09c2ae09-8a37-47f2-b37f-ff7ef1848791",
+        "finished_monotonic_ns": 108941987359,
+        "materialized_monotonic_ns": 97525402396,
+        "pid": 2524,
+        "runner": "GitHub Actions 1000449355",
+        "source_root": "/home/runner/work/_temp/r15-fixed",
+        "started_monotonic_ns": 97447720290,
+        "thread_id": 140257676447872
+      },
+      "r66-r17-r15-lifecycle-anchor-optimized.json": {
+        "boot": "09c2ae09-8a37-47f2-b37f-ff7ef1848791",
+        "finished_monotonic_ns": 121108458254,
+        "materialized_monotonic_ns": 109654409636,
+        "pid": 2527,
+        "runner": "GitHub Actions 1000449355",
+        "source_root": "/home/runner/work/_temp/r15-fixed",
+        "started_monotonic_ns": 109454446644,
+        "thread_id": 139995661492352
+      },
+      "r66-r17-r15-lifecycle-prospective-normal.json": {
+        "boot": "09c2ae09-8a37-47f2-b37f-ff7ef1848791",
+        "finished_monotonic_ns": 166751890357,
+        "materialized_monotonic_ns": 124880443716,
+        "pid": 2535,
+        "runner": "GitHub Actions 1000449355",
+        "source_root": "/home/runner/work/_temp/r15-fixed",
+        "started_monotonic_ns": 124817403820,
+        "thread_id": 139844522619008
+      },
+      "r66-r17-r15-lifecycle-prospective-optimized.json": {
+        "boot": "09c2ae09-8a37-47f2-b37f-ff7ef1848791",
+        "finished_monotonic_ns": 210981268431,
+        "materialized_monotonic_ns": 169014157535,
+        "pid": 2545,
+        "runner": "GitHub Actions 1000449355",
+        "source_root": "/home/runner/work/_temp/r15-fixed",
+        "started_monotonic_ns": 168856540704,
+        "thread_id": 140391109898368
+      }
+    },
+    "lifecycle_audits": {
+      "r66-r17-r15-lifecycle-anchor-normal.json": {
+        "action": "ANCHOR",
+        "all_original_prefix_counts_equal": true,
+        "authority": false,
+        "intervals_nonoverlapping": true,
+        "mode": "normal",
+        "native_cycle_executed": false,
+        "performance_certified": false,
+        "phase": "anchor",
+        "prefix_reports_validated": 48,
+        "schema": "r66-r17-r15-lifecycle-validation-v1",
+        "source_and_context_bound": true,
+        "status": "PASS",
+        "summed_trial_CPU_ns": 11358060257,
+        "trial_count": 24
+      },
+      "r66-r17-r15-lifecycle-anchor-optimized.json": {
+        "action": "ANCHOR",
+        "all_original_prefix_counts_equal": true,
+        "authority": false,
+        "intervals_nonoverlapping": true,
+        "mode": "optimized",
+        "native_cycle_executed": false,
+        "performance_certified": false,
+        "phase": "anchor",
+        "prefix_reports_validated": 48,
+        "schema": "r66-r17-r15-lifecycle-validation-v1",
+        "source_and_context_bound": true,
+        "status": "PASS",
+        "summed_trial_CPU_ns": 11391564329,
+        "trial_count": 24
+      },
+      "r66-r17-r15-lifecycle-prospective-normal.json": {
+        "action": "LONG_LIFETIME",
+        "all_original_prefix_counts_equal": true,
+        "authority": false,
+        "intervals_nonoverlapping": true,
+        "mode": "normal",
+        "native_cycle_executed": false,
+        "performance_certified": false,
+        "phase": "prospective",
+        "prefix_reports_validated": 48,
+        "schema": "r66-r17-r15-lifecycle-validation-v1",
+        "source_and_context_bound": true,
+        "status": "PASS",
+        "summed_trial_CPU_ns": 41626584117,
+        "trial_count": 24
+      },
+      "r66-r17-r15-lifecycle-prospective-optimized.json": {
+        "action": "LONG_LIFETIME",
+        "all_original_prefix_counts_equal": true,
+        "authority": false,
+        "intervals_nonoverlapping": true,
+        "mode": "optimized",
+        "native_cycle_executed": false,
+        "performance_certified": false,
+        "phase": "prospective",
+        "prefix_reports_validated": 48,
+        "schema": "r66-r17-r15-lifecycle-validation-v1",
+        "source_and_context_bound": true,
+        "status": "PASS",
+        "summed_trial_CPU_ns": 41711991792,
+        "trial_count": 24
+      }
+    },
+    "measurement_documents": 4,
+    "model_posterior_rederived_by_this_audit": false,
+    "native_cycle_executed": false,
+    "no_new_benchmark_or_Native_execution": true,
+    "original_calls_from_final_cumulative_prefix_only": {
+      "authenticate": 184320,
+      "replay_rows": 15360,
+      "seal": 752640,
+      "step": 184320
+    },
+    "output_equality_freshness_and_alias_restoration_scope": "saved trial flags plus exact retained prefix validators; no new replay",
+    "performance_certified": false,
+    "prospective_paired_total_decreases": 24,
+    "prospective_paired_total_pairs": 24,
+    "raw_prefix_reports_validated": 192,
+    "raw_trials": 96,
+    "receipt_sha256": "2471b9657a8d2bc86a6e8be361438998902afb668a80b07123d48d38d843166a",
+    "result_completed_monotonic_ns": 214583755840,
+    "run_id": "49060928676",
+    "saved_validation_receipts_exactly_rederived": true,
+    "schema": "r66-r17-r15-saved-measurement-audit-v1",
+    "selected_action": "LONG_LIFETIME",
+    "source_receipts": {
+      "r66_r17_r10_acceptance_serialization.py": {
+        "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+        "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+      },
+      "r66_r17_r10_native_cost_observer.py": {
+        "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+        "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+      },
+      "r66_r17_r11_serializer_selection.py": {
+        "git_blob": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+        "sha256": "742bbaecb78dd42547ca09c3324949b63f8ae2e16b989d43432c9fc0ca0ca5bd"
+      },
+      "r66_r17_r14_native_cost_observer.py": {
+        "git_blob": "ef6edc70f2fcd93abbe4be69d73b65902ef7b283",
+        "sha256": "419e00c887bc5b96206f27904adfecd9838b390b06389a209456cf6a88ff5dc7"
+      },
+      "r66_r17_r14_observer_selection.py": {
+        "git_blob": "afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e",
+        "sha256": "5bfe34bc8e2ee83d8593b2a834ee657127bff681f261306100189083c973ccdc"
+      },
+      "r66_r17_r15_active_experiment.py": {
+        "git_blob": "273f8f336548da3a2a9d1c8ea1b683a1dce8eeeb",
+        "sha256": "3f68f8e5e8532341fc8f95e2ee0edcd3ee5e725692dffe3d37a5ef70ae2b2073"
+      },
+      "r66_r17_r15_active_experiment_model.py": {
+        "git_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+        "sha256": "e2f9dc7f7ffb933efc4cfdd58123afcdeade84485be8e95375ec8f54859c220b"
+      },
+      "r66_r17_r15_lifecycle_measurement.py": {
+        "git_blob": "51771532821f94577669eb64cba258389cf28d97",
+        "sha256": "b8a746bdcd2b2757e39a22a340d22cd60b12548d5b74a0573a72e9a37d9c1102"
+      },
+      "r66_r17_r8_native_cost_observer.py": {
+        "git_blob": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0",
+        "sha256": "aa05704db6a982675fb9137332143f4437acf3317bd89a56096c86e438a55e86"
+      }
+    },
+    "status": "PASS",
+    "tested_head": "84535fa3ac774902a800c7602d61fd689d007070",
+    "whole_journal_bytes_independently_reconstructed": true,
+    "whole_journals_disjoint": true,
+    "workload_source_pins": {
+      "research/minimal_core/r22/lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+      "research/minimal_core/r22/run_common.py": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+      "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+      "research/minimal_core/r3/typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093",
+      "runtime/kuuos_gauge_field_self_organization_types_v0_60.py": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+      "runtime/kuuos_self_organization_cycle_v0_78.py": "143209ae860586c251a05681093d23886ae9a005",
+      "runtime/kuuos_self_organization_types_v0_78.py": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678"
+    }
+  },
+  "separate_agent_saved_model_audit": {
+    "Native_executed": false,
+    "action_scores": {
+      "ANCHOR": {
+        "cost_penalty_nats": 0.1,
+        "cost_relative_to_anchor": 1.0,
+        "expected_information_gain_nats": 1.1555015454549384,
+        "obstruction": null,
+        "predicted_budget_eligible": true,
+        "predicted_cpu_ns": 22749624586,
+        "utility_nats": 1.0555015454549384
+      },
+      "LONG_LIFETIME": {
+        "cost_penalty_nats": 0.36354611315167135,
+        "cost_relative_to_anchor": 3.6354611315167134,
+        "expected_information_gain_nats": 5.76623991029471,
+        "obstruction": null,
+        "predicted_budget_eligible": true,
+        "predicted_cpu_ns": 82705375939,
+        "utility_nats": 5.402693797143039
+      },
+      "MORE_REPORTS": {
+        "cost_penalty_nats": 0.10429873158259423,
+        "cost_relative_to_anchor": 1.0429873158259422,
+        "expected_information_gain_nats": 3.802300838088095,
+        "obstruction": null,
+        "predicted_budget_eligible": true,
+        "predicted_cpu_ns": 23727569883,
+        "utility_nats": 3.698002106505501
+      },
+      "STOP": {
+        "cost_penalty_nats": 0.0,
+        "cost_relative_to_anchor": 0.0,
+        "expected_information_gain_nats": 0.0,
+        "obstruction": null,
+        "predicted_budget_eligible": true,
+        "predicted_cpu_ns": 0,
+        "utility_nats": 0.0
+      }
+    },
+    "anchor_comparisons": {
+      "normal-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9556920.0,
+              "install": 37499117.5,
+              "output_checks": 2186996.5,
+              "replay": 398636183.0,
+              "report_build": 2793142.5,
+              "report_validation": 20068966.0,
+              "uninstall": 1269158.5
+            },
+            "residual_cpu_ns": 51557.5,
+            "total_cpu_ns": 472707054.5
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 180276.5,
+              "install": 37088977.5,
+              "output_checks": 2086900.0,
+              "replay": 423141252.5,
+              "report_build": 2370839.5,
+              "report_validation": 1175008.0,
+              "uninstall": 1049523.5
+            },
+            "residual_cpu_ns": 49727.0,
+            "total_cpu_ns": 467148351.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -2052824,
+          7583742,
+          1769211,
+          5820,
+          7823671,
+          15718693
+        ],
+        "replay_change_fraction": -0.05791226772435765,
+        "total_change_fraction": 0.011899224266019859
+      },
+      "normal-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9612919.0,
+              "install": 37787982.0,
+              "output_checks": 2396437.5,
+              "replay": 399637784.0,
+              "report_build": 2784967.5,
+              "report_validation": 20316778.5,
+              "uninstall": 1259395.5
+            },
+            "residual_cpu_ns": 52713.0,
+            "total_cpu_ns": 475676235.5
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 182395.5,
+              "install": 37229565.0,
+              "output_checks": 2458929.5,
+              "replay": 423631509.0,
+              "report_build": 2471873.0,
+              "report_validation": 1186669.5,
+              "uninstall": 1050235.0
+            },
+            "residual_cpu_ns": 48992.5,
+            "total_cpu_ns": 468412781.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          3255696,
+          -15636560,
+          -24066531,
+          5672306,
+          7026261,
+          10023084
+        ],
+        "replay_change_fraction": -0.05663819732540243,
+        "total_change_fraction": 0.015506523918370041
+      },
+      "optimized-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9838209.5,
+              "install": 37624642.5,
+              "output_checks": 2529947.0,
+              "replay": 403610216.0,
+              "report_build": 2882649.5,
+              "report_validation": 20375527.5,
+              "uninstall": 1269884.5
+            },
+            "residual_cpu_ns": 53816.0,
+            "total_cpu_ns": 477772807.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 185631.5,
+              "install": 37095375.0,
+              "output_checks": 2207740.0,
+              "replay": 422749547.5,
+              "report_build": 2404431.0,
+              "report_validation": 1184966.0,
+              "uninstall": 1061215.5
+            },
+            "residual_cpu_ns": 50130.0,
+            "total_cpu_ns": 466873749.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          32692909,
+          41148336,
+          9529392,
+          10899791,
+          10375722,
+          9159725
+        ],
+        "replay_change_fraction": -0.04527345236247715,
+        "total_change_fraction": 0.023344764000272855
+      },
+      "optimized-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9702275.5,
+              "install": 37673523.5,
+              "output_checks": 2780083.0,
+              "replay": 401881245.0,
+              "report_build": 2836118.0,
+              "report_validation": 20242700.5,
+              "uninstall": 1279046.5
+            },
+            "residual_cpu_ns": 52136.0,
+            "total_cpu_ns": 476315111.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 177105.0,
+              "install": 37234483.5,
+              "output_checks": 2403890.5,
+              "replay": 425424926.5,
+              "report_build": 2428703.0,
+              "report_validation": 1200720.5,
+              "uninstall": 1051742.5
+            },
+            "residual_cpu_ns": 49635.5,
+            "total_cpu_ns": 469973553.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          7225746,
+          12633783,
+          6106545,
+          11401525,
+          5528326,
+          19932215
+        ],
+        "replay_change_fraction": -0.05534156565224202,
+        "total_change_fraction": 0.013493434796007175
+      }
+    },
+    "candidate": "84535fa3ac774902a800c7602d61fd689d007070",
+    "complete_model_plan_equal": true,
+    "complete_model_update_equal": true,
+    "current_clock_or_boot_used": false,
+    "environment_modified": false,
+    "frozen_monotonic_ns": 123091246459,
+    "independent_runner_certification": false,
+    "model_plan_sha256": "30209a15406bfd2583dc15ed104aa90074d7e67fb8b307b9a5b8d84c988a4d35",
+    "model_source": {
+      "git_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+      "sha256": "e2f9dc7f7ffb933efc4cfdd58123afcdeade84485be8e95375ec8f54859c220b"
+    },
+    "new_measurements_executed": false,
+    "observer_prefix_guard_semantics_audited_here": false,
+    "performance_certification": false,
+    "plan_sha256": "0e2ac198adb44a622665b1413c6f422c29fbbdec9e567c832ef405989f014f79",
+    "predictive_checks": {
+      "normal-observed": {
+        "entropy_reduction_nats": 1.4829831053631208,
+        "frozen_predictive_mass": 0.1612123929314763,
+        "model_mismatch": false,
+        "normalized_observation": -0.12510890464429789,
+        "posterior_entropy_nats": 2.8999909054540325,
+        "prior_entropy_nats": 4.382974010817153,
+        "realized_posterior_KL_nats": 1.4591678898755285
+      },
+      "normal-reversed": {
+        "entropy_reduction_nats": 1.1733571474271547,
+        "frozen_predictive_mass": 0.15515843594250225,
+        "model_mismatch": false,
+        "normalized_observation": -0.12050599767900014,
+        "posterior_entropy_nats": 3.729270071658813,
+        "prior_entropy_nats": 4.902627219085968,
+        "realized_posterior_KL_nats": 1.1663784121216723
+      },
+      "optimized-observed": {
+        "entropy_reduction_nats": 1.219071206488053,
+        "frozen_predictive_mass": 0.14556668396723269,
+        "model_mismatch": false,
+        "normalized_observation": -0.1199189708565088,
+        "posterior_entropy_nats": 3.6825518230440437,
+        "prior_entropy_nats": 4.901623029532097,
+        "realized_posterior_KL_nats": 1.2219576734222029
+      },
+      "optimized-reversed": {
+        "entropy_reduction_nats": 1.4988588234905174,
+        "frozen_predictive_mass": 0.16441396511503725,
+        "model_mismatch": false,
+        "normalized_observation": -0.10365379113151926,
+        "posterior_entropy_nats": 2.710349008417032,
+        "prior_entropy_nats": 4.209207831907549,
+        "realized_posterior_KL_nats": 1.46097632194822
+      }
+    },
+    "prospective_comparisons": {
+      "normal-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9908430.0,
+              "install": 38013943.5,
+              "output_checks": 12670349.5,
+              "replay": 1618414671.5,
+              "report_build": 2908673.5,
+              "report_validation": 20484782.0,
+              "uninstall": 1318695.5
+            },
+            "residual_cpu_ns": 64035.0,
+            "total_cpu_ns": 1702855764.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 189203.5,
+              "install": 37653907.0,
+              "output_checks": 13205934.0,
+              "replay": 1706489215.0,
+              "report_build": 2502635.5,
+              "report_validation": 1199713.5,
+              "uninstall": 1114124.0
+            },
+            "residual_cpu_ns": 61881.0,
+            "total_cpu_ns": 1760337992.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -65006901,
+          -40492774,
+          -31713536,
+          -64207535,
+          -89296403,
+          -52681302
+        ],
+        "replay_change_fraction": -0.05161154417257774,
+        "total_change_fraction": -0.03265408589784047
+      },
+      "normal-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9780636.5,
+              "install": 37724553.5,
+              "output_checks": 14843394.5,
+              "replay": 1623149462.0,
+              "report_build": 2905000.5,
+              "report_validation": 20469714.5,
+              "uninstall": 1313922.0
+            },
+            "residual_cpu_ns": 62441.5,
+            "total_cpu_ns": 1709323423.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 191046.0,
+              "install": 37556465.0,
+              "output_checks": 14189159.0,
+              "replay": 1706172497.5,
+              "report_build": 2485237.5,
+              "report_validation": 1203050.0,
+              "uninstall": 1098319.0
+            },
+            "residual_cpu_ns": 57282.0,
+            "total_cpu_ns": 1762779233.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -43891949,
+          -52401514,
+          -52805535,
+          -65180389,
+          -60087564,
+          -70281123
+        ],
+        "replay_change_fraction": -0.04866039959127877,
+        "total_change_fraction": -0.030324733239014745
+      },
+      "optimized-observed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9911150.5,
+              "install": 37871778.5,
+              "output_checks": 12658577.0,
+              "replay": 1619934839.0,
+              "report_build": 2890875.0,
+              "report_validation": 20715953.5,
+              "uninstall": 1311968.5
+            },
+            "residual_cpu_ns": 60907.0,
+            "total_cpu_ns": 1706129139.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 186268.0,
+              "install": 37648882.5,
+              "output_checks": 12511633.0,
+              "replay": 1709978058.5,
+              "report_build": 2488133.0,
+              "report_validation": 1213725.5,
+              "uninstall": 1094743.0
+            },
+            "residual_cpu_ns": 62949.0,
+            "total_cpu_ns": 1765576461.5
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -83973887,
+          -53765103,
+          -42228835,
+          -64504366,
+          -57583760,
+          -54390279
+        ],
+        "replay_change_fraction": -0.05265752917261779,
+        "total_change_fraction": -0.033670205621961435
+      },
+      "optimized-reversed": {
+        "arms": {
+          "COMPACT_NO_CHANGE_OBSERVER": {
+            "phase_cpu_ns": {
+              "constructor": 9949777.5,
+              "install": 38039612.5,
+              "output_checks": 15336800.5,
+              "replay": 1633018582.0,
+              "report_build": 2913736.5,
+              "report_validation": 20492993.0,
+              "uninstall": 1316176.0
+            },
+            "residual_cpu_ns": 63405.0,
+            "total_cpu_ns": 1721378843.0
+          },
+          "RETAINED_R10_NO_CHANGE": {
+            "phase_cpu_ns": {
+              "constructor": 190090.0,
+              "install": 37687594.5,
+              "output_checks": 15690214.5,
+              "replay": 1712534341.0,
+              "report_build": 2487396.5,
+              "report_validation": 1218939.5,
+              "uninstall": 1099882.5
+            },
+            "residual_cpu_ns": 60008.0,
+            "total_cpu_ns": 1772540110.0
+          }
+        },
+        "medians_of_components_do_not_sum_to_median_total": true,
+        "paired_total_differences_ns": [
+          -31458126,
+          -30427310,
+          -44026617,
+          -72474865,
+          -72441816,
+          -53402464
+        ],
+        "replay_change_fraction": -0.046431628900106214,
+        "total_change_fraction": -0.028863249249688305
+      }
+    },
+    "prospective_cost": {
+      "actual_cpu_ns": 83338575909,
+      "actual_exceeds_predicted_budget": false,
+      "actual_minus_predicted_cpu_ns": 633199970,
+      "missing_actual_cost_kept_NO_DATA": false,
+      "observation_scope": "sum of supplied actual_cpu_ns for all four cohorts",
+      "predicted_cost_relabelled_as_measured": false,
+      "predicted_cpu_ns": 82705375939,
+      "relative_prediction_error": 0.007656092035262851
+    },
+    "raw_phase_cost_prediction_rederived": true,
+    "receipt_member_count": 20,
+    "receipt_sha256": "2471b9657a8d2bc86a6e8be361438998902afb668a80b07123d48d38d843166a",
+    "remote_Git_and_ZIP_authenticity_audited_here": false,
+    "result_cost_outcome": "SCOPED_TOTAL_GAIN_OBSERVED",
+    "run_id": "49060928676",
+    "saved_identity": {
+      "boot": "09c2ae09-8a37-47f2-b37f-ff7ef1848791",
+      "runner": "GitHub Actions 1000449355",
+      "source_root": "/home/runner/work/_temp/r15-fixed",
+      "sources": {
+        "r66_r17_r10_acceptance_serialization.py": {
+          "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+          "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+        },
+        "r66_r17_r10_native_cost_observer.py": {
+          "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+          "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+        },
+        "r66_r17_r11_serializer_selection.py": {
+          "git_blob": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+          "sha256": "742bbaecb78dd42547ca09c3324949b63f8ae2e16b989d43432c9fc0ca0ca5bd"
+        },
+        "r66_r17_r14_native_cost_observer.py": {
+          "git_blob": "ef6edc70f2fcd93abbe4be69d73b65902ef7b283",
+          "sha256": "419e00c887bc5b96206f27904adfecd9838b390b06389a209456cf6a88ff5dc7"
+        },
+        "r66_r17_r14_observer_selection.py": {
+          "git_blob": "afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e",
+          "sha256": "5bfe34bc8e2ee83d8593b2a834ee657127bff681f261306100189083c973ccdc"
+        },
+        "r66_r17_r15_active_experiment.py": {
+          "git_blob": "273f8f336548da3a2a9d1c8ea1b683a1dce8eeeb",
+          "sha256": "3f68f8e5e8532341fc8f95e2ee0edcd3ee5e725692dffe3d37a5ef70ae2b2073"
+        },
+        "r66_r17_r15_active_experiment_model.py": {
+          "git_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+          "sha256": "e2f9dc7f7ffb933efc4cfdd58123afcdeade84485be8e95375ec8f54859c220b"
+        },
+        "r66_r17_r15_lifecycle_measurement.py": {
+          "git_blob": "51771532821f94577669eb64cba258389cf28d97",
+          "sha256": "b8a746bdcd2b2757e39a22a340d22cd60b12548d5b74a0573a72e9a37d9c1102"
+        },
+        "r66_r17_r8_native_cost_observer.py": {
+          "git_blob": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0",
+          "sha256": "aa05704db6a982675fb9137332143f4437acf3317bd89a56096c86e438a55e86"
+        }
+      }
+    },
+    "saved_journal_scope": {
+      "atomic_acceptance_overlap": 7,
+      "atomic_inputs_independent": false,
+      "fresh_prospective_measurement": true,
+      "no_rows_filtered": true,
+      "previously_unseen_journal_structures": false,
+      "whole_journals_disjoint": true
+    },
+    "saved_times": {
+      "anchor": {
+        "normal": {
+          "finish": 108941987359,
+          "materialized": 97525402396,
+          "start": 97447720290
+        },
+        "optimized": {
+          "finish": 121108458254,
+          "materialized": 109654409636,
+          "start": 109454446644
+        }
+      },
+      "prospective": {
+        "normal": {
+          "finish": 166751890357,
+          "materialized": 124880443716,
+          "start": 124817403820
+        },
+        "optimized": {
+          "finish": 210981268431,
+          "materialized": 169014157535,
+          "start": 168856540704
+        }
+      }
+    },
+    "schema": "r66-r17-r15-independent-saved-model-audit-v1",
+    "scope": "saved historical record consistency and pure model rederivation",
+    "selected_action": "LONG_LIFETIME",
+    "sensitivity_choices": [
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 1.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 1.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 1.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 1.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 2.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 2.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 2.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 2.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 4.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 4.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 4.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 4.0,
+        "prior": "uniform",
+        "selected_action": "LONG_LIFETIME"
+      },
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 1.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 1.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 1.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 1.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 2.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 2.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 2.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 2.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.0,
+        "noise_sd_multiplier": 4.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.05,
+        "noise_sd_multiplier": 4.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.1,
+        "noise_sd_multiplier": 4.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      },
+      {
+        "cost_weight": 0.25,
+        "noise_sd_multiplier": 4.0,
+        "prior": "zero_slopes",
+        "selected_action": "ANCHOR"
+      }
+    ],
+    "sensitivity_consensus": false,
+    "status": "PASS"
+  },
+  "source_manifest": [
+    {
+      "bytes": 19154,
+      "git_blob": "ab668658a9a393121969596411d2219314a2c80a",
+      "path": ".github/workflows/central-core-native-r66-r17-r15-active-experiment.yml",
+      "sha256": "fb85b5ac63af5fbbde53732f8c7a273c121a17d282c26fa9bfbc270073c2ebbe"
+    },
+    {
+      "bytes": 31383,
+      "git_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+      "path": "research/minimal_core/integration/r66_r17_r15_active_experiment_model.py",
+      "sha256": "e2f9dc7f7ffb933efc4cfdd58123afcdeade84485be8e95375ec8f54859c220b"
+    },
+    {
+      "bytes": 25568,
+      "git_blob": "51771532821f94577669eb64cba258389cf28d97",
+      "path": "research/minimal_core/integration/r66_r17_r15_lifecycle_measurement.py",
+      "sha256": "b8a746bdcd2b2757e39a22a340d22cd60b12548d5b74a0573a72e9a37d9c1102"
+    },
+    {
+      "bytes": 28906,
+      "git_blob": "273f8f336548da3a2a9d1c8ea1b683a1dce8eeeb",
+      "path": "research/minimal_core/integration/r66_r17_r15_active_experiment.py",
+      "sha256": "3f68f8e5e8532341fc8f95e2ee0edcd3ee5e725692dffe3d37a5ef70ae2b2073"
+    },
+    {
+      "bytes": 20515,
+      "git_blob": "75544f088ce8f0bc386b0675e9f9acd2784f2f0b",
+      "path": "research/minimal_core/analysis/r66_r17_r15_active_inference_literature_20261213.md",
+      "sha256": "38300dcea764e84a16fae39894b3fc0e726fcf22a28e68e8a356966d684478cb"
+    },
+    {
+      "bytes": 2429,
+      "git_blob": "bb455c7628a6ae90c4b6cb55d6b672e9fb10b67d",
+      "path": "research/minimal_core/analysis/r66_r17_r15_prepublication_main_compatibility_20261213.json",
+      "sha256": "b3c4e7cf062d23626f1fb0b19b510af7980df1722db025fafe24deddace9a3cd"
+    }
+  ],
+  "stage_and_nested_trial_CPU_summed": false,
+  "stage_costs": {
+    "audit": {
+      "elapsed_wall_ns": 20522888,
+      "process_CPU_ns": 16136723,
+      "record": {
+        "bytes": 2594,
+        "git_blob": "17fe3f85e5aa460bc6512a202566d0f619aaed50",
+        "sha256": "0a0a5ac3505d68734585945d4dfc13941de6672b79876fd8403956497c7f7f56"
+      }
+    },
+    "finish": {
+      "elapsed_wall_ns": 3253431110,
+      "process_CPU_ns": 3252568411,
+      "record": {
+        "bytes": 2599,
+        "git_blob": "733d8af629ae4639c2200b19e8387bd909a2bba4",
+        "sha256": "9b7f3ec8cea7f5c3816003d55b0fef15c8ecd9d66900dfb90a6e62b5c65ad77d"
+      }
+    },
+    "observe-anchor-normal": {
+      "elapsed_wall_ns": 11788354705,
+      "process_CPU_ns": 11783950243,
+      "record": {
+        "bytes": 2616,
+        "git_blob": "47ff29c0067181d428bd5cfb52d6141a71252e7e",
+        "sha256": "0901300db1c13be1a28a944676a4bfabc6496d56b791a6c919f3bf4545c597b7"
+      }
+    },
+    "observe-anchor-optimized": {
+      "elapsed_wall_ns": 11990410778,
+      "process_CPU_ns": 11929143023,
+      "record": {
+        "bytes": 2619,
+        "git_blob": "1bcac331e4fda28fdcf9d54835e58f414ad1876f",
+        "sha256": "e8ce648a6a7d261a7cdfa012d635713cd7ddf3a68a779c3344648a769668499f"
+      }
+    },
+    "observe-prospective-normal": {
+      "elapsed_wall_ns": 43859060111,
+      "process_CPU_ns": 43854798976,
+      "record": {
+        "bytes": 2621,
+        "git_blob": "f274e0b0185891462c7d1708fbce2e75c07a976f",
+        "sha256": "3b6ce4c717f3af8ae4af5a92f2a4fca9debd51233a4dec5c54195537fa12665c"
+      }
+    },
+    "observe-prospective-optimized": {
+      "elapsed_wall_ns": 44060373451,
+      "process_CPU_ns": 44057827747,
+      "record": {
+        "bytes": 2624,
+        "git_blob": "9b83b716adefc22740fc2cf55e73e7c43d247ccd",
+        "sha256": "10ecc4dc16425df6f3e68dd0e0d5b26c7ec801c1149893dda3d99cb40786f142"
+      }
+    },
+    "plan": {
+      "elapsed_wall_ns": 1645964583,
+      "process_CPU_ns": 1645352139,
+      "record": {
+        "bytes": 2597,
+        "git_blob": "e1624ae152a7620e5fc37962de2c7cc13138a58f",
+        "sha256": "3f3754dc95d4074c7f9fdcf61baadc20b8d0d573d1f5cc452f37436cf7fbbe1c"
+      }
+    }
+  },
+  "statistical_significance_claimed": false,
+  "status": "PASS",
+  "total_improving_paired_rounds": 24,
+  "unknowns": [
+    "full Native completed-workload CPU and 135-second headroom",
+    "actual Native checkpoint encoding/fsync/IPC cost and report frequency",
+    "independent-runner certification and universal environment reproducibility",
+    "empirically calibrated likelihood, grid, prior and cohort independence"
+  ]
+}
