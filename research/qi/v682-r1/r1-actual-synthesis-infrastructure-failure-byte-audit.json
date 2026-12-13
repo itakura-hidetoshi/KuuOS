@@ -1,0 +1,48 @@
+{
+  "schema": "kuuos.qi.v682.r1.actual-synthesis-and-infrastructure-failure.local-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "run": 49175219060,
+  "synthesis_job": 151275039686,
+  "failed_sandbox_job": 151275455446,
+  "synthesis_artifact": {
+    "id": 16701673532,
+    "bytes": 596598,
+    "sha256": "5668b0de931cfbc1bc676d176ffb014cd450d1196408fb07f530f56785cd754e",
+    "crc": "12/12",
+    "all_members_digest": "af92583ddf775892944b615b41e75050b0800b4eabc526d389238918d6190f62"
+  },
+  "failure_artifact": {
+    "id": 16701239253,
+    "bytes": 404,
+    "sha256": "57d947d649686b09a4c78f1acb4b9e174c32b2bcf14d42837fed77c747d7df58",
+    "crc": "1/1"
+  },
+  "candidate": {
+    "status": "CANDIDATE_READY_FOR_SANDBOX",
+    "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+    "source_sha256": "51a1e7aeff9c1722a827822fec9b016c3ea298d83b06d51a6f73b6c3af614cfb",
+    "patch_sha256": "05721733a9143bd197ad62531064bf4a61241595485f352c6ee6970212d00b0d",
+    "candidate_digest": "80a21e49afde92a1de22c14a3eceda82ceb09dcda8105d2f3cff95d4dda616c2",
+    "candidate_receipt_digest": "a95103ac157f88e86b8ebd5e8971de641416f066c6ec7ab761e120aa3be867f9",
+    "synthesis_receipt_digest": "bc6592425f8fb81274b133cabb63c2f388822bd5765962102fc2e705acfde72d",
+    "request_digest": "36816fe60ec648121623fa1aa321d7949a6bd70a3d173b977cbeb6eb7f351e17",
+    "provider_context_recomputed": "191/191 exact archived source bytes, SHA256 and git blobs",
+    "external_model_called": false
+  },
+  "obstruction": "R1 canonical project cache restoration succeeded, but .lake/packages/mathlib did not exist. Apply and real Lean evaluation skipped. No mathematical failure observed.",
+  "repair": "R2 infrastructure-only repair; restore locked dependency workspace first, exact published project cache, require locked package revisions and actual no-recompute imports; revalidate historical accepted patch without invoking provider again; complete real Lean MCP and direct compiler axiom comparison.",
+  "remaining_root": 475,
+  "remaining_original": 440,
+  "proof_authority": false,
+  "independent_ci": false,
+  "canonical_modified": false,
+  "r2_validation": {
+    "head": "ed7745754bc5a0f72047ed99aa1eff71520f418b",
+    "run": 49176473639,
+    "branch": "validation/qi-v682-root-charge-sandbox-r2-20261214",
+    "status_at_observation": "in_progress",
+    "candidate_changed": false,
+    "canonical_modified": false
+  }
+}
