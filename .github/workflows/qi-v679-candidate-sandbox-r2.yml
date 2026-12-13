@@ -1,0 +1,116 @@
+name: Qi v6.79 R2 derived strict Kuu classification archive-binding repair
+on:
+  push:
+    branches:
+      - validation/qi-v679-invertibility-classification-sandbox-r2-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: e36c1ecb07fea51107cb4eeb7d1476aa445cc47f
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Observe exact current source and retrieve fixed review and parent evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v679-candidate-inputs-r2"
+          h="$RUNNER_TEMP/qi-v679-fixed-helpers"
+          mkdir "$e" "$h"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/1558" > "$e/protected-pr.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$e/current-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$e/current-jobs.json"
+          retrieve() {
+            local label="$1" run="$2" job="$3" artifact="$4"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$e/$label-job.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$e/$label.zip"
+          }
+          retrieve preflight 49074840839 150956346439 16660455273
+          retrieve parent 49057498156 150901041110 16653051402
+          retrieve failed-preflight 49074013628 150953786415 16659587389
+          retrieve failed-sandbox 49077015231 150963234023 16660079780
+          git -C proposal show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$h/qi_v657_r4_codeai_sandbox.py"
+          test "$(git -C proposal hash-object "$h/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          git -C proposal show a69fbe78ccb1866f77d99f0a03986231712cf6ce:scripts/qi_v663_r3_codeai_sandbox.py > "$h/original-v663.py"
+          test "$(git -C proposal hash-object "$h/original-v663.py")" = 5f66e7d39ef9495dfe9566c6ebd8f3149a985f1b
+          sed -e 's/V663/V679/g' -e 's/v663/v679/g' "$h/original-v663.py" > "$h/qi_v679_mcp_helper.py"
+          python3 -m py_compile proposal/scripts/qi_v679_candidate_sandbox_r2.py "$h/qi_v679_mcp_helper.py"
+      - name: Restore fixed dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-4ba78915642c981052e4d092a2bbe0eb5f08cad0
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore published cache from the exact unchanged proof scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v679-candidate-inputs-r2"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49060665829" > "$e/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16653199933" > "$e/cache-artifact.json"
+          jq -e '.id == 49060665829 and .head_sha == "4ba78915642c981052e4d092a2bbe0eb5f08cad0" and .status == "completed" and .conclusion == "success"' "$e/cache-run.json"
+          jq -e '.id == 16653199933 and .size_in_bytes == 940783160 and .digest == "sha256:5e6a9d5306f88df8c8830555c4a6831654e047e015f60a88626f8a22b8747a04" and .workflow_run.id == 49060665829 and .workflow_run.head_sha == "4ba78915642c981052e4d092a2bbe0eb5f08cad0" and .expired == false' "$e/cache-artifact.json"
+          test "$(git diff --name-only 4ba78915642c981052e4d092a2bbe0eb5f08cad0 HEAD)" = AGENTS.md
+          GITHUB_SHA=e36c1ecb07fea51107cb4eeb7d1476aa445cc47f python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 4ba78915642c981052e4d092a2bbe0eb5f08cad0 2>&1 | tee "$e/cache-restore.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$e/cache-restore.log" | grep -F 16653199933
+      - name: Require exact cache, pins and real Lean MCP
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v679-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v679-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v679-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v679-pinned-bin" >> "$GITHUB_PATH"
+      - name: Fresh CodeAI admission and actual Lean Sandbox
+        run: python3 proposal/scripts/qi_v679_candidate_sandbox_r2.py canonical proposal
+      - name: Preserve exact admission, diagnostics and compact capsules
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v679-isiso-weight-r2-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v679-candidate-sandbox-r2/
+            ${{ runner.temp }}/qi-v679-fixed-helpers/
+            ${{ runner.temp }}/qi-v679-candidate-inputs-r2/*.json
+            ${{ runner.temp }}/qi-v679-candidate-inputs-r2/cache-restore.log
+          if-no-files-found: warn
+          retention-days: 30

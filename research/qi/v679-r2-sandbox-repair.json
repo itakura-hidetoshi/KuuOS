@@ -1,0 +1,24 @@
+{
+  "schema": "qi-v679-sandbox-r2-binding-repair.v1",
+  "failure": {
+    "run": 49077015231,
+    "job": 150963234023,
+    "runner": 1000449392,
+    "head": "c68cc5743eddf8ee787b7188a35828de8512bdea",
+    "artifact": 16660079780,
+    "size": 138825,
+    "sha256": "edd5cafbe37074c1bfde1e239cdb11c2d73fbca473d7221c9577c8953a74d811",
+    "count": 26,
+    "conclusion": "failure"
+  },
+  "all_crc_verified": true,
+  "failure_receipt_sha256": "72f587a8ec0b8bd588d726a6fb99a2396220d417036032fea0ef6eb54359c957",
+  "candidate_sha256": "6f9637d283e3743765fa34516f86debb27d399a3c3e9a7983768dcc311d35b1c",
+  "candidate_blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+  "failure_observation": "TypeError from evidence lookup at policy=seal(J(...)); declaration scan walrus assigned to function parameter m and left it None",
+  "repair": "Use distinct declaration_match binding; execute exact old and repaired declaration scan as regression with the actual unchanged Lean source; verify identical declaration inventory and preservation of the evidence mapping. New R2 CI retains all prior gates.",
+  "old_codeai_admitted": false,
+  "old_lean_evaluated": false,
+  "mathematical_source_changed": false,
+  "proof_certified": false
+}
