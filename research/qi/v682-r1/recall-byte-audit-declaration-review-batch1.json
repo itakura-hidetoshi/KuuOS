@@ -1,0 +1,723 @@
+{
+  "schema": "kuuos.qi.v682.recall-byte-audit-and-declaration-review.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall": {
+    "run": 49126395858,
+    "job": 151119040835,
+    "head": "aef5f2e6dc8ed9360aeb39a8afe6f13ab074007f",
+    "artifact": 16681283448,
+    "sha256": "6b153e25198d1757782084c78b3edda05e19f663f5702ea0eac99ed4722e3104",
+    "size": 1142920,
+    "crc_count": 211,
+    "receipt_digest": "cf9e970fb6ea6a85e98fcfddf456675a349499f12ae632ed595b39c441811f76",
+    "source_inventory_digest": "8c8de3638e697ad2386dc51b3f7c2f00972664f83f958085ac1466f195f5ac56",
+    "worklist_member_sha256": "adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e",
+    "source_count": 185,
+    "source_bytes_sha256_git_blob_verified": 185,
+    "unique_decl_count": 721,
+    "subject_anchors": 67,
+    "legacy_hit_files": 30,
+    "kernel_matches": 3,
+    "actual_gate": "HOLD_RESEARCH_RECALL"
+  },
+  "reviewed_entries": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3PackStructural",
+      "line": 57,
+      "relation": "distinct",
+      "comparison": "Bundles an existing comparison with exact raw endpoints; does not change endpoints."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3StructuralEncode",
+      "line": 73,
+      "relation": "prerequisite",
+      "comparison": "Exact three-tag structural recursion is a template; result is code, not transported comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3StructuralTransExact_eq",
+      "line": 144,
+      "relation": "distinct",
+      "comparison": "Partial decoder glues only matching middle route, not an outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3StructuralDecode_encode",
+      "line": 165,
+      "relation": "distinct",
+      "comparison": "Decoding left inverse preserves original raw proof, not a context map."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3OriginalStructuralFiber_countable",
+      "line": 229,
+      "relation": "distinct",
+      "comparison": "Countability under D/E object and every Hom countability; no such premises for unary context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3StructuralFullCountability.lean",
+      "blob": "373ef54a013dc23b2bbb6fdc5b3214bde06356e9",
+      "declaration": "nativeGK3PhysicalStructuralFiber_countable",
+      "line": 262,
+      "relation": "distinct",
+      "comparison": "C60 specialization of countability, not transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4AD_seam_sound",
+      "line": 273,
+      "relation": "prerequisite",
+      "comparison": "All 14 seam constructors preserve ordered moment, including context distribution and congruence."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4AD_structural_sound",
+      "line": 309,
+      "relation": "prerequisite",
+      "comparison": "All three full structural comparison constructors preserve ordered moment; necessary condition, not witness creation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4ADP92Value",
+      "line": 332,
+      "relation": "distinct",
+      "comparison": "Observer on old P92B quotient, not a comparison map."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4ADStructuralValue",
+      "line": 344,
+      "relation": "prerequisite",
+      "comparison": "Well-defined observer on GK4E structural quotient supports proving inequality of classes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4AD_commutes",
+      "line": 366,
+      "relation": "distinct",
+      "comparison": "Observer square through P92B inclusion, not outer-tree context square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+      "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+      "declaration": "nativeGK4ADStructural_compose",
+      "line": 375,
+      "relation": "prerequisite",
+      "comparison": "Structural route composition is observed by ordered noncommutative product. Together with context invariance supplies obstruction to strict interchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4BOriginalInclusionNoFaithfulReturn.lean",
+      "blob": "3d00f105b023911afb9413270fe47b629d17380d",
+      "declaration": "nativeGK4B_original_ne_structural",
+      "line": 53,
+      "relation": "obstruction",
+      "comparison": "Disjoint raw tags even at identical parallel endpoints; preserve under the proposed tag-preserving context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4BOriginalInclusionNoFaithfulReturn.lean",
+      "blob": "3d00f105b023911afb9413270fe47b629d17380d",
+      "declaration": "nativeGK4B_original_not_surjective",
+      "line": 63,
+      "relation": "obstruction",
+      "comparison": "Structural reflexivity term is not in the image of original P92B inclusion."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4BOriginalInclusionNoFaithfulReturn.lean",
+      "blob": "3d00f105b023911afb9413270fe47b629d17380d",
+      "declaration": "nativeGK4B_no_injective_original_preserving_return",
+      "line": 78,
+      "relation": "obstruction",
+      "comparison": "An original-preserving return merges original and structural tag; no faithful recovery."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4BOriginalInclusionNoFaithfulReturn.lean",
+      "blob": "3d00f105b023911afb9413270fe47b629d17380d",
+      "declaration": "nativeGK4B_interpret_noninjective",
+      "line": 97,
+      "relation": "obstruction",
+      "comparison": "Even conditional realization of all seams cannot give injective interpretation into original P92B."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4DUnitTower_step",
+      "line": 93,
+      "relation": "prerequisite",
+      "comparison": "Explicit leftUnit seam at successive tower indices, not raw equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4DUnitTower_connect",
+      "line": 103,
+      "relation": "prerequisite",
+      "comparison": "Composition of actual seams connects arbitrary tower indices."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4DUnitTower_structural_exists",
+      "line": 120,
+      "relation": "prerequisite",
+      "comparison": "Actual structural comparison on tower via seam tag."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4DUnitTower_structural_not_P92B",
+      "line": 129,
+      "relation": "obstruction",
+      "comparison": "Distinct indices connected by structural seam but lack old P92B witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4D_physical_north_unitTower_structural_exists",
+      "line": 190,
+      "relation": "prerequisite",
+      "comparison": "Specialization to actual north unit tree."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4DInfiniteUnitTower.lean",
+      "blob": "a7a87e7f164ce8febf5338b7e60c2c29dc1343eb",
+      "declaration": "nativeGK4D_physical_north_unitTower_separation",
+      "line": 199,
+      "relation": "obstruction",
+      "comparison": "Physical specialization of comparison/old nonexistence contrast."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "NativeGK4EStructuralRouteClasses",
+      "line": 61,
+      "relation": "prerequisite",
+      "comparison": "Existing structural quotient of raw F54 routes by comparison existence."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4EStructuralRouteClass",
+      "line": 66,
+      "relation": "prerequisite",
+      "comparison": "Existing quotient constructor used in transport; no replacement quotient needed."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4EStructuralRouteClass_eq_iff",
+      "line": 73,
+      "relation": "prerequisite",
+      "comparison": "Equality iff existence of an actual NativeF55StructuralComparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4EP92ToStructural",
+      "line": 86,
+      "relation": "prerequisite",
+      "comparison": "Existing projection of P92B classes using original tag, needed in natural square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4EP92Classes_countable",
+      "line": 112,
+      "relation": "distinct",
+      "comparison": "Countability under explicit four families of premises, not context map."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4ETowerClass",
+      "line": 131,
+      "relation": "distinct",
+      "comparison": "P92B tower projection, not contextual lift."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4EP92Classes_aleph0",
+      "line": 181,
+      "relation": "distinct",
+      "comparison": "Cardinality of self-route quotient under countability premises."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "declaration": "nativeGK4E_physical_north_P92Classes_aleph0",
+      "line": 215,
+      "relation": "distinct",
+      "comparison": "Physical cardinality specialization, not transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_p92Compose",
+      "line": 93,
+      "relation": "prerequisite",
+      "comparison": "Actual binary composition of old P92B classes with same outer Blocks; not unital."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralPrecompose",
+      "line": 120,
+      "relation": "prerequisite",
+      "comparison": "Existing three-case actual witness recursion along a prior F54 route; not F45 node context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralPostcompose",
+      "line": 132,
+      "relation": "prerequisite",
+      "comparison": "Existing three-case actual witness recursion along a suffix F54 route; not F45 node context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralCompose",
+      "line": 145,
+      "relation": "prerequisite",
+      "comparison": "Well-defined GK4E composition by genuine pre/post comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_p92Grade_compose",
+      "line": 171,
+      "relation": "distinct",
+      "comparison": "Boolean composition observation of old quotient only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralGrade_compose",
+      "line": 184,
+      "relation": "distinct",
+      "comparison": "Boolean composition observation of structural quotient only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_comparison_preserves_compose",
+      "line": 200,
+      "relation": "prerequisite",
+      "comparison": "Projection preserves route composition, not yet the F45 context square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralCompose_assoc",
+      "line": 217,
+      "relation": "prerequisite",
+      "comparison": "Associativity already follows from F54 reassoc seam; reuse."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_p92Unit",
+      "line": 237,
+      "relation": "distinct",
+      "comparison": "Chosen old zero-edge class is not a unit for old composition."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralUnit",
+      "line": 241,
+      "relation": "prerequisite",
+      "comparison": "Existing structural unit to preserve under context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralCompose_leftUnit",
+      "line": 247,
+      "relation": "prerequisite",
+      "comparison": "Existing structural left unit law, not context identity preservation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_structuralCompose_rightUnit",
+      "line": 256,
+      "relation": "prerequisite",
+      "comparison": "Existing structural right unit law, not context identity preservation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4HCompositionalBooleanQuotients.lean",
+      "blob": "31e1f8a6c17e3fc77a372b5f4d379d57d1eda0c3",
+      "declaration": "nativeGK4H_physical_north_bool_multiplicative",
+      "line": 356,
+      "relation": "distinct",
+      "comparison": "Physical Boolean multiplicativity, no independent context functor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "NativeGK4IStage",
+      "line": 53,
+      "relation": "prerequisite",
+      "comparison": "Sigma depths and original full F45 tree, fixed endpoint Blocks."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "NativeGK4IStructuralHom",
+      "line": 66,
+      "relation": "prerequisite",
+      "comparison": "Hom is GK4E quotient at exact dependent endpoints."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "nativeGK4IStructuralCategory",
+      "line": 79,
+      "relation": "prerequisite",
+      "comparison": "Existing category using GK4H laws, not a new category construction target."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "nativeGK4I_hom_def",
+      "line": 103,
+      "relation": "prerequisite",
+      "comparison": "Definitional identification of category Hom with structural classes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "nativeGK4I_hom_countable",
+      "line": 118,
+      "relation": "distinct",
+      "comparison": "Countability under explicit D/E premises, not context functor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "nativeGK4IGradingFunctor",
+      "line": 161,
+      "relation": "distinct",
+      "comparison": "Functor to one-object Boolean category; proposed context targets different original typed Blocks."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ITypedStructuralCategoryFunctor.lean",
+      "blob": "1ffb20dbedf8025f2d51e875e6f3bbb491484396",
+      "declaration": "nativeGK4IGradingFunctor_route",
+      "line": 181,
+      "relation": "distinct",
+      "comparison": "Computes grade of quotient representative, not outer-tree action."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_no_any_P92B_left_identity",
+      "line": 267,
+      "relation": "obstruction",
+      "comparison": "No left unit for existing P92B composition on any inhabited stage."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_no_any_P92B_right_identity",
+      "line": 291,
+      "relation": "obstruction",
+      "comparison": "No right unit for existing P92B composition."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_no_any_P92B_two_sided_identity",
+      "line": 314,
+      "relation": "obstruction",
+      "comparison": "No choice of two-sided identity on that quotient."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_no_P92B_global_unit_assignment",
+      "line": 334,
+      "relation": "obstruction",
+      "comparison": "No global unit assignment whenever a stage exists."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_physical_north_no_any_P92B_identity",
+      "line": 347,
+      "relation": "obstruction",
+      "comparison": "Actual north physical specialization."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4JNoAnyP92Unit.lean",
+      "blob": "09e93e20bb5aaa5e41f9c63b5d7b303890b7da39",
+      "declaration": "nativeGK4J_physical_north_structural_unital_contrast",
+      "line": 365,
+      "relation": "prerequisite",
+      "comparison": "Independent structural quotient is unital at same stage."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4NSeamInvariant",
+      "line": 83,
+      "relation": "prerequisite",
+      "comparison": "Exact required preservation of every seam by a P92B observer."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_structuralComparison_sound",
+      "line": 94,
+      "relation": "prerequisite",
+      "comparison": "Extends seam-respecting map equality through three constructors, but outputs equality, not actual transported witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_observer_factor_iff_seam",
+      "line": 114,
+      "relation": "prerequisite",
+      "comparison": "Existing factorization iff; specialize codomain to the actual target structural quotient, not a numerical kernel."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_factor_unique",
+      "line": 159,
+      "relation": "prerequisite",
+      "comparison": "Uniqueness of factor through surjective projection; no need to reprove universal descent."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_rawComparison_sound",
+      "line": 180,
+      "relation": "prerequisite",
+      "comparison": "Two typed generator-family soundness extends to all structural witnesses; can reuse for quotient-only descent."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_raw_factor_iff_two_generators",
+      "line": 199,
+      "relation": "prerequisite",
+      "comparison": "Existing raw-map descent iff; direct typed witness lift stronger than existence of a factor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_boolean_seam_sound",
+      "line": 246,
+      "relation": "distinct",
+      "comparison": "Boolean observer example; no actual proof transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_genuine_leftUnit_option_obstruction",
+      "line": 279,
+      "relation": "obstruction",
+      "comparison": "Actual leftUnit seam with Option Nat some 2 vs some 1."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_physical_north_general_observer_iff",
+      "line": 328,
+      "relation": "distinct",
+      "comparison": "Physical specialization of factor iff, not general outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "declaration": "nativeGK4N_physical_north_leftUnit_option_obstruction",
+      "line": 346,
+      "relation": "obstruction",
+      "comparison": "Physical specialization of Option Nat non-descent."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4OPrimitiveSeamTransportCriterion.lean",
+      "blob": "e754eea17ab2fb09a48dc7398a7ac5d3c3d842df",
+      "declaration": "nativeGK4OIsPrimitive",
+      "line": 93,
+      "relation": "prerequisite",
+      "comparison": "Names seven primitive seam families, separate equality/congruence constructors."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4OPrimitiveSeamTransportCriterion.lean",
+      "blob": "e754eea17ab2fb09a48dc7398a7ac5d3c3d842df",
+      "declaration": "nativeGK4O_all_seams_of_seven",
+      "line": 222,
+      "relation": "prerequisite",
+      "comparison": "Observer criterion conditional on primitive invariance AND kernel congruence, not proof that arbitrary observers transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4StructuralP92ReturnGate.lean",
+      "blob": "f27b48114b33915c8ca67da964ebc48926d429a1",
+      "declaration": "nativeGK4InterpretStructural",
+      "line": 60,
+      "relation": "obstruction",
+      "comparison": "Return to old P92B needs chosen realization of every structural seam. Proposed map stays in structural grammar."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4StructuralP92ReturnGate.lean",
+      "blob": "f27b48114b33915c8ca67da964ebc48926d429a1",
+      "declaration": "nativeGK4InterpretStructural_trans",
+      "line": 102,
+      "relation": "distinct",
+      "comparison": "Preserves composition under assumed return; not unconditional outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2TransExact_eq",
+      "line": 40,
+      "relation": "distinct",
+      "comparison": "Exact packed seam trans decoder on matching boundaries."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2LeftExact_eq",
+      "line": 60,
+      "relation": "prerequisite",
+      "comparison": "Partial decoder produces actual leftContextCongruence of a seam; seam-only, not full structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2RightExact_eq",
+      "line": 80,
+      "relation": "prerequisite",
+      "comparison": "Partial decoder produces actual rightContextCongruence of a seam; seam-only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2PreExact_eq",
+      "line": 100,
+      "relation": "distinct",
+      "comparison": "Packed prior F54 route precomposition, not outer node context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2PostExact_eq",
+      "line": 121,
+      "relation": "distinct",
+      "comparison": "Packed suffix F54 route postcomposition, not outer node context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2Decode_encodeStructural",
+      "line": 145,
+      "relation": "distinct",
+      "comparison": "Decode-encode identity for full 14-constructor seam syntax."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2OriginalStructuralFiber_countable",
+      "line": 238,
+      "relation": "distinct",
+      "comparison": "Countability under explicit object/Hom premises; no context transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGKSeamFullCountability.lean",
+      "blob": "405eea5fee54b95e500394610c2f4d401f86fc11",
+      "declaration": "nativeGK2PhysicalStructuralFiber_countable",
+      "line": 275,
+      "relation": "distinct",
+      "comparison": "C60 countability specialization."
+    }
+  ],
+  "reviewed_entry_count": 78,
+  "remaining_declaration_count": 643,
+  "review_scope": "Named exact-source mathematical comparison assertions; not a gate admission. Worklist identity is path, blob, declaration and line in fixed ZIP. Prior file-level reviews do not automatically discharge other declarations. Subject and legacy per-entry reviews remain incomplete.",
+  "new_obstruction": {
+    "status": "DERIVATION_FROM_EXISTING_SOURCE_NOT_NEW_LEAN_CERTIFICATE",
+    "source_files": [
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADOrderedHistoryInvariant.lean",
+        "blob": "cde074671efa8f882a2e72508e72d7ee351c1cfe",
+        "declarations": [
+          "nativeGK4AD_leftContext",
+          "nativeGK4AD_rightContext",
+          "nativeGK4AD_trans",
+          "nativeGK4AD_structural_sound",
+          "nativeGK4ADStructuralValue"
+        ]
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADTripleNonfaithfulness.lean",
+        "blob": "b1950d846ce06cfcc65898289d0308bffc9c0354",
+        "declarations": [
+          "nativeGK4ADCastBefore_value",
+          "nativeGK4ADCastAfter_value",
+          "nativeGK4ADStructuralOrders_ne"
+        ]
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4BTTargetInterchangeChosenInverse.lean",
+        "blob": "c72b98deea4b71ee6eb9c74665b9d045943c5c18",
+        "scope": "Target NatTrans horizontal interchange only; does not compare F54 tree contexts."
+      }
+    ],
+    "typed_test": "Let T be nativeGK4FPhysicalNorthTriple with matching start/end Blocks on both axes. C=nativeGK4WCastRoute T, B=nativeGK4FBacktrack northHexagonNativeLeftRotation. Both self-routes of T. On node T T compare U=trans (leftContext C T) (rightContext T B) and V=trans (rightContext T B) (leftContext C T). These have the same original endpoints and use unchanged route grammar.",
+    "calculation": {
+      "C": [
+        [
+          1,
+          0
+        ],
+        0
+      ],
+      "B": [
+        [
+          -2,
+          1
+        ],
+        -1
+      ],
+      "U": [
+        [
+          -1,
+          1
+        ],
+        0
+      ],
+      "V": [
+        [
+          -1,
+          1
+        ],
+        -1
+      ]
+    },
+    "inference": "By definition and existing GK4AD context and composition laws, U and V have different ordered moments. Existing structural_sound and class equality iff therefore imply no structural comparison between these two particular paths, and distinct GK4E quotient classes. New contextual specialization still needs direct Lean observation/certification. No global strict bifunctor can preserve both specified unary context actions on every pair if this counterexample is established. Not a universal prohibition on alternative presentations, restricted pairs or weak structure.",
+    "decision": "Prioritize proving unary context actions with original witness grammar. Retain noncommutative observer; do not adjoin arbitrary exchange to force a bifunctor. Investigate restricted pairs and separately declared higher comparison where compatible."
+  },
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "external_model_called": false
+}
