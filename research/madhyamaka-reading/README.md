@@ -247,3 +247,4 @@
 - 10.07：[譬えが届かないことと、関係がないこと](readings/10-07.md)・[Lean単体検査](verification/10-07-lean-web-01.md)。
 - 10.08：[相待と先に成立していること](readings/10-08.md)・[Lean単体検査](verification/10-08-lean-web-01.md)。
 - 10.09：[既成のものを成立させるとは何か](readings/10-09.md)・[Lean単体検査](verification/10-09-lean-web-01.md)。
+- 10.10：[同時に成り立つことと互いを成立させること](readings/10-10.md)・[Lean単体検査](verification/10-10-lean-web-01.md)。
