@@ -1,0 +1,234 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "measure-normal.json": "fdee01983df99a56d09c00e27d127dfee51f95f8e17dc66c9eb5db3fc201a506",
+    "measure-optimized.json": "f080f934afd81c45bb5d369122f28991ea319f464371ca654f5d10aa1571855e",
+    "prior-audit.json": "a6c5e8664da67175018e965700965d9d026847ad5503e655d7e131cbd17b1d17",
+    "r66_r17_r27_segmented_replay_key_r2.py": "3ea3f0170fccf12174ec9917b525d668d956625a580cbb6bb270341f769b7e7f",
+    "r66_r17_r27_segmented_replay_key_r2_candidate_20261213.md": "ed4de4b4136ef354436578037c879a66fe216f574e890895e3e7bc81891e9665",
+    "result.json": "98e7970da5b3de232ad112166709abeb49daf05faca0a58c51d50fe8cbd4d942"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "native_cycle_executed": false,
+  "observed_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": {
+    "R21_R22_R23_NO_CHANGE_preserved": true,
+    "R24_limited_cold_result_preserved": true,
+    "R25_NO_CHANGE_preserved": true,
+    "R26_NO_CHANGE_preserved": true,
+    "R27_R1_failure_preserved": true,
+    "R27_R2_counter_scope_repaired": true,
+    "active_now": false,
+    "actual_native_reuse_distance": "NO_DATA",
+    "authority": false,
+    "combined_native_resident_memory_certified": false,
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "execution_permission": false,
+    "full_original_native_oracle_completed": false,
+    "future_only": true,
+    "independent_runner_certified": false,
+    "native_cycle_executed": false,
+    "next_trial_candidate": "NO_CHANGE",
+    "performance_certified": false,
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "reports": {
+      "normal": "fdee01983df99a56d09c00e27d127dfee51f95f8e17dc66c9eb5db3fc201a506",
+      "optimized": "f080f934afd81c45bb5d369122f28991ea319f464371ca654f5d10aa1571855e"
+    },
+    "stats": {
+      "normal-observed": {
+        "cold_cpu_ns": {
+          "candidate": 133841685,
+          "control": 135465827,
+          "gain": 0.011989311518394996
+        },
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "raw_bytes_not_reencoded": [
+          6859448,
+          6859448,
+          6859448
+        ],
+        "read_cpu_ns": {
+          "candidate": 189697029,
+          "control": 188838536,
+          "gain": -0.004546174833721439
+        },
+        "replay_key_cpu_ns": {
+          "candidate": 85043920,
+          "control": 83357347,
+          "gain": -0.020233045564657992
+        },
+        "segmented_calls": [
+          592,
+          592,
+          592
+        ],
+        "total_cpu_ns": {
+          "candidate": 1338438881,
+          "control": 1332494559,
+          "gain": -0.0044610478593332115
+        },
+        "warm_cpu_ns": {
+          "candidate": 976312137,
+          "control": 968913358,
+          "gain": -0.0076361616226163775
+        }
+      },
+      "normal-reversed": {
+        "cold_cpu_ns": {
+          "candidate": 134842102,
+          "control": 135290128,
+          "gain": 0.003311594176331867
+        },
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "raw_bytes_not_reencoded": [
+          6848168,
+          6848168,
+          6848168
+        ],
+        "read_cpu_ns": {
+          "candidate": 196470799,
+          "control": 194581041,
+          "gain": -0.009711932829057135
+        },
+        "replay_key_cpu_ns": {
+          "candidate": 88372526,
+          "control": 83859903,
+          "gain": -0.05381145027081646
+        },
+        "segmented_calls": [
+          591,
+          591,
+          591
+        ],
+        "total_cpu_ns": {
+          "candidate": 1396859433,
+          "control": 1371279256,
+          "gain": -0.018654243392127956
+        },
+        "warm_cpu_ns": {
+          "candidate": 1028120661,
+          "control": 1001200134,
+          "gain": -0.026888257487987843
+        }
+      },
+      "optimized-observed": {
+        "cold_cpu_ns": {
+          "candidate": 134436635,
+          "control": 134448647,
+          "gain": 8.934266181193085e-05
+        },
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "raw_bytes_not_reencoded": [
+          6859448,
+          6859448,
+          6859448
+        ],
+        "read_cpu_ns": {
+          "candidate": 189653066,
+          "control": 189906248,
+          "gain": 0.001333194682462513
+        },
+        "replay_key_cpu_ns": {
+          "candidate": 84109090,
+          "control": 83586776,
+          "gain": -0.006248763560398496
+        },
+        "segmented_calls": [
+          592,
+          592,
+          592
+        ],
+        "total_cpu_ns": {
+          "candidate": 1365532840,
+          "control": 1328114424,
+          "gain": -0.028174090517971706
+        },
+        "warm_cpu_ns": {
+          "candidate": 1007072549,
+          "control": 968404511,
+          "gain": -0.03992963432199459
+        }
+      },
+      "optimized-reversed": {
+        "cold_cpu_ns": {
+          "candidate": 134606762,
+          "control": 133608018,
+          "gain": -0.007475180119803859
+        },
+        "original_restore_hits": [
+          2315,
+          2315,
+          2315
+        ],
+        "pass_margin": false,
+        "raw_bytes_not_reencoded": [
+          6848168,
+          6848168,
+          6848168
+        ],
+        "read_cpu_ns": {
+          "candidate": 197953576,
+          "control": 196892566,
+          "gain": -0.0053887763339932615
+        },
+        "replay_key_cpu_ns": {
+          "candidate": 84093241,
+          "control": 84084119,
+          "gain": -0.00010848659780804404
+        },
+        "segmented_calls": [
+          591,
+          591,
+          591
+        ],
+        "total_cpu_ns": {
+          "candidate": 1347337115,
+          "control": 1343285324,
+          "gain": -0.0030163293885581144
+        },
+        "warm_cpu_ns": {
+          "candidate": 979679001,
+          "control": 978247219,
+          "gain": -0.0014636198009982948
+        }
+      }
+    },
+    "status": "R27_SEGMENTED_REPLAY_KEY_COMPARISON_COMPLETE"
+  },
+  "run_id": "49083797801",
+  "runner": "GitHub Actions 1000449422",
+  "status": "R27_DIAGNOSTIC_COMPLETE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "success",
+    "MEASURE": "success"
+  },
+  "tested_head": "fdba5983318adf601acaf44a7e9ff7c5f3c3cf75"
+}
