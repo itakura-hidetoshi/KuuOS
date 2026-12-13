@@ -1,0 +1,59 @@
+{
+  "schema": "qi-v680-r1-local-sandbox-archive-audit-v1",
+  "scope": {
+    "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+    "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+    "sandbox_head": "313895d39a07f2ecc25b90afbebfb64a643d1b4c",
+    "sandbox_tree": "fa25f02931bfed69e3cd59a58bf85aebe6537473"
+  },
+  "sandbox": {
+    "run": 49085968230,
+    "job": 150991363959,
+    "conclusion": "success",
+    "artifact": 16664709590,
+    "actual_bytes": 37784245,
+    "actual_sha256": "157aee61c1cd4a823468428cbb482345d140bfce4577f6b0dc0d446b9dd7225c",
+    "crc_members": 162,
+    "crc_failures": 0,
+    "receipt_digest": "43eadaa9a54035d62d5ecfbcbae16f8c98c341f430d732c15f0aa65fe3db3453",
+    "receipt_digest_recomputed_equal": true
+  },
+  "actual_local_comparison": {
+    "direct_count": 38,
+    "mcp_count": 38,
+    "direct_digest_recomputed": "e4af83cb9aa9ca1e59a9ab911ab1c628282b1a03527fbfbd15a6f3941fbc5b37",
+    "mcp_digest_recomputed": "72fefa6a8c17a500e5bff61f95b22dc214cd40fb23b1956e8a14751796a44662",
+    "previous_29_exact_compact_type_and_reference_fields_equal": 29,
+    "direct_mcp_records_link_equal": 38,
+    "compiler_log_sha256_matches": 10,
+    "stable_input_maps_equal": true,
+    "local_input_count": 1026,
+    "restored_missing_capsules": 75,
+    "axiom_sets": {
+      "all_three": 20,
+      "Quot_sound_propext": 10,
+      "Classical_choice_only": 3,
+      "none": 3,
+      "Quot_sound_only": 2
+    },
+    "subject_recall_hit_counts": [
+      167,
+      147,
+      5,
+      27,
+      0,
+      433
+    ],
+    "hyperdescent_status": "HOLD_NO_DATA"
+  },
+  "limitations": {
+    "full_raw_type_json_reparse_locally_completed": false,
+    "reason": "Local process exceeded memory when attempting to load raw log (largest uncompressed log 1,923,351,510 bytes); replaced with streaming SHA-256 verification of all ten logs and actual compact data comparisons. No fresh local Lean execution.",
+    "runner_id_direct_api_unavailable": true,
+    "independent_runner_binding_required_in_ci": true,
+    "new_candidate_generated": false,
+    "mathematical_review_complete": false,
+    "novelty_certified": false,
+    "global_three_category_proved": false
+  }
+}
