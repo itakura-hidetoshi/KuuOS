@@ -1,0 +1,140 @@
+name: Central Core Native R66 R17 R28 native parent callsite Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r28-native-parent-callsite.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r28-native-parent-callsite
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind fixed root and new canonical compatibility
+        id: binding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r28-evidence"; mkdir -p "$D"
+          test "$(git rev-parse HEAD^)" = '609c65b10df6c23318c4e94e05546fe4b949ffc4'
+          test "$(git rev-parse HEAD^^{tree})" = '906bce28833fbfc97be7197856b67d09da38c641'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py' 'research/minimal_core/analysis/r66_r17_r28_native_parent_callsite_observation_20261213.md' '.github/workflows/central-core-native-r66-r17-r28-native-parent-callsite.yml' | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py')" = '1141f96a84f4b91e913ef8eadec285b4ea719cc8'
+          test "$(git hash-object 'research/minimal_core/analysis/r66_r17_r28_native_parent_callsite_observation_20261213.md')" = '8dc8f718f799f1403c43fcda21de878640aa58d5'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          for ref in '78697db8eae1471c7291e5d3c8d204175c529a73' '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8' '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9'; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r28-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          cp 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py' 'research/minimal_core/analysis/r66_r17_r28_native_parent_callsite_observation_20261213.md' "$D/"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          p=Path('research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py')
+          for o in (0,1):compile(p.read_bytes(),str(p),'exec',dont_inherit=True,optimize=o)
+          PY
+      - name: Reaudit R27 and exact retained R20 parent prefixes
+        id: audit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in 16663556849:r27-completed 16659074196:r20-failure; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/${pair%:*}/zip" -o "$RUNNER_TEMP/${pair#*:}.zip"
+          done
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py' audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r27-completed.zip" "$RUNNER_TEMP/r20-failure.zip" "$RUNNER_TEMP/r28-evidence"
+      - name: Restore exact historical R36 source and fixture bytes
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py' stage "$RUNNER_TEMP/r28-fixed" "$RUNNER_TEMP/r28-evidence"
+      - name: Observe original R36 Native parent subpath within tightened resource envelope
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r28-evidence"; T="$RUNNER_TEMP/r28-fixed"; PY="$(command -v python3)"
+          for mode in normal optimized; do
+            mkdir "$D/$mode"
+            set +e
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py" meter "$T" "$D/$mode" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$PY" 2>&1 | tee "$D/$mode.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            sudo -n chown -R "$(id -u):$(id -g)" "$D/$mode"
+            test "${statuses[1]}" -eq 0
+            test "${statuses[0]}" -eq 0
+          done
+      - name: Reconcile caller attribution and original diagnostic results
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py' finish "$RUNNER_TEMP/r28-evidence"
+          test -z "$(git -C "$RUNNER_TEMP/r28-fixed" diff --name-only HEAD)"
+      - name: Persist R28 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ steps.binding.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          MEASURE: ${{ steps.measure.outcome }}
+          FINISH: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r28-native-parent-callsite-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          E="$RUNNER_TEMP/r28-evidence"; mkdir -p "$E"
+          sudo -n chown -R "$(id -u):$(id -g)" "$E"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={k:os.environ[k] for k in ('BINDING','AUDIT','STAGE','MEASURE','FINISH')}
+          r=json.loads((d/'result.json').read_bytes()) if (d/'result.json').is_file() else None
+          ok=all(v=='success' for v in steps.values()) and r is not None and r['status']=='R28_NATIVE_PARENT_SUBPATH_OBSERVED' and os.environ['OBSERVED']=='393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          receipt=dict(status='R28_DIAGNOSTIC_COMPLETE' if ok else 'R28_DIAGNOSTIC_FAILURE',steps=steps,
+              tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+              runner=os.environ['RUNNER_NAME'],observed_main=os.environ['OBSERVED'],fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',
+              result=r,native_whole_cycle_executed=False,performance_certified=False,current_main_certified=False,independent_runner_certified=False,
+              authority=False,execution_permission=False,production_activation=False,
+              files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          (d/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R28 native parent callsite diagnostic evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))['status']!='R28_DIAGNOSTIC_COMPLETE':raise ValueError('R28_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r28-native-parent-callsite-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r28-evidence
+          if-no-files-found: error
