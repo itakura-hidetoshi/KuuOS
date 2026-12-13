@@ -1,0 +1,28 @@
+{
+  "schema": "qi-v679-isiso-weight-r1-authored-derived-bridge",
+  "source_head": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "source_tree": "066d0c86e6f54ee046e9eed844d64664b7b8c599",
+  "preflight_receipt_digest": "7a84859a8002c83a227150e9e99fb5e82f71f309e9d0ed9042b8d9c3cffc3ffa",
+  "preflight_archive": {
+    "artifact": 16660455273,
+    "sha256": "f51e83e423eeacb9f9b89edfd113ca5769f622dd2a7b47a24e07d46b8d27cc23",
+    "crc_count": 70,
+    "all_crc_verified": true
+  },
+  "target": "For arbitrary objects X Y of the unchanged SelectedV675Space f g and every u : X ⟶ Y, IsIso u ↔ selectedV677Weight f g u = 0.",
+  "candidate_path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+  "provider": "ChatGPT authored bounded proof; original CodeAI admission callback must execute in CI, not a live external model",
+  "reuse": [
+    "selectedV677WeightComp",
+    "selectedV677WeightId",
+    "selectedV678ZeroWeightEqToHom"
+  ],
+  "required_parent_axiom_sets": 554,
+  "required_input_map_sha256": "cf3d73966023a59f0014e7f8f63cb0c56e5700b357bbb5014362ff9caf04278a",
+  "new_math_novelty_claim": false,
+  "admission_verified": false,
+  "sandbox_verified": false,
+  "independent_ci": false,
+  "proof_authority": false,
+  "merge_authority": false
+}
