@@ -1,0 +1,78 @@
+{
+  "schema": "qi-v679-r2-post-independent-downloaded-byte-audit-v1",
+  "observation_date_jst": "2026-12-13",
+  "scope": {
+    "canonical_head": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+    "canonical_tree": "066d0c86e6f54ee046e9eed844d64664b7b8c599",
+    "independent_head": "cef90016db141a1044931a87fa7f39ac91abe865",
+    "independent_tree": "e44cb64e73b19085af32df03e35a41a6713637cf",
+    "protected_pr": 1558,
+    "protected_pr_open_draft_observed": true
+  },
+  "observed_runs": {
+    "sandbox": {
+      "run": 49077458235,
+      "head": "17e91d261f64af39ed004ca15499b8118688d75a",
+      "conclusion": "success",
+      "job": 150964633101,
+      "runner": 1000449396,
+      "artifact": 16661332449,
+      "actual_bytes": 20575206,
+      "actual_sha256": "6ee310451f8fad0c716a6367a4a5d220a1311cf756abd991f3473c798082f090",
+      "zip_members": 151,
+      "crc_failures": 0
+    },
+    "independent": {
+      "run": 49079293328,
+      "head": "cef90016db141a1044931a87fa7f39ac91abe865",
+      "conclusion": "success",
+      "job": 150970407613,
+      "runner": 1000449406,
+      "artifact": 16661244188,
+      "actual_bytes": 20592786,
+      "actual_sha256": "b2869820c98ea0df1a36d30365d8507f33f10f5eb45476b9e983a1f5089ca053",
+      "zip_members": 159,
+      "crc_failures": 0
+    }
+  },
+  "actual_byte_audit": {
+    "method": "Python zipfile.testzip and hashlib on both MCP-downloaded ZIPs; compare each relative member listed in independent.json exact_member_sha256 to its hash and Sandbox bytes; compare all dependency-capsule members; compare parent-audit.json results; apply saved patch in a fresh temporary git repository with git apply --check and git apply and compare output bytes",
+    "exact_member_matches": 13,
+    "dependency_capsule_matches": 74,
+    "parent_audit_result_groups_equal": 24,
+    "parent_declarations": 554,
+    "patch_replay_byte_equal": true,
+    "candidate_path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+    "candidate_git_blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+    "candidate_sha256": "6f9637d283e3743765fa34516f86debb27d399a3c3e9a7983768dcc311d35b1c",
+    "patch_sha256": "f4cc092963a4d828c6dc82e0a251efedabe05dfefb59ee3c82415c07fcf3d66e",
+    "input_map_sha256": "cf3d73966023a59f0014e7f8f63cb0c56e5700b357bbb5014362ff9caf04278a",
+    "independent_json_sha256": "66ec38faf596b8bc15d5dc1f94fd9bede5822b0651d96af90c9e56a7303276ce",
+    "direct_olean_sha256": "b9e60a4f5dfc7868e14ef501c632ccd7b90a0741d9b54b2141a8f39409d56348",
+    "direct_olean_equal": true,
+    "import_olean_sha256": "170cf92f8bf305b58452feaa5cec5239ec7b79b86c7fed11cdcab5cc0ce0c67e",
+    "import_olean_equal": true
+  },
+  "receipt_observations": {
+    "all_14_independent_conditions_true": true,
+    "theorems": 1,
+    "lean_errors": 0,
+    "lean_warnings": 0,
+    "sorryAx": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "external_model_called": false,
+    "full_transitive_proof_dependencies_verified": false,
+    "novelty_certified": false
+  },
+  "limitations": {
+    "new_lean_execution_in_this_audit": false,
+    "full_zip_permanent_git_storage": false,
+    "merge_authority": false,
+    "governance_for_integration_pending": true,
+    "scope": "One derived classification theorem in the existing contextual quotient, not a global higher category."
+  }
+}
