@@ -1,0 +1,66 @@
+{
+  "live_identity": {
+    "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+    "runner": "GitHub Actions 1000449530",
+    "sandbox_boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+    "sandbox_runner": "GitHub Actions 1000449510"
+  },
+  "receipt_files": 944,
+  "sandbox": {
+    "all_margins": false,
+    "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+    "completion_status": "NO_CHANGE",
+    "future": {
+      "belief": [
+        0.2,
+        0.8
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "TEST_COMPACT": 1.5995632225249088
+      },
+      "selected": "NO_CHANGE"
+    },
+    "observation_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 74435810,
+        "candidate_cpu_usec": 70264988,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 73950235,
+        "candidate_cpu_usec": 69359833,
+        "pass_margin": true
+      },
+      "optimized-1": {
+        "baseline_cpu_usec": 74721317,
+        "candidate_cpu_usec": 71519789,
+        "pass_margin": false
+      },
+      "optimized-2": {
+        "baseline_cpu_usec": 76029000,
+        "candidate_cpu_usec": 70977793,
+        "pass_margin": true
+      }
+    },
+    "pass_count": 3,
+    "prior": {
+      "belief": [
+        0.5,
+        0.5
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "TEST_COMPACT": 1.1966018335631592
+      },
+      "selected": "TEST_COMPACT"
+    },
+    "raw_meter_count": 8,
+    "runner": "GitHub Actions 1000449520",
+    "semantic_anchor_checked": 8
+  },
+  "status": "PASS",
+  "zip_members": 945,
+  "zip_sha256": "aa0739fbfe81ebb095750ef8541f68fcbd4f6128513c28d9fbde07dc198b9863"
+}

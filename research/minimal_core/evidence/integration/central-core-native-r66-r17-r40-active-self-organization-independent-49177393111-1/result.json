@@ -1,0 +1,1835 @@
+{
+  "active_now": false,
+  "actual_observation_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+  "actual_structure_selected_by_controller": true,
+  "actual_worker_trials": 8,
+  "adoption": false,
+  "authority": false,
+  "closed_observation_feedback": true,
+  "completion": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "committed_structure": {
+      "coordinates": [
+        [
+          "checks_preserved",
+          1.0
+        ],
+        [
+          "digest_entries",
+          0.0
+        ],
+        [
+          "digest_mib",
+          0.0
+        ],
+        [
+          "group_entries",
+          64.0
+        ],
+        [
+          "group_mib",
+          8.0
+        ],
+        [
+          "headroom_cpu_usec",
+          135000000.0
+        ],
+        [
+          "margin_percent",
+          5.0
+        ],
+        [
+          "monitor_cpu_usec",
+          5000000.0
+        ],
+        [
+          "other_entries",
+          64.0
+        ],
+        [
+          "other_mib",
+          20.0
+        ],
+        [
+          "total_entries",
+          512.0
+        ],
+        [
+          "total_mib",
+          64.0
+        ],
+        [
+          "wall_ns",
+          240000000000.0
+        ],
+        [
+          "worker_cpu_usec",
+          175000000.0
+        ]
+      ],
+      "lineage": [],
+      "protected_coordinates": [
+        "checks_preserved",
+        "group_entries",
+        "group_mib",
+        "headroom_cpu_usec",
+        "margin_percent",
+        "monitor_cpu_usec",
+        "other_entries",
+        "other_mib",
+        "total_entries",
+        "total_mib",
+        "wall_ns",
+        "worker_cpu_usec"
+      ],
+      "revision": 0,
+      "version": "kuuos_self_organizing_improvement_loop_v0_78"
+    },
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "execution_permission": false,
+    "future_belief": [
+      0.2,
+      0.8
+    ],
+    "future_only": true,
+    "future_plan": {
+      "active_now": false,
+      "adoption": false,
+      "authority": false,
+      "belief": [
+        0.2,
+        0.8
+      ],
+      "belief_updates": [
+        {
+          "eligible_from": 1,
+          "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+          "pass_all": true,
+          "posterior": [
+            0.8,
+            0.2
+          ],
+          "predictive_mass": 0.5,
+          "prior": [
+            0.5,
+            0.5
+          ],
+          "source": "R39_SANDBOX"
+        },
+        {
+          "eligible_from": 1,
+          "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+          "pass_all": false,
+          "posterior": [
+            0.5,
+            0.5
+          ],
+          "predictive_mass": 0.32000000000000006,
+          "prior": [
+            0.8,
+            0.2
+          ],
+          "source": "R39_INDEPENDENT_FAILURE"
+        },
+        {
+          "eligible_from": 2,
+          "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+          "pass_all": false,
+          "posterior": [
+            0.2,
+            0.8
+          ],
+          "predictive_mass": 0.5,
+          "prior": [
+            0.5,
+            0.5
+          ],
+          "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+        }
+      ],
+      "committed_structure": {
+        "coordinates": [
+          [
+            "checks_preserved",
+            1.0
+          ],
+          [
+            "digest_entries",
+            0.0
+          ],
+          [
+            "digest_mib",
+            0.0
+          ],
+          [
+            "group_entries",
+            64.0
+          ],
+          [
+            "group_mib",
+            8.0
+          ],
+          [
+            "headroom_cpu_usec",
+            135000000.0
+          ],
+          [
+            "margin_percent",
+            5.0
+          ],
+          [
+            "monitor_cpu_usec",
+            5000000.0
+          ],
+          [
+            "other_entries",
+            64.0
+          ],
+          [
+            "other_mib",
+            20.0
+          ],
+          [
+            "total_entries",
+            512.0
+          ],
+          [
+            "total_mib",
+            64.0
+          ],
+          [
+            "wall_ns",
+            240000000000.0
+          ],
+          [
+            "worker_cpu_usec",
+            175000000.0
+          ]
+        ],
+        "lineage": [],
+        "protected_coordinates": [
+          "checks_preserved",
+          "group_entries",
+          "group_mib",
+          "headroom_cpu_usec",
+          "margin_percent",
+          "monitor_cpu_usec",
+          "other_entries",
+          "other_mib",
+          "total_entries",
+          "total_mib",
+          "wall_ns",
+          "worker_cpu_usec"
+        ],
+        "revision": 0,
+        "version": "kuuos_self_organizing_improvement_loop_v0_78"
+      },
+      "committed_structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+      "current_main_certified": false,
+      "current_reads_skipped": false,
+      "current_structure_changed": false,
+      "cycle": 2,
+      "demand_observation": {
+        "context_digest": "13de2b733a0abdb7695054e080ad1d1cc71e11255e99739ac2ec6a0d7dd72003",
+        "context_id": "observed-demand-fit",
+        "score": 8.0,
+        "state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+        "state_revision": 0,
+        "values": [
+          [
+            "checks_preserved",
+            1.0
+          ],
+          [
+            "digest_entries",
+            0.0
+          ],
+          [
+            "digest_mib",
+            0.0
+          ],
+          [
+            "group_entries",
+            64.0
+          ],
+          [
+            "group_mib",
+            8.0
+          ],
+          [
+            "headroom_cpu_usec",
+            135000000.0
+          ],
+          [
+            "margin_percent",
+            5.0
+          ],
+          [
+            "monitor_cpu_usec",
+            5000000.0
+          ],
+          [
+            "other_entries",
+            64.0
+          ],
+          [
+            "other_mib",
+            20.0
+          ],
+          [
+            "total_entries",
+            512.0
+          ],
+          [
+            "total_mib",
+            64.0
+          ],
+          [
+            "wall_ns",
+            240000000000.0
+          ],
+          [
+            "worker_cpu_usec",
+            175000000.0
+          ]
+        ]
+      },
+      "diagnosis": {
+        "mutable_pressures": [
+          [
+            "digest_entries",
+            2.0
+          ],
+          [
+            "digest_mib",
+            2.0
+          ]
+        ],
+        "observation_digest": "7e15ca4d39c783c36af9f7a7b749fe707e769f0598cce1489568e113776b7ded",
+        "pressures": [
+          [
+            "checks_preserved",
+            0.0
+          ],
+          [
+            "digest_entries",
+            2.0
+          ],
+          [
+            "digest_mib",
+            2.0
+          ],
+          [
+            "group_entries",
+            0.0
+          ],
+          [
+            "group_mib",
+            0.0
+          ],
+          [
+            "headroom_cpu_usec",
+            0.0
+          ],
+          [
+            "margin_percent",
+            0.0
+          ],
+          [
+            "monitor_cpu_usec",
+            0.0
+          ],
+          [
+            "other_entries",
+            0.0
+          ],
+          [
+            "other_mib",
+            0.0
+          ],
+          [
+            "total_entries",
+            0.0
+          ],
+          [
+            "total_mib",
+            0.0
+          ],
+          [
+            "wall_ns",
+            0.0
+          ],
+          [
+            "worker_cpu_usec",
+            0.0
+          ]
+        ],
+        "protected_pressure_detected": false
+      },
+      "execution_permission": false,
+      "experimental_action_only": true,
+      "future_only": true,
+      "generated_candidates": [
+        {
+          "candidate_id": "finite-candidate-00",
+          "changes": [
+            [
+              "digest_entries",
+              2.0
+            ]
+          ],
+          "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+          "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        },
+        {
+          "candidate_id": "finite-candidate-01",
+          "changes": [
+            [
+              "digest_entries",
+              2.0
+            ],
+            [
+              "digest_mib",
+              2.0
+            ]
+          ],
+          "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+          "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        },
+        {
+          "candidate_id": "finite-candidate-02",
+          "changes": [
+            [
+              "digest_mib",
+              2.0
+            ]
+          ],
+          "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+          "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        }
+      ],
+      "history_digest": "b25a6b450916d3edde9cc2183824697891e7bdc9c185ec32086dc63ac9846211",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "options": [
+        {
+          "action": "NO_CHANGE",
+          "admissible": true,
+          "allocation": {
+            "digest_entries": 0,
+            "digest_mib": 0,
+            "shared_entries": 384,
+            "shared_mib": 36
+          },
+          "metrics": {
+            "ambiguity_nats": 0.0,
+            "efe_cross_entropy_minus_information_nats": 1.3862943611198906,
+            "efe_risk_plus_ambiguity_nats": 1.3862943611198906,
+            "entropy_difference_nats": 0.0,
+            "expected_information_gain_nats": 0.0,
+            "expected_posterior_entropy_nats": 0.5004024235381879,
+            "identities_verified": true,
+            "information_gain_subtracted_twice": false,
+            "mutual_information_nats": 0.0,
+            "outcome_risk_nats": 1.3862943611198906,
+            "posterior_entropy_nats": 0.5004024235381879,
+            "predictive_probabilities": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "preference_cross_entropy_nats": 1.3862943611198906
+          },
+          "predicted_cpu_usec": 0,
+          "score": 1.3862943611198906,
+          "structure": {
+            "coordinates": [
+              [
+                "checks_preserved",
+                1.0
+              ],
+              [
+                "digest_entries",
+                0.0
+              ],
+              [
+                "digest_mib",
+                0.0
+              ],
+              [
+                "group_entries",
+                64.0
+              ],
+              [
+                "group_mib",
+                8.0
+              ],
+              [
+                "headroom_cpu_usec",
+                135000000.0
+              ],
+              [
+                "margin_percent",
+                5.0
+              ],
+              [
+                "monitor_cpu_usec",
+                5000000.0
+              ],
+              [
+                "other_entries",
+                64.0
+              ],
+              [
+                "other_mib",
+                20.0
+              ],
+              [
+                "total_entries",
+                512.0
+              ],
+              [
+                "total_mib",
+                64.0
+              ],
+              [
+                "wall_ns",
+                240000000000.0
+              ],
+              [
+                "worker_cpu_usec",
+                175000000.0
+              ]
+            ],
+            "lineage": [],
+            "protected_coordinates": [
+              "checks_preserved",
+              "group_entries",
+              "group_mib",
+              "headroom_cpu_usec",
+              "margin_percent",
+              "monitor_cpu_usec",
+              "other_entries",
+              "other_mib",
+              "total_entries",
+              "total_mib",
+              "wall_ns",
+              "worker_cpu_usec"
+            ],
+            "revision": 0,
+            "version": "kuuos_self_organizing_improvement_loop_v0_78"
+          },
+          "structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        },
+        {
+          "action": "TEST_COMPACT",
+          "admissible": true,
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "assessment": {
+            "admissible": true,
+            "aggregate_candidate_score": 0.0,
+            "aggregate_source_score": 8.0,
+            "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+            "candidate_state_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159",
+            "nonworsening_in_all_contexts": true,
+            "protected_coordinates_preserved": true,
+            "strict_improvement_observed": true,
+            "worst_score_delta": -8.0
+          },
+          "candidate": {
+            "candidate_id": "finite-candidate-01",
+            "changes": [
+              [
+                "digest_entries",
+                2.0
+              ],
+              [
+                "digest_mib",
+                2.0
+              ]
+            ],
+            "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+            "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+          },
+          "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+          "cost_penalty": 0.02430138309027778,
+          "metrics": {
+            "ambiguity_nats": 0.5004024235381879,
+            "efe_cross_entropy_minus_information_nats": 1.5771413623512984,
+            "efe_risk_plus_ambiguity_nats": 1.5771413623512984,
+            "entropy_difference_nats": 0.1264670340342383,
+            "expected_information_gain_nats": 0.1264670340342384,
+            "expected_posterior_entropy_nats": 0.37393538950394956,
+            "identities_verified": true,
+            "information_gain_subtracted_twice": false,
+            "mutual_information_nats": 0.12646703403423828,
+            "outcome_risk_nats": 1.0767389388131106,
+            "posterior_entropy_nats": 0.5004024235381879,
+            "predictive_probabilities": [
+              0.32000000000000006,
+              0.6800000000000002,
+              0.0
+            ],
+            "preference_cross_entropy_nats": 1.7036083963855366
+          },
+          "predicted_cpu_usec": 649254833,
+          "score": 1.6014427454415763,
+          "structure": {
+            "coordinates": [
+              [
+                "checks_preserved",
+                1.0
+              ],
+              [
+                "digest_entries",
+                2.0
+              ],
+              [
+                "digest_mib",
+                2.0
+              ],
+              [
+                "group_entries",
+                64.0
+              ],
+              [
+                "group_mib",
+                8.0
+              ],
+              [
+                "headroom_cpu_usec",
+                135000000.0
+              ],
+              [
+                "margin_percent",
+                5.0
+              ],
+              [
+                "monitor_cpu_usec",
+                5000000.0
+              ],
+              [
+                "other_entries",
+                64.0
+              ],
+              [
+                "other_mib",
+                20.0
+              ],
+              [
+                "total_entries",
+                512.0
+              ],
+              [
+                "total_mib",
+                64.0
+              ],
+              [
+                "wall_ns",
+                240000000000.0
+              ],
+              [
+                "worker_cpu_usec",
+                175000000.0
+              ]
+            ],
+            "lineage": [
+              "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+            ],
+            "protected_coordinates": [
+              "checks_preserved",
+              "group_entries",
+              "group_mib",
+              "headroom_cpu_usec",
+              "margin_percent",
+              "monitor_cpu_usec",
+              "other_entries",
+              "other_mib",
+              "total_entries",
+              "total_mib",
+              "wall_ns",
+              "worker_cpu_usec"
+            ],
+            "revision": 1,
+            "version": "kuuos_self_organizing_improvement_loop_v0_78"
+          },
+          "structure_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159"
+        }
+      ],
+      "original_structure": {
+        "coordinates": [
+          [
+            "checks_preserved",
+            1.0
+          ],
+          [
+            "digest_entries",
+            0.0
+          ],
+          [
+            "digest_mib",
+            0.0
+          ],
+          [
+            "group_entries",
+            64.0
+          ],
+          [
+            "group_mib",
+            8.0
+          ],
+          [
+            "headroom_cpu_usec",
+            135000000.0
+          ],
+          [
+            "margin_percent",
+            5.0
+          ],
+          [
+            "monitor_cpu_usec",
+            5000000.0
+          ],
+          [
+            "other_entries",
+            64.0
+          ],
+          [
+            "other_mib",
+            20.0
+          ],
+          [
+            "total_entries",
+            512.0
+          ],
+          [
+            "total_mib",
+            64.0
+          ],
+          [
+            "wall_ns",
+            240000000000.0
+          ],
+          [
+            "worker_cpu_usec",
+            175000000.0
+          ]
+        ],
+        "lineage": [],
+        "protected_coordinates": [
+          "checks_preserved",
+          "group_entries",
+          "group_mib",
+          "headroom_cpu_usec",
+          "margin_percent",
+          "monitor_cpu_usec",
+          "other_entries",
+          "other_mib",
+          "total_entries",
+          "total_mib",
+          "wall_ns",
+          "worker_cpu_usec"
+        ],
+        "revision": 0,
+        "version": "kuuos_self_organizing_improvement_loop_v0_78"
+      },
+      "original_structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+      "performance_certified": false,
+      "preferences": [
+        0.65,
+        0.1,
+        0.25
+      ],
+      "prior_model": [
+        [
+          0.8,
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.8,
+          0.0
+        ]
+      ],
+      "production_activation": false,
+      "qualification_results_cached": false,
+      "resource_model": "named_reservations_only_private_R6_accounting_NO_DATA",
+      "schema": "native-active-selforg-plan-v1",
+      "selected": {
+        "action": "NO_CHANGE",
+        "admissible": true,
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "metrics": {
+          "ambiguity_nats": 0.0,
+          "efe_cross_entropy_minus_information_nats": 1.3862943611198906,
+          "efe_risk_plus_ambiguity_nats": 1.3862943611198906,
+          "entropy_difference_nats": 0.0,
+          "expected_information_gain_nats": 0.0,
+          "expected_posterior_entropy_nats": 0.5004024235381879,
+          "identities_verified": true,
+          "information_gain_subtracted_twice": false,
+          "mutual_information_nats": 0.0,
+          "outcome_risk_nats": 1.3862943611198906,
+          "posterior_entropy_nats": 0.5004024235381879,
+          "predictive_probabilities": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "preference_cross_entropy_nats": 1.3862943611198906
+        },
+        "predicted_cpu_usec": 0,
+        "score": 1.3862943611198906,
+        "structure": {
+          "coordinates": [
+            [
+              "checks_preserved",
+              1.0
+            ],
+            [
+              "digest_entries",
+              0.0
+            ],
+            [
+              "digest_mib",
+              0.0
+            ],
+            [
+              "group_entries",
+              64.0
+            ],
+            [
+              "group_mib",
+              8.0
+            ],
+            [
+              "headroom_cpu_usec",
+              135000000.0
+            ],
+            [
+              "margin_percent",
+              5.0
+            ],
+            [
+              "monitor_cpu_usec",
+              5000000.0
+            ],
+            [
+              "other_entries",
+              64.0
+            ],
+            [
+              "other_mib",
+              20.0
+            ],
+            [
+              "total_entries",
+              512.0
+            ],
+            [
+              "total_mib",
+              64.0
+            ],
+            [
+              "wall_ns",
+              240000000000.0
+            ],
+            [
+              "worker_cpu_usec",
+              175000000.0
+            ]
+          ],
+          "lineage": [],
+          "protected_coordinates": [
+            "checks_preserved",
+            "group_entries",
+            "group_mib",
+            "headroom_cpu_usec",
+            "margin_percent",
+            "monitor_cpu_usec",
+            "other_entries",
+            "other_mib",
+            "total_entries",
+            "total_mib",
+            "wall_ns",
+            "worker_cpu_usec"
+          ],
+          "revision": 0,
+          "version": "kuuos_self_organizing_improvement_loop_v0_78"
+        },
+        "structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      },
+      "shadow_score_is_capacity_fit_not_measured_performance": true,
+      "shared_family_transfer_hypothesis": true
+    },
+    "history": [
+      {
+        "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 79589553,
+            "candidate_cpu_usec": 75019413,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 79428005,
+            "candidate_cpu_usec": 75400268,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 81461595,
+            "candidate_cpu_usec": 76658894,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 82239964,
+            "candidate_cpu_usec": 77095147,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_SANDBOX"
+      },
+      {
+        "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 73152757,
+            "candidate_cpu_usec": 69607953,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73678807,
+            "candidate_cpu_usec": 68982593,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74829448,
+            "candidate_cpu_usec": 71850880,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 75005676,
+            "candidate_cpu_usec": 70114002,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_INDEPENDENT_FAILURE"
+      },
+      {
+        "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 93618566,
+            "candidate_cpu_usec": 89782014,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 94741282,
+            "candidate_cpu_usec": 89304333,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 95922221,
+            "candidate_cpu_usec": 90916779,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 98211712,
+            "candidate_cpu_usec": 91152638,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      }
+    ],
+    "independent_performance_not_certified": true,
+    "independent_verification_required": true,
+    "native_whole_cycle_executed": false,
+    "observation": {
+      "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+      "cycle": 1,
+      "eligible_from": 2,
+      "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 93618566,
+          "candidate_cpu_usec": 89782014,
+          "pass_margin": false
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 94741282,
+          "candidate_cpu_usec": 89304333,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 95922221,
+          "candidate_cpu_usec": 90916779,
+          "pass_margin": true
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 98211712,
+          "candidate_cpu_usec": 91152638,
+          "pass_margin": true
+        }
+      },
+      "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+      "profile": "COMPACT_TRIAL",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+    },
+    "original_plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+    "performance_certified": false,
+    "previous_belief": [
+      0.5,
+      0.5
+    ],
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "same_cycle_learning_applied": false,
+    "status": "NO_CHANGE"
+  },
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "existing_R6_private_cache_full_resident_accounting": "NO_DATA",
+  "full_native_cycle": "NO_DATA",
+  "future_only": true,
+  "independent_runner_certified": false,
+  "initial_plan": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "belief": [
+      0.5,
+      0.5
+    ],
+    "belief_updates": [
+      {
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pass_all": true,
+        "posterior": [
+          0.8,
+          0.2
+        ],
+        "predictive_mass": 0.5,
+        "prior": [
+          0.5,
+          0.5
+        ],
+        "source": "R39_SANDBOX"
+      },
+      {
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pass_all": false,
+        "posterior": [
+          0.5,
+          0.5
+        ],
+        "predictive_mass": 0.32000000000000006,
+        "prior": [
+          0.8,
+          0.2
+        ],
+        "source": "R39_INDEPENDENT_FAILURE"
+      }
+    ],
+    "committed_structure": {
+      "coordinates": [
+        [
+          "checks_preserved",
+          1.0
+        ],
+        [
+          "digest_entries",
+          0.0
+        ],
+        [
+          "digest_mib",
+          0.0
+        ],
+        [
+          "group_entries",
+          64.0
+        ],
+        [
+          "group_mib",
+          8.0
+        ],
+        [
+          "headroom_cpu_usec",
+          135000000.0
+        ],
+        [
+          "margin_percent",
+          5.0
+        ],
+        [
+          "monitor_cpu_usec",
+          5000000.0
+        ],
+        [
+          "other_entries",
+          64.0
+        ],
+        [
+          "other_mib",
+          20.0
+        ],
+        [
+          "total_entries",
+          512.0
+        ],
+        [
+          "total_mib",
+          64.0
+        ],
+        [
+          "wall_ns",
+          240000000000.0
+        ],
+        [
+          "worker_cpu_usec",
+          175000000.0
+        ]
+      ],
+      "lineage": [],
+      "protected_coordinates": [
+        "checks_preserved",
+        "group_entries",
+        "group_mib",
+        "headroom_cpu_usec",
+        "margin_percent",
+        "monitor_cpu_usec",
+        "other_entries",
+        "other_mib",
+        "total_entries",
+        "total_mib",
+        "wall_ns",
+        "worker_cpu_usec"
+      ],
+      "revision": 0,
+      "version": "kuuos_self_organizing_improvement_loop_v0_78"
+    },
+    "committed_structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "current_structure_changed": false,
+    "cycle": 1,
+    "demand_observation": {
+      "context_digest": "13de2b733a0abdb7695054e080ad1d1cc71e11255e99739ac2ec6a0d7dd72003",
+      "context_id": "observed-demand-fit",
+      "score": 8.0,
+      "state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+      "state_revision": 0,
+      "values": [
+        [
+          "checks_preserved",
+          1.0
+        ],
+        [
+          "digest_entries",
+          0.0
+        ],
+        [
+          "digest_mib",
+          0.0
+        ],
+        [
+          "group_entries",
+          64.0
+        ],
+        [
+          "group_mib",
+          8.0
+        ],
+        [
+          "headroom_cpu_usec",
+          135000000.0
+        ],
+        [
+          "margin_percent",
+          5.0
+        ],
+        [
+          "monitor_cpu_usec",
+          5000000.0
+        ],
+        [
+          "other_entries",
+          64.0
+        ],
+        [
+          "other_mib",
+          20.0
+        ],
+        [
+          "total_entries",
+          512.0
+        ],
+        [
+          "total_mib",
+          64.0
+        ],
+        [
+          "wall_ns",
+          240000000000.0
+        ],
+        [
+          "worker_cpu_usec",
+          175000000.0
+        ]
+      ]
+    },
+    "diagnosis": {
+      "mutable_pressures": [
+        [
+          "digest_entries",
+          2.0
+        ],
+        [
+          "digest_mib",
+          2.0
+        ]
+      ],
+      "observation_digest": "7e15ca4d39c783c36af9f7a7b749fe707e769f0598cce1489568e113776b7ded",
+      "pressures": [
+        [
+          "checks_preserved",
+          0.0
+        ],
+        [
+          "digest_entries",
+          2.0
+        ],
+        [
+          "digest_mib",
+          2.0
+        ],
+        [
+          "group_entries",
+          0.0
+        ],
+        [
+          "group_mib",
+          0.0
+        ],
+        [
+          "headroom_cpu_usec",
+          0.0
+        ],
+        [
+          "margin_percent",
+          0.0
+        ],
+        [
+          "monitor_cpu_usec",
+          0.0
+        ],
+        [
+          "other_entries",
+          0.0
+        ],
+        [
+          "other_mib",
+          0.0
+        ],
+        [
+          "total_entries",
+          0.0
+        ],
+        [
+          "total_mib",
+          0.0
+        ],
+        [
+          "wall_ns",
+          0.0
+        ],
+        [
+          "worker_cpu_usec",
+          0.0
+        ]
+      ],
+      "protected_pressure_detected": false
+    },
+    "execution_permission": false,
+    "experimental_action_only": true,
+    "future_only": true,
+    "generated_candidates": [
+      {
+        "candidate_id": "finite-candidate-00",
+        "changes": [
+          [
+            "digest_entries",
+            2.0
+          ]
+        ],
+        "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+        "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      },
+      {
+        "candidate_id": "finite-candidate-01",
+        "changes": [
+          [
+            "digest_entries",
+            2.0
+          ],
+          [
+            "digest_mib",
+            2.0
+          ]
+        ],
+        "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+        "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      },
+      {
+        "candidate_id": "finite-candidate-02",
+        "changes": [
+          [
+            "digest_mib",
+            2.0
+          ]
+        ],
+        "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+        "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      }
+    ],
+    "history_digest": "67f527e765564b9ba22cbfaf5a397e8a06fd9f09f755df2f5751bd9147d2af78",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "options": [
+      {
+        "action": "NO_CHANGE",
+        "admissible": true,
+        "allocation": {
+          "digest_entries": 0,
+          "digest_mib": 0,
+          "shared_entries": 384,
+          "shared_mib": 36
+        },
+        "metrics": {
+          "ambiguity_nats": 0.0,
+          "efe_cross_entropy_minus_information_nats": 1.3862943611198906,
+          "efe_risk_plus_ambiguity_nats": 1.3862943611198906,
+          "entropy_difference_nats": 0.0,
+          "expected_information_gain_nats": 0.0,
+          "expected_posterior_entropy_nats": 0.6931471805599453,
+          "identities_verified": true,
+          "information_gain_subtracted_twice": false,
+          "mutual_information_nats": 0.0,
+          "outcome_risk_nats": 1.3862943611198906,
+          "posterior_entropy_nats": 0.6931471805599453,
+          "predictive_probabilities": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "preference_cross_entropy_nats": 1.3862943611198906
+        },
+        "predicted_cpu_usec": 0,
+        "score": 1.3862943611198906,
+        "structure": {
+          "coordinates": [
+            [
+              "checks_preserved",
+              1.0
+            ],
+            [
+              "digest_entries",
+              0.0
+            ],
+            [
+              "digest_mib",
+              0.0
+            ],
+            [
+              "group_entries",
+              64.0
+            ],
+            [
+              "group_mib",
+              8.0
+            ],
+            [
+              "headroom_cpu_usec",
+              135000000.0
+            ],
+            [
+              "margin_percent",
+              5.0
+            ],
+            [
+              "monitor_cpu_usec",
+              5000000.0
+            ],
+            [
+              "other_entries",
+              64.0
+            ],
+            [
+              "other_mib",
+              20.0
+            ],
+            [
+              "total_entries",
+              512.0
+            ],
+            [
+              "total_mib",
+              64.0
+            ],
+            [
+              "wall_ns",
+              240000000000.0
+            ],
+            [
+              "worker_cpu_usec",
+              175000000.0
+            ]
+          ],
+          "lineage": [],
+          "protected_coordinates": [
+            "checks_preserved",
+            "group_entries",
+            "group_mib",
+            "headroom_cpu_usec",
+            "margin_percent",
+            "monitor_cpu_usec",
+            "other_entries",
+            "other_mib",
+            "total_entries",
+            "total_mib",
+            "wall_ns",
+            "worker_cpu_usec"
+          ],
+          "revision": 0,
+          "version": "kuuos_self_organizing_improvement_loop_v0_78"
+        },
+        "structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      },
+      {
+        "action": "TEST_COMPACT",
+        "admissible": true,
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "assessment": {
+          "admissible": true,
+          "aggregate_candidate_score": 0.0,
+          "aggregate_source_score": 8.0,
+          "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+          "candidate_state_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159",
+          "nonworsening_in_all_contexts": true,
+          "protected_coordinates_preserved": true,
+          "strict_improvement_observed": true,
+          "worst_score_delta": -8.0
+        },
+        "candidate": {
+          "candidate_id": "finite-candidate-01",
+          "changes": [
+            [
+              "digest_entries",
+              2.0
+            ],
+            [
+              "digest_mib",
+              2.0
+            ]
+          ],
+          "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+          "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        },
+        "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+        "cost_penalty": 0.02266258604166667,
+        "metrics": {
+          "ambiguity_nats": 0.5004024235381879,
+          "efe_cross_entropy_minus_information_nats": 1.1739392475214923,
+          "efe_risk_plus_ambiguity_nats": 1.1739392475214925,
+          "entropy_difference_nats": 0.19274475702175742,
+          "expected_information_gain_nats": 0.19274475702175747,
+          "expected_posterior_entropy_nats": 0.5004024235381879,
+          "identities_verified": true,
+          "information_gain_subtracted_twice": false,
+          "mutual_information_nats": 0.19274475702175747,
+          "outcome_risk_nats": 0.6735368239833045,
+          "posterior_entropy_nats": 0.6931471805599453,
+          "predictive_probabilities": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "preference_cross_entropy_nats": 1.3666840045432498
+        },
+        "predicted_cpu_usec": 602057478,
+        "score": 1.1966018335631592,
+        "structure": {
+          "coordinates": [
+            [
+              "checks_preserved",
+              1.0
+            ],
+            [
+              "digest_entries",
+              2.0
+            ],
+            [
+              "digest_mib",
+              2.0
+            ],
+            [
+              "group_entries",
+              64.0
+            ],
+            [
+              "group_mib",
+              8.0
+            ],
+            [
+              "headroom_cpu_usec",
+              135000000.0
+            ],
+            [
+              "margin_percent",
+              5.0
+            ],
+            [
+              "monitor_cpu_usec",
+              5000000.0
+            ],
+            [
+              "other_entries",
+              64.0
+            ],
+            [
+              "other_mib",
+              20.0
+            ],
+            [
+              "total_entries",
+              512.0
+            ],
+            [
+              "total_mib",
+              64.0
+            ],
+            [
+              "wall_ns",
+              240000000000.0
+            ],
+            [
+              "worker_cpu_usec",
+              175000000.0
+            ]
+          ],
+          "lineage": [
+            "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+          ],
+          "protected_coordinates": [
+            "checks_preserved",
+            "group_entries",
+            "group_mib",
+            "headroom_cpu_usec",
+            "margin_percent",
+            "monitor_cpu_usec",
+            "other_entries",
+            "other_mib",
+            "total_entries",
+            "total_mib",
+            "wall_ns",
+            "worker_cpu_usec"
+          ],
+          "revision": 1,
+          "version": "kuuos_self_organizing_improvement_loop_v0_78"
+        },
+        "structure_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159"
+      }
+    ],
+    "original_structure": {
+      "coordinates": [
+        [
+          "checks_preserved",
+          1.0
+        ],
+        [
+          "digest_entries",
+          0.0
+        ],
+        [
+          "digest_mib",
+          0.0
+        ],
+        [
+          "group_entries",
+          64.0
+        ],
+        [
+          "group_mib",
+          8.0
+        ],
+        [
+          "headroom_cpu_usec",
+          135000000.0
+        ],
+        [
+          "margin_percent",
+          5.0
+        ],
+        [
+          "monitor_cpu_usec",
+          5000000.0
+        ],
+        [
+          "other_entries",
+          64.0
+        ],
+        [
+          "other_mib",
+          20.0
+        ],
+        [
+          "total_entries",
+          512.0
+        ],
+        [
+          "total_mib",
+          64.0
+        ],
+        [
+          "wall_ns",
+          240000000000.0
+        ],
+        [
+          "worker_cpu_usec",
+          175000000.0
+        ]
+      ],
+      "lineage": [],
+      "protected_coordinates": [
+        "checks_preserved",
+        "group_entries",
+        "group_mib",
+        "headroom_cpu_usec",
+        "margin_percent",
+        "monitor_cpu_usec",
+        "other_entries",
+        "other_mib",
+        "total_entries",
+        "total_mib",
+        "wall_ns",
+        "worker_cpu_usec"
+      ],
+      "revision": 0,
+      "version": "kuuos_self_organizing_improvement_loop_v0_78"
+    },
+    "original_structure_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97",
+    "performance_certified": false,
+    "preferences": [
+      0.65,
+      0.1,
+      0.25
+    ],
+    "prior_model": [
+      [
+        0.8,
+        0.2,
+        0.0
+      ],
+      [
+        0.2,
+        0.8,
+        0.0
+      ]
+    ],
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "resource_model": "named_reservations_only_private_R6_accounting_NO_DATA",
+    "schema": "native-active-selforg-plan-v1",
+    "selected": {
+      "action": "TEST_COMPACT",
+      "admissible": true,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "assessment": {
+        "admissible": true,
+        "aggregate_candidate_score": 0.0,
+        "aggregate_source_score": 8.0,
+        "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+        "candidate_state_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159",
+        "nonworsening_in_all_contexts": true,
+        "protected_coordinates_preserved": true,
+        "strict_improvement_observed": true,
+        "worst_score_delta": -8.0
+      },
+      "candidate": {
+        "candidate_id": "finite-candidate-01",
+        "changes": [
+          [
+            "digest_entries",
+            2.0
+          ],
+          [
+            "digest_mib",
+            2.0
+          ]
+        ],
+        "rationale_digest": "4c431d8b57dd26f90af2f2ef4f56d832b6a62872c5f5b66f8296a87ab1a2e17d",
+        "source_state_digest": "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+      },
+      "candidate_digest": "197829aedda8af9fd228658346d0d82545a1c44ac59f1168d26def4f18b78def",
+      "cost_penalty": 0.02266258604166667,
+      "metrics": {
+        "ambiguity_nats": 0.5004024235381879,
+        "efe_cross_entropy_minus_information_nats": 1.1739392475214923,
+        "efe_risk_plus_ambiguity_nats": 1.1739392475214925,
+        "entropy_difference_nats": 0.19274475702175742,
+        "expected_information_gain_nats": 0.19274475702175747,
+        "expected_posterior_entropy_nats": 0.5004024235381879,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.19274475702175747,
+        "outcome_risk_nats": 0.6735368239833045,
+        "posterior_entropy_nats": 0.6931471805599453,
+        "predictive_probabilities": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.3666840045432498
+      },
+      "predicted_cpu_usec": 602057478,
+      "score": 1.1966018335631592,
+      "structure": {
+        "coordinates": [
+          [
+            "checks_preserved",
+            1.0
+          ],
+          [
+            "digest_entries",
+            2.0
+          ],
+          [
+            "digest_mib",
+            2.0
+          ],
+          [
+            "group_entries",
+            64.0
+          ],
+          [
+            "group_mib",
+            8.0
+          ],
+          [
+            "headroom_cpu_usec",
+            135000000.0
+          ],
+          [
+            "margin_percent",
+            5.0
+          ],
+          [
+            "monitor_cpu_usec",
+            5000000.0
+          ],
+          [
+            "other_entries",
+            64.0
+          ],
+          [
+            "other_mib",
+            20.0
+          ],
+          [
+            "total_entries",
+            512.0
+          ],
+          [
+            "total_mib",
+            64.0
+          ],
+          [
+            "wall_ns",
+            240000000000.0
+          ],
+          [
+            "worker_cpu_usec",
+            175000000.0
+          ]
+        ],
+        "lineage": [
+          "f8d768cfb48568b869ce015696db2d09252929b18f3f46c8213cafcf2fffdf97"
+        ],
+        "protected_coordinates": [
+          "checks_preserved",
+          "group_entries",
+          "group_mib",
+          "headroom_cpu_usec",
+          "margin_percent",
+          "monitor_cpu_usec",
+          "other_entries",
+          "other_mib",
+          "total_entries",
+          "total_mib",
+          "wall_ns",
+          "worker_cpu_usec"
+        ],
+        "revision": 1,
+        "version": "kuuos_self_organizing_improvement_loop_v0_78"
+      },
+      "structure_digest": "8d4d60aa106efeb8fb4e489e5354bec1f762e8aac77b50e63952c870e9e4c159"
+    },
+    "shadow_score_is_capacity_fit_not_measured_performance": true,
+    "shared_family_transfer_hypothesis": true
+  },
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "performance_certified": false,
+  "prior_R39_independent_failure_preserved": true,
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "status": "R40_NATIVE_ACTIVE_SELF_ORGANIZATION_LOOP_COMPLETE"
+}

@@ -1,0 +1,21 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "duplicate_refused": true,
+  "execution_permission": false,
+  "future_evidence_refused": true,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "performance_certified": false,
+  "production_activation": false,
+  "protected_structure_preserved": true,
+  "qualification_results_cached": false,
+  "status": "PASS",
+  "synthetic_failure_changes_future_action": true,
+  "synthetic_only": true
+}
