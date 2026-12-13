@@ -252,3 +252,4 @@
 - 10.12：[依存と非依存を退ける理由](readings/10-12.md)・[Lean単体検査](verification/10-12-lean-web-01.md)。
 - 10.13：[見えた火の来歴と、燃えるという作用](readings/10-13.md)・[Lean単体検査](verification/10-13-lean-web-01.md)。
 - 10.14：[同一・離存・具備・二方向の所在](readings/10-14.md)・[Lean単体検査](verification/10-14-lean-web-01.md)。
+- 10.15：[論難を別の対象にどう移すか](readings/10-15.md)・[Lean単体検査](verification/10-15-lean-web-01.md)。
