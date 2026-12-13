@@ -1,0 +1,30 @@
+{
+  "adoption": false,
+  "attempt": "1",
+  "authority": false,
+  "files": {
+    "central-core-native-r66-r17-r41-context-memory.yml": "58e1671a449a127c4159cdb9e1b7e44f40b6437c9bffd0cd9a4356ab09126279",
+    "download-independent.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "download-sandbox.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "kuuos_native_active_self_organization_context_v0_2.py": "5414cb64cea8ef258b321740f8408fec46feeed476ea08e3c66bacb7d52e714b",
+    "normal.json": "fb9d9c2121c6a6f95443290f5b176d169bb2a0adcadb94a377b1f2b7ed8a3d23",
+    "normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "optimized.json": "fb9d9c2121c6a6f95443290f5b176d169bb2a0adcadb94a377b1f2b7ed8a3d23",
+    "optimized.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r66_r17_r41_context_memory.py": "837b8d74a845120adbeebbf3def76192230824f0cad8936a22ea7336d8e582d5"
+  },
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "new_worker_trials": 0,
+  "observed_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49179359968",
+  "runner": "GitHub Actions 1000449540",
+  "status": "R41_PREUPLOAD_PASS",
+  "steps": {
+    "BIND": "success",
+    "REPLAY": "success"
+  },
+  "tested_head": "9865eebe8c15ded44ac7ec3d090d5c2db5feea1b"
+}
