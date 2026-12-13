@@ -1,0 +1,109 @@
+{
+  "adoption": false,
+  "audit": {
+    "all_git_zip_bytes_equal": true,
+    "crc_pass": true,
+    "exact_member_count": 17,
+    "git_commit": "da3d573eded8f3a1e4363d84d5e141ac5b59b9a9",
+    "git_subtree": "8d4ef4c055b117afe97b0af10687db13001a89d6",
+    "members": {
+      "download-r1.json": {
+        "blob": "46276e4a5cf867924a3e7893b54124e2e9313a1d",
+        "bytes": 239,
+        "sha256": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a"
+      },
+      "download-r2.json": {
+        "blob": "46276e4a5cf867924a3e7893b54124e2e9313a1d",
+        "bytes": 239,
+        "sha256": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a"
+      },
+      "download-r23.json": {
+        "blob": "46276e4a5cf867924a3e7893b54124e2e9313a1d",
+        "bytes": 239,
+        "sha256": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a"
+      },
+      "download-r32.json": {
+        "blob": "46276e4a5cf867924a3e7893b54124e2e9313a1d",
+        "bytes": 239,
+        "sha256": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a"
+      },
+      "independent-result.json": {
+        "blob": "3846d6228c7babf116c575df20d169dc0135c716",
+        "bytes": 3671,
+        "sha256": "e1dd55f892b0489ba9f62d8e7281bb41a8e98704bc77d25a7802b2947a24131e"
+      },
+      "measure-normal.json": {
+        "blob": "53fcc0d66ef6ed4bf3448efddee8bc3d6fa94e8e",
+        "bytes": 22050,
+        "sha256": "10e4844d8b1b978d458940d12a1080dd7075a93a6f2234a0041df9ac4a121afe"
+      },
+      "measure-optimized.json": {
+        "blob": "60d5fbe49438423e27c5112ec8b3f3ef83eaec34",
+        "bytes": 22053,
+        "sha256": "eab9c1ade13e27a4294f6791b9b063a9699a63a17a25df59eb164c893776b854"
+      },
+      "r1-reaudit.json": {
+        "blob": "ea8f4e207b6e4917d842c331f1a6339accb67e30",
+        "bytes": 3120,
+        "sha256": "3c6d6be5870d2f4be270cbc9b62bbb8906ef8454bfb825d31bf3c2ba6351ee62"
+      },
+      "r2-reaudit.json": {
+        "blob": "a485e4c41f199693832121bb0b92d7bc08ed994c",
+        "bytes": 2424,
+        "sha256": "e0899d10855fe914edadd48ed9a546a421c469117e988b0ea9843b17e19012c2"
+      },
+      "r32-audit.json": {
+        "blob": "19ef09ba504e82a75b31095ebf34a53c04b43fdd",
+        "bytes": 28145,
+        "sha256": "e29eec737c243f4ccbae69694b8289200072f145df16231dd0b76d8da165c8e5"
+      },
+      "r66_r17_r33_artifact_reaudit_r2.py": {
+        "blob": "9251dfa096490106009a2af5a971305943bc7e70",
+        "bytes": 10967,
+        "sha256": "cd3de66b971b5e2ee6f9a425e1e6a666d709d89155824a86e8e853c74e9778b8"
+      },
+      "r66_r17_r33_historical_signed_json_demand.py": {
+        "blob": "0eff23ac8290bea532586ce101af2d5011ab6be7",
+        "bytes": 19005,
+        "sha256": "cb8f782fc36ef78f40a1b954143e7686edff92c8cecca023c0e05534a3d9e78a"
+      },
+      "r66_r17_r33_independent.py": {
+        "blob": "8c0e9305e6100c0b638b19cad8ec5eafd1af22fb",
+        "bytes": 7666,
+        "sha256": "eae58f1cc308e10206960ceddef9ccfe90c305059ae158b38c8d1a67c59c2bce"
+      },
+      "r66_r17_r33_independent_20261213.md": {
+        "blob": "d9a00febcc14373980b5e0d4d4f41bafb4497ddf",
+        "bytes": 1510,
+        "sha256": "b6ba1cd8d84316fd29f29757efd201b12a9a367fd0abbf311fb4aecf787f4cf9"
+      },
+      "receipt.json": {
+        "blob": "f87801074525594d7a2ae291197da57e2998de53",
+        "bytes": 2379,
+        "sha256": "236380665d134d220ba2ef2831f1084d52ee95b9db8589516e8e85ed8e24720a"
+      },
+      "retry-selftest.json": {
+        "blob": "bc8fe35d37a0dfa449927d0caeb10e9e047445bf",
+        "bytes": 2383,
+        "sha256": "9a727011ff68ff871933ba4a5e2a66a83e2011be6cc3f7f8fa53d3bdb4153a20"
+      },
+      "runner-binding.json": {
+        "blob": "4aa38df94726065f30f1d9b38c578ca82043f6b7",
+        "bytes": 793,
+        "sha256": "b9f47d122a56cf5d9efafe4ce5b12ed9d7f7d9ac844604c04bf0b6e7d3b87bff"
+      }
+    },
+    "receipt_hash_domain_equal": true,
+    "reconstructed_subtree_equal": true,
+    "zip_bytes": 35882,
+    "zip_sha256": "0d598c3a31558f8192cf458d5c9b6754fe5d33f9e27976070289b9aa99ff2575"
+  },
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "status": "R33_R2_UPLOADED_ZIP_PASS"
+}
