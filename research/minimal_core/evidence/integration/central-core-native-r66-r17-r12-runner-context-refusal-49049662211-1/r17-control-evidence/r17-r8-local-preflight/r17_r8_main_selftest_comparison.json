@@ -1,0 +1,18 @@
+{
+  "full_Native_executed": false,
+  "main_blob": "e71002bfab463ccffe6b6d3c6a96c6684d76ab59",
+  "normal_optimized_exact_stdout_equal": true,
+  "results": {
+    "normal": {
+      "bytes": 3099,
+      "exit_code": 0,
+      "sha256": "7f3d559e1462229e3a589fb44459b7dcce878f73b381c1a5c7d72ce2ca8ae0d9"
+    },
+    "optimized": {
+      "bytes": 3099,
+      "exit_code": 0,
+      "sha256": "7f3d559e1462229e3a589fb44459b7dcce878f73b381c1a5c7d72ce2ca8ae0d9"
+    }
+  },
+  "status": "PASS"
+}
