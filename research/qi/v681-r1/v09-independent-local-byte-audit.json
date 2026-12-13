@@ -1,0 +1,95 @@
+{
+  "schema": "kuuos.qi.v681.v09.independent-local-byte-audit.v1",
+  "status": "INDEPENDENT_CONSTRUCTION_MECHANISM_BYTE_VERIFIED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+  "construction": {
+    "head": "5da6c4359dd0206263a409af53451fd003b604e9",
+    "tree": "88027fda5062d1e8ecee41f417a82ca7105038c3",
+    "run": 49118870036,
+    "job": 151095322373,
+    "runner": 1000449486,
+    "artifact": 16678396821,
+    "size": 363139,
+    "crc_count": 47,
+    "sha256": "4736aefc6a8e508fae3468557a5774966273505164fa6d811ba290c1f86ff6f0",
+    "receipt_digest": "8939d2aa761944a9743cb2585f19004a61a5e4fffa9ea315ebd08a8c8df6960f"
+  },
+  "independent": {
+    "head": "af4777fbffeebf6e7f3f9e45ae48a26036b24b75",
+    "tree": "c8a771d19e14928b580f932d1b8d12479de4a464",
+    "run": 49119471898,
+    "job": 151097234211,
+    "runner": 1000449487,
+    "artifact": 16678522694,
+    "size": 373104,
+    "crc_count": 53,
+    "sha256": "117553a0e6aa2028aa5982e10415991c8934fe9c290de49058e932207f06b978",
+    "receipt_digest": "ddcda36ac4e31b09630ddbd43878073ecd1d5fa8af47f8ce99ce8da0141d9dbc"
+  },
+  "live_independent_job_conclusion": "success",
+  "actual_runner_ids_from_preserved_api_records": true,
+  "distinct_actual_runner": true,
+  "proposal_tree_matches_preserved_git_commit": true,
+  "packet_digest": "f4edff15c5d1e5de6e0c44b9925049f9b3874467fab36b14038f4b8af97f3877",
+  "predecessor_packet_digest": "72b9ba15b07b4a9527de8e767c2cfd4a48976b2466ecd10509f997e2d5f5a6ba",
+  "local_exact_output_count": 32,
+  "local_exact_output_map_digest": "b4d3dd5f80c36711323908441d7daa04e1d9c97938f2b2af43df8fe172d460e3",
+  "local_api_identity_count": 15,
+  "local_api_identity_digest": "ac7ce57dc4f88f88ab5d7f18b6b091f4058647cbd8e817fdc71f7f17927bc6cf",
+  "output_inventory_partition_exact": true,
+  "receipt_digests_recomputed": [
+    "construction",
+    "independent"
+  ],
+  "old_v08_observation_count": 38,
+  "old_v08_fields_identical_except_new_raw_log_provenance": true,
+  "additional_count": 14,
+  "selected_count": 52,
+  "hyperdescent": "HOLD_LEXICAL_RECALL",
+  "subjects": [
+    [
+      "strict three",
+      0,
+      167
+    ],
+    [
+      "horizontal interchange",
+      3,
+      144
+    ],
+    [
+      "globular boundary",
+      0,
+      5
+    ],
+    [
+      "associativity unit",
+      0,
+      27
+    ],
+    [
+      "hyperdescent",
+      0,
+      0
+    ],
+    [
+      "C60 incidence",
+      0,
+      433
+    ]
+  ],
+  "local_method": "Read both actual downloaded archives, SHA-256 and testzip; compare all 32 deterministic output bytes and receipt map hashes; compare all declared fields for 15 API records and digest; recompute construction, independent and packet digests; compare predecessor v0.8 packet fields except updated full_type_repr_location; match preserved actual job IDs and runner IDs.",
+  "packet_gate_independent_ci": true,
+  "mathematical_review_complete": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "candidate_generated": false,
+  "execution_authority": false,
+  "merge_authority": false,
+  "external_model_called": false,
+  "limitations": "This local audit does not repeat Lean evaluation, does not assert a new mathematical theorem, and does not independently retrieve a live Git tree object; tree checked against archived Git API response. The separate CI did reconstruct the catalog and validate pinned files."
+}
