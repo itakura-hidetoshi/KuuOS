@@ -1,0 +1,103 @@
+{
+  "schema": "qi-v679-r2-postmerge-library-and-initial-three-category-recall-v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "library": {
+    "run": 49083969331,
+    "conclusion": "success",
+    "artifact": 16663886099,
+    "bytes": 5090156,
+    "sha256": "c86e8fb6ba15324eb4e774b4724584f9319bb904e6ab65636e97496bf37e2853",
+    "crc_members_passed": 6,
+    "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+    "lean_source_files": 2896,
+    "named_declaration_previews": 35243,
+    "parse_gaps": 0,
+    "v679_entry": {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+      "blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+      "declaration": "selectedV679IsIso_iff_weight_zero",
+      "signature_digest": "2bfaa49638e59fd5854f3af2f1fe9ffb7ab4112d0e2f3c84122de19276f9ac42"
+    },
+    "proof_authority": false,
+    "novelty_certified": false
+  },
+  "initial_source_review": [
+    {
+      "path": "formal/Kuu/Presentation.lean",
+      "blob": "b3d8ac68e70b3bc5086eefaca29f24316189095c",
+      "scope": "explicit path presentation, context replacement, exact descent; reuse"
+    },
+    {
+      "path": "formal/Kuu/Strict.lean",
+      "blob": "3de6a7b3e95bc657e9b46275b97df77c0f12c59d",
+      "scope": "strict functor/natural transformation composition laws; no global native three-category inference"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "scope": "four-cell objects, five-cell arrows; typed local contextual quotient"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "scope": "actual product functor on fixed r,s and composable Tri f,g,h; reuse; not global three-category"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55ThreeCategory.lean",
+      "blob": "89e4d471e30a57f2ce459c08bb6605988ddf764b",
+      "scope": "specified full-shadow quotient only; no transfer of global strictness"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P87ClosedHorizontalCategory.lean",
+      "blob": "6ab499ee7d253a55f68c0a8afd400668423f3088",
+      "scope": "closed horizontal binary map; raw interchange requires evidence"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "scope": "local strict interchange and units in distinct P94 presentation; retain no-go"
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60OriginalStrictThreeArrowsV5_227.lean",
+      "blob": "59cee9999390082f2ca3aa4d398fdea6a57b4660",
+      "scope": "historical original-source strict local three homs and obstruction; not Kuu foundation dependency"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteRelativeKuuExtension.lean",
+      "blob": "67c7b5a5cff0aa2862808a5ed0197ba16db1ac6c",
+      "scope": "dependent finite layers and explicit primitives; not strict n-category or hyperdescent"
+    }
+  ],
+  "unresolved": {
+    "current_scope_kernel_observation": "HOLD until exact current scope reobservation",
+    "canonical_cache_run": 49083969297,
+    "canonical_cache_status": "in_progress",
+    "search_endpoint_returned_previous_main_sha": true,
+    "exact_ref_reread_of_selected_sources": true,
+    "full_subject_kernel_comparison_completed": false,
+    "new_candidate_generated": false,
+    "global_composition_compatibility_certified": false,
+    "physical_dimension_relabeling_forbidden": true
+  },
+  "postmerge_other_runs": {
+    "sharded_governance": {
+      "id": 49083969333,
+      "status": "success"
+    },
+    "formal": {
+      "id": 49083969326,
+      "status": "in_progress"
+    },
+    "runtime": {
+      "id": 49083969286,
+      "status": "in_progress"
+    },
+    "mgap_poller": {
+      "id": 49083974219,
+      "status": "failure",
+      "failed_job": 150985103016,
+      "cause_not_audited": true
+    }
+  }
+}
