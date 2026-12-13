@@ -1,0 +1,19 @@
+{
+  "invalidated_files": [
+    {
+      "bytes": 4401,
+      "name": "r17-r8-combined-wrapper-normal.json",
+      "sha256": "6319d8b52c3d07f44471ecbe1e6bbd0cb7980d8372975806f714a3609195e940"
+    },
+    {
+      "bytes": 4401,
+      "name": "r17-r8-combined-wrapper-optimized.json",
+      "sha256": "1d74f7bbf72a6e8d929f7af1a9c08793307a8d542f1232663048765323845284"
+    }
+  ],
+  "original_native_oracle_executed": false,
+  "reason": "First local draft used Python assert including calls; -O skips those checks. Candidate observer uses explicit need and is unaffected. These two draft outputs cannot validate combined optimized behavior. Replaced by explicit need calls and v2 outputs.",
+  "remote_published": false,
+  "schema": "r17-r8-local-combined-check-draft-invalidation-v1",
+  "status": "INVALID_TEST_HARNESS"
+}
