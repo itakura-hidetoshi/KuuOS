@@ -1,0 +1,39 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "performance_certified": false,
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "report": {
+    "C_execution_attributed_to_Python_frame_only": true,
+    "child_processes_not_sampled": true,
+    "delivered_samples": 20,
+    "handler_cpu_ns": 0,
+    "interval_seconds": 0.005,
+    "leaf": {
+      "research:research/minimal_core/integration/r66_r17_r37_residual_parent_sampling.py::selftest:138": 20
+    },
+    "max_labels_per_partition": 513,
+    "max_stack_search": 64,
+    "nearest_project": {
+      "research:research/minimal_core/integration/r66_r17_r37_residual_parent_sampling.py::selftest:138": 20
+    },
+    "no_inputs_outputs_or_frame_locals_retained": true,
+    "pid": 4060,
+    "reentrant_skipped_samples": 0,
+    "sample_units_not_CPU_seconds": true,
+    "sampled_process_cpu_ns": 100230304,
+    "signal_delivery_may_coalesce": true,
+    "timer_restored": true
+  },
+  "status": "PASS",
+  "synthetic_mechanism_only": true
+}
