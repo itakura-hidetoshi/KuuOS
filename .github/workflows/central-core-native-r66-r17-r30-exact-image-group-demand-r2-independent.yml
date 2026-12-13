@@ -1,0 +1,179 @@
+name: Central Core Native R66 R17 R30 R2 independent parent-path verification
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r30-exact-image-group-demand-r2-independent.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r30-exact-image-group-demand-r2-independent
+  cancel-in-progress: false
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      SRC: research/minimal_core/integration/r66_r17_r30_exact_image_group_demand_r2.py
+      VERIFY_SRC: research/minimal_core/integration/r66_r17_r30_exact_image_group_demand_r2_independent.py
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only candidate and fixed root
+        id: binding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r30-evidence"; mkdir -p "$D"
+          test "$(git rev-parse HEAD^)" = 'c67c7a719999799d6e202d1b59d1637700cfa205'
+          test "$(git rev-parse HEAD^^{tree})" = '92772e159ecc6d9b296f182164ed9a0558059306'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$VERIFY_SRC" 'research/minimal_core/analysis/r66_r17_r30_exact_image_group_demand_r2_independent_20261213.md' '.github/workflows/central-core-native-r66-r17-r30-exact-image-group-demand-r2-independent.yml' | sort)"
+          test "$(git hash-object "$SRC")" = '31206b96ef7c6c1243de45d5de9e7f1af09d9b55'
+          test "$(git hash-object "$VERIFY_SRC")" = '9899830d8ed5bb9a9ac0e5ea0926cbf27217a752'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r29_demand_driven_reference_reconstruction.py)" = '6d8787f063b66dd88d66a24a06e62ad0ad1ed07f'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          for ref in '78697db8eae1471c7291e5d3c8d204175c529a73' '393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8' '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9'; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r30-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          test "$(git -C "$RUNNER_TEMP/r30-fixed" hash-object research/minimal_core/r23/memory_image.py)" = '558ea0c5707d87ec90b36b8e6944f6f909f1cfce'
+          cp "$SRC" "$VERIFY_SRC" research/minimal_core/analysis/r66_r17_r30_exact_image_group_demand_r2_independent_20261213.md "$D/"
+          python3 -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          for name in ('SRC','VERIFY_SRC'):
+              p=Path(os.environ[name])
+              for o in (0,1):compile(p.read_bytes(),str(p),'exec',dont_inherit=True,optimize=o)
+          PY
+      - name: Reaudit R30 R2 exact saved evidence and distinct runner, plus prior obstructions
+        id: audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16672575531/zip" -o "$RUNNER_TEMP/r29-completed.zip"
+          python3 -I -B "$SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r29-completed.zip" "$RUNNER_TEMP/r30-evidence"
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py)" = '2e80c8304e4c6f8ee2bde702097b117c64b00b1b'
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16671904682/zip" -o "$RUNNER_TEMP/r30-r1-failure.zip"
+          python3 -I -B "$SRC" audit-r1 "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r30-r1-failure.zip" "$RUNNER_TEMP/r30-evidence"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16673940060/zip" -o "$RUNNER_TEMP/r30-sandbox.zip"
+          python3 -I -B "$VERIFY_SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r30-sandbox.zip" "$RUNNER_TEMP/r30-evidence"
+      - name: Restore exact historical R36 fixtures and differential refusals
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r30-evidence"; T="$RUNNER_TEMP/r30-fixed"
+          python3 -I -B "$SRC" stage "$T" "$D"
+          python3 -I -B "$SRC" selftest "$T" "$D/selftest-normal.json"
+          python3 -I -B -O "$SRC" selftest "$T" "$D/selftest-optimized.json"
+      - name: Paired full parent-path comparisons in both modes, alternating order
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r30-evidence"; T="$RUNNER_TEMP/r30-fixed"; PY="$(command -v python3)"
+          for spec in 'pair1-control:normal' 'pair1-candidate:normal' 'pair1-candidate:optimized' 'pair1-control:optimized' 'pair2-candidate:normal' 'pair2-control:normal' 'pair2-control:optimized' 'pair2-candidate:optimized'; do
+            pair="${spec%:*}"; mode="${spec#*:}"; trial="${pair#*-}"
+            mkdir -p "$D/$pair/$mode"; cp "$D/prior-audit.json" "$D/$pair/"
+            set +e
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/$SRC" meter "$T" "$D/$pair/$mode" "$mode" "$trial" "$(id -u)" "$(id -g)" "$HOME" "$PY" 2>&1 | tee "$D/$pair/$mode.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            sudo -n chown -R "$(id -u):$(id -g)" "$D/$pair"
+            test "${statuses[0]}" -eq 0; test "${statuses[1]}" -eq 0
+            test -z "$(git -C "$T" diff --name-only HEAD)"
+          done
+      - name: Reconcile independent rerun and compare exact sandbox semantics and adoption margins
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" finish "$RUNNER_TEMP/r30-evidence"
+          python3 -I -B "$VERIFY_SRC" verify "$RUNNER_TEMP/r30-evidence"
+          test -z "$(git -C "$RUNNER_TEMP/r30-fixed" diff --name-only HEAD)"
+      - name: Persist independent R30 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ steps.binding.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          MEASURE: ${{ steps.measure.outcome }}
+          FINISH: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r30-exact-image-group-demand-r2-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          E="$RUNNER_TEMP/r30-evidence"; mkdir -p "$E"
+          sudo -n chown -R "$(id -u):$(id -g)" "$E"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={k:os.environ[k] for k in ('BINDING','AUDIT','STAGE','MEASURE','FINISH')}
+          r=json.loads((d/'independent-result.json').read_bytes()) if (d/'independent-result.json').is_file() else None
+          ok=all(v=='success' for v in steps.values()) and r is not None and r['status']=='R30_R2_INDEPENDENT_DIAGNOSTIC_PASS' and os.environ['OBSERVED']=='393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8'
+          receipt=dict(status='R30_R2_INDEPENDENT_DIAGNOSTIC_PASS' if ok else 'R30_R2_INDEPENDENT_DIAGNOSTIC_FAILURE',steps=steps,tested_head=os.environ['GITHUB_SHA'],
+              run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],
+              observed_main=os.environ['OBSERVED'],fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',
+              result=r,native_whole_cycle_executed=False,performance_certified=False,current_main_certified=False,independent_runner_certified=ok,
+              authority=False,execution_permission=False,production_activation=False,
+              files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          with (d/'receipt.json').open('x') as f:f.write(json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R30 R2 independent parent-path evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))['status']!='R30_R2_INDEPENDENT_DIAGNOSTIC_PASS':raise ValueError('R30_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r30-exact-image-group-demand-r2-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r30-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Independently check uploaded ZIP exact complete member domain
+        if: always() && steps.artifact.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" -o "$RUNNER_TEMP/r30-completed.zip"
+          python3 - "$RUNNER_TEMP/r30-evidence" "$RUNNER_TEMP/r30-completed.zip" <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          p,z=map(Path,sys.argv[1:]);digest=hashlib.sha256(z.read_bytes()).hexdigest()
+          if digest!=os.environ['DIGEST'].removeprefix('sha256:'):raise ValueError('ZIP digest')
+          files={q.relative_to(p).as_posix():q for q in p.rglob('*') if q.is_file()}
+          with zipfile.ZipFile(z) as a:
+              ns=a.namelist()
+              if len(ns)!=len(set(ns)) or set(ns)!=set(files) or a.testzip() is not None:raise ValueError('ZIP domain/CRC')
+              for n in ns:
+                  if a.read(n)!=files[n].read_bytes():raise ValueError('ZIP bytes:'+n)
+          print(json.dumps(dict(artifact_id=os.environ['ARTIFACT'],sha256=digest,exact_member_count=len(files),
+                hidden_members=sum(any(x.startswith('.') for x in n.split('/')) for n in files),all_bytes_equal=True),sort_keys=True))
+          PY
