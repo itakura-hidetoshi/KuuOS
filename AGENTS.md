@@ -129,10 +129,6 @@ GitHub MCPによる候補保存、コミット、CI起動、証拠追記、正�
 The repository owner's 2026-12-13 instruction explicitly distinguishes
 read-only observation from authorized development.
 
-- **Observation-only scope:** read-only restrictions apply to the particular
-  audit, status observation, fixed evidence retrieval, or handoff preparation
-  for which they were specified. Preserve the original evidence and never
-  mutate a protected object during that observation.
 - **Development scope:** when the owner asks to proceed or continue active
   KuuOS development or research (including 「進めて」「続けて」), GitHub
   writes are permitted for ordinary operations in the established scope:
