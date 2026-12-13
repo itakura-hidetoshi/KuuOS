@@ -1,0 +1,1132 @@
+{
+  "qi-v678-candidate-inputs/canonical-cache-artifact.json": {
+    "bytes": 772,
+    "crc32": "29a66242",
+    "sha256": "72b0cda0c2a41d8bbc974ad798eaaf338dc448f6e1de73b0848a656f74b6fe45"
+  },
+  "qi-v678-candidate-inputs/canonical-cache-run.json": {
+    "bytes": 13719,
+    "crc32": "f35ff6a4",
+    "sha256": "5abafef0291edd367fa120ed492ae646395ca2ba1c8d8553e953c373af673a28"
+  },
+  "qi-v678-candidate-inputs/canonical-cache.log": {
+    "bytes": 389,
+    "crc32": "cdaec0d1",
+    "sha256": "12b202939302b275b3de4f00f81cf3fd2d88e88d3008961d31b78c7a32f83399"
+  },
+  "qi-v678-candidate-sandbox/after-mcp-differences.json": {
+    "bytes": 3,
+    "crc32": "7068d244",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "qi-v678-candidate-sandbox/authored-proposal.lean": {
+    "bytes": 5431,
+    "crc32": "7e02756e",
+    "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+  },
+  "qi-v678-candidate-sandbox/candidate-source.lean": {
+    "bytes": 5431,
+    "crc32": "7e02756e",
+    "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+  },
+  "qi-v678-candidate-sandbox/capsule-archive-audit.json": {
+    "bytes": 20643,
+    "crc32": "24130f2b",
+    "sha256": "2b20c456043e0dafa2aea341998cd0ea2f991e60e9d0cdb587b91622a43c396a"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/0107bf28d75f4475108f3ace453a9f0918c9156fb041b1c0dacede2291d5b186.json": {
+    "bytes": 713,
+    "crc32": "cb7070ee",
+    "sha256": "e41a27b1a2899f4d8cd3c29bae39827b9c2318133174e9b82bcc73159dd70632"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/05fdb4b7025da194a4f4c5079fa67d459c6c3961de22075707a12357eb03994f.json": {
+    "bytes": 529,
+    "crc32": "cff642b4",
+    "sha256": "a2ce2a2cff8fc861d700f3ec2954b5627643a701f66693f949d17e389acee3b1"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/12efc388eacbc977e4b05e60b776cb120e6b998bfd603a7719ef186be4bae57c.json": {
+    "bytes": 1016,
+    "crc32": "4b42fd3f",
+    "sha256": "d798b0d3f3ba99328dfae19b57659e1889297b7fb58aeaa8eeeb5ba75343a2c1"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/13b8290da6234db714faa676c9c3993a5904b1704d8b9f0c5938b46385387e3b.json": {
+    "bytes": 505,
+    "crc32": "701b1a20",
+    "sha256": "c69d50e35d99a45f6cb823484d587f9a3f04c0402a4dbb02f0d10c758d539e93"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/2027880fb4ff69c53aef80b7a11ff81d33ee648d42a4fd82a1487a1973f99b2c.json": {
+    "bytes": 745,
+    "crc32": "2a539cb9",
+    "sha256": "931e974214b6a71cacb36ac0844e3cc139e3e29d73731333abd6d4a4f5fcc571"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/361cb0c82d38d412916dc07205ced26d4f8f5050fb87c8413e5ec9f2eb0b8b40.json": {
+    "bytes": 432,
+    "crc32": "d946d257",
+    "sha256": "032feee50d34b36e04c30fb2228291ae64139c1261fa5fe71c1760a3651ac422"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/40e5eb985db44b4cc3a4e2ed46a7a96e4229c33d8eb7744303143372b90efd6a.json": {
+    "bytes": 596,
+    "crc32": "838bd9e7",
+    "sha256": "ee4792d889d78ad953bf775ffc0b49c36c89e9a9a2f36fcb6aaadd98e6f9d7cb"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/411143592e5f6de7c4adc63a9d0552e1149143a51b67b20cc404936e47c684e8.json": {
+    "bytes": 382,
+    "crc32": "9dd92acb",
+    "sha256": "99f3d77aeb8f6183d07b55f4583d14691d3063771c2fab79a5329bb897944f60"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/42c270beada2ba3d4392505e49ee4cef02bd15e054497e02b37ce8f490c4b618.json": {
+    "bytes": 633,
+    "crc32": "41a15bda",
+    "sha256": "510bf0bdb1a9affb78f368c22792da56027bce014a30fa8ed20372ede334ec7b"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/53194b9d38fcfcf9b6b14841959d956a0b9aa06a9c58d8120f3f6d638c57e778.json": {
+    "bytes": 552,
+    "crc32": "6c7aa9a8",
+    "sha256": "c2c662e2ba042338179bd0c7928ac9166b548a51b07f52da0f942bd47b2671a8"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/58522acd3f99d6f64baf8066c67013428f8c2df252df865e9ce992207b557a6e.json": {
+    "bytes": 466,
+    "crc32": "b7fae02a",
+    "sha256": "73d45d183aabe74d921928baa7fb16e49d54345fda153e3e53d2c298fae59cee"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/6a855b6af958b7c3b7090723430e97b943f0b7dd33df3c0b00acd21ade5665e1.json": {
+    "bytes": 282,
+    "crc32": "da4d03e0",
+    "sha256": "6ad025691c93ed88f823b43439182de01f4094894bef5274211c4f1ad5d97cc6"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/6c96feafdc45060018f9d7ef029df489506760742a4b89b21055a86e335d9f9c.json": {
+    "bytes": 555,
+    "crc32": "6a7cf1b4",
+    "sha256": "199b3555f6052bf69ab0bacea716dceb02a588d8f73bae8d76d3406bb1da0870"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/72639622f278625e2da527031485ebe82355182e4a0a82c277933291ce3d852d.json": {
+    "bytes": 330,
+    "crc32": "af1b7b35",
+    "sha256": "7062a543cf3e93f4e22ebd5c971474fc10fc8c32953ef7982ed66381432223ef"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/77c9b978a5c93c926ff6458cadf607b00f753f67871ac6b65d93340485cf25c3.json": {
+    "bytes": 775,
+    "crc32": "15d89fd9",
+    "sha256": "4fe165758dfa5402c46c291dabf5d9405bd158872353d6e72ac0ca736a3547a7"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/7da837f3709e52f72d9523124c46d703afe152c37335383c11b9d64297c98f4d.json": {
+    "bytes": 689,
+    "crc32": "e5585cc9",
+    "sha256": "fe51a32bcba976ee2debe0e3c154b6b7c6d9a4fe6a3a39a8a901e18bee50fa3e"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/810f72002df02fc74af8b6b65cccfe1a8aaced5f070f9a113f22a6bfa16fc9fd.json": {
+    "bytes": 481,
+    "crc32": "b6bd7fae",
+    "sha256": "c4d41834324b5844e95db95b40b976f3db1f0421cbba1db2b15d957d836e5623"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/8b881ac3113b058039568da9a940ac2e5906a043f2dacc56d5b8bb1c1fb32e37.json": {
+    "bytes": 849,
+    "crc32": "666b00df",
+    "sha256": "2f052414446c7498525eaad60c7696c4b499c4f50cf8dcc3cdd63117ebe96fc8"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/8c18ee1b11a7803c4e77479ed21f86c692838a9e3103967fd31600dcab082e5d.json": {
+    "bytes": 967,
+    "crc32": "ede6ddf4",
+    "sha256": "922a5904783a83476c730ccfba6271d326bbb91f49895ca805eff8cd00690b79"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/98286605aaea7297b6890d2de9d95acdca20c617747a755fba9c5b4ce7b01825.json": {
+    "bytes": 735,
+    "crc32": "24f2789b",
+    "sha256": "3969887e176d4d35d7d1b8b212e059aa924db4dd8300ebd830008259964c664b"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/989c4da1f613ea4f8d934f31a15cd65a87e660f8f9d91d38416de6aea69cb8a2.json": {
+    "bytes": 306,
+    "crc32": "29205eeb",
+    "sha256": "a8023ae2e97675f87c20bfed9fc13b6f88d6cef855b447a54e6408992ba639d5"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/a24c56a1ec1227e7ea1d52537e8c51c6c2091ff13acbf0dcc5ff61deb950ca1c.json": {
+    "bytes": 774,
+    "crc32": "042e61cb",
+    "sha256": "54ca55376dc08ac4bf22224cd645a5c3201e43a1a64b4d5aa6339a26ee669182"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/a7400d07e5273d4136ef1a795ba6a3ff3fd4ffc5159058df1d808945a5c21688.json": {
+    "bytes": 637,
+    "crc32": "e5a1473b",
+    "sha256": "52ebaefc62d05722f358889291966a48178dafced0daa85c3364d2bee784c835"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/aedd974ba4507e6c5df55e2b6578099ed2b7786e605a76001a199bb3040e21c3.json": {
+    "bytes": 901,
+    "crc32": "c0c11ab0",
+    "sha256": "0c7eee2ba3929c7a2a0bee930eab21334d2ef46dac68c030e211f28332a0a3c1"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/b16fb90aad51adb9b85bc989896cffb9c2fb9eda522878c3e403d6b04c9c9880.json": {
+    "bytes": 577,
+    "crc32": "21e9ca0b",
+    "sha256": "74f6c116e4875101205df422900cf35a3c8d42d6ade38a8395eabbeb7c4bbde4"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/b2f5321a14cd9ef8d4e1509e6791c4129a1c64e1af008413d07d45f0b5dc06b4.json": {
+    "bytes": 424,
+    "crc32": "3ba09a1d",
+    "sha256": "f160305e4e2bbd41df18d35f167993ec9ead1ea1dda61252dee45dee0b757fec"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/b995c7e7732d5a6a8403c0ead4f24dc9d57b2fd72efb5ba00ebd3e1572a48a8c.json": {
+    "bytes": 679,
+    "crc32": "40bc533e",
+    "sha256": "a85be9ebfb5722403ea093ab23ba2c79e8ae214e5e2277c622d372634cb456a7"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/be2ad828ff706d9405780d8bbbecf840775555213019eb8788b4e80b1ec12c04.json": {
+    "bytes": 294,
+    "crc32": "1a8cb28e",
+    "sha256": "41180153517ac57a984e665eca5dd69c698cf7f3c5ad93476cc12cfbb4575c28"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/c50f31c1ccda0b87fdaf1acc773f96fd9bcaf92c213eb184cf0776585f4ecb4a.json": {
+    "bytes": 402,
+    "crc32": "3419fa57",
+    "sha256": "b4bbb0d489ce6231f4c8cb82ce4f0ca9fe97fb97f99f272db67ab052212e20d0"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/caae40c106431356d068978e813bda79b3ddff3cd10b989fcc9bd05687b8c662.json": {
+    "bytes": 338,
+    "crc32": "4657f7e7",
+    "sha256": "74f6a2ec34d9b2f05fde6c41ef5a200c0737b5defd5cb198f69caa7be79c4c9e"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/dbbaffbd94c55ebf93399400d6eaef565f6c3b9fb9fedb83f5863b37233680b8.json": {
+    "bytes": 609,
+    "crc32": "d8a452fa",
+    "sha256": "68c7a6c01a5b19ba2453e6576db323005c636cb8c374d5fa826e8d2ded40a345"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/e1840049e9485729399e718bc3f2cf22ee42e2e452cf203d443fd6fd7d080323.json": {
+    "bytes": 457,
+    "crc32": "fcc30df4",
+    "sha256": "36aa42ab32b493173f397b6adc9e4dd6a69b756f8e9f0f51f126b352614adcc4"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/e42bc93fa5902a5f3ec57d50c0f598d4deedbaab3e2ceeafa6b97ed36b3e0c3e.json": {
+    "bytes": 657,
+    "crc32": "a5fbd725",
+    "sha256": "d6c6fa92003a49de197905f33169521ebf8c6daa60d13a6149f479bbbac68eea"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/ebc72034f00aaae85604a749af9ea65cce0575f6e3e3cbb01f23f4e11fcfc8b8.json": {
+    "bytes": 793,
+    "crc32": "b96df283",
+    "sha256": "54138518bfcd1884baa9652fc483a577a5ffd429625efac3a2bfda69a3271b23"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/f51c4ae84284eb61a476973a55a9238e265b3251518e49565237557f31eb4373.json": {
+    "bytes": 373,
+    "crc32": "98a55ef0",
+    "sha256": "53c9c610d97f5a72d20e2700497c0dedf468f103373cc9956be80458fdc85be6"
+  },
+  "qi-v678-candidate-sandbox/capsule-audits/fbf3b21c32b3e9988774df40482748641ad2859e29267bf7b75bd7043c980f27.json": {
+    "bytes": 513,
+    "crc32": "5d1d16a4",
+    "sha256": "2c91c1af2b8f24ac668d7e9914ea65b280141aae895cc881e6b3ecd1bfe0b2db"
+  },
+  "qi-v678-candidate-sandbox/certified-capsule-routes.json": {
+    "bytes": 38484,
+    "crc32": "173fdee3",
+    "sha256": "2d0f27a440916ef4159341c48b9ac5f21958b6aff84a171b3e3c80060975d3ee"
+  },
+  "qi-v678-candidate-sandbox/certified-input-bindings.json": {
+    "bytes": 329588,
+    "crc32": "1e103e74",
+    "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+  },
+  "qi-v678-candidate-sandbox/certified-parent-certificate.json": {
+    "bytes": 19413,
+    "crc32": "d1efa921",
+    "sha256": "ed8e8d7e5fe596485bbe0b4ebe40472f0bbf7bbd408a05eb97bc2213beaefe94"
+  },
+  "qi-v678-candidate-sandbox/codeai/admitted-candidate.lean": {
+    "bytes": 5431,
+    "crc32": "7e02756e",
+    "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+  },
+  "qi-v678-candidate-sandbox/codeai/authored-response.json": {
+    "bytes": 6395,
+    "crc32": "cf1a389f",
+    "sha256": "8655f4422f6780e555941a3b09e95552fd57a136bfecd116823163aa71bb067c"
+  },
+  "qi-v678-candidate-sandbox/codeai/candidate-admission-receipt.json": {
+    "bytes": 2257,
+    "crc32": "896b4a9b",
+    "sha256": "a37607ac4e299896404eda90101941d0de2098d1a302ae3d69138aa1db87aa64"
+  },
+  "qi-v678-candidate-sandbox/codeai/candidate.patch": {
+    "bytes": 5870,
+    "crc32": "4c8a2675",
+    "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+  },
+  "qi-v678-candidate-sandbox/codeai/codeai-admitted-candidate.json": {
+    "bytes": 11300,
+    "crc32": "811b342e",
+    "sha256": "592a7f5560d0dd17ba37f4a270535afe434b495e3b9ab06080c76fd066daedfd"
+  },
+  "qi-v678-candidate-sandbox/codeai/codeai-synthesis-receipt.json": {
+    "bytes": 3621,
+    "crc32": "9410bc7d",
+    "sha256": "2c56c33fe3e046ec2394a15049b5c295c162e56b482765f8f7f5b20bbf79e86d"
+  },
+  "qi-v678-candidate-sandbox/codeai/current-kernel-review.json": {
+    "bytes": 1001,
+    "crc32": "ea95f615",
+    "sha256": "c3543fbbdaa83b1eb619fc298cada69974d9e1dd43419cfd3026ac571fbf8af6"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-candidate-policy.json": {
+    "bytes": 1091,
+    "crc32": "55aad24a",
+    "sha256": "9cf94927d056005bb2ad01d15a0c4cf52361593517c7c62d77173fe5019ae253"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-intent.json": {
+    "bytes": 2398,
+    "crc32": "dee00eca",
+    "sha256": "1758b4feeeb399328eba645ba7ccfc864aeda08084b6d9f952e352ce74ac0680"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-lineage.json": {
+    "bytes": 600,
+    "crc32": "7406e286",
+    "sha256": "b6a049225566c65b7adf5a64d8a852441b33ba799858987eaafde62a5ddfc580"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-mathematical-review.json": {
+    "bytes": 181071,
+    "crc32": "10bb6e48",
+    "sha256": "f341a425ebfc52f8ee0c489232dfda941fa38f91bf1759189a7828cb3c4cd0d1"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-request.json": {
+    "bytes": 297871,
+    "crc32": "63a7d5b5",
+    "sha256": "95ce3ced6bf250a63c4082ed3a030fde0f1c05beba6871a59ef7c9a83a81a44f"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-source-input.json": {
+    "bytes": 9406,
+    "crc32": "71495756",
+    "sha256": "1bac2aa9db5b5a886fbcc1e5f7aee7fc5179d4f739f25696c89eaf8272aac809"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-source-policy.json": {
+    "bytes": 588,
+    "crc32": "cf015e65",
+    "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-source-receipt.json": {
+    "bytes": 2181,
+    "crc32": "5927e8ab",
+    "sha256": "ddcccbe2883222edef94c3008e3606c0cd53729e3b9326abf087e73d9f6ccd0f"
+  },
+  "qi-v678-candidate-sandbox/codeai/generation-synthesis-policy.json": {
+    "bytes": 575,
+    "crc32": "94ca34f1",
+    "sha256": "816d78e03b46e7871b6fee653188c9a16d3e1bb194952ac47ada166a6bf2ae48"
+  },
+  "qi-v678-candidate-sandbox/codeai/parent-publication-audits.json": {
+    "bytes": 5964,
+    "crc32": "2347f0c3",
+    "sha256": "bf4c15ba9a7645d53f39010fb3cb26c791f07533562e5686079de8b918af5c92"
+  },
+  "qi-v678-candidate-sandbox/codeai/provider-callback-trace.json": {
+    "bytes": 242,
+    "crc32": "2ef3f705",
+    "sha256": "c51314e87c983a9f15f05f2cd7c2636e5c4ce130ef34e1006023818f23f5a6e9"
+  },
+  "qi-v678-candidate-sandbox/current-jobs.json": {
+    "bytes": 2863,
+    "crc32": "0ae55559",
+    "sha256": "03c2c7e778785bc721d7645aa47e5f7f3e4ccf82ce67c56b144dd78f8b219fc2"
+  },
+  "qi-v678-candidate-sandbox/current-run.json": {
+    "bytes": 13273,
+    "crc32": "622bd1f1",
+    "sha256": "f02981795ec20322ff6fd643e693cd70a16ca2542cc9633d0d4dd8524528ccbb"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60ExpandedFaceBoundaryV6_62.olean": {
+    "bytes": 1782240,
+    "crc32": "ac38297d",
+    "sha256": "f95d8e5b0dd3a579a236c317aafd87d9f9fbc0db8020ee02cfe6582faf1efb7d"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60FacewiseHigherAssemblyV6_9.olean": {
+    "bytes": 314464,
+    "crc32": "e2c7d0a5",
+    "sha256": "76d238fe99ee68ed6e3e65fbb607eca1740cb08639a4664e374942056d1bdcdf"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60FiniteWitnessedHolonomyV6_58.olean": {
+    "bytes": 404912,
+    "crc32": "a7a1df1a",
+    "sha256": "9691cd2485d33835cc863c2b9085692784577952a8787cc1cbbbd8845fb9d276"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.olean": {
+    "bytes": 385360,
+    "crc32": "30412630",
+    "sha256": "d369c7276f3df0d582ed762015faf1ee831ceeb0fc007b091f9a0f664c3e97c2"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60NativeRootedPathCoherenceV6_57.olean": {
+    "bytes": 313408,
+    "crc32": "2e26ae54",
+    "sha256": "ee887da45cb3ca57c8130a486ef904f0230e026ea09b2d40089216b07dc69127"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.olean": {
+    "bytes": 518936,
+    "crc32": "3b5dde0c",
+    "sha256": "3936d5f8f8b4cbe9124fac11b4d31eddbc1ac0dc0ec9d66f5408c6f0854c1403"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60PhysicalFaceHolonomyV6_61.olean": {
+    "bytes": 486248,
+    "crc32": "b3cc5ae1",
+    "sha256": "83ea4b99ab07329a23cb7e78549a48a643d7fd89427bc896bda5f067a202726b"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60RootedTreeHolonomyV6_60.olean": {
+    "bytes": 1454072,
+    "crc32": "b139359b",
+    "sha256": "a976ea66d22b222ef7635e240153c314ea86f15da7a037b7990098a612ec96c0"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryEndpointHomDescentV6_39.olean": {
+    "bytes": 277616,
+    "crc32": "9bc35a77",
+    "sha256": "f2c5257007a6606350cae0c4f043bde2904607ad3736a628c3aae0b5199a348c"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53.olean": {
+    "bytes": 1018792,
+    "crc32": "b2dda616",
+    "sha256": "0029e493c2917432aadb73051cc653c150c09d3834dabcdb510efa4769312bab"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictConeBicategoryV6_38.olean": {
+    "bytes": 2083176,
+    "crc32": "bd0b7ab2",
+    "sha256": "e3329b53e5a967e7e664d7f2d976e3714c6cf0ff97601cca437ebb716762f835"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictIsomorphismV6_40.olean": {
+    "bytes": 646672,
+    "crc32": "7b9ede31",
+    "sha256": "bad7e3531a5d58c101692d0fe4c4a6adfa1cc85a35ae279018f8a7fbb4076749"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.olean": {
+    "bytes": 648752,
+    "crc32": "f5e6111c",
+    "sha256": "8714b8711f3cc421ac3202e8b285d705b9c30a64b20e7345877260e0ae932e09"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoryIncidenceV6_27.olean": {
+    "bytes": 185392,
+    "crc32": "d5f22385",
+    "sha256": "3525aa70733880ba02e8de6e3c9ef3c006c38981261bd68b5a64b886f2c2454e"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBundledBicategoryV6_36.olean": {
+    "bytes": 308368,
+    "crc32": "674246ec",
+    "sha256": "fb422dcc0b51bcbeef104c8716130d498b4af3a0b39b3127a10ea6ad50ded195"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeCoherenceDescentV6_35.olean": {
+    "bytes": 412808,
+    "crc32": "d5479fe9",
+    "sha256": "25e2ed858e95b2d51afc2a623470ebd554ef98bcfb624b43d7e0b04290fba01c"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeFaceSupportedIncidenceDiagramV6_23.olean": {
+    "bytes": 711840,
+    "crc32": "1e80ef2c",
+    "sha256": "c7a312f4e4e7a83c50bbd50a048509da9e4f912f3ab88bfcc18dcce6d36a94eb"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeGlobalNativeBicategoryV6_26.olean": {
+    "bytes": 819856,
+    "crc32": "601dfb58",
+    "sha256": "49cfff5b16a15a88666cf641b6c3f8d70629b6f548266ce87315beda9cab2d89"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHigherTransportV6_10.olean": {
+    "bytes": 210616,
+    "crc32": "78f959d4",
+    "sha256": "3ef5055b87340dd30280310183bc36c50cc4bdee1310378540e6e0f92048009d"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHomCategoryEquivalenceV6_33.olean": {
+    "bytes": 511792,
+    "crc32": "c0653099",
+    "sha256": "f653de10f67d8cc6d1cf6dfe17360dcfcdb950710a69e168c3f511f42bcf58a8"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalDescentV6_34.olean": {
+    "bytes": 413032,
+    "crc32": "1836db3e",
+    "sha256": "4b2d7d1eccdbdc164c39c3be6b5785205186f7baead58a804a45033e76a5382a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.olean": {
+    "bytes": 221904,
+    "crc32": "d210f631",
+    "sha256": "ddcad3a8132267dd25001e48e885cc1c904017d2d3ddde405097b34dca6ff9b6"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeK5V6_12.olean": {
+    "bytes": 172808,
+    "crc32": "109656d4",
+    "sha256": "a525b2c79a353f03ee3dcdf029926bbd8785470ada44ae0de85dbf2a628abf8d"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeModificationDescentV6_32.olean": {
+    "bytes": 404112,
+    "crc32": "7220093a",
+    "sha256": "f12082c0f5e712a6ca76f263ce1a78a6b8e34f35a85282c315c7c51f0d48486f"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.olean": {
+    "bytes": 1862984,
+    "crc32": "f430e43e",
+    "sha256": "ea251bc098b96e79b9ed95b26c8668ca77446d0048ffea289c4a475d6f4cb843"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.olean": {
+    "bytes": 5915144,
+    "crc32": "9c802cf9",
+    "sha256": "d5dcd811c4ef15274f54f4c327bfc487b833c83f7e5b9de9d9cf046dba06bc10"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeIncidenceCoherenceV6_24.olean": {
+    "bytes": 277128,
+    "crc32": "d66aca21",
+    "sha256": "0429f732346729f1f99469a5bf503fa6cfe0da2804c9a915f5b93243b218e61a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.olean": {
+    "bytes": 721568,
+    "crc32": "117a98d0",
+    "sha256": "6cc8c6e1525d1945a16fa0c806abe9b7cc2faa344bac73169b06e66424bfd9e0"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictBicategoryV6_50.olean": {
+    "bytes": 126056,
+    "crc32": "fc206bc1",
+    "sha256": "a3972be7151cdcabc0912ddbf2167901ae5f20756ccd0a7c9b3ed696bd86b12a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictCoherenceDescentV6_49.olean": {
+    "bytes": 396400,
+    "crc32": "9a4e0138",
+    "sha256": "801056795e332c5f9124648d6de6cfc80485b4ab643670631fbff829d914c126"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHomCategoryEquivalenceV6_47.olean": {
+    "bytes": 480216,
+    "crc32": "8e1fa7be",
+    "sha256": "9dec7217c2397c9b9617aece04c498ddd8e6d0331b9264231d20ffadd7935b5a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHorizontalDescentV6_48.olean": {
+    "bytes": 391384,
+    "crc32": "12787a02",
+    "sha256": "f57f464cadc93d136bd3885c8dcbaa92fdee846b729096b831f7cfb853cc1097"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictIsomorphismV6_52.olean": {
+    "bytes": 391488,
+    "crc32": "f62596fa",
+    "sha256": "f5901e5b568b638a99d35fbea422a19a0a3d9612c6b274584463379eb732308e"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictLocalizationV6_51.olean": {
+    "bytes": 178472,
+    "crc32": "96d1fa31",
+    "sha256": "9bbaaa38cd5b5daaddf5309cfbd276d20519717ae11cd77512432acfae5971c0"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictModificationDescentV6_46.olean": {
+    "bytes": 372376,
+    "crc32": "97d10f95",
+    "sha256": "7ae5fc28b2de39e853cac702093303199d22d20b214c0dc87576b78dcbbbf78a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43.olean": {
+    "bytes": 905888,
+    "crc32": "99c7d3fb",
+    "sha256": "4e91473efc183d8fdf960b61f0a1e199687974ef1f5f66ce77ad7ae883ea0fcf"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.olean": {
+    "bytes": 957240,
+    "crc32": "548d3de8",
+    "sha256": "411e1553751602f23810d342ff71b98dffabb6a96f47836ff0de9c328dac90b5"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictStrongTransformationDescentV6_45.olean": {
+    "bytes": 665424,
+    "crc32": "421384b6",
+    "sha256": "f519e740d65d74632cbb9b14a0ec8cf63bd71ca89ccb1d4485af72aba53442d5"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.olean": {
+    "bytes": 243184,
+    "crc32": "1da60680",
+    "sha256": "abfda76440ce83b3bbcf5e06c0479d4777762968f62829bc6f231a8a2f42b479"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRawRecoveryBoundaryV6_55H.olean": {
+    "bytes": 383528,
+    "crc32": "5f591831",
+    "sha256": "53736db3bc71c0a76409ea0c3d236dde75c9e6a1c31b1f3072e4cea0cb09d31a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.olean": {
+    "bytes": 725496,
+    "crc32": "ee1fd451",
+    "sha256": "7a626b10ceecb61f5012cabdac868b00a89775a0bd8c94e052da81255d6468fc"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeDescentV6_29.olean": {
+    "bytes": 439448,
+    "crc32": "90b70f29",
+    "sha256": "291dd3a7668fe8c77b47053567e036e8bf50f24baea4b18073dad6408a850f91"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeNaturalityV6_30.olean": {
+    "bytes": 90200,
+    "crc32": "8276696c",
+    "sha256": "4a00fce43d19cc2558befd5523b26c552f65b4b2d12c09f27c1a1c00963c7906"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConePrelaxDescentV6_28.olean": {
+    "bytes": 639824,
+    "crc32": "d09f240c",
+    "sha256": "1089fa991d8607dada59dfabf7d8c3461a29b161ea55173872b7e52531ab311a"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictIncidenceLimitV6_25.olean": {
+    "bytes": 291264,
+    "crc32": "f2985961",
+    "sha256": "76e5fcded1121cd96f3f0c11a37a02055dbe859b4d8d414691925830876a6afd"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictInverseV6_37.olean": {
+    "bytes": 731632,
+    "crc32": "5e39cd09",
+    "sha256": "e319795a04c917e59e4f828427f28933fdefc6d98b74db916388e00018f7c882"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.olean": {
+    "bytes": 158184,
+    "crc32": "d391e64b",
+    "sha256": "fe3a8711249694fea611089777555e0587c73fb4d6a71be468cbf1b64026ab42"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.olean": {
+    "bytes": 733720,
+    "crc32": "3de81376",
+    "sha256": "70b2978e76efc5644267a9f6c47fba1911a0951200ce423b13f7b778f49303f7"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictPseudofunctorIncidenceV6_27.olean": {
+    "bytes": 565104,
+    "crc32": "b0ffbc44",
+    "sha256": "0f01fe2522e3894ba6b654acf5ef888cd7c1b973b4802a691542bf65eca6b9de"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrongTransformationDescentV6_31.olean": {
+    "bytes": 884888,
+    "crc32": "e1102db9",
+    "sha256": "9361c049a41da3b7abb4ea1ee3094b212162c0cd43d60f146021926981dde967"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.olean": {
+    "bytes": 1035696,
+    "crc32": "2d8a79ca",
+    "sha256": "dd41825bc42d972fe9423e970237566808a5045afd9c403783ea6bc11ab1ec82"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.olean": {
+    "bytes": 367040,
+    "crc32": "3f54b251",
+    "sha256": "50dfcf90db16c8f54d414d6cb060aa4a48fc1cb7b4986ff9c15979422cf3df69"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessDiagramV6_11.olean": {
+    "bytes": 325880,
+    "crc32": "7fcfa7ea",
+    "sha256": "b550ce45c68593f48695bb6cf4d99a96ec3c2ce2211f7b592b586db4e1416bd3"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.olean": {
+    "bytes": 321928,
+    "crc32": "4c7d1c78",
+    "sha256": "fe5e7f5e2eac6508e427f7ab9fb75c24286f669ec290eaeb25a093ad73241160"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60SiteAnchorHolonomyV6_59.olean": {
+    "bytes": 297648,
+    "crc32": "ee482cda",
+    "sha256": "79471f0be41fb8e709694d1cc76962e30f2007897e265b96d42269af62e3e54d"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.olean": {
+    "bytes": 354912,
+    "crc32": "257ba6a8",
+    "sha256": "b28c2afa2da956075b12576db5dbe59f92d5e35689cba2539cc131f76f40fdb8"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictCornerDescentV6_64.olean": {
+    "bytes": 288224,
+    "crc32": "bd9306a7",
+    "sha256": "4296b30a848ec52ee473b285143e106d94551c856d872d0aa6dcbededa22e9cd"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictHorizontalComparisonDescentV6_66.olean": {
+    "bytes": 286184,
+    "crc32": "29596a19",
+    "sha256": "3463d70802d7c450aad9e6a2de5e5f433e978c1de80de42349d8358f7537c36e"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.olean": {
+    "bytes": 752240,
+    "crc32": "c581de83",
+    "sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuEvidenceCoherentTransportV6_71.olean": {
+    "bytes": 338512,
+    "crc32": "5574181b",
+    "sha256": "92790e35bb2d7c89f60dc4ac60aaed62b7ed53a172a96aeb42ad100a7204edd5"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuExplicitHorizontalWitnessV6_72.olean": {
+    "bytes": 124248,
+    "crc32": "0f339671",
+    "sha256": "d0bd9b5e90f5b53ac71badf391583491604383f9f45ed51b8981eccf7f011ea8"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.olean": {
+    "bytes": 12101336,
+    "crc32": "dedd3c11",
+    "sha256": "170a3a646605cec8573a9c63faa533577c229e0117854a439dc98ac59cf921b3"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.olean": {
+    "bytes": 1883176,
+    "crc32": "8fca828a",
+    "sha256": "17a2d816d37116587a7e571a3eeac88115fa24ce1d15c1cae7791f9e2831208f"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.olean": {
+    "bytes": 1761280,
+    "crc32": "a36b0457",
+    "sha256": "a1f3f55971adafb036630de7d9679b8aed67ba1f8a5c62cc25ce03e9995a81d2"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWitnessPathCoherenceV6_73.olean": {
+    "bytes": 729144,
+    "crc32": "8f1003f6",
+    "sha256": "34ab0656ee577e0c84afa9baa203fa86dbd61d177bc2498b6defdef874ba7063"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictLocalBicategoryDescentV6_69.olean": {
+    "bytes": 320960,
+    "crc32": "839e2006",
+    "sha256": "e149592cba2d1863e3a8544f38f2f5c6034b5dff9592ed0e76d73b55f200bac3"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictLocalGlobalIsomorphismV6_70.olean": {
+    "bytes": 242768,
+    "crc32": "5aa86d74",
+    "sha256": "4391eef90caf8363aefecdba6bda5244332796d9872580e1be7e314520e4b46c"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictNativeCoherenceDescentV6_67.olean": {
+    "bytes": 282568,
+    "crc32": "e96bf231",
+    "sha256": "5aad442d76c8cbaa572c5b416d561717c648c30161d1d350f20d656b7f514767"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60StrictReceiverBicategoryDescentV6_68.olean": {
+    "bytes": 432880,
+    "crc32": "d571d17f",
+    "sha256": "6829a2c7d0683636f3d46c55940c0483c5182a6ac6f43c0bb6bd351a9c13ed61"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.olean": {
+    "bytes": 1254640,
+    "crc32": "583ff830",
+    "sha256": "a66afa8bf243ec2137a467a34a0dd6444e2a30adcea6bacd80b3b240f4805e10"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.olean": {
+    "bytes": 1355848,
+    "crc32": "b44e73f7",
+    "sha256": "12ca57ff08347d4ca059275820c48a59e0b3ed273f2e8ff14f54bb25eaf4f35c"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/DependentOriginationC60KuuNontrivialPhysicalStarSourceFunctorV5_264.olean": {
+    "bytes": 179216,
+    "crc32": "fcba993a",
+    "sha256": "f45c87cfc34c8567d62259228126321aa0b9c94bde5e4c83ec754f88babda921"
+  },
+  "qi-v678-candidate-sandbox/dependency-capsule/KUOS/DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291.olean": {
+    "bytes": 137760,
+    "crc32": "7cfb5004",
+    "sha256": "6e801199997b7085da6e26c126b7b41767d19e485776ce8e71d170a368aa2e27"
+  },
+  "qi-v678-candidate-sandbox/dependency-recovery.json": {
+    "bytes": 58328,
+    "crc32": "2ed456d5",
+    "sha256": "91ffcba8e6779f5d6ab6abdb2127f4d8cea101f31a161f107cfd4004d2a41ba6"
+  },
+  "qi-v678-candidate-sandbox/differences-after-recovery.json": {
+    "bytes": 3,
+    "crc32": "7068d244",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "qi-v678-candidate-sandbox/differences-before-recovery.json": {
+    "bytes": 26547,
+    "crc32": "8a23f13d",
+    "sha256": "0a771c86d3a99f36ee749cc032ec2cea2b90c0a57900f8f3886b5f84c16aefc6"
+  },
+  "qi-v678-candidate-sandbox/gate-archive-audit.json": {
+    "bytes": 279,
+    "crc32": "7afd830e",
+    "sha256": "f9337350e2a1624b7b4e3fbbf8b51b5662706015f3e14b03aef4260418fee2bf"
+  },
+  "qi-v678-candidate-sandbox/gate-artifact.json": {
+    "bytes": 774,
+    "crc32": "51779b25",
+    "sha256": "436b1864f808b80f1f067f7cc1263e4b0481b5810c5f6d7c188a11714720df71"
+  },
+  "qi-v678-candidate-sandbox/gate-jobs.json": {
+    "bytes": 2592,
+    "crc32": "e1d5bb47",
+    "sha256": "c2af658ba2582c1540a373c72fd1f6e2838dc8ee99d78a428acc4dc8e7564d59"
+  },
+  "qi-v678-candidate-sandbox/gate-run.json": {
+    "bytes": 13281,
+    "crc32": "bac68332",
+    "sha256": "f6a08534ed3e7ae80672bfc9243848348a296be2abe9c7d21145e73de6a9a180"
+  },
+  "qi-v678-candidate-sandbox/historical-artifact-provenance.json": {
+    "bytes": 31162,
+    "crc32": "65e8df78",
+    "sha256": "e9559dc0ab6055a9f34ff7d815a6444d617e5497a92f6518f9a7ee675e7c2784"
+  },
+  "qi-v678-candidate-sandbox/historical-observation-scope.json": {
+    "bytes": 1135,
+    "crc32": "a98e0ce3",
+    "sha256": "b372285828c8108f70b70e722aef98790ab497a70f215ac8db2ae54fd44e1c14"
+  },
+  "qi-v678-candidate-sandbox/inputs-after-mcp.json": {
+    "bytes": 329588,
+    "crc32": "1e103e74",
+    "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+  },
+  "qi-v678-candidate-sandbox/inputs-after-recovery.json": {
+    "bytes": 329588,
+    "crc32": "1e103e74",
+    "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+  },
+  "qi-v678-candidate-sandbox/inputs-before-recovery.json": {
+    "bytes": 325062,
+    "crc32": "c6abcbbc",
+    "sha256": "01ae065b7b7339aa34d3decc77bd3298034a1abad06d157811107dee645ce788"
+  },
+  "qi-v678-candidate-sandbox/inputs-before.json": {
+    "bytes": 329588,
+    "crc32": "1e103e74",
+    "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+  },
+  "qi-v678-candidate-sandbox/inventory.json": {
+    "bytes": 147,
+    "crc32": "8d77f4ad",
+    "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+  },
+  "qi-v678-candidate-sandbox/kernel-archive-audit.json": {
+    "bytes": 287,
+    "crc32": "40f04b92",
+    "sha256": "6a51885385c0c803f3f98695da503ba800c56808a0766ebc0acdcb641830a535"
+  },
+  "qi-v678-candidate-sandbox/kernel-artifact.json": {
+    "bytes": 761,
+    "crc32": "c9947e77",
+    "sha256": "506a48a1af91fd55199d171917a8f76c3455fbf4f34e55214a22362fdc04a0f4"
+  },
+  "qi-v678-candidate-sandbox/kernel-run.json": {
+    "bytes": 13277,
+    "crc32": "4904da4a",
+    "sha256": "b06e3b48cb5a69b8a6c200e479aed035bec52ce67db267ec7ce78a60751211fb"
+  },
+  "qi-v678-candidate-sandbox/main-before-admission.json": {
+    "bytes": 344,
+    "crc32": "f0c66781",
+    "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+  },
+  "qi-v678-candidate-sandbox/main-ref.json": {
+    "bytes": 344,
+    "crc32": "f0c66781",
+    "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+  },
+  "qi-v678-candidate-sandbox/mcp-full.json": {
+    "bytes": 1721,
+    "crc32": "2f1fb5f5",
+    "sha256": "64aeb827a196cf15e6c606055423d0578a49a52ae26520c6fffbeb493e6e4cfe"
+  },
+  "qi-v678-candidate-sandbox/mcp-init.json": {
+    "bytes": 3446,
+    "crc32": "8ae75da8",
+    "sha256": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce"
+  },
+  "qi-v678-candidate-sandbox/mcp-source.json": {
+    "bytes": 425,
+    "crc32": "83259ae3",
+    "sha256": "10ddda56d5f3e2924c3eef79509167974bd18ed13dd13dd38ee9a3ad98c7c592"
+  },
+  "qi-v678-candidate-sandbox/parent-all.lean": {
+    "bytes": 41848,
+    "crc32": "f4a23380",
+    "sha256": "2b7c09374f6966eb21e9cf09ac115d1235fdbb1f150b5063adf6b71c10a7821d"
+  },
+  "qi-v678-candidate-sandbox/parent-all.log": {
+    "bytes": 65769,
+    "crc32": "ebd98244",
+    "sha256": "e42ac6f9b10258d40c557f45c062d0b011ebe41d3bc349d617f9cae195b108bd"
+  },
+  "qi-v678-candidate-sandbox/parent-audit.json": {
+    "bytes": 41104,
+    "crc32": "b3583035",
+    "sha256": "1200b0f8fd8789d91d0da94bfa38e7ca9e36f577e6f922a41ee22dcdff14461e"
+  },
+  "qi-v678-candidate-sandbox/preflight-archive-audit.json": {
+    "bytes": 278,
+    "crc32": "236d86fd",
+    "sha256": "5b2e13f0fdb563c7fb8dbbd3f12905d87d2220997c75fb552917736c2e8f29f2"
+  },
+  "qi-v678-candidate-sandbox/preflight-artifact.json": {
+    "bytes": 778,
+    "crc32": "b17b6db5",
+    "sha256": "5d3db7198bae1c03a9402ca8a3bf447f23f8c4ee68310d39c94d2c172d7546dd"
+  },
+  "qi-v678-candidate-sandbox/preflight-jobs.json": {
+    "bytes": 2620,
+    "crc32": "518c0d04",
+    "sha256": "34b77f02baa06b38c500691d5c45e0c0c5fb4760a431a326fe14e23fb59134ff"
+  },
+  "qi-v678-candidate-sandbox/preflight-run.json": {
+    "bytes": 13264,
+    "crc32": "b9d49282",
+    "sha256": "8388ab1b46d5ab697b3f513acffedd877a352af6e81c030de0492bc9a282afe7"
+  },
+  "qi-v678-candidate-sandbox/protected-before-admission.json": {
+    "bytes": 17111,
+    "crc32": "f2bb0d9b",
+    "sha256": "b3d40f5599e53e5f193d1a502c922233e6b96a6e3032f3e3ee5580b995b956e8"
+  },
+  "qi-v678-candidate-sandbox/protected-pr.json": {
+    "bytes": 17111,
+    "crc32": "58d3a0e9",
+    "sha256": "28a551d02da1ba4b1b1ad6bff1cc7d2a6fe9bce809e6f37bc5a23179bdbbdeb8"
+  },
+  "qi-v678-candidate-sandbox/sandbox.json": {
+    "bytes": 1500,
+    "crc32": "85e23ab6",
+    "sha256": "8dbd9fc4be5c9d25b7110a8031ea44d5170fa0509bfd4c189059fd611621db85"
+  },
+  "qi-v678-candidate-sandbox/source-declaration-observations.json": {
+    "bytes": 520,
+    "crc32": "1fa7a133",
+    "sha256": "b2b7dfa486199f9d587a460cfa430e20cfa65bb5a3fc11fdde6554472eb139cf"
+  },
+  "qi-v678-candidate-sandbox/v655h-parent-archive-audit.json": {
+    "bytes": 272,
+    "crc32": "e1938bd8",
+    "sha256": "b478925a706dee36e34c49631feb0154ffd362d7bc1d46ca087ad696df6c4542"
+  },
+  "qi-v678-candidate-sandbox/v655h-parent-artifact.json": {
+    "bytes": 760,
+    "crc32": "2379d720",
+    "sha256": "3c3f67e2b69dfd6973964e3df11ba008eb74ac9f491100a1876bf34b218b5b8b"
+  },
+  "qi-v678-candidate-sandbox/v655h-parent-run.json": {
+    "bytes": 12926,
+    "crc32": "e0ba0330",
+    "sha256": "bb0e15d5feb0cade7475038fdc80473e3596b4d2aba00731fe8e1b837633975c"
+  },
+  "qi-v678-candidate-sandbox/v656n-parent-archive-audit.json": {
+    "bytes": 271,
+    "crc32": "c5b85450",
+    "sha256": "d3452ae13b21cb6a41cf6c4dc57470326c7037790df238d5c9376a3e01ba14ed"
+  },
+  "qi-v678-candidate-sandbox/v656n-parent-artifact.json": {
+    "bytes": 753,
+    "crc32": "c594569f",
+    "sha256": "b68ae24e66e0381e597bc8d2d2251a790afb3518a1d0bf86f100270212a12992"
+  },
+  "qi-v678-candidate-sandbox/v656n-parent-run.json": {
+    "bytes": 12929,
+    "crc32": "593ca084",
+    "sha256": "af461a3c79001623fb876ad0a0afadf6cee771fa1f53d8eea7850dbfd9c6295c"
+  },
+  "qi-v678-candidate-sandbox/v663-independent-archive-audit.json": {
+    "bytes": 271,
+    "crc32": "9e63f610",
+    "sha256": "c548ffdec0d543877fba789a2ac4540b62a4b6a7798e3a3a6214feeedc94032b"
+  },
+  "qi-v678-candidate-sandbox/v663-independent-artifact.json": {
+    "bytes": 751,
+    "crc32": "5da73407",
+    "sha256": "b1616228eba498d96b6fbdf7647774619e11978d1fa8e2663d648a0e87e9c06f"
+  },
+  "qi-v678-candidate-sandbox/v663-independent-run.json": {
+    "bytes": 12944,
+    "crc32": "2b426790",
+    "sha256": "ecbb04f8e6c94b3a34cb02d552960a889fe749463aadf67649a9a6df96e5e362"
+  },
+  "qi-v678-candidate-sandbox/v664-independent-archive-audit.json": {
+    "bytes": 267,
+    "crc32": "a4450c98",
+    "sha256": "b4ae51da076d7586fd199d7d7ee5a1bde7cfea872a7697470a572cfb55363f9d"
+  },
+  "qi-v678-candidate-sandbox/v664-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "9b9d5653",
+    "sha256": "18adf9fc2fca9537d471e944d3cba619378d87ebd9abce08a14d5e5acfdd5153"
+  },
+  "qi-v678-candidate-sandbox/v664-independent-run.json": {
+    "bytes": 12914,
+    "crc32": "7c3ea155",
+    "sha256": "a33cd99bc4e8d563cbe67dd1d9385d6c26492fb90213555c34ec6a8265312bb3"
+  },
+  "qi-v678-candidate-sandbox/v665-independent-archive-audit.json": {
+    "bytes": 267,
+    "crc32": "1cba834e",
+    "sha256": "0332f26270dd5d17e884d564c975c9ebaaf8d6f9004ee323ef40194e9dcd5192"
+  },
+  "qi-v678-candidate-sandbox/v665-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "96f69a8a",
+    "sha256": "7db13c63c9577bf1332fb62bb3ff06f3b0c6f6418491438735bf50f11f08ed15"
+  },
+  "qi-v678-candidate-sandbox/v665-independent-run.json": {
+    "bytes": 12946,
+    "crc32": "a12228da",
+    "sha256": "4ae8d8469293e88dae71b0f1bdbf1431c0803d1aea8b9adaf26266405ca7db1d"
+  },
+  "qi-v678-candidate-sandbox/v666-independent-archive-audit.json": {
+    "bytes": 268,
+    "crc32": "95febd3a",
+    "sha256": "c7e4960401281ee4a65688523883e21c864557d9349ce881fef1b7bbfa391e95"
+  },
+  "qi-v678-candidate-sandbox/v666-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "a06ebbc0",
+    "sha256": "a3e3548a1b99fe79bc95897128bb0723b6438002fdbcfecb3ed8efdb758ef0aa"
+  },
+  "qi-v678-candidate-sandbox/v666-independent-run.json": {
+    "bytes": 12926,
+    "crc32": "1614985c",
+    "sha256": "dcc578c1e3bf922f1ccb49777417fafb8e3942d61fa882ee91088d7a47169f98"
+  },
+  "qi-v678-candidate-sandbox/v667-independent-archive-audit.json": {
+    "bytes": 269,
+    "crc32": "0d412dcb",
+    "sha256": "96a4106c4aaa85123a78375f5c8b62150a6afd837cffbd1be170c79ce2007ba7"
+  },
+  "qi-v678-candidate-sandbox/v667-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "6de6ce99",
+    "sha256": "e62f03143ad95d4952716918c1a4f45095f7c2aeee5380e72a9b7a1761a57b84"
+  },
+  "qi-v678-candidate-sandbox/v667-independent-run.json": {
+    "bytes": 12949,
+    "crc32": "c631a634",
+    "sha256": "b6a517ddf3d1c3754cee9121710b66a801cf44960289c80f76352c4fadf96a62"
+  },
+  "qi-v678-candidate-sandbox/v668-independent-archive-audit.json": {
+    "bytes": 269,
+    "crc32": "2a38b24a",
+    "sha256": "d8ba690baed83e56296dfb2a3fa378701c016260eaf6b3097ea79af6c46b5aa6"
+  },
+  "qi-v678-candidate-sandbox/v668-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "17492902",
+    "sha256": "6650feb552257fe08cbc9518085bb6ed16ec29f1823850d1f0836471e7ca4a6d"
+  },
+  "qi-v678-candidate-sandbox/v668-independent-run.json": {
+    "bytes": 12927,
+    "crc32": "53490c63",
+    "sha256": "6259980cc29ce01cdddd938ceccea7ef2324464825dda50d91e4b9d1e5a2bc58"
+  },
+  "qi-v678-candidate-sandbox/v669-independent-archive-audit.json": {
+    "bytes": 270,
+    "crc32": "739c5739",
+    "sha256": "619badd7e1abac4d93337cde2668bb1095f7b8d212fe5b880c7e49f48bf934ca"
+  },
+  "qi-v678-candidate-sandbox/v669-independent-artifact.json": {
+    "bytes": 750,
+    "crc32": "36e63b9a",
+    "sha256": "2cb66dc2390055518c37978be3ecfb244c21f85efa7c910cd28a8b596386b750"
+  },
+  "qi-v678-candidate-sandbox/v669-independent-run.json": {
+    "bytes": 12989,
+    "crc32": "81a4fc53",
+    "sha256": "182407692b9403724bbf3d6d357a58caafe91ae252bee8efa15ddb12938098eb"
+  },
+  "qi-v678-candidate-sandbox/v670-independent-archive-audit.json": {
+    "bytes": 270,
+    "crc32": "0eb6026a",
+    "sha256": "8d2444188d6f476fd056b7abbc5199f4c96129d78599c668cfe67cdd729880af"
+  },
+  "qi-v678-candidate-sandbox/v670-independent-artifact.json": {
+    "bytes": 750,
+    "crc32": "597ea605",
+    "sha256": "ac6ddde0e9630e130105ce24b66145a4c70d5718201aaa86951a1d0c3803aebd"
+  },
+  "qi-v678-candidate-sandbox/v670-independent-run.json": {
+    "bytes": 13010,
+    "crc32": "3c7ac434",
+    "sha256": "908205cf14fc2f6dd758bf7685ae6af47092f57039e042a58ac1bb8a1172e580"
+  },
+  "qi-v678-candidate-sandbox/v671-independent-archive-audit.json": {
+    "bytes": 270,
+    "crc32": "5affc259",
+    "sha256": "a2fa131697d4afd8b79cd6cad34e6f3cae4a6149ffc6d59ce5c9fb1a315a4a38"
+  },
+  "qi-v678-candidate-sandbox/v671-independent-artifact.json": {
+    "bytes": 750,
+    "crc32": "183a87fb",
+    "sha256": "c25bb1d2a4d62eb74d7f473324beac11dcf9a523c1199f05ecc4614c848c8e01"
+  },
+  "qi-v678-candidate-sandbox/v671-independent-run.json": {
+    "bytes": 13002,
+    "crc32": "f08c9403",
+    "sha256": "ce6a993f4382a9309f4facb618c537b3a443f02b94a45a6b8cad06937b710366"
+  },
+  "qi-v678-candidate-sandbox/v672-independent-archive-audit.json": {
+    "bytes": 272,
+    "crc32": "2da41b9f",
+    "sha256": "b074a56e345c0dc35b300f1520fa7ede3181831b6f327dc3cd5ffadff83bad50"
+  },
+  "qi-v678-candidate-sandbox/v672-independent-artifact.json": {
+    "bytes": 751,
+    "crc32": "162534ed",
+    "sha256": "24aefda9b3c7d7022c02670fe5a6eed839d09974ad735d6a7cd4038ec92b77f6"
+  },
+  "qi-v678-candidate-sandbox/v672-independent-run.json": {
+    "bytes": 12954,
+    "crc32": "d668df00",
+    "sha256": "51819549a8cdf015d8a0e30a474f09c8c7a391b848fd887dd02ac38de84ce0ca"
+  },
+  "qi-v678-candidate-sandbox/v673-independent-archive-audit.json": {
+    "bytes": 272,
+    "crc32": "71be69f7",
+    "sha256": "033a57768ea2fca1099f9fdbfab0ba1b381ae2a91e350e45298920bb21ab6a9a"
+  },
+  "qi-v678-candidate-sandbox/v673-independent-artifact.json": {
+    "bytes": 751,
+    "crc32": "fd982153",
+    "sha256": "d0750aa2a1b986ea2347e65919714729b72969991995f8c4a1be965044ecb9f3"
+  },
+  "qi-v678-candidate-sandbox/v673-independent-run.json": {
+    "bytes": 12920,
+    "crc32": "93aa87ee",
+    "sha256": "ef311291df7afe549c274375de04743771868c449c1f660f9ec3dd12d91d5810"
+  },
+  "qi-v678-candidate-sandbox/v674-independent-archive-audit.json": {
+    "bytes": 270,
+    "crc32": "c70cb076",
+    "sha256": "1ab9f4794794c8b99fad5f579a1032e0f3e681227d7d9c913599a692cb429f71"
+  },
+  "qi-v678-candidate-sandbox/v674-independent-artifact.json": {
+    "bytes": 756,
+    "crc32": "432f1e0c",
+    "sha256": "d676b3b001b9d8eefd832042fa2090acfe79659bff10352b4241ff23c89280eb"
+  },
+  "qi-v678-candidate-sandbox/v674-independent-run.json": {
+    "bytes": 12987,
+    "crc32": "fdc362bf",
+    "sha256": "d0edd76efa69c8f517ee5af3749596c3ca18947d26dedfcb4d6ca87b61c2bac5"
+  },
+  "qi-v678-candidate-sandbox/v675-independent-archive-audit.json": {
+    "bytes": 271,
+    "crc32": "035ff97b",
+    "sha256": "529832bf5c2f62dac3c1c6d4516c6a6d670db01f1c5e2738707b4088e1cb7063"
+  },
+  "qi-v678-candidate-sandbox/v675-independent-artifact.json": {
+    "bytes": 750,
+    "crc32": "27ff5820",
+    "sha256": "f81f5e4530f3fe1126bd304daefeef0c5c88ac859db8d1f661e4a49dbd375e63"
+  },
+  "qi-v678-candidate-sandbox/v675-independent-run.json": {
+    "bytes": 12946,
+    "crc32": "fd41fdcd",
+    "sha256": "2a5e02dbc13e1ddfffd33604a154300975bb9ea006ceab17e75d5abf0bfa47f9"
+  },
+  "qi-v678-candidate-sandbox/v676-independent-archive-audit.json": {
+    "bytes": 272,
+    "crc32": "cf60e6e0",
+    "sha256": "3aeb79856c0ac663d73f71c97a58be847fac7c6d998b1b3c7f3937d8104a583a"
+  },
+  "qi-v678-candidate-sandbox/v676-independent-artifact.json": {
+    "bytes": 751,
+    "crc32": "bbadcca3",
+    "sha256": "2ba0fd1bfc17e7ec0f028c6f98dcfb4e620dfb862f0086aa74e36fcca3f8f599"
+  },
+  "qi-v678-candidate-sandbox/v676-independent-run.json": {
+    "bytes": 12955,
+    "crc32": "3ffe71c1",
+    "sha256": "d8a4f71151846db7e451404e83705d8da29d7b1bd9e7fb6ed41bbfc342439706"
+  },
+  "qi-v678-candidate-sandbox/v677-independent-archive-audit.json": {
+    "bytes": 283,
+    "crc32": "e93cc25c",
+    "sha256": "2b22086be064e4a6c94bdcc5c7257328b1bbc625ea388ad7efba1ae731b1900e"
+  },
+  "qi-v678-candidate-sandbox/v677-independent-artifact.json": {
+    "bytes": 749,
+    "crc32": "0979f134",
+    "sha256": "497cdc60262fa6b7c365870e44acc71409e53eddba8f713ab2d9a89f87138023"
+  },
+  "qi-v678-candidate-sandbox/v677-independent-run.json": {
+    "bytes": 13525,
+    "crc32": "14cc7d95",
+    "sha256": "9a6411e5cdcab1a68c6f08c3b89055ed021b5cb16e44fd235fce38b24d58a737"
+  },
+  "qi-v678-fixed-helpers/original-v663.py": {
+    "bytes": 52130,
+    "crc32": "93f6bb1b",
+    "sha256": "6c5c5f8648554c31bedbfd1867a73527231e82968ff501f98ca405f1bb1a51e4"
+  },
+  "qi-v678-fixed-helpers/qi_v657_r4_codeai_sandbox.py": {
+    "bytes": 55913,
+    "crc32": "4978de6b",
+    "sha256": "381c857cfb3b4ed1792a78cac526816563c14640ab4d8c9b313947fa4a0359cb"
+  },
+  "qi-v678-fixed-helpers/qi_v678_mcp_helper.py": {
+    "bytes": 52130,
+    "crc32": "cd4165f8",
+    "sha256": "6c1783a4ec9dd51cd3eec6fdd8859b902b614dbd4276942c7c5347e376237927"
+  }
+}
