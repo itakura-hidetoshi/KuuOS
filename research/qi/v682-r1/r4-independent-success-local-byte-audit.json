@@ -1,0 +1,86 @@
+{
+  "schema": "kuuos.qi.v682.r4.independent.local-byte-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "sandbox": {
+    "run": 49178139275,
+    "job": 151284356629,
+    "runner": 1000449532,
+    "artifact": 16703560619,
+    "bytes": 170815,
+    "sha256": "3f755397d6ae28400a3ca6ef5307d434b6ee8b7de668f7cfd75df5e07a39dd95",
+    "crc_members": 37,
+    "all_member_map_digest": "59367d307162cc32363a241ffd05423105223985d9cb57f9ac24aa096aa92e97"
+  },
+  "independent": {
+    "head": "5738c008abb74373bde13d95afb7acd9dac78ed9",
+    "run": 49179061183,
+    "job": 151287360634,
+    "runner": 1000449538,
+    "started_at": "2026-12-13T23:30:01Z",
+    "completed_at": "2026-12-13T23:33:13Z",
+    "artifact": 16702923174,
+    "bytes": 172750,
+    "sha256": "0deaa2ff2a1e0f9bc85dcf8dd11dba7a0c07892b1335cc34dbe045e7a7fea925",
+    "crc_members": 39,
+    "all_member_map_digest": "273f10d75cf3d0ceddb8e7b32ad796c583ef4f5af46e96352dd922e05ea0e3ed",
+    "receipt_digest": "53f28e1509663dccce63fad8855ddac7057ab971bc04528de62e5905fb217025",
+    "receipt_bytes_sha256": "bdc59840f3681169da3bb89f9c4c1e9987c0a34ad314a8e20c8022c2287e0e97"
+  },
+  "local_byte_audit": {
+    "sha256_crc_all_members": true,
+    "raw_mcp_json_shapes_checked": true,
+    "raw_mcp_and_direct_axiom_sets_equal": true,
+    "individual_theorem_axioms_equal": true,
+    "declaration_count": 10,
+    "theorem_count": 9,
+    "axiom_union": [
+      "Quot.sound",
+      "propext"
+    ],
+    "axiom_map_digest": "9c234f75167a60902d60ef5898fb5d0e7f0a0dce9e775b75ef34720d2429e8b6",
+    "errors": 0,
+    "warnings": 0,
+    "sorryAx": 0,
+    "exact_shared_members": 34,
+    "shared_member_count": 37,
+    "source_equal": true,
+    "patch_equal": true,
+    "inventory_equal": true,
+    "locked_dependencies_equal": true,
+    "sandbox_receipt_equal": true,
+    "optional_leaf_byte_equality": true,
+    "leaf_bytes": 413608,
+    "leaf_sha256": "d20eac6f807d1c898d86b5cda3615a73ca294c8bf4ee27152eb238c24bf76d75",
+    "independent_mcp_seconds": 15.228947637000033,
+    "independent_direct_seconds": 2.6751214520000985
+  },
+  "candidate": {
+    "digest": "80a21e49afde92a1de22c14a3eceda82ceb09dcda8105d2f3cff95d4dda616c2",
+    "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+    "source_sha256": "51a1e7aeff9c1722a827822fec9b016c3ea298d83b06d51a6f73b6c3af614cfb",
+    "patch_sha256": "05721733a9143bd197ad62531064bf4a61241595485f352c6ee6970212d00b0d"
+  },
+  "integration": {
+    "head": "0d769381faef093e43fe2abaeea8c952153504fa",
+    "tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+    "branch": "integration/qi-v682-r4-certified-root-charge-20261214",
+    "changed_files": [
+      "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean"
+    ],
+    "additions": 183,
+    "deletions": 0,
+    "governance_pending": true
+  },
+  "scope": {
+    "supplemental_unresolved": 475,
+    "original_transport_unresolved": 440,
+    "external_model_called": false,
+    "novelty_certified": false,
+    "research_admission_granted": false,
+    "formal_merge_performed": false,
+    "merge_authority": false,
+    "proof_authority": false
+  },
+  "status": "INDEPENDENT_SUCCESS_EXACT_BYTE_AUDIT"
+}
