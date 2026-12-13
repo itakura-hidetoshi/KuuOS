@@ -1,0 +1,9 @@
+# R66 R17 R22 R2 — exact R21 replay dependency restoration
+
+2026-12-13 JST. Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+
+R22 R1 run 49077913778 / job 150966080274 concluded FAILURE at 15:41:47 JST. Binding SUCCESS; prior audit FAILURE; training, heldout and finish skipped; evidence commit f3abf3427d6f7264ed9b7ceb3142558d4ddb1c5f; artifact 16660019293 (17414 bytes, SHA256 95b39b3fe5ab780c5e0e18bd6ac71a7cac3dcac7e7f378efaa64a44808c4bca8), receipt 24529d5fbff42cf1a24d8275b58c4b25ca1b96aa. Actual log shows old.finish -> summaries -> file(prior-audit.json) -> ValueError r21_clone:file:prior-audit.json. R1 restored frozen/train-normal/train-optimized only, omitted the required prior-audit.json. No path-copy trial or performance failure occurred. Empty prior-audit stdout is not a completed audit.
+
+R2 adds a new prior auditor, preserving R1 and all old code. Restore exactly the four R21 decision input files, including prior-audit.json, verify each copied byte and receipt SHA-256, require the exact input directory before old.finish and only result.json added afterward. Recompute the original frozen NO_CHANGE and require exact saved result equality. In addition, reaudit the five R22 R1 artifact/Git members (including receipt), archive SHA-256/CRC, unstarted training scope and empty stdout. Preserve full R20 exact bytes and 478 prefix revalidations and 16 active observation rederivations. R21 declined optimization is not activated.
+
+R22 candidate source remains blob 3f91a389efdb87ebf7899fa3fb0c437f96ec9d77, unchanged. No change to 5% criterion, type-walk both arms, full signed replay, per-prefix from-scratch and alias checks, original final step, heldout freeze or resource/authority constraints. Main remains e36c1ecb07fea51107cb4eeb7d1476aa445cc47f. New code compiled and evaluated by R2 Sandbox; no local execution or performance result claimed. No Lean proof or live Native adoption.
