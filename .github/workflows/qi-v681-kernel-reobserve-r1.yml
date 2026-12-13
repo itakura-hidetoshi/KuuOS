@@ -1,0 +1,108 @@
+name: Qi v6.81 R1 native three-category boundary reobservation
+on:
+  push:
+    branches:
+      - validation/qi-v681-native-three-boundary-reobserve-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed prior packet, kernel evidence, certified leaf and current catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v681-kernel-reobserve"
+          h="$RUNNER_TEMP/qi-v681-fixed-helpers"
+          mkdir "$e" "$h"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v681-kernel-$label.zip"
+          }
+          retrieve packet 49073375448 16658399141
+          retrieve old-kernel 49070127004 16658672839
+          retrieve independent 49079293328 16661244188
+          retrieve catalog 49083969331 16663886099
+          retrieve v08-construction 49102333311 16671007405
+          retrieve v08-mechanism 49103164057 16671638401
+          git -C proposal show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$h/qi_v657_r4_codeai_sandbox.py"
+          test "$(git -C proposal hash-object "$h/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          python3 -m py_compile proposal/scripts/qi_v681_kernel_reobserve_r1.py "$h/qi_v657_r4_codeai_sandbox.py"
+      - name: Restore fixed Lean dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact published canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v681-kernel-reobserve"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49083969297" > "$e/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16663811178" > "$e/cache-artifact.json"
+          jq -e '.id == 49083969297 and .head_sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8" and .status == "completed" and .conclusion == "success"' "$e/cache-run.json"
+          jq -e '.id == 16663811178 and .size_in_bytes == 940783126 and .digest == "sha256:8428bdec98f5239ffe167b255fdf02da79b4915961440cc9d7371d360044353a" and .workflow_run.id == 49083969297 and .workflow_run.head_sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8" and .expired == false' "$e/cache-artifact.json"
+          GITHUB_SHA=393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 2>&1 | tee "$e/cache-restore.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$e/cache-restore.log" | grep -F 16663811178
+      - name: Require exact cache and real Lean MCP launcher
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v681-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v681-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v681-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v681-pinned-bin" >> "$GITHUB_PATH"
+      - name: Reobserve all 38 v0.8 theorems and 14 native boundary and obstruction prerequisites
+        run: python3 proposal/scripts/qi_v681_kernel_reobserve_r1.py canonical
+      - name: Preserve raw compiler logs and actual MCP records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v681-kernel-reobserve-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v681-kernel-reobserve/
+            ${{ runner.temp }}/qi-v681-fixed-helpers/
+          if-no-files-found: warn
+          retention-days: 30
