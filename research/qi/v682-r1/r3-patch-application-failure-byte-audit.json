@@ -1,0 +1,51 @@
+{
+  "schema": "kuuos.qi.v682.r3.retained-byte-and-patch-check-repair.v1",
+  "head": "691cef52749540a85cbaae26ad913f29ca4a1c51",
+  "run": 49176651048,
+  "job": 151279595776,
+  "artifact": {
+    "id": 16702183279,
+    "size": 12415,
+    "sha256": "76c6d9b811ecae49334a5a0d205208a66edd87fcb83438722b14e3e657f4c730",
+    "crc_members": 15,
+    "all_member_map_digest": "07d01b2942917360e532275fb3da8686517d14c032fe2f4f5cca896cefc619db"
+  },
+  "observation": {
+    "prior_evidence_audit": "success",
+    "locked_dependencies": 9,
+    "lean": "4.30.0-rc2",
+    "no_recompute_import": "success",
+    "patch_step": "failure",
+    "actual_failed_command": "NOT_OBSERVED",
+    "lean_evaluation": "skipped",
+    "candidate_bytes_equal_r1": true,
+    "canonical_tree_gitignore_count": 0
+  },
+  "local_reproduction": {
+    "scope": "isolated temporary synthetic Git repository, exact R3/R1 patch bytes, one mock .lake/build/lib/lean/Example.olean; not actual R3 runner replay",
+    "old_git_apply_check_exit": 0,
+    "old_git_apply_exit": 0,
+    "exact_source_bytes": true,
+    "old_untracked_listing": [
+      ".lake/build/lib/lean/Example.olean",
+      "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean"
+    ],
+    "old_single_file_test": false,
+    "repaired_index_diff": "A formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+    "repaired_worktree_diff_empty": true,
+    "repaired_non_cache_untracked_empty": true,
+    "repaired_staged_bytes_exact": true
+  },
+  "interpretation": "Old untracked check includes generated .lake files in canonical tree without .gitignore; reproduced plausible sufficient cause, exact failed historical shell command not logged.",
+  "repair": "R4 checks all tracked source changes, stages exactly one accepted new file in isolated runner index, compares staged and working bytes, excludes only generated .lake from untracked comparison, retains per-command observation. No candidate modification or gate weakening.",
+  "candidate_digest": "80a21e49afde92a1de22c14a3eceda82ceb09dcda8105d2f3cff95d4dda616c2",
+  "proof_authority": false,
+  "canonical_changed": false,
+  "r4_validation": {
+    "head": "f4a539615ea22d00dca9b4bed025757287867626",
+    "run": 49178139275,
+    "branch": "validation/qi-v682-root-charge-sandbox-r4-20261214",
+    "status_at_observation": "in_progress",
+    "candidate_changed": false
+  }
+}
