@@ -1,0 +1,58 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "boot": "4e94d6d4-8651-4fc1-97c4-91c52b5d21cf",
+  "current_main_certified": false,
+  "diagnostic_only": true,
+  "execution_permission": false,
+  "expected_prior_R12_status": "CPU_BUDGET_FAILURE_AND_POST_TIMER_BINDING_OBSTRUCTION",
+  "files": {
+    "r66-r17-r13-prior-selftest-normal.json": "ba8bbab35b1fef7b905f645f23bfdc206aaa01a0b1de6c32fc74cd5d930c3fb8",
+    "r66-r17-r13-prior-selftest-optimized.json": "ba8bbab35b1fef7b905f645f23bfdc206aaa01a0b1de6c32fc74cd5d930c3fb8",
+    "r66-r17-r13-r12-prior-audit.json": "18813b3581a0c4899e2bf0c6836ea59b785f4bd48279b60be089cbf03d5208fd",
+    "r66-r17-r13-result.json": "7333065a4956f5ea1fb145a5a4f64dceebed6abeb63161ab2e3d4af7cf35e677",
+    "r66-r17-r13-timer-selftest-normal.json": "10e964905dc0f6b83a971d3359f0d062db6230f064969dc15c0825080a226008",
+    "r66-r17-r13-timer-selftest-optimized.json": "10e964905dc0f6b83a971d3359f0d062db6230f064969dc15c0825080a226008",
+    "r66-r17-r13-workflow-preflight-normal.json": "88a2f0c68ea88fdb8b69a8b1a7f7c3b4e3b565280b55eb783c426a158b0792cb",
+    "r66-r17-r13-workflow-preflight-optimized.json": "88a2f0c68ea88fdb8b69a8b1a7f7c3b4e3b565280b55eb783c426a158b0792cb"
+  },
+  "finish_command_executed": false,
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "headroom_135_certified": false,
+  "independent_runner_certified": false,
+  "new_Native_cycles_executed": false,
+  "observed_main_at_publication": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "observed_main_lease_matches": true,
+  "obstructions": [
+    "R12 controls remain CPU_BUDGET failures",
+    "No completed Native performance comparison or 135 CPU-second headroom certificate",
+    "Timer actual source binding preflight is not finish execution"
+  ],
+  "performance_certified": false,
+  "post_cycle_CPU_measured": false,
+  "previously_verified_R12_normal_CPU_usec": 180039945,
+  "previously_verified_R12_optimized_CPU_usec": 180038426,
+  "prior_R12_censored_values_are_completed_workload_CPU": false,
+  "prior_R12_reverified_this_run": true,
+  "production_activation": false,
+  "resource_contract": {
+    "cpu_limit_usec": 180000000,
+    "headroom_target_usec": 135000000,
+    "wall_limit_ns": 240000000000
+  },
+  "retained_command_main_revision": 12,
+  "retained_main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+  "run_id": "49052378579",
+  "runner": "GitHub Actions 1000449319",
+  "schema": "r66-r17-r13-diagnostic-result-v1",
+  "status": "R66_R17_R13_DIAGNOSTIC_PREFLIGHT_COMPLETE",
+  "steps": {
+    "HISTORICAL": "success",
+    "PREFLIGHT": "success",
+    "TIMER": "success"
+  },
+  "tested_head": "e5aadb70cba3031c2c42b92cac622493eff3d43c",
+  "timer_revision": 13
+}
