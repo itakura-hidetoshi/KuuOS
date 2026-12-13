@@ -1,0 +1,90 @@
+name: Qi v6.81 v0.9 construction mechanism independent R1
+on:
+  push:
+    branches:
+      - validation/qi-v681-kernel-packet-v09-independent-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet-independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 5da6c4359dd0206263a409af53451fd003b604e9
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve original construction and authoritative Git object
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v681-packet-v09-independent"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49118870036" > "$a/construction-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16678396821" > "$a/construction-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151095322373" > "$a/construction-job.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/5da6c4359dd0206263a409af53451fd003b604e9" > "$a/construction-git-commit.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16678396821/zip" > "$RUNNER_TEMP/qi-v681-packet-v09-original.zip"
+      - name: Retrieve exact five certified archives and actual runner bindings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v681-packet-v09"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v681-packet-$label.zip"
+            if [ "$#" -eq 4 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$4" > "$e/$label-job.json"
+            fi
+          }
+          retrieve sandbox 49107697827 16674188334 151060018725
+          retrieve independent 49114891697 16677736433 151082806905
+          retrieve predecessor 49102333311 16671007405 151043084559
+          retrieve predecessor_mechanism 49103164057 16671638401 151045684019
+          retrieve catalog 49083969331 16663886099
+      - name: Replay fixed v0.9 construction and actual CodeAI HOLD gate
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v681_current_kernel_packet_v09_r1.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_9.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_9.py harness/scripts/qi_v681_kernel_packet_v09_independent_r1.py
+          python3 proposal/scripts/qi_v681_current_kernel_packet_v09_r1.py canonical proposal
+      - name: Verify distinct actual runner and compare 32 exact outputs and 15 API identities
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v681-packet-v09-independent"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$a/replay-jobs.json"
+          python3 harness/scripts/qi_v681_kernel_packet_v09_independent_r1.py proposal canonical harness
+      - name: Preserve independent replay and refusal evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v681-kernel-packet-v09-independent-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v681-packet-v09/
+            ${{ runner.temp }}/qi-v681-packet-v09-independent/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
