@@ -1,0 +1,64 @@
+{
+  "adoption": false,
+  "audit": {
+    "all_git_zip_bytes_equal": true,
+    "crc_pass": true,
+    "exact_member_count": 8,
+    "git_commit": "0fed795daf54bcc60d6130ac7b7b8b4650cfb3a3",
+    "git_subtree": "14fb22b7260022a5b6809b1d0df1dc31dc4dc6bf",
+    "members": {
+      "binding.txt": {
+        "blob": "29ccbf601ad1b45384b6d12393943524f19f93b8",
+        "bytes": 82,
+        "sha256": "cf0abc69ea2d6739a9a47ac283112218923ab0c8df486a7c02f7d25bd579cadd"
+      },
+      "download-r1.json": {
+        "blob": "46276e4a5cf867924a3e7893b54124e2e9313a1d",
+        "bytes": 239,
+        "sha256": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a"
+      },
+      "prior-audit.json": {
+        "blob": "313c5d20d465130342f36973d75d13f0fbf89436",
+        "bytes": 3561,
+        "sha256": "2fcb2a8807a6f9752d7464452d51dd774b7d758dd6e1185c786417b7c29c1f0c"
+      },
+      "r66_r17_r33_artifact_reaudit_r2.py": {
+        "blob": "9251dfa096490106009a2af5a971305943bc7e70",
+        "bytes": 10967,
+        "sha256": "cd3de66b971b5e2ee6f9a425e1e6a666d709d89155824a86e8e853c74e9778b8"
+      },
+      "r66_r17_r33_artifact_reaudit_r2_20261213.md": {
+        "blob": "5fb3de12515828dafa5c854da51192c95407ddc2",
+        "bytes": 1769,
+        "sha256": "6a7e06ae232ac4d8ca54b32b07969ef285d3272be86f6e86c7bc4763f1009b7b"
+      },
+      "receipt.json": {
+        "blob": "4caf24267148fbb3f92f7d53e8f2c379eeaa9fc6",
+        "bytes": 1448,
+        "sha256": "6590f91f248b1f0d7da7c671068edc576217c6a7881c6213357dd94819d5a88d"
+      },
+      "retry-normal.json": {
+        "blob": "bc8fe35d37a0dfa449927d0caeb10e9e047445bf",
+        "bytes": 2383,
+        "sha256": "9a727011ff68ff871933ba4a5e2a66a83e2011be6cc3f7f8fa53d3bdb4153a20"
+      },
+      "retry-optimized.json": {
+        "blob": "bc8fe35d37a0dfa449927d0caeb10e9e047445bf",
+        "bytes": 2383,
+        "sha256": "9a727011ff68ff871933ba4a5e2a66a83e2011be6cc3f7f8fa53d3bdb4153a20"
+      }
+    },
+    "receipt_hash_domain_equal": true,
+    "reconstructed_subtree_equal": true,
+    "zip_bytes": 9727,
+    "zip_sha256": "2e36d9521b7acf98699dfd30810a7860ad00835da6c9cff6f70deadd0649bf15"
+  },
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "status": "R33_R2_UPLOADED_ZIP_PASS"
+}
