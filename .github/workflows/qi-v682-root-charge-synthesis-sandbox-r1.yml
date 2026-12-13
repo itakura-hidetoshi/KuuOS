@@ -1,0 +1,112 @@
+name: Qi v6.82 R1 actual synthesis and gated Lean Sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v682-root-charge-synthesis-sandbox-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  synthesis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed assessment recall packet and supplemental review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v682-synthesis-inputs"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16701061398/zip" > "$a/assessment.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16699203015/zip" > "$a/recall.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16678522694/zip" > "$a/packet.zip"
+          gh api "repos/$GITHUB_REPOSITORY/contents/research/qi/v682-r1/root-charge-broad-assessment-local-byte-audit-and-supplemental-review.json?ref=dfd899b2e7d1b7b155aa9d7c2d6a392feab5fece" --jq .content | base64 --decode > "$a/supplemental.json"
+      - name: Execute actual bound v0.9 gate
+        run: |
+          set -euo pipefail
+          python3 -m py_compile harness/scripts/qi_v682_root_charge_actual_synthesis_r1.py
+          python3 harness/scripts/qi_v682_root_charge_actual_synthesis_r1.py canonical harness "$RUNNER_TEMP/qi-v682-synthesis-inputs" "$RUNNER_TEMP/qi-v682-actual-synthesis"
+      - name: Preserve actual synthesis or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-actual-synthesis-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-actual-synthesis/
+          if-no-files-found: error
+          retention-days: 30
+  sandbox:
+    needs: synthesis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: qi-v682-actual-synthesis-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-actual-synthesis
+      - name: Bootstrap pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore certified canonical cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qi-v682-sandbox"
+          GITHUB_SHA=393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 | tee "$RUNNER_TEMP/qi-v682-sandbox/cache.log"
+          grep KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$RUNNER_TEMP/qi-v682-sandbox/cache.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+      - name: Apply only accepted patch in isolated workspace
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v682-actual-synthesis"
+          f="formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean"
+          test "$(jq -r .status "$a/candidate-boundary.json")" = CANDIDATE_READY_FOR_SANDBOX
+          test "$(git rev-parse HEAD)" = 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          test ! -e "$f"
+          git apply --check "$a/candidate.patch"
+          git apply "$a/candidate.patch"
+          test "$(sha256sum "$f" | cut -d' ' -f1)" = "$(jq -r .assistant_material_sha256 "$a/candidate-boundary.json")"
+          test -z "$(git diff --name-only)"
+          test "$(git ls-files --others --exclude-standard)" = "$f"
+      - name: Real Lean MCP and direct Lean axiom audit
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install uv==0.13.10
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          python3 ../harness/scripts/qi_v682_root_charge_sandbox_r1.py
+      - name: Preserve actual sandbox observations
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-root-charge-sandbox-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-sandbox/
+          if-no-files-found: error
+          retention-days: 30
