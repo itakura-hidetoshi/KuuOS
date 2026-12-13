@@ -1,0 +1,51 @@
+{
+  "schema": "r66-r17-r15-prepublication-main-compatibility-v1",
+  "date_jst": "2026-12-13",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "prior_observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "current_observed_main": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "current_main_tree": "1e1b27a4f8c9247da373980b7b47c6919230492b",
+  "research_parent": "3d52afd36111d6b63347ac3db977047ce5528473",
+  "research_parent_tree": "8af3f9721e26f7630b07ec0a8b7a40213dfcecbe",
+  "retrieval_method": "GitHub MCP fetch refs, compare commits, fetch Git commit and AGENTS.md",
+  "comparison": {
+    "repository_full_name": "itakura-hidetoshi/KuuOS",
+    "base": "dac30d758687068bb4b3816d3847077323d26aa1",
+    "head": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/dac30d758687068bb4b3816d3847077323d26aa1",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/dac30d758687068bb4b3816d3847077323d26aa1"
+    },
+    "merge_base_commit": {
+      "sha": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits/dac30d758687068bb4b3816d3847077323d26aa1",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/commit/dac30d758687068bb4b3816d3847077323d26aa1"
+    },
+    "files": [
+      {
+        "filename": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityObstructionV6_78.lean",
+        "status": "added",
+        "additions": 125,
+        "deletions": 0,
+        "changes": 125,
+        "previous_filename": null
+      }
+    ]
+  },
+  "AGENTS_blob": "ebd3c63700bf9c1ba0dd05116e71a94b3371c0bb",
+  "AGENTS_changed": false,
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "experiment_source_change_in_comparison": false,
+  "interpretation": "The only added Lean module does not change the fixed Python observer, model, input or historical evidence closure. The workflow lease is refreshed to the observed main; historical records retain their original main.",
+  "full_new_main_certification": false,
+  "new_Lean_execution": false,
+  "performance_certified": false,
+  "authority": false
+}

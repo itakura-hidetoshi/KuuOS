@@ -1,0 +1,230 @@
+name: Central Core Native R66 R17 R15 active experiment diagnostic Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r15-active-experiment.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r15-active-experiment
+  cancel-in-progress: false
+jobs:
+  diagnostic-experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the append-only experiment and unchanged source root
+        id: binding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r15-evidence"
+          test "$(git rev-parse HEAD^)" = '3d52afd36111d6b63347ac3db977047ce5528473'
+          test "$(git rev-parse HEAD^^{tree})" = '8af3f9721e26f7630b07ec0a8b7a40213dfcecbe'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/central-core-native-r66-r17-r15-active-experiment.yml research/minimal_core/integration/r66_r17_r15_active_experiment_model.py research/minimal_core/integration/r66_r17_r15_lifecycle_measurement.py research/minimal_core/integration/r66_r17_r15_active_experiment.py research/minimal_core/analysis/r66_r17_r15_active_inference_literature_20261213.md research/minimal_core/analysis/r66_r17_r15_prepublication_main_compatibility_20261213.json | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_cost_observer.py')" = 'cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_native_cost_observer.py')" = '1c43a976e4d85345ad413e2d5a51a74b2df28413'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_acceptance_serialization.py')" = '221528f7f25975945047eba0e6bf8cd0031310d8'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py')" = '3640ea8a551f888c4424d648c6cf9145dce1355f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_active_observation.py')" = '082d0eda5ede898073d32ee7fdd1f127260b1af4'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_native_cost_observer.py')" = 'ef6edc70f2fcd93abbe4be69d73b65902ef7b283'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_observer_selection.py')" = 'afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r15_active_experiment_model.py')" = '180d848f60aa26ac81f1ffda6cd7d06e597a856f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r15_lifecycle_measurement.py')" = '51771532821f94577669eb64cba258389cf28d97'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r15_active_experiment.py')" = '273f8f336548da3a2a9d1c8ea1b683a1dce8eeeb'
+          test "$(git hash-object 'research/minimal_core/analysis/r66_r17_r15_prepublication_main_compatibility_20261213.json')" = 'bb455c7628a6ae90c4b6cb55d6b672e9fb10b67d'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/research/minimal-core-v9-r17-native-cycle-20261208 | cut -f1)" = "$GITHUB_SHA"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r15-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('research/minimal_core/integration').glob('r66_r17_r15_*.py'):
+              for optimize in (0,1):
+                  compile(p.read_bytes(),str(p),'exec',optimize=optimize)
+          PY
+      - name: Download exact R14 evidence and original R23 signed journals
+        id: inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16652186365/zip" -o "$RUNNER_TEMP/r66-r17-r14-completed.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15957991959/zip" -o "$RUNNER_TEMP/r23-originals.zip"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import hashlib,io,json,sys,zipfile
+          from pathlib import Path
+          root=Path(sys.argv[1]);records={}
+          for label,name,artifact,expected,size in (
+              ('R14','r66-r17-r14-completed.zip',16652186365,'f05c6658e48fee0c4cde5273a14f2c25a6a68be2c28d9f04074f927734798bc6',81377),
+              ('R23','r23-originals.zip',15957991959,'ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05',None)):
+              data=(root/name).read_bytes();digest=hashlib.sha256(data).hexdigest()
+              if digest!=expected or (size is not None and len(data)!=size):
+                  raise ValueError('r66r17r15_workflow:input_artifact_bytes:'+label)
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  names=archive.namelist()
+                  if len(names)!=len(set(names)) or archive.testzip() is not None:
+                      raise ValueError('r66r17r15_workflow:input_artifact_CRC:'+label)
+              records[label]=dict(artifact_id=artifact,bytes=len(data),sha256=digest,members=len(names),CRC='PASS')
+          report=dict(schema='r66-r17-r15-input-artifacts-v1',status='PASS',artifacts=records,substitute_fixture=False,historical_environment_substituted=False,Native_execution_performed=False)
+          (root/'r15-evidence'/'r66-r17-r15-input-artifacts.json').write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+          PY
+      - name: Reaudit exact R14 artifact bytes and the complete saved evidence tree
+        id: historical
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r15_active_experiment.py' audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r66-r17-r14-completed.zip" "$RUNNER_TEMP/r15-evidence" > "$RUNNER_TEMP/r15-evidence/r66-r17-r15-historical-audit-stdout.json"
+      - name: Verify model and measurement tests in normal and optimized Python
+        id: selftest
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r15-evidence"
+          P='research/minimal_core/integration/r66_r17_r15_active_experiment.py'
+          /usr/bin/python3 -I -B "$P" selftest "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r15-fixed" > "$D/r66-r17-r15-selftest-normal.json"
+          /usr/bin/python3 -O -I -B "$P" selftest "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r15-fixed" > "$D/r66-r17-r15-selftest-optimized.json"
+          cmp "$D/r66-r17-r15-selftest-normal.json" "$D/r66-r17-r15-selftest-optimized.json"
+      - name: Measure current anchor cohorts on complete signed journals
+        id: anchor
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/integration/r66_r17_r15_active_experiment.py'
+          /usr/bin/python3 -I -B "$P" observe "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r15-evidence" normal anchor
+          /usr/bin/python3 -O -I -B "$P" observe "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r15-evidence" optimized anchor
+      - name: Seal the EIG and cost plan before prospective observations
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r15_active_experiment.py' plan "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r15-evidence"
+      - name: Execute the selected prospective observation or record STOP
+        id: prospective
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/integration/r66_r17_r15_active_experiment.py'
+          /usr/bin/python3 -I -B "$P" observe "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r15-evidence" normal prospective
+          /usr/bin/python3 -O -I -B "$P" observe "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r15-evidence" optimized prospective
+      - name: Revalidate sources and finish posterior update and predictive checks
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r15_active_experiment.py' finish "$RUNNER_TEMP/r15-fixed" "$RUNNER_TEMP/r15-evidence" > "$RUNNER_TEMP/r15-evidence/r66-r17-r15-finish-stdout.json"
+      - name: Persist the scoped experiment result and unchanged Native obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING_OUTCOME: ${{ steps.binding.outcome }}
+          INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          HISTORICAL_OUTCOME: ${{ steps.historical.outcome }}
+          SELFTEST_OUTCOME: ${{ steps.selftest.outcome }}
+          ANCHOR_OUTCOME: ${{ steps.anchor.outcome }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+          PROSPECTIVE_OUTCOME: ${{ steps.prospective.outcome }}
+          FINISH_OUTCOME: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r15-active-experiment-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          OBSERVED_RESEARCH="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED_RESEARCH OBSERVED_MAIN
+          mkdir -p "$RUNNER_TEMP/r15-evidence"
+          python3 - "$RUNNER_TEMP/r15-evidence" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);read_errors={}
+          def read(name):
+              p=d/name
+              if not p.is_file() or p.is_symlink():
+                  read_errors[name]='NO_DATA:missing_regular_file'
+                  return None
+              try:
+                  value=json.loads(p.read_bytes())
+                  if type(value) is not dict:
+                      raise ValueError('object_required')
+                  return value
+              except (ValueError,UnicodeError) as error:
+                  read_errors[name]=type(error).__name__
+                  return None
+          def digest(name):
+              p=d/name
+              return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() and not p.is_symlink() else None
+          names=('BINDING','INPUTS','HISTORICAL','SELFTEST','ANCHOR','PLAN','PROSPECTIVE','FINISH')
+          steps={key:os.environ[key+'_OUTCOME'] for key in names}
+          main_matches=os.environ['OBSERVED_MAIN']=='4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          research_matches=os.environ['OBSERVED_RESEARCH']==os.environ['GITHUB_SHA']
+          prior_name='r66-r17-r15-prior-r14-audit.json'
+          result_name='r66-r17-r15-active-result.json'
+          summary_name='r66-r17-r15-finish-stdout.json'
+          plan_name='r66-r17-r15-active-plan.json'
+          prior=read(prior_name);result=read(result_name);summary=read(summary_name);plan=read(plan_name)
+          cohort_names=['r66-r17-r15-lifecycle-'+phase+'-'+mode+'.json' for phase in ('anchor','prospective') for mode in ('normal','optimized')]
+          cohorts={name:read(name) for name in cohort_names}
+          historical_reverified=steps['HISTORICAL']=='success' and type(prior) is dict and prior.get('status')=='PASS' and prior.get('artifact_sha256')=='f05c6658e48fee0c4cde5273a14f2c25a6a68be2c28d9f04074f927734798bc6' and prior.get('all_artifact_receipt_and_Git_bytes_match') is True and prior.get('old_R14_NO_CHANGE_preserved') is True and prior.get('Native_execution_performed_here') is False and prior.get('historical_environment_substituted') is False
+          scope_fields=('new_Native_cycles_executed','performance_certified','headroom_135_certified','authority','execution_permission','production_activation')
+          result_scope_valid=type(result) is dict and all(result.get(key) is False for key in scope_fields)
+          result_status=result.get('status') if type(result) is dict else None
+          cost_outcome=result.get('cost_outcome') if type(result) is dict else None
+          summary_agrees=type(result) is dict and type(summary) is dict and summary.get('status')==result_status and summary.get('cost_outcome')==cost_outcome
+          finish_valid=result_status=='R15_ACTIVE_EXPERIMENT_COMPLETE' and type(cost_outcome) is str and bool(cost_outcome) and result_scope_valid and summary_agrees
+          records_present=type(plan) is dict and all(type(value) is dict for value in cohorts.values())
+          success=all(value=='success' for value in steps.values()) and main_matches and research_matches and historical_reverified and finish_valid and records_present
+          r=dict(schema='r66-r17-r15-workflow-result-v1',status='R15_ACTIVE_EXPERIMENT_COMPLETE' if success else 'R15_ACTIVE_EXPERIMENT_FAILURE',diagnostic_only=True,steps=steps,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),observed_main_at_publication=os.environ['OBSERVED_MAIN'],observed_main_lease_matches=main_matches,observed_research_at_publication=os.environ['OBSERVED_RESEARCH'],research_head_lease_matches=research_matches,parent='3d52afd36111d6b63347ac3db977047ce5528473',parent_tree='8af3f9721e26f7630b07ec0a8b7a40213dfcecbe',fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',experiment_result_status=result_status or 'NO_DATA',experiment_result_sha256=digest(result_name),experiment_result_scope_valid=result_scope_valid,finish_stdout_agrees_with_saved_result=summary_agrees,cost_outcome=cost_outcome if type(cost_outcome) is str else 'NO_DATA',cost_outcome_is_Native_performance_certification=False,active_plan_sha256=digest(plan_name),current_cohort_sha256={name:digest(name) for name in cohort_names},required_current_records_present=records_present,read_errors=read_errors,prior_R14_reverified_this_run=historical_reverified,prior_R14_reaudit_sha256=digest(prior_name),old_R14_NO_CHANGE_preserved=historical_reverified,old_R14_qualification_rewritten=False,prior_R14_evidence_is_current_execution=False,lifecycle_experiment_only=True,future_only=True,new_Native_cycles_executed=False,finish_Native_command_executed=False,post_Native_cycle_CPU_measured=False,full_original_native_oracle_completed=False,performance_certified=False,headroom_135_certified=False,current_main_certified=False,independent_runner_certified=False,authority=False,execution_permission=False,production_activation=False,observer_adopted_for_Native=False,current_native_execution_eligibility='HOLD',historical_environment_substituted=False,historical_clock_substituted=False,stage_and_trial_CPU_values_summed=False,resource_contract=dict(cpu_limit_usec=180000000,wall_limit_ns=240000000000,headroom_target_usec=135000000),obstructions=['R12 Native controls remain CPU_BUDGET failures','R14 NO_CHANGE remains the original historical qualification','A lifecycle observation gain or predictive fit is not a completed Native performance comparison','No 135 CPU-second headroom certificate or deployment authority'])
+          if not main_matches:r['obstructions'].append('observed main changed before publication')
+          if not research_matches:r['obstructions'].append('research candidate lease changed before publication')
+          if not historical_reverified:r['obstructions'].append('R14 historical evidence was not successfully reverified in this run')
+          if not finish_valid:r['obstructions'].append('completed scoped experiment result absent or invalid')
+          if not records_present:r['obstructions'].append('current anchor, sealed plan or prospective record absent')
+          (d/'r66-r17-r15-workflow-result.json').write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp -r "$RUNNER_TEMP/r15-evidence"/. "$D"/
+          python3 - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r66-r17-r15-workflow-result.json').read_bytes())
+          r['files']={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test "$OBSERVED_RESEARCH" = "$GITHUB_SHA"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R15 active experiment diagnostic evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED_MAIN" = '4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          python3 - "$RUNNER_TEMP/r15-evidence/r66-r17-r15-workflow-result.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          if r['status']!='R15_ACTIVE_EXPERIMENT_COMPLETE':
+              raise ValueError('r66r17r15_workflow:experiment_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r15-active-experiment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r15-evidence
+          include-hidden-files: true
+          if-no-files-found: error
