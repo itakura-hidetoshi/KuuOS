@@ -1,0 +1,25 @@
+{
+  "schema": "qi-v679-actual-derived-bridge-preflight-r2-repair-v1",
+  "failed_run": 49074013628,
+  "failed_job": 150953786415,
+  "failed_head": "537955c4a3ad2cc4d7834220773b53aa3829d0c9",
+  "failed_artifact": 16659587389,
+  "artifact_size": 336869,
+  "artifact_sha256": "5fc0edd403bcb961de58d06587104e1fafda8051893c96944713132cb9bc85fe",
+  "crc_count": 47,
+  "all_crc_verified": true,
+  "failed_receipt_sha256": "3f2e3a7420d8bc70bbe5e61141dcda0dc487a0d5babc803c2aad3dd0bd262121",
+  "prior_broad_review_sha256": "eb496b3bfef8b09a7936066c52ea8f3e8ff833d23bd7ce5533fa58758c4aba50",
+  "retained_independent_gate_receipt_digest": "0c3f69d4b9a7696c500e1947e8e09458cd4014778b4ae945d41985e5e228cf3e",
+  "observed_gate_failure": "reviewed_target_or_delta_not_in_synthesis_intent",
+  "root_cause": "R1 synthesis intent omitted the reviewed consumer field required by the unchanged v0.1 research bridge gate.",
+  "repair": [
+    "bind the exact consumer field in the sealed intent",
+    "require exact unchanged 164-declaration review bytes",
+    "reproduce the original missing-consumer refusal with zero provider calls",
+    "run all original gates for the corrected DEFER preflight"
+  ],
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false
+}
