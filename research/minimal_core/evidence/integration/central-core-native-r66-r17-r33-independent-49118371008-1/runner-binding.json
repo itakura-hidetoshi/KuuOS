@@ -1,0 +1,24 @@
+{
+  "R2_final_receipt_blob": "df9ff6fe3673a55fc03b234c1d775b23ebc253fa",
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "b23961d0-b335-487d-9c42-13875f716f8d",
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "prior_runners": [
+    "GitHub Actions 1000449481",
+    "GitHub Actions 1000449482"
+  ],
+  "production_activation": false,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "qualification_results_cached": false,
+  "run_id": "49118371008",
+  "runner": "GitHub Actions 1000449485",
+  "status": "R33_INDEPENDENT_RUNNER_BOUND",
+  "tested_head": "94c55e4f7de0133e5e2c5420856e9900d016a4bd"
+}
