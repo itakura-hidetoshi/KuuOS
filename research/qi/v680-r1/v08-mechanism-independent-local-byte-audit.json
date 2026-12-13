@@ -1,0 +1,44 @@
+{
+  "schema": "kuuos.codeai.v08.mechanism-independent.local-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "construction": {
+    "head": "1608017164336aa0db2b0275d3282d2f5cfb16c4",
+    "run": 49102333311,
+    "job": 151043084559,
+    "runner": 1000449455,
+    "artifact": 16671007405,
+    "zip_sha256": "a2456347a2a77e550ff7b5984b562773e8d6dc122154bdee63c57109ace67b7b",
+    "crc_count": 37
+  },
+  "independent": {
+    "head": "c33d4a9cafc796e9e0fc04418e2bea72a31642e7",
+    "tree": "0d6140020acb086136b73f153f71516dc23cc147",
+    "run": 49103164057,
+    "job": 151045684019,
+    "runner": 1000449457,
+    "artifact": 16671638401,
+    "size": 327477,
+    "zip_sha256": "7121e22144215f3f4a9af9c9c2ea0e492afc08f0f615f142a2907f0b987d7368",
+    "crc_count": 42,
+    "receipt_digest": "899093ca2ba3953122de01f86c7306d811f2b20e72394a017c2299c7f595e76f"
+  },
+  "packet_digest": "72b9ba15b07b4a9527de8e767c2cfd4a48976b2466ecd10509f997e2d5f5a6ba",
+  "actual_local_comparison": {
+    "exact_outputs": 26,
+    "stable_api_identity": 11,
+    "unique_zip_members": true,
+    "crc_errors": 0,
+    "receipt_digest_recomputed": true,
+    "packet_digest_recomputed": true,
+    "runner_ids_from_saved_api_records_distinct": true
+  },
+  "status": "INDEPENDENT_GREEN_LOCAL_BYTE_AUDIT_PASS",
+  "scope": "v0.8 construction mechanism only; no new proof or mathematical admission",
+  "mathematical_review_complete": false,
+  "external_model_called": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "merge_authority": false,
+  "full_transitive_proof_dependencies_verified": false
+}
