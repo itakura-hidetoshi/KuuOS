@@ -1,0 +1,92 @@
+{
+  "schema": "qi-v679-r2-governance-byte-audit-v1",
+  "run": 49081945310,
+  "run_attempt": 1,
+  "completed_at": "2026-12-13T07:45:16Z",
+  "pr": 3763,
+  "base": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "head": "25c0addb88ffd01ac73010cdfcfc6903db67e13e",
+  "test_merge": "eb3e6e2bcf8b6e497c22533a51beea032e7fd12b",
+  "tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "jobs": [
+    150978731688,
+    150978835660,
+    150978835663,
+    150978835758,
+    150983323354
+  ],
+  "all_jobs_success": true,
+  "actual_zip_audit": [
+    {
+      "id": 16662328499,
+      "bytes": 5163,
+      "sha256": "8e7818e5cce98b0e00d7a026f763a53205ebfa1553c5a16d26eb23e5f5429761",
+      "members": 1
+    },
+    {
+      "id": 16662876963,
+      "bytes": 24976,
+      "sha256": "a0d89b4c81ef1d2aef08cd58bb965f2e6ec0b58ffb1d3b3ee8a102ac4da20637",
+      "members": 2
+    },
+    {
+      "id": 16663095001,
+      "bytes": 921,
+      "sha256": "155f0421fb173199c4920ac328e7cbb93a12d70adb1454c7833df4848c6a7e9c",
+      "members": 2
+    },
+    {
+      "id": 16663172299,
+      "bytes": 7269,
+      "sha256": "219159b4de64659a046210ad7bf6c79076913c54143b32580e201dcf375ad865",
+      "members": 2
+    },
+    {
+      "id": 16663177205,
+      "bytes": 109507,
+      "sha256": "4ca7da1e8052ddad71f27ef7c16b2196de2989fa28832bfd6ffb3b9b0f2d532a",
+      "members": 3
+    }
+  ],
+  "total_bytes": 147836,
+  "crc_members_passed": 10,
+  "api_digest_matches": 5,
+  "strict_lean": {
+    "receipt_status": "passed",
+    "return_code": 0,
+    "duration_seconds": 781.049,
+    "git_sha": "eb3e6e2bcf8b6e497c22533a51beea032e7fd12b",
+    "target": "KUOS.Architecture.QiC60StrictKuuHigherInvertibilityClassificationV6_79",
+    "warningAsError": true,
+    "sorryAsError": true,
+    "log_error_lines": 0,
+    "log_warning_lines": 0,
+    "log_sorryAx_mentions": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_axiom_set_equal": true,
+    "build_jobs": 9322
+  },
+  "independent_byte_replay": {
+    "exact_members": 13,
+    "capsules": 74,
+    "parent_declarations": 554,
+    "parent_result_groups_equal": 24,
+    "parent_timing_differs": true,
+    "direct_olean_equal": true,
+    "import_olean_equal": true,
+    "git_apply_check_and_apply": true,
+    "source_blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+    "source_sha256": "6f9637d283e3743765fa34516f86debb27d399a3c3e9a7983768dcc311d35b1c"
+  },
+  "boundaries": {
+    "new_local_lean_run": false,
+    "full_transitive_dependency_audit": false,
+    "artifact_zip_full_permanent_storage": false,
+    "governance_actual_focused_build": true,
+    "merge_not_yet_executed": true
+  }
+}
