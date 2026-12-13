@@ -1,0 +1,23 @@
+{
+  "schema": "qi-v680-current-kernel-three-category-r1-plan",
+  "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+  "prior_packet_digest": "bbda8d33d1c98fc893c886f874ab9d568adc6862fc4a8a58a728d5511c088c71",
+  "new_scope_requires_fresh_kernel": true,
+  "observation_plan": {
+    "old": 29,
+    "new_v679_leaf": 1,
+    "selected_three_category_prerequisites": 8,
+    "total": 38
+  },
+  "purpose": "Fresh selected source-local Lean kernel types, direct proof references and real imported MCP observations; preserve strict Kuu local replacement and old obstruction without relabeling dimensions.",
+  "boundaries": {
+    "candidate_generated": false,
+    "mathematical_review_complete": false,
+    "global_three_category_proved": false,
+    "novelty_certified": false,
+    "independent_ci": false,
+    "merge_authority": false
+  }
+}
