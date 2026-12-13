@@ -1,0 +1,99 @@
+{
+  "schema": "qi-v679-r2-publication-and-v680-entry-observation-v1",
+  "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "publication": {
+    "run": 49083969297,
+    "job": 150985040981,
+    "completed_at": "2026-12-13T07:56:11Z",
+    "conclusion": "success",
+    "cache": {
+      "artifact": 16663811178,
+      "bytes_api": 940783126,
+      "sha256_api": "8428bdec98f5239ffe167b255fdf02da79b4915961440cc9d7371d360044353a",
+      "full_zip_downloaded_locally": false,
+      "local_full_byte_verification": false,
+      "internal_leaf_membership_locally_observed": false
+    },
+    "diagnostics": {
+      "artifact": 16663442083,
+      "actual_bytes": 237128,
+      "actual_sha256": "19403b1d5b6ce2aecba14410636de7ce60bed6fc6463ecaaef3853b5b3da73b5",
+      "crc_members": 1,
+      "crc_ok": true,
+      "log_lines": 36430,
+      "log_error_colon_lines": 0,
+      "log_warning_colon_lines": 0,
+      "library_suggestions_panic_at_lines": 22,
+      "build_jobs": 10433,
+      "individual_v679_declaration_line_found": false,
+      "full_build_not_a_new_per_theorem_axiom_audit": true
+    }
+  },
+  "downloaded_archive_rechecks": [
+    {
+      "artifact": 16658399141,
+      "sha256": "ed482436203d2a286089cf9414fb8e0a9a1fbb47ef4681fd2f3c9c43011f7608",
+      "crc_members": 30
+    },
+    {
+      "artifact": 16658672839,
+      "sha256": "4541e41c7ce8a63dd1241556926e6c8536e02c6b2ecab609baf0f370028b5dff",
+      "crc_members": 168
+    },
+    {
+      "artifact": 16661244188,
+      "sha256": "b2869820c98ea0df1a36d30365d8507f33f10f5eb45476b9e983a1f5089ca053",
+      "crc_members": 159
+    },
+    {
+      "artifact": 16663886099,
+      "sha256": "c86e8fb6ba15324eb4e774b4724584f9319bb904e6ab65636e97496bf37e2853",
+      "crc_members": 6
+    }
+  ],
+  "prior_packet": {
+    "digest_recomputed": "bbda8d33d1c98fc893c886f874ab9d568adc6862fc4a8a58a728d5511c088c71",
+    "observations": 29,
+    "source_head": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+    "current_scope_promoted": false
+  },
+  "v680": {
+    "branch": "validation/qi-v680-current-kernel-three-category-r1-20261213",
+    "head": "313895d39a07f2ecc25b90afbebfb64a643d1b4c",
+    "tree": "fa25f02931bfed69e3cd59a58bf85aebe6537473",
+    "run": 49085968230,
+    "status_observed": "in_progress",
+    "planned_old": 29,
+    "planned_leaf": 1,
+    "planned_three_category_prerequisites": 8,
+    "planned_total": 38,
+    "candidate_generated": false,
+    "global_three_category_proved": false,
+    "mathematical_review_complete": false,
+    "independent_ci": false
+  },
+  "other_runs": {
+    "library_index": {
+      "run": 49083969331,
+      "conclusion": "success"
+    },
+    "runtime": {
+      "run": 49083969286,
+      "conclusion": "success"
+    },
+    "sharded_governance": {
+      "run": 49083969333,
+      "conclusion": "success"
+    },
+    "formal": {
+      "run": 49083969326,
+      "status": "in_progress"
+    },
+    "mgap_poller": {
+      "run": 49083974219,
+      "conclusion": "failure",
+      "cause_audited": false
+    }
+  }
+}
