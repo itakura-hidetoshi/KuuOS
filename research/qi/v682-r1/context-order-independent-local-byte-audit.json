@@ -1,0 +1,90 @@
+{
+  "schema": "kuuos.qi.v682.independent-context-order.local-byte-audit.v1",
+  "status": "R2_DIAGNOSTIC_INDEPENDENT_BYTE_VERIFIED_AND_NEW_AF_DIAGNOSTIC_OBSERVED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "original": {
+    "head": "7c58e75dcba0e15e70b73d80d87e0693f8ad0f69",
+    "run": 49163589646,
+    "job": 151237889777,
+    "runner": 1000449500,
+    "artifact": 16697052727,
+    "size": 29318,
+    "crc_count": 16,
+    "sha256": "7d14e6e42e1efe43e53f7aee0f7d1082603208e686d60334ede7a20bedbb1873",
+    "receipt_digest": "e2271f0533aaac49b579487b91b36ec719e62a738b302192c7091ab3b63495cf"
+  },
+  "independent": {
+    "head": "730b33cf5b0d3a567e45c336adda581b79dc8a37",
+    "run": 49164899537,
+    "job": 151242007184,
+    "runner": 1000449505,
+    "artifact": 16697800991,
+    "size": 71784,
+    "crc_count": 25,
+    "sha256": "c606f9e7a54ec1dfe1a900971a95755f19fcda1bcddc7f55dcfec313b23618e7",
+    "receipt_digest": "f6edf9e8309b147e23597fd93af1dca8a9c68aa814c5467ac53d994be19bbf19",
+    "all_member_map_digest": "b438d748c78216cf62c420183ff44adf75c84e7fa7635b09877086d8335ebcfd"
+  },
+  "exact_member_sha256": {
+    "ContextOrderDiagnostic.lean": "f847444436fca5e11b28647e25768191ece18fa23f33086f580b8f79a22b0236",
+    "diagnostic-receipt.json": "1dce86dbd9c60112eefeee3a228a3cda8be790ae4a740fc06e8268870b42e1c9",
+    "direct-lean.log": "5d80e14b5b50b6b6432f95fcbf6f689c0d857476bf293bb7e89d17380147a91c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "partial-review-binding.json": "367a9257840f0d81882961e1507345e3919439a34f9b5109f7697f90ef8139d2",
+    "r1-failure-recheck.json": "2903b7a7709670232b1bb23e0aac2c4c94a0499608f8ac2d8ffb2fa3ddf05ca5"
+  },
+  "recomputed_receipts": 3,
+  "review_binding": {
+    "artifact": 16681283448,
+    "reviewed": 167,
+    "total": 721,
+    "unresolved": 554,
+    "member_sha256": "6b47d46959094f2baac408ae4e6fdfe14029e7f9abaa04e1ea30ce9771e65833",
+    "actual_source_blob_and_exact_worklist_row_checks": 167
+  },
+  "new_AF_diagnostic": {
+    "receipt_digest": "e5708908726b6e01adb0b020bb2493075bcb1207560673c570fba05b8a3d7b7f",
+    "source_sha256": "26df8ff449d3dc90d908ca1fd61cbc3ab97f141faf7d1bafc5e28277906e3b49",
+    "log_sha256": "70131bbc454fdacc360e79f1e2df22bd9a71d804474acaabce408a93fb666de2",
+    "AD_both": [
+      [
+        -2,
+        2
+      ],
+      -2
+    ],
+    "AF_left_then_right": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "AF_right_then_left": [
+      [
+        -1,
+        -1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "true_reductions": 6,
+    "existing_disjointSquare_witness_typechecked": true,
+    "axiom_queries": 6,
+    "nonstandard_axioms": 0,
+    "independent_replay_of_new_diagnostic": false
+  },
+  "local_method": "Downloaded all three actual ZIPs via GitHub MCP, container checked SHA-256 and testzip (25/16/211), recomputed three receipt digests, compared six exact R2 bytes, compared both runner IDs to archived job API records, checked all 167 bound rows against exact worklist and actual source Git blob, and verified new diagnostic source/log hashes. No local Lean rerun.",
+  "new_theorems": 0,
+  "proof_authority": false,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "external_model_called": false
+}
