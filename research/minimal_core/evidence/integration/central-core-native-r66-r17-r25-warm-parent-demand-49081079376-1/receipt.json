@@ -1,0 +1,30 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "prior-audit.json": "9cee8bd3e265b9f5901eb2b70b1583b0e984e7907e3a02f9a5e02d0f18b02649",
+    "r66_r17_r25_warm_parent_demand.py": "3decc942a5cb5efb8d7bf7a1081373665fc47b2bd80f6f8ad57f91bfe079456f",
+    "r66_r17_r25_warm_parent_demand_candidate_20261213.md": "327f16817f8028ac0055fbf7c97454b3916456e88e79f8f3c71f3ce5f2ee4ede"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "native_cycle_executed": false,
+  "observed_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": null,
+  "run_id": "49081079376",
+  "runner": "GitHub Actions 1000449410",
+  "status": "R25_DIAGNOSTIC_FAILURE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "skipped",
+    "MEASURE": "failure"
+  },
+  "tested_head": "f834f2c221a4baf0d26c6013086093b8c9dcc97f"
+}
