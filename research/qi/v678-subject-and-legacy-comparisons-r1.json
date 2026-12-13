@@ -1,0 +1,2458 @@
+{
+  "schema": "kuuos.qi.v678.subject_legacy_mathematical_comparison.v1",
+  "source_head": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "source_tree": "57741fbcd5075cad151a5a8b3700e6e0305bccf0",
+  "formal_subtree": "7ec96d0038919bded842144684d2e2a2fb7457b3",
+  "subject_receipt_digest": "b1eb3f15d7dd4968119f289f4544dee9a9bacb4c7ebc324de166d559194311b6",
+  "receipt_digest": "8250fe2c717ca76eea8298488ce7a8e76b2a7dafe76c87c50052368a5031d068",
+  "query": "C60 higher obstruction: invertibility of native five-cell associator and unitor arrows in the selected v6.75 quotient; zero versus positive descended weight; do not assume natural isomorphism",
+  "target": "For any objects X,Y of the unchanged SelectedV675Space f g and any arrow u:X⟶Y, selectedV677Weight f g u=0 implies ∃h:X=Y, u=CategoryTheory.eqToHom h, using the actual NativeV621Five grammar and existing v6.75 relations only.",
+  "request": "new",
+  "assumptions": "D and E are categories in the existing universes; the original source-dependent F45 root, route endpoints r,s and parallel native comparisons f,g are fixed as in v6.77. X and Y are arbitrary objects of SelectedV675Space f g, u:X⟶Y is an arbitrary arrow, and selectedV677Weight f g u=0. The actual NativeV621Five grammar, existing v6.75 contextual quotient and standard axiom policy are retained. No IsIso, extra filler, observer-faithfulness, new relation or weakened assumption is supplied.",
+  "delta": "The unproved residual is a simultaneous construction of an equality h:X=Y and the equality u=eqToHom h from this zero weight, first analysing actual zero-weight native five-cell constructors and then arbitrary arrows through the existing selectedV676Induction. The existing additive-weight consequences inverse→zero and positive weight→noninvertible are reused separately. An IsIso iff theorem is a later planned consequence, outside this single target proposition.",
+  "reviewer": "/root/v06_gate_review; actual canonical source review, 2026-12-13 JST",
+  "review_method": "All 67 anchor statements and complete proof/definition blocks were read. For all 30 literal-hit files, enclosing source declarations and relevant imports/type context were read. File bytes were checked against the exact recorded Git blobs. This is source review, not a new Lean execution or a complete semantic search.",
+  "anchor_comparisons": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "declaration": "nativeC60GaugeSlot_injective",
+      "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "line": 58,
+      "relation": "distinct",
+      "reason": "有限位相のchartに関する単射性であり、SelectedV675Spaceの射やW=0を量化していない。",
+      "assumptions_comparison": "任意のC60五相gauge frameとVertex v。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "nativeC60GaugeSlot frame vの単射性。証明はslotIndexを取り、位相回転の単射性を使う。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "5bef2fa36087ac89280be7d27380cc37870107ca10c10641bb29a3819fe20ce6",
+      "reviewed_declaration_span": {
+        "start_line": 58,
+        "end_line": 67,
+        "sha256": "0d56cd9b15a8b535f18c35df3363048890533723ab504ded8e2cf71353b853b2"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "declaration": "nativeC60GaugeSlot_surjective",
+      "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "line": 116,
+      "relation": "distinct",
+      "reason": "集合のchartの逆写像は構成されているが、native五セルの逆射条件や零重み射の分類とは別の型である。",
+      "assumptions_comparison": "任意のC60五相gauge frameとVertex v、任意のSlot。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "位相回転の逆写像を使ってSlotの原像を構成し、chartの全射性を示す。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "5bef2fa36087ac89280be7d27380cc37870107ca10c10641bb29a3819fe20ce6",
+      "reviewed_declaration_span": {
+        "start_line": 116,
+        "end_line": 137,
+        "sha256": "afb26e5525798c7310795d9bba14a4d69a04358fe791a70856a9484c6992c8ee"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "declaration": "nativeC60Gauge_sheng_ke_distinct",
+      "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "line": 106,
+      "relation": "distinct",
+      "reason": "位相作用の非同一性であり、v6.77の自然数値射観測子に関する零判定ではない。",
+      "assumptions_comparison": "FivePhase上の固定回転1と回転2。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "rotation 1 ≠ rotation 2。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "5bef2fa36087ac89280be7d27380cc37870107ca10c10641bb29a3819fe20ce6",
+      "reviewed_declaration_span": {
+        "start_line": 106,
+        "end_line": 110,
+        "sha256": "2e3319d323184b79a6c4e4453bf94db3a447d1092ec7c71cfa1849492e1db60f"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldSlotEquiv",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 43,
+      "relation": "distinct",
+      "reason": "明示的な集合Equivの二側逆証明である。これをSelectedV675Spaceの任意射の可逆性に移す型付き写像は与えられていない。",
+      "assumptions_comparison": "C60五相gauge frameとVertex v。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "FivefoldIndex≃Slotを、slotIndex s-frame vを逆写像として構成する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 43,
+        "end_line": 62,
+        "sha256": "258d35ca1c10c79f0eff3096ab521c7cbff717112f48c895811c1cb7463ed2ce"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldSlot_successor",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 63,
+      "relation": "distinct",
+      "reason": "物理slotと位相の整合条件であり、五セル文法の零重み構造帰納法は含まない。",
+      "assumptions_comparison": "gauge frame、Vertex v、位相p。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "slotNext(chart p)=chart(p+1)。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 63,
+        "end_line": 78,
+        "sha256": "388b056ddc5cfd5039c8c93f887460cc71e7f99b52433620d387b737e906ff65"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldSide_endpoints",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 83,
+      "relation": "distinct",
+      "reason": "物理辺の端点計算であり、商圏の対象等式とeqToHomの分類を主張していない。",
+      "assumptions_comparison": "gauge frame、Vertex v、位相p。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "実C60辺fivefoldSideの端点がpとp+1の二つのdartに一致する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 83,
+        "end_line": 95,
+        "sha256": "3452dddc159792245a236c0216cd1517f4d4db04aeab22a985a724db937d2b7b"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldPhysicalEdge_joins",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 135,
+      "relation": "distinct",
+      "reason": "edgeJoinsは二つの端点順の選言である。逆向き接続を圏論的逆射と同一視する根拠にならない。",
+      "assumptions_comparison": "gauge frame、Vertex v、FivefoldEdge edge。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "選択した物理辺が指定された二つのdartをいずれかの向きで結ぶ。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 135,
+        "end_line": 155,
+        "sha256": "03859b6a6d9087f6fd1d9f32d4cc2ec338b626572e3594915ddc00b430d823b4"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldCategoricalPentagon",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 255,
+      "relation": "distinct",
+      "reason": "可逆な圏同値データが前提のGK5X pentagonであり、可逆性を前提にしないnative五セル商の零重み分類とは異なる。",
+      "assumptions_comparison": "四つの点ごとの圏同値e,g,h,kとfunctor R。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "既にNatIsoとして構成された五つの辺の上三辺合成と下二辺合成の一致。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 255,
+        "end_line": 272,
+        "sha256": "1c24a0403927c6f080af12fba3a593388556a1255946b81b63cb4a4d16b62b46"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "declaration": "fivefoldDirectPhi_allEdges",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 273,
+      "relation": "distinct",
+      "reason": "NatIso coherenceを証明する既存成果であり、SelectedV675Spaceの全射をW=0から恒等輸送に還元する主張ではない。",
+      "assumptions_comparison": "四つの点ごとの圏同値とNativeGK5DTypedTree t。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "独立に再帰構成された五つのDirectPhiとNatIso辺の比較四角形がすべて可換。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "reviewed_declaration_span": {
+        "start_line": 273,
+        "end_line": 308,
+        "sha256": "a465392fbc501dfe8014f3608a6aa0ccb40de05de593a4c0be70aa8c38173159"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "declaration": "fivefoldPhasePhysicalFive_closed",
+      "blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "line": 66,
+      "relation": "distinct",
+      "reason": "位相ZMod5の周期性であり、native五セルの単位子・結合子の逆射を与えない。",
+      "assumptions_comparison": "gauge frame、Vertex v、位相p。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "slotNextを五回適用すると元のslotに戻る。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "4e45eff654b6456f77c7f899ca721d945597511dbff2063cd2f9c4e1d1ca9c1d",
+      "reviewed_declaration_span": {
+        "start_line": 66,
+        "end_line": 81,
+        "sha256": "7628e7ddbbacfd2eb895501e022d818745213747e83f6050c0903b853aa38b57"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "declaration": "fivefoldPhaseLastPhysicalSide_closed",
+      "blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "line": 82,
+      "relation": "distinct",
+      "reason": "物理五辺閉包の端点等式であり、対象X=Yと任意零重み射u=eqToHom hの同時構成とは違う。",
+      "assumptions_comparison": "gauge frame、Vertex v、位相p。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "第五の物理辺の終点が最初のdartに戻る。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "4e45eff654b6456f77c7f899ca721d945597511dbff2063cd2f9c4e1d1ca9c1d",
+      "reviewed_declaration_span": {
+        "start_line": 82,
+        "end_line": 95,
+        "sha256": "e94914efe1dde20d9e6fa6f571908f2f4fc26db37281163e3ef97b71f13accce"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "declaration": "fivefoldPhysicalAllFivePhi_five_whole",
+      "blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "line": 315,
+      "relation": "distinct",
+      "reason": "輸送するNatIsoは入力同値から既に得られている。eqToIsoの出現だけでは任意native商射の零重み完全分類を導出できない。",
+      "assumptions_comparison": "四つの点ごとの圏同値、gauge frame、五回reindexされた依存型付き木。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "五種類のDirectPhiについて明示的eqToIso境界を伴う五回reindex整合式。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "4e45eff654b6456f77c7f899ca721d945597511dbff2063cd2f9c4e1d1ca9c1d",
+      "reviewed_declaration_span": {
+        "start_line": 315,
+        "end_line": 448,
+        "sha256": "6d69442757048094e1d12b33e5611964c8c611c40702426c1cbd4e0df458c872"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveStageTypedShell.lean",
+      "declaration": "northK5TypedVertex",
+      "blob": "8fe81aefb66486a906fee90c53a835eb99b8dccf",
+      "line": 454,
+      "relation": "distinct",
+      "reason": "実物理境界を選ぶ構成であり、v6.75のhom内の射の零重み条件を分類しない。",
+      "assumptions_comparison": "Fin14のbracketing index iと固定されたnorthの五つのF45段階。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "具体的な五段階northK5TypedVertexを定義する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "bc1e55331220e73bb3f86dc2fd321b7754ea5c3de9182e018b021e688855cc1c",
+      "reviewed_declaration_span": {
+        "start_line": 454,
+        "end_line": 459,
+        "sha256": "9b523f6e19f1575b551ebb30cc20d504d788c538e595f7315761b6e4df674ed6"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveStageTypedShell.lean",
+      "declaration": "northK5TypedVertex_physical_five_sectors",
+      "blob": "8fe81aefb66486a906fee90c53a835eb99b8dccf",
+      "line": 460,
+      "relation": "distinct",
+      "reason": "sector列の保持は形式境界の根拠だが、同一の観測列から射の一致を推論する定理ではない。",
+      "assumptions_comparison": "固定northK5TypedVertexの任意のFin14 index。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "全bracketingが同じ実物理五sector列を保持する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "bc1e55331220e73bb3f86dc2fd321b7754ea5c3de9182e018b021e688855cc1c",
+      "reviewed_declaration_span": {
+        "start_line": 460,
+        "end_line": 485,
+        "sha256": "97b1223a7a37b680f222bdcf357707f6b9f8fdddbb574137555de807963cb821"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "declaration": "nativeK5AQ_minimal_closed",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 395,
+      "relation": "distinct",
+      "reason": "observer-conservativeな15D関係の最小性である。v6.75の既存関係にobserver核を追加する許可でも、W=0分類の既存証明でもない。",
+      "assumptions_comparison": "13セルWと14セルfiber上のsetoid s。history/charge一致のcore、critical pair、左右文脈に対する閉包を明示的に仮定する。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQの生成関係がsに含まれるという最小性。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "reviewed_declaration_span": {
+        "start_line": 395,
+        "end_line": 423,
+        "sha256": "6c2d2b0ec0aed7bbdc3723a6d9129e596d0ee7000ee546e6856cbcc56a6d21e2"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "declaration": "nativeK5AQPeiffer_quotient",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 446,
+      "relation": "distinct",
+      "reason": "AQという別の15D商における証拠付き等式。v6.75任意射を恒等輸送にする追加関係として流用しない。",
+      "assumptions_comparison": "13セルWとAQの14セル商の任意のclass q。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQに明示されたPeifferセルにより左右whisker classが可換。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "reviewed_declaration_span": {
+        "start_line": 446,
+        "end_line": 462,
+        "sha256": "b445644d4dd3d1773b466fa2ca2c382b0459d9ca1e238f99e92ff5d92b50b243"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "declaration": "nativeK5AQ_factors_iff",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 498,
+      "relation": "distinct",
+      "reason": "降下の必要十分条件はこの別のAQ商についてのもので、零重みなら対象等式があるという命題ではない。",
+      "assumptions_comparison": "13セルW、14セルfiberから任意のType Bへの観測obs。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQ商へのfactorizationと、coreのhistory/charge保存および全指定exchangeの同一視との同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "reviewed_declaration_span": {
+        "start_line": 498,
+        "end_line": 517,
+        "sha256": "e5b9897841515e8bb9bea318035d64dfcad69d7fdcae6d816fba67a33a1b09ec"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "declaration": "nativeK5AQ_noFiniteCoreFiller",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 518,
+      "relation": "obstruction",
+      "reason": "観測障害を消すために関係を追加してはならないという比較上の制約。対象は14/15Dの別grammarで、v6.75零重み分類への反例とは主張しない。",
+      "assumptions_comparison": "13セルW、実左右文脈のList Bool、任意有限depth、指定observer-conservative core。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "区別される実critical boundaryをその有限core閉包では埋められない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "reviewed_declaration_span": {
+        "start_line": 518,
+        "end_line": 532,
+        "sha256": "bbf34be0a56486a2fcd95c87025fb8a59ac06d650cbd9bb9af808d359ac57fbd"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "declaration": "nativeK5AQ_historyNoDescent",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 548,
+      "relation": "obstruction",
+      "reason": "商の同一視後にraw historyを回復できない具体例である。零重みという特殊fiberの分類を反証せず、一般的な観測faithfulnessへの飛躍だけを排除する。",
+      "assumptions_comparison": "13セルWとAQ商。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "raw自由群historyをすべて復元するAQ上の関数は存在しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "reviewed_declaration_span": {
+        "start_line": 548,
+        "end_line": 607,
+        "sha256": "bb63f8dd478e7df5ef96e97e4da80a013d83b237d8d5c2da1cfcc25b9b7d2b8b"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARWordDefect_left",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 73,
+      "relation": "distinct",
+      "reason": "群逆元を前提にした14D history計算であり、Nat値Wやnative五セルの圏論的逆射の構成ではない。",
+      "assumptions_comparison": "13セルWと14セルfiberのR,S。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "左whiskerでR.historyWord⁻¹*S.historyWordという群defectが変わらない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 73,
+        "end_line": 86,
+        "sha256": "5364c1913e80e4fec6f0db3ff9578a83ed1177239056b75da0e07ce280e9bcd3"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARWordDefect_right",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 87,
+      "relation": "distinct",
+      "reason": "非可換群の共役公式であり、v6.75の自然数値重みの零kernel分類とは異なる。",
+      "assumptions_comparison": "13セルWと14セルfiberのR,S。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "右whiskerでhistory defectが実right-frame wordによって共役される。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 87,
+        "end_line": 104,
+        "sha256": "7eef1a5edf1626468ec1327fabf3bfc835aa9047a849fa30aff0dd68c2023575"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARHistoryKernel_eq_base",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 198,
+      "relation": "distinct",
+      "reason": "群の正規部分群の同一性であり、AQ Type-valued class同一性やv6.75商射の恒等性には昇格させない。",
+      "assumptions_comparison": "13セルW、全実左右文脈由来の自由群defect。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "全context relatorの正規閉包がbase critical pair由来の正規閉包に等しい。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 198,
+        "end_line": 219,
+        "sha256": "025c9771962b3ddd0f60ab884642815baa5dd4272673f27411ad59fc2bc0c776"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARHistoryKernel_minimal",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 220,
+      "relation": "distinct",
+      "reason": "明示的に生成された正規群kernelの普遍性であり、任意の商を観測kernelまで拡大するものではない。",
+      "assumptions_comparison": "13セルW、context defectsを含む正規部分群H。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "生成されたhistory kernelがH以下である。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 220,
+        "end_line": 235,
+        "sha256": "a6b505299a11f10b57aa6e7f8171f6d1a659f2adfa09d9c618d5a6a643b3cd05"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARGaugeHistory",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 276,
+      "relation": "distinct",
+      "reason": "別の明示関係に沿う降下である。W=0から射がeqToHomになる逆方向は含まれない。",
+      "assumptions_comparison": "13セルW、固定AQ quotientとhistory正規群quotient。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQ classから補正済みhistory quotientへの降下写像。well-definednessはAQセルのword-class soundnessに基づく。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 276,
+        "end_line": 285,
+        "sha256": "8bcf51eb2f3a94b5ae92730ea99aaa24b7ce7e723b0dc206367be8c7df3d2f4d"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARHistoryLift_mk",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 367,
+      "relation": "distinct",
+      "reason": "群準同型のlift評価であり、自然数観測の零値からraw native証拠の逆元を取り出す定理ではない。",
+      "assumptions_comparison": "群Gへのhistory準同型fが全指定context exchangeを同一視するという仮定。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "正規群quotientからのliftを代表元に適用するとf wとなる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 367,
+        "end_line": 381,
+        "sha256": "07e158b0e78b1e567510265f999dee66dd0ef55f2a11cd507bb008f9f062b51e"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "declaration": "nativeK5ARWordClass_not_injective",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 329,
+      "relation": "obstruction",
+      "reason": "観測等値からraw等値への一般推論を排除する。SelectedV675Spaceの零重みfiberに対する反例はここにはない。",
+      "assumptions_comparison": "13セルWとhistoryから正規群quotientへの写像。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "異なる実critical historyが同じclassになるため商写像は非単射。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "reviewed_declaration_span": {
+        "start_line": 329,
+        "end_line": 337,
+        "sha256": "57790ee877221cb385fc510c7fb6459e0022052e06cb09d95fb21b6a7d499cf7"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5ASCrossedModule",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 162,
+      "relation": "distinct",
+      "reason": "群逆元が既にある代数的receiverの構成。native五セルをgroupoidとする仮定や逆射を追加しない。",
+      "assumptions_comparison": "13セルW、明示されたPeiffer kernel、群boundary、共役action。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "群レベルのcrossed-moduleデータとその法則をまとめて構成する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 162,
+        "end_line": 176,
+        "sha256": "3e14b908e24a67b7b5fa55883b34620007e8a37a1e47b74be339ae826a4776a3"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5ASPeiffer_identity",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 139,
+      "relation": "distinct",
+      "reason": "群の部分型上でrflとなる式であり、v6.75任意射の重み零性を分類する主張ではない。",
+      "assumptions_comparison": "Peiffer kernel中のz,t、群のboundaryとaction。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "boundary(z)のactionがz*t*z⁻¹と一致するPeiffer恒等式。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 139,
+        "end_line": 148,
+        "sha256": "3d37e9af68f97a9a83fead4fa359ea6f6235dd8e9039c9814f69aa6e2d9c5632"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5ASPhysicalDefect_right_in_kernel",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 229,
+      "relation": "distinct",
+      "reason": "群shadow内部の等式であり、reverse witnessを元の商圏の逆射とみなす根拠ではない。",
+      "assumptions_comparison": "13セルWと実文脈steps、Peiffer subgroup。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "right-frameの逆historyによるactionがfalse::stepsのphysical defectになる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 229,
+        "end_line": 239,
+        "sha256": "aabf0f234bf1f9a9478c17d84dd1a9d6c4cc84f4936e31bf8239f6444417279a"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5AS_exact_at_history",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 269,
+      "relation": "distinct",
+      "reason": "群の完全性条件を述べる。自然数値射重みのkernelがidentity transportだけからなるという命題とは対象も結論も異なる。",
+      "assumptions_comparison": "13セルW、Peiffer boundaryと正規history quotient。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "boundaryの像がhistory quotient準同型のkernelに等しい。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 269,
+        "end_line": 278,
+        "sha256": "ec19f0cba215e60c5a8b0283a79e5a30cf91e40f38698cfa1be93d3a9ddd7f49"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5ASGroupHistoryDescent_iff",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 313,
+      "relation": "distinct",
+      "reason": "準同型がrelationsを殺す条件の分類であり、SelectedV675Spaceの零重み射を分類していない。",
+      "assumptions_comparison": "13セルW、任意の群G、raw historyからGへの準同型f。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "fのAQ商への降下とbase critical pairの同一視との同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 313,
+        "end_line": 356,
+        "sha256": "32aa94ba045a2e8d48c05c6303dafbb63995aa9c886fd155caa92f40a3c8fe78"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "declaration": "nativeK5ASGroupHistory_noDescent",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 357,
+      "relation": "obstruction",
+      "reason": "当該AQ関係に対する条件付き降下障害。v6.75の正しい既存関係とWを保持すべきであり、targetの否定とは扱わない。",
+      "assumptions_comparison": "群準同型fが実critical pairのhistory値を区別するという前提。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "fをAQ商上に降下させる関数の不存在。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "reviewed_declaration_span": {
+        "start_line": 357,
+        "end_line": 397,
+        "sha256": "9de61ab212449eed2d0fded21802cfe11753c13ce8c167e080ef71bc872b7ae6"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATContext_history",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 79,
+      "relation": "distinct",
+      "reason": "非可換群historyの二側輸送式であり、native五セルの零重み構造帰納法とは別のデータ。",
+      "assumptions_comparison": "13セルW、List Bool steps、raw14セルR。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "実文脈でのhistoryがleft context word * history * right context wordに一致。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 79,
+        "end_line": 109,
+        "sha256": "d3d7cf48713cec51a5faefa4e9ca5a7dd2c1ed6ac9e30615698e653f21baefbf"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATRightContextWord_append",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 139,
+      "relation": "distinct",
+      "reason": "右作用の順序を保持する群word法則であり、任意の重み零射の可逆性を与えない。",
+      "assumptions_comparison": "13セルWと二つの有限左右文脈xs,ys。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "right context wordは文脈連結に対し逆順の積を取る。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 139,
+        "end_line": 167,
+        "sha256": "f2f4bb913c93a9096632a9ec85da961a25f97e64a28fe497ef4eec5fd2c4b88e"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATContext_defect",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 206,
+      "relation": "distinct",
+      "reason": "群値observerの自然性。observer値の一致をnative射の一致に変える条件は含まれない。",
+      "assumptions_comparison": "13セルW、有限文脈steps、14セルR,S。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "context適用後のword defectはgauge wordによる共役になる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 206,
+        "end_line": 223,
+        "sha256": "53f65f69e6c650402d86d4bbfbaf34c4e0b1872b040954e5b3bf4ccb22f74596"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATCellDefect_context",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 247,
+      "relation": "distinct",
+      "reason": "全AQ15セルに対するshadow整合性であり、native五セル商の全射零分類とは異なる。",
+      "assumptions_comparison": "13セルW、実AQ15セルcellと有限文脈steps。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "contextに送ったcellのPeiffer defectが対応する群actionに一致。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 247,
+        "end_line": 264,
+        "sha256": "983acb1fde7e481b80d92413e3dfa54f764eaa35c41139433a6ea8b6c692f045"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATGroupReceiver_allContexts_iff",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 318,
+      "relation": "distinct",
+      "reason": "固定群receiverのcontext関係条件である。v6.75の文脈関手に新しい逆射法則を追加する定理ではない。",
+      "assumptions_comparison": "13セルWと群準同型f。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "全有限文脈のcritical pairsを同一視する条件とbase pairの同一視が同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 318,
+        "end_line": 345,
+        "sha256": "116e38c568e90c24fde894c98f9f3243767c43521c14189918c735f784ba3504"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "declaration": "nativeK5ATGroupReceiver_context_noDescent",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 346,
+      "relation": "obstruction",
+      "reason": "観測と関係の互換性を欠いた降下の禁止として保持する。対象のv6.75零分類に対する直接の反例ではない。",
+      "assumptions_comparison": "ある実有限文脈のcritical pairを群準同型fが区別するという仮定。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQ商上で全raw値を再現する降下は存在しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "reviewed_declaration_span": {
+        "start_line": 346,
+        "end_line": 387,
+        "sha256": "7eceaffa86191e167818115ec9ef35c77dd14f2ad0c7eca12ae38e29ff68824a"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "declaration": "nativeK5AUComposition_defect_eq",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "line": 123,
+      "relation": "distinct",
+      "reason": "等しいのは群defectで、Type-valuedな経路そのものの等式を結論しない。任意零重み射のidentity分類ではない。",
+      "assumptions_comparison": "13セルW、二つの有限文脈、AQ15セルcell。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "source-associatedとtarget-associatedなcontext合成経路のPeiffer defectが等しい。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "reviewed_declaration_span": {
+        "start_line": 123,
+        "end_line": 135,
+        "sha256": "9b40da07c980adbce969babc945bfc208199cf889f76751980c2cd63139b4a88"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "declaration": "nativeK5AUNaturality_defect_eq",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "line": 281,
+      "relation": "distinct",
+      "reason": "群shadow等値の証明であり、raw経路やSelectedV675Spaceの射の一般的等値は含まない。",
+      "assumptions_comparison": "13セルWと任意AQ15セルcell。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "source側・target側naturality経路のPeiffer defectが等しい。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "reviewed_declaration_span": {
+        "start_line": 281,
+        "end_line": 292,
+        "sha256": "c3af7d358ba2900628b5d65f6592d52021064c3d1b316de07682b4f0d83228a4"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "declaration": "nativeK5AUTypeReceiver_descent_iff",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "line": 348,
+      "relation": "distinct",
+      "reason": "core・context互換性を仮定した別商の降下条件。targetにobserver核を追加する条件としては使わない。",
+      "assumptions_comparison": "Type-valued obsがhistory/charge coreを尊重し、左右whiskerに対して等値を保存するという明示条件。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "AQ降下とbase critical pairの観測同一視との同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "reviewed_declaration_span": {
+        "start_line": 348,
+        "end_line": 379,
+        "sha256": "9aa31bb44b27a154d93f6af08d57505809bd57e35522789ff7e893e508b38056"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "declaration": "nativeK5AUGroupReceiver_allCells_iff",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "line": 380,
+      "relation": "distinct",
+      "reason": "全AQ証拠grammarへの拡張であるが、別carrier・別relationの命題で、五セルの零重み完全分類を含まない。",
+      "assumptions_comparison": "13セルWと群値history準同型f。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "全Type-valued AQ15セルがfのhistory値を保存することとbase pairの同一視との同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "reviewed_declaration_span": {
+        "start_line": 380,
+        "end_line": 427,
+        "sha256": "393ab70f81d366fcc498b9e9d7c7e71bbde09ebe29ef8e46f30f352da0f0ca92"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean",
+      "declaration": "nativeC60NorthWuxingK5_threeGauge_obstructions",
+      "blob": "e9bc8cf34d81351c55a95ebdba4c9752ba645fb4",
+      "line": 56,
+      "relation": "obstruction",
+      "reason": "scalar shadow0でも指定高次関係では消せない具体例。targetのWはこのshadowではなくselectedV677Weightであり、零重み反例として混同しない。",
+      "assumptions_comparison": "実五段階F45データ、C60 gauge/field/local gauge、自由word g。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "位相+1/+2、曲率不変性、shadow0、naturality count1、指定typed normal closureへの非所属。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "ed58ca45f0672ee1455769a996c6e5aa54a6bcbe82aa2fccd917a678514077e0",
+      "reviewed_declaration_span": {
+        "start_line": 56,
+        "end_line": 87,
+        "sha256": "9db6cc15bf033de29c15690d98a681046661af0b3c8750556867579c7f21f2e4"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean",
+      "declaration": "nativeC60NorthWuxingK5_actualFiveStage_obstruction",
+      "blob": "2e6d06993abdc962ca5ef9003fb43db6692fd4a4",
+      "line": 29,
+      "relation": "obstruction",
+      "reason": "実物理境界でshadow0と非自明なtyped obstructionが共存する。v6.75のNat重みと同じ観測子ではない。",
+      "assumptions_comparison": "実north五段階を固定し、C60 gauge/field/local gaugeとword gを与える。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "一般のthreeGauge obstructionを実northデータで特殊化する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "91c80af8e163798f92ddd400f39cc934e1a217f9992d8158a0a1b9c98ba57b8a",
+      "reviewed_declaration_span": {
+        "start_line": 29,
+        "end_line": 63,
+        "sha256": "8a49f2c5c2bdae541c61cd2ac57323517c0b8aa1d57d841983056a4302989cb9"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean",
+      "declaration": "nativeC60NorthWuxingK5_actualFiveSectors_and_gauge",
+      "blob": "2e6d06993abdc962ca5ef9003fb43db6692fd4a4",
+      "line": 64,
+      "relation": "obstruction",
+      "reason": "物理sector保持だけで高次障害が消えないことを記録する。selectedv675の全零重み射の分類を代用しない。",
+      "assumptions_comparison": "実north五段階、Fin14 index、gaugeデータ。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "五sector列保持とcount1、typed normal closure非所属を同時に示す。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "91c80af8e163798f92ddd400f39cc934e1a217f9992d8158a0a1b9c98ba57b8a",
+      "reviewed_declaration_span": {
+        "start_line": 64,
+        "end_line": 95,
+        "sha256": "0dab6930f46ef454b1a0bfd37d089c92a392384f1d9f12e1a85195be537ef91b"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "NativeK5StructuralFourteenCell.historyWord",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 45,
+      "relation": "distinct",
+      "reason": "14セルのhistory解釈には群逆元が組み込まれているが、元の五セル商の逆射条件は導出されない。",
+      "assumptions_comparison": "任意のsource-dependent14セルR。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "coreを1、squareExchangeを文字、symmを群逆元、transを積として自由群historyを定義する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 45,
+        "end_line": 92,
+        "sha256": "239c4026653b53900ab6d0c137b3610b156aa10c3726932ddbd6e1ce39f0b61a"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5FourteenPasting_integerBlind",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 186,
+      "relation": "obstruction",
+      "reason": "整数countの盲点を示す。targetではNat値のzero fiberを特定grammarで解析するので、全count一致からの等値推論に拡張しない。",
+      "assumptions_comparison": "任意の該当14セルR。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "左右順の異なるpastingは同じinteger squareCountを持つ。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 186,
+        "end_line": 192,
+        "sha256": "3f220d6ccd64dac54c12dbaf61ed969aec9652524fdf4ec33639eb7708653b1f"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5FourteenSquareExchange_pastingWord_ne",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 208,
+      "relation": "obstruction",
+      "reason": "群word順序が残る反例であり、scalar観測の一般faithfulnessを仮定できない。v6.75の零fiberの直接反例ではない。",
+      "assumptions_comparison": "実13セルWからの14セルsquareExchange。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "左先行と右先行pastingの自由群historyが非同一。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 208,
+        "end_line": 222,
+        "sha256": "ad9f6ad53eae5d4b99ed27b18e7a6063bba6903d197798095480c0341571e5cd"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5FourteenSquareExchange_pastingRaw_ne",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 223,
+      "relation": "obstruction",
+      "reason": "raw証拠の区別を保持する既存障害。商関係の明示なしにobserverの等値へ潰してはならない。",
+      "assumptions_comparison": "実13セルWからの14セルsquareExchange。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "二つのraw14セルpastingがhistory非同一性により異なる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 223,
+        "end_line": 235,
+        "sha256": "190ab5afb8bbb00c27773dd5f6a7d567c6025c5895c785c7d9369e93c5bb05b2"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5Fourteen_noFiniteCoreFiller",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 236,
+      "relation": "obstruction",
+      "reason": "前提・grammar・次元を固定したno-goであり、重み零native五セルを恒等輸送として示すtargetの否定ではない。",
+      "assumptions_comparison": "13セルの二つのpastingがhistoryで区別されること、有限depth n、指定core14grammar。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "指定有限conservative towerによるfillerが存在しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 236,
+        "end_line": 257,
+        "sha256": "b12ce26597023e20817a7137d9e72898c3361aeaffa2f285bd69118835489b98"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5Fourteen_noFiniteCoreRetraction",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 258,
+      "relation": "obstruction",
+      "reason": "拡張したgrammarを旧grammarと同一視するretractionを排除する。v6.75に新関係を加えない制約と整合する。",
+      "assumptions_comparison": "同じhistory非同一性と有限depth n。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "独立に加えた14セル比較から指定finite coreへ戻す関数が存在しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 258,
+        "end_line": 296,
+        "sha256": "b9b1ae050b059599b27e9f72cf23d92bd5c35c888c60701baaf64358bb760074"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5PentagonatorFifteen_history_ne",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 314,
+      "relation": "obstruction",
+      "reason": "実境界の履歴差を保存する成果であり、selectedV677Weightのzero characterizationではない。",
+      "assumptions_comparison": "実際の五段階F45データ。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "対応する二つのpentagonator14セルpastingの自由群historyが異なる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 314,
+        "end_line": 319,
+        "sha256": "2ace3a39490856fb7d5d8894e66c56668df59e237616392260543f8cf6adc038"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "declaration": "nativeK5PentagonatorFifteen_raw_ne",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 320,
+      "relation": "obstruction",
+      "reason": "raw証拠を別の観測同値で同一化しない制約。targetと異なる次元・carrierである。",
+      "assumptions_comparison": "実際の五段階F45データ。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "対応する二つのraw pentagonator14セルpastingが異なる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "reviewed_declaration_span": {
+        "start_line": 320,
+        "end_line": 352,
+        "sha256": "03d7fbf96442c2ec8609fd80fc5df7a3d794871dd29193e1cc9724ea5a530a00"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "declaration": "fivefoldOriginalDart_phase_injective",
+      "blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "line": 54,
+      "relation": "distinct",
+      "reason": "chart/physical incidenceの単射性であり、証拠射のobserverや零重みを量化しない。",
+      "assumptions_comparison": "C60五相gauge frameとVertex v。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "位相から実incident Dartへの写像は単射。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "reviewed_declaration_span": {
+        "start_line": 54,
+        "end_line": 62,
+        "sha256": "5b81769679868533451557dfed1f3361f884ee4a60aa94320e065b48a7544f1b"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "declaration": "fivefoldGK5AFBothReverseObstructions",
+      "blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "line": 101,
+      "relation": "obstruction",
+      "reason": "物理向きとcategorical向きを同一視する誤りを防ぐ。逆向き証拠の存在からnative商射の逆射を推論しない。",
+      "assumptions_comparison": "C60 gauge frameとVertex v、固定e04/e43。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "二つのcategorical edgeのsource/target順は正向きphysical endpoint順と一致しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "reviewed_declaration_span": {
+        "start_line": 101,
+        "end_line": 117,
+        "sha256": "f108588bf8b88e7641fd6fb3d54b6e18faba5a01c04b84ea787b03392758d7a8"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "declaration": "fivefoldGK5AFHistoryFactor_noFaithfulReturn",
+      "blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "line": 129,
+      "relation": "obstruction",
+      "reason": "同じphase displacement/event countからraw pathを回復できない。Wzeroの特殊分類を一般observerfaithfulnessに拡張しない。",
+      "assumptions_comparison": "位相pと任意readout:WuxingShift→T。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "pathShift経由の指定typed path readoutは単射でない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "reviewed_declaration_span": {
+        "start_line": 129,
+        "end_line": 144,
+        "sha256": "df873111a631b171460f60627cbaae630de6659caec4b4ad9c688c0aa368bca5"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "declaration": "fivefoldGK5AGNorthRealParallelEvidence",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "line": 70,
+      "relation": "obstruction",
+      "reason": "物理・商・NatIso・raw証拠を区別する既存比較。targetの任意selectedv675射の零分類とは異なる。",
+      "assumptions_comparison": "north C60の実データ、四つの圏同値とfunctor R。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "物理第五辺閉包、raw long≠short、P92 class等値、parallel evidence存在、反向きedgeの障害を同時保持する。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "reviewed_declaration_span": {
+        "start_line": 70,
+        "end_line": 111,
+        "sha256": "c097f3c892ba74d97d218ae8cb46e9a90e44b0c6041ef376b81f7fb80066d3d2"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "declaration": "fivefoldGK5AGNorthRotationCount_noPhysicalP92Descent",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "line": 112,
+      "relation": "obstruction",
+      "reason": "countの関係適合性がない例。v6.77では既に正しいWが降下しており、targetのWとこのrotationCountを混同しない。",
+      "assumptions_comparison": "north gaugeと位相、原F54-shaped historyとP92B商。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "固定physicaldart pairを加えてもraw route rotationCountをその商上に降下させる関数はない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "reviewed_declaration_span": {
+        "start_line": 112,
+        "end_line": 137,
+        "sha256": "98eb9c0d46aaf090ee3233fbf8738245de192ee9a771067f117697ffe3bfe940"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "declaration": "fivefoldGK5AGNorthPhysicalP92Whole_not_injective",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "line": 169,
+      "relation": "obstruction",
+      "reason": "指定interpretation下のraw履歴損失であり、与えられたNatIsoの存在を元のnative射の逆射に読み替えない。",
+      "assumptions_comparison": "original history→whole NatIsoのinterpretationが実long/shortの解釈を満たすという条件。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "physical/P92/wholeの結合readoutも単射でない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "reviewed_declaration_span": {
+        "start_line": 169,
+        "end_line": 215,
+        "sha256": "cbb0fda6861f2fad768c568ae8fea980845ee053e1f7bf8765abbacde64957e8"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "declaration": "fivefoldGK5AGNorthNoWholeHistoryRecovery",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "line": 216,
+      "relation": "obstruction",
+      "reason": "全履歴回復への条件付き障害であって、選択された別商のW=0部分だけのidentity分類を反証していない。",
+      "assumptions_comparison": "直前のinterpretationとlong/short値の条件。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "physical/P92/whole観測から全raw historyを回復するsectionは存在しない。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "reviewed_declaration_span": {
+        "start_line": 216,
+        "end_line": 253,
+        "sha256": "6356c96e00333484d0232dfc05bf639949b5ba84b3ac19e0613c2dc7085c0b2a"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60GaugeSlot_covariant",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 105,
+      "relation": "distinct",
+      "reason": "有限位相chartの共変性であり、v6.75射の重みzeroや対象等式を扱わない。",
+      "assumptions_comparison": "gauge frame/delta、Vertex v、位相p。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "frame補正と位相p-deltaを同時に施すと実Slotは同じ。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 105,
+        "end_line": 116,
+        "sha256": "f9a674eeef2e49e77ea66eba27e10aaf113706cb8e53c3238662bdedde22ead8"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60GaugeDart_covariant",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 117,
+      "relation": "distinct",
+      "reason": "物理incidenceの保持であり、native五セルを逆射付きとする条件ではない。",
+      "assumptions_comparison": "同じ補正gaugeと位相。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "実incident Dartの共変性。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 117,
+        "end_line": 130,
+        "sha256": "840efb52b1b939cf5e487bfcfde74a788f3f6765edf74e1dd9f08f3a5bd78408"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60GaugeSide_covariant",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 131,
+      "relation": "distinct",
+      "reason": "物理Edgeの等式であって、任意の商射がeqToHomになる主張ではない。",
+      "assumptions_comparison": "同じ補正gaugeと位相。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "実around-edgeが補正gauge下で同じ。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 131,
+        "end_line": 141,
+        "sha256": "1c611ad494d9869426bfba53b6658f7c14eadfaf75523ee158aeaaa83d2256f9"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60ContextSide_endpoints",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 142,
+      "relation": "distinct",
+      "reason": "old18D contextからの物理shadowの型を記録する。SelectedV675Spaceのhomではない。",
+      "assumptions_comparison": "gauge frame、Vertex、old18Dのunit-free context term。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "そのcontextが選ぶ物理sideの二端点の定義計算。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 142,
+        "end_line": 151,
+        "sha256": "f7bc4396dc984bc2b937b85fbde35dc591baa1c9a5a67b70a74c8c450cb4d24e"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60OriginalJointObservation_eq_iff",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 196,
+      "relation": "distinct",
+      "reason": "明示primitive-unit制約と強いjoint payloadを持つ限定faithfulness。任意のnative五セル商射や単一Nat観測Wへは無条件に適用できない。",
+      "assumptions_comparison": "原old18DのM,Lがそれぞれprimitive unitである証拠hM,hLとunit-free context t,u。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "物理・bracket・履歴のjoint observation等値とt=uかつM=Lが同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 196,
+        "end_line": 215,
+        "sha256": "472f780c8f1fba0011890267ad17e7a56871f38b562b841ef701f090243da1be"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60Compensated_jointEq_iff",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 252,
+      "relation": "distinct",
+      "reason": "限定joint-faithfulnessを物理gauge共変性で運ぶ定理で、v6.77の重み一致一般を射等式にするものではない。",
+      "assumptions_comparison": "前項と同じprimitive-unit条件、別々のgauge補正delta,eps。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "補正joint observationの等値とt=uかつM=Lが同値。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 252,
+        "end_line": 272,
+        "sha256": "f92a40fc79de6058e3dda884bc9282dbb88ec607f558db74711e233cfa5fdc9e"
+      },
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "declaration": "selectedV599C60PhysicalShadow_notRawFaithful",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 273,
+      "relation": "obstruction",
+      "reason": "物理shadowと履歴だけでは一般rawfaithfulnessを得られない具体例。別carrier・別observerでありv6.75zero分類への反例と断定しない。",
+      "assumptions_comparison": "与えられた原old18D primitive unit M,hM。 残余対象は既存SelectedV675Spaceの任意射uとselectedV677Weight u=0のみを仮定し、これらの別carrierの追加条件を導入しない。",
+      "conclusion_comparison": "strictとreversed strictの二つのraw値は同じSlot/Edge/fullunit historyを持つがbracketもraw値も異なる。 残余結論は同じv6.75商内の∃h:X=Y,u=eqToHom hであり、この既存結論との同一視・直接導出は記録しない。",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "reviewed_declaration_span": {
+        "start_line": 273,
+        "end_line": 348,
+        "sha256": "e8c49eb3204b57c0ddc903d85e5cd8229764a41f0c66f9f069d7178da7970ad8"
+      },
+      "review_assertions_only": true
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ACFivePhaseShiftCoherenceV3_6.lean",
+      "blob": "d04ecde0729538aa9c8cbce18d1bd2d27683f99c",
+      "line": 46,
+      "declaration": "fivefoldPhaseReindexOne_physical",
+      "relation": "distinct",
+      "reason": "実位相+1とC60 chartのreindex合成、および入力された四圏同値から作る五つのwhole NatIsoのeqToIso整合式。chartのroundtripは明示Equivであり、native五セル商の零重みからの逆射分類を前提にしていない。",
+      "reviewed_representative_declarations": "fivefoldPhaseReindexOne_physical / fivefoldPhasePhysicalAllFivePhi_comp_whole",
+      "source_sha256": "ed6d46807ac7d839e6c4467b73ce52f7fcfba038687bfa5810ede3c585c538b1",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "line": 55,
+      "declaration": "fivefoldPhaseFive_physical",
+      "relation": "distinct",
+      "reason": "位相ZMod5の五回作用、物理第五辺閉包、依存category familyとwhole NatIsoのreindex輸送。与えられた同値の自然同型であり、SelectedV675Spaceの任意射の零重みを量化しない。",
+      "reviewed_representative_declarations": "fivefoldPhaseFive_physical / fivefoldPhysicalAllFivePhi_five_whole",
+      "source_sha256": "4e45eff654b6456f77c7f899ca721d945597511dbff2063cd2f9c4e1d1ca9c1d",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AEOriginalPhiReturnV3_8.lean",
+      "blob": "c6bb72dcd6275ac2d2be47a5d1e2e26c97ebca1a",
+      "line": 61,
+      "declaration": "fivefoldPhaseLastPhysicalSide_closed_kernel",
+      "relation": "distinct",
+      "reason": "kernel用のmodulus証明で物理第五辺を閉じ、既存NatIso pentagonと反向き二辺を別々の型の事実として併記する。eqToIso付き閉路輸送をnative五セルの逆射に同一視しない。",
+      "reviewed_representative_declarations": "fivefoldPhaseLastPhysicalSide_closed_kernel / fivefoldPhysicalCategoricalParallelEvidence",
+      "source_sha256": "8eb872ec286cb8639c67fffb87dfeb93fdba2c737d193094b75146f86a1a5498",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "line": 54,
+      "declaration": "fivefoldOriginalDart_phase_injective",
+      "relation": "obstruction",
+      "reason": "実dartの単射性からphysical向きとcategorical向きの差を証明し、phase/history/wholeNatIso readoutの非faithfulnessを示す。targetの自然数重み零fiberの反例ではなく、方向と観測を不当に同一視する論法への制約である。",
+      "reviewed_representative_declarations": "fivefoldGK5AFBothReverseObstructions / fivefoldGK5AFPhysicalWholePhiHistory_obstruction",
+      "source_sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "line": 70,
+      "declaration": "fivefoldGK5AGNorthRealParallelEvidence",
+      "relation": "obstruction",
+      "reason": "実northのraw long/shortを保ったままP92 class等値とwholeNatIsoを結び、rotationCountの不降下と全history回復不能を示す。別P92関係の結果をv6.75のWに移さない。",
+      "reviewed_representative_declarations": "fivefoldGK5AGNorthRealParallelEvidence / fivefoldGK5AGNorthNoWholeHistoryRecovery",
+      "source_sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AHTypedNorthHistoryBridgeV4_1.lean",
+      "blob": "d421ee0450ff27241f0320c458f7b163b4cdb976",
+      "line": 116,
+      "declaration": "fivefoldGK5AHTypedNorthOrientationEvidence",
+      "relation": "obstruction",
+      "reason": "原F54履歴fiberとF55比較証拠、P92 class、物理反向き端点を別々に保持する。comparison証拠存在とraw fiber不等式が併存するため、証拠の存在だけで射同一性や可逆性を得ない。",
+      "reviewed_representative_declarations": "fivefoldGK5AHTypedNorthOrientationEvidence",
+      "source_sha256": "cfc49a322b039a66c7be30a9c445cf8e9ba73cc53e3a25fa4c10337e412a6293",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AIPhysicalThreeCellHistoryV4_2.lean",
+      "blob": "215b2b6498e59674e8aa1d2837434e75d96c4f46",
+      "line": 232,
+      "declaration": "fivefoldGK5AIStructuralAndOrientationWitnesses",
+      "relation": "obstruction",
+      "reason": "原F55の二つの3証拠をP92構造写像が区別する一方、物理/P92-class/wholeNatIsoからなるtruncated観測は同じになる。targetとは次元・観測子が違い、全observerfaithfulnessを仮定しない根拠として保持する。",
+      "reviewed_representative_declarations": "fivefoldGK5AIStructuralAndOrientationWitnesses",
+      "source_sha256": "f85b97dbc111720c7a031a5f4211d6aa521664843846c9a1f77cc82fe18bae6c",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AJPhysicalFourCellReflectionV4_3.lean",
+      "blob": "2c60665ff932b38944ceae5177a2a83cee46ecb0",
+      "line": 191,
+      "declaration": "fivefoldGK5AJNorthRealFourCellAndOrientation",
+      "relation": "obstruction",
+      "reason": "原右単位4セルと選択P93四セルが存在しても原3証拠は異なる。商class同値・raw同値・物理向きを分離する成果であり、v6.75零重み分類そのものではない。",
+      "reviewed_representative_declarations": "fivefoldGK5AJNorthRealFourCellAndOrientation",
+      "source_sha256": "22359369b247575b2b43d0c3985464841a8a9fc56c11271ba81379d9cb5a707f",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AKNorthPhysicalInterchangeV4_4.lean",
+      "blob": "57df079e57ee45d1b2ed2725c4a0b299c34e2945",
+      "line": 259,
+      "declaration": "fivefoldGK5AKNorthPhysicalInterchangeAndOrientation",
+      "relation": "distinct",
+      "reason": "実二段階northのP89 interchangeとそのP93像、物理第五辺・反向き辺を併記する。原型に対する反射は別の明示条件であり、native五セルの全逆射条件を自動構成しない。",
+      "reviewed_representative_declarations": "fivefoldGK5AKNorthPhysicalInterchangeAndOrientation",
+      "source_sha256": "747cc9e26f8506fa38226eda443fa47beec8d1cb3b16dd19e4615d64946a795b",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CGUnifiedFivefoldTypedEdgesV4_52.lean",
+      "blob": "88101bb1136e9615a23835eb8b97e042b17fb342",
+      "line": 216,
+      "declaration": "fivefoldOriginalPhysicalPair",
+      "relation": "distinct",
+      "reason": "同じFivefoldEdgeから実物理Edgeと原F55/P77のType-valued4セルを型を保って対として選ぶ。raw P77辺のreverseを圏論的inverseとする証明でも、selectedv675のWzero分類でもない。",
+      "reviewed_representative_declarations": "fivefoldOriginalPhysicalPair",
+      "source_sha256": "92e5e968db093034b441de10b092c166aed1ba73eb7a6a04a552328ed6378d59",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean",
+      "blob": "23c207c01d74e37b959c4203e9c0b24034e9e091",
+      "line": 46,
+      "declaration": "selectedV600Slot_eq_iff",
+      "relation": "obstruction",
+      "reason": "old18D contextのSlot観測等値はchosen phase観測等値に正確に一致する。この位相atlasはraw contextを完全復元せず、別の無限reverse towerの対象である。targetの零重みhom分類への適用にはcarrier/observerが異なる。",
+      "reviewed_representative_declarations": "selectedV600Slot_eq_iff",
+      "source_sha256": "a1ae240dcd88640e4581df93044a71b7eae9161150f739a25116cce42a169c8b",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "line": 105,
+      "declaration": "selectedV599C60GaugeSlot_covariant",
+      "relation": "obstruction",
+      "reason": "primitive-unitの明示条件下ではbracketを含むjoint観測が限定faithfulだが、物理Slot/Edgeと履歴のみはrawにfaithfulでない。単一のv6.77自然数重みから一般射等式を推論せず、zero fiberだけを別途構造的に解析する。",
+      "reviewed_representative_declarations": "selectedV599C60OriginalJointObservation_eq_iff / selectedV599C60PhysicalShadow_notRawFaithful",
+      "source_sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "line": 58,
+      "declaration": "nativeC60GaugeSlot_injective",
+      "relation": "distinct",
+      "reason": "実C60位相chartの全単射と+1/+2の区別を扱う。集合の座標chart上の逆写像とSelectedV675Spaceの任意射の逆射条件は異なる。",
+      "reviewed_representative_declarations": "nativeC60GaugeSlot_injective / nativeC60GaugeSlot_surjective",
+      "source_sha256": "5bef2fa36087ac89280be7d27380cc37870107ca10c10641bb29a3819fe20ce6",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "line": 43,
+      "declaration": "fivefoldSlotEquiv",
+      "relation": "distinct",
+      "reason": "実C60辺と入力同値から得られるNatIso辺を共通位相座標で結ぶ。辺の型は区別され、既存NatIso pentagonは未証明のnative零重み分類を含まない。",
+      "reviewed_representative_declarations": "fivefoldSlotEquiv / fivefoldCategoricalPentagon / fivefoldDirectPhi_allEdges",
+      "source_sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteContextClosedHigherComparisons.lean",
+      "blob": "82e8d23b96e74a71e93330ab03454d09437250ff",
+      "line": 311,
+      "declaration": "nativeK5BCContext_pack_peiffer",
+      "relation": "distinct",
+      "reason": "明示的に加えたcontext-closed16D比較を持つ別presentationで、AQ15セルのPeiffer観測が有限文脈の群actionに従う。v6.75に同じ比較関係を追加する根拠としては使わない。",
+      "reviewed_representative_declarations": "nativeK5BCContext_pack_peiffer",
+      "source_sha256": "aa2b452c5fe2b79b97cb31347c3f037440b2431843dd2f2e476567820a79600b",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteRelativeKuuExtension.lean",
+      "blob": "67c7b5a5cff0aa2862808a5ed0197ba16db1ac6c",
+      "line": 318,
+      "declaration": "nativeK5AXPeiffer_step_sound",
+      "relation": "distinct",
+      "reason": "任意に宣言した有限相対拡張のうち指定naturality signatureだけについてPeiffer保存を示す。元の幾何学的fillerの自動存在やv6.75商の拡大を主張しない。",
+      "reviewed_representative_declarations": "nativeK5AXPeiffer_step_sound",
+      "source_sha256": "43b33afe73e21b906a9504443ada41b00aa4bfd4c25727e53e1d419911a973a4",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean",
+      "blob": "2e6d06993abdc962ca5ef9003fb43db6692fd4a4",
+      "line": 29,
+      "declaration": "nativeC60NorthWuxingK5_actualFiveStage_obstruction",
+      "relation": "obstruction",
+      "reason": "実north五段階・五sectorを固定してscalar shadow0とnaturality count1、typed normal closure非所属を示す。異なるshadowでの零値はv6.77のWzeroとは別である。",
+      "reviewed_representative_declarations": "nativeC60NorthWuxingK5_actualFiveStage_obstruction / nativeC60NorthWuxingK5_actualFiveSectors_and_gauge",
+      "source_sha256": "91c80af8e163798f92ddd400f39cc934e1a217f9992d8158a0a1b9c98ba57b8a",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean",
+      "blob": "e9bc8cf34d81351c55a95ebdba4c9752ba645fb4",
+      "line": 56,
+      "declaration": "nativeC60NorthWuxingK5_threeGauge_obstructions",
+      "relation": "obstruction",
+      "reason": "実五段階のphase/gauge/wordデータにおいて位相作用、曲率不変性とtyped高次障害を同時保持する。scalar影の等値からraw等値へ一般化しない。",
+      "reviewed_representative_declarations": "nativeC60NorthWuxingK5_threeGauge_obstructions",
+      "source_sha256": "ed58ca45f0672ee1455769a996c6e5aa54a6bcbe82aa2fccd917a678514077e0",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60PhysicalGeneratorFrameObstruction.lean",
+      "blob": "cb9d43f34e5fac5ccba1ad9a5e6c031e504e0191",
+      "line": 135,
+      "declaration": "nativeK5BJPhysicalDefect_right",
+      "relation": "obstruction",
+      "reason": "実right frameに対するPeiffer群actionを元のAS定理から得る。ファイルの非消滅障害は明示された14/15D group receiverに限られ、selectedv675のNat重みzero分類の否定ではない。",
+      "reviewed_representative_declarations": "nativeK5BJPhysicalDefect_right",
+      "source_sha256": "001aa41042c67220085de5b1680fb4bf38abb3fb07e402b0c57938cd1b464f6a",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60PhysicalPeifferCorrectedNaturality.lean",
+      "blob": "b91eaecd5dfbafa22463258728d8761e5d1869d3",
+      "line": 170,
+      "declaration": "nativeK5BMTwoFrame_target_formula",
+      "relation": "distinct",
+      "reason": "補正された15D二枠naturality経路のPeiffer共役公式。そこでのstrict isomorphismは明示BC/AX関係の下での別carrierについてであり、そのinverse関係をv6.75へ流用しない。",
+      "reviewed_representative_declarations": "nativeK5BMTwoFrame_target_formula",
+      "source_sha256": "1997ec058c9fad23935b76113f7a6443336d61e2eb4fd86087696462a10ddec6",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DFiniteCoherenceObstruction.lean",
+      "blob": "ed8de71b58de92fdb92e0c3fd359f99069cff5a3",
+      "line": 286,
+      "declaration": "nativeK5AWNaturality_Peiffer_equal",
+      "relation": "obstruction",
+      "reason": "任意有限presentationのAQ naturailty二経路は同じPeiffer値を持つが、選択したempty-higher拡張ではfillerはない。等しいshadowから一般高次証拠を構成しない制約であり、特定zero grammarの分類は別途必要。",
+      "reviewed_representative_declarations": "nativeK5AWNaturality_Peiffer_equal",
+      "source_sha256": "da77a74097b1cd87783fce6e9b7d21f0bdaca25f6862858ac16cca5a699d1ff6",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "line": 262,
+      "declaration": "nativeK5AQBoundary_history_ne",
+      "relation": "obstruction",
+      "reason": "実14セルfiberに独立なcontext-indexed15セル関係を明示的に加えたAQ商の最小性、Peiffer比較、降下条件とraw history不降下。対象商の関係を勝手に変更しないために別presentationとして保持する。",
+      "reviewed_representative_declarations": "nativeK5AQ_minimal_closed / nativeK5AQ_historyNoDescent",
+      "source_sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FifteenCellPhysicalBridge.lean",
+      "blob": "d449101010ab06465c2ccb6de3d71fdff8d4db9a",
+      "line": 120,
+      "declaration": "nativeK5FifteenSquareExchange",
+      "relation": "obstruction",
+      "reason": "原14セルの整数countが同じでもhistoryが異なり、別途加えた15セルで商classのみ同じになる。conservative grammarの有限filler/retraction不能はそのgrammarに限定される。v6.75Wzero分類の代用ではない。",
+      "reviewed_representative_declarations": "nativeK5Fifteen_relativeNecessity / nativeK5Fifteen_historyNoDescent",
+      "source_sha256": "4a47ec2a971adcd4eea778f8a0a46c08ea64d60dee65cb78127394954f31f9bc",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "line": 79,
+      "declaration": "nativeK5ATContext_history",
+      "relation": "distinct",
+      "reason": "AQの有限左右文脈が非可換wordとPeiffer kernelにどう作用するかを全contextについて構成する。group inverseと順序に関する結果であり、自然数重みを持つnative五セル射をgroupoidにしない。",
+      "reviewed_representative_declarations": "nativeK5ATContext_history / nativeK5ATGroupReceiver_allContexts_iff",
+      "source_sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveStageTypedShell.lean",
+      "blob": "8fe81aefb66486a906fee90c53a835eb99b8dccf",
+      "line": 454,
+      "declaration": "northK5TypedVertex",
+      "relation": "distinct",
+      "reason": "実northの五段階を14通りのbracketingへ展開し、sector列を保持する。型付き物理rootの構成であり、任意のselectedv675商射の重み・逆射の定理ではない。",
+      "reviewed_representative_declarations": "northK5TypedVertex / northK5TypedVertex_physical_five_sectors",
+      "source_sha256": "bc1e55331220e73bb3f86dc2fd321b7754ea5c3de9182e018b021e688855cc1c",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "line": 45,
+      "declaration": "NativeK5StructuralFourteenCell.historyWord",
+      "relation": "obstruction",
+      "reason": "14セル自由群historyの解釈と整数countの盲点、実pasting不等式、有限conservative filler/retraction障害を保持する。一般observer核による同一視を禁じるが、異なるNat値Wの零fiberを直接否定しない。",
+      "reviewed_representative_declarations": "NativeK5StructuralFourteenCell.historyWord / nativeK5FourteenSquareExchange_pastingRaw_ne",
+      "source_sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "line": 73,
+      "declaration": "nativeK5ARWordDefect_left",
+      "relation": "obstruction",
+      "reason": "実context defectsの最小正規群商へAQ historyが降下する一方、raw自由wordへの復元はできない。群商のkernel分類とv6.75の射の零重みidentity分類は異なる。",
+      "reviewed_representative_declarations": "nativeK5ARHistoryKernel_eq_base / nativeK5ARWordClass_not_injective",
+      "source_sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5IndexedFifteenPresentationTransport.lean",
+      "blob": "749f2f99de07e439b78ecc17015851b6844f70f8",
+      "line": 69,
+      "declaration": "nativeK5APChargeEq",
+      "relation": "distinct",
+      "reason": "同じ原14セルfiber上のsingleton-indexed15セルpresentation同士のEquivを、明示charge証拠と実critical pairを保って構成する。別presentation同士のEquivを任意native五セルの逆射へ移せない。",
+      "reviewed_representative_declarations": "nativeK5APPresentationEquiv / nativeK5AP_historyNoDescent",
+      "source_sha256": "17794cb3272ffc11a6aa4bd7b60913022d5fdf127804781f1dba3dcf44e5986d",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "line": 139,
+      "declaration": "nativeK5ASPeiffer_identity",
+      "relation": "distinct",
+      "reason": "実normal subgroupのcrossed module、group exactness、受信群準同型の降下必要十分条件を構成する。群逆元と関係消去条件を前提にしており、selectedv675の未証明逆方向を解決しない。",
+      "reviewed_representative_declarations": "nativeK5ASCrossedModule / nativeK5ASGroupHistoryDescent_iff",
+      "source_sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "review_assertions_only": true
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "line": 123,
+      "declaration": "nativeK5AUComposition_defect_eq",
+      "relation": "distinct",
+      "reason": "実AQ15セルの二経路は同じ群defectを持ち、明示core/whisker条件付きreceiver降下を特徴付ける。Type-valued経路自体を同一化せず、v6.75の単一Wzeroからのidentity分類は含まれない。",
+      "reviewed_representative_declarations": "nativeK5AUComposition_defect_eq / nativeK5AUGroupReceiver_allCells_iff",
+      "source_sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "review_assertions_only": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ACFivePhaseShiftCoherenceV3_6.lean",
+      "blob": "d04ecde0729538aa9c8cbce18d1bd2d27683f99c",
+      "sha256": "ed6d46807ac7d839e6c4467b73ce52f7fcfba038687bfa5810ede3c585c538b1",
+      "bytes": 22659,
+      "line_count": 404,
+      "reviewed_source_hit_count": 106,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 1,
+          "end_line": 37,
+          "sha256": "da444383f3f14277f53f900cebf9148f3ef90700ea04a47df0c892290b7a32a0"
+        },
+        {
+          "start_line": 43,
+          "end_line": 53,
+          "sha256": "6f25df06404d4ef20b6252b1ddb1fe3d866264eae0c95fa9b2bb994f380f0e34"
+        },
+        {
+          "start_line": 54,
+          "end_line": 64,
+          "sha256": "51da2cbfa4adbe4a01d2dbb5a8c50d818806695b12ac72946a25a968cbf51820"
+        },
+        {
+          "start_line": 65,
+          "end_line": 75,
+          "sha256": "59aa6a68ef1ee02dc86e0f85a4da3fffd7c35c16248a3b2139f702bc4f7aad28"
+        },
+        {
+          "start_line": 76,
+          "end_line": 103,
+          "sha256": "b37fac1e30074185fe7643b4d68c8c902b0ca7f317e07f29f24e636139f3239a"
+        },
+        {
+          "start_line": 104,
+          "end_line": 137,
+          "sha256": "3f248bda5323ef76235b7eea8d5c33f15f7f783c571025e6a5748de2f7241245"
+        },
+        {
+          "start_line": 138,
+          "end_line": 171,
+          "sha256": "f91fe8be94b1719e2fcf8654725c94b05f52107a5253b5fda1950263e87b1c7d"
+        },
+        {
+          "start_line": 172,
+          "end_line": 205,
+          "sha256": "094971049c4b2e798c14306a0e202dea96e772583b594ad4229488a55023b13f"
+        },
+        {
+          "start_line": 206,
+          "end_line": 239,
+          "sha256": "76751694bdb151306ec36c0b3543c9ef7107836c878c8509561c56fa4acc6350"
+        },
+        {
+          "start_line": 240,
+          "end_line": 272,
+          "sha256": "589a09e352440cf617159674aa1f0551a8afb6ace5eb385e8663c6f5c027285a"
+        },
+        {
+          "start_line": 273,
+          "end_line": 404,
+          "sha256": "f78867311c65043545aa91ea027f02f75a58e36165690ca6dcba1d15595a88d9"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "sha256": "4e45eff654b6456f77c7f899ca721d945597511dbff2063cd2f9c4e1d1ca9c1d",
+      "bytes": 31926,
+      "line_count": 448,
+      "reviewed_source_hit_count": 17,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 52,
+          "end_line": 65,
+          "sha256": "f3d9a1f8ce99b104e85e7ea8efc15472037913fc6263d695087916fe6f67efff"
+        },
+        {
+          "start_line": 66,
+          "end_line": 81,
+          "sha256": "7628e7ddbbacfd2eb895501e022d818745213747e83f6050c0903b853aa38b57"
+        },
+        {
+          "start_line": 82,
+          "end_line": 95,
+          "sha256": "e94914efe1dde20d9e6fa6f571908f2f4fc26db37281163e3ef97b71f13accce"
+        },
+        {
+          "start_line": 96,
+          "end_line": 101,
+          "sha256": "bcadb09958fd8a2e9da1c80c6fa06cdea645272b14b9a4da812417b14aa1fdb8"
+        },
+        {
+          "start_line": 102,
+          "end_line": 111,
+          "sha256": "0d7281ac9f7eb3301ab3e7233fa03c3731d4d2f046d9f30ed06dcafe1e2522f9"
+        },
+        {
+          "start_line": 315,
+          "end_line": 448,
+          "sha256": "6d69442757048094e1d12b33e5611964c8c611c40702426c1cbd4e0df458c872"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AEOriginalPhiReturnV3_8.lean",
+      "blob": "c6bb72dcd6275ac2d2be47a5d1e2e26c97ebca1a",
+      "sha256": "8eb872ec286cb8639c67fffb87dfeb93fdba2c737d193094b75146f86a1a5498",
+      "bytes": 23307,
+      "line_count": 290,
+      "reviewed_source_hit_count": 5,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 61,
+          "end_line": 77,
+          "sha256": "a88ad6a8df705a5b3cc52338d42852021d5cc07acef8ac9df14c12672f81d829"
+        },
+        {
+          "start_line": 251,
+          "end_line": 290,
+          "sha256": "d1c23ae5adc9f02a137d6826b5be54250101510ecc2a5785a314b30daf1e8299"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "bytes": 8840,
+      "line_count": 195,
+      "reviewed_source_hit_count": 11,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 54,
+          "end_line": 62,
+          "sha256": "5b81769679868533451557dfed1f3361f884ee4a60aa94320e065b48a7544f1b"
+        },
+        {
+          "start_line": 63,
+          "end_line": 76,
+          "sha256": "ebe096dcc76cc129d2753788985a8989259d4ebfa88a8c34ed35211b78694f39"
+        },
+        {
+          "start_line": 77,
+          "end_line": 100,
+          "sha256": "918c64a90351d8d7b167ec541f24b1eccd507c69e2e438244a893652d646be1c"
+        },
+        {
+          "start_line": 101,
+          "end_line": 117,
+          "sha256": "f108588bf8b88e7641fd6fb3d54b6e18faba5a01c04b84ea787b03392758d7a8"
+        },
+        {
+          "start_line": 129,
+          "end_line": 144,
+          "sha256": "df873111a631b171460f60627cbaae630de6659caec4b4ad9c688c0aa368bca5"
+        },
+        {
+          "start_line": 145,
+          "end_line": 195,
+          "sha256": "5a786427645f583331f75f608969148b4f285ba686bf19f27dae83a43bed96cc"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "bytes": 11697,
+      "line_count": 253,
+      "reviewed_source_hit_count": 12,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 70,
+          "end_line": 111,
+          "sha256": "c097f3c892ba74d97d218ae8cb46e9a90e44b0c6041ef376b81f7fb80066d3d2"
+        },
+        {
+          "start_line": 112,
+          "end_line": 137,
+          "sha256": "98eb9c0d46aaf090ee3233fbf8738245de192ee9a771067f117697ffe3bfe940"
+        },
+        {
+          "start_line": 169,
+          "end_line": 215,
+          "sha256": "cbb0fda6861f2fad768c568ae8fea980845ee053e1f7bf8765abbacde64957e8"
+        },
+        {
+          "start_line": 216,
+          "end_line": 253,
+          "sha256": "6356c96e00333484d0232dfc05bf639949b5ba84b3ac19e0613c2dc7085c0b2a"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AHTypedNorthHistoryBridgeV4_1.lean",
+      "blob": "d421ee0450ff27241f0320c458f7b163b4cdb976",
+      "sha256": "cfc49a322b039a66c7be30a9c445cf8e9ba73cc53e3a25fa4c10337e412a6293",
+      "bytes": 9259,
+      "line_count": 207,
+      "reviewed_source_hit_count": 3,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 98,
+          "end_line": 136,
+          "sha256": "d3301412817df2cbbafa7cb79b1c33ecb1bbddcde163fbbf1d54b821b64ae07f"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AIPhysicalThreeCellHistoryV4_2.lean",
+      "blob": "215b2b6498e59674e8aa1d2837434e75d96c4f46",
+      "sha256": "f85b97dbc111720c7a031a5f4211d6aa521664843846c9a1f77cc82fe18bae6c",
+      "bytes": 11219,
+      "line_count": 249,
+      "reviewed_source_hit_count": 2,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 216,
+          "end_line": 249,
+          "sha256": "f9bef9f1339139aa261bd722a44e61b67a3bc19990e68d12aa7d4eb22d1dfee4"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AJPhysicalFourCellReflectionV4_3.lean",
+      "blob": "2c60665ff932b38944ceae5177a2a83cee46ecb0",
+      "sha256": "22359369b247575b2b43d0c3985464841a8a9fc56c11271ba81379d9cb5a707f",
+      "bytes": 9322,
+      "line_count": 206,
+      "reviewed_source_hit_count": 3,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 170,
+          "end_line": 206,
+          "sha256": "9bacb0dedc07164235fb6685faadc674820de131226ececd9d37ff07d549702e"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AKNorthPhysicalInterchangeV4_4.lean",
+      "blob": "57df079e57ee45d1b2ed2725c4a0b299c34e2945",
+      "sha256": "747cc9e26f8506fa38226eda443fa47beec8d1cb3b16dd19e4615d64946a795b",
+      "bytes": 12063,
+      "line_count": 274,
+      "reviewed_source_hit_count": 3,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 240,
+          "end_line": 274,
+          "sha256": "596ef5f50c71dd07fec06e19bd6aad95a578464e6dec7dd6be5ce214048deb5c"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CGUnifiedFivefoldTypedEdgesV4_52.lean",
+      "blob": "88101bb1136e9615a23835eb8b97e042b17fb342",
+      "sha256": "92e5e968db093034b441de10b092c166aed1ba73eb7a6a04a552328ed6378d59",
+      "bytes": 10445,
+      "line_count": 231,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 201,
+          "end_line": 231,
+          "sha256": "094fffef256c870d58888302f410b98dda64f96ed8a67ad54a466f860bae2eed"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeInfiniteFiberV6_0.lean",
+      "blob": "23c207c01d74e37b959c4203e9c0b24034e9e091",
+      "sha256": "a1ae240dcd88640e4581df93044a71b7eae9161150f739a25116cce42a169c8b",
+      "bytes": 10293,
+      "line_count": 239,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 38,
+          "end_line": 50,
+          "sha256": "ab9a7e4f775a00e0dd7abd09b9a73fb5bcb52ca48a8e2b1007dbfba03759a4c6"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "bytes": 16008,
+      "line_count": 348,
+      "reviewed_source_hit_count": 19,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 105,
+          "end_line": 116,
+          "sha256": "f9a674eeef2e49e77ea66eba27e10aaf113706cb8e53c3238662bdedde22ead8"
+        },
+        {
+          "start_line": 117,
+          "end_line": 130,
+          "sha256": "840efb52b1b939cf5e487bfcfde74a788f3f6765edf74e1dd9f08f3a5bd78408"
+        },
+        {
+          "start_line": 131,
+          "end_line": 141,
+          "sha256": "1c611ad494d9869426bfba53b6658f7c14eadfaf75523ee158aeaaa83d2256f9"
+        },
+        {
+          "start_line": 142,
+          "end_line": 151,
+          "sha256": "f7bc4396dc984bc2b937b85fbde35dc591baa1c9a5a67b70a74c8c450cb4d24e"
+        },
+        {
+          "start_line": 196,
+          "end_line": 215,
+          "sha256": "472f780c8f1fba0011890267ad17e7a56871f38b562b841ef701f090243da1be"
+        },
+        {
+          "start_line": 234,
+          "end_line": 251,
+          "sha256": "6918ba05f2e997a3de0c0db79bde4dc55e939f19b12a4a73e1b80dfed9f68a25"
+        },
+        {
+          "start_line": 252,
+          "end_line": 272,
+          "sha256": "f92a40fc79de6058e3dda884bc9282dbb88ec607f558db74711e233cfa5fdc9e"
+        },
+        {
+          "start_line": 273,
+          "end_line": 348,
+          "sha256": "e8c49eb3204b57c0ddc903d85e5cd8229764a41f0c66f9f069d7178da7970ad8"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "sha256": "5bef2fa36087ac89280be7d27380cc37870107ca10c10641bb29a3819fe20ce6",
+      "bytes": 5422,
+      "line_count": 137,
+      "reviewed_source_hit_count": 6,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 58,
+          "end_line": 67,
+          "sha256": "0d56cd9b15a8b535f18c35df3363048890533723ab504ded8e2cf71353b853b2"
+        },
+        {
+          "start_line": 106,
+          "end_line": 110,
+          "sha256": "2e3319d323184b79a6c4e4453bf94db3a447d1092ec7c71cfa1849492e1db60f"
+        },
+        {
+          "start_line": 116,
+          "end_line": 137,
+          "sha256": "afb26e5525798c7310795d9bba14a4d69a04358fe791a70856a9484c6992c8ee"
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "sha256": "39d4e4911b4d344d3b136b7f85daa186b2a9b93b6c82713ac83392a27ab75389",
+      "bytes": 12087,
+      "line_count": 308,
+      "reviewed_source_hit_count": 20,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 43,
+          "end_line": 62,
+          "sha256": "258d35ca1c10c79f0eff3096ab521c7cbff717112f48c895811c1cb7463ed2ce"
+        },
+        {
+          "start_line": 63,
+          "end_line": 78,
+          "sha256": "388b056ddc5cfd5039c8c93f887460cc71e7f99b52433620d387b737e906ff65"
+        },
+        {
+          "start_line": 79,
+          "end_line": 82,
+          "sha256": "71c9a08c7cabb6b7f4f67fe9b32f4a1494ff0ea3016f7081e5863cdb23f8f9a5"
+        },
+        {
+          "start_line": 83,
+          "end_line": 95,
+          "sha256": "3452dddc159792245a236c0216cd1517f4d4db04aeab22a985a724db937d2b7b"
+        },
+        {
+          "start_line": 135,
+          "end_line": 155,
+          "sha256": "03859b6a6d9087f6fd1d9f32d4cc2ec338b626572e3594915ddc00b430d823b4"
+        },
+        {
+          "start_line": 255,
+          "end_line": 272,
+          "sha256": "1c24a0403927c6f080af12fba3a593388556a1255946b81b63cb4a4d16b62b46"
+        },
+        {
+          "start_line": 273,
+          "end_line": 308,
+          "sha256": "a465392fbc501dfe8014f3608a6aa0ccb40de05de593a4c0be70aa8c38173159"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteContextClosedHigherComparisons.lean",
+      "blob": "82e8d23b96e74a71e93330ab03454d09437250ff",
+      "sha256": "aa2b452c5fe2b79b97cb31347c3f037440b2431843dd2f2e476567820a79600b",
+      "bytes": 21179,
+      "line_count": 478,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 299,
+          "end_line": 312,
+          "sha256": "2c56212e85f753f37339fe63ccd661108cce7d883d82f71df981b1036894034d"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteRelativeKuuExtension.lean",
+      "blob": "67c7b5a5cff0aa2862808a5ed0197ba16db1ac6c",
+      "sha256": "43b33afe73e21b906a9504443ada41b00aa4bfd4c25727e53e1d419911a973a4",
+      "bytes": 18535,
+      "line_count": 426,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 309,
+          "end_line": 321,
+          "sha256": "309650b75dde6c2b28ce15cd9d5fd56327cc3c7beb35aca4116ca513055a758f"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean",
+      "blob": "2e6d06993abdc962ca5ef9003fb43db6692fd4a4",
+      "sha256": "91c80af8e163798f92ddd400f39cc934e1a217f9992d8158a0a1b9c98ba57b8a",
+      "bytes": 4142,
+      "line_count": 95,
+      "reviewed_source_hit_count": 8,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 29,
+          "end_line": 63,
+          "sha256": "8a49f2c5c2bdae541c61cd2ac57323517c0b8aa1d57d841983056a4302989cb9"
+        },
+        {
+          "start_line": 64,
+          "end_line": 95,
+          "sha256": "0dab6930f46ef454b1a0bfd37d089c92a392384f1d9f12e1a85195be537ef91b"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean",
+      "blob": "e9bc8cf34d81351c55a95ebdba4c9752ba645fb4",
+      "sha256": "ed58ca45f0672ee1455769a996c6e5aa54a6bcbe82aa2fccd917a678514077e0",
+      "bytes": 3653,
+      "line_count": 87,
+      "reviewed_source_hit_count": 2,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 56,
+          "end_line": 87,
+          "sha256": "9db6cc15bf033de29c15690d98a681046661af0b3c8750556867579c7f21f2e4"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60PhysicalGeneratorFrameObstruction.lean",
+      "blob": "cb9d43f34e5fac5ccba1ad9a5e6c031e504e0191",
+      "sha256": "001aa41042c67220085de5b1680fb4bf38abb3fb07e402b0c57938cd1b464f6a",
+      "bytes": 12358,
+      "line_count": 275,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 130,
+          "end_line": 139,
+          "sha256": "f2a73314012d6c014cfa2a252d6f4dbd110d50a4a30ad86ad4f930c4d6ced972"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60PhysicalPeifferCorrectedNaturality.lean",
+      "blob": "b91eaecd5dfbafa22463258728d8761e5d1869d3",
+      "sha256": "1997ec058c9fad23935b76113f7a6443336d61e2eb4fd86087696462a10ddec6",
+      "bytes": 15783,
+      "line_count": 353,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 151,
+          "end_line": 175,
+          "sha256": "7e0e6ff761a76665058badb566f090819cdc48371f2a4b05e4b8f6a93a7441a3"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DFiniteCoherenceObstruction.lean",
+      "blob": "ed8de71b58de92fdb92e0c3fd359f99069cff5a3",
+      "sha256": "da77a74097b1cd87783fce6e9b7d21f0bdaca25f6862858ac16cca5a699d1ff6",
+      "bytes": 14812,
+      "line_count": 339,
+      "reviewed_source_hit_count": 1,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 275,
+          "end_line": 292,
+          "sha256": "99b1eedbf30cbd9500d10eb5771c9b81a62737bc9e5ac151c6dce6744aa0f510"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "sha256": "41452674b6f2226c40a80c7ee259892c3a5482b2cea1c6d890f7faea44742571",
+      "bytes": 24588,
+      "line_count": 607,
+      "reviewed_source_hit_count": 11,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 256,
+          "end_line": 265,
+          "sha256": "741b431fe94916bb8fe4b4ecf9634af5936568724a2398c3cdcd6958f418cb30"
+        },
+        {
+          "start_line": 395,
+          "end_line": 423,
+          "sha256": "6c2d2b0ec0aed7bbdc3723a6d9129e596d0ee7000ee546e6856cbcc56a6d21e2"
+        },
+        {
+          "start_line": 446,
+          "end_line": 462,
+          "sha256": "b445644d4dd3d1773b466fa2ca2c382b0459d9ca1e238f99e92ff5d92b50b243"
+        },
+        {
+          "start_line": 498,
+          "end_line": 517,
+          "sha256": "e5b9897841515e8bb9bea318035d64dfcad69d7fdcae6d816fba67a33a1b09ec"
+        },
+        {
+          "start_line": 518,
+          "end_line": 532,
+          "sha256": "bbf34be0a56486a2fcd95c87025fb8a59ac06d650cbd9bb9af808d359ac57fbd"
+        },
+        {
+          "start_line": 548,
+          "end_line": 607,
+          "sha256": "bb63f8dd478e7df5ef96e97e4da80a013d83b237d8d5c2da1cfcc25b9b7d2b8b"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FifteenCellPhysicalBridge.lean",
+      "blob": "d449101010ab06465c2ccb6de3d71fdff8d4db9a",
+      "sha256": "4a47ec2a971adcd4eea778f8a0a46c08ea64d60dee65cb78127394954f31f9bc",
+      "bytes": 14192,
+      "line_count": 333,
+      "reviewed_source_hit_count": 9,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 114,
+          "end_line": 124,
+          "sha256": "d491604596d9670498defbfae6c4661622e3f2322bb2f6f0450525202bdbbf94"
+        },
+        {
+          "start_line": 125,
+          "end_line": 131,
+          "sha256": "7309c17809867241583915ec7f25ecf7baca59319695ade79696e545140a480c"
+        },
+        {
+          "start_line": 132,
+          "end_line": 146,
+          "sha256": "fb34f02398becfee670fe323e958a53357580aadd3864b214c4c965b0c67f076"
+        },
+        {
+          "start_line": 147,
+          "end_line": 161,
+          "sha256": "0a90fabf569a36525bed5cf897492c2a8f1e44f7fcc751f4bc79d0c4d9b91118"
+        },
+        {
+          "start_line": 162,
+          "end_line": 181,
+          "sha256": "9492ab4725f81b5962ef77623e1beab2638b1126b92592139141afa67446cc7c"
+        },
+        {
+          "start_line": 197,
+          "end_line": 209,
+          "sha256": "0543fc05fe0bdfd86f88a3ad3e62e46c4d6d06a67d766d929de65953d71709e6"
+        },
+        {
+          "start_line": 242,
+          "end_line": 272,
+          "sha256": "45487f9c9589964aeb362c2ddedb7ed3a8182f0c7c20e0286978ea6614e23928"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "sha256": "c72960d7711b77734178e22a2c372dd47930d86f958f4039bfc52f3c11541740",
+      "bytes": 15858,
+      "line_count": 387,
+      "reviewed_source_hit_count": 22,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 79,
+          "end_line": 109,
+          "sha256": "d3d7cf48713cec51a5faefa4e9ca5a7dd2c1ed6ac9e30615698e653f21baefbf"
+        },
+        {
+          "start_line": 139,
+          "end_line": 167,
+          "sha256": "f2f4bb913c93a9096632a9ec85da961a25f97e64a28fe497ef4eec5fd2c4b88e"
+        },
+        {
+          "start_line": 193,
+          "end_line": 205,
+          "sha256": "3acbf9b0ad3b54a7529b2094629fcc83cfc2d57d6a570d6cd902bebc4ea1d47b"
+        },
+        {
+          "start_line": 206,
+          "end_line": 223,
+          "sha256": "53f65f69e6c650402d86d4bbfbaf34c4e0b1872b040954e5b3bf4ccb22f74596"
+        },
+        {
+          "start_line": 247,
+          "end_line": 264,
+          "sha256": "983acb1fde7e481b80d92413e3dfa54f764eaa35c41139433a6ea8b6c692f045"
+        },
+        {
+          "start_line": 265,
+          "end_line": 282,
+          "sha256": "657add20ac2ef74a28166296fe733dae6b87de9a545018c450e61daf04c50f6d"
+        },
+        {
+          "start_line": 296,
+          "end_line": 317,
+          "sha256": "ca9006e5750b8ab0b96df0c630f22619d035745206a4ea3dfd38c5a0a6824d02"
+        },
+        {
+          "start_line": 318,
+          "end_line": 345,
+          "sha256": "116e38c568e90c24fde894c98f9f3243767c43521c14189918c735f784ba3504"
+        },
+        {
+          "start_line": 346,
+          "end_line": 387,
+          "sha256": "7eceaffa86191e167818115ec9ef35c77dd14f2ad0c7eca12ae38e29ff68824a"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveStageTypedShell.lean",
+      "blob": "8fe81aefb66486a906fee90c53a835eb99b8dccf",
+      "sha256": "bc1e55331220e73bb3f86dc2fd321b7754ea5c3de9182e018b021e688855cc1c",
+      "bytes": 21155,
+      "line_count": 485,
+      "reviewed_source_hit_count": 4,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 454,
+          "end_line": 459,
+          "sha256": "9b523f6e19f1575b551ebb30cc20d504d788c538e595f7315761b6e4df674ed6"
+        },
+        {
+          "start_line": 460,
+          "end_line": 485,
+          "sha256": "97b1223a7a37b680f222bdcf357707f6b9f8fdddbb574137555de807963cb821"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "sha256": "e48f77eb0bcd1efd79d1dd9cca53c5033e4a0c3a59893ce6e7f5126654308874",
+      "bytes": 15674,
+      "line_count": 352,
+      "reviewed_source_hit_count": 21,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 45,
+          "end_line": 92,
+          "sha256": "239c4026653b53900ab6d0c137b3610b156aa10c3726932ddbd6e1ce39f0b61a"
+        },
+        {
+          "start_line": 186,
+          "end_line": 192,
+          "sha256": "3f220d6ccd64dac54c12dbaf61ed969aec9652524fdf4ec33639eb7708653b1f"
+        },
+        {
+          "start_line": 208,
+          "end_line": 222,
+          "sha256": "ad9f6ad53eae5d4b99ed27b18e7a6063bba6903d197798095480c0341571e5cd"
+        },
+        {
+          "start_line": 223,
+          "end_line": 235,
+          "sha256": "190ab5afb8bbb00c27773dd5f6a7d567c6025c5895c785c7d9369e93c5bb05b2"
+        },
+        {
+          "start_line": 236,
+          "end_line": 257,
+          "sha256": "b12ce26597023e20817a7137d9e72898c3361aeaffa2f285bd69118835489b98"
+        },
+        {
+          "start_line": 258,
+          "end_line": 296,
+          "sha256": "b9b1ae050b059599b27e9f72cf23d92bd5c35c888c60701baaf64358bb760074"
+        },
+        {
+          "start_line": 308,
+          "end_line": 313,
+          "sha256": "7f8801afd7528f63d9385fb272afddc718d6e43c87816bf4c9c4fcbb099ff472"
+        },
+        {
+          "start_line": 314,
+          "end_line": 319,
+          "sha256": "2ace3a39490856fb7d5d8894e66c56668df59e237616392260543f8cf6adc038"
+        },
+        {
+          "start_line": 320,
+          "end_line": 352,
+          "sha256": "03d7fbf96442c2ec8609fd80fc5df7a3d794871dd29193e1cc9724ea5a530a00"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "sha256": "efed1739d9c37b1d7ee5eb9efc381e53064b7319fe67c302a2a91bd041355bb5",
+      "bytes": 17335,
+      "line_count": 426,
+      "reviewed_source_hit_count": 30,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 73,
+          "end_line": 86,
+          "sha256": "5364c1913e80e4fec6f0db3ff9578a83ed1177239056b75da0e07ce280e9bcd3"
+        },
+        {
+          "start_line": 87,
+          "end_line": 104,
+          "sha256": "7eef1a5edf1626468ec1327fabf3bfc835aa9047a849fa30aff0dd68c2023575"
+        },
+        {
+          "start_line": 166,
+          "end_line": 197,
+          "sha256": "6a3076335d96c21a693099125383e50b9239a765c83ce225d0855abe227eb67a"
+        },
+        {
+          "start_line": 198,
+          "end_line": 219,
+          "sha256": "025c9771962b3ddd0f60ab884642815baa5dd4272673f27411ad59fc2bc0c776"
+        },
+        {
+          "start_line": 220,
+          "end_line": 235,
+          "sha256": "a6b505299a11f10b57aa6e7f8171f6d1a659f2adfa09d9c618d5a6a643b3cd05"
+        },
+        {
+          "start_line": 276,
+          "end_line": 285,
+          "sha256": "8bcf51eb2f3a94b5ae92730ea99aaa24b7ce7e723b0dc206367be8c7df3d2f4d"
+        },
+        {
+          "start_line": 286,
+          "end_line": 293,
+          "sha256": "de781cd28dfa60a6b4514a92bc3bf7ef5a6413f16c90e8c1253ca419bb61a484"
+        },
+        {
+          "start_line": 294,
+          "end_line": 310,
+          "sha256": "d1722b6494c34dea6fed67e0233e5e0fcfc7a1e70166e6c48db2c5b5fb1acc9b"
+        },
+        {
+          "start_line": 311,
+          "end_line": 328,
+          "sha256": "9c8edf1bf68f255102e376459c967d3cbcdae8dbcdafc1536615f621ee0afe2e"
+        },
+        {
+          "start_line": 329,
+          "end_line": 337,
+          "sha256": "57790ee877221cb385fc510c7fb6459e0022052e06cb09d95fb21b6a7d499cf7"
+        },
+        {
+          "start_line": 338,
+          "end_line": 355,
+          "sha256": "b3390c333ee811900c00d100b1ccb89e479f756667d2e03467725221cba7169b"
+        },
+        {
+          "start_line": 367,
+          "end_line": 381,
+          "sha256": "07e158b0e78b1e567510265f999dee66dd0ef55f2a11cd507bb008f9f062b51e"
+        },
+        {
+          "start_line": 382,
+          "end_line": 386,
+          "sha256": "47cc005836d77b3d20e91a9650aa630133f6cda26514da7e2449594342b1cf5c"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5IndexedFifteenPresentationTransport.lean",
+      "blob": "749f2f99de07e439b78ecc17015851b6844f70f8",
+      "sha256": "17794cb3272ffc11a6aa4bd7b60913022d5fdf127804781f1dba3dcf44e5986d",
+      "bytes": 10319,
+      "line_count": 250,
+      "reviewed_source_hit_count": 4,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 64,
+          "end_line": 72,
+          "sha256": "16b7b6f611ba7191aa6009b24ef05ff4098664b4d43e9acece14a440ddae834c"
+        },
+        {
+          "start_line": 87,
+          "end_line": 99,
+          "sha256": "201c7b9dab4dcbaaf63b9e33a2445dd6ce4e1a32244f7cc2d9039895a1675ce4"
+        },
+        {
+          "start_line": 151,
+          "end_line": 165,
+          "sha256": "5fa4249bfcf58f386093b6d68178f369f83c3e967ce9c992553c1f718b64a64f"
+        },
+        {
+          "start_line": 166,
+          "end_line": 198,
+          "sha256": "4512ef614667c85c89cab46ebc8a188d7a23cf55d5159c042beb0bb9f579a815"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "bytes": 16796,
+      "line_count": 397,
+      "reviewed_source_hit_count": 23,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 139,
+          "end_line": 148,
+          "sha256": "3d37e9af68f97a9a83fead4fa359ea6f6235dd8e9039c9814f69aa6e2d9c5632"
+        },
+        {
+          "start_line": 149,
+          "end_line": 161,
+          "sha256": "0c3c4923731ca14ab36c9eb116cbc23403cb474dddd30b3b1061da40b831daa2"
+        },
+        {
+          "start_line": 162,
+          "end_line": 176,
+          "sha256": "3e14b908e24a67b7b5fa55883b34620007e8a37a1e47b74be339ae826a4776a3"
+        },
+        {
+          "start_line": 193,
+          "end_line": 207,
+          "sha256": "9def59f6b4137db741acb0bde8c5de8562cec457701c433563bded5b30509b9a"
+        },
+        {
+          "start_line": 208,
+          "end_line": 228,
+          "sha256": "aa72e5c0b0104ef204b81e055c73c2e0f7c6d75cc9928e18298a536003502aa2"
+        },
+        {
+          "start_line": 229,
+          "end_line": 239,
+          "sha256": "aabf0f234bf1f9a9478c17d84dd1a9d6c4cc84f4936e31bf8239f6444417279a"
+        },
+        {
+          "start_line": 240,
+          "end_line": 251,
+          "sha256": "e230d7ffa12fc7f4530a147bf76f6ddd5c5e4188ac09376775b0a0400046c5bf"
+        },
+        {
+          "start_line": 269,
+          "end_line": 278,
+          "sha256": "ec19f0cba215e60c5a8b0283a79e5a30cf91e40f38698cfa1be93d3a9ddd7f49"
+        },
+        {
+          "start_line": 286,
+          "end_line": 312,
+          "sha256": "ef531ab5959754664a47ceb5a5097a38a3cd68b3669e04a75831057006b0a545"
+        },
+        {
+          "start_line": 313,
+          "end_line": 356,
+          "sha256": "32aa94ba045a2e8d48c05c6303dafbb63995aa9c886fd155caa92f40a3c8fe78"
+        },
+        {
+          "start_line": 357,
+          "end_line": 397,
+          "sha256": "9de61ab212449eed2d0fded21802cfe11753c13ce8c167e080ef71bc872b7ae6"
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "bytes": 18951,
+      "line_count": 427,
+      "reviewed_source_hit_count": 13,
+      "reviewed_enclosing_declaration_spans": [
+        {
+          "start_line": 123,
+          "end_line": 135,
+          "sha256": "9b40da07c980adbce969babc945bfc208199cf889f76751980c2cd63139b4a88"
+        },
+        {
+          "start_line": 136,
+          "end_line": 165,
+          "sha256": "92f43cbd567f1de8b4d5d28e84eab86ad35657502a2f56861b9fbaf61ac25b60"
+        },
+        {
+          "start_line": 166,
+          "end_line": 182,
+          "sha256": "46a9994195d02675312907ac4643cfb2b209c584017089b9c5403bea08ac30ae"
+        },
+        {
+          "start_line": 235,
+          "end_line": 254,
+          "sha256": "db87d9798e02cd6c8a20df2aaf73395125b6ab4478a51b868e80d569d0511251"
+        },
+        {
+          "start_line": 281,
+          "end_line": 292,
+          "sha256": "c3af7d358ba2900628b5d65f6592d52021064c3d1b316de07682b4f0d83228a4"
+        },
+        {
+          "start_line": 348,
+          "end_line": 379,
+          "sha256": "9aa31bb44b27a154d93f6af08d57505809bd57e35522789ff7e893e508b38056"
+        },
+        {
+          "start_line": 380,
+          "end_line": 427,
+          "sha256": "393ab70f81d366fcc498b9e9d7c7e71bbde09ebe29ef8e46f30f352da0f0ca92"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "anchor_count": 67,
+    "legacy_file_count": 30,
+    "source_blob_matches": 30,
+    "target_duplicate_found_in_reviewed_scope": false,
+    "target_counterexample_found_in_reviewed_scope": false,
+    "direct_forward_consequence": "W(id)=0 and W(comp)=W(u)+W(v) from v6.77 imply inverse→zero and positive weight→noninvertible by Nat nonnegativity. This is reuse/direct derivation, not the residual target reviewed here.",
+    "residual_unproved": "zero weight→object equality plus eqToHom on arbitrary selectedv675 arrows",
+    "scope_cautions": [
+      "AQ/AR/AS/AT/AU 14–15D group shadows are different carriers and relations.",
+      "Given NatIso/equivalence data do not establish inverses for native five-cell witnesses.",
+      "Old18D joint-faithfulness requires primitive-unit and bracket/history hypotheses.",
+      "Scalar shadow equality and raw proof equality are not identified.",
+      "No missing or zero-hit query is treated as semantic novelty certification."
+    ]
+  },
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "merge_authority": false,
+  "review_assertions_only": true,
+  "review_digest": "42eb2d0c838f82faf67555e6907d316824d1782ecf76426dac02b91ff7abf06f"
+}
