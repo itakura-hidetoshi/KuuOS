@@ -1,0 +1,422 @@
+{
+  "actual_canonical_finite_decision_rederived": true,
+  "actual_retained_active_inference_called": true,
+  "advisory_policy": "SLOW_DOWN_AND_REOBSERVE",
+  "advisory_sha256": "533b08813ee75e6e878d19bc2b8945aa30cb46e01dc5a725a7fc84fc8feccf47",
+  "all_eight_training_coordinates_failed_five_percent_admission": true,
+  "all_required_workflow_steps": "SUCCESS",
+  "all_six_arm_permutations": true,
+  "artifact_id": 16652186365,
+  "authority": false,
+  "byte_audit": {
+    "all_artifact_receipt_and_Git_bytes_match": true,
+    "artifact_bytes": 81377,
+    "artifact_members": 23,
+    "artifact_sha256": "f05c6658e48fee0c4cde5273a14f2c25a6a68be2c28d9f04074f927734798bc6",
+    "git_blobs": 24,
+    "receipt_blob": "39220cb2cf1447bac4b1052fd7b081375609eb89",
+    "receipt_sha256": "35e5909e0b2fb271fc5cca4911e436ab9ecd4c49b4cbd50a274d939957df8799",
+    "status": "PASS",
+    "zip_CRC": "PASS"
+  },
+  "candidate": "2313fe94599a4a193bc3ee7d58a67d8b7bc79aa3",
+  "candidate_sources": {
+    "r66_r17_r10_acceptance_serialization.py": {
+      "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+      "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+    },
+    "r66_r17_r10_native_cost_observer.py": {
+      "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+      "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+    },
+    "r66_r17_r11_serializer_selection.py": {
+      "git_blob": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+      "sha256": "742bbaecb78dd42547ca09c3324949b63f8ae2e16b989d43432c9fc0ca0ca5bd"
+    },
+    "r66_r17_r14_active_observation.py": {
+      "git_blob": "082d0eda5ede898073d32ee7fdd1f127260b1af4",
+      "sha256": "5f3eef821d8d9e02946f024e0b6103de95560ca945f15bde8989755183dc4b81"
+    },
+    "r66_r17_r14_native_cost_observer.py": {
+      "git_blob": "ef6edc70f2fcd93abbe4be69d73b65902ef7b283",
+      "sha256": "419e00c887bc5b96206f27904adfecd9838b390b06389a209456cf6a88ff5dc7"
+    },
+    "r66_r17_r14_observer_selection.py": {
+      "git_blob": "afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e",
+      "sha256": "5bfe34bc8e2ee83d8593b2a834ee657127bff681f261306100189083c973ccdc"
+    },
+    "r66_r17_r8_native_cost_observer.py": {
+      "git_blob": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0",
+      "sha256": "aa05704db6a982675fb9137332143f4437acf3317bd89a56096c86e438a55e86"
+    }
+  },
+  "candidate_tree": "44b26f59d90e7fb54413d7355883d31774e0130a",
+  "complete_signed_journal_inputs": true,
+  "completed_at_jst": "2026-12-13T11:32:57+09:00",
+  "completed_at_utc": "2026-12-13T02:32:57Z",
+  "current_main_certified": false,
+  "date_jst": "2026-12-13",
+  "diagnostic_result": "R66_R17_R14_DIAGNOSTIC_OBSERVATION_COMPLETE",
+  "evidence_commit": "6aa708201e4dffa36d1229ff1ba3ede15543b73c",
+  "evidence_directory": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r14-active-observation-49056817328-1",
+  "evidence_tree": "ad8a3e438783b4422b9efbda559b87798feaa1a7",
+  "existing_AGENTS_development_write_permission": {
+    "AGENTS_blob": "ebd3c63700bf9c1ba0dd05116e71a94b3371c0bb",
+    "changed_in_this_R14_candidate": false,
+    "main": "dac30d758687068bb4b3816d3847077323d26aa1",
+    "verified_by_GitHub_MCP": true
+  },
+  "frozen_before_heldout_materialization": true,
+  "full_Git_inventory": {
+    "r66-r17-r13-r12-prior-audit.json": {
+      "bytes": 9693,
+      "git_blob": "732766a97c727c6c148dc23cb0ddb4d49ccd4136",
+      "sha256": "18813b3581a0c4899e2bf0c6836ea59b785f4bd48279b60be089cbf03d5208fd"
+    },
+    "r66-r17-r14-active-observation-selftest-normal.json": {
+      "bytes": 3318,
+      "git_blob": "44c99d5c6cc57b50738f57eda01fbe8dd490f588",
+      "sha256": "9bbc4abaacd25c4ca4e67846dac40ed8885a33817c2056225004634bfec9e623"
+    },
+    "r66-r17-r14-active-observation-selftest-optimized.json": {
+      "bytes": 3318,
+      "git_blob": "44c99d5c6cc57b50738f57eda01fbe8dd490f588",
+      "sha256": "9bbc4abaacd25c4ca4e67846dac40ed8885a33817c2056225004634bfec9e623"
+    },
+    "r66-r17-r14-active-observation.json": {
+      "bytes": 31528,
+      "git_blob": "9ad132abe2ba9b51033a67320537bcd167555d42",
+      "sha256": "533b08813ee75e6e878d19bc2b8945aa30cb46e01dc5a725a7fc84fc8feccf47"
+    },
+    "r66-r17-r14-input-artifacts.json": {
+      "bytes": 612,
+      "git_blob": "0a4bd93f6125d4b9c2392f5e8b8746471edb32b3",
+      "sha256": "40403e5088568c0577afca7e5581fed55c59fc673b8c1c5ff2eb35c7c9e942a0"
+    },
+    "r66-r17-r14-observer-frozen.json": {
+      "bytes": 18635,
+      "git_blob": "e0db852113f13304e8e3f80523945de56ea42d0d",
+      "sha256": "f87e23d90e1baa728e8c06007f0b81a6dce3d0b616fdb2f70050e0269072734a"
+    },
+    "r66-r17-r14-observer-heldout-normal.json": {
+      "bytes": 146123,
+      "git_blob": "921f58551e8c027a6f87f104177f5a22135748af",
+      "sha256": "21a2e1d3c163100bcdc2b824e549ea605312916885fc49c75529202231b9e12c"
+    },
+    "r66-r17-r14-observer-heldout-optimized.json": {
+      "bytes": 146161,
+      "git_blob": "0abc31f0f8e3b8a2aa1e3c6ed0a00f55788245f8",
+      "sha256": "98de584927c175ccc851b668b088d7ad7d459585de736aa968c51cdb834bd261"
+    },
+    "r66-r17-r14-observer-plan.json": {
+      "bytes": 7189,
+      "git_blob": "7c7d0c90b244a137a0c4f45a6c6b9576b21861ff",
+      "sha256": "a2d71e78a96921079414822d719286e98145db45727130905c80f59f6015eec6"
+    },
+    "r66-r17-r14-observer-probe-normal.json": {
+      "bytes": 1117,
+      "git_blob": "cf3b8961daceeed3d83c91b76112e51d9d40cee4",
+      "sha256": "6fe66869209eb68aee0d982783823343ed3472e64346f2c0878ea2042dabe236"
+    },
+    "r66-r17-r14-observer-probe-optimized.json": {
+      "bytes": 1117,
+      "git_blob": "cf3b8961daceeed3d83c91b76112e51d9d40cee4",
+      "sha256": "6fe66869209eb68aee0d982783823343ed3472e64346f2c0878ea2042dabe236"
+    },
+    "r66-r17-r14-observer-selection-selftest-normal.json": {
+      "bytes": 1856,
+      "git_blob": "a7c9933b777e2814a6cea3173e958659b7905148",
+      "sha256": "37d0e5a2e8b1b927e8597474024f466ec450706ef7198413129a3f770116627d"
+    },
+    "r66-r17-r14-observer-selection-selftest-optimized.json": {
+      "bytes": 1856,
+      "git_blob": "a7c9933b777e2814a6cea3173e958659b7905148",
+      "sha256": "37d0e5a2e8b1b927e8597474024f466ec450706ef7198413129a3f770116627d"
+    },
+    "r66-r17-r14-observer-train-normal.json": {
+      "bytes": 291286,
+      "git_blob": "c0388bc1b666c7b07e6b167668a95bcdf6b7d2ef",
+      "sha256": "50db4cfc81306be3ca92b704c1aa455aae9473ee09cac387594502f5b2b2c0e3"
+    },
+    "r66-r17-r14-observer-train-optimized.json": {
+      "bytes": 291360,
+      "git_blob": "23e1bd0a8f4864a8104b144b8ad63772e9cf58f6",
+      "sha256": "e437476311c32f905c994c3fc38ef515806aec622a3884099fe82cf926fc0f2f"
+    },
+    "r66-r17-r14-result.json": {
+      "bytes": 11730,
+      "git_blob": "27ef65e1fc3e5c92b648cc257915fb6c54488004",
+      "sha256": "81836ee890170e592b171c73396a23b562405864f72623fe52bacba141185a92"
+    },
+    "r66-r17-r14-stage-advise.json": {
+      "bytes": 1426,
+      "git_blob": "5ada2f95a8e59930abe759206f9e53f4c4ae315c",
+      "sha256": "2eaf54b239dd6938c154f92ae473563aaf54288cba8dbb688b0cdf3eb7415648"
+    },
+    "r66-r17-r14-stage-freeze.json": {
+      "bytes": 1425,
+      "git_blob": "8145b76ca92c6edadee1d756b8adaa22c26bfaf8",
+      "sha256": "feb7ae53eef92a143b967baec98888bc03cb447c61c121b8c0ced9aef7545d39"
+    },
+    "r66-r17-r14-stage-observe-heldout-normal.json": {
+      "bytes": 1452,
+      "git_blob": "59649925207ba2559157cdcd03aa9e97966262d2",
+      "sha256": "cbcfa31191898e374528c22b806dfcb7ace2d272b2422cc9978146a1dd46870f"
+    },
+    "r66-r17-r14-stage-observe-heldout-optimized.json": {
+      "bytes": 1459,
+      "git_blob": "049bdf6aafd3c76dc8feb94f920b0b2ae7c8410c",
+      "sha256": "16520ddaebc0f1a7e4d53caf51ba6153b80316b4b7e5b298bf579f9eebcfbe65"
+    },
+    "r66-r17-r14-stage-observe-train-normal.json": {
+      "bytes": 1449,
+      "git_blob": "dca16847ecff98fab40ee569a141013127ada09d",
+      "sha256": "c47a82bc860e7dd4876ad26ad969d1ebf6eb9e189f36f06e5f96365904a1432e"
+    },
+    "r66-r17-r14-stage-observe-train-optimized.json": {
+      "bytes": 1455,
+      "git_blob": "813b3561af8c1e174f57af19d6c970610345201c",
+      "sha256": "68c8617c0973406348c1d520fd2e7178af0906c83d8556bb6f25c093a449496b"
+    },
+    "r66-r17-r14-stage-qualify.json": {
+      "bytes": 1426,
+      "git_blob": "46248fc30c7c90f361ea219ae968d037305c3a03",
+      "sha256": "7d63bae053939c7385fc57be95e2f85a86fc8a2bc322ea2db502412e3ab1ded0"
+    },
+    "receipt.json": {
+      "bytes": 14400,
+      "git_blob": "39220cb2cf1447bac4b1052fd7b081375609eb89",
+      "sha256": "35e5909e0b2fb271fc5cca4911e436ab9ecd4c49b4cbd50a274d939957df8799"
+    }
+  },
+  "headroom_135_certified": false,
+  "heldout_atomic_acceptance_overlap": 7,
+  "heldout_compact_CPU": null,
+  "heldout_compact_executed": false,
+  "heldout_reference_and_baseline_completed": true,
+  "heldout_whole_journal_disjoint": true,
+  "historical_clock_substituted": false,
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "job_id": 150898789863,
+  "native_observer_adopted": false,
+  "next_research_scope": "Retain all guards and original function calls; locate repeated observer bookkeeping costs before a new additive candidate. No gain is certified by frequency or source inspection.",
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "observer_selection": "NO_CHANGE",
+  "offline_audit_scope": "exact saved bytes, source pins, original call counts, historical consistency and pure finite decision; not remeasurement",
+  "original_native_cycle_executed_here": false,
+  "original_resource_contract": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "cpu_limit_usec": 180000000,
+    "extra_result_cache_bytes": 0,
+    "extra_result_cache_entries": 0,
+    "headroom_target_usec": 135000000,
+    "wall_limit_ns": 240000000000
+  },
+  "performance_certified": false,
+  "production_activation": false,
+  "protected_PR": {
+    "draft": true,
+    "merged": false,
+    "number": 1558,
+    "state": "open"
+  },
+  "raw_trials_and_original_call_counts_validated": true,
+  "run_attempt": 1,
+  "run_id": 49056817328,
+  "schema": "r66-r17-r14-completed-observation-post-audit-v1",
+  "selftest_summary": {
+    "active_inference_negative_cases": 18,
+    "all_normal_optimized_outputs_equal": true,
+    "observer_probe_cases": 19,
+    "selection_rejection_cases": 17
+  },
+  "separate_agent_saved_record_review": {
+    "canonical_JSON_bytes_equal": true,
+    "environment_or_clock_substitution": false,
+    "full_frozen_except_saved_timestamp_rederived": true,
+    "full_plan_rederived": true,
+    "new_Native_execution": false,
+    "observation_records": 4,
+    "observer_reports": 72,
+    "raw_six_round_medians": 40,
+    "scope": "historical saved-record consistency and pure rederivation; not a separate-runner CI",
+    "status": "PASS",
+    "trials": 120
+  },
+  "stage_costs": {
+    "advise": {
+      "elapsed_wall_ns": 19817209,
+      "process_CPU_ns": 19443833,
+      "record": {
+        "bytes": 1426,
+        "git_blob": "5ada2f95a8e59930abe759206f9e53f4c4ae315c",
+        "sha256": "2eaf54b239dd6938c154f92ae473563aaf54288cba8dbb688b0cdf3eb7415648"
+      }
+    },
+    "freeze": {
+      "elapsed_wall_ns": 244058335,
+      "process_CPU_ns": 243605031,
+      "record": {
+        "bytes": 1425,
+        "git_blob": "8145b76ca92c6edadee1d756b8adaa22c26bfaf8",
+        "sha256": "feb7ae53eef92a143b967baec98888bc03cb447c61c121b8c0ced9aef7545d39"
+      }
+    },
+    "observe-heldout-normal": {
+      "elapsed_wall_ns": 7684916588,
+      "process_CPU_ns": 7679850978,
+      "record": {
+        "bytes": 1452,
+        "git_blob": "59649925207ba2559157cdcd03aa9e97966262d2",
+        "sha256": "cbcfa31191898e374528c22b806dfcb7ace2d272b2422cc9978146a1dd46870f"
+      }
+    },
+    "observe-heldout-optimized": {
+      "elapsed_wall_ns": 7659023859,
+      "process_CPU_ns": 7657927271,
+      "record": {
+        "bytes": 1459,
+        "git_blob": "049bdf6aafd3c76dc8feb94f920b0b2ae7c8410c",
+        "sha256": "16520ddaebc0f1a7e4d53caf51ba6153b80316b4b7e5b298bf579f9eebcfbe65"
+      }
+    },
+    "observe-train-normal": {
+      "elapsed_wall_ns": 11601734237,
+      "process_CPU_ns": 11595841501,
+      "record": {
+        "bytes": 1449,
+        "git_blob": "dca16847ecff98fab40ee569a141013127ada09d",
+        "sha256": "c47a82bc860e7dd4876ad26ad969d1ebf6eb9e189f36f06e5f96365904a1432e"
+      }
+    },
+    "observe-train-optimized": {
+      "elapsed_wall_ns": 11640780904,
+      "process_CPU_ns": 11632761679,
+      "record": {
+        "bytes": 1455,
+        "git_blob": "813b3561af8c1e174f57af19d6c970610345201c",
+        "sha256": "68c8617c0973406348c1d520fd2e7178af0906c83d8556bb6f25c093a449496b"
+      }
+    },
+    "qualify": {
+      "elapsed_wall_ns": 266419508,
+      "process_CPU_ns": 265542212,
+      "record": {
+        "bytes": 1426,
+        "git_blob": "46248fc30c7c90f361ea219ae968d037305c3a03",
+        "sha256": "7d63bae053939c7385fc57be95e2f85a86fc8a2bc322ea2db502412e3ab1ded0"
+      }
+    }
+  },
+  "stage_costs_not_added_to_nested_trial_CPU": true,
+  "status": "PASS",
+  "training_comparison_table": [
+    {
+      "baseline_replay_CPU_ns": 309588027,
+      "baseline_total_pilot_CPU_ns": 341839602,
+      "compact_replay_CPU_ns": 299019428,
+      "compact_total_pilot_CPU_ns": 349959701,
+      "mode": "normal",
+      "order": "observed",
+      "replay_change_percent": -3.4137621866106582,
+      "total_pilot_change_percent": 2.375412021454437
+    },
+    {
+      "baseline_replay_CPU_ns": 310402455,
+      "baseline_total_pilot_CPU_ns": 342928684,
+      "compact_replay_CPU_ns": 296713894,
+      "compact_total_pilot_CPU_ns": 344952988,
+      "mode": "normal",
+      "order": "reversed",
+      "replay_change_percent": -4.409939670097007,
+      "total_pilot_change_percent": 0.5902988272628695
+    },
+    {
+      "baseline_replay_CPU_ns": 310427499,
+      "baseline_total_pilot_CPU_ns": 342675291,
+      "compact_replay_CPU_ns": 296817479,
+      "compact_total_pilot_CPU_ns": 344602753,
+      "mode": "optimized",
+      "order": "observed",
+      "replay_change_percent": -4.384282978744736,
+      "total_pilot_change_percent": 0.5624747539792807
+    },
+    {
+      "baseline_replay_CPU_ns": 311271131,
+      "baseline_total_pilot_CPU_ns": 343803947,
+      "compact_replay_CPU_ns": 297604115,
+      "compact_total_pilot_CPU_ns": 347138885,
+      "mode": "optimized",
+      "order": "reversed",
+      "replay_change_percent": -4.390711067901765,
+      "total_pilot_change_percent": 0.9700115513799012
+    }
+  ],
+  "training_comparisons": {
+    "normal-observed-replay": {
+      "baseline_cpu_ns": 309588027,
+      "compact_cpu_ns": 299019428,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 265294828
+    },
+    "normal-observed-total_pilot": {
+      "baseline_cpu_ns": 341839602,
+      "compact_cpu_ns": 349959701,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 267645678
+    },
+    "normal-reversed-replay": {
+      "baseline_cpu_ns": 310402455,
+      "compact_cpu_ns": 296713894,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 259367051
+    },
+    "normal-reversed-total_pilot": {
+      "baseline_cpu_ns": 342928684,
+      "compact_cpu_ns": 344952988,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 261860721
+    },
+    "optimized-observed-replay": {
+      "baseline_cpu_ns": 310427499,
+      "compact_cpu_ns": 296817479,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 259654237
+    },
+    "optimized-observed-total_pilot": {
+      "baseline_cpu_ns": 342675291,
+      "compact_cpu_ns": 344602753,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 262103043
+    },
+    "optimized-reversed-replay": {
+      "baseline_cpu_ns": 311271131,
+      "compact_cpu_ns": 297604115,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 260705424
+    },
+    "optimized-reversed-total_pilot": {
+      "baseline_cpu_ns": 343803947,
+      "compact_cpu_ns": 347138885,
+      "five_percent_lower": false,
+      "original_reference_cpu_ns": 263281807
+    }
+  },
+  "training_ratios": {
+    "normal-observed-replay": 0.9658623781338934,
+    "normal-observed-total_pilot": 1.0237541202145444,
+    "normal-reversed-replay": 0.9559006032990299,
+    "normal-reversed-total_pilot": 1.0059029882726287,
+    "optimized-observed-replay": 0.9561571702125526,
+    "optimized-observed-total_pilot": 1.0056247475397928,
+    "optimized-reversed-replay": 0.9560928893209824,
+    "optimized-reversed-total_pilot": 1.009700115513799
+  },
+  "unresolved": [
+    "R12 Native controls remain censored CPU_BUDGET failures",
+    "Compact observer did not meet the prespecified 5 percent threshold",
+    "No completed new Native cycle or headroom certificate"
+  ]
+}
