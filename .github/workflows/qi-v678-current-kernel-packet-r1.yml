@@ -1,0 +1,53 @@
+name: Qi v6.78 R1 additive current-scope kernel packet
+on:
+  push:
+    branches:
+      - validation/qi-v678-current-kernel-packet-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: proposal
+      - uses: actions/checkout@v6
+        with:
+          ref: dac30d758687068bb4b3816d3847077323d26aa1
+          fetch-depth: 0
+          persist-credentials: false
+          path: canonical
+      - name: Retrieve fixed completed Sandbox, independent and scope-refresh archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v678-current-kernel-packet"
+          mkdir "$e"
+          retrieve() {
+            local label="$1" run="$2" art="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs?per_page=100" > "$e/$label-jobs.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$RUNNER_TEMP/qi-v678-$label.zip"
+          }
+          retrieve sandbox 49009061817 16633151716
+          retrieve independent 49040625243 16646111095
+          retrieve refresh 49041780839 16644504861
+      - name: Construct exact-scope additive packet and test recall without admission
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_6.py proposal/scripts/qi_v678_current_kernel_packet_r1.py
+          python3 proposal/scripts/qi_v678_current_kernel_packet_r1.py canonical proposal
+      - name: Preserve derivative packet, original archive bindings and test receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-current-kernel-packet-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v678-current-kernel-packet/
+          if-no-files-found: warn
+          retention-days: 30
