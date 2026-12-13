@@ -1,0 +1,183 @@
+name: Central Core Native R66 R17 R17 exact source reuse and cost calibration Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r17-source-reuse.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r17-source-reuse
+  cancel-in-progress: false
+jobs:
+  scoped-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only candidate, unchanged main and exact historical roots
+        id: binding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r17-source-reuse-evidence"
+          test "$(git rev-parse HEAD^)" = '21c024a1328189f291dac680e8c0d04e43720ade'
+          test "$(git rev-parse HEAD^^{tree})" = '48418e13020416c31bc3d771dede8ea42daf8f5c'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/central-core-native-r66-r17-r17-source-reuse.yml research/minimal_core/analysis/r66_r17_r17_source_reuse_and_cost_calibration_candidate_20261213.md research/minimal_core/integration/r66_r17_r17_prior_live_audit.py research/minimal_core/integration/r66_r17_r17_source_reuse.py | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/research/minimal-core-v9-r17-native-cycle-20261208 | cut -f1)" = "$GITHUB_SHA"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_native_cost_observer.py')" = 'ef6edc70f2fcd93abbe4be69d73b65902ef7b283'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_cost_observer.py')" = 'cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r16_active_observation.py')" = '64c5758873164c33aa6d7db165419c0f77dec724'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r15_active_experiment_model.py')" = '180d848f60aa26ac81f1ffda6cd7d06e597a856f'
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          for p in Path('research/minimal_core/integration/').glob('r66_r17_r17_*.py'):
+              for optimize in (0,1):
+                  compile(p.read_bytes(),str(p),'exec',optimize=optimize)
+          PY
+          cp 'research/minimal_core/integration/r66_r17_r17_source_reuse.py' 'research/minimal_core/integration/r66_r17_r17_prior_live_audit.py' 'research/minimal_core/analysis/r66_r17_r17_source_reuse_and_cost_calibration_candidate_20261213.md' "$RUNNER_TEMP/r17-source-reuse-evidence/"
+      - name: Download original R16 failure and R15 diagnostic artifacts
+        id: inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16655843053/zip" -o "$RUNNER_TEMP/r16-native-failure.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16653708217/zip" -o "$RUNNER_TEMP/r15-active-completed.zip"
+      - name: Reaudit exact historical bytes, actual Native worker prefixes and cost predictions
+        id: audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r17_prior_live_audit.py' "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r16-native-failure.zip" "$RUNNER_TEMP/r15-active-completed.zip" "$RUNNER_TEMP/r17-source-reuse-evidence" > "$RUNNER_TEMP/r17-source-reuse-evidence/prior-audit-stdout.json"
+      - name: Verify scoped code reuse, fresh namespaces and refusal paths in both modes
+        id: selftest
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r17-source-reuse-evidence"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r17_source_reuse.py' selftest > "$D/selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r17_source_reuse.py' selftest > "$D/selftest-optimized.json"
+          python3 - "$D" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);a=json.loads((d/'selftest-normal.json').read_bytes());b=json.loads((d/'selftest-optimized.json').read_bytes())
+          for v in (a,b):
+              if v['status']!='PASS' or v['counts']['compiles']!=1 or v['counts']['code_hits']!=1:raise ValueError('R17_selftest')
+              # Different optimize flags can change serialized code size.
+              del v['counts']['peak_serialized_source_code_bytes']
+          if a!=b:raise ValueError('R17_mode_semantics')
+          PY
+      - name: Measure original and exact-reuse validators on actual signed-journal reports
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r17-source-reuse-evidence"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r17_source_reuse.py' measure "$GITHUB_WORKSPACE" normal > "$D/measurement-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r17_source_reuse.py' measure "$GITHUB_WORKSPACE" optimized > "$D/measurement-optimized.json"
+      - name: Validate measured pairs and distinguish scoped savings from Native adoption
+        id: finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/r17-source-reuse-evidence" <<'PY'
+          import hashlib,json,statistics,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);stats={}
+          prior=json.loads((d/'r66-r17-r17-prior-live-audit.json').read_bytes())
+          if prior['status']!='PASS' or prior['optional_observations']!=8 or prior['full_original_native_oracle_completed'] is not False:raise ValueError('R17_prior_scope')
+          for mode in ('normal','optimized'):
+              p=d/('measurement-'+mode+'.json');r=json.loads(p.read_bytes());rows=r['rows']
+              if r['status']!='PASS' or r['mode']!=mode or len(rows)!=24 or r['validated_reports_per_arm']!=48 or not r['all_validation_outputs_identical']:raise ValueError('R17_measurement_scope')
+              for i,x in enumerate(rows):
+                  if x['arm_order']!=(['baseline','candidate'] if i%2==0 else ['candidate','baseline']):raise ValueError('R17_pair_order')
+                  c=x['counts']
+                  if (c['source_reads'],c['compiles'],c['fresh_module_executions'],c['code_hits'],c['code_entries_after_close'],c['persistent_result_cache_entries'])!=(2,1,2,1,0,0) or x['all_original_validators_executed'] is not True:raise ValueError('R17_code_accounting')
+                  if min(x['baseline_cpu_ns'],x['candidate_cpu_ns'])<=0:raise ValueError('R17_CPU_shape')
+              old=statistics.median(x['baseline_cpu_ns'] for x in rows);new=statistics.median(x['candidate_cpu_ns'] for x in rows)
+              if (old,new)!=(r['baseline_median_cpu_ns'],r['candidate_median_cpu_ns']):raise ValueError('R17_median')
+              stats[mode]=dict(baseline_median_cpu_ns=old,candidate_median_cpu_ns=new,
+                  reduction_fraction=1-new/old,paired_improvements=sum(x['candidate_cpu_ns']<x['baseline_cpu_ns'] for x in rows),
+                  pairs=len(rows),five_percent_local_margin=new*100<=old*95,
+                  measurement_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          candidate=all(x['five_percent_local_margin'] for x in stats.values())
+          r=dict(status='R17_SCOPED_SOURCE_REUSE_DIAGNOSTIC_COMPLETE',mode_stats=stats,
+              future_candidate='REVIEW_SCOPED_COMPILE_REUSE' if candidate else 'NO_CHANGE_LOCAL_MARGIN_NOT_MET',
+              historical_R16_failure_preserved=True,prior_live_audit_sha256=hashlib.sha256((d/'r66-r17-r17-prior-live-audit.json').read_bytes()).hexdigest(),
+              future_cost_model_candidate=prior['future_cost_model_candidate'],future_only=True,active_now=False,
+              new_native_cycles_executed=False,full_original_native_oracle_completed=False,headroom_135_certified=False,
+              performance_certified=False,current_main_certified=False,independent_runner_certified=False,
+              authority=False,execution_permission=False,production_activation=False,observer_adopted_for_native=False,
+              current_native_execution_eligibility='HOLD')
+          (d/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          print(json.dumps(r,sort_keys=True))
+          PY
+      - name: Persist append-only R17 scoped evidence or failure
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ steps.binding.outcome }}
+          INPUTS: ${{ steps.inputs.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          SELFTEST: ${{ steps.selftest.outcome }}
+          MEASURE: ${{ steps.measure.outcome }}
+          FINISH: ${{ steps.finish.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r17-source-reuse-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          E="$RUNNER_TEMP/r17-source-reuse-evidence"
+          mkdir -p "$E"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED_MAIN
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={k:os.environ[k] for k in ('BINDING','INPUTS','AUDIT','SELFTEST','MEASURE','FINISH')}
+          r=json.loads((d/'result.json').read_bytes()) if (d/'result.json').is_file() else None
+          passed=all(v=='success' for v in steps.values()) and isinstance(r,dict) and r.get('status')=='R17_SCOPED_SOURCE_REUSE_DIAGNOSTIC_COMPLETE' and os.environ['OBSERVED_MAIN']=='4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          receipt=dict(status='R17_DIAGNOSTIC_COMPLETE' if passed else 'R17_DIAGNOSTIC_FAILURE',steps=steps,
+              tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],
+              observed_main=os.environ['OBSERVED_MAIN'],fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',
+              result=r,new_native_cycles_executed=False,performance_certified=False,headroom_135_certified=False,
+              full_original_native_oracle_completed=False,current_main_certified=False,independent_runner_certified=False,
+              authority=False,execution_permission=False,production_activation=False,
+              files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()})
+          (d/'workflow-receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R17 exact-source validation and live cost reobservation'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          python3 - "$E/workflow-receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))['status']!='R17_DIAGNOSTIC_COMPLETE':raise ValueError('R17_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r17-source-reuse-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r17-source-reuse-evidence
+          include-hidden-files: true
+          if-no-files-found: error
