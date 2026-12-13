@@ -1,0 +1,150 @@
+{
+  "schema": "kuuos.qi.v682.native-root-context-charge-obligation.v1",
+  "status": "PROPOSED_RESIDUAL_OBSTRUCTION_NOT_LEAN_CERTIFIED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "proof_authority": false,
+  "novelty_certified": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "scope": "Separate exact lower F54 obligation inside the still-unresolved v6.82 F45 context transport research. No new generators, quotient relation, axioms or theorem declarations. Do not count narrowed recall as admission of broader worklist.",
+  "fixed_sources": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF54DepthRoutes.lean",
+      "blob": "629bf71faa7f800f21b07991cafe486d1ecb5276",
+      "lines": "40-103,169-187,233-253",
+      "fact": "Five raw route constructors; actual assoc = trans (castDepths ...) (chain one forward edge); pentagon paths concatenate these assoc routes and their explicit contexts."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+      "blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+      "lines": "34-81",
+      "fact": "ofLocalRotation = chain (.snoc (.refl _) (.forward rotation)); squareLeftFirst/RightFirst are each trans of TWO ofLocalRotation on contexted LOCAL rotations, not the F54 route-level context operations."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55Presented.lean",
+      "blob": "40317a59e86a57dcde95af8a7a6bf63405ac22c8",
+      "lines": "43-156",
+      "fact": "Actual original F55 nine constructors: ident,pentagon,disjointSquare,symm,trans,leftContext,rightContext,precompose,postcompose."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P90TripleRouteNaturalityBoundary.lean",
+      "blob": "2602ee7c928f7bacda7ebc12e64a1759c1004c61",
+      "lines": "46-62,80-133",
+      "fact": "P90 horizontalRoute = trans (route-level leftContext u rightBefore) (route-level rightContext leftAfter v). Both triple-naturality boundary routes use horizontalRoute and a real assoc, in opposite order."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "lines": "54-169",
+      "fact": "Actual P92B nine constructors add original embedding, assocNaturality and structural proof operations; no primitive embedding-flattening relation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "lines": "43-198,245-280",
+      "fact": "Fourteen actual structural seams; three extended comparison tags; all typed route endpoints remain fixed."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+      "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+      "lines": "40-278",
+      "fact": "Total signed cast charge counts all chain/cast contributions through route-level contexts. Proposed root charge intentionally differs: zero for either route-context constructor. Existing GK4W proof is an induction template, not the new root-local observer."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "lines": "53-84",
+      "fact": "Class equality iff Nonempty actual extended comparison, so any sound observer difference obstructs class equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55TypedSquareRouteComparisonP67.lean",
+      "blob": "9e41710f941f4d414d9b29c34348ff1188894508",
+      "lines": "54-117,185-224",
+      "fact": "Existing genuine square comparison and class equality apply to squareLeftFirst/RightFirst; no equality of them with P90 route-level context orders."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55C60InterchangeRouteObstructionP66.lean",
+      "blob": "45bff17dda5727576da3e45545b46545c17dc7a4",
+      "lines": "47-129",
+      "fact": "Original square routes are distinct objects of P64; genuine square is a higher hom. Does not identify route-level context and contexted local-rotation embedding."
+    }
+  ],
+  "proposed_observer": {
+    "codomain": "Int",
+    "name": "root-local signed cast charge (working descriptive name, not a Lean declaration)",
+    "equations": {
+      "chain(path)": "-Int(path.length)",
+      "castDepths": "1",
+      "trans(u,v)": "rho(u)+rho(v)",
+      "leftContext(u,t)": "0",
+      "rightContext(t,u)": "0"
+    },
+    "key_calculations": {
+      "identity zero chain": "0",
+      "ofLocalRotation any actual LocalRotation": "-1",
+      "assoc": "1-1=0",
+      "P90 horizontalRoute arbitrary u,v": "0+0=0",
+      "pentagonLong and pentagonShort": "0 and 0",
+      "squareLeftFirst and squareRightFirst": "-2 and -2",
+      "P90 associator-naturality left and right": "0 and 0"
+    }
+  },
+  "mathematical_induction_plan": {
+    "original_F55_9": {
+      "ident": "reflexive",
+      "pentagon": "both zero by assoc and contexts",
+      "disjointSquare": "both -2 from two single-forward-edge chains",
+      "symm": "equality symmetry",
+      "trans": "equality transitivity",
+      "leftContext": "both zero",
+      "rightContext": "both zero",
+      "precompose": "add same prefix",
+      "postcompose": "add same suffix"
+    },
+    "P92B_9": {
+      "original": "original F55 preservation",
+      "assocNaturality": "both zero by P90 horizontal and assoc calculations",
+      "refl": "reflexive",
+      "symm": "equality symmetry",
+      "trans": "equality transitivity",
+      "leftContext": "both zero",
+      "rightContext": "both zero",
+      "precompose": "add same prefix",
+      "postcompose": "add same suffix"
+    },
+    "structural_seam_14": {
+      "refl": "reflexive",
+      "symm": "equality symmetry",
+      "trans": "equality transitivity",
+      "reassoc": "Int addition associative",
+      "leftUnit": "zero chain adds zero",
+      "rightUnit": "zero chain adds zero",
+      "precompose": "add same prefix",
+      "postcompose": "add same suffix",
+      "leftContextTrans": "0=0+0",
+      "rightContextTrans": "0=0+0",
+      "leftContextUnit": "0=zero chain",
+      "rightContextUnit": "0=zero chain",
+      "leftContextCongruence": "both zero",
+      "rightContextCongruence": "both zero"
+    },
+    "extended_3": {
+      "original": "P92B preservation",
+      "structural": "seam preservation",
+      "trans": "equality transitivity"
+    },
+    "descend": "Lift only through actual GK4E equivalence relation via Nonempty actual comparison soundness. Never define new quotient by rho equality."
+  },
+  "proposed_consequences": [
+    "At any actual composable local rotation rot and later tree t, ofLocalRotation(LocalRotation.leftContext rot t) and DepthRotationRoute.leftContext(ofLocalRotation rot,t) have exactly the same typed F45 endpoints, but rho=-1 and 0. If the above preservation proof is accepted, there is no actual NativeF55StructuralComparison between these two terms in the unchanged grammar. Right analogue.",
+    "For any two actual LocalRotations with matching Blocks, compare nativeF55 squareLeftFirst (rho=-2) to P90 horizontalRoute(ofLocalRotation left,ofLocalRotation right) (rho=0), at the same typed node endpoints. Similarly for the right-first order. Thus the existing disjointSquare witness does not supply the needed source-boundary bridge. This does NOT itself rule out comparison between P90 left-first and P90 right-first on those single rotations, which both have rho=0.",
+    "Root charge is not preserved unchanged by arbitrary unary context: context action is the constant zero map for this observer. This is compatible with genuine witness transport. GK4W total signed charge and new root-local charge should not be conflated."
+  ],
+  "search": {
+    "method": "MCP searches for ofLocalRotation with context/StructuralComparison/seam and exact fixed source inspection; local lexical scan of fixed v0.3 catalog (35243 declarations in 2896 files) for root/bare/outer/flatten/context-charge names and typed route/comparison signatures; no generic matching embedding bridge established. Search miss is not proof of novelty. Prior whole-worklist review remains mandatory.",
+    "remaining": "Check exact historical root-step normalization and context mapAxes sources, GK4W/GK5 context observers, broaden exact-source lexical retrieval and per-declaration comparisons; use actual CodeAI research gate before any Lean candidate, followed by real Lean MCP/direct Lean Sandbox and separate runner."
+  },
+  "research_priority": "Do not replay already independently certified AD/AF diagnostics yet again. Finish unary genuine context transport and new root-charge proof review; then formalize in a distinct admitted candidate. Retain P66/P67 positive genuine square at actual local-rotation-embedded boundaries and all existing no-go results."
+}
