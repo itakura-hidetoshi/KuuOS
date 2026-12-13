@@ -1,0 +1,129 @@
+{
+  "active_inference": {
+    "advisory_confers_authority": false,
+    "advisory_sets_performance_threshold": false,
+    "candidate": "MEASURE_NO_CHANGE_OBSERVER_OVERHEAD",
+    "control_cost_is_measured_CPU": false,
+    "entrypoint": "select_policy_by_expected_free_energy",
+    "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+    "hard_boundary_preserved": true,
+    "new_mathematical_claim": false,
+    "path": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+    "proxy_kind": "disclosed finite research design proxy from verified historical NO_DATA; not a measured daemon state or probability"
+  },
+  "arms": [
+    {
+      "adoption_candidate": false,
+      "id": "RETAINED_R10_NO_CHANGE",
+      "role": "baseline full observer"
+    },
+    {
+      "adoption_candidate": true,
+      "id": "COMPACT_NO_CHANGE_OBSERVER",
+      "role": "candidate R8 observation plus R10 sparse source and alias audits"
+    },
+    {
+      "adoption_candidate": false,
+      "id": "ORIGINAL_REFERENCE_ONLY",
+      "role": "diagnostic difference-of-medians reference without extra observer"
+    }
+  ],
+  "authority": false,
+  "canonical_main_observed": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "current_main_certified": false,
+  "date_jst": "2026-12-13",
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "future_only": true,
+  "headroom_135_certified": false,
+  "independent_runner_certified": false,
+  "measurement": {
+    "all_8_mode_order_metric_coordinates_require_five_percent_gain": true,
+    "all_three_arm_permutations": true,
+    "complete_journals_per_phase": 2,
+    "journal_rows_per_phase": 24,
+    "metrics": [
+      "whole replay CPU",
+      "total pilot CPU including construction, install, exact result checks, report, validation and uninstall"
+    ],
+    "modes": [
+      "normal",
+      "optimized"
+    ],
+    "negative_subtractions_not_clamped": true,
+    "reference_subtraction": "difference of finite balanced medians; not exact per-call or whole-Native overhead",
+    "repeats_per_round": 32,
+    "rounds": 6,
+    "stage_CPU_excludes": "initial interpreter/import startup, sidecar write and stdout",
+    "stage_CPU_is_complete_pipeline_bound": false,
+    "stage_CPU_overlaps_trials_and_must_not_be_added_to_them": true,
+    "stage_CPU_sidecars": "advise, four observation commands, freeze, qualify",
+    "whole_journal_orders": [
+      "observed",
+      "reversed"
+    ]
+  },
+  "native_cycle_executed": false,
+  "objective": "Measure extra observer cost on the unchanged signed replay, following a source-bound advisory from the retained Active Inference kernel.",
+  "omissions": {
+    "dispatch_cpu_ns": null,
+    "heldout_boundary": null,
+    "lifecycle_adapter_CPU_separately": null,
+    "outer_total_pilot_measured": true,
+    "serializer": null,
+    "status": "NO_DATA_OMITTED"
+  },
+  "parent": "5aebb154882dbb45e9972f50150a15af2afa6545",
+  "parent_tree": "f639e01ef312f7f21f5ab79eda9d4f9c4d49a1fb",
+  "performance_certified": false,
+  "prior_obstruction": {
+    "R12_normal_CPU_usec": 180039945,
+    "R12_optimized_CPU_usec": 180038426,
+    "both_controls": "CPU_BUDGET",
+    "censored_prefix_not_completed_workload": true,
+    "observer_dispatch_overhead_previously": null,
+    "prior_serializer_selected": null
+  },
+  "production_activation": false,
+  "resource_contract": {
+    "combined_cache_bytes": 67108864,
+    "combined_cache_entries": 512,
+    "cpu_limit_usec": 180000000,
+    "headroom_target_usec": 135000000,
+    "wall_limit_ns": 240000000000
+  },
+  "review_repairs": [
+    "bind every observer report to exact phase/mode/order/round/arm/boot/runner/source/advice/frozen context",
+    "require both full journal digest labels and all six unpacked root labels",
+    "rederive the 24/7 acceptance partition and bind journal digests to unpacked journal roots",
+    "compile the checked bytes instead of re-reading through the loader"
+  ],
+  "schema": "r66-r17-r14-active-observation-design-v1",
+  "selection": {
+    "atomic_acceptance_overlap": 7,
+    "atomic_independence_claimed": false,
+    "bounded_Native_trial_still_required": true,
+    "candidate_count": 1,
+    "evaluator": "exact canonical v0.78 finite self-organization evaluator at fixed execution ROOT",
+    "heldout_if_no_training_candidate": "baseline and original reference only",
+    "independent_runner_and_governance_still_required": true,
+    "margin_percent": 5,
+    "training_choice_frozen_before_heldout_unpack": true,
+    "valid_outcomes": [
+      "PROVISIONAL_OBSERVER_CANDIDATE_FOR_BOUNDED_NATIVE_TRIAL",
+      "NO_CHANGE",
+      "ROLLED_BACK"
+    ],
+    "whole_heldout_journals_distinct": true
+  },
+  "status": "REVIEWED_RESEARCH_EXPERIMENT",
+  "unchanged": [
+    "all original signed journal rows and their order",
+    "original result, HMAC, replay, state-transition and refusal logic",
+    "original callable results are computed anew",
+    "R8 protected-function, aliases, JSON and type guards",
+    "7 original observed targets and 4 seal contexts",
+    "same original CPU/wall/headroom/cache contracts",
+    "all historical evidence and original source files"
+  ]
+}

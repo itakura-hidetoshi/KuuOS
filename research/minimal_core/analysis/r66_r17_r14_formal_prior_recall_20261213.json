@@ -1,0 +1,1054 @@
+{
+  "formal_source_inventory": {
+    "family_blob_counts": {
+      "Architecture": 333,
+      "F112": 640,
+      "GK5": 301
+    },
+    "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+    "trees": {
+      "formal": {
+        "entries": 2925,
+        "sha": "7ec96d0038919bded842144684d2e2a2fb7457b3",
+        "truncated": false
+      },
+      "lean": {
+        "entries": 5,
+        "sha": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede",
+        "truncated": false
+      },
+      "memoryos": {
+        "entries": 23,
+        "sha": "0495c11f0fb419c24c8ca2436366860f0e38f147",
+        "truncated": false
+      },
+      "theorem_maps": {
+        "entries": 2,
+        "sha": "4665ba80f9425d1acb9798e945c99df92ee9914a",
+        "truncated": false
+      },
+      "validation": {
+        "entries": 8,
+        "sha": "cfed8191cee2371d1e645cafb0f61a4461434952",
+        "truncated": false
+      }
+    }
+  },
+  "local_provenance_SHA256": {
+    "source-and-search-provenance.json": "e894a45a2ff77ca273a57a8306a3fda94cba5ec2cf295d64118f36888fbb2a29",
+    "tree-inventory.json": "5187b5fcfa268df376c3bae1853156a01dc550dfd6e220aec8c97c1fe11d1f2e"
+  },
+  "mathematical_research_gate_scope": {
+    "existing_Lean_sources_or_hypotheses_modified": false,
+    "limits": "Ordinary source/version/input binding and the original Native execution/adoption gates still apply to any later software experiment. No mathematical gate is silently weakened.",
+    "new_mathematical_theorem_generation_requested": false,
+    "scope_decision": "The additional prior-proof mathematical synthesis gates apply to mathematical proof/proposal synthesis. This task reuses an existing Python selector as a runtime software advisory; it is not reclassified as new mathematical research.",
+    "source_support": {
+      "docstring_excerpt": "Generic software repair and historical replay are not reclassified here.",
+      "function": "build_library_research_synthesis",
+      "path": "runtime/kuuos_codeai_prior_proof_library_index_v0_3.py"
+    }
+  },
+  "memoryos_prior_reuse": {
+    "catalog": {
+      "catalog_executed_this_task": false,
+      "functions": [
+        "build_catalog",
+        "search_catalog",
+        "assess_library"
+      ],
+      "not_certified": [
+        "Lean elaborated types",
+        "full proof dependency closure",
+        "semantic novelty",
+        "execution authority"
+      ],
+      "path": "runtime/kuuos_codeai_prior_proof_library_index_v0_3.py",
+      "scope": "Exact formal/ and lean/ Git subtree binding, source blobs, lexical named-declaration/signature previews, source import candidates and parse gaps."
+    },
+    "current_scope_mismatch": {
+      "classification": "source-derived guard consequence; full recall API not executed because a complete checkout was not materialized",
+      "formal_subtree_changed": true,
+      "old_kernel_receipt_is_current_AIF_or_CPU_certification": false,
+      "source_guard": "join_kernel_memory: formal_or_lean_dependency_scope_changed -> HOLD_REOBSERVE_KERNEL"
+    },
+    "historical_packets": {
+      "Active_Inference_bridge_in_observed_packet": false,
+      "combined_observations": 13,
+      "current_fixed_source_subtrees": {
+        "formal": "7ec96d0038919bded842144684d2e2a2fb7457b3",
+        "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+      },
+      "full_transitive_proof_dependencies_verified": false,
+      "historical_artifact_downloaded_or_reaudited_this_task": false,
+      "historical_source_subtrees": {
+        "formal": "facf2c867536127e655fefd379e4224ea98a8c4b",
+        "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+      },
+      "observations": [
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot_injective",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "d5a0854fbfeac21f90a473666305cb63b206c86cc23471ed1d756c0976e9c816",
+          "recorded_type_pretty": "∀ (frame : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex),\n  @Function.Injective.{1, 1} KUOS.Architecture.FivePhase Kuu.F112.Physical.Slot\n    (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v)",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.4"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.no_sourceGlobal_iff_no_overlapFaithful_of_shadowGlobal",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [
+            "Classical.choice"
+          ],
+          "recorded_type_expr_sha256": "b3117e46ad3b253d66f05469c81f38416068b8f8ddca8488416b6cab502ecf2c",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  @Kuu.LivingEngi.Covers.{uLEC11X, uLEC11I} X I U →\n    @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Obs} X I Obs U\n        (@Kuu.LivingEngi.shadowSections.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s) →\n      Iff (Not (@Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s))\n        (Not (@Kuu.LivingEngi.OverlapFiberFaithful.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.4"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.sourceGlobal_iff_shadowGlobal_and_overlapFaithful",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [
+            "Classical.choice"
+          ],
+          "recorded_type_expr_sha256": "9ef41b5ee229f166dc1806eb4fb0607255a2613e5f875cf0f2cf694e7fa954e7",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  @Kuu.LivingEngi.Covers.{uLEC11X, uLEC11I} X I U →\n    Iff (@Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s)\n      (And\n        (@Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Obs} X I Obs U\n          (@Kuu.LivingEngi.shadowSections.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s))\n        (@Kuu.LivingEngi.OverlapFiberFaithful.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.4"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeKe_index",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "8ca75b70cc02f58215a012e2af2859718e2c4c120f0b44c47790de81abdefe69",
+          "recorded_type_pretty": "∀ (frame : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex)\n  (phase : KUOS.Architecture.FivePhase),\n  @Eq.{1} Kuu.F112.Physical.Ring\n    (Kuu.F112.Physical.slotIndex\n      (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v (KUOS.Architecture.controlPhase phase)))\n    (@HAdd.hAdd.{0, 0, 0} Kuu.F112.Physical.Ring Kuu.F112.Physical.Ring Kuu.F112.Physical.Ring\n      (@instHAdd.{0} Kuu.F112.Physical.Ring\n        (@Distrib.toAdd.{0} Kuu.F112.Physical.Ring\n          (@NonUnitalNonAssocSemiring.toDistrib.{0} Kuu.F112.Physical.Ring\n            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Kuu.F112.Physical.Ring\n              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Kuu.F112.Physical.Ring\n                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Kuu.F112.Physical.Ring\n                  (@CommRing.toNonUnitalCommRing.{0} Kuu.F112.Physical.Ring\n                    (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))))))\n      (Kuu.F112.Physical.slotIndex (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v phase))\n      (@OfNat.ofNat.{0} Kuu.F112.Physical.Ring (nat_lit 2)\n        (@instOfNatAtLeastTwo.{0} Kuu.F112.Physical.Ring (nat_lit 2)\n          (@AddMonoidWithOne.toNatCast.{0} Kuu.F112.Physical.Ring\n            (@AddGroupWithOne.toAddMonoidWithOne.{0} Kuu.F112.Physical.Ring\n              (@Ring.toAddGroupWithOne.{0} Kuu.F112.Physical.Ring\n                (@CommRing.toRing.{0} Kuu.F112.Physical.Ring\n                  (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))))))\n          ⋯)))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSheng_index",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "c24241887e2ada9bbc1d0befbc046763f655822e9cf85b5dd86ea3ab48ef35c7",
+          "recorded_type_pretty": "∀ (frame : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex)\n  (phase : KUOS.Architecture.FivePhase),\n  @Eq.{1} Kuu.F112.Physical.Ring\n    (Kuu.F112.Physical.slotIndex\n      (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v (KUOS.Architecture.generationPhase phase)))\n    (@HAdd.hAdd.{0, 0, 0} Kuu.F112.Physical.Ring Kuu.F112.Physical.Ring Kuu.F112.Physical.Ring\n      (@instHAdd.{0} Kuu.F112.Physical.Ring\n        (@Distrib.toAdd.{0} Kuu.F112.Physical.Ring\n          (@NonUnitalNonAssocSemiring.toDistrib.{0} Kuu.F112.Physical.Ring\n            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Kuu.F112.Physical.Ring\n              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Kuu.F112.Physical.Ring\n                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Kuu.F112.Physical.Ring\n                  (@CommRing.toNonUnitalCommRing.{0} Kuu.F112.Physical.Ring\n                    (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))))))\n      (Kuu.F112.Physical.slotIndex (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v phase))\n      (@OfNat.ofNat.{0} Kuu.F112.Physical.Ring (nat_lit 1)\n        (@One.toOfNat1.{0} Kuu.F112.Physical.Ring\n          (@AddMonoidWithOne.toOne.{0} Kuu.F112.Physical.Ring\n            (@AddGroupWithOne.toAddMonoidWithOne.{0} Kuu.F112.Physical.Ring\n              (@Ring.toAddGroupWithOne.{0} Kuu.F112.Physical.Ring\n                (@CommRing.toRing.{0} Kuu.F112.Physical.Ring\n                  (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))))))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot_comp",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "c745466ca67f4e4788742558113e34396383458192c101f075f2fdd519c20a7a",
+          "recorded_type_pretty": "∀ (g h : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex)\n  (phase : KUOS.Architecture.FivePhase),\n  @Eq.{1} Kuu.F112.Physical.Slot\n    (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot\n      (fun x =>\n        @HAdd.hAdd.{0, 0, 0} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase\n          (@instHAdd.{0} KUOS.Architecture.FivePhase\n            (@Distrib.toAdd.{0} KUOS.Architecture.FivePhase\n              (@NonUnitalNonAssocSemiring.toDistrib.{0} KUOS.Architecture.FivePhase\n                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} KUOS.Architecture.FivePhase\n                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} KUOS.Architecture.FivePhase\n                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} KUOS.Architecture.FivePhase\n                      (@CommRing.toNonUnitalCommRing.{0} KUOS.Architecture.FivePhase\n                        (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))))))\n          (g x) (h x))\n      v phase)\n    (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot h v\n      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase)\n        KUOS.Architecture.FivePhase (fun x => KUOS.Architecture.FivePhase)\n        (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase)\n          KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase\n          (@Equiv.instEquivLike.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase))\n        (KUOS.Architecture.WuxingCyclicPaths.rotation (g v)) phase))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot_index",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "68acf3693870c9efbb2f5e0ae8100283ed88ee02a0a7e82b158ba8fdb6cc2d59",
+          "recorded_type_pretty": "∀ (frame : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex)\n  (phase : KUOS.Architecture.FivePhase),\n  @Eq.{1} Kuu.F112.Physical.Ring\n    (Kuu.F112.Physical.slotIndex (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v phase))\n    (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase)\n      KUOS.Architecture.FivePhase (fun x => KUOS.Architecture.FivePhase)\n      (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase)\n        KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase\n        (@Equiv.instEquivLike.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase))\n      (KUOS.Architecture.WuxingCyclicPaths.rotation (frame v)) phase)",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot_surjective",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "5917f2bbad53c491d95ebddafc52d6d2b8d5e3e754b1a39854501c12798fdce8",
+          "recorded_type_pretty": "∀ (frame : KUOS.Architecture.WuxingCyclicPaths.NativeC60FivePhaseGauge) (v : Kuu.F112.Physical.Vertex),\n  @Function.Surjective.{1, 1} KUOS.Architecture.FivePhase Kuu.F112.Physical.Slot\n    (KUOS.Architecture.WuxingCyclicPaths.nativeC60GaugeSlot frame v)",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+          "historical_record_only": true,
+          "name": "KUOS.Architecture.WuxingCyclicPaths.nativeC60Gauge_sheng_ke_distinct",
+          "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+          "recorded_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "recorded_type_expr_sha256": "c850168673bb385a5d26873a62be162aa915353c2742e157439c2811d1eb24c9",
+          "recorded_type_pretty": "@Ne.{1} (Equiv.{1, 1} KUOS.Architecture.FivePhase KUOS.Architecture.FivePhase)\n  (KUOS.Architecture.WuxingCyclicPaths.rotation\n    (@OfNat.ofNat.{0} KUOS.Architecture.FivePhase (nat_lit 1)\n      (@One.toOfNat1.{0} KUOS.Architecture.FivePhase\n        (@AddMonoidWithOne.toOne.{0} KUOS.Architecture.FivePhase\n          (@AddGroupWithOne.toAddMonoidWithOne.{0} KUOS.Architecture.FivePhase\n            (@Ring.toAddGroupWithOne.{0} KUOS.Architecture.FivePhase\n              (@CommRing.toRing.{0} KUOS.Architecture.FivePhase\n                (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))))))\n  (KUOS.Architecture.WuxingCyclicPaths.rotation\n    (@OfNat.ofNat.{0} KUOS.Architecture.FivePhase (nat_lit 2)\n      (@instOfNatAtLeastTwo.{0} KUOS.Architecture.FivePhase (nat_lit 2)\n        (@AddMonoidWithOne.toNatCast.{0} KUOS.Architecture.FivePhase\n          (@AddGroupWithOne.toAddMonoidWithOne.{0} KUOS.Architecture.FivePhase\n            (@Ring.toAddGroupWithOne.{0} KUOS.Architecture.FivePhase\n              (@CommRing.toRing.{0} KUOS.Architecture.FivePhase\n                (ZMod.commRing (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))))))\n        ⋯)))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.shadowGlobal_and_overlapFaithful_implies_sourceGlobal",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [
+            "Classical.choice"
+          ],
+          "recorded_type_expr_sha256": "f3f65374dd36a006033d1ecc80a1b28c705ebf6980027a4c7c738413c5a20300",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  @Kuu.LivingEngi.Covers.{uLEC11X, uLEC11I} X I U →\n    @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Obs} X I Obs U\n        (@Kuu.LivingEngi.shadowSections.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s) →\n      @Kuu.LivingEngi.OverlapFiberFaithful.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s →\n        @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.sourceCompatible_iff_shadowCompatible_and_overlapFaithful",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [],
+          "recorded_type_expr_sha256": "0ca346a58b8ee7adfedf5eab632564916199946ec0b8b583bc59a2cbd2e9b086",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  Iff (@Kuu.LivingEngi.Compatible.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s)\n    (And\n      (@Kuu.LivingEngi.Compatible.{uLEC11X, uLEC11I, uLEC11Obs} X I Obs U\n        (@Kuu.LivingEngi.shadowSections.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s))\n      (@Kuu.LivingEngi.OverlapFiberFaithful.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s))",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.sourceGlobal_implies_overlapFaithful",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [],
+          "recorded_type_expr_sha256": "5d51f89e0176d5794370e4d7cd7369769bec7a661f0b146d863aea4fbe632910",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s →\n    @Kuu.LivingEngi.OverlapFiberFaithful.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        },
+        {
+          "blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+          "historical_record_only": true,
+          "name": "Kuu.LivingEngi.sourceGlobal_implies_shadowGlobal",
+          "path": "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean",
+          "recorded_axioms": [],
+          "recorded_type_expr_sha256": "892a97ae2dba85c6dd144029eb131140b74619dbe1ea82d7d7a772aa619f9e52",
+          "recorded_type_pretty": "∀ {X : Type uLEC11X} {I : Type uLEC11I} {Raw : Type uLEC11Raw} {Obs : Type uLEC11Obs} (U : I → Set.{uLEC11X} X)\n  (q : Raw → Obs) (s : @Kuu.LivingEngi.LocalSections.{uLEC11X, uLEC11I, uLEC11Raw} X I U Raw),\n  @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Raw} X I Raw U s →\n    @Kuu.LivingEngi.HasGlobal.{uLEC11X, uLEC11I, uLEC11Obs} X I Obs U\n      (@Kuu.LivingEngi.shadowSections.{uLEC11X, uLEC11I, uLEC11Raw, uLEC11Obs} X I Raw Obs U q s)",
+          "same_file_blob_at_current_observed_main": true,
+          "version": "v0.5"
+        }
+      ],
+      "pins": {
+        "lean": "leanprover/lean4:v4.30.0-rc2",
+        "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+      },
+      "provenance": {
+        "direct_receipt_digest": "aa932ca177604c6e63b19504192c62f7ceb53dceea0b85bba361aa3d23bd8610",
+        "independent_artifact_id": 14971601477,
+        "independent_artifact_sha256": "0c580fafe1d7981980a82367163eba97bb5c8454b2a343207dcfbc9eee84ee0a",
+        "independent_direct_receipt_digest": "aa932ca177604c6e63b19504192c62f7ceb53dceea0b85bba361aa3d23bd8610",
+        "independent_job": 138830376315,
+        "independent_receipt_digest": "ec8acdd0643ef49e521320336253a61b8c3c84e4779791dd87b5f7a2c988f1f4",
+        "local_artifact_id": 14971820820,
+        "local_artifact_sha256": "798990f8b88bfaacaad36a38b0515e0c43362452828976d3dd42e31c3c50b415",
+        "mcp_receipt_digest": "9f3fbbd46f4b04a1b0fe901a438e998263115105685a92421e54d9a48b2c5143",
+        "mcp_version": "0.30.0",
+        "run_attempt": 1,
+        "run_id": 45502007330,
+        "sandbox_job": 138827428008
+      },
+      "source_head": "1d40637574fb2cd2ba81a9a746172b937239e521",
+      "source_tree": "29277c9422d46c215796c05b1ab0efd163824610",
+      "v0_4_observations": 3,
+      "v0_5_observations": 10
+    },
+    "subject_index": {
+      "AIF_named_topic_present": false,
+      "declared_authority": "source retrieval hints only; no new proof or certification",
+      "path": "memoryos/research_prior_proof_subject_index_v0_2.json",
+      "source_hint_not_proof_receipt": true,
+      "topic_ids": [
+        "c60_phase",
+        "history_descent",
+        "higher_pasting",
+        "gauge_boundary",
+        "contextual_peiffer_descent",
+        "old18d_joint"
+      ]
+    }
+  },
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "preserved_boundaries": {
+    "Native_execution_performed": false,
+    "current_main_certified": false,
+    "existing_theorem_proofs_replaced": false,
+    "git_remote_mutations": false,
+    "new_proof_claimed": false,
+    "old_kernel_receipt_promoted": false,
+    "performance_certified": false
+  },
+  "prior_AIF_validation_observation": {
+    "CPU_benchmark_evidence": "NO_DATA: these inspected tests assert finite policy behavior, output fields and non-authority; they do not measure Native CPU improvement.",
+    "bounded_push_CI_query_heads": [
+      "e32b138ba729e94d735ad59022b315a313bfec13",
+      "170bd31b2765f585f2cc246cf631807dd5995f85",
+      "47b54935831d8ab3994516af9ccf894373785353"
+    ],
+    "bounded_push_CI_results": {
+      "170bd31b2765f585f2cc246cf631807dd5995f85": [
+        {
+          "conclusion": "success",
+          "id": 26314269694,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26314203876,
+          "name": "Emptiness Two Truths Runtime Audit Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26314203865,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26314203833,
+          "name": "All Governance Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26314203894,
+          "name": "Core Governance Validation",
+          "status": "completed"
+        }
+      ],
+      "47b54935831d8ab3994516af9ccf894373785353": [
+        {
+          "conclusion": "success",
+          "id": 26325014054,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26324841202,
+          "name": "All Governance Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26324841193,
+          "name": "Emptiness Two Truths Runtime Audit Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26324841198,
+          "name": "Core Governance Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26324841197,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        }
+      ],
+      "e32b138ba729e94d735ad59022b315a313bfec13": [
+        {
+          "conclusion": "success",
+          "id": 26313872569,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26313735011,
+          "name": "All Governance Validation",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 26313734932,
+          "name": "Emptiness Superposition Non-Collapse Validation",
+          "status": "completed"
+        }
+      ]
+    },
+    "direct_AIF_test_execution_evidence": "NO_DATA: checked commit/event results contain governance-named runs; their logs and exact AIF test execution were not audited.",
+    "fixed_source_test_methods": {
+      "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py": [
+        "test_belief_state_is_inferred_from_sources",
+        "test_precision_and_vfe_are_bounded",
+        "test_balanced_case_selects_continue_harmonized_by_efe",
+        "test_boundary_hard_constraint_selects_quarantine_return_path",
+        "test_uncertainty_selects_reobserve_by_expected_free_energy",
+        "test_density_selects_compact_continue",
+        "test_recovery_can_select_hold_with_recovery",
+        "test_policy_table_minimum_matches_selected"
+      ],
+      "tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py": [
+        "test_daemon_writes_active_inference_output"
+      ]
+    },
+    "test_execution_performed_here": false,
+    "test_registration": "scripts/run_kuuos_runtime_full_check_v0_1.py contains the AIF kernel and output test modules"
+  },
+  "research_head_independently_reobserved_here": false,
+  "research_head_reported_by_parent": "5aebb154882dbb45e9972f50150a15af2afa6545",
+  "retrieval": "read-only GitHub MCP code search, fixed-ref file reads and fixed-ref Git trees",
+  "runtime_advisory_reuse": {
+    "R14_runtime_candidate_measured_performance": "NO_DATA_NOT_RUN_BY_THIS_RECALL_TASK",
+    "calibration_from_R12_CPU_to_belief_features": "NO_DATA_NOT_ESTABLISHED_BY_FORMAL_RESULTS",
+    "does_not_supply": [
+      "Native execution permission",
+      "proof authority",
+      "CPU reduction certificate",
+      "whole workload equality",
+      "180 CPU-second completion",
+      "135 CPU-second headroom"
+    ],
+    "exact_function_source": "def select_policy_by_expected_free_energy(belief: Mapping[str, float]) -> tuple[str, dict[str, dict[str, float]], str, str | None]:\n    if belief[\"boundary_pressure\"] >= 0.85:\n        table = {policy: _policy_components(policy, belief) for policy in POLICIES}\n        return \"QUARANTINE_WITH_RETURN_PATH\", table, \"hard_boundary_constraint\", \"boundary_pressure\"\n    table = {policy: _policy_components(policy, belief) for policy in POLICIES}\n    selected = min(POLICIES, key=lambda policy: table[policy][\"expected_free_energy\"])\n    return selected, table, \"min_expected_free_energy\", None",
+    "function": "select_policy_by_expected_free_energy",
+    "hard_boundary": "boundary_pressure >= 0.85 selects QUARANTINE_WITH_RETURN_PATH before min-score selection",
+    "interpretation": "Existing finite deterministic policy advisory; source variables are proxies and control_cost is a fixed policy coefficient, not measured CPU.",
+    "policies": [
+      "CONTINUE_HARMONIZED",
+      "CONTINUE_WITH_COMPACT_MONITOR",
+      "CONTINUE_AFTER_COMPACT",
+      "SLOW_DOWN_AND_REOBSERVE",
+      "BRANCH_EXPLORE_LIGHTLY",
+      "HOLD_WITH_RECOVERY",
+      "QUARANTINE_WITH_RETURN_PATH"
+    ],
+    "reuse_scope": "R14 may call the unchanged existing selector for a research observation advisory under its explicit software input binding.",
+    "score": "round(max(0, risk + ambiguity + control_cost + preference_misalignment - epistemic_value), 6)",
+    "source": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+    "source_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1"
+  },
+  "schema": "r66-r17-r14-formal-prior-recall-v1",
+  "scope": "Existing source statements, assumptions, version-bound historical kernel records and runtime advisory selection. No new mathematical theorem.",
+  "search_coverage": {
+    "AIF_false_positive_family": "GK4AIForgetful is an identifier substring and is not treated as Active Inference.",
+    "ExpectedFreeEnergy_exact_query_zero_results": "Only an observed search result; not a proof that no equivalent theorem exists.",
+    "limitations": [
+      "Search queries with returned count equal to topn may be incomplete.",
+      "GitHub code search is default-branch only; matching source was separately fetched at fixed main SHA.",
+      "Workflow-name runs endpoint rejected by MCP allowed-URL validation; bounded commit/event push searches used instead.",
+      "Whole repository contents, all branches, all theorem dependencies and all historical Actions runs were not exhaustively audited.",
+      "AIF substring query contains GK4AIForgetful false positives; not treated as Active Inference proofs."
+    ],
+    "queries": [
+      {
+        "default_branch_only": true,
+        "paths": [
+          "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "runtime/kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+          "runtime/kuuos_runtime_daemon_v0_1.py",
+          "runtime/kuuos_runtime_daemon_efe_landscape_v0_1.py",
+          "scripts/validate_kuuos_runtime_manifest_v0_1.py",
+          "runtime/kuuos_runtime_daemon_belief_state_manifold_v0_1.py",
+          "scripts/run_kuuos_runtime_full_check_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_feedback_surface_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_flow_candidate_inbox_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_flow_handoff_receiver_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_admitted_policy_candidate_handoff_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_feedback_candidate_adapter_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_flow_candidate_intake_view_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_process_tensor_actuator_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_routed_daemon_cycle_runner_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_recovery_feedback_bridge_v0_1.py",
+          "manifests/kuuos_runtime_manifest_v0_1.json",
+          "runtime/kuuos_world_quantum_geodesic_mirror_free_energy_core_v0_46.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_flow_candidate_shadow_evaluator_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_policy_candidate_admission_gate_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_feature_bundle_output_v0_1.py",
+          "tests/test_qi_policy_candidate_admission_gate_v0_1.py",
+          "tests/test_qi_policy_flow_candidate_intake_view_v0_1.py",
+          "tests/test_qi_policy_feedback_candidate_adapter_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_geometric_chain_fields_v0_1.py",
+          "tests/test_qi_process_tensor_actuator_v0_1.py",
+          "tests/test_qi_policy_feedback_surface_v0_1.py"
+        ],
+        "query": "active_inference",
+        "returned": 30,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+          "legacy/v5.291/formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+          "runtime/kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+          "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+        ],
+        "query": "ActiveInference",
+        "returned": 7,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [],
+        "query": "ExpectedFreeEnergy",
+        "returned": 0,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r29.py",
+          "docs/OBSERVEOS_SEQUENTIAL_EPISTEMIC_OBSERVABILITY_ENVELOPE_v0_1.md",
+          "docs/KUUOS_VERIFYOS_SEQUENTIAL_EPISTEMIC_OBSERVATION_VERIFICATION_HANDOFF_v0_1.md",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_common_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_receipt_v0_1.py",
+          "scripts/check_observeos_sequential_epistemic_observability_envelope_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_envelope_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_evaluation_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_sampling_v0_1.py",
+          "scripts/check_verifyos_sequential_epistemic_observation_verification_handoff_v0_1.py",
+          "runtime/kuuos_verifyos_sequential_epistemic_observation_verification_handoff_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_preflight_v0_1.py",
+          "runtime/kuuos_observeos_sequential_epistemic_observability_validators_v0_1.py",
+          "manifests/kuuos_observeos_sequential_epistemic_observability_envelope_v0_1.json",
+          "manifests/kuuos_verifyos_sequential_epistemic_observation_verification_handoff_v0_1.json",
+          "docs/VerifyOS/README.md",
+          "docs/ObserveOS/README.md",
+          "docs/KUUOS_AUTONOMOUS_AGENT_STATUS_v0_21.md",
+          "docs/KUUOS_AUTONOMOUS_AGENT_STATUS_v0_22.md",
+          "docs/KUUOS_OS_ASSOCIATED_GAUGE_FIELDS_v0_61.md",
+          "docs/KUUOS_OBSERVATION_BELIEF_STATE_KERNEL_v0_21.md",
+          "runtime/kuuos_os_gauge_field_types_v0_61.py",
+          "runtime/kuuos_os_curvature_holonomy_v0_61.py",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+          "formal/KUOS/WORLD/KuuOSOSAssociatedGaugeFieldsV0_61.lean",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r19.py",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r18.py",
+          "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "runtime/kuuos_autonomous_mission_cycle_migration_v0_22.py",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r19_r2.py"
+        ],
+        "query": "epistemic",
+        "returned": 30,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "runtime/kuuos_runtime_daemon_efe_landscape_v0_1.py",
+          "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "runtime/kuuos_runtime_daemon_v0_1.py",
+          "runtime/kuuos_runtime_daemon_qi_recovery_feedback_bridge_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_efe_landscape_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+          "tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py"
+        ],
+        "query": "expected_free_energy",
+        "returned": 7,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "docs/KU_WORLD_QUANTUM_GEODESIC_MIRROR_FREE_ENERGY_v0_46.md",
+          "docs/KU_WORLD_QUANTUM_GRADIENT_JKO_ENTROPY_PRODUCTION_v0_47.md",
+          "docs/PHYSICAL_QUANTUM_QI_DYNAMICS_KERNEL_v0_1.md",
+          "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+          "legacy/v5.291/formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean"
+        ],
+        "query": "free-energy",
+        "returned": 5,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "scripts/codeai_prior_proof_recall_gate_v0_1.py",
+          "runtime/kuuos_codeai_prior_proof_kernel_memory_v0_5.py",
+          "scripts/check_codeai_prior_proof_subject_gate_v0_2.py",
+          "docs/KUUOS_CODEAI_PRIOR_PROOF_RECALL_GATE_v0_1.md",
+          "scripts/codeai_prior_proof_kernel_frontier_projection_v0_5.py",
+          "runtime/kuuos_codeai_prior_proof_kernel_memory_v0_4.py",
+          "scripts/codeai_prior_proof_kernel_frontier_v0_5.py",
+          "scripts/codeai_prior_proof_library_index_v0_3.py",
+          "runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_4.py",
+          "runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_5.py",
+          "runtime/kuuos_codeai_prior_proof_recall_gate_v0_1.py",
+          "runtime/kuuos_codeai_prior_proof_subject_gate_v0_2.py",
+          "scripts/check_codeai_prior_proof_recall_gate_v0_1.py",
+          "scripts/codeai_prior_proof_kernel_recall_v0_4.py",
+          "runtime/kuuos_codeai_prior_proof_library_index_v0_3.py",
+          "ci/check_registry.d/codeai_prior_proof_recall_v0_2.json",
+          "ci/check_registry.d/codeai_prior_proof_library_v0_3.json",
+          "ci/check_registry.d/codeai_prior_proof_kernel_memory_v0_5.json",
+          "ci/check_registry.d/codeai_prior_proof_kernel_memory_v0_4.json",
+          "AGENTS.md",
+          "README.md",
+          "ROADMAP.md",
+          "scripts/check_codeai_research_structured_edit_synthesis_v0_1.py",
+          "runtime/kuuos_codeai_research_structured_edit_synthesis_v0_1.py",
+          "tests/test_codeai_prior_proof_library_index_v0_3.py",
+          "tests/test_codeai_prior_proof_kernel_memory_v0_5.py",
+          "tests/test_codeai_prior_proof_kernel_memory_v0_4.py",
+          "tests/test_codeai_prior_proof_kernel_frontier_v0_5.py",
+          "tests/test_codeai_prior_proof_recall_governance_v0_2.py",
+          "tests/test_codeai_prior_proof_kernel_research_gate_v0_5.py"
+        ],
+        "query": "prior_proof",
+        "returned": 30,
+        "topn": 30
+      },
+      {
+        "default_branch_only": true,
+        "paths": [
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIForgetful.lean",
+          "docs/formal/GK4AI-two-matrix-kernel-forgetful-refinement.md",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AMNoncoverage.lean",
+          "docs/formal/GK4AK-unbounded-finite-forgetful-fibers.md",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AJExactMatrixFiber.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AJTernaryPhysicalFiber.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ANShiftedOddFamily.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AKUnboundedFiniteFibers.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AMUniformNoncoverage.lean",
+          "runtime/kuuos_memoryos_exact_sensor_core_certificate_kernel_v0_1.py",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ARDiagonalMoment.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AQLowerLeftResidue.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ATCrossMatrixModThree.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4APLinkedObserverResidue.lean",
+          "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4ATStrictJointArithmeticSlice.lean"
+        ],
+        "query": "AIF",
+        "returned": 16,
+        "topn": 30
+      }
+    ],
+    "whole_repository_exhaustive_proof_search_claimed": false
+  },
+  "source_bytes_match_MCP_Git_blobs": true,
+  "source_level_formal_results": [
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "variable {C : RealHilbertL2Carrier}\nvariable {W : WorldNoncommutativeOperatorAlgebra C}\nvariable [PartialOrder W.Region]\nvariable {B : WorldCStarLocalNetBridge C W}\nvariable {V : WorldVonNeumannBicommutantBridge B}\nvariable {M : WorldStandardFormModularFlowBridge V}\nvariable {R : WorldModularStateKMSRelativeFlowBridge M}\nvariable {E : WorldArakiRelativeEntropyBridge R}\nvariable {P : WorldPetzRecoverySufficiencyBridge E}\nvariable {T : WorldConditionalExpectationTakesakiBridge P}\nvariable {J : WorldJonesBasicConstructionIndexBridge T}\nvariable {S : WorldJonesTowerStandardInvariantBridge J}\nvariable {Q : WorldCanonicalEndomorphismQSystemFrobeniusBridge S}\nvariable {F : WorldBimoduleSectorFusionCategoryBridge Q}\nvariable {Z : WorldModuleCategoryNimrepTubeCenterBridge F}\nvariable {G : WorldGaugeCategoricalIndraNetBridge Z}\nvariable {I : WorldInformationGeometricHigherGaugeBridge G}\nvariable {H : WorldArakiPetzQuantumInformationGeometryBridge I}\nvariable {D : WorldQuantumExponentialDualAffineProjectionBridge H}\nvariable (Vary : WorldQuantumGeodesicMirrorDescentFreeEnergyBridge D)",
+      "assumptions_and_dependencies": [
+        "A supplied WorldQuantumGeodesicMirrorDescentFreeEnergyBridge D with the original bridge dependency chain.",
+        "The record supplies nonnegative variationalComplexity and variationalInaccuracy and their sum decomposition."
+      ],
+      "exact_source_signature": "theorem variational_free_energy_nonnegative\n    (i : G.Patch) (θ : I.Parameter) :\n    0 ≤ Vary.variationalFreeEnergy i θ",
+      "fresh_kernel_execution_performed": false,
+      "name": "variational_free_energy_nonnegative",
+      "namespace_and_universe_source": [
+        "namespace KUOS",
+        "namespace WORLD",
+        "namespace WorldQuantumGeodesicMirrorDescentFreeEnergyBridge"
+      ],
+      "reuse_scope": "Nonnegativity of the supplied real-valued free-energy function; no fitted runtime objective or CPU statement.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+      "source_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433",
+      "source_line": 243
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "variable {C : RealHilbertL2Carrier}\nvariable {W : WorldNoncommutativeOperatorAlgebra C}\nvariable [PartialOrder W.Region]\nvariable {B : WorldCStarLocalNetBridge C W}\nvariable {V : WorldVonNeumannBicommutantBridge B}\nvariable {M : WorldStandardFormModularFlowBridge V}\nvariable {R : WorldModularStateKMSRelativeFlowBridge M}\nvariable {E : WorldArakiRelativeEntropyBridge R}\nvariable {P : WorldPetzRecoverySufficiencyBridge E}\nvariable {T : WorldConditionalExpectationTakesakiBridge P}\nvariable {J : WorldJonesBasicConstructionIndexBridge T}\nvariable {S : WorldJonesTowerStandardInvariantBridge J}\nvariable {Q : WorldCanonicalEndomorphismQSystemFrobeniusBridge S}\nvariable {F : WorldBimoduleSectorFusionCategoryBridge Q}\nvariable {Z : WorldModuleCategoryNimrepTubeCenterBridge F}\nvariable {G : WorldGaugeCategoricalIndraNetBridge Z}\nvariable {I : WorldInformationGeometricHigherGaugeBridge G}\nvariable {H : WorldArakiPetzQuantumInformationGeometryBridge I}\nvariable {D : WorldQuantumExponentialDualAffineProjectionBridge H}\nvariable (Vary : WorldQuantumGeodesicMirrorDescentFreeEnergyBridge D)",
+      "assumptions_and_dependencies": [
+        "Same supplied bridge and imported quantum Bregman nonnegativity.",
+        "Vary.mirrorDescent_bregman_bound is a structure assumption: F(step)+D(step,current)<=F(current) for h>=0.",
+        "Explicit h : Real and hh : 0<=h. No witness instantiating R14 runtime policy scores is supplied here."
+      ],
+      "exact_source_signature": "theorem mirror_descent_free_energy_nonincrease\n    (i : G.Patch) (θ : I.Parameter) (h : ℝ) (hh : 0 ≤ h) :\n    Vary.variationalFreeEnergy i (Vary.mirrorDescentStep i θ h) ≤\n      Vary.variationalFreeEnergy i θ",
+      "fresh_kernel_execution_performed": false,
+      "name": "mirror_descent_free_energy_nonincrease",
+      "namespace_and_universe_source": [
+        "namespace KUOS",
+        "namespace WORLD",
+        "namespace WorldQuantumGeodesicMirrorDescentFreeEnergyBridge"
+      ],
+      "reuse_scope": "A conditional inequality for the supplied mathematical mirror step. It does not establish convergence, expected-free-energy policy optimality or lower measured CPU.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+      "source_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433",
+      "source_line": 261
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "variable {C : RealHilbertL2Carrier}\nvariable {W : WorldNoncommutativeOperatorAlgebra C}\nvariable [PartialOrder W.Region]\nvariable {B : WorldCStarLocalNetBridge C W}\nvariable {V : WorldVonNeumannBicommutantBridge B}\nvariable {M : WorldStandardFormModularFlowBridge V}\nvariable {R : WorldModularStateKMSRelativeFlowBridge M}\nvariable {E : WorldArakiRelativeEntropyBridge R}\nvariable {P : WorldPetzRecoverySufficiencyBridge E}\nvariable {T : WorldConditionalExpectationTakesakiBridge P}\nvariable {J : WorldJonesBasicConstructionIndexBridge T}\nvariable {S : WorldJonesTowerStandardInvariantBridge J}\nvariable {Q : WorldCanonicalEndomorphismQSystemFrobeniusBridge S}\nvariable {F : WorldBimoduleSectorFusionCategoryBridge Q}\nvariable {Z : WorldModuleCategoryNimrepTubeCenterBridge F}\nvariable {G : WorldGaugeCategoricalIndraNetBridge Z}\nvariable {I : WorldInformationGeometricHigherGaugeBridge G}\nvariable {H : WorldArakiPetzQuantumInformationGeometryBridge I}\nvariable {D : WorldQuantumExponentialDualAffineProjectionBridge H}\nvariable (Vary : WorldQuantumGeodesicMirrorDescentFreeEnergyBridge D)",
+      "assumptions_and_dependencies": [
+        "Every Claim : Prop in the conjunction already has a supplied corresponding Proof field, including activeInferenceInterpretationProof.",
+        "The proof builds a conjunction of these input fields; it does not derive the Active Inference interpretation from observations."
+      ],
+      "exact_source_signature": "theorem analytic_variational_flow_receipts_complete :\n    Vary.smoothQuantumGeodesicClaim ∧\n    Vary.bkmLeviCivitaGeodesicClaim ∧\n    Vary.legendreMirrorMapClaim ∧\n    Vary.mirrorDescentConvergenceClaim ∧\n    Vary.variationalFreeEnergyPrincipleClaim ∧\n    Vary.evidenceBoundIdentificationClaim ∧\n    Vary.activeInferenceInterpretationClaim ∧\n    Vary.quantumGradientFlowClaim ∧\n    Vary.continuumMirrorFlowClaim ∧\n    Vary.higherGaugeVariationalFlowClaim",
+      "fresh_kernel_execution_performed": false,
+      "name": "analytic_variational_flow_receipts_complete",
+      "namespace_and_universe_source": [
+        "namespace KUOS",
+        "namespace WORLD",
+        "namespace WorldQuantumGeodesicMirrorDescentFreeEnergyBridge"
+      ],
+      "reuse_scope": "Reuse only as a receipt-packaging interface under all original fields; not an independently derived AIF theorem.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+      "source_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433",
+      "source_line": 357
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "variable {C : RealHilbertL2Carrier}\nvariable {W : WorldNoncommutativeOperatorAlgebra C}\nvariable [PartialOrder W.Region]\nvariable {B : WorldCStarLocalNetBridge C W}\nvariable {V : WorldVonNeumannBicommutantBridge B}\nvariable {M : WorldStandardFormModularFlowBridge V}\nvariable {R : WorldModularStateKMSRelativeFlowBridge M}\nvariable {E : WorldArakiRelativeEntropyBridge R}\nvariable {P : WorldPetzRecoverySufficiencyBridge E}\nvariable {T : WorldConditionalExpectationTakesakiBridge P}\nvariable {J : WorldJonesBasicConstructionIndexBridge T}\nvariable {S : WorldJonesTowerStandardInvariantBridge J}\nvariable {Q : WorldCanonicalEndomorphismQSystemFrobeniusBridge S}\nvariable {F : WorldBimoduleSectorFusionCategoryBridge Q}\nvariable {Z : WorldModuleCategoryNimrepTubeCenterBridge F}\nvariable {G : WorldGaugeCategoricalIndraNetBridge Z}\nvariable {I : WorldInformationGeometricHigherGaugeBridge G}\nvariable {H : WorldArakiPetzQuantumInformationGeometryBridge I}\nvariable {D : WorldQuantumExponentialDualAffineProjectionBridge H}\nvariable (Vary : WorldQuantumGeodesicMirrorDescentFreeEnergyBridge D)",
+      "assumptions_and_dependencies": [
+        "The structure supplies seven runtime Bool fields and proofs that each equals false."
+      ],
+      "exact_source_signature": "theorem runtime_grants_no_variational_flow_authority :\n    Vary.runtimeConstructsQuantumGeodesic = false ∧\n    Vary.runtimeComputesPhysicalFreeEnergy = false ∧\n    Vary.runtimeExecutesMirrorDescent = false ∧\n    Vary.runtimeInfersTruthFromLowFreeEnergy = false ∧\n    Vary.runtimeGrantsExecutionFromDescent = false ∧\n    Vary.runtimeOptimizesWorldState = false ∧\n    Vary.runtimeUpdatesWorld = false",
+      "fresh_kernel_execution_performed": false,
+      "name": "runtime_grants_no_variational_flow_authority",
+      "namespace_and_universe_source": [
+        "namespace KUOS",
+        "namespace WORLD",
+        "namespace WorldQuantumGeodesicMirrorDescentFreeEnergyBridge"
+      ],
+      "reuse_scope": "Preserves the formal interface boundary for that record; does not execute or attest Python runtime.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+      "source_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433",
+      "source_line": 379
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "",
+      "assumptions_and_dependencies": [
+        "Specified FivefoldIndex path source/target and the concrete pathShift observer.",
+        "Any post-map readout : WuxingShift -> T; the theorem uses unequal source paths with equal observed shift."
+      ],
+      "exact_source_signature": "theorem fivefoldGK5AFHistoryFactor_noFaithfulReturn\n    (p : FivefoldIndex) {T : Type uT}\n    (readout : WuxingShift → T) :\n    ¬ Function.Injective\n      (fun path : Quiver.Path p\n        (generationPhase (generationPhase (generationPhase p))) =>\n          readout (pathShift path))",
+      "fresh_kernel_execution_performed": false,
+      "name": "fivefoldGK5AFHistoryFactor_noFaithfulReturn",
+      "namespace_and_universe_source": [
+        "namespace KUOS.Architecture.WuxingPentagonUnified",
+        "universe vC uC uT"
+      ],
+      "reuse_scope": "Noninjectivity for this exact path observer. It is not a universal impossibility of restoration or cache optimization.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "source_blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "source_line": 129
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "\nsection OriginalWholeReadout\nvariable (frame : NativeC60FivePhaseGauge) (p : FivefoldIndex)\nvariable {C D E F G : Slot → Cat.{vC,uC}}\nvariable (e₁ : ∀ s : Slot, C s ≌ D s)\nvariable (e₂ : ∀ s : Slot, D s ≌ E s)\nvariable (e₃ : ∀ s : Slot, E s ≌ F s)\nvariable (e₄ : ∀ s : Slot, F s ≌ G s)\nvariable {i j : FivefoldIndex}\nvariable (R : fivefoldPhaseCategory frame .north C i ⥤\n  fivefoldPhaseCategory frame .north C j)",
+      "assumptions_and_dependencies": [
+        "Fixed north gauge frame, physical phase p, Slot-indexed categories, four equivalences and the specified functor R.",
+        "An interpret map must satisfy explicit hLong and hShort equalities to original native long/short paths."
+      ],
+      "exact_source_signature": "theorem fivefoldGK5AGNorthNoWholeHistoryRecovery\n    (interpret : NativeGK5AGNorthHistory →\n      FivefoldGK5AGNorthWhole frame e₁ e₂ e₃ e₄ R)\n    (hLong : interpret northNativeF45PentagonLong =\n      nativeGK5AFLongPath\n        (fivefoldPhaseEquivalence frame .north e₁)\n        (fivefoldPhaseEquivalence frame .north e₂)\n        (fivefoldPhaseEquivalence frame .north e₃)\n        (fivefoldPhaseEquivalence frame .north e₄) R)\n    (hShort : interpret northNativeF45PentagonShort =\n      nativeGK5AFShortPath\n        (fivefoldPhaseEquivalence frame .north e₁)\n        (fivefoldPhaseEquivalence frame .north e₂)\n        (fivefoldPhaseEquivalence frame .north e₃)\n        (fivefoldPhaseEquivalence frame .north e₄) R) :\n    ¬ ∃ recover :\n      ((Dart × Dart) × (FivefoldGK5AGNorthP92Classes ×\n        FivefoldGK5AGNorthWhole frame e₁ e₂ e₃ e₄ R)) →\n          NativeGK5AGNorthHistory,\n        ∀ route : NativeGK5AGNorthHistory,\n          recover (fivefoldGK5AGNorthPhysicalP92WholeReadout\n            frame p e₁ e₂ e₃ e₄ R interpret route) = route",
+      "fresh_kernel_execution_performed": false,
+      "name": "fivefoldGK5AGNorthNoWholeHistoryRecovery",
+      "namespace_and_universe_source": [
+        "namespace KUOS.Architecture.WuxingPentagonUnified",
+        "universe vC uC"
+      ],
+      "reuse_scope": "No left-inverse recovery for the specified combined physical/P92/whole readout under those matching interpretation hypotheses.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "source_blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "source_line": 216
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "namespace Kuu.F112.Physical\n\nopen CategoryTheory\nset_option autoImplicit false\nset_option warningAsError true\nset_option maxRecDepth 8192\nset_option maxHeartbeats 4000000\nnoncomputable section\n\nuniverse uD vD uE vE uG\nvariable {D : Type uD} [Category.{vD} D]\nvariable {E : Type uE} [Category.{vE} E]\n\nsection OriginalFourteenFiber\n\nvariable {p : Polygon} {a b : D} {x y : E} {n n' m m' : Nat}\nvariable {ma mb : KuuNativeBlocks a b} {pa pb : KuuNativeBlocks x y}\nvariable {first : KuuNativeF45Tree p n m ma pa mb pb}\nvariable {last : KuuNativeF45Tree p n' m' ma pa mb pb}\nvariable {r s : KuuNativeF45Tree.DepthRotationRoute p first last}\nvariable {f g : NativeF55StructuralComparison p r s}\nvariable {alpha beta : NativeK5StructuralFourCell p f g}\nvariable {w z : NativeK5StructuralFiveCell p alpha beta}\nvariable {u v : NativeK5StructuralSixCell p w z}\nvariable {h k : NativeK5StructuralSevenCell p u v}\nvariable {e d : NativeK5StructuralEightCell p h k}\nvariable {q t : NativeK5StructuralNineCell p e d}\nvariable {P Q : NativeK5StructuralTenCell p q t}",
+      "assumptions_and_dependencies": [
+        "Original source-typed thirteen-cell W in the ambient twelve-cell fiber, original AQ quotient classes.",
+        "A target Group G and a group homomorphism f from the original free history word."
+      ],
+      "exact_source_signature": "theorem nativeK5ASGroupHistoryDescent_iff\n    (W : NativeK5StructuralThirteenCell p U V)\n    {G : Type uG} [Group G]\n    (f : NativeK5FourteenHistoryWord →* G) :\n    (∃ F : NativeK5AQClasses W → G,\n      ∀ R : NativeK5FifteenFourteenFiber W,\n        F (nativeK5AQClass W R) = f R.historyWord) ↔\n      f (nativeK5FifteenCriticalLeft W).historyWord =\n        f (nativeK5FifteenCriticalRight W).historyWord",
+      "fresh_kernel_execution_performed": false,
+      "name": "nativeK5ASGroupHistoryDescent_iff",
+      "namespace_and_universe_source": [
+        "namespace Kuu.F112.Physical",
+        "universe uD vD uE vE uG"
+      ],
+      "reuse_scope": "Factorization through AQ iff f identifies the specific base critical exchange. No unconditioned Type-level descent or runtime AIF claim.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "source_blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "source_line": 313
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "namespace Kuu.F112.Physical\n\nopen CategoryTheory\nset_option autoImplicit false\nset_option warningAsError true\nset_option maxRecDepth 8192\nset_option maxHeartbeats 4000000\nnoncomputable section\n\nuniverse uD vD uE vE uG\nvariable {D : Type uD} [Category.{vD} D]\nvariable {E : Type uE} [Category.{vE} E]\n\nsection OriginalFourteenFiber\n\nvariable {p : Polygon} {a b : D} {x y : E} {n n' m m' : Nat}\nvariable {ma mb : KuuNativeBlocks a b} {pa pb : KuuNativeBlocks x y}\nvariable {first : KuuNativeF45Tree p n m ma pa mb pb}\nvariable {last : KuuNativeF45Tree p n' m' ma pa mb pb}\nvariable {r s : KuuNativeF45Tree.DepthRotationRoute p first last}\nvariable {f g : NativeF55StructuralComparison p r s}\nvariable {alpha beta : NativeK5StructuralFourCell p f g}\nvariable {w z : NativeK5StructuralFiveCell p alpha beta}\nvariable {u v : NativeK5StructuralSixCell p w z}\nvariable {h k : NativeK5StructuralSevenCell p u v}\nvariable {e d : NativeK5StructuralEightCell p h k}\nvariable {q t : NativeK5StructuralNineCell p e d}\nvariable {P Q : NativeK5StructuralTenCell p q t}",
+      "assumptions_and_dependencies": [
+        "Same original typed W and group homomorphism; explicit hsep keeps the two base histories distinct."
+      ],
+      "exact_source_signature": "theorem nativeK5ASGroupHistory_noDescent\n    (W : NativeK5StructuralThirteenCell p U V)\n    {G : Type uG} [Group G]\n    (f : NativeK5FourteenHistoryWord →* G)\n    (hsep : f (nativeK5FifteenCriticalLeft W).historyWord ≠\n      f (nativeK5FifteenCriticalRight W).historyWord) :\n    ¬ ∃ F : NativeK5AQClasses W → G,\n      ∀ R : NativeK5FifteenFourteenFiber W,\n        F (nativeK5AQClass W R) = f R.historyWord",
+      "fresh_kernel_execution_performed": false,
+      "name": "nativeK5ASGroupHistory_noDescent",
+      "namespace_and_universe_source": [
+        "namespace Kuu.F112.Physical",
+        "universe uD vD uE vE uG"
+      ],
+      "reuse_scope": "Nonfactorization through that exact AQ quotient; no conclusion about arbitrary candidate-selection representations.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "source_blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "source_line": 357
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "namespace Kuu.F112.Physical\n\nopen CategoryTheory\nset_option autoImplicit false\nset_option warningAsError true\nset_option maxRecDepth 8192\nset_option maxHeartbeats 4000000\nnoncomputable section\n\nuniverse uD vD uE vE uB uG\nvariable {D : Type uD} [Category.{vD} D]\nvariable {E : Type uE} [Category.{vE} E]\n\nsection OriginalFourteenFiber\n\nvariable {p : Polygon} {a b : D} {x y : E} {n n' m m' : Nat}\nvariable {ma mb : KuuNativeBlocks a b} {pa pb : KuuNativeBlocks x y}\nvariable {first : KuuNativeF45Tree p n m ma pa mb pb}\nvariable {last : KuuNativeF45Tree p n' m' ma pa mb pb}\nvariable {r s : KuuNativeF45Tree.DepthRotationRoute p first last}\nvariable {f g : NativeF55StructuralComparison p r s}\nvariable {alpha beta : NativeK5StructuralFourCell p f g}\nvariable {w z : NativeK5StructuralFiveCell p alpha beta}\nvariable {u v : NativeK5StructuralSixCell p w z}\nvariable {h k : NativeK5StructuralSevenCell p u v}\nvariable {e d : NativeK5StructuralEightCell p h k}\nvariable {q t : NativeK5StructuralNineCell p e d}\nvariable {P Q : NativeK5StructuralTenCell p q t}\nvariable {H K : NativeK5StructuralElevenCell p P Q}\nvariable {U V : NativeK5StructuralTwelveCell p H K}",
+      "assumptions_and_dependencies": [
+        "Same original typed W/fiber.",
+        "hcore: equal historyWord and squareCount imply equal observer values.",
+        "hwhisker: observer equality is stable under both original whiskering contexts."
+      ],
+      "exact_source_signature": "theorem nativeK5AUTypeReceiver_descent_iff\n    (W : NativeK5StructuralThirteenCell p U V)\n    {B : Type uB} (obs : NativeK5FifteenFourteenFiber W → B)\n    (hcore : ∀ R S : NativeK5FifteenFourteenFiber W,\n      R.historyWord = S.historyWord →\n      R.squareCount = S.squareCount → obs R = obs S)\n    (hwhisker : ∀ (side : Bool) {R S : NativeK5FifteenFourteenFiber W},\n      obs R = obs S →\n        obs (nativeK5AQWhisker W side R) =\n          obs (nativeK5AQWhisker W side S)) :\n    (∃ F : NativeK5AQClasses W → B,\n      ∀ R : NativeK5FifteenFourteenFiber W,\n        F (nativeK5AQClass W R) = obs R) ↔\n    obs (nativeK5FifteenCriticalLeft W) =\n      obs (nativeK5FifteenCriticalRight W)",
+      "fresh_kernel_execution_performed": false,
+      "name": "nativeK5AUTypeReceiver_descent_iff",
+      "namespace_and_universe_source": [
+        "namespace Kuu.F112.Physical",
+        "universe uD vD uE vE uB uG"
+      ],
+      "reuse_scope": "A conditional Type-valued receiver factorization criterion. It requires both compatibility assumptions and does not construct a geometric 16-cell.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "source_blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "source_line": 348
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "section OriginalDependentUnitC60Bridge\n\nvariable (l r : W)\nvariable {F G : FramedEleven W l r}\nvariable {P Q : SelectedUnitalCompositionTwelve W l r F G}\nvariable {C D : SelectedMixedInterchangerThirteen W l r P Q}\nvariable {V X : SelectedMixedNaturalityFourteen W l r C D}\nvariable {T U : SelectedContextualFifteen W l r V X}\nvariable {H K : SelectedContextualSixteen W l r T U}\nvariable (J N : SelectedContextualSeventeen W l r H K)",
+      "assumptions_and_dependencies": [
+        "Same dependent SelectedLocalEighteen W l r J N fiber.",
+        "hM and hL: each original selected history is a primitive unit.",
+        "The observation retains both free-term and original selected-history data."
+      ],
+      "exact_source_signature": "theorem selectedV599C60OriginalJointObservation_eq_iff\n    (frame : NativeC60FivePhaseGauge) (v : Vertex)\n    (M L : SelectedLocalEighteen W l r J N)\n    (hM : selectedV597OriginalPrimitiveUnit l r M)\n    (hL : selectedV597OriginalPrimitiveUnit l r L)\n    (t u : SelectedV588UnitFreeTerm) :\n    (selectedV599C60OriginalJointObservation l r J N frame v t M =\n      selectedV599C60OriginalJointObservation l r J N frame v u L) ↔\n      (t = u ∧ M = L)",
+      "fresh_kernel_execution_performed": false,
+      "name": "selectedV599C60OriginalJointObservation_eq_iff",
+      "namespace_and_universe_source": [
+        "universe uSix",
+        "namespace KUOS.Architecture.WuxingPentagonUnified",
+        "namespace FivefoldP77FiniteRefinement",
+        "namespace PentagonAdjoinedSixCell"
+      ],
+      "reuse_scope": "Joint observation equality iff both components agree, within that original fixed fiber. Not global faithful compression.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "source_blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "source_line": 196
+    },
+    {
+      "CPU_or_runtime_AIF_correctness_established": false,
+      "ambient_context_source": "section OriginalDependentUnitC60Bridge\n\nvariable (l r : W)\nvariable {F G : FramedEleven W l r}\nvariable {P Q : SelectedUnitalCompositionTwelve W l r F G}\nvariable {C D : SelectedMixedInterchangerThirteen W l r P Q}\nvariable {V X : SelectedMixedNaturalityFourteen W l r C D}\nvariable {T U : SelectedContextualFifteen W l r V X}\nvariable {H K : SelectedContextualSixteen W l r T U}\nvariable (J N : SelectedContextualSeventeen W l r H K)",
+      "assumptions_and_dependencies": [
+        "Same dependent fiber and explicit primitive-unit witness hM.",
+        "Specified strict and reversed-strict contexts."
+      ],
+      "exact_source_signature": "theorem selectedV599C60PhysicalShadow_notRawFaithful\n    (frame : NativeC60FivePhaseGauge) (v : Vertex)\n    (M : SelectedLocalEighteen W l r J N)\n    (hM : selectedV597OriginalPrimitiveUnit l r M) :\n    (selectedV599C60PhysicalSlot frame v .strict =\n      selectedV599C60PhysicalSlot frame v (.reversed .strict)) ∧\n    (selectedV599C60PhysicalSide frame v .strict =\n      selectedV599C60PhysicalSide frame v (.reversed .strict)) ∧\n    (selectedV592OriginalUnitHistory l r\n        (selectedV598ReverseLeftContext l r J N .strict M) =\n      selectedV592OriginalUnitHistory l r\n        (selectedV598ReverseLeftContext l r J N (.reversed .strict) M)) ∧\n    (selectedLocalEighteenInnerBracket l r\n        (selectedV598ReverseLeftContext l r J N .strict M) ≠\n      selectedLocalEighteenInnerBracket l r\n        (selectedV598ReverseLeftContext l r J N (.reversed .strict) M)) ∧\n    (selectedV598ReverseLeftContext l r J N .strict M ≠\n      selectedV598ReverseLeftContext l r J N (.reversed .strict) M)",
+      "fresh_kernel_execution_performed": false,
+      "name": "selectedV599C60PhysicalShadow_notRawFaithful",
+      "namespace_and_universe_source": [
+        "universe uSix",
+        "namespace KUOS.Architecture.WuxingPentagonUnified",
+        "namespace FivefoldP77FiniteRefinement",
+        "namespace PentagonAdjoinedSixCell"
+      ],
+      "reuse_scope": "The physical slot/side and typed unit history coincide while the original raw brackets/contexts differ. This does not forbid all representation changes.",
+      "signature_scope": "source declaration with recorded ambient binders; not a fresh Lean elaboration",
+      "source": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "source_blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "source_line": 273
+    }
+  ],
+  "source_pins": {
+    ".github/workflows/kuuos_runtime_daemon_active_inference_feature_bundle_output_validation.yml": {
+      "bytes": 806,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "e67be4c8fafd99368d2967ce731a28d4d577f8f9",
+      "sha256": "2e64bd473b0917cc48962433899e5c6fb287ac4ba304ccab7334e1571ed3fa4b",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/.github/workflows/kuuos_runtime_daemon_active_inference_feature_bundle_output_validation.yml"
+    },
+    ".github/workflows/kuuos_runtime_full_check.yml": {
+      "bytes": 2280,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "a2dda2670c50dd0da125d7ab1cfe7204109ebe15",
+      "sha256": "ec6dad348c4992e80facdf87be919016af7c990042ce5fa798282ad2a9e9f9c8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/.github/workflows/kuuos_runtime_full_check.yml"
+    },
+    "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean": {
+      "bytes": 8840,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "sha256": "207b0bafbeaf8abad77b177150c8a095853c8ea8dbd23bc55356c541b75cc685",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean"
+    },
+    "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean": {
+      "bytes": 11697,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "sha256": "a90086870d09d674b08ecf6346ef8ebc214340505764ca859a5be1f65cb7b11b",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean"
+    },
+    "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean": {
+      "bytes": 16008,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "sha256": "365fe985c1d78d57981577725b6722f04fdd815b6098c2d5aa886d5eef9e66a0",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean"
+    },
+    "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean": {
+      "bytes": 18253,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433",
+      "sha256": "c2581de28efd79b8b63188adaf2edc158d21147587ce7c23791d36d703eb7a83",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean"
+    },
+    "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean": {
+      "bytes": 16796,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "sha256": "68675adb2aade1274aac4fcb84aaa861d1f537c1b46721e46cd6a4ad1e5c234c",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean"
+    },
+    "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean": {
+      "bytes": 18951,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "sha256": "b7360aee1d86669abc5f053a1385c96b3d01a208ed0d239e2c210698e6ac8acd",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean"
+    },
+    "formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean": {
+      "bytes": 15344,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "c3c989eff7b430faa5350d1300b4a17f531da757",
+      "sha256": "f06e9200667c1df611b8a18bfc97ea9b02e3c873a0ea329b03260f3d288a0077",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean"
+    },
+    "lakefile.toml": {
+      "bytes": 11575,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "947bac41f9535a7ba2ef03a93081cdfbc1b946f7",
+      "sha256": "9fdac22b04896fda719708df64baaedd6450cc0b351e34e9e84b5cdc32b1c0b8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/lakefile.toml"
+    },
+    "lean-toolchain": {
+      "bytes": 29,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26",
+      "sha256": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/lean-toolchain"
+    },
+    "memoryos/research_prior_proof_kernel_observation_v0_4.json": {
+      "bytes": 9271,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "a1a52172f0c2c955d9da3d3b86a8f46679f81c6b",
+      "sha256": "ec099d8555f4a5c3574a0fbbc0a505375e89b3fa1cc2d9d9220bd0a4860173b8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/memoryos/research_prior_proof_kernel_observation_v0_4.json"
+    },
+    "memoryos/research_prior_proof_kernel_observation_v0_5.json": {
+      "bytes": 36225,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "7a17f627fbf6087d7f31d2e7ecac07e261325de5",
+      "sha256": "5d852e7708a3ae081bcca0e0991d1ea9e3afa7ba4f9a63f20a3c8459e1cb77a8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/memoryos/research_prior_proof_kernel_observation_v0_5.json"
+    },
+    "memoryos/research_prior_proof_subject_index_v0_2.json": {
+      "bytes": 12995,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "30e2d1d67f7af8560b752df376b71315a6c028fc",
+      "sha256": "1a88a894e816b5e65096e8139aafe81cbf07e814a656468b59e5d2f2ae87216b",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/memoryos/research_prior_proof_subject_index_v0_2.json"
+    },
+    "runtime/kuuos_codeai_prior_proof_kernel_memory_v0_5.py": {
+      "bytes": 7610,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "df194624ee4c201ec12d6f58079eaeaa9997c20e",
+      "sha256": "a9edc6a137737d87741b87428e18fb1a2811185ff461ad6e57b0dde3e047bd96",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_5.py"
+    },
+    "runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_5.py": {
+      "bytes": 8831,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "c7dbfa22e37cfa0486ab917d68131a5a101e82c1",
+      "sha256": "7bf8edd7a361e57e9b0ee9ac9dd1c9ebdbf10947c695df83a0d4a6b767b4a9f8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_5.py"
+    },
+    "runtime/kuuos_codeai_prior_proof_library_index_v0_3.py": {
+      "bytes": 20336,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "2e4054a66ed090b4ce8f630205a46d131099bfc3",
+      "sha256": "78c0d872b3c6018d862dd6a0070ba4da09b04ebf0d38477300046ef49b079522",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_codeai_prior_proof_library_index_v0_3.py"
+    },
+    "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py": {
+      "bytes": 12228,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+      "sha256": "628f42f87bb1fc4660e94823bd80cda04b0b06f8653b9a1df302cbe67d1dc7a1",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+    },
+    "scripts/run_kuuos_runtime_full_check_v0_1.py": {
+      "bytes": 9585,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "5703833b9ee9d011656a2ed5b237a7668a3778a4",
+      "sha256": "67f1b898057b69eb3f8b0a7691786b54409483649f4d7e92cfc6ea4e7dc8b885",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/scripts/run_kuuos_runtime_full_check_v0_1.py"
+    },
+    "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py": {
+      "bytes": 4867,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "ffea46d7231937de655d3995b47942d4e777d769",
+      "sha256": "ed7b8d27f600665ebd892b60ec3c4c4334e653402c60868ff52b3dcbfcf827fb",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+    },
+    "tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py": {
+      "bytes": 3843,
+      "fixed_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "git_blob": "7dac73dee3cae786e0a00971e63c11d45ce8fd67",
+      "sha256": "f9cdca0d152fcd802562b2e91af94a3922bb0a58c55a190eaba5c3c2aef5b9a4",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_active_inference_output_v0_1.py"
+    }
+  },
+  "status": "SOURCE_RECALL_COMPLETE_FOR_RUNTIME_ADVISORY_REUSE",
+  "world_bridge_explicit_assumption_fields": {
+    "AIF_interpretation_is_supplied_record_field": true,
+    "CPU_performance_or_R14_policy_selection_instantiation": "NO_DATA_NOT_PROVIDED_BY_THESE_THEOREMS",
+    "existing_theorems_preserved_under_original_assumptions": true,
+    "external_claim_and_proof_fields_source": "  smoothQuantumGeodesicClaim : Prop\n  smoothQuantumGeodesicProof : smoothQuantumGeodesicClaim\n  bkmLeviCivitaGeodesicClaim : Prop\n  bkmLeviCivitaGeodesicProof : bkmLeviCivitaGeodesicClaim\n  legendreMirrorMapClaim : Prop\n  legendreMirrorMapProof : legendreMirrorMapClaim\n  mirrorDescentConvergenceClaim : Prop\n  mirrorDescentConvergenceProof : mirrorDescentConvergenceClaim\n  variationalFreeEnergyPrincipleClaim : Prop\n  variationalFreeEnergyPrincipleProof : variationalFreeEnergyPrincipleClaim\n  evidenceBoundIdentificationClaim : Prop\n  evidenceBoundIdentificationProof : evidenceBoundIdentificationClaim\n  activeInferenceInterpretationClaim : Prop\n  activeInferenceInterpretationProof : activeInferenceInterpretationClaim\n  quantumGradientFlowClaim : Prop\n  quantumGradientFlowProof : quantumGradientFlowClaim\n  continuumMirrorFlowClaim : Prop\n  continuumMirrorFlowProof : continuumMirrorFlowClaim\n  higherGaugeVariationalFlowClaim : Prop\n  higherGaugeVariationalFlowProof : higherGaugeVariationalFlowClaim",
+    "free_energy_assumptions_source": "\n  variationalComplexity : G.Patch → I.Parameter → ℝ\n  variationalInaccuracy : G.Patch → I.Parameter → ℝ\n  variationalFreeEnergy : G.Patch → I.Parameter → ℝ\n  variationalComplexity_nonnegative : ∀ i θ,\n    0 ≤ variationalComplexity i θ\n  variationalInaccuracy_nonnegative : ∀ i θ,\n    0 ≤ variationalInaccuracy i θ\n  variationalFreeEnergy_decomposition : ∀ i θ,\n    variationalFreeEnergy i θ =\n      variationalComplexity i θ + variationalInaccuracy i θ\n  surprisalShadow : G.Patch → ℝ\n  surprisalShadow_le_freeEnergy : ∀ i θ,\n    surprisalShadow i ≤ variationalFreeEnergy i θ\n\n  freeEnergyGradient : G.Patch → I.Parameter → I.Tangent\n  mirrorDescentStep : G.Patch → I.Parameter → ℝ → I.Parameter\n  mirrorDescentStep_zero : ∀ i θ,\n    mirrorDescentStep i θ 0 = θ\n  mirrorDescent_bregman_bound : ∀ i θ h,\n    0 ≤ h →\n      variationalFreeEnergy i (mirrorDescentStep i θ h) +\n          D.quantumBregmanDivergence i (mirrorDescentStep i θ h) θ ≤\n        variationalFreeEnergy i θ\n\n  exponentialGeodesic_freeEnergy_convex : ∀ i θ η t,\n    0 ≤ t → t ≤ 1 →\n      variationalFreeEnergy i (exponentialGeodesic i θ η t) ≤\n        (1 - t) * variationalFreeEnergy i θ +\n          t * variationalFreeEnergy i η\n  mixtureGeodesic_freeEnergy_convex : ∀ i θ η t,\n    0 ≤ t → t ≤ 1 →\n      variationalFreeEnergy i (mixtureGeodesic i θ η t) ≤\n        (1 - t) * variationalFreeEnergy i θ +\n          t * variationalFreeEnergy i η",
+    "new_Lean_kernel_check": "NO_DATA_NOT_RUN_THIS_TASK",
+    "source": "formal/KUOS/WORLD/QuantumGeodesicMirrorDescentFreeEnergyBridgeV0_46.lean",
+    "source_blob": "bd3352f97e4fd8e289a89d877247f8e43f34a433"
+  }
+}

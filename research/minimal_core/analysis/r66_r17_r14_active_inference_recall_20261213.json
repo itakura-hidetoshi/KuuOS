@@ -1,0 +1,403 @@
+{
+  "CPU_optimization_guaranteed": false,
+  "Native_cycles_executed": false,
+  "R14_implementation": {
+    "API": [
+      "derive(repo)",
+      "prepare(repo,out)",
+      "verify(repo,out)",
+      "selftest(repo)"
+    ],
+    "bytes": 24566,
+    "dynamic_current_boot_or_clock_inputs": false,
+    "exact_kernel_bytes_executed_before_API_call": true,
+    "git_blob": "082d0eda5ede898073d32ee7fdd1f127260b1af4",
+    "path": "research/minimal_core/integration/r66_r17_r14_active_observation.py",
+    "prepare_exclusive_write": true,
+    "report_file": "r66-r17-r14-active-observation.json",
+    "sha256": "5f3eef821d8d9e02946f024e0b6103de95560ca945f15bde8989755183dc4b81",
+    "source_pins": {
+      "research/minimal_core/analysis/r66_r17_r12_cost_findings_20261213.json": {
+        "git_blob": "4664728f7a9d24d4689135a230f311a333a0d7e9",
+        "sha256": "c5f5c10217a2ee0d9012e79e9ce6d25c54b6cfa00ecc2d6163834773a4296788"
+      },
+      "research/minimal_core/analysis/r66_r17_r13_completed_preflight_post_audit_20261213.json": {
+        "git_blob": "9cc38da63096b9d244539859b791355dc9b24de2",
+        "sha256": "c5527da1ca9f6cde3e0e7ad58c25c286a5fd3bebf6290a1da1dfa8345f2b7c0f"
+      },
+      "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/r66-r17-r13-result.json": {
+        "git_blob": "129eedd6a7208923119e7a43059e5b8d4e3f8ac6",
+        "sha256": "7333065a4956f5ea1fb145a5a4f64dceebed6abeb63161ab2e3d4af7cf35e677"
+      },
+      "research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-49052378579-1/receipt.json": {
+        "git_blob": "336d8af60b13aa769e6de8e7390129ac67cfd5f8",
+        "sha256": "7cad2a573171e897e8273622437431b6f33037bcab9bd84ae4587e7f05a81bb2"
+      },
+      "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py": {
+        "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+        "sha256": "628f42f87bb1fc4660e94823bd80cda04b0b06f8653b9a1df302cbe67d1dc7a1"
+      }
+    },
+    "verify_saved_bytes_equal_fresh_derive": true
+  },
+  "actual_local_advisory": {
+    "candidate": {
+      "Native_cycles_requested": false,
+      "R23_archive_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+      "candidate_id": "MEASURE_NO_CHANGE_OBSERVER_OVERHEAD",
+      "description": "Measure NO_CHANGE observer overhead on fixed original signed journals",
+      "fixed_native_source_ref": "78697db8eae1471c7291e5d3c8d204175c529a73",
+      "measurement_executed": false,
+      "native_qualification_changed": false,
+      "original_replay_and_serializer_unchanged": true,
+      "original_resource_contract": {
+        "cpu_limit_usec": 180000000,
+        "headroom_target_usec": 135000000,
+        "wall_limit_ns": 240000000000
+      },
+      "serializer_adoption_requested": false,
+      "status": "UNEXECUTED_RESEARCH_PROPOSAL"
+    },
+    "continuous_domain_proof_claimed": false,
+    "endpoint_agreement": true,
+    "endpoint_count": 8,
+    "endpoint_policy_set": [
+      "SLOW_DOWN_AND_REOBSERVE"
+    ],
+    "endpoint_scope": "Exactly eight 0/1 endpoint combinations of density/recovery/action; nihilism stays the unused design neutral 0",
+    "prepared_output_sha256": "533b08813ee75e6e878d19bc2b8945aa30cb46e01dc5a725a7fc84fc8feccf47",
+    "primary_policy_table": {
+      "BRANCH_EXPLORE_LIGHTLY": {
+        "ambiguity": 0.35,
+        "control_cost": 0.4,
+        "epistemic_value": 0.25,
+        "expected_free_energy": 1.07,
+        "preference_misalignment": 0.32,
+        "risk": 0.25
+      },
+      "CONTINUE_AFTER_COMPACT": {
+        "ambiguity": 0.3,
+        "control_cost": 0.3,
+        "epistemic_value": 0.0,
+        "expected_free_energy": 0.85,
+        "preference_misalignment": 0.25,
+        "risk": 0.0
+      },
+      "CONTINUE_HARMONIZED": {
+        "ambiguity": 0.45,
+        "control_cost": 0.1,
+        "epistemic_value": 0.0,
+        "expected_free_energy": 1.45,
+        "preference_misalignment": 0.55,
+        "risk": 0.35
+      },
+      "CONTINUE_WITH_COMPACT_MONITOR": {
+        "ambiguity": 0.35,
+        "control_cost": 0.25,
+        "epistemic_value": 0.15,
+        "expected_free_energy": 0.57,
+        "preference_misalignment": 0.12,
+        "risk": 0.0
+      },
+      "HOLD_WITH_RECOVERY": {
+        "ambiguity": 0.35,
+        "control_cost": 0.42,
+        "epistemic_value": 0.2,
+        "expected_free_energy": 1.02,
+        "preference_misalignment": 0.45,
+        "risk": 0.0
+      },
+      "QUARANTINE_WITH_RETURN_PATH": {
+        "ambiguity": 0.35,
+        "control_cost": 0.55,
+        "epistemic_value": 0.25,
+        "expected_free_energy": 1.45,
+        "preference_misalignment": 0.65,
+        "risk": 0.15
+      },
+      "SLOW_DOWN_AND_REOBSERVE": {
+        "ambiguity": 0.15,
+        "control_cost": 0.35,
+        "epistemic_value": 0.45,
+        "expected_free_energy": 0.15,
+        "preference_misalignment": 0.1,
+        "risk": 0.0
+      }
+    },
+    "selected_policy": "SLOW_DOWN_AND_REOBSERVE"
+  },
+  "authority": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "exact_APIs": [
+    {
+      "Bayesian_model_fitted": false,
+      "CPU_measurement": false,
+      "R14_reused": true,
+      "function": "select_policy_by_expected_free_energy(belief)",
+      "input": "Mapping of dimensionless boundary_pressure, uncertainty, density_pressure, recovery_need, action_drive; R14 also explicitly supplies the unused nihilism_risk design coordinate.",
+      "output": "(selected_policy, policy_free_energy_table, policy_selection_reason, hard_constraint_active)",
+      "path": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+      "semantics": "Seven fixed policy names; risk + ambiguity + control_cost + preference_misalignment - epistemic_value with hand-set coefficients; boundary_pressure >= 0.85 overrides the energy minimum with QUARANTINE_WITH_RETURN_PATH."
+    },
+    {
+      "R14_reused": false,
+      "function": "run_active_inference_kernel(inputs)",
+      "input": "Daemon categorical lenses, tick density and missing source count.",
+      "output": "KuuOSDaemonActiveInferenceResult with heuristic belief, precision and free-energy proxies.",
+      "path": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+      "semantics": "Rule-derived six coordinates; posterior terminology does not make these calibrated probabilities. It reads the original eight input keys, not the computed manifold/precision outputs."
+    },
+    {
+      "R14_reused": false,
+      "function": "compile_active_inference_features(*, qi_process_tensor_summary, yinyang_result=None, four_image_result=None, qi_policy_result=None, emptiness_result=None, wa_result=None, tick_density=0)",
+      "path": "runtime/kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+      "reason": "The R12 CPU evidence contains no daemon Qi process observations; fabricating them would be unjustified.",
+      "semantics": "Bundles primary Qi summary, optional lenses, hard-constraint markers and priors. Missing primary input remains explicitly missing."
+    },
+    {
+      "R14_reused": false,
+      "function": "compile_belief_state_manifold(feature_bundle)",
+      "path": "runtime/kuuos_runtime_daemon_belief_state_manifold_v0_1.py",
+      "semantics": "Seven bounded hand-derived coordinates, including history continuity and nonmarkov support ratios; a coordinate representation, not a CPU-time estimator."
+    },
+    {
+      "R14_reused": false,
+      "function": "compile_precision_geometry(belief_manifold)",
+      "path": "runtime/kuuos_runtime_daemon_precision_geometry_v0_1.py",
+      "semantics": "Hand-set bounded directional weights, diagonal metric and coupling hints."
+    },
+    {
+      "R14_reused": false,
+      "function": "compile_efe_landscape(active_inference_result, precision_geometry=None, previous_policy=None)",
+      "obstruction": "This function does not inspect hard_constraint_active; its smoothed advisory cannot replace the kernel hard boundary or an independent execution gate.",
+      "path": "runtime/kuuos_runtime_daemon_efe_landscape_v0_1.py",
+      "semantics": "Adds hand-set policy-coordinate distances, curvature and smoothing to proxy EFE, then selects a new minimum."
+    }
+  ],
+  "execution_permission": false,
+  "formal_theorem_claimed": false,
+  "future_only": true,
+  "historical_CI_scope": {
+    "CPU_optimization_evidence": "NO_DATA: no inspected test measures Native completion, a five-percent CPU improvement, or 135-second headroom.",
+    "current_feature_bundle_workflow": ".github/workflows/kuuos_runtime_daemon_active_inference_feature_bundle_output_validation.yml",
+    "current_kernel_workflow_path_fetch": "404 at the fixed main path .github/workflows/kuuos_runtime_daemon_active_inference_kernel_validation.yml",
+    "feature_bundle_connection_commit": "93f63f78b8a00aa7afec91e771db5f8b3d6d9860",
+    "kernel_origin_changes": "Kernel, eight unit tests and a dedicated unittest workflow were added together.",
+    "kernel_origin_commit": "e32b138ba729e94d735ad59022b315a313bfec13",
+    "workflow_command": "python3 -m unittest tests.test_kuuos_runtime_daemon_active_inference_feature_bundle_output_v0_1",
+    "workflow_specific_run_lookup": "Unavailable through the allowed MCP fetch route used; no Active Inference-specific CI pass inferred from this lookup."
+  },
+  "kernel_same_at_main_and_research": {
+    "both_refs_retrieved_by_GitHub_MCP": true,
+    "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+    "path": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+  },
+  "main_ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "observed_test_scope": {
+    "R14_selftests": {
+      "actual_retained_API_positive": true,
+      "hard_boundary_overrode_lower_proxy_energy": true,
+      "negative_cases": [
+        "claimed_authority",
+        "claimed_Native_completion",
+        "claimed_performance",
+        "forged_saved_runner",
+        "source_status_unverified",
+        "forged_receipt_digest",
+        "unknown_overhead_replaced_with_zero",
+        "missing_overhead_observation",
+        "prefix_claimed_complete",
+        "removed_CPU_cutoff",
+        "changed_kernel_byte",
+        "changed_receipt_byte",
+        "missing_receipt",
+        "symlink_receipt",
+        "nonfinite_proxy",
+        "boolean_proxy",
+        "changed_prepared_advice",
+        "missing_prepared_advice"
+      ],
+      "normal_optimized_bytes_identical": true,
+      "normal_sha256": "9bbc4abaacd25c4ca4e67846dac40ed8885a33817c2056225004634bfec9e623",
+      "normal_status": "PASS",
+      "optimized_sha256": "9bbc4abaacd25c4ca4e67846dac40ed8885a33817c2056225004634bfec9e623",
+      "optimized_status": "PASS",
+      "prepared_advice_rederived_before_use": true
+    },
+    "retained_chain_test_inspected_only": {
+      "executed_here": false,
+      "path": "tests/test_kuuos_runtime_daemon_geometric_inference_chain_v0_1.py",
+      "scope": "Synthetic daemon max_ticks=2/max_steps_per_tick=1; checks files, field correspondence and no-authority flags; no Native CPU budget assertion"
+    },
+    "retained_unit_tests": {
+      "CI_execution": false,
+      "Native_execution": false,
+      "location": "local scratch execution of exact retrieved code",
+      "status": "PASS",
+      "test_files": [
+        "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+        "tests/test_kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+        "tests/test_kuuos_runtime_daemon_belief_state_manifold_v0_1.py",
+        "tests/test_kuuos_runtime_daemon_precision_geometry_v0_1.py",
+        "tests/test_kuuos_runtime_daemon_efe_landscape_v0_1.py"
+      ],
+      "tests_run": 23
+    }
+  },
+  "performance_certified": false,
+  "preserved_obstructions": [
+    "R12 controls remain CPU_BUDGET-censored; historical CPU totals are not completed workloads.",
+    "Observer overhead remains unseparated; proxy EFE is not an estimate of removable CPU.",
+    "NO_CHANGE remains the serializer choice; no Native qualification or authority follows from an advisory preference.",
+    "A bounded signed-journal measurement remains a future experiment with independent equivalence and scope checks.",
+    "Endpoint agreement is finite sensitivity evidence only; no proof over all continuous coordinates or all future workloads."
+  ],
+  "proxy_design": {
+    "actual_context": "Choosing a next bounded research observation only; no native authority is inferred from source audit success.",
+    "classification": "INTERPRETATION_AND_DESIGN_NOT_OBSERVATION",
+    "mapping": {
+      "action_drive": "0 is an unused-coordinate design neutral value, not an observed action state",
+      "boundary_pressure": "0 only after exact source/receipt/scope validation; corrupt or missing evidence refuses before kernel execution",
+      "density_pressure": "0 is an unused-coordinate design neutral value, not an observed density",
+      "nihilism_risk": "0 is an unused-coordinate design neutral value, not a claim about nihilism",
+      "recovery_need": "0 is an unused-coordinate design neutral value, not an observed recovery state",
+      "uncertainty": "1 is the design indicator for still-unseparated observer overhead in censored prefixes; not measured statistical uncertainty"
+    },
+    "observed_CPU_cutoffs": [
+      {
+        "mode": "normal",
+        "refusal": "CPU_BUDGET",
+        "total_cpu_usec": 180039945
+      },
+      {
+        "mode": "optimized",
+        "refusal": "CPU_BUDGET",
+        "total_cpu_usec": 180038426
+      }
+    ],
+    "prefix_only": true,
+    "primary": {
+      "action_drive": 0.0,
+      "boundary_pressure": 0.0,
+      "density_pressure": 0.0,
+      "nihilism_risk": 0.0,
+      "recovery_need": 0.0,
+      "uncertainty": 1.0
+    },
+    "raw_unknown_overhead_preserved": null
+  },
+  "research_ref": "5aebb154882dbb45e9972f50150a15af2afa6545",
+  "schema": "r66-r17-r14-active-inference-recall-v1",
+  "source_references": [
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 12228,
+      "git_blob": "0a4fb49089f6a0ff74a88abb4e8a1242214510a1",
+      "path": "runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "628f42f87bb1fc4660e94823bd80cda04b0b06f8653b9a1df302cbe67d1dc7a1",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 9221,
+      "git_blob": "5792e5f6d5a0e98d2541e86f66de46981fcf36a3",
+      "path": "runtime/kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "91b847b8fe3f76f83d4d9e4cb7084fbb685f98512f9c2714ef80b8389467b520",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 5902,
+      "git_blob": "6fa7d4f37c098aa9b64a59febed498993ed25f61",
+      "path": "runtime/kuuos_runtime_daemon_belief_state_manifold_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "c4f9c4827395f1ba1e37616fafbdeb8460c6d7634166c5d6e4cb9cd69a5ddd95",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_belief_state_manifold_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 4579,
+      "git_blob": "e70278ec4f1ae60ee0911c5f5cd64c02d6bd52e3",
+      "path": "runtime/kuuos_runtime_daemon_precision_geometry_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "522db83d015d8c3edeaf90cada8c7e054ae5742dd5c197c09046b28604355058",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_precision_geometry_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 7037,
+      "git_blob": "775391d97d864fc2efadcf61b2cf042998a3e3a3",
+      "path": "runtime/kuuos_runtime_daemon_efe_landscape_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "3da935ba8523cdfcec9ce6df07361093683a86fefbfc22c40f76edfceeb9fc68",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/runtime/kuuos_runtime_daemon_efe_landscape_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 4867,
+      "git_blob": "ffea46d7231937de655d3995b47942d4e777d769",
+      "path": "tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "ed7b8d27f600665ebd892b60ec3c4c4334e653402c60868ff52b3dcbfcf827fb",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_active_inference_kernel_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 5382,
+      "git_blob": "4ef54a1d86f9a9d1e37160c42c1468b99375cb74",
+      "path": "tests/test_kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "2f45eeb70a6f1da85941829536ee51002418243f469236481e4b432e78d7243f",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_active_inference_feature_compiler_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 2521,
+      "git_blob": "1e9cf0346ff5c4bb8344a413779764b0c836423b",
+      "path": "tests/test_kuuos_runtime_daemon_belief_state_manifold_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "614825eefd5bdd2bf4159a1fd8d7644f30860afcd1ae730fbfd0c70687098517",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_belief_state_manifold_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 2049,
+      "git_blob": "f1ddac842e719608da6fc75ae122906d77322367",
+      "path": "tests/test_kuuos_runtime_daemon_precision_geometry_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "fa5da22aa7e969a36bd87162d09f349b0e39c34caa7a5beac313248ac3ca00a0",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_precision_geometry_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 3018,
+      "git_blob": "168ef5884d2a2e56c26d9fba10a92313a2bfd8cc",
+      "path": "tests/test_kuuos_runtime_daemon_efe_landscape_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "fdf3abe441464f8844044895a2d8b927dcd6f070292b99605ae2b693f480f4f3",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_efe_landscape_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 4572,
+      "git_blob": "726699788b92ff366ba5cc0f8e7241eb0bebd9eb",
+      "path": "tests/test_kuuos_runtime_daemon_geometric_inference_chain_v0_1.py",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "088d63c78a9af762d191326f2d815b622faa8b037b0db8340ba3cc7f688e4409",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/tests/test_kuuos_runtime_daemon_geometric_inference_chain_v0_1.py"
+    },
+    {
+      "acquisition": "read-only GitHub MCP fetch_file, actual UTF-8 bytes verified against returned Git blob",
+      "bytes": 806,
+      "git_blob": "e67be4c8fafd99368d2967ce731a28d4d577f8f9",
+      "path": ".github/workflows/kuuos_runtime_daemon_active_inference_feature_bundle_output_validation.yml",
+      "ref": "dac30d758687068bb4b3816d3847077323d26aa1",
+      "sha256": "2e64bd473b0917cc48962433899e5c6fb287ac4ba304ccab7334e1571ed3fa4b",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/blob/dac30d758687068bb4b3816d3847077323d26aa1/.github/workflows/kuuos_runtime_daemon_active_inference_feature_bundle_output_validation.yml"
+    }
+  ],
+  "status": "SOURCE_REUSE_WITH_NONAUTHORITATIVE_RESEARCH_ADVICE"
+}

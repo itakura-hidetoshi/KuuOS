@@ -1,0 +1,235 @@
+name: Central Core Native R66 R17 R14 active observation diagnostic Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r14-active-observation.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r14-active-observation
+  cancel-in-progress: false
+jobs:
+  diagnostic-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only candidate and the unchanged execution source root
+        id: binding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r14-evidence"
+          test "$(git rev-parse HEAD^)" = '5aebb154882dbb45e9972f50150a15af2afa6545'
+          test "$(git rev-parse HEAD^^{tree})" = 'f639e01ef312f7f21f5ab79eda9d4f9c4d49a1fb'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/central-core-native-r66-r17-r14-active-observation.yml research/minimal_core/analysis/r66_r17_r14_active_inference_recall_20261213.json research/minimal_core/analysis/r66_r17_r14_active_observation_design_20261213.json research/minimal_core/analysis/r66_r17_r14_formal_prior_recall_20261213.json research/minimal_core/analysis/r66_r17_r14_local_assembly_check_20261213.json research/minimal_core/integration/r66_r17_r14_active_observation.py research/minimal_core/integration/r66_r17_r14_native_cost_observer.py research/minimal_core/integration/r66_r17_r14_native_cost_probe.py research/minimal_core/integration/r66_r17_r14_observer_selection.py | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py')" = '2c0dbd3d29827e8b403f7a7b9c4c8351c8877143'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_cost_observer.py')" = 'cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_native_cost_observer.py')" = '1c43a976e4d85345ad413e2d5a51a74b2df28413'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_acceptance_serialization.py')" = '221528f7f25975945047eba0e6bf8cd0031310d8'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_active_observation.py')" = '082d0eda5ede898073d32ee7fdd1f127260b1af4'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_native_cost_observer.py')" = 'ef6edc70f2fcd93abbe4be69d73b65902ef7b283'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_native_cost_probe.py')" = '885fa6c4897dd27efc478e97b2f76d23cde512b6'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_observer_selection.py')" = 'afe52a0e251ca12fd4d4be2e4f96c98f3a7e515e'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'dac30d758687068bb4b3816d3847077323d26aa1'
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/research/minimal-core-v9-r17-native-cycle-20261208 | cut -f1)" = "$GITHUB_SHA"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          git worktree add --detach "$RUNNER_TEMP/r14-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('research/minimal_core/integration').glob('r66_r17_r14_*.py'):
+              for optimize in (0,1):
+                  compile(p.read_bytes(),str(p),'exec',optimize=optimize)
+          PY
+      - name: Download the exact historical R12 and original R23 artifacts
+        id: inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16649367396/zip" -o "$RUNNER_TEMP/r66-r17-r12-failure.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15957991959/zip" -o "$RUNNER_TEMP/r23-originals.zip"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import hashlib,io,json,sys,zipfile
+          from pathlib import Path
+          root=Path(sys.argv[1]);records={}
+          for label,name,artifact,expected,size in (
+              ('R12','r66-r17-r12-failure.zip',16649367396,'f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf',6208179),
+              ('R23','r23-originals.zip',15957991959,'ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05',None)):
+              data=(root/name).read_bytes();digest=hashlib.sha256(data).hexdigest()
+              if digest!=expected or (size is not None and len(data)!=size):
+                  raise ValueError('r66r17r14_workflow:input_artifact_bytes:'+label)
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  names=archive.namelist()
+                  if len(names)!=len(set(names)) or archive.testzip() is not None:
+                      raise ValueError('r66r17r14_workflow:input_artifact_CRC:'+label)
+              records[label]=dict(artifact_id=artifact,bytes=len(data),sha256=digest,members=len(names),CRC='PASS')
+          report=dict(schema='r66-r17-r14-input-artifacts-v1',status='PASS',artifacts=records,substitute_fixture=False,historical_environment_substituted=False,Native_execution_performed=False)
+          (root/'r14-evidence'/'r66-r17-r14-input-artifacts.json').write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+          PY
+      - name: Reaudit the exact R12 source, selection and censored control evidence
+        id: historical
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py' audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r66-r17-r12-failure.zip" "$RUNNER_TEMP/r14-evidence"
+      - name: Verify and prepare source-bound Active Inference observation advice
+        id: advisory
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r14-evidence"
+          P='research/minimal_core/integration/r66_r17_r14_active_observation.py'
+          /usr/bin/python3 -I -B "$P" selftest "$GITHUB_WORKSPACE" > "$D/r66-r17-r14-active-observation-selftest-normal.json"
+          /usr/bin/python3 -O -I -B "$P" selftest "$GITHUB_WORKSPACE" > "$D/r66-r17-r14-active-observation-selftest-optimized.json"
+          cmp "$D/r66-r17-r14-active-observation-selftest-normal.json" "$D/r66-r17-r14-active-observation-selftest-optimized.json"
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r14_observer_selection.py' advise "$GITHUB_WORKSPACE" "$D"
+      - name: Verify compact observer source, ownership and refusal boundaries
+        id: observer
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r14-evidence"
+          P='research/minimal_core/integration/r66_r17_r14_native_cost_probe.py'
+          /usr/bin/python3 -I -B "$P" "$RUNNER_TEMP/r14-fixed" > "$D/r66-r17-r14-observer-probe-normal.json"
+          /usr/bin/python3 -O -I -B "$P" "$RUNNER_TEMP/r14-fixed" > "$D/r66-r17-r14-observer-probe-optimized.json"
+          cmp "$D/r66-r17-r14-observer-probe-normal.json" "$D/r66-r17-r14-observer-probe-optimized.json"
+      - name: Verify the finite observer selection policy in normal and optimized Python
+        id: selection_selftest
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r14-evidence"
+          P='research/minimal_core/integration/r66_r17_r14_observer_selection.py'
+          /usr/bin/python3 -I -B "$P" selftest "$RUNNER_TEMP/r14-fixed" > "$D/r66-r17-r14-observer-selection-selftest-normal.json"
+          /usr/bin/python3 -O -I -B "$P" selftest "$RUNNER_TEMP/r14-fixed" > "$D/r66-r17-r14-observer-selection-selftest-optimized.json"
+          cmp "$D/r66-r17-r14-observer-selection-selftest-normal.json" "$D/r66-r17-r14-observer-selection-selftest-optimized.json"
+      - name: Observe all three arms on the original training journals
+        id: train
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/integration/r66_r17_r14_observer_selection.py'
+          /usr/bin/python3 -I -B "$P" observe "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r14-evidence" normal train
+          /usr/bin/python3 -O -I -B "$P" observe "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r14-evidence" optimized train
+      - name: Freeze the canonical provisional choice before heldout observations
+        id: freeze
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r14_observer_selection.py' freeze "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r14-evidence"
+      - name: Observe eligible arms on the separate original heldout journals
+        id: heldout
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='research/minimal_core/integration/r66_r17_r14_observer_selection.py'
+          /usr/bin/python3 -I -B "$P" observe "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r14-evidence" normal heldout
+          /usr/bin/python3 -O -I -B "$P" observe "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r14-evidence" optimized heldout
+      - name: Qualify only a future observer candidate without executing Native cycles
+        id: qualify
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r14_observer_selection.py' qualify "$RUNNER_TEMP/r14-fixed" "$RUNNER_TEMP/r14-evidence"
+      - name: Persist diagnostic completion, candidate status and unresolved Native obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING_OUTCOME: ${{ steps.binding.outcome }}
+          INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          HISTORICAL_OUTCOME: ${{ steps.historical.outcome }}
+          ADVISORY_OUTCOME: ${{ steps.advisory.outcome }}
+          OBSERVER_OUTCOME: ${{ steps.observer.outcome }}
+          SELECTION_SELFTEST_OUTCOME: ${{ steps.selection_selftest.outcome }}
+          TRAIN_OUTCOME: ${{ steps.train.outcome }}
+          FREEZE_OUTCOME: ${{ steps.freeze.outcome }}
+          HELDOUT_OUTCOME: ${{ steps.heldout.outcome }}
+          QUALIFY_OUTCOME: ${{ steps.qualify.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r14-active-observation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          OBSERVED_RESEARCH="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED_RESEARCH OBSERVED_MAIN
+          mkdir -p "$RUNNER_TEMP/r14-evidence"
+          python3 - "$RUNNER_TEMP/r14-evidence" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          names=('BINDING','INPUTS','HISTORICAL','ADVISORY','OBSERVER','SELECTION_SELFTEST','TRAIN','FREEZE','HELDOUT','QUALIFY')
+          steps={key:os.environ[key+'_OUTCOME'] for key in names}
+          main_matches=os.environ['OBSERVED_MAIN']=='dac30d758687068bb4b3816d3847077323d26aa1'
+          research_matches=os.environ['OBSERVED_RESEARCH']==os.environ['GITHUB_SHA']
+          plan_path=d/'r66-r17-r14-observer-plan.json';plan=None;plan_error=None
+          if plan_path.is_file():
+              try:
+                  plan=json.loads(plan_path.read_bytes())
+              except (ValueError,UnicodeError) as error:
+                  plan_error=type(error).__name__
+          allowed={'PROVISIONAL_OBSERVER_CANDIDATE_FOR_BOUNDED_NATIVE_TRIAL','NO_CHANGE','ROLLED_BACK'}
+          plan_status=plan.get('status') if type(plan) is dict else None
+          unsafe=('Native_execution_performed','native_cycles_executed','new_Native_cycles_executed','performance_certified','headroom_135_certified','production_activation','authority','execution_permission')
+          plan_valid=type(plan_status) is str and plan_status in allowed and not any(plan.get(key) is True for key in unsafe)
+          prior_path=d/'r66-r17-r13-r12-prior-audit.json';prior=None
+          if prior_path.is_file():
+              try:
+                  prior=json.loads(prior_path.read_bytes())
+              except (ValueError,UnicodeError):
+                  prior=None
+          historical_reverified=steps['HISTORICAL']=='success' and type(prior) is dict and prior.get('status')=='PASS' and prior.get('artifact_sha256')=='f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf' and prior.get('all_artifact_receipt_and_Git_bytes_match') is True and prior.get('saved_noncompletion_preserved') is True and prior.get('Native_execution_performed_here') is False and prior.get('historical_environment_substituted') is False
+          success=all(value=='success' for value in steps.values()) and main_matches and research_matches and plan_valid and historical_reverified
+          r=dict(schema='r66-r17-r14-diagnostic-result-v1',status='R66_R17_R14_DIAGNOSTIC_OBSERVATION_COMPLETE' if success else 'R66_R17_R14_DIAGNOSTIC_FAILURE',diagnostic_only=True,steps=steps,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),observed_main_at_publication=os.environ['OBSERVED_MAIN'],observed_main_lease_matches=main_matches,observed_research_at_publication=os.environ['OBSERVED_RESEARCH'],research_head_lease_matches=research_matches,parent='5aebb154882dbb45e9972f50150a15af2afa6545',parent_tree='f639e01ef312f7f21f5ab79eda9d4f9c4d49a1fb',fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',observer_selection_status=plan_status or 'NO_DATA',observer_plan_status_valid=plan_valid,observer_plan_parse_error=plan_error,observer_plan=plan,observer_plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest() if plan_path.is_file() else None,observer_provisional_candidate_for_future_bounded_trial=success and plan_status=='PROVISIONAL_OBSERVER_CANDIDATE_FOR_BOUNDED_NATIVE_TRIAL',observer_adopted_for_Native=False,original_reference_is_adoption_candidate=False,future_only=True,new_Native_cycles_executed=False,finish_command_executed=False,post_cycle_CPU_measured=False,full_original_native_oracle_completed=False,performance_certified=False,headroom_135_certified=False,current_main_certified=False,independent_runner_certified=False,authority=False,execution_permission=False,production_activation=False,current_native_execution_eligibility='HOLD',prior_R12_reverified_this_run=historical_reverified,prior_R12_reaudit_sha256=hashlib.sha256(prior_path.read_bytes()).hexdigest() if prior_path.is_file() else None,prior_R12_reaudit_is_current_Native_execution=False,prior_R12_censored_values_are_completed_workload_CPU=False,historical_environment_substituted=False,historical_clock_substituted=False,resource_contract=dict(cpu_limit_usec=180000000,wall_limit_ns=240000000000,headroom_target_usec=135000000),obstructions=['R12 controls remain CPU_BUDGET failures','No new Native cycle or completed-workload performance comparison','No 135 CPU-second headroom certificate','Observation pilot selection does not grant execution or adoption authority'])
+          if not main_matches:r['obstructions'].append('observed main changed before publication')
+          if not research_matches:r['obstructions'].append('research candidate lease changed before publication')
+          if not historical_reverified:r['obstructions'].append('R12 historical evidence was not successfully reverified in this run')
+          if not plan_valid:r['obstructions'].append('qualified observer plan absent or invalid')
+          (d/'r66-r17-r14-result.json').write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp -r "$RUNNER_TEMP/r14-evidence"/. "$D"/
+          python3 - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r66-r17-r14-result.json').read_bytes())
+          r['files']={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          PY
+          test "$OBSERVED_RESEARCH" = "$GITHUB_SHA"
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R14 active observation diagnostic evidence'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED_MAIN" = 'dac30d758687068bb4b3816d3847077323d26aa1'
+          python3 - "$RUNNER_TEMP/r14-evidence/r66-r17-r14-result.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          if r['status']!='R66_R17_R14_DIAGNOSTIC_OBSERVATION_COMPLETE':
+              raise ValueError('r66r17r14_workflow:diagnostic_incomplete')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r14-active-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r14-evidence
+          include-hidden-files: true
+          if-no-files-found: error
