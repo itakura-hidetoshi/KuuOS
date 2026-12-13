@@ -1,0 +1,130 @@
+{
+  "schema": "kuuos.qi.v682.r4.governance.local-byte-audit.v1",
+  "canonical_base": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "canonical_base_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "pr": 3764,
+  "head": "0d769381faef093e43fe2abaeea8c952153504fa",
+  "test_merge": "f01dc3fa1a774dd87fc94340a20b111eac7bc108",
+  "tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "parents": [
+    "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+    "0d769381faef093e43fe2abaeea8c952153504fa"
+  ],
+  "source_path": "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+  "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+  "run": 49181175838,
+  "run_attempt": 1,
+  "completed_at": "2026-12-13T23:54:20Z",
+  "jobs": [
+    {
+      "id": 151294185180,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 151294295140,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 151294295155,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 151294295217,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 151295296872,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16704825566,
+      "bytes": 67794,
+      "sha256": "18af5073f14d7d52d7d88d51ea5158602082b59e38f1e27c4af55becfd64e9d5",
+      "members": {
+        "lean-formal/base-overlay.json": "21961ee67bbb0e5db6ea2fff15a62e062c31e150b9a31b00727d6052451c83d7",
+        "lean-formal/check.log": "1a2497e012556bf4b0b257b50fef551a9ee1d863b03a43199106602ea9db0f91",
+        "lean-formal/receipt.json": "d4da173b10805a696e8b0acf32493c4ec7bd7632c2a81b44b01881949dc2f851"
+      }
+    },
+    {
+      "id": 16704405760,
+      "bytes": 919,
+      "sha256": "24cd6d5339614a820f1a16aa812a13c9e5bc87406545e15dbe4c953c55db6d6a",
+      "members": {
+        "workflow-integrity/check.log": "8bdc7b67d475deeeeef8605d926ccdf53d12517fc6242e9f403595e0df0027ee",
+        "workflow-integrity/receipt.json": "1557efab46f9f0fca5c2d46b5020f5c8d129d84dce82aa2307ff7ced7220e2e6"
+      }
+    },
+    {
+      "id": 16704401432,
+      "bytes": 24965,
+      "sha256": "48ac72b8382f09e64ce9f7830f3841ca8e9f48d23280366bec769e85d4d00b73",
+      "members": {
+        "kuu-independent-foundation/check.log": "29d32d5183f8f2baa63b8799eb04d2a3d53e3bab69394c2e7d1ae43a7c4361e2",
+        "kuu-independent-foundation/receipt.json": "4e90c3eb3133653e7029da7e15aa93d7899633e577d6046f1e20a4eb623554cc"
+      }
+    },
+    {
+      "id": 16704073143,
+      "bytes": 7263,
+      "sha256": "5154efd60724337edc92efcf1a5207d6b653a4ce6fb98f4bc68d865210f1fb59",
+      "members": {
+        "audit-report.md": "8fd1bc06b4cca52a9b251f2ac37d3eb3b8a8b68a01b593bd090185cd06485ef0",
+        "audit-summary.json": "ace10e03d45518a239a55a138ba4eba2ea608ccf781fd83223e8f6826b18b18f"
+      }
+    },
+    {
+      "id": 16703578111,
+      "bytes": 5157,
+      "sha256": "01a3ceafc1bfd2710aac4208c19fce151eec105f6d1ba85eda1bd46160f27456",
+      "members": {
+        "selection.json": "89ad4c9d4d2e99df02eb4b7e2672c742ad42f00911983ad40de6be4a4ad5d05a"
+      }
+    }
+  ],
+  "local_byte_audit": {
+    "total_bytes": 106098,
+    "crc_members": 10,
+    "zip_sha256_match": true,
+    "three_check_receipts_bound_to_test_merge": true,
+    "selection_digest_match": true,
+    "summary_passed": true,
+    "strict_lean_flags": [
+      "warningAsError=true",
+      "sorryAsError=true"
+    ],
+    "actual_lean_command": "lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build +Kuu.F112.PolygonNativeC60RootLocalContextChargeV6_82",
+    "duration_seconds": 5.98,
+    "build_jobs": 3720,
+    "new_declaration_axiom_sets": 10,
+    "axiom_map_digest": "9c234f75167a60902d60ef5898fb5d0e7f0a0dce9e775b75ef34720d2429e8b6",
+    "independent_axiom_map_equal": true,
+    "lean_error_warning_sorryAx": [
+      0,
+      0,
+      0
+    ],
+    "auxiliary_library_suggestions_panic_lines": 22,
+    "panic_description": "Lean.LibrarySuggestions.SymbolFrequency deterministic whnf timeout (200000 heartbeats); preserved in actual Lean check.log; strict targeted build completed. Not counted as clean auxiliary search.",
+    "archive_retention": "Raw archives remain in Actions artifacts; this Git record preserves hashes and scope, not full archive bytes."
+  },
+  "protected_pr": {
+    "number": 1558,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+    "draft": true,
+    "open": true
+  },
+  "unresolved_review": {
+    "root_supplemental": 475,
+    "original_transport": 440
+  },
+  "novelty_certified": false,
+  "formal_merge_performed": false
+}
