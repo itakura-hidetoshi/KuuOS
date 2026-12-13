@@ -1,0 +1,137 @@
+name: Qi v6.78 R2 zero-weight distinct-runner independent certification
+on:
+  push:
+    branches:
+      - validation/qi-v678-zero-weight-independent-r2-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Exact authored proposal outside canonical formal source
+        uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact current canonical source
+        uses: actions/checkout@v6
+        with:
+          ref: dac30d758687068bb4b3816d3847077323d26aa1
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Observe live source scope and bind exact audited MCP helpers
+        working-directory: proposal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/qi-v678-candidate-independent-inputs-r2"
+          helpers="$RUNNER_TEMP/qi-v678-fixed-helpers"
+          mkdir "$inputs" "$helpers"
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" > "$inputs/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/1558" > "$inputs/protected-pr.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$inputs/current-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$inputs/current-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/contents/research/qi/v678-scope-refresh-r1-observation.json?ref=047641fe7aed267d6df796eadc8408fc47fbeef2" > "$inputs/observation-content.json"
+          git show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$helpers/qi_v657_r4_codeai_sandbox.py"
+          test "$(git hash-object "$helpers/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          git show a69fbe78ccb1866f77d99f0a03986231712cf6ce:scripts/qi_v663_r3_codeai_sandbox.py > "$helpers/original-v663.py"
+          test "$(git hash-object "$helpers/original-v663.py")" = 5f66e7d39ef9495dfe9566c6ebd8f3149a985f1b
+          sed -e 's/V663/V678/g' -e 's/v663/v678/g' "$helpers/original-v663.py" > "$helpers/qi_v678_mcp_helper.py"
+          python3 - <<'PY'
+          import ast, base64, hashlib, json, os
+          from pathlib import Path
+          evidence = Path(os.environ['RUNNER_TEMP']) / 'qi-v678-candidate-independent-inputs-r2'
+          item = json.loads((evidence / 'observation-content.json').read_text())
+          raw = base64.b64decode(item['content'])
+          assert item['sha'] == hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == '6f9e8981da88de6925f0bfab1de66a54a687dfbe'
+          (evidence / 'observation.json').write_bytes(raw)
+          for p in [Path('scripts/qi_v678_candidate_independent_r2.py'), Path('scripts/qi_v678_candidate_sandbox_r2.py'), Path('scripts/qi_v678_candidate_admission_r2.py')]:
+              ast.parse(p.read_text())
+          PY
+      - name: Restore fixed dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-6ba7288aae9eec6727efaa905d28cbab7125fe8a
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore certified canonical cache with unchanged proof scope
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/qi-v678-candidate-independent-inputs-r2"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49002598631" > "$inputs/canonical-cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16628448349" > "$inputs/canonical-cache-artifact.json"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          d = Path(os.environ['RUNNER_TEMP']) / 'qi-v678-candidate-independent-inputs-r2'
+          r = json.loads((d / 'canonical-cache-run.json').read_text())
+          a = json.loads((d / 'canonical-cache-artifact.json').read_text())
+          assert r['id'] == 49002598631 and r['head_sha'] == '6ba7288aae9eec6727efaa905d28cbab7125fe8a'
+          assert r['status'] == 'completed' and r['conclusion'] == 'success'
+          assert a['id'] == 16628448349 and a['size_in_bytes'] == 940783475
+          assert a['digest'] == 'sha256:889c7015427a2c4baa8433248f0dce661555d74bb56bab358159e98c5450d9a5'
+          assert a['workflow_run']['id'] == r['id'] and a['workflow_run']['head_sha'] == r['head_sha'] and not a['expired']
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == 'dac30d758687068bb4b3816d3847077323d26aa1'
+          assert subprocess.check_output(['git', 'diff', '--name-only', r['head_sha'], 'HEAD'], text=True).splitlines() == ['AGENTS.md']
+          PY
+          GITHUB_SHA=dac30d758687068bb4b3816d3847077323d26aa1 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 6ba7288aae9eec6727efaa905d28cbab7125fe8a 2>&1 | tee "$inputs/canonical-cache.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$inputs/canonical-cache.log" | grep -F 16628448349
+      - name: Require certified cache and exact external pins
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v678-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v678-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v678-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v678-pinned-bin" >> "$GITHUB_PATH"
+      - name: Audit published Sandbox and reobserve on a distinct actual runner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 proposal/scripts/qi_v678_candidate_independent_r2.py \
+            --root canonical --proposal proposal \
+            --inputs "$RUNNER_TEMP/qi-v678-candidate-independent-inputs-r2" \
+            --out "$RUNNER_TEMP/qi-v678-candidate-independent-r2"
+      - name: Preserve exact diagnostics and compact dependency capsule
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-zero-weight-r2-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v678-candidate-independent-r2
+            ${{ runner.temp }}/qi-v678-fixed-helpers
+            ${{ runner.temp }}/qi-v678-candidate-independent-inputs-r2/canonical-cache-*.json
+            ${{ runner.temp }}/qi-v678-candidate-independent-inputs-r2/canonical-cache.log
+          if-no-files-found: warn
+          retention-days: 30

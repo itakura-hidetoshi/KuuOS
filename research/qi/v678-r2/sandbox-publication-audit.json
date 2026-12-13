@@ -1,0 +1,1498 @@
+{
+  "artifact_metadata": {
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16651359869/zip",
+    "created_at": "2026-12-13T02:33:52Z",
+    "digest": "sha256:13900804dca93e9b8ddf6bb1ec0107acaa894c01bd6388c71ee797f09fe9c6fa",
+    "expired": false,
+    "expires_at": "2027-01-12T02:33:49Z",
+    "id": 16651359869,
+    "name": "qi-v678-zero-weight-r2-sandbox-49055515441-1",
+    "size_in_bytes": 21275283,
+    "updated_at": "2026-12-13T02:33:52Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/16651359869",
+    "workflow_run": {
+      "head_branch": "validation/qi-v678-zero-weight-r2-20261213",
+      "head_repository_id": 1235298309,
+      "head_sha": "5c087911c3fb384d29169fd35b99bd400973fd1f",
+      "id": 49055515441,
+      "repository_id": 1235298309
+    }
+  },
+  "audit": {
+    "artifact": 16651359869,
+    "axioms": {
+      "selectedV678ZeroWeightEqToHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedV678ZeroWeightStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "candidate_sandbox_certified": true,
+    "crc_entries": 211,
+    "crc_failures": 0,
+    "declarations": 2,
+    "evaluator_status": "QI_V678_ZERO_WEIGHT_R2_SANDBOX_GREEN",
+    "full_transitive_proof_dependencies_verified": false,
+    "head": "5c087911c3fb384d29169fd35b99bd400973fd1f",
+    "independent_ci": false,
+    "individual_theorems": 2,
+    "job": 150894494853,
+    "lean_errors": 0,
+    "lean_warnings": 0,
+    "merge_authority": false,
+    "novelty_certified": false,
+    "parent_declarations": 552,
+    "phase_seconds": {
+      "direct.json": 6.531479060000038,
+      "lake.json": 16.49843195400001,
+      "mcp-import.json": 24.2479907820001,
+      "mcp-source.json": 669.5021731740001,
+      "parent-audit.json": 7.833130757999982
+    },
+    "proof_authority": false,
+    "research_candidate_admission": true,
+    "run": 49055515441,
+    "runner": 1000449325,
+    "sha256": "13900804dca93e9b8ddf6bb1ec0107acaa894c01bd6388c71ee797f09fe9c6fa",
+    "size": 21275283,
+    "sorryAx": 0,
+    "status": "R2_PUBLISHED_SANDBOX_RAW_EVIDENCE_AUDIT_PASSED",
+    "tree": "822569e84bb5db68f559d5b915b25654ddff16c8",
+    "uncompressed_bytes": 68523359,
+    "workflow_conclusion": "success"
+  },
+  "auditor": {
+    "sha256": "d59547cad8ba46c6a9c7e882d94f84b87f1ea62b1a0e0293dae4094c8db6110a",
+    "source": "#!/usr/bin/env python3\n\"\"\"Independently inspect published R2 bytes and raw proof observations.\"\"\"\nfrom pathlib import Path, PurePosixPath\nimport hashlib\nimport json\nimport re\nimport zipfile\nimport zlib\n\nROOT = Path(__file__).resolve().parent\nZIP = ROOT / 'evidence/zero-sandbox-r2.zip'\nOUT = ROOT / 'evidence/zero-sandbox-r2-audit'\nPREFIX = 'qi-v678-candidate-sandbox-r2/'\nRUN = 49055515441\nHEAD = '5c087911c3fb384d29169fd35b99bd400973fd1f'\nTREE = '822569e84bb5db68f559d5b915b25654ddff16c8'\nJOB = 150894494853\nRUNNER = 1000449325\nSOURCE_SHA = 'b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e'\nINPUT_SHA = '52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a'\nNAMES = ['selectedV678ZeroWeightStep', 'selectedV678ZeroWeightEqToHom']\nNS = 'KUOS.Architecture.QiC60SharedEdgeV678.'\nAX = {'Classical.choice', 'Quot.sound', 'propext'}\n\n\ndef sha(b):\n    return hashlib.sha256(b).hexdigest()\n\n\ndef structured(raw):\n    response = raw['result']\n    assert response['isError'] is False\n    data = response['structuredContent']\n    if set(data) == {'result'}:\n        data = data['result']\n    strings = [x['text'] for x in response['content'] if x['type'] == 'text']\n    assert len(strings) == 1 and json.loads(strings[0]) == data\n    return data\n\n\ndef axes(log):\n    pairs = re.findall(\"'\" + re.escape(NS) + r\"(\\w+)' (?:does not depend on any axioms|depends on axioms: \\[([^\\]]*)\\])\", log)\n    assert len(pairs) == 2 and {n for n, _ in pairs} == set(NAMES)\n    return {n: sorted(x.strip() for x in values.split(',') if x.strip()) for n, values in pairs}\n\n\nmeta = json.loads((ROOT / 'evidence/zero-sandbox-r2-metadata.json').read_text())\nrun, jobs, art = (meta[k] for k in ('run', 'jobs', 'artifact'))\nassert run['id'] == RUN and run['head_sha'] == HEAD and run['run_attempt'] == 1 and run['status'] == 'completed'\nassert jobs['total_count'] == len(jobs['jobs']) == 1\njob = jobs['jobs'][0]\nassert job['id'] == JOB and job['runner_id'] == RUNNER and job['head_sha'] == HEAD\nassert job['run_id'] == RUN and job['run_attempt'] == 1 and job['conclusion'] == run['conclusion']\nassert job['status'] == 'completed'\nh = hashlib.sha256()\nwith ZIP.open('rb') as stream:\n    for b in iter(lambda: stream.read(1048576), b''): h.update(b)\nassert ZIP.stat().st_size == art['size_in_bytes'] and art['digest'] == 'sha256:' + h.hexdigest()\nassert art['workflow_run']['id'] == RUN and art['workflow_run']['head_sha'] == HEAD and not art['expired']\nOUT.mkdir(parents=True, exist_ok=False)\nmanifest, text = {}, {}\nwith zipfile.ZipFile(ZIP) as z:\n    assert len(z.namelist()) == len(set(z.namelist()))\n    for item in z.infolist():\n        p = PurePosixPath(item.filename)\n        assert not p.is_absolute() and '..' not in p.parts and '\\\\' not in item.filename\n        mh, crc, size = hashlib.sha256(), 0, 0\n        with z.open(item) as stream:\n            for b in iter(lambda: stream.read(1048576), b''):\n                mh.update(b); crc = zlib.crc32(b, crc); size += len(b)\n        assert size == item.file_size and crc == item.CRC\n        manifest[item.filename] = dict(bytes=size, sha256=mh.hexdigest(), crc32=f'{crc:08x}')\n        if item.filename.startswith(PREFIX) and p.suffix in ('.json', '.log', '.lean', '.patch'):\n            assert size < 32 * 1024 * 1024\n            name = item.filename.removeprefix(PREFIX); raw = z.read(item)\n            dest = OUT / 'text' / name; dest.parent.mkdir(parents=True, exist_ok=True)\n            with dest.open('xb') as stream: stream.write(raw)\n            text[name] = raw\nq = lambda name: json.loads(text[name])\ncert = q('sandbox.json')\nassert cert['head'] == HEAD and cert['tree'] == TREE and cert['run'] == RUN\nassert cert['runner']['job'] == JOB and cert['runner']['runner'] == RUNNER\nassert all(cert[k] is False for k in ('independent_ci', 'proof_authority', 'novelty_certified', 'merge_authority', 'full_transitive_proof_dependencies_verified'))\nsource = text.get('candidate-source.lean')\nif source is not None:\n    assert sha(source) == SOURCE_SHA and source == text['authored-proposal.lean'] == text['codeai/admitted-candidate.lean']\nphase_times = {name: q(name).get('seconds') for name in ('parent-audit.json', 'mcp-source.json', 'direct.json', 'lake.json', 'mcp-import.json') if name in text}\nreport = dict(run=RUN, head=HEAD, tree=TREE, job=JOB, runner=RUNNER, artifact=art['id'],\n              size=ZIP.stat().st_size, sha256=h.hexdigest(), crc_entries=len(manifest), crc_failures=0,\n              uncompressed_bytes=sum(row['bytes'] for row in manifest.values()), evaluator_status=cert['status'],\n              workflow_conclusion=run['conclusion'], phase_seconds=phase_times, proof_authority=False,\n              novelty_certified=False, merge_authority=False, full_transitive_proof_dependencies_verified=False)\nif cert['status'] == 'QI_V678_ZERO_WEIGHT_R2_SANDBOX_GREEN':\n    assert run['conclusion'] == 'success' and cert['input_stable'] and cert['codeai_admitted']\n    assert cert['sandbox_source_materialized'] and cert['r1_failure_reobserved']\n    assert cert['old_candidate_failed_axioms_reused_as_certified'] is False\n    assert cert['source_sha256'] == SOURCE_SHA and cert['declarations'] == cert['theorems'] == 2\n    expected = q('certified-input-bindings.json')\n    assert sha(text['certified-input-bindings.json']) == INPUT_SHA\n    assert expected == q('inputs-before.json') == q('inputs-after-mcp.json') == q('inputs-after-direct.json')\n    assert q('after-mcp-differences.json') == q('after-direct-differences.json') == []\n    assert {k: len(v) for k, v in expected.items()} == dict(local=1024, external=121, mathlib_sources=361, mathlib_oleans=530, mathlib_blobs=7, pins=3)\n    parent = q('parent-audit.json')\n    assert parent['passed'] and parent['declarations'] == 552\n    assert sum(len(row['axioms']) for row in parent['results'].values()) == 552\n    assert all(row['passed'] and all(set(a) <= AX for a in row['axioms'].values()) for row in parent['results'].values())\n    mp, direct, lake, individual = [q(name) for name in ('mcp.json', 'direct.json', 'lake.json', 'mcp-import.json')]\n    observed = mp['axioms']\n    assert observed == direct['axioms'] == lake['axioms'] == individual['theorems'] == mp['theorems']\n    assert set(observed) == set(NAMES) and all(set(a) <= AX for a in observed.values())\n    assert all(value['passed'] for value in (mp, direct, lake, individual))\n    assert not mp['errors'] and not individual['errors'] and not lake['inherited_rebuilds']\n    full = structured(q('mcp-full.json'))\n    assert full['success'] and not full['partial'] and not full['timed_out'] and not full['failed_dependencies']\n    assert all(item['severity'] not in ('warning', 'error') for item in full['items'])\n    assert axes('\\n'.join(item['message'] for item in full['items'])) == observed\n    assert all(row['state'] == 'standard_axioms_observed' and row['print_observed'] and not row['local_diagnostics'] for row in q('source-declaration-observations.json'))\n    for name in ('direct.log', 'lake-import.log'): assert axes(text[name].decode()) == observed\n    for i, name in enumerate(NAMES):\n        result = structured(q(f'mcp-theorem-{i:02d}.json'))\n        a = sorted(x if isinstance(x, str) else x['name'] for x in result['axioms'])\n        assert result['warnings'] == [] and a == observed[name]\n    report.update(status='R2_PUBLISHED_SANDBOX_RAW_EVIDENCE_AUDIT_PASSED', declarations=2, individual_theorems=2,\n                  parent_declarations=552, axioms=observed, lean_errors=0, lean_warnings=0, sorryAx=0,\n                  independent_ci=False, research_candidate_admission=True, candidate_sandbox_certified=True)\nelse:\n    assert run['conclusion'] != 'success'\n    report.update(status='R2_FAILURE_BYTES_AUDITED', obstruction=cert.get('obstruction'), candidate_sandbox_certified=False)\nfor name, value in (('byte-audit.json', report), ('member-manifest.json', manifest)):\n    with (OUT / name).open('x') as stream:\n        json.dump(value, stream, ensure_ascii=False, sort_keys=True, indent=2); stream.write('\\n')\nprint(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))\n"
+  },
+  "full_transitive_proof_dependencies_verified": false,
+  "independent_ci": false,
+  "merge_authority": false,
+  "novelty_certified": false,
+  "observed_at": "2026-12-13T11:38:42.063453+09:00",
+  "proof_authority": false,
+  "schema": "qi-v678-r2-published-sandbox-audit-v1",
+  "workflow_jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/150894494853",
+        "completed_at": "2026-12-13T02:33:56Z",
+        "conclusion": "success",
+        "created_at": "2026-12-13T02:16:57Z",
+        "head_branch": "validation/qi-v678-zero-weight-r2-20261213",
+        "head_sha": "5c087911c3fb384d29169fd35b99bd400973fd1f",
+        "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49055515441/job/150894494853",
+        "id": 150894494853,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "sandbox",
+        "node_id": "CR_kwDOSaEoBc8AAAAjIgNEhQ",
+        "run_attempt": 1,
+        "run_id": 49055515441,
+        "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000449325,
+        "runner_name": "GitHub Actions 1000449325",
+        "started_at": "2026-12-13T02:16:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-13T02:17:01Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-13T02:17:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:17:12Z",
+            "conclusion": "success",
+            "name": "Exact authored proposal outside canonical formal source",
+            "number": 2,
+            "started_at": "2026-12-13T02:17:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:17:21Z",
+            "conclusion": "success",
+            "name": "Exact current canonical source",
+            "number": 3,
+            "started_at": "2026-12-13T02:17:12Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:17:22Z",
+            "conclusion": "success",
+            "name": "Observe live source scope and bind exact audited MCP helpers",
+            "number": 4,
+            "started_at": "2026-12-13T02:17:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:17:23Z",
+            "conclusion": "success",
+            "name": "Restore fixed dependency workspace",
+            "number": 5,
+            "started_at": "2026-12-13T02:17:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:17:36Z",
+            "conclusion": "success",
+            "name": "Install pinned Lean",
+            "number": 6,
+            "started_at": "2026-12-13T02:17:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:19:20Z",
+            "conclusion": "success",
+            "name": "Restore certified canonical cache with unchanged proof scope",
+            "number": 7,
+            "started_at": "2026-12-13T02:17:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:20:44Z",
+            "conclusion": "success",
+            "name": "Require certified cache and exact external pins",
+            "number": 8,
+            "started_at": "2026-12-13T02:19:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:33:49Z",
+            "conclusion": "success",
+            "name": "Exact R1 failure, certified capsules, actual CodeAI repair admission, then real Lean MCP",
+            "number": 9,
+            "started_at": "2026-12-13T02:20:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:33:52Z",
+            "conclusion": "success",
+            "name": "Preserve exact diagnostics and compact dependency capsule",
+            "number": 10,
+            "started_at": "2026-12-13T02:33:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:33:53Z",
+            "conclusion": "success",
+            "name": "Post Exact current canonical source",
+            "number": 19,
+            "started_at": "2026-12-13T02:33:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:33:53Z",
+            "conclusion": "success",
+            "name": "Post Exact authored proposal outside canonical formal source",
+            "number": 20,
+            "started_at": "2026-12-13T02:33:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-13T02:33:53Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-13T02:33:53Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/150894494853",
+        "workflow_name": "Qi v6.78 R2 zero-weight proof repair actual Lean MCP Sandbox"
+      }
+    ],
+    "total_count": 1
+  },
+  "workflow_run": {
+    "actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+      "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+      "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+      "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+      "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/itakura-hidetoshi",
+      "id": 216274897,
+      "login": "itakura-hidetoshi",
+      "node_id": "U_kgDODOQX0Q",
+      "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+      "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+      "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/itakura-hidetoshi",
+      "user_view_type": "public"
+    },
+    "artifacts_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441/artifacts",
+    "cancel_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441/cancel",
+    "check_suite_id": 132617134779,
+    "check_suite_node_id": "CS_kwDOSaEoBc8AAAAe4Jjiuw",
+    "check_suite_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-suites/132617134779",
+    "conclusion": "success",
+    "created_at": "2026-12-13T02:16:57Z",
+    "display_title": "research(qi): preserve R1 failure and admit bounded zero-weight R2 re…",
+    "event": "push",
+    "head_branch": "validation/qi-v678-zero-weight-r2-20261213",
+    "head_commit": {
+      "author": {
+        "email": "hidetoshi.itakura@gmail.com",
+        "name": "Hidetoshi Itakura"
+      },
+      "committer": {
+        "email": "hidetoshi.itakura@gmail.com",
+        "name": "Hidetoshi Itakura"
+      },
+      "id": "5c087911c3fb384d29169fd35b99bd400973fd1f",
+      "message": "research(qi): preserve R1 failure and admit bounded zero-weight R2 repair\n\nName the complete pre-case telescope, preserving both theorem statements and all other source bytes. Re-audit the exact R1 failure and original certified dependency capsules, then require fresh research admission and real Lean MCP before direct Lean and Lake. Keep prior failure evidence and authority boundaries unchanged.",
+      "timestamp": "2026-12-13T02:16:40Z",
+      "tree_id": "822569e84bb5db68f559d5b915b25654ddff16c8"
+    },
+    "head_repository": {
+      "archive_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/comments{/number}",
+      "commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contributors",
+      "deployments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/deployments",
+      "description": null,
+      "downloads_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/downloads",
+      "events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/forks",
+      "full_name": "itakura-hidetoshi/KuuOS",
+      "git_commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/hooks",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS",
+      "id": 1235298309,
+      "issue_comment_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues{/number}",
+      "keys_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/labels{/name}",
+      "languages_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/languages",
+      "merges_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/merges",
+      "milestones_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/milestones{/number}",
+      "name": "KuuOS",
+      "node_id": "R_kgDOSaEoBQ",
+      "notifications_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+        "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+        "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/itakura-hidetoshi",
+        "id": 216274897,
+        "login": "itakura-hidetoshi",
+        "node_id": "U_kgDODOQX0Q",
+        "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+        "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+        "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/itakura-hidetoshi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/stargazers",
+      "statuses_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscribers",
+      "subscription_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscription",
+      "tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/tags",
+      "teams_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/teams",
+      "trees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees{/sha}",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS"
+    },
+    "head_sha": "5c087911c3fb384d29169fd35b99bd400973fd1f",
+    "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49055515441",
+    "id": 49055515441,
+    "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441/jobs",
+    "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441/logs",
+    "name": "Qi v6.78 R2 zero-weight proof repair actual Lean MCP Sandbox",
+    "node_id": "WFR_kwLOSaEoBc8AAAALa-_DMQ",
+    "path": ".github/workflows/qi-v678-candidate-sandbox-r2.yml",
+    "previous_attempt_url": null,
+    "pull_requests": [],
+    "referenced_workflows": [],
+    "repository": {
+      "archive_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/comments{/number}",
+      "commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/contributors",
+      "deployments_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/deployments",
+      "description": null,
+      "downloads_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/downloads",
+      "events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/forks",
+      "full_name": "itakura-hidetoshi/KuuOS",
+      "git_commits_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/hooks",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS",
+      "id": 1235298309,
+      "issue_comment_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/issues{/number}",
+      "keys_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/labels{/name}",
+      "languages_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/languages",
+      "merges_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/merges",
+      "milestones_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/milestones{/number}",
+      "name": "KuuOS",
+      "node_id": "R_kgDOSaEoBQ",
+      "notifications_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+        "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+        "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+        "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/itakura-hidetoshi",
+        "id": 216274897,
+        "login": "itakura-hidetoshi",
+        "node_id": "U_kgDODOQX0Q",
+        "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+        "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+        "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/itakura-hidetoshi",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/stargazers",
+      "statuses_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscribers",
+      "subscription_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/subscription",
+      "tags_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/tags",
+      "teams_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/teams",
+      "trees_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/trees{/sha}",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS"
+    },
+    "rerun_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441/rerun",
+    "run_attempt": 1,
+    "run_number": 1,
+    "run_started_at": "2026-12-13T02:16:57Z",
+    "status": "completed",
+    "triggering_actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/216274897?v=4",
+      "events_url": "https://api.github.com/users/itakura-hidetoshi/events{/privacy}",
+      "followers_url": "https://api.github.com/users/itakura-hidetoshi/followers",
+      "following_url": "https://api.github.com/users/itakura-hidetoshi/following{/other_user}",
+      "gists_url": "https://api.github.com/users/itakura-hidetoshi/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/itakura-hidetoshi",
+      "id": 216274897,
+      "login": "itakura-hidetoshi",
+      "node_id": "U_kgDODOQX0Q",
+      "organizations_url": "https://api.github.com/users/itakura-hidetoshi/orgs",
+      "received_events_url": "https://api.github.com/users/itakura-hidetoshi/received_events",
+      "repos_url": "https://api.github.com/users/itakura-hidetoshi/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/itakura-hidetoshi/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/itakura-hidetoshi/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/itakura-hidetoshi",
+      "user_view_type": "public"
+    },
+    "updated_at": "2026-12-13T02:33:57Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49055515441",
+    "workflow_id": 451765146,
+    "workflow_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/workflows/451765146"
+  },
+  "zip_members": {
+    "qi-v678-candidate-inputs-r2/canonical-cache-artifact.json": {
+      "bytes": 772,
+      "crc32": "29a66242",
+      "sha256": "72b0cda0c2a41d8bbc974ad798eaaf338dc448f6e1de73b0848a656f74b6fe45"
+    },
+    "qi-v678-candidate-inputs-r2/canonical-cache-run.json": {
+      "bytes": 13719,
+      "crc32": "f35ff6a4",
+      "sha256": "5abafef0291edd367fa120ed492ae646395ca2ba1c8d8553e953c373af673a28"
+    },
+    "qi-v678-candidate-inputs-r2/canonical-cache.log": {
+      "bytes": 389,
+      "crc32": "cdaec0d1",
+      "sha256": "12b202939302b275b3de4f00f81cf3fd2d88e88d3008961d31b78c7a32f83399"
+    },
+    "qi-v678-candidate-sandbox-r2/after-direct-differences.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-sandbox-r2/after-mcp-differences.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-sandbox-r2/authored-proposal.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-sandbox-r2/candidate-source.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-sandbox-r2/candidate.olean": {
+      "bytes": 1391712,
+      "crc32": "1c3660a5",
+      "sha256": "3f8977cefb7b2390747f1d4dc14fce5f0e333918d37e8fb3ad86e4f2b0790917"
+    },
+    "qi-v678-candidate-sandbox-r2/certified-capsule-routes.json": {
+      "bytes": 38484,
+      "crc32": "173fdee3",
+      "sha256": "2d0f27a440916ef4159341c48b9ac5f21958b6aff84a171b3e3c80060975d3ee"
+    },
+    "qi-v678-candidate-sandbox-r2/certified-input-bindings.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-sandbox-r2/certified-parent-certificate.json": {
+      "bytes": 19413,
+      "crc32": "d1efa921",
+      "sha256": "ed8e8d7e5fe596485bbe0b4ebe40472f0bbf7bbd408a05eb97bc2213beaefe94"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/admitted-candidate.lean": {
+      "bytes": 5472,
+      "crc32": "2a83a90e",
+      "sha256": "b66ae169fab56cb56e0cca4795185a07027695f233fca397bb45fd862d559f9e"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/authored-response.json": {
+      "bytes": 6436,
+      "crc32": "56279cfa",
+      "sha256": "748cb7393b54a6f23716a01b66099185ff4daf27c512a65aa56f6787fe19fa9f"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/candidate-admission-receipt.json": {
+      "bytes": 3249,
+      "crc32": "a940af81",
+      "sha256": "9ee0efb4966c454ef8c6eb39c1be8a51033f6242f93c7f47fd808cba8138f7a3"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/candidate.patch": {
+      "bytes": 5911,
+      "crc32": "76ee2870",
+      "sha256": "0416d96c9cc7673646e18ef965e40c1a7587185691a03e5c97c158e109eb7f10"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11508,
+      "crc32": "ed80bd52",
+      "sha256": "f93bfffc1f8866f8569429987ef6f8cf07b37f2a4cdb34282aecab160a0c1404"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3628,
+      "crc32": "c9f259c4",
+      "sha256": "e2a5915649b3f792ddc1c8e2a643cb5fdd6e2b486069881c09c5c6f64dc7ff88"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "a6464638",
+      "sha256": "c11ff7f3d7818480d329f9b0c4ece889f390b44e7fe05cb10b676eb318d89cdf"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "3f1a2fdd",
+      "sha256": "d266ebbe5083148e09fa20aae2cd1163e310bde9c6702d68dde06f85f0d5be2b"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-intent.json": {
+      "bytes": 2643,
+      "crc32": "5d9024fc",
+      "sha256": "0aea991c8aaa4615f22d6c436a355ed1d11789abf0bcc9a4f39483ebf419ae9f"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-lineage.json": {
+      "bytes": 1664,
+      "crc32": "fbec468a",
+      "sha256": "882f2233a44416ba7eff9f2ef362bc18c2443a38a42859f28a636d7060f2f669"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "bb9b4833",
+      "sha256": "4d56c072b7f0c00309f0232b6f5e13b29cc38f49d21610e5e6ab49f32cce9209"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-request.json": {
+      "bytes": 298820,
+      "crc32": "cec6881a",
+      "sha256": "76fdb2e04c3e7ba603fe64b210fbb9cd4a027fa1ab59672ad177eac378548e14"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-source-input.json": {
+      "bytes": 9767,
+      "crc32": "91f1a85c",
+      "sha256": "5722281191935247ec0a2f2e8239a31b80eb1f98e130ba8bc74b37282f013eaa"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-source-receipt.json": {
+      "bytes": 2185,
+      "crc32": "f279e8aa",
+      "sha256": "d8cebbe43db04c90d3f02f25b706765f5c4951e88bec6b9e2d457c105c432f9b"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "619ebf6e",
+      "sha256": "0d6199c502dd59ef6091a828d56ee6856948a5ff56baead4c196e3a3dcf7ebe8"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/parent-publication-audits.json": {
+      "bytes": 43429,
+      "crc32": "941dcd5c",
+      "sha256": "0fe9c6dfa6acce58404c796c8545b104d005aa978370de77c78b66385f06bca3"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "a1bc6feb",
+      "sha256": "d3746a37a94ed4611cf30c62158e67ca6d5d56df0872d6a435aef53bc2a74a4a"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/authored-proposal.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/candidate-source.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/admitted-candidate.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/authored-response.json": {
+      "bytes": 6395,
+      "crc32": "cf1a389f",
+      "sha256": "8655f4422f6780e555941a3b09e95552fd57a136bfecd116823163aa71bb067c"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/candidate-admission-receipt.json": {
+      "bytes": 2257,
+      "crc32": "896b4a9b",
+      "sha256": "a37607ac4e299896404eda90101941d0de2098d1a302ae3d69138aa1db87aa64"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11300,
+      "crc32": "811b342e",
+      "sha256": "592a7f5560d0dd17ba37f4a270535afe434b495e3b9ab06080c76fd066daedfd"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3621,
+      "crc32": "9410bc7d",
+      "sha256": "2c56c33fe3e046ec2394a15049b5c295c162e56b482765f8f7f5b20bbf79e86d"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "ea95f615",
+      "sha256": "c3543fbbdaa83b1eb619fc298cada69974d9e1dd43419cfd3026ac571fbf8af6"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "55aad24a",
+      "sha256": "9cf94927d056005bb2ad01d15a0c4cf52361593517c7c62d77173fe5019ae253"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-intent.json": {
+      "bytes": 2398,
+      "crc32": "dee00eca",
+      "sha256": "1758b4feeeb399328eba645ba7ccfc864aeda08084b6d9f952e352ce74ac0680"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-lineage.json": {
+      "bytes": 600,
+      "crc32": "7406e286",
+      "sha256": "b6a049225566c65b7adf5a64d8a852441b33ba799858987eaafde62a5ddfc580"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "10bb6e48",
+      "sha256": "f341a425ebfc52f8ee0c489232dfda941fa38f91bf1759189a7828cb3c4cd0d1"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-request.json": {
+      "bytes": 297871,
+      "crc32": "63a7d5b5",
+      "sha256": "95ce3ced6bf250a63c4082ed3a030fde0f1c05beba6871a59ef7c9a83a81a44f"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-source-input.json": {
+      "bytes": 9406,
+      "crc32": "71495756",
+      "sha256": "1bac2aa9db5b5a886fbcc1e5f7aee7fc5179d4f739f25696c89eaf8272aac809"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-source-receipt.json": {
+      "bytes": 2181,
+      "crc32": "5927e8ab",
+      "sha256": "ddcccbe2883222edef94c3008e3606c0cd53729e3b9326abf087e73d9f6ccd0f"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "94ca34f1",
+      "sha256": "816d78e03b46e7871b6fee653188c9a16d3e1bb194952ac47ada166a6bf2ae48"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/parent-publication-audits.json": {
+      "bytes": 5964,
+      "crc32": "2347f0c3",
+      "sha256": "bf4c15ba9a7645d53f39010fb3cb26c791f07533562e5686079de8b918af5c92"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "2ef3f705",
+      "sha256": "c51314e87c983a9f15f05f2cd7c2636e5c4ce130ef34e1006023818f23f5a6e9"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/failure-archive-audit.json": {
+      "bytes": 36892,
+      "crc32": "3bb137c1",
+      "sha256": "8f0f59bb1a5fa77f8919faccf4d0769c38e52242974f9ddd83444d50d6c1a5d4"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/mcp-full.json": {
+      "bytes": 1721,
+      "crc32": "2f1fb5f5",
+      "sha256": "64aeb827a196cf15e6c606055423d0578a49a52ae26520c6fffbeb493e6e4cfe"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/mcp-source.json": {
+      "bytes": 425,
+      "crc32": "83259ae3",
+      "sha256": "10ddda56d5f3e2924c3eef79509167974bd18ed13dd13dd38ee9a3ad98c7c592"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/sandbox.json": {
+      "bytes": 1500,
+      "crc32": "85e23ab6",
+      "sha256": "8dbd9fc4be5c9d25b7110a8031ea44d5170fa0509bfd4c189059fd611621db85"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/r1-failure/source-declaration-observations.json": {
+      "bytes": 520,
+      "crc32": "1fa7a133",
+      "sha256": "b2b7dfa486199f9d587a460cfa430e20cfa65bb5a3fc11fdde6554472eb139cf"
+    },
+    "qi-v678-candidate-sandbox-r2/codeai/statement-preservation.json": {
+      "bytes": 1250,
+      "crc32": "86c322b5",
+      "sha256": "a22f876e2fde0022905d51c180cdd62bbf7101def68e2ef29464c68fd655cc4d"
+    },
+    "qi-v678-candidate-sandbox-r2/current-jobs.json": {
+      "bytes": 2876,
+      "crc32": "038826e8",
+      "sha256": "2d80e86e31afc4335d001be3b068d2e9621a51e2cc2d386c11270f7e760c1a69"
+    },
+    "qi-v678-candidate-sandbox-r2/current-run.json": {
+      "bytes": 13247,
+      "crc32": "5ea0acd9",
+      "sha256": "349b35f128381c22894bcfa56cb6cbf500bf3f075a42c22c8b3a9f5ea66635e4"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60ExpandedFaceBoundaryV6_62.olean": {
+      "bytes": 1782240,
+      "crc32": "ac38297d",
+      "sha256": "f95d8e5b0dd3a579a236c317aafd87d9f9fbc0db8020ee02cfe6582faf1efb7d"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60FacewiseHigherAssemblyV6_9.olean": {
+      "bytes": 314464,
+      "crc32": "e2c7d0a5",
+      "sha256": "76d238fe99ee68ed6e3e65fbb607eca1740cb08639a4664e374942056d1bdcdf"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60FiniteWitnessedHolonomyV6_58.olean": {
+      "bytes": 404912,
+      "crc32": "a7a1df1a",
+      "sha256": "9691cd2485d33835cc863c2b9085692784577952a8787cc1cbbbd8845fb9d276"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.olean": {
+      "bytes": 385360,
+      "crc32": "30412630",
+      "sha256": "d369c7276f3df0d582ed762015faf1ee831ceeb0fc007b091f9a0f664c3e97c2"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60NativeRootedPathCoherenceV6_57.olean": {
+      "bytes": 313408,
+      "crc32": "2e26ae54",
+      "sha256": "ee887da45cb3ca57c8130a486ef904f0230e026ea09b2d40089216b07dc69127"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.olean": {
+      "bytes": 518936,
+      "crc32": "3b5dde0c",
+      "sha256": "3936d5f8f8b4cbe9124fac11b4d31eddbc1ac0dc0ec9d66f5408c6f0854c1403"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60PhysicalFaceHolonomyV6_61.olean": {
+      "bytes": 486248,
+      "crc32": "b3cc5ae1",
+      "sha256": "83ea4b99ab07329a23cb7e78549a48a643d7fd89427bc896bda5f067a202726b"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60RootedTreeHolonomyV6_60.olean": {
+      "bytes": 1454072,
+      "crc32": "b139359b",
+      "sha256": "a976ea66d22b222ef7635e240153c314ea86f15da7a037b7990098a612ec96c0"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryEndpointHomDescentV6_39.olean": {
+      "bytes": 277616,
+      "crc32": "9bc35a77",
+      "sha256": "f2c5257007a6606350cae0c4f043bde2904607ad3736a628c3aae0b5199a348c"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53.olean": {
+      "bytes": 1018792,
+      "crc32": "b2dda616",
+      "sha256": "0029e493c2917432aadb73051cc653c150c09d3834dabcdb510efa4769312bab"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictConeBicategoryV6_38.olean": {
+      "bytes": 2083176,
+      "crc32": "bd0b7ab2",
+      "sha256": "e3329b53e5a967e7e664d7f2d976e3714c6cf0ff97601cca437ebb716762f835"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeArbitraryStrictIsomorphismV6_40.olean": {
+      "bytes": 646672,
+      "crc32": "7b9ede31",
+      "sha256": "bad7e3531a5d58c101692d0fe4c4a6adfa1cc85a35ae279018f8a7fbb4076749"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoricalNaturalityV6_41.olean": {
+      "bytes": 648752,
+      "crc32": "f5e6111c",
+      "sha256": "8714b8711f3cc421ac3202e8b285d705b9c30a64b20e7345877260e0ae932e09"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBicategoryIncidenceV6_27.olean": {
+      "bytes": 185392,
+      "crc32": "d5f22385",
+      "sha256": "3525aa70733880ba02e8de6e3c9ef3c006c38981261bd68b5a64b886f2c2454e"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeBundledBicategoryV6_36.olean": {
+      "bytes": 308368,
+      "crc32": "674246ec",
+      "sha256": "fb422dcc0b51bcbeef104c8716130d498b4af3a0b39b3127a10ea6ad50ded195"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeCoherenceDescentV6_35.olean": {
+      "bytes": 412808,
+      "crc32": "d5479fe9",
+      "sha256": "25e2ed858e95b2d51afc2a623470ebd554ef98bcfb624b43d7e0b04290fba01c"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeFaceSupportedIncidenceDiagramV6_23.olean": {
+      "bytes": 711840,
+      "crc32": "1e80ef2c",
+      "sha256": "c7a312f4e4e7a83c50bbd50a048509da9e4f912f3ab88bfcc18dcce6d36a94eb"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeGlobalNativeBicategoryV6_26.olean": {
+      "bytes": 819856,
+      "crc32": "601dfb58",
+      "sha256": "49cfff5b16a15a88666cf641b6c3f8d70629b6f548266ce87315beda9cab2d89"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHigherTransportV6_10.olean": {
+      "bytes": 210616,
+      "crc32": "78f959d4",
+      "sha256": "3ef5055b87340dd30280310183bc36c50cc4bdee1310378540e6e0f92048009d"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHomCategoryEquivalenceV6_33.olean": {
+      "bytes": 511792,
+      "crc32": "c0653099",
+      "sha256": "f653de10f67d8cc6d1cf6dfe17360dcfcdb950710a69e168c3f511f42bcf58a8"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalDescentV6_34.olean": {
+      "bytes": 413032,
+      "crc32": "1836db3e",
+      "sha256": "4b2d7d1eccdbdc164c39c3be6b5785205186f7baead58a804a45033e76a5382a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeHorizontalFunctorV6_19.olean": {
+      "bytes": 221904,
+      "crc32": "d210f631",
+      "sha256": "ddcad3a8132267dd25001e48e885cc1c904017d2d3ddde405097b34dca6ff9b6"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeK5V6_12.olean": {
+      "bytes": 172808,
+      "crc32": "109656d4",
+      "sha256": "a525b2c79a353f03ee3dcdf029926bbd8785470ada44ae0de85dbf2a628abf8d"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeModificationDescentV6_32.olean": {
+      "bytes": 404112,
+      "crc32": "7220093a",
+      "sha256": "f12082c0f5e712a6ca76f263ce1a78a6b8e34f35a85282c315c7c51f0d48486f"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.olean": {
+      "bytes": 1862984,
+      "crc32": "f430e43e",
+      "sha256": "ea251bc098b96e79b9ed95b26c8668ca77446d0048ffea289c4a475d6f4cb843"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.olean": {
+      "bytes": 5915144,
+      "crc32": "9c802cf9",
+      "sha256": "d5dcd811c4ef15274f54f4c327bfc487b833c83f7e5b9de9d9cf046dba06bc10"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeIncidenceCoherenceV6_24.olean": {
+      "bytes": 277128,
+      "crc32": "d66aca21",
+      "sha256": "0429f732346729f1f99469a5bf503fa6cfe0da2804c9a915f5b93243b218e61a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.olean": {
+      "bytes": 721568,
+      "crc32": "117a98d0",
+      "sha256": "6cc8c6e1525d1945a16fa0c806abe9b7cc2faa344bac73169b06e66424bfd9e0"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictBicategoryV6_50.olean": {
+      "bytes": 126056,
+      "crc32": "fc206bc1",
+      "sha256": "a3972be7151cdcabc0912ddbf2167901ae5f20756ccd0a7c9b3ed696bd86b12a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictCoherenceDescentV6_49.olean": {
+      "bytes": 396400,
+      "crc32": "9a4e0138",
+      "sha256": "801056795e332c5f9124648d6de6cfc80485b4ab643670631fbff829d914c126"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHomCategoryEquivalenceV6_47.olean": {
+      "bytes": 480216,
+      "crc32": "8e1fa7be",
+      "sha256": "9dec7217c2397c9b9617aece04c498ddd8e6d0331b9264231d20ffadd7935b5a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictHorizontalDescentV6_48.olean": {
+      "bytes": 391384,
+      "crc32": "12787a02",
+      "sha256": "f57f464cadc93d136bd3885c8dcbaa92fdee846b729096b831f7cfb853cc1097"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictIsomorphismV6_52.olean": {
+      "bytes": 391488,
+      "crc32": "f62596fa",
+      "sha256": "f5901e5b568b638a99d35fbea422a19a0a3d9612c6b274584463379eb732308e"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictLocalizationV6_51.olean": {
+      "bytes": 178472,
+      "crc32": "96d1fa31",
+      "sha256": "9bbaaa38cd5b5daaddf5309cfbd276d20519717ae11cd77512432acfae5971c0"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictModificationDescentV6_46.olean": {
+      "bytes": 372376,
+      "crc32": "97d10f95",
+      "sha256": "7ae5fc28b2de39e853cac702093303199d22d20b214c0dc87576b78dcbbbf78a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43.olean": {
+      "bytes": 905888,
+      "crc32": "99c7d3fb",
+      "sha256": "4e91473efc183d8fdf960b61f0a1e199687974ef1f5f66ce77ad7ae883ea0fcf"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44.olean": {
+      "bytes": 957240,
+      "crc32": "548d3de8",
+      "sha256": "411e1553751602f23810d342ff71b98dffabb6a96f47836ff0de9c328dac90b5"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeNonStrictStrongTransformationDescentV6_45.olean": {
+      "bytes": 665424,
+      "crc32": "421384b6",
+      "sha256": "f519e740d65d74632cbb9b14a0ec8cf63bd71ca89ccb1d4485af72aba53442d5"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgePrecompositionCoherenceV6_42.olean": {
+      "bytes": 243184,
+      "crc32": "1da60680",
+      "sha256": "abfda76440ce83b3bbcf5e06c0479d4777762968f62829bc6f231a8a2f42b479"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRawRecoveryBoundaryV6_55H.olean": {
+      "bytes": 383528,
+      "crc32": "5f591831",
+      "sha256": "53736db3bc71c0a76409ea0c3d236dde75c9e6a1c31b1f3072e4cea0cb09d31a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeRelativeStrictFourV6_18.olean": {
+      "bytes": 725496,
+      "crc32": "ee1fd451",
+      "sha256": "7a626b10ceecb61f5012cabdac868b00a89775a0bd8c94e052da81255d6468fc"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeDescentV6_29.olean": {
+      "bytes": 439448,
+      "crc32": "90b70f29",
+      "sha256": "291dd3a7668fe8c77b47053567e036e8bf50f24baea4b18073dad6408a850f91"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConeNaturalityV6_30.olean": {
+      "bytes": 90200,
+      "crc32": "8276696c",
+      "sha256": "4a00fce43d19cc2558befd5523b26c552f65b4b2d12c09f27c1a1c00963c7906"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictConePrelaxDescentV6_28.olean": {
+      "bytes": 639824,
+      "crc32": "d09f240c",
+      "sha256": "1089fa991d8607dada59dfabf7d8c3461a29b161ea55173872b7e52531ab311a"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictIncidenceLimitV6_25.olean": {
+      "bytes": 291264,
+      "crc32": "f2985961",
+      "sha256": "76e5fcded1121cd96f3f0c11a37a02055dbe859b4d8d414691925830876a6afd"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictInverseV6_37.olean": {
+      "bytes": 731632,
+      "crc32": "5e39cd09",
+      "sha256": "e319795a04c917e59e4f828427f28933fdefc6d98b74db916388e00018f7c882"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.olean": {
+      "bytes": 158184,
+      "crc32": "d391e64b",
+      "sha256": "fe3a8711249694fea611089777555e0587c73fb4d6a71be468cbf1b64026ab42"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictKuuCompletionV6_15.olean": {
+      "bytes": 733720,
+      "crc32": "3de81376",
+      "sha256": "70b2978e76efc5644267a9f6c47fba1911a0951200ce423b13f7b778f49303f7"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrictPseudofunctorIncidenceV6_27.olean": {
+      "bytes": 565104,
+      "crc32": "b0ffbc44",
+      "sha256": "0f01fe2522e3894ba6b654acf5ef888cd7c1b973b4802a691542bf65eca6b9de"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeStrongTransformationDescentV6_31.olean": {
+      "bytes": 884888,
+      "crc32": "e1102db9",
+      "sha256": "9361c049a41da3b7abb4ea1ee3094b212162c0cd43d60f146021926981dde967"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedHigherPastingV6_13.olean": {
+      "bytes": 1035696,
+      "crc32": "2d8a79ca",
+      "sha256": "dd41825bc42d972fe9423e970237566808a5045afd9c403783ea6bc11ab1ec82"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeTypedWhiskeringV6_17.olean": {
+      "bytes": 367040,
+      "crc32": "3f54b251",
+      "sha256": "50dfcf90db16c8f54d414d6cb060aa4a48fc1cb7b4986ff9c15979422cf3df69"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessDiagramV6_11.olean": {
+      "bytes": 325880,
+      "crc32": "7fcfa7ea",
+      "sha256": "b550ce45c68593f48695bb6cf4d99a96ec3c2ce2211f7b592b586db4e1416bd3"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SharedEdgeWitnessQuotientCompositionV6_14.olean": {
+      "bytes": 321928,
+      "crc32": "4c7d1c78",
+      "sha256": "fe5e7f5e2eac6508e427f7ab9fb75c24286f669ec290eaeb25a093ad73241160"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60SiteAnchorHolonomyV6_59.olean": {
+      "bytes": 297648,
+      "crc32": "ee482cda",
+      "sha256": "79471f0be41fb8e709694d1cc76962e30f2007897e265b96d42269af62e3e54d"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.olean": {
+      "bytes": 354912,
+      "crc32": "257ba6a8",
+      "sha256": "b28c2afa2da956075b12576db5dbe59f92d5e35689cba2539cc131f76f40fdb8"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictCornerDescentV6_64.olean": {
+      "bytes": 288224,
+      "crc32": "bd9306a7",
+      "sha256": "4296b30a848ec52ee473b285143e106d94551c856d872d0aa6dcbededa22e9cd"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictHorizontalComparisonDescentV6_66.olean": {
+      "bytes": 286184,
+      "crc32": "29596a19",
+      "sha256": "3463d70802d7c450aad9e6a2de5e5f433e978c1de80de42349d8358f7537c36e"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.olean": {
+      "bytes": 752240,
+      "crc32": "c581de83",
+      "sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuEvidenceCoherentTransportV6_71.olean": {
+      "bytes": 338512,
+      "crc32": "5574181b",
+      "sha256": "92790e35bb2d7c89f60dc4ac60aaed62b7ed53a172a96aeb42ad100a7204edd5"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuExplicitHorizontalWitnessV6_72.olean": {
+      "bytes": 124248,
+      "crc32": "0f339671",
+      "sha256": "d0bd9b5e90f5b53ac71badf391583491604383f9f45ed51b8981eccf7f011ea8"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.olean": {
+      "bytes": 12101336,
+      "crc32": "dedd3c11",
+      "sha256": "170a3a646605cec8573a9c63faa533577c229e0117854a439dc98ac59cf921b3"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.olean": {
+      "bytes": 1883176,
+      "crc32": "8fca828a",
+      "sha256": "17a2d816d37116587a7e571a3eeac88115fa24ce1d15c1cae7791f9e2831208f"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.olean": {
+      "bytes": 1761280,
+      "crc32": "a36b0457",
+      "sha256": "a1f3f55971adafb036630de7d9679b8aed67ba1f8a5c62cc25ce03e9995a81d2"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictKuuHigherWitnessPathCoherenceV6_73.olean": {
+      "bytes": 729144,
+      "crc32": "8f1003f6",
+      "sha256": "34ab0656ee577e0c84afa9baa203fa86dbd61d177bc2498b6defdef874ba7063"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictLocalBicategoryDescentV6_69.olean": {
+      "bytes": 320960,
+      "crc32": "839e2006",
+      "sha256": "e149592cba2d1863e3a8544f38f2f5c6034b5dff9592ed0e76d73b55f200bac3"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictLocalGlobalIsomorphismV6_70.olean": {
+      "bytes": 242768,
+      "crc32": "5aa86d74",
+      "sha256": "4391eef90caf8363aefecdba6bda5244332796d9872580e1be7e314520e4b46c"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictNativeCoherenceDescentV6_67.olean": {
+      "bytes": 282568,
+      "crc32": "e96bf231",
+      "sha256": "5aad442d76c8cbaa572c5b416d561717c648c30161d1d350f20d656b7f514767"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60StrictReceiverBicategoryDescentV6_68.olean": {
+      "bytes": 432880,
+      "crc32": "d571d17f",
+      "sha256": "6829a2c7d0683636f3d46c55940c0483c5182a6ac6f43c0bb6bd351a9c13ed61"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60VertexFaceCornerCoherenceV6_63.olean": {
+      "bytes": 1254640,
+      "crc32": "583ff830",
+      "sha256": "a66afa8bf243ec2137a467a34a0dd6444e2a30adcea6bacd80b3b240f4805e10"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.olean": {
+      "bytes": 1355848,
+      "crc32": "b44e73f7",
+      "sha256": "12ca57ff08347d4ca059275820c48a59e0b3ed273f2e8ff14f54bb25eaf4f35c"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/DependentOriginationC60KuuNontrivialPhysicalStarSourceFunctorV5_264.olean": {
+      "bytes": 179216,
+      "crc32": "fcba993a",
+      "sha256": "f45c87cfc34c8567d62259228126321aa0b9c94bde5e4c83ec754f88babda921"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-capsule/KUOS/DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291.olean": {
+      "bytes": 137760,
+      "crc32": "7cfb5004",
+      "sha256": "6e801199997b7085da6e26c126b7b41767d19e485776ce8e71d170a368aa2e27"
+    },
+    "qi-v678-candidate-sandbox-r2/dependency-recovery.json": {
+      "bytes": 62489,
+      "crc32": "b509b710",
+      "sha256": "d63a09f566d18583b8cfdc95b39a4d3d09ae5d2836486b6a4f9c33995bc127ba"
+    },
+    "qi-v678-candidate-sandbox-r2/differences-after-recovery.json": {
+      "bytes": 3,
+      "crc32": "7068d244",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "qi-v678-candidate-sandbox-r2/differences-before-recovery.json": {
+      "bytes": 26547,
+      "crc32": "8a23f13d",
+      "sha256": "0a771c86d3a99f36ee749cc032ec2cea2b90c0a57900f8f3886b5f84c16aefc6"
+    },
+    "qi-v678-candidate-sandbox-r2/direct.json": {
+      "bytes": 390,
+      "crc32": "4e50238c",
+      "sha256": "0dac3681636f712b794f85921a5b0de86801b405351f8e2d6ee34f0dba54c156"
+    },
+    "qi-v678-candidate-sandbox-r2/direct.log": {
+      "bytes": 259,
+      "crc32": "b570af78",
+      "sha256": "cd091edc65e516aa352605247f2f3b77ebbea21068373b3048323f148d1d2a23"
+    },
+    "qi-v678-candidate-sandbox-r2/failed-run-dependency-reuse.json": {
+      "bytes": 318,
+      "crc32": "2cf77401",
+      "sha256": "e4b5c0b1d562e4a849bd4a4aaf058f2396782098bcaf7574144c6dc86f9dd033"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/authored-proposal.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/candidate-source.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/admitted-candidate.lean": {
+      "bytes": 5431,
+      "crc32": "7e02756e",
+      "sha256": "63c0516574eac4041196b9f51a1bb5076d5ea20930a13bcc3f8ef3b1789311cd"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/authored-response.json": {
+      "bytes": 6395,
+      "crc32": "cf1a389f",
+      "sha256": "8655f4422f6780e555941a3b09e95552fd57a136bfecd116823163aa71bb067c"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/candidate-admission-receipt.json": {
+      "bytes": 2257,
+      "crc32": "896b4a9b",
+      "sha256": "a37607ac4e299896404eda90101941d0de2098d1a302ae3d69138aa1db87aa64"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/codeai-admitted-candidate.json": {
+      "bytes": 11300,
+      "crc32": "811b342e",
+      "sha256": "592a7f5560d0dd17ba37f4a270535afe434b495e3b9ab06080c76fd066daedfd"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/codeai-synthesis-receipt.json": {
+      "bytes": 3621,
+      "crc32": "9410bc7d",
+      "sha256": "2c56c33fe3e046ec2394a15049b5c295c162e56b482765f8f7f5b20bbf79e86d"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/current-kernel-review.json": {
+      "bytes": 1001,
+      "crc32": "ea95f615",
+      "sha256": "c3543fbbdaa83b1eb619fc298cada69974d9e1dd43419cfd3026ac571fbf8af6"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-candidate-policy.json": {
+      "bytes": 1091,
+      "crc32": "55aad24a",
+      "sha256": "9cf94927d056005bb2ad01d15a0c4cf52361593517c7c62d77173fe5019ae253"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-intent.json": {
+      "bytes": 2398,
+      "crc32": "dee00eca",
+      "sha256": "1758b4feeeb399328eba645ba7ccfc864aeda08084b6d9f952e352ce74ac0680"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-lineage.json": {
+      "bytes": 600,
+      "crc32": "7406e286",
+      "sha256": "b6a049225566c65b7adf5a64d8a852441b33ba799858987eaafde62a5ddfc580"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-mathematical-review.json": {
+      "bytes": 181071,
+      "crc32": "10bb6e48",
+      "sha256": "f341a425ebfc52f8ee0c489232dfda941fa38f91bf1759189a7828cb3c4cd0d1"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-request.json": {
+      "bytes": 297871,
+      "crc32": "63a7d5b5",
+      "sha256": "95ce3ced6bf250a63c4082ed3a030fde0f1c05beba6871a59ef7c9a83a81a44f"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-source-input.json": {
+      "bytes": 9406,
+      "crc32": "71495756",
+      "sha256": "1bac2aa9db5b5a886fbcc1e5f7aee7fc5179d4f739f25696c89eaf8272aac809"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-source-policy.json": {
+      "bytes": 588,
+      "crc32": "cf015e65",
+      "sha256": "4902190e4196babd66534be2a965800106033db6f07b16805cc7d7862d04ea2d"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-source-receipt.json": {
+      "bytes": 2181,
+      "crc32": "5927e8ab",
+      "sha256": "ddcccbe2883222edef94c3008e3606c0cd53729e3b9326abf087e73d9f6ccd0f"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/generation-synthesis-policy.json": {
+      "bytes": 575,
+      "crc32": "94ca34f1",
+      "sha256": "816d78e03b46e7871b6fee653188c9a16d3e1bb194952ac47ada166a6bf2ae48"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/parent-publication-audits.json": {
+      "bytes": 5964,
+      "crc32": "2347f0c3",
+      "sha256": "bf4c15ba9a7645d53f39010fb3cb26c791f07533562e5686079de8b918af5c92"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/codeai/provider-callback-trace.json": {
+      "bytes": 242,
+      "crc32": "2ef3f705",
+      "sha256": "c51314e87c983a9f15f05f2cd7c2636e5c4ce130ef34e1006023818f23f5a6e9"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/failure-archive-audit.json": {
+      "bytes": 36892,
+      "crc32": "3bb137c1",
+      "sha256": "8f0f59bb1a5fa77f8919faccf4d0769c38e52242974f9ddd83444d50d6c1a5d4"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/mcp-full.json": {
+      "bytes": 1721,
+      "crc32": "2f1fb5f5",
+      "sha256": "64aeb827a196cf15e6c606055423d0578a49a52ae26520c6fffbeb493e6e4cfe"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/mcp-source.json": {
+      "bytes": 425,
+      "crc32": "83259ae3",
+      "sha256": "10ddda56d5f3e2924c3eef79509167974bd18ed13dd13dd38ee9a3ad98c7c592"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/sandbox.json": {
+      "bytes": 1500,
+      "crc32": "85e23ab6",
+      "sha256": "8dbd9fc4be5c9d25b7110a8031ea44d5170fa0509bfd4c189059fd611621db85"
+    },
+    "qi-v678-candidate-sandbox-r2/failure-audit/r1-failure/source-declaration-observations.json": {
+      "bytes": 520,
+      "crc32": "1fa7a133",
+      "sha256": "b2b7dfa486199f9d587a460cfa430e20cfa65bb5a3fc11fdde6554472eb139cf"
+    },
+    "qi-v678-candidate-sandbox-r2/gate-archive-audit.json": {
+      "bytes": 279,
+      "crc32": "7afd830e",
+      "sha256": "f9337350e2a1624b7b4e3fbbf8b51b5662706015f3e14b03aef4260418fee2bf"
+    },
+    "qi-v678-candidate-sandbox-r2/gate-artifact.json": {
+      "bytes": 774,
+      "crc32": "51779b25",
+      "sha256": "436b1864f808b80f1f067f7cc1263e4b0481b5810c5f6d7c188a11714720df71"
+    },
+    "qi-v678-candidate-sandbox-r2/gate-jobs.json": {
+      "bytes": 2592,
+      "crc32": "e1d5bb47",
+      "sha256": "c2af658ba2582c1540a373c72fd1f6e2838dc8ee99d78a428acc4dc8e7564d59"
+    },
+    "qi-v678-candidate-sandbox-r2/gate-run.json": {
+      "bytes": 13281,
+      "crc32": "bac68332",
+      "sha256": "f6a08534ed3e7ae80672bfc9243848348a296be2abe9c7d21145e73de6a9a180"
+    },
+    "qi-v678-candidate-sandbox-r2/historical-artifact-provenance.json": {
+      "bytes": 31162,
+      "crc32": "65e8df78",
+      "sha256": "e9559dc0ab6055a9f34ff7d815a6444d617e5497a92f6518f9a7ee675e7c2784"
+    },
+    "qi-v678-candidate-sandbox-r2/historical-observation-scope.json": {
+      "bytes": 1135,
+      "crc32": "a98e0ce3",
+      "sha256": "b372285828c8108f70b70e722aef98790ab497a70f215ac8db2ae54fd44e1c14"
+    },
+    "qi-v678-candidate-sandbox-r2/import-audit.lean": {
+      "bytes": 267,
+      "crc32": "1a151960",
+      "sha256": "684d83481a405412204041784da3149d864b9da7d0cff389580ee5f366bf77a7"
+    },
+    "qi-v678-candidate-sandbox-r2/import.olean": {
+      "bytes": 1382192,
+      "crc32": "39efdbd8",
+      "sha256": "f0a08066a1020626618ac96bef77e7303af6ff4d84590bde841ebfcf813ba7df"
+    },
+    "qi-v678-candidate-sandbox-r2/inputs-after-direct.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-sandbox-r2/inputs-after-mcp.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-sandbox-r2/inputs-after-recovery.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-sandbox-r2/inputs-before-recovery.json": {
+      "bytes": 325062,
+      "crc32": "c6abcbbc",
+      "sha256": "01ae065b7b7339aa34d3decc77bd3298034a1abad06d157811107dee645ce788"
+    },
+    "qi-v678-candidate-sandbox-r2/inputs-before.json": {
+      "bytes": 329588,
+      "crc32": "1e103e74",
+      "sha256": "52e09350dc85fe694c540c52087ac82d594c5be862e83457705d0751e121669a"
+    },
+    "qi-v678-candidate-sandbox-r2/inventory.json": {
+      "bytes": 147,
+      "crc32": "8d77f4ad",
+      "sha256": "6f6cab5eca406795b0a1545f3e95f03424d31bd82c02892b55df7b81021e3682"
+    },
+    "qi-v678-candidate-sandbox-r2/lake-build.log": {
+      "bytes": 1964537,
+      "crc32": "2a213663",
+      "sha256": "585971c73d3163feb6511bac6c5a20b5cf5e9795b47f261d20f6c30a3516db71"
+    },
+    "qi-v678-candidate-sandbox-r2/lake-import.log": {
+      "bytes": 259,
+      "crc32": "b570af78",
+      "sha256": "cd091edc65e516aa352605247f2f3b77ebbea21068373b3048323f148d1d2a23"
+    },
+    "qi-v678-candidate-sandbox-r2/lake.json": {
+      "bytes": 435,
+      "crc32": "57ca6687",
+      "sha256": "3bf53a3e55ce596acceb66a2e0ba18878f03c6497fa459fc239900edd68ac9e3"
+    },
+    "qi-v678-candidate-sandbox-r2/main-before-admission.json": {
+      "bytes": 344,
+      "crc32": "f0c66781",
+      "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+    },
+    "qi-v678-candidate-sandbox-r2/main-ref.json": {
+      "bytes": 344,
+      "crc32": "f0c66781",
+      "sha256": "5ef77e48a7a7d9b6daf124415bc37084888cd7cea3bfb74b01cf774e8437d57c"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-full.json": {
+      "bytes": 1402,
+      "crc32": "eec53fa4",
+      "sha256": "9869cc34ab020fbc36910a3ee1dac1d8c87cc36e35c4199d1a152585701735b7"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-import-diagnostics.json": {
+      "bytes": 425,
+      "crc32": "f5839dd4",
+      "sha256": "c4b114ac3a4ecee03bd35fee682221068ac7ca12446e369efacb0a7aabcb8bd7"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-import-init.json": {
+      "bytes": 3446,
+      "crc32": "8ae75da8",
+      "sha256": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-import-source.lean": {
+      "bytes": 106,
+      "crc32": "12071eee",
+      "sha256": "9fc8c2b976772a7ef99953fed2413a0f41ba7f3e111439b14f38f389450f9973"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-import.json": {
+      "bytes": 674,
+      "crc32": "8d3579ac",
+      "sha256": "10af184d1788c6c5b6ba8bf80916f3e8a402eff15cdbc6179711840800beefbc"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-init.json": {
+      "bytes": 3446,
+      "crc32": "8ae75da8",
+      "sha256": "e6e053ad64999302c92abe443dae39717ba83efe77f97f67e47f36afad8d23ce"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-source.json": {
+      "bytes": 368,
+      "crc32": "22074514",
+      "sha256": "b2151525feb7c63f44d493d72f942e746a1c6ddb62987b37d65c3dbdb2013634"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-theorem-00.json": {
+      "bytes": 309,
+      "crc32": "485b29ab",
+      "sha256": "a42756fd258370fb8e39b1c0abb627e13619630258ddf1f4e63761049129661b"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp-theorem-01.json": {
+      "bytes": 309,
+      "crc32": "8a37fd79",
+      "sha256": "be1e9e4d9afa9a0f01137206a78162c9d04b7743d9eda30b57e0f3d8157a7d0a"
+    },
+    "qi-v678-candidate-sandbox-r2/mcp.json": {
+      "bytes": 523,
+      "crc32": "ff57d1fb",
+      "sha256": "64d9fba19bc0e666e90e8337fb19799821083fbd0fb81b1531bd605325712a72"
+    },
+    "qi-v678-candidate-sandbox-r2/parent-all.lean": {
+      "bytes": 41848,
+      "crc32": "f4a23380",
+      "sha256": "2b7c09374f6966eb21e9cf09ac115d1235fdbb1f150b5063adf6b71c10a7821d"
+    },
+    "qi-v678-candidate-sandbox-r2/parent-all.log": {
+      "bytes": 65769,
+      "crc32": "ebd98244",
+      "sha256": "e42ac6f9b10258d40c557f45c062d0b011ebe41d3bc349d617f9cae195b108bd"
+    },
+    "qi-v678-candidate-sandbox-r2/parent-audit.json": {
+      "bytes": 41103,
+      "crc32": "aa375ccf",
+      "sha256": "afbdc1b2dbcdcc3f0cf48e25885c8b3b80ea426d9dd20da09d69608e343e1aea"
+    },
+    "qi-v678-candidate-sandbox-r2/preflight-archive-audit.json": {
+      "bytes": 278,
+      "crc32": "236d86fd",
+      "sha256": "5b2e13f0fdb563c7fb8dbbd3f12905d87d2220997c75fb552917736c2e8f29f2"
+    },
+    "qi-v678-candidate-sandbox-r2/preflight-artifact.json": {
+      "bytes": 778,
+      "crc32": "b17b6db5",
+      "sha256": "5d3db7198bae1c03a9402ca8a3bf447f23f8c4ee68310d39c94d2c172d7546dd"
+    },
+    "qi-v678-candidate-sandbox-r2/preflight-jobs.json": {
+      "bytes": 2620,
+      "crc32": "518c0d04",
+      "sha256": "34b77f02baa06b38c500691d5c45e0c0c5fb4760a431a326fe14e23fb59134ff"
+    },
+    "qi-v678-candidate-sandbox-r2/preflight-run.json": {
+      "bytes": 13264,
+      "crc32": "b9d49282",
+      "sha256": "8388ab1b46d5ab697b3f513acffedd877a352af6e81c030de0492bc9a282afe7"
+    },
+    "qi-v678-candidate-sandbox-r2/protected-before-admission.json": {
+      "bytes": 17111,
+      "crc32": "a80ffb9e",
+      "sha256": "96e31291ae08835cf2829513afc7c1533bf6508e312d294cb82d71fa1574c231"
+    },
+    "qi-v678-candidate-sandbox-r2/protected-pr.json": {
+      "bytes": 17111,
+      "crc32": "a80ffb9e",
+      "sha256": "96e31291ae08835cf2829513afc7c1533bf6508e312d294cb82d71fa1574c231"
+    },
+    "qi-v678-candidate-sandbox-r2/r1-failure-artifact.json": {
+      "bytes": 791,
+      "crc32": "dc4407d6",
+      "sha256": "cffc785d7422bac2a5f460eb37b0f779a2fde65424888b13c1adab80f5bb248a"
+    },
+    "qi-v678-candidate-sandbox-r2/r1-failure-jobs.json": {
+      "bytes": 3607,
+      "crc32": "4d17c5ab",
+      "sha256": "29b74b169f26fb296566a9912e36f010a018bbb590bea5ba7e78bccaf515bcfd"
+    },
+    "qi-v678-candidate-sandbox-r2/r1-failure-run.json": {
+      "bytes": 13693,
+      "crc32": "557b805d",
+      "sha256": "bf89096bb39c31b1b188de0599fa93d6a719513a56067850b7a62ed7247a09ed"
+    },
+    "qi-v678-candidate-sandbox-r2/repair-scope.json": {
+      "bytes": 1182,
+      "crc32": "17757ee8",
+      "sha256": "8eae4dc440b0a4db8d53b9548a7b41ece1b3dc24797c42b80da8181539036b50"
+    },
+    "qi-v678-candidate-sandbox-r2/sandbox-candidate.patch": {
+      "bytes": 5870,
+      "crc32": "4c8a2675",
+      "sha256": "d9d7cb243ff6e24e370d3b01d8489aa925015405c4e3d86a2769a1ac0165003a"
+    },
+    "qi-v678-candidate-sandbox-r2/sandbox.json": {
+      "bytes": 4513,
+      "crc32": "28205902",
+      "sha256": "72ae310a63a5e3d8002b39312a3a6e080b588254d87b3de35ab8d2b6d725cdd8"
+    },
+    "qi-v678-candidate-sandbox-r2/source-declaration-observations.json": {
+      "bytes": 430,
+      "crc32": "4742188c",
+      "sha256": "034025f7c486568855fe2d1af399e6caa4ea9c12a7f791adaa4e215b23dfa9e3"
+    },
+    "qi-v678-fixed-helpers/original-v663.py": {
+      "bytes": 52130,
+      "crc32": "93f6bb1b",
+      "sha256": "6c5c5f8648554c31bedbfd1867a73527231e82968ff501f98ca405f1bb1a51e4"
+    },
+    "qi-v678-fixed-helpers/qi_v657_r4_codeai_sandbox.py": {
+      "bytes": 55913,
+      "crc32": "4978de6b",
+      "sha256": "381c857cfb3b4ed1792a78cac526816563c14640ab4d8c9b313947fa4a0359cb"
+    },
+    "qi-v678-fixed-helpers/qi_v678_mcp_helper.py": {
+      "bytes": 52130,
+      "crc32": "cd4165f8",
+      "sha256": "6c1783a4ec9dd51cd3eec6fdd8859b902b614dbd4276942c7c5347e376237927"
+    }
+  }
+}
