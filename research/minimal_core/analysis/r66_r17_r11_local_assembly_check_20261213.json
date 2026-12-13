@@ -1,0 +1,45 @@
+{
+  "Native_cycles_executed_locally": false,
+  "compiled_normal_and_optimized": true,
+  "new_helper_pins_match": true,
+  "new_python_sources": 9,
+  "original_R10_sources_overwritten": false,
+  "real_boundary_probe_required_in_CI": true,
+  "real_sanitized_main_boundary_probe_executed_locally": false,
+  "schema": "r66-r17-r11-local-assembly-check-v1",
+  "selector_selftest": {
+    "NO_CHANGE_preserved": true,
+    "canonical_evaluator_executed": true,
+    "finite_gate_cases": 4,
+    "fixtures_materialized": false,
+    "native_cycle_executed": false,
+    "runner_identity": {
+      "clocks_not_substituted": true,
+      "environment_unchanged": true,
+      "native_cycle_executed": false,
+      "positive_identity_cases": 3,
+      "rejected_identity_cases": [
+        "missing_both",
+        "conflicting_current",
+        "empty_expected",
+        "nonstring_expected",
+        "empty_current",
+        "nonstring_current"
+      ],
+      "saved_plan_identity_not_used": true
+    }
+  },
+  "selector_selftest_normal_optimized_equal": true,
+  "source_blobs": {
+    "r66_r17_r11_cost_audit.py": "53b8d1bc3faa77cac2af9e9fdcd6fb9e9e96f6ce",
+    "r66_r17_r11_native_child_integration.py": "11a973dcb66aafc5d5e0df366adf912466401d18",
+    "r66_r17_r11_native_child_restoration.py": "36492539575a1ebee5390a2766afe12ba1ab429c",
+    "r66_r17_r11_parent.py": "fb4eeaa6590b0bbf12c345c0e041dbaee4780cbc",
+    "r66_r17_r11_prior_r10_audit.py": "b184efb9093fc3586daa519aee275ed76981a1e5",
+    "r66_r17_r11_runner_boundary_probe.py": "fa6c1744f6e4d33beeef050621dfac557239b5ca",
+    "r66_r17_r11_serializer_selection.py": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+    "r66_r17_r11_trial_audit.py": "c1c56fb0c08e51dd460f15593e67a5a422a46ecc",
+    "r66_r17_r11_trial_records.py": "26378d012639a7c1019a97895ff1f9e3731fe1c6"
+  },
+  "status": "PASS"
+}

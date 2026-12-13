@@ -1,0 +1,133 @@
+{
+  "CRC": "PASS",
+  "Git_evidence_verified_via": "read-only GitHub MCP exact SHA tree plus actual downloaded bytes",
+  "Native_execution_performed_here": false,
+  "all_348_member_SHA256_match_receipt": true,
+  "all_349_Git_blobs_including_receipt_match": true,
+  "all_helper_pins_match_candidate_Git_tree": true,
+  "artifact_bytes": 3237650,
+  "artifact_id": 16645930748,
+  "artifact_sha256": "7f2b6dffd8df0f12989941a927a1f399d2741d2f5c020ccde65f17ff69b281d9",
+  "authority": false,
+  "candidate_source_pins": {
+    "r66_r17_r10_acceptance_semantics.py": "58f61b788f4ffe28953a9fef9f39f7724cad3770",
+    "r66_r17_r10_acceptance_serialization.py": "221528f7f25975945047eba0e6bf8cd0031310d8",
+    "r66_r17_r10_cost_audit.py": "226afb81120f89be70bf2ed19e20c05dbe2f996d",
+    "r66_r17_r10_native_child_integration.py": "b629ddddbfcde49438993786b0899d15ced4f9b0",
+    "r66_r17_r10_native_child_restoration.py": "d3f8fb9fe635567984f3f63a08768311c255319a",
+    "r66_r17_r10_native_cost_observer.py": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+    "r66_r17_r10_observer_faults.py": "d8253d6014af6ee4f1a0e754852086764e5eca93",
+    "r66_r17_r10_parent.py": "963934721d3a6ff9c14009b0f4a50b7599bc8abe",
+    "r66_r17_r10_parent_cost_checkpoints.py": "56d3650bcd0ee4f9899502d1546e156f0d6b9f47",
+    "r66_r17_r10_serializer_selection.py": "5a3a97b63a8ffd3507bc7ba27c031703c35c0be4",
+    "r66_r17_r10_trial_audit.py": "5fc5e7e336682a796d15bd734ba50c5c8ec978cc",
+    "r66_r17_r10_trial_records.py": "18117488ac9fc22dff44210c9f083a85b704ad13"
+  },
+  "current_clock_compared_to_historical": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "evidence_commit": "6ac21ae70171bc7963e7116a5c15eda44b068325",
+  "evidence_subtree": "0bea17d4358c428391161b8a68ed44d78ef9ff8d",
+  "evidence_tree": "938d60b1b5902fa9545cb0e2d24ff49519e0b7d7",
+  "failure": {
+    "CPU_budget_obstruction": false,
+    "attempted_launch": "control-normal",
+    "candidate_Native_executed": false,
+    "candidate_admitted": false,
+    "cause_inference": "saved runner differs from LOCAL_RUNNER fallback in sanitized outer process",
+    "control_Native_executed": false,
+    "error": "observation_runner_time",
+    "fault_tests_are_Native_cycles": false,
+    "launch_exit_code": 1,
+    "log_sha256": "e31928bacee05a4cea7c5c5149fa12e010e3edad6d4c38aa7fd34a72cbe408e6",
+    "optimized_launch_attempted": false,
+    "original_Native_oracle_executed": false,
+    "original_normal_cycle_records": 0,
+    "original_optimized_cycle_records": 0,
+    "post_cycle_CPU": "NO_DATA_NOT_EXECUTED",
+    "preserved_fault_tests": {
+      "cpu": {
+        "exit_code": -9,
+        "limits": {
+          "cpu_usec": 400000,
+          "wall_ns": 5000000000
+        },
+        "refusal": "CPU_BUDGET"
+      },
+      "nonzero": {
+        "exit_code": 9,
+        "limits": {
+          "cpu_usec": 180000000,
+          "wall_ns": 5000000000
+        },
+        "refusal": "WORKER_NONZERO"
+      },
+      "wall": {
+        "exit_code": -9,
+        "limits": {
+          "cpu_usec": 180000000,
+          "wall_ns": 1000000000
+        },
+        "refusal": "WALL_BUDGET"
+      }
+    },
+    "sanitized_outer_environment_omits_RUNNER_NAME": true,
+    "status": "CONTROL_NORMAL_PRE_CYCLE_RUNNER_BINDING_FAILURE"
+  },
+  "fixed_source_pins_MCP_verified": {
+    "research/minimal_core/r22/lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+    "research/minimal_core/r22/run_common.py": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+    "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+    "research/minimal_core/r3/typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093",
+    "runtime/kuuos_gauge_field_self_organization_types_v0_60.py": "8d9e200ca7bd646cb994178cf3c222e7e15c02e7",
+    "runtime/kuuos_self_organization_cycle_v0_78.py": "143209ae860586c251a05681093d23886ae9a005",
+    "runtime/kuuos_self_organization_types_v0_78.py": "2e1f28a6df730df1e30849ac8d6dd8c2ec3e1678"
+  },
+  "full_CLI_Git_walk_executed_locally": false,
+  "headroom_135_certified": false,
+  "historical_environment_substituted": false,
+  "independent_runner_certified": false,
+  "members": 348,
+  "native_cycle_adoption": false,
+  "negative_cases_rejected": [
+    "changed_archive_byte",
+    "forged_historical_runner",
+    "forged_raw_median",
+    "claimed_Native_cycle"
+  ],
+  "normal_optimized_equal": true,
+  "performance_certified": false,
+  "receipt_git_blob": "663b92370120cbdf8633170e36c624bfd8aad68c",
+  "receipt_sha256": "06a35a5b4777706a618c40ddd6323b3a2d4d0f205157f016b9ee6b0735b053c0",
+  "run_id": 49041474538,
+  "schema": "r66-r17-r10-completed-artifact-audit-v1",
+  "selection": {
+    "boot": "906d9d3e-83fb-44c8-8646-01c0bb1fc85e",
+    "exact_frozen_and_plan_bytes_rederived": true,
+    "five_round_raw_medians_rederived": true,
+    "frozen_sha256": "fc6d971235d99147707dd0975d5684f652cb695e9001cb8d14ce5c78ee2dd011",
+    "full_journal_overlap": 7,
+    "guarded_boundary_ratios": {
+      "normal-observed": 2.043572147581672,
+      "normal-reversed": 2.047593669604336,
+      "optimized-observed": 2.0402436021520454,
+      "optimized-reversed": 2.0345188116289603
+    },
+    "heldout_keys": 17,
+    "original_pure_finite_evaluator_executed": true,
+    "plan_sha256": "b92d7bf6ea332b256fa6b0c684eaa39a116f40740da84679a8a5cd7e66e5a589",
+    "runner": "GitHub Actions 1000449301",
+    "saved_observer_reports_validated": 60,
+    "selected": null,
+    "status": "NO_CHANGE",
+    "training_keys": 24,
+    "whole_replay_ratios": {
+      "normal-observed": 1.0513531143976083,
+      "normal-reversed": 1.0494579470427294,
+      "optimized-observed": 1.0632351681542327,
+      "optimized-reversed": 1.04724690799977
+    }
+  },
+  "status": "PASS",
+  "tested_head": "2ba63937d6755c9133a8e97a38f70868f7537af8"
+}
