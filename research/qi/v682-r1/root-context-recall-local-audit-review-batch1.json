@@ -1,0 +1,432 @@
+{
+  "schema": "kuuos.qi.v682.root-context.exact-recall-local-audit-and-review.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall": {
+    "head": "a74cf3f65205a960823ab45c38e043bf336f8268",
+    "run": 49169140969,
+    "job": 151255592202,
+    "artifact": 16699203015,
+    "size": 1208941,
+    "sha256": "1d8882db87690cfbee4f4aa71bb5ae9dae892fb37bed96f546830c6a495fbe34",
+    "crc_count": 210,
+    "all_member_map_digest": "32047b3a8e7e5be5e854fe9b2bf2f4ef9d94166de794790c65d08f4c40b75fde",
+    "receipt_digest": "48199d3fc3cf1f2b0b0d292a428b1aeca8d27a41efc84e52a60506785fa81a67",
+    "source_count": 191,
+    "source_inventory_digest": "1650d5dcbe04640f16b5d9aede3a564e81d157d163a1546360646bd7a0e324fa",
+    "original_review_binding_count": 281,
+    "original_review_remaining": 440,
+    "original_binding_member_sha256": "e2f53661ee686fb0732d4ed32f7886dca5c2c7ecb6e5d06c7981f1c68a53f279",
+    "new_worklist_count": 560,
+    "new_worklist_sha256": "74f0fab308c796cc0126ec1c36a4653f4505add48c4cf93e7a674e82f27a5335",
+    "gate_status": "HOLD_RESEARCH_RECALL",
+    "provider_forwarded": false
+  },
+  "method": "Actual archive downloaded in current turn; container SHA256, zip.testzip, receipt and inventory digest recomputation; actual all 191 source SHA256/Git blob/byte length checks. Read exact source declaration ranges for primary 45 and root-sensitive 14. Review assertions bound to exact query member digest, ordered lexical ID list digest, zero-based ordinal and declaration name. No new proof/candidate admitted.",
+  "review_groups": [
+    {
+      "member": "library-0.json",
+      "member_sha256": "9f044e7f74ac4e9111d56a024a633b80dbcd217f67c99066bbb2244e0abd20af",
+      "receipt_digest": "065aeac9b159f8c26d9f48214e348ecbe8d64939abbb7aaf0f29e423b85dd709",
+      "ordered_lexical_ids_digest": "c34d1dd1457b942c867a5b636ebe5f725e8c22b2603f428586d5402361a5190e",
+      "entries": [
+        {
+          "ordinal": 0,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4wCastCharge",
+          "relation": "prerequisite",
+          "comparison": "At the same arbitrary typed F45 endpoints, GK4W is total cast count minus total rotation count; both descend recursively through contexts. Proposed rho instead zeros outer contexts. The source definition is not equivalent to rho."
+        },
+        {
+          "ordinal": 1,
+          "declaration": "OriginalF45BracketTree.DepthRotationRoute.ofLocalRotation",
+          "relation": "distinct",
+          "comparison": "Older OriginalF45BracketTree type with Blocks instead of independent KuuNativeF45Tree. One-edge chain is analogous but no cross-presentation type equality assumed."
+        },
+        {
+          "ordinal": 2,
+          "declaration": "OriginalF45BracketTree.DepthRotationRoute.ofLocalRotation_count",
+          "relation": "distinct",
+          "comparison": "rfl for single rotation count on historical OriginalF45BracketTree; not a theorem about the present structural quotient or root-local signed charge."
+        },
+        {
+          "ordinal": 3,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.mapAxes_ofLocalRotation",
+          "relation": "prerequisite",
+          "comparison": "Under ordinary axis functors F,G, exact mapAxes of a one-edge route equals one-edge route of mapped rotation by rfl; this compares the same embedding constructor, not wrapping an F54 route in a tree context."
+        },
+        {
+          "ordinal": 4,
+          "declaration": "nativeF54P90HorizontalRoute",
+          "relation": "prerequisite",
+          "comparison": "Actual arbitrary-depth horizontal route is trans of route-level leftContext and rightContext. Both have proposed root charge zero, unlike chain of a contextualized LocalRotation."
+        },
+        {
+          "ordinal": 5,
+          "declaration": "nativeF54P90HorizontalRoute_count",
+          "relation": "distinct",
+          "comparison": "Raw rotation count adds both input histories by rfl, whereas proposed root charge of the same horizontal route is zero independently of input charges."
+        },
+        {
+          "ordinal": 6,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.ofLocalRotation",
+          "relation": "prerequisite",
+          "comparison": "Actual primitive forward step is chain(snoc(refl,forward rot)); root charge -1. Outer tree contexts on routes remain a different constructor."
+        },
+        {
+          "ordinal": 7,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.ofLocalRotation_count",
+          "relation": "prerequisite",
+          "comparison": "rfl proves one actual rotation for any LocalRotation, including one whose own syntax has a context. Supports the proposed negative unit contribution."
+        },
+        {
+          "ordinal": 8,
+          "declaration": "nativeGK4W_charge_horizontal",
+          "relation": "prerequisite",
+          "comparison": "Uses GK4W charge_trans and both context-preservation laws to give total-charge sum. This proof cannot simply be used for root charge whose contextual action is zero."
+        },
+        {
+          "ordinal": 9,
+          "declaration": "nativeGK4W_charge_trans",
+          "relation": "prerequisite",
+          "comparison": "Additivity of total signed count using natural casts and omega; root charge additivity follows from its proposed trans definition instead."
+        },
+        {
+          "ordinal": 10,
+          "declaration": "nativeGK4W_charge_assocNaturality",
+          "relation": "prerequisite",
+          "comparison": "P90 left/right triple routes use same ordered inputs and charge-neutral actual assoc. Total-charge equality follows using additive horizontal law. Root-local preservation follows by zero contextual contributions; depth-weighted necessity requires the different nesting depths."
+        },
+        {
+          "ordinal": 11,
+          "declaration": "nativeGK4W_original_charge_sound",
+          "relation": "prerequisite",
+          "comparison": "Actual nine-constructor induction: pentagon 0=0, square -2=-2, context retains IH, pre/post additive. Reuse the induction shape; root charge context branches reduce to 0=0 instead."
+        },
+        {
+          "ordinal": 12,
+          "declaration": "nativeGK4W_p92_charge_sound",
+          "relation": "prerequisite",
+          "comparison": "Actual P92B nine branches add explicit assocNaturality to original F55; all total charges preserved. Proposed root charge uses same branch inventory but different context law."
+        },
+        {
+          "ordinal": 13,
+          "declaration": "nativeGK4W_seam_charge_sound",
+          "relation": "prerequisite",
+          "comparison": "All fourteen seams: associativity, units, pre/post, context distribution/unit/congruence. Root charge satisfies the context branches by zero, whereas total charge invokes inherited IH and sum."
+        },
+        {
+          "ordinal": 14,
+          "declaration": "nativeGK4W_structural_charge_sound",
+          "relation": "prerequisite",
+          "comparison": "Full structural original/structural/trans proof yields equality of total charge. It provides a reusable induction pattern and one component of proposed two-parameter family, not root-charge soundness."
+        },
+        {
+          "ordinal": 15,
+          "declaration": "nativeGK4AD_horizontal",
+          "relation": "distinct",
+          "comparison": "rfl identifies P90 horizontal route's ordered Heisenberg product with both full source values; already independently tested exchange obstruction. No root-depth distinction since contextual values are inherited."
+        },
+        {
+          "ordinal": 16,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4aeADFirstPair",
+          "relation": "distinct",
+          "comparison": "Five-case induction projects AD first pair to total GK4W charge and GK4Z backward count, both inherited through contexts; does not provide proposed rho."
+        },
+        {
+          "ordinal": 17,
+          "declaration": "nativeGK4AF_horizontal",
+          "relation": "distinct",
+          "comparison": "rfl gives ordered integer matrix product of two raw routes; context operations retain all input matrices. This is an independent necessary comparison invariant, not a root-only invariant."
+        },
+        {
+          "ordinal": 18,
+          "declaration": "nativeGK4AH_horizontal",
+          "relation": "distinct",
+          "comparison": "Alternative integer matrix product on same P90 raw route; same two context-retained input values. Distinct from root-depth charge."
+        },
+        {
+          "ordinal": 19,
+          "declaration": "nativeGK4AU_horizontal",
+          "relation": "distinct",
+          "comparison": "Parametric matrix product on exact route boundaries, preserving entire ordered family. Does not classify depth weights."
+        },
+        {
+          "ordinal": 20,
+          "declaration": "nativeGK4AV_horizontal",
+          "relation": "distinct",
+          "comparison": "Polynomial matrix product on exact route boundaries; stronger ordered family, not a depth-sensitive observer or a structural witness."
+        },
+        {
+          "ordinal": 21,
+          "declaration": "nativeGK4C_horizontal_unitCount",
+          "relation": "distinct",
+          "comparison": "Total unit-atom count adds through route contexts and trans by simp; proposed root charge includes signed casts and chains, not the unit atom count."
+        },
+        {
+          "ordinal": 22,
+          "declaration": "nativeGK4WCastTower_charge",
+          "relation": "prerequisite",
+          "comparison": "Actual cast tower's total charge equals k by induction; pure casts at the root provide independent test cases. No depth-shift theorem stated."
+        },
+        {
+          "ordinal": 23,
+          "declaration": "nativeGK4ZBackward_horizontal",
+          "relation": "distinct",
+          "comparison": "Backward edge count additive through P90 contexts; root-only charge counts chain length irrespective of orientation at current route depth."
+        },
+        {
+          "ordinal": 24,
+          "declaration": "nativeGK4ZBalancedTower_charge",
+          "relation": "distinct",
+          "comparison": "Actual backtrack plus balanced steps retains total charge -2 by induction, not a root-local embedding comparison."
+        },
+        {
+          "ordinal": 25,
+          "declaration": "nativeGK5AOP93HorizontalUnit_noFourCell",
+          "relation": "obstruction",
+          "comparison": "No P93 four-cell between two P92B 3-proof terms with the SAME P90 F54 route boundaries; route-action flag true≠false. Different dimension from no comparison of two F54 routes."
+        },
+        {
+          "ordinal": 26,
+          "declaration": "nativeGK5AOHorizontalUnit_requires_primitive",
+          "relation": "obstruction",
+          "comparison": "Actual P94A four-witness of horizontal unit must use its new primitive at least once, otherwise flag soundness contradicts. Does not supply missing lower embedding bridge."
+        },
+        {
+          "ordinal": 27,
+          "declaration": "nativeGK5AOHorizontalUnit_minimal_count",
+          "relation": "distinct",
+          "comparison": "Explicit P94A horizontalUnit has count 1 and every witness has count ≥1. Exact minimum on 4-cell grammar, not F54 signed depth counts."
+        },
+        {
+          "ordinal": 28,
+          "declaration": "nativeGK5ARHorizontalUnit_contextParity_even",
+          "relation": "distinct",
+          "comparison": "For any actual P94A horizontalUnit comparison, left/right context-unit counts even using rigidity against primitive horizontalUnit. Higher proof counts, not route depth."
+        },
+        {
+          "ordinal": 29,
+          "declaration": "nativeF55P91HorizontalClass_spec",
+          "relation": "prerequisite",
+          "comparison": "rfl computes old F55-existence quotient horizontal map on two raw classes as class of P90 horizontalRoute. Does not identify different order or local-rotation square routes."
+        },
+        {
+          "ordinal": 30,
+          "declaration": "NativeF55P92AssocComparison.horizontal",
+          "relation": "prerequisite",
+          "comparison": "Given actual comparisons f:u→u' and g:v→v', context and pre/post give comparison of two left-first P90 horizontal routes, no exchange of ordering and no context embedding flattening."
+        },
+        {
+          "ordinal": 31,
+          "declaration": "nativeF55P93HorizontalClass_spec",
+          "relation": "prerequisite",
+          "comparison": "rfl on P92B existence quotient horizontal operation. Needed as existing scope; not strict interchange or equal to squareLeftFirst."
+        },
+        {
+          "ordinal": 32,
+          "declaration": "nativeK5InterchangeFirstPasting",
+          "relation": "distinct",
+          "comparison": "P92B proof expression horizontal(trans(refl,P),trans(N,refl)) at fixed P90 route boundaries. Three-proof words rather than raw route comparison."
+        },
+        {
+          "ordinal": 33,
+          "declaration": "nativeK5InterchangeSecondPasting",
+          "relation": "distinct",
+          "comparison": "Another P92B proof expression trans(horizontal(refl,N),horizontal(P,refl)); same boundary, not a pair of different F54 route terms."
+        },
+        {
+          "ordinal": 34,
+          "declaration": "nativeK5Interchange_no_freeWord_descent_P94A",
+          "relation": "obstruction",
+          "comparison": "Assume word P/N primitive values; actual P94A interchange gives class equality yet noncommuting free words. This forbids raw word factorization on a four-witness quotient, not root charge on route quotient."
+        },
+        {
+          "ordinal": 35,
+          "declaration": "nativeK5Interchange_no_freeWord_descent_groupoid",
+          "relation": "obstruction",
+          "comparison": "Same proof with old P94A witness embedded in completed groupoid four grammar; no reflection of arbitrary raw F54 equality."
+        },
+        {
+          "ordinal": 36,
+          "declaration": "nativeF54StructuralHorizontalLeftUnit",
+          "relation": "prerequisite",
+          "comparison": "Explicit seam trans(postcompose(leftContextUnit, rightContext r),leftUnit) normalizes P90(unit,r) to rightContext; genuine positive unit case already supplied."
+        },
+        {
+          "ordinal": 37,
+          "declaration": "nativeF54StructuralHorizontalTwoUnits",
+          "relation": "prerequisite",
+          "comparison": "Composes horizontalLeftUnit and rightContextUnit to normalize two raw unit routes to chain refl at node. Reuse, no new unit construction."
+        },
+        {
+          "ordinal": 38,
+          "declaration": "nativeF54StructuralHorizontalRightUnit",
+          "relation": "prerequisite",
+          "comparison": "Explicit seam trans(precompose(leftContext route,rightContextUnit),rightUnit) normalizes P90(r,unit) to leftContext; positive case distinct from arbitrary exchange."
+        },
+        {
+          "ordinal": 39,
+          "declaration": "nativeF55P94HorizontalUnit_new_class_eq",
+          "relation": "distinct",
+          "comparison": "Quot.sound on explicit horizontalUnit identifies P92B 3-proof classes at the same route boundary; no route-level comparison of different syntax."
+        },
+        {
+          "ordinal": 40,
+          "declaration": "nativeF55P94HorizontalUnit_shadow_eq",
+          "relation": "distinct",
+          "comparison": "Explicit P94A horizontalUnit witness gives chosen full shadow equality by soundness, not proof of lower route equivalence."
+        },
+        {
+          "ordinal": 41,
+          "declaration": "northHexagonNativeF55P94HorizontalUnit_new_witness",
+          "relation": "distinct",
+          "comparison": "Actual north instance of P94A 4-witness on identity three-proofs; exact P90 route boundary. Not the proposed comparison of contexted rotation and contexted route."
+        },
+        {
+          "ordinal": 42,
+          "declaration": "nativeF55P94Horizontal_id",
+          "relation": "distinct",
+          "comparison": "Existing quotient higher horizontal identity theorem via horizontalUnit_new_class_eq at same P90 route. It does not change the raw F54 boundary."
+        },
+        {
+          "ordinal": 43,
+          "declaration": "northHexagonNativeF55P94_horizontal_id_and_old_no_go",
+          "relation": "obstruction",
+          "comparison": "Conjunction of P94A identity class law and no old raw vertical four-cell for physical north pair. Different from proposed lower root charge no-go."
+        },
+        {
+          "ordinal": 44,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4wCastCount",
+          "relation": "prerequisite",
+          "comparison": "Raw 5-case total cast count with trans sum and contextual IH; proposed depth-weighted signed count needs context to shift the depth index, not inherit without shift."
+        }
+      ]
+    },
+    {
+      "member": "library-2.json",
+      "member_sha256": "af72b6a3fc20bcedc07efbf1098f60a6cc5b47118e481826a9c49c05b7cbc1dc",
+      "receipt_digest": "7fe06b21674d591fcace4f2635e9ad937b5a5e218e40d704105ee3c1454a0688",
+      "ordered_lexical_ids_digest": "0719a6a9fc7bc696c7ee66e8f116693a4b159bcf616b626730c212652bbb99de",
+      "entries": [
+        {
+          "ordinal": 0,
+          "declaration": "KuuNativeF54RootAssocComparison.long",
+          "relation": "distinct",
+          "comparison": "Assumes root-comparison h for F,G; derives raw long pentagon mapAxes equality by typed contexts and congrArg₂ trans. This is axis functor naturality, not changing the context/chain route constructor."
+        },
+        {
+          "ordinal": 1,
+          "declaration": "KuuNativeF54RootAssocComparison.short",
+          "relation": "distinct",
+          "comparison": "Given same root law, two actual assoc mapAxes equalities combine through trans. No identification between local-rotation contextual chain and route-level context."
+        },
+        {
+          "ordinal": 2,
+          "declaration": "nativeF55ThreeFunctorOfRootAssoc",
+          "relation": "distinct",
+          "comparison": "Functor on F54 route objects with selected native three-homs through h.toBoundary; changes axis categories via F,G. Does not give same-category outer F45 node functors on GK4I."
+        },
+        {
+          "ordinal": 3,
+          "declaration": "nativeGeneralRootAssoc_mapAxes_packed",
+          "relation": "prerequisite",
+          "comparison": "Exact Sigma cast/rotation packet factorization with all actual depth indices; mapped source equals transported packet route by congrArg, not equality of distinct proof constructors."
+        },
+        {
+          "ordinal": 4,
+          "declaration": "nativeF55ThreeFunctorOfRootStepNormalization",
+          "relation": "distinct",
+          "comparison": "Conditional functor from root-step equality data h through toRootComparison, not unconditional structural comparison transport."
+        },
+        {
+          "ordinal": 5,
+          "declaration": "originalConservativeFiveCell_rootTrans",
+          "relation": "distinct",
+          "comparison": "Boolean root-trans tag of five-cell comparing RawVerticalFourCell histories; the different dimension prevents reuse as F54 signed root-depth count."
+        },
+        {
+          "ordinal": 6,
+          "declaration": "p56_originalF42QuotientRootAssoc_natural",
+          "relation": "distinct",
+          "comparison": "Actual historical F42 quotient-to-localization axis functor specializes root associator mapAxes equality. No route-level contextual flattening."
+        },
+        {
+          "ordinal": 7,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.mapAxes_leftContext",
+          "relation": "prerequisite",
+          "comparison": "Raw left-context commutes with two ordinary category functors by rfl, keeping the same leftContext constructor. This is not a structural comparison to an embedded contexted LocalRotation."
+        },
+        {
+          "ordinal": 8,
+          "declaration": "KuuNativeF45Tree.DepthRotationRoute.mapAxes_rightContext",
+          "relation": "prerequisite",
+          "comparison": "Right-context analogue by rfl with original dependent endpoints, not a flattening law."
+        },
+        {
+          "ordinal": 9,
+          "declaration": "nativeF55ThreeHorizontal_mapAxesNative",
+          "relation": "distinct",
+          "comparison": "Horizontal naturality on earlier shadow-quotiented NativeF55ThreeHom using evaluation injectivity and fixed root-cancellation data. Not root-sensitive structural route quotient equality."
+        },
+        {
+          "ordinal": 10,
+          "declaration": "nativeF55ThreeNative_no_mismatched_phase",
+          "relation": "obstruction",
+          "comparison": "Under mapAxes for earlier native hom, evaluation cannot have inconsistent phase via no_shadow_delta. Different chosen observer and quotient dimension."
+        },
+        {
+          "ordinal": 11,
+          "declaration": "nativeAnyDepthPentagon_mapAxes_counts",
+          "relation": "prerequisite",
+          "comparison": "Rotation counts 3 and 2 under arbitrary two-axis functors follow from count_mapAxes and raw pentagon counts. Unlike root/total signed charges, rotation count does not descend through full original pentagon."
+        },
+        {
+          "ordinal": 12,
+          "declaration": "nativeAnyDepthPentagon_mapAxes_ne",
+          "relation": "obstruction",
+          "comparison": "Raw mapped pentagon paths not equal because counts 3≠2. Does not deny the genuine F55 pentagon comparison and does not establish root-charge preservation."
+        },
+        {
+          "ordinal": 13,
+          "declaration": "nativeF55ThreeFunctorOfCancellation",
+          "relation": "distinct",
+          "comparison": "Builds axis functor from actual dependent equality cancellation and root normalization. That cancellation only transports along the same equality, not the distinct raw route-context syntax."
+        }
+      ]
+    }
+  ],
+  "kernel_comparisons": [
+    {
+      "id": "fb7023c1a11c7e1b6394b4210e12cc0e2f9b3d76f1261c4371daf97ef7eb3c40",
+      "observation_digest": "97f70e9cbd38820b7684a63bb56a73ccbd4a06c68c2042027e3da968eb58a2c0",
+      "type_expr_sha256": "3e5b7f323ba33b6a759f88dce9e90523fe22b60fcce59ff9dbcbf9beef85aa86",
+      "relation": "distinct",
+      "type_assumptions_comparison": "Arbitrary D/E categories and original F45/F54 boundaries; two raw r,s, but comparison is on P92B identity 3-proofs.",
+      "type_conclusion_comparison": "Eq in P94A four-witness quotient at the same explicitly typed P90 horizontal route on both sides, not structural comparison between local-chain and route-context embeddings.",
+      "proof_reference_review": "Observed direct proof constant nativeF55P94HorizontalUnit_new_class_eq, Quot.sound only; source theorem uses explicit P94A horizontalUnit. No transitive closure claim."
+    },
+    {
+      "id": "5819c020c29e2d2293ed408438c8689d92b504d34d33a37f3510469a737d845a",
+      "observation_digest": "17f27f2e29b31433b1da50e52163c06776b1efcb404ce108b161447855410661",
+      "type_expr_sha256": "66e0c6c6471851e486c902f65d0f632c91c751700bc2fafaa61073d0d2a374f1",
+      "relation": "obstruction",
+      "type_assumptions_comparison": "Closed physical north hexagon Site/Site pair, rather than universal F54 context-depth weight family.",
+      "type_conclusion_comparison": "And of P94A quotient horizontal identity equality and no RawVerticalFourCell comparing old identity pair with strict identity at its boundary. Does not establish lower embedding equivalence.",
+      "proof_reference_review": "Observed direct constants And.intro, nativeF55P94Horizontal_id and northHexagonNativeHorizontalIdentity_noRawFourCell; standard three axioms. No transitive closure claim."
+    }
+  ],
+  "new_reviewed_count": 59,
+  "new_remaining_count": 501,
+  "original_reviewed_count": 281,
+  "original_remaining_count": 440,
+  "subject_anchor_count": 67,
+  "subject_and_literal_reviews_complete": false,
+  "kernel_receipt_digest": "d1d307869360ae2041a15c436ccab512ee03be6d12d723a912bca44fab824a9d",
+  "proof_authority": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "novelty_certified": false,
+  "external_model_called": false
+}
