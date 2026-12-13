@@ -1,0 +1,72 @@
+{
+  "schema": "kuuos.qi.v682.context-order.r2.local-byte-audit.v1",
+  "status": "DIRECT_LEAN_DIAGNOSTIC_BYTE_VERIFIED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "head": "7c58e75dcba0e15e70b73d80d87e0693f8ad0f69",
+  "run": 49163589646,
+  "job": 151237889777,
+  "artifact": 16697052727,
+  "zip_size": 29318,
+  "zip_sha256": "7d14e6e42e1efe43e53f7aee0f7d1082603208e686d60334ede7a20bedbb1873",
+  "crc_count": 16,
+  "member_sha256": {
+    "ContextOrderDiagnostic.lean": "f847444436fca5e11b28647e25768191ece18fa23f33086f580b8f79a22b0236",
+    "cache-artifact.json": "4a51315b492ba6176723b35b0d82cc3cb76ff53777c8926d9177cdfbcb90fefe",
+    "cache-restore.log": "ffb7b4971fb1733fe261c83109314e94a993a341945b77e9a1e3e1bbfc940da8",
+    "cache-run.json": "c502cb825a87e492658852372813d9d695115d98e59645d201afe602e96bc8b6",
+    "dependency-restore.log": "d0ffb0b6febe8bc528dc914eb24c103cafd7cfdaa4062252f8a8933fb71807a1",
+    "diagnostic-receipt.json": "1dce86dbd9c60112eefeee3a228a3cda8be790ae4a740fc06e8268870b42e1c9",
+    "direct-lean.log": "5d80e14b5b50b6b6432f95fcbf6f689c0d857476bf293bb7e89d17380147a91c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "main-ref.json": "41715a03f7c2f385b9ac22bff3ca7700a226a984c68957d19efa06cefebe2c3e",
+    "partial-review-binding.json": "367a9257840f0d81882961e1507345e3919439a34f9b5109f7697f90ef8139d2",
+    "r1-artifact.json": "4530c0d07b2c83b071444e49bfe93eecfb6f51d3d28ab55e0a0ee08b08aae46c",
+    "r1-failure-recheck.json": "2903b7a7709670232b1bb23e0aac2c4c94a0499608f8ac2d8ffb2fa3ddf05ca5",
+    "r1-job.json": "c868365e6d2030a8749521c0e2e758a7b9c6c76cc66503f6f721264c4a1dd09e",
+    "r1-run.json": "fc6f4234a7e61919f3b99ff069273caa16044a6dd9c2a533bb92ecefdda96303",
+    "recall-artifact.json": "6a8e78cf5ef38f8ec3b7cb361ed0bccd7606d150875e53f3fa815bafc23eab5c",
+    "recall-run.json": "523dca4dac72720b586ddd1aa54352ec7ee2f2ce7d353cdaa1e7c85ab8332dcb"
+  },
+  "receipt_digest": "e2271f0533aaac49b579487b91b36ec719e62a738b302192c7091ab3b63495cf",
+  "left_then_right": [
+    [
+      -1,
+      1
+    ],
+    0
+  ],
+  "right_then_left": [
+    [
+      -1,
+      1
+    ],
+    -1
+  ],
+  "typed_boundary": "Both raw routes from NorthTree.node NorthTree to itself over Polygon.hexagon (Triangle.top 0).",
+  "true_reductions": 3,
+  "axioms": {
+    "nativeGK4AD_structural_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nativeGK4EStructuralRouteClass_eq_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "nativeGK4AD_leftContext": [],
+    "nativeGK4AD_rightContext": [],
+    "nativeGK4AD_trans": [],
+    "nativeGK4ADCastBefore_value": [],
+    "nativeGK4ADCastAfter_value": []
+  },
+  "historical_r1_original_conclusion": "failure",
+  "previous_78_binding_bytes_equal": true,
+  "local_audit_method": "Actual archive bytes read in container; SHA-256, unique names, testzip, full member map, receipt digest and its source/log bindings; compared old R1 review-binding bytes with R2; inspected both type checks, all three actual reductions and seven axiom queries. No local Lean rerun.",
+  "independent_ci": false,
+  "new_theorems": 0,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false
+}
