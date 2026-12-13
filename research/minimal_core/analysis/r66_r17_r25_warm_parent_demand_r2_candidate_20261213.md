@@ -1,0 +1,8 @@
+# R25 R2 — exact historical dependency reconstruction
+2026-12-13 JST. Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+
+R1 candidate f834f2c221a4baf0d26c6013086093b8c9dcc97f, run 49081079376, job 150976016310 failed before any timing at setup reading the R21 historical receipt. Failure evidence commit 0c738c5d9e7c8a66dca353b17a81efd16c53c515, ZIP 16661922376 SHA256 6ccec0c87a8b4ff931dfd307514c79810317bce24259c796d7cff43f8b20bb08; independently recheck all four members against Git and receipt. No performance conclusion from failure.
+
+Fixed Native execution root excludes the R21/R23 historical evidence files. Original AuthenticatedArchive uses its repo parameter to read the R21 and R23 receipts and two historical source files through exact source pins. Materialize only these four bytes from exact R1 evidence parent commit, in a separate disposable evidence repository directory. Check each Git blob against the original consumer's required pin; leave the fixed execution worktree pristine. The executable source/imports remain from the fixed root. Use the same separate evidence directory in both arms. No synthetic receipt, no altered check, no path identity or authority transfer.
+
+R1 candidate algorithm, all workload counts, paired measurement and 5% margin, R6/R40/parse/Shared composition, original SQLite/read/provider checks, source/qualification/resource restrictions retained. R1 source and evidence unchanged. Scope remains bounded historical call-path, not actual Native cycle or independent certification.
