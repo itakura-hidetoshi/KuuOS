@@ -1,0 +1,115 @@
+{
+  "schema": "kuuos.qi.strict-kuu-global-higher-research-plan.v1",
+  "status": "RESEARCH_PLAN_NOT_ADMISSION",
+  "canonical_head": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "canonical_tree": "1e1b27a4f8c9247da373980b7b47c6919230492b",
+  "requested_order": [
+    "IsIso iff zero in selected v6.75 quotient",
+    "global strict 3-category",
+    "global strict n-category",
+    "genuine full C60 incidence diagram of the higher carriers",
+    "(infinity,3)-hyperdescent"
+  ],
+  "source_anchors": [
+    {
+      "path": "formal/Kuu/Presentation.lean",
+      "blob": "b3d8ac68e70b3bc5086eefaca29f24316189095c",
+      "reuse": [
+        "Kuu.project_exact",
+        "Kuu.replacement_context",
+        "Kuu.observer_existsUnique"
+      ]
+    },
+    {
+      "path": "formal/Kuu/Strict.lean",
+      "blob": "3de6a7b3e95bc657e9b46275b97df77c0f12c59d",
+      "reuse": [
+        "Kuu.two_interchange",
+        "Kuu.two_horizontal_assoc",
+        "Kuu.descendComparison_comp"
+      ],
+      "limit": "Strict two-dimensional calculus, not global strict 3-category"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteStrictKuu.lean",
+      "blob": "e0e01028fd15a0ae9a7a669154878a859f259521",
+      "limit": "Finite typed strict category carriers, no cross-dimensional strictification"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeStrictJointDescentV6_16.lean",
+      "blob": "b4ab93d37acff7c04a2148debe8a7348323c7fb3",
+      "reuse": [
+        "selectedV616Reflection_iff_closure",
+        "selectedV616JointBoundaryDescent_iff",
+        "selectedV616LocalObstruction"
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "reuse": [
+        "selectedV676Bifunctor",
+        "selectedV676RetainsLoop",
+        "selectedV676InterchangeStillDistinct"
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityObstructionV6_78.lean",
+      "blob": "06faea4dacd4f35b34f03eab377892f483ed316d",
+      "reuse": [
+        "selectedV678ZeroWeightStep",
+        "selectedV678ZeroWeightEqToHom"
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.lean",
+      "blob": "00851c28b36558c0946dea78e7a0e5c8062d0ba8",
+      "reuse": [
+        "selectedV608OrderIso",
+        "selectedV608Flag_transport",
+        "selectedV608Diagram_flag"
+      ],
+      "limit": "F125 concrete instantiation with inherited native_decide axioms remains separate"
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291.lean",
+      "blob": "8ae29010a1d779678b867aa529e3ed7b1767ef70",
+      "reuse": [
+        "c60F125KuuFullOriginalIncidenceCatDiagram",
+        "c60F125KuuAllOriginalCatFlags_coherent"
+      ],
+      "limit": "Existing Cat-valued diagram, not yet higher global diagram; audit actual dependencies"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeStrictConeDescentV6_29.lean",
+      "blob": "926b3da0d88d61df5345ad9839785319291baa69",
+      "reuse": [
+        "selectedV629LiftStrict_existsUnique"
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeHomCategoryEquivalenceV6_33.lean",
+      "blob": "c162b14a316e76aea0e1bc1f2b13e3f4ebc6a142",
+      "reuse": [
+        "selectedV633HomCategoryEquivalence"
+      ]
+    }
+  ],
+  "obligations": {
+    "invertibility": "Reuse natural weight composition and zero-weight identity transport; explicit Lean declaration pending fresh research gate.",
+    "strict3": "Audit actual dependent boundaries, compositions, laws and typed joint reflection; preserve native distinct paths; prove obstruction rather than quotient by observation.",
+    "strictn": "Construct genuine recursive typed composition and coherence with truncation compatibility; do not infer induction in n from finite stages.",
+    "C60": "Reuse original geometric site 60/90/32 and 360 flags; construct actual higher fibre functors and compatibility on all incidences; audit legacy axiom exposure.",
+    "hyperdescent": "Specify site coverage, hypercovers, higher matching objects, coherent restriction, limit comparison and higher invertibility; finite Cech compatibility is not hyperdescent. Positive-weight noninvertible witnesses cannot be treated as already invertible above dimension 3; separately justified localization or retain obstruction."
+  },
+  "guards": [
+    "strict Kuu declared typed replacement, not observer kernel",
+    "no Gray foundation",
+    "preserve 107 public roots and all historical results",
+    "no sorry, new axiom, native_decide in new proofs",
+    "append-only, independent CI and Governance before integration"
+  ],
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "novelty_certified": false
+}
