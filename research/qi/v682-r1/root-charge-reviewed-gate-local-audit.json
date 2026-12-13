@@ -1,0 +1,39 @@
+{
+  "schema": "kuuos.qi.v682.root-charge-reviewed-gate.local-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "status": "PARTIAL_REVIEW_GATE_ASSESSED_HOLD",
+  "head": "b4ea033a4cbbc157872284885afe3d5c716adae9",
+  "run": 49170551717,
+  "artifact": 16700101181,
+  "zip_size": 125638,
+  "zip_sha256": "753a6e80b4a04a10775b33ad7455dee3985d9c536fe2353772a8ad9496a64f68",
+  "crc_count": 9,
+  "receipt_digest": "4f66fa2b4e67b4cb538fdd7543abf8bda0825d37b6a9cca1e5151f77e88cfe0e",
+  "method": "GitHub MCP successful run and artifact observed, downloaded actual ZIP; container SHA256, testzip, receipt digest recomputed and reviewed-59-exact.json count read.",
+  "reviewed_root_declarations": 59,
+  "root_unresolved": 501,
+  "original_reviewed": 281,
+  "original_unresolved": 440,
+  "primary_library_reviewed": 45,
+  "matched_kernel_reviewed": 2,
+  "kernel_assessment_status": "CURRENT_KERNEL_REVIEW_HINT_ONLY",
+  "kernel_issues": [],
+  "library_assessment_status": "LIBRARY_REVIEW_HINT_ONLY",
+  "library_issues": [],
+  "subject_assessment_status": "HOLD_RESEARCH_RECALL",
+  "subject_issues": [
+    "unreviewed_prior_declarations",
+    "unreviewed_source_hits"
+  ],
+  "literal_assessment_status": "HOLD_UNREVIEWED",
+  "literal_issues": [
+    "unreviewed_source_hits"
+  ],
+  "next": "Complete remaining relevant subject and literal reviews and the broader root worklist, retaining unresolved comparisons. Do not infer provider admission from the two successful partial assessment hints.",
+  "provider_called": false,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "proof_authority": false,
+  "candidate_generated": false
+}
