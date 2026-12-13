@@ -1,0 +1,112 @@
+{
+  "schema": "qi-v680-r1-independent-local-byte-audit-and-v08-construction-plan",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+  "artifact_provenance": {
+    "sandbox": {
+      "run": 49085968230,
+      "artifact": 16664709590,
+      "size": 37784245,
+      "sha256": "157aee61c1cd4a823468428cbb482345d140bfce4577f6b0dc0d446b9dd7225c",
+      "crc_count": 162
+    },
+    "independent": {
+      "run": 49098492724,
+      "artifact": 16670613652,
+      "size": 37799492,
+      "sha256": "0ecd2dc03d9d9c409afef684953bc49389ceba3339eac40c2457f4d764020b32",
+      "crc_count": 170
+    },
+    "predecessor": {
+      "run": 49073375448,
+      "artifact": 16658399141,
+      "size": 152703,
+      "sha256": "ed482436203d2a286089cf9414fb8e0a9a1fbb47ef4681fd2f3c9c43011f7608",
+      "crc_count": 30
+    },
+    "catalog": {
+      "run": 49083969331,
+      "artifact": 16663886099,
+      "size": 5090156,
+      "sha256": "c86e8fb6ba15324eb4e774b4724584f9319bb904e6ab65636e97496bf37e2853",
+      "crc_count": 6
+    }
+  },
+  "independent_receipt_digest": "ed23799c599b38d3fff923ea3c9712a9f24d4f1f10e00080c2d2ccb79e82d315",
+  "independent_receipt_digest_recomputed_equal": true,
+  "exact_member_hashes_recomputed_both_archives": 54,
+  "all_exact_member_hashes_equal": true,
+  "actual_zip_sizes_and_sha256_equal": true,
+  "all_crc_passed": {
+    "sandbox": 162,
+    "independent": 170
+  },
+  "runner_ids": {
+    "sandbox": 1000449445,
+    "independent": 1000449452
+  },
+  "prior_29_raw_type_and_reference_fields_equal": 29,
+  "selected_count": 38,
+  "new_v679_leaf": 1,
+  "three_category_prerequisites": 8,
+  "local_packet_digest_reconstructed": "72b9ba15b07b4a9527de8e767c2cfd4a48976b2466ecd10509f997e2d5f5a6ba",
+  "local_packet_bytes_compact_utf8_not_asserted": true,
+  "predecessor_packet_digest": "bbda8d33d1c98fc893c886f874ab9d568adc6862fc4a8a58a728d5511c088c71",
+  "old_scope_promoted": false,
+  "raw_logs_streamed_not_full_json_reparsed": true,
+  "subject_recall": {
+    "strict_three": {
+      "hits": 167,
+      "kernel_matches": 0
+    },
+    "horizontal_interchange": {
+      "hits": 147,
+      "kernel_matches": 3
+    },
+    "globular_boundary": {
+      "hits": 5,
+      "kernel_matches": 0
+    },
+    "associativity_unit": {
+      "hits": 27,
+      "kernel_matches": 0
+    },
+    "hyperdescent": {
+      "hits": 0,
+      "status": "HOLD_NO_DATA"
+    },
+    "c60_incidence": {
+      "hits": 433,
+      "kernel_matches": 0
+    }
+  },
+  "research_source_reviews": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P91FullWitnessRouteQuotient.lean",
+      "blob": "714a12259bc0db677e8808285cc5ec04c46cba74",
+      "scope": "original F54 route quotient exact witness existence; rotation count does not descend"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92OriginalUnitNaturalityNoGo.lean",
+      "blob": "2a339e216891620cda270580ab5be428431f5b9b",
+      "scope": "original F55 unit-associator naturality no filler; presentation-specific"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "scope": "new P92B route quotient triple compatibility; not 4-cell coherence"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93OriginalToAssocNonfaithfulness.lean",
+      "blob": "600832300d725f790bcdf6b77b2ab45b6adfda34",
+      "scope": "original to new quotient noninjective and word readout cannot descend"
+    }
+  ],
+  "first_research_direction": "Retain genuine F45 trees, F54 routes, F55 witnesses and all old obstructions. Review exact boundary, transport and associativity obligations for 3-cell composition beyond the fixed local P94 presentation. Do not claim global strict 3-category by changing dimensions or by replacing original witness types with mere shadow equality.",
+  "full_mathematical_review_complete": false,
+  "packet_gate_certified": false,
+  "new_candidate_generated": false,
+  "global_strict_three_category_proved": false,
+  "novelty_certified": false
+}

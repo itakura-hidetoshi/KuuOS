@@ -1,0 +1,59 @@
+name: Qi v6.80 current-scope kernel packet v0.8 R1
+on:
+  push:
+    branches:
+      - validation/qi-v680-current-kernel-packet-v08-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact certified archives and actual runner bindings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v680-packet-v08"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v680-packet-$label.zip"
+          }
+          retrieve sandbox 49085968230 16664709590
+          retrieve independent 49098492724 16670613652
+          retrieve predecessor 49073375448 16658399141
+          retrieve catalog 49083969331 16663886099
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/150991363959" > "$e/sandbox-job.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151030951707" > "$e/independent-job.json"
+      - name: Reconstruct fixed v0.8 packet and exercise actual CodeAI gate with HOLD-only provider
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v680_current_kernel_packet_v08_r1.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_8.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_8.py
+          python3 proposal/scripts/qi_v680_current_kernel_packet_v08_r1.py canonical proposal
+      - name: Preserve reconstruction and refusal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v680-current-kernel-packet-v08-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v680-packet-v08/
+          if-no-files-found: warn
+          retention-days: 30
