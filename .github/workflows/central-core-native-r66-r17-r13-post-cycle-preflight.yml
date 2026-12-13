@@ -1,0 +1,140 @@
+name: Central Core Native R66 R17 R13 timer repair diagnostic Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r13-post-cycle-preflight.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r13-post-cycle-preflight
+  cancel-in-progress: false
+jobs:
+  diagnostic-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only repair and exact retained R12 sources
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '31e5b1782b2ecbbc42b58d19221bd1bdcb2a1cb3'
+          test "$(git rev-parse HEAD^^{tree})" = 'c0219d30e603d6f81190dcd115f67e7ff71164a9'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/central-core-native-r66-r17-r13-post-cycle-preflight.yml research/minimal_core/analysis/r66_r17_r12_cost_findings_20261213.json research/minimal_core/analysis/r66_r17_r12_failure_post_audit_20261213.json research/minimal_core/analysis/r66_r17_r12_post_timer_error_20261213.txt research/minimal_core/analysis/r66_r17_r12_selection_reaudit_20261213.json research/minimal_core/analysis/r66_r17_r13_local_assembly_check_20261213.json research/minimal_core/analysis/r66_r17_r13_post_cycle_preflight_design_20261213.json research/minimal_core/analysis/r66_r17_r13_prior_local_check_20261213.json research/minimal_core/integration/r66_r17_r13_post_cycle_cpu.py research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py | sort)"
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_native_child_restoration.py')" = '88ebf88d548aecd2bc55f85c2e24e94052ac57d6'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r13_post_cycle_cpu.py')" = '5277ac76d0cb0f25652ac632e87e4b087e0d9d40'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py')" = '2c0dbd3d29827e8b403f7a7b9c4c8351c8877143'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'dac30d758687068bb4b3816d3847077323d26aa1'
+          for REF in '78697db8eae1471c7291e5d3c8d204175c529a73' '29f25121b8ec7dff9b7b8d5768a26a58075ed43d' 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$REF"
+          done
+          git worktree add --detach "$RUNNER_TEMP/r65-r6-fixed" '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          mkdir -p "$RUNNER_TEMP/r65-formal-live"
+          git worktree add --detach "$RUNNER_TEMP/r65-formal-live/r64-fixed" '78697db8eae1471c7291e5d3c8d204175c529a73'
+          mkdir -p "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control" "$RUNNER_TEMP/r13-evidence"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16649367396/zip" -o "$RUNNER_TEMP/r66-r17-r12-failure.zip"
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('research/minimal_core/integration').glob('r66_r17_r13_*.py'):
+              for optimize in (0,1): compile(p.read_bytes(),str(p),'exec',optimize=optimize)
+          PY
+      - name: Reaudit actual R12 artifact, refusal cases and CPU-censored controls
+        id: historical
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r13-evidence"
+          Z="$RUNNER_TEMP/r66-r17-r12-failure.zip"
+          P='research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py'
+          /usr/bin/python3 -I -B "$P" audit "$GITHUB_WORKSPACE" "$Z" "$D"
+          /usr/bin/python3 -I -B "$P" selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r13-prior-selftest-normal.json"
+          /usr/bin/python3 -O -I -B "$P" selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r13-prior-selftest-optimized.json"
+          cmp "$D/r66-r17-r13-prior-selftest-normal.json" "$D/r66-r17-r13-prior-selftest-optimized.json"
+      - name: Verify timer exit propagation and exact command rejection
+        id: timer
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r13-evidence"
+          P='research/minimal_core/integration/r66_r17_r13_post_cycle_cpu.py'
+          /usr/bin/python3 -I -B "$P" selftest > "$D/r66-r17-r13-timer-selftest-normal.json"
+          /usr/bin/python3 -O -I -B "$P" selftest > "$D/r66-r17-r13-timer-selftest-optimized.json"
+          cmp "$D/r66-r17-r13-timer-selftest-normal.json" "$D/r66-r17-r13-timer-selftest-optimized.json"
+      - name: Preflight the actual workflow finish argv without launching Native
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r13-evidence"
+          P='research/minimal_core/integration/r66_r17_r13_post_cycle_cpu.py'
+          RECORD="$RUNNER_TEMP/r64-evidence/r66-r17-r13-post-cycle-cpu.json"
+          FINISH=(/usr/bin/python3 -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r12_native_child_restoration.py" finish "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r64-canonical" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control")
+          /usr/bin/python3 -I -B "$P" preflight "$RECORD" "${FINISH[@]}" > "$D/r66-r17-r13-workflow-preflight-normal.json"
+          /usr/bin/python3 -O -I -B "$P" preflight "$RECORD" "${FINISH[@]}" > "$D/r66-r17-r13-workflow-preflight-optimized.json"
+          cmp "$D/r66-r17-r13-workflow-preflight-normal.json" "$D/r66-r17-r13-workflow-preflight-optimized.json"
+          test ! -e "$RECORD"
+          test -z "$(find "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control" -mindepth 1 -print -quit)"
+      - name: Persist diagnostic result and explicit unresolved Native obstruction
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HISTORICAL_OUTCOME: ${{ steps.historical.outcome }}
+          TIMER_OUTCOME: ${{ steps.timer.outcome }}
+          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r13-post-cycle-preflight-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED
+          mkdir -p "$RUNNER_TEMP/r13-evidence"
+          python3 - "$RUNNER_TEMP/r13-evidence" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);steps={key:os.environ[key+'_OUTCOME'] for key in ('HISTORICAL','TIMER','PREFLIGHT')}
+          lease_matches=os.environ['OBSERVED']=='dac30d758687068bb4b3816d3847077323d26aa1'
+          success=all(value=='success' for value in steps.values()) and lease_matches
+          r=dict(schema='r66-r17-r13-diagnostic-result-v1',status='R66_R17_R13_DIAGNOSTIC_PREFLIGHT_COMPLETE' if success else 'R66_R17_R13_DIAGNOSTIC_FAILURE',diagnostic_only=True,steps=steps,tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),observed_main_at_publication=os.environ['OBSERVED'],observed_main_lease_matches=os.environ['OBSERVED']=='dac30d758687068bb4b3816d3847077323d26aa1',fixed_execution_root='78697db8eae1471c7291e5d3c8d204175c529a73',fixed_execution_tree='f2d111b66287503712e4722eb736583a3f1213d7',timer_revision=13,retained_command_main_revision=12,retained_main_blob='88ebf88d548aecd2bc55f85c2e24e94052ac57d6',new_Native_cycles_executed=False,finish_command_executed=False,post_cycle_CPU_measured=False,full_original_native_oracle_completed=False,performance_certified=False,headroom_135_certified=False,current_main_certified=False,independent_runner_certified=False,authority=False,execution_permission=False,production_activation=False,prior_R12_reverified_this_run=steps['HISTORICAL']=='success',expected_prior_R12_status='CPU_BUDGET_FAILURE_AND_POST_TIMER_BINDING_OBSTRUCTION',previously_verified_R12_normal_CPU_usec=180039945,previously_verified_R12_optimized_CPU_usec=180038426,prior_R12_censored_values_are_completed_workload_CPU=False,resource_contract=dict(cpu_limit_usec=180000000,wall_limit_ns=240000000000,headroom_target_usec=135000000),obstructions=['R12 controls remain CPU_BUDGET failures','No completed Native performance comparison or 135 CPU-second headroom certificate','Timer actual source binding preflight is not finish execution'])
+          if not lease_matches:r['obstructions'].append('observed main changed before publication')
+          if steps['HISTORICAL']!='success':r['obstructions'].append('R12 historical evidence was not successfully reverified in this run')
+          (d/'r66-r17-r13-result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          test ! -e "$D"
+          mkdir -p "$D"
+          cp -r "$RUNNER_TEMP/r13-evidence"/. "$D"/
+          python3 - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);r=json.loads((d/'r66-r17-r13-result.json').read_bytes())
+          r['files']={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R13 timer preflight and exact R12 obstruction audit'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED" = 'dac30d758687068bb4b3816d3847077323d26aa1'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r13-post-cycle-preflight
+          path: ${{ runner.temp }}/r13-evidence
+          include-hidden-files: true
+          if-no-files-found: error

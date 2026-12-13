@@ -1,0 +1,34 @@
+{
+  "Native_cycles_executed_locally": false,
+  "actual_committed_workflow_preflight_executed_locally": false,
+  "actual_committed_workflow_preflight_required_in_CI": true,
+  "compiled_normal_and_optimized": true,
+  "current_main_certified": false,
+  "exact_R12_main_required": true,
+  "exact_R13_output_required": true,
+  "finish_command_executed_locally": false,
+  "independent_runner_certified": false,
+  "original_limits_unchanged": true,
+  "performance_certified": false,
+  "retained_R12_main_changed": false,
+  "schema": "r66-r17-r13-local-assembly-v1",
+  "source_blobs": {
+    "r66_r17_r13_post_cycle_cpu.py": "5277ac76d0cb0f25652ac632e87e4b087e0d9d40",
+    "r66_r17_r13_prior_r12_audit.py": "2c0dbd3d29827e8b403f7a7b9c4c8351c8877143"
+  },
+  "status": "PASS",
+  "timer_CPU_and_source_binding_functions_AST_identical": [
+    "usage",
+    "delta",
+    "measure",
+    "source_binding",
+    "cycle_segments",
+    "proc_identity",
+    "git",
+    "file_bytes",
+    "put",
+    "sha",
+    "blob",
+    "raw"
+  ]
+}

@@ -1,0 +1,1659 @@
+{
+  "aggregation_rules": [
+    "Use the last cumulative record per distinct PID; never sum cumulative rows.",
+    "Within the seven Native targets, sum self_cpu_ns only; inclusive target times overlap nested calls.",
+    "Serializer dispatch overlaps original seal and observer operations; never add it to native target totals.",
+    "Shared inclusive overlaps nested key/encoder metrics. Auxiliary memo metrics do not have cross-observer overlap subtraction.",
+    "Checkpoint/progress/report fields overlap; do not add them as independent costs.",
+    "Per-process last snapshots are unsynchronized prefixes with missing tails. Normal versus optimized prefixes have different work counts, so their total times are not an improvement comparison.",
+    "The seven-target self union is not all child CPU. Whole-cycle total CPU includes cgroup work plus the external monitor, with both components reported separately."
+  ],
+  "artifact_zip_bytes": 6208179,
+  "artifact_zip_sha256": "f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf",
+  "authority": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_input_validation_proposal": {
+    "R23_archive_sha256": "ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05",
+    "checks": [
+      "Exact original full replay outputs, signed journal checks and exception behavior on all four original journals.",
+      "Original-call identities and counters, no additional cache, no shared-state reuse, and no mutation of caller values.",
+      "Required guard-drift, foreign owner/thread, unsupported shape, negative scalar, and exception paths must still fail or fall back exactly as the existing contract requires.",
+      "Compare inclusive process CPU with fixed instrumentation contract; separately label any changed observer scope.",
+      "Train decision before heldout materialization; measured heldout atomic keys are 17, with the seven train-overlapping acceptance keys excluded only from boundary measurement and all signed rows still replayed."
+    ],
+    "fixed_source_ref": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "labels": [
+      "r22-first-g3",
+      "r22-first-g4",
+      "r22-independent-g3",
+      "r22-independent-g4"
+    ],
+    "modes": [
+      "normal",
+      "optimized"
+    ],
+    "orders": [
+      "observed",
+      "reversed"
+    ],
+    "schedule": "Predetermined finite rounds, no retry-until-pass and no parameter tuning after heldout results.",
+    "scope_limit": "This finite corpus can validate its observed inputs and listed rejection paths. It cannot certify generic serialization equivalence or Native completion. Full original Native oracle, both-mode margin and original CPU/wall limits remain required for adoption.",
+    "signed_row_order": "Preserve original signed row order; only reverse whole-journal order.",
+    "status": "PROPOSED_NOT_EXECUTED_HERE"
+  },
+  "headroom_135_certified": false,
+  "interpretation_and_next_proposals": [
+    {
+      "classification": "INFERENCE_FROM_MEASURED_SCOPE",
+      "id": "r13_scope",
+      "proposal": "Repair post-cycle timer command binding and audit saved R12 evidence. Do not repeat the same 180-second Native load merely to obtain another censored result.",
+      "reason": "There is no measured attribution of a removable overhead large enough to support a performance claim. Explicit report/checkpoint counters are small; all Native trials remain incomplete.",
+      "status": "DIAGNOSTIC_SCOPE_ONLY"
+    },
+    {
+      "classification": "PROPOSAL_NOT_IMPLEMENTED",
+      "constraints": [
+        "Do not change canonical original seal, replay_rows, authentication, exception semantics or budgets.",
+        "Keep the selector experiment on identical observer overhead for both arms; a lower-instrumentation Native report must have a distinct schema/scope and cannot reuse qualification ratios.",
+        "Retain original_calls and generic call totals; required exact acceptance counts must remain measured if the chosen report contract requires them.",
+        "Keep drift checks; no caching of authority, qualification, live identity, or serializer results.",
+        "Treat the reduced diagnostics as a candidate until fixed-input equivalence and inclusive total pilot timings justify it."
+      ],
+      "evidence": "Large number of nonacceptance seal wrapper invocations establishes an opportunity to measure, not an amount of savings.",
+      "id": "next_minimal_diagnostic_candidate",
+      "predicted_savings_ns": null,
+      "proposal": "For a later version only, evaluate a NO_CHANGE-specific observer path that preserves original serializer calls and generic owner/source/callable guards while avoiding the candidate-only eligibility checks, caller-frame capture and initial dispatch timer when detailed acceptance diagnostics are not requested. Mark omitted diagnostic fields explicitly as not observed, never fabricate zeros.",
+      "status": "UNIMPLEMENTED_UNMEASURED"
+    },
+    {
+      "classification": "INFERENCE_FROM_MEASURED_SCOPE",
+      "id": "report_dedup_not_priority",
+      "proposal": "Do not prioritize removing sparse report/source checks solely to address the CPU cutoff.",
+      "reason": "Recorded report terms are tens of milliseconds and may overlap checkpoints. Their removal would also reduce source evidence; no measured gain justifies that trade.",
+      "status": "NOT_SUPPORTED_AS_PRIMARY_PERFORMANCE_FIX"
+    }
+  ],
+  "measured_findings": [
+    {
+      "classification": "OBSERVED_SAVED_PREFIX",
+      "finding": "Parent last process counters are 48.364–55.697 CPU seconds each; child last process counters are 29.263–32.442 CPU seconds each. Parent counters include wrapper work and observer work. The separately bounded whole cycle was censored at about 180.04 CPU seconds.",
+      "id": "process_distribution",
+      "scope": "Four processes per mode, distinct PIDs; saved prefixes only, no completed lifetime claim."
+    },
+    {
+      "classification": "OBSERVED_SAVED_PREFIX",
+      "finding": "Shared encode inclusive is 10.451–12.383 CPU seconds per parent prefix. Within Shared it includes nested first key, recheck key and original encoder measurements. Auxiliary parse memo is 1.918–2.161 seconds and restore memo is 0.411–0.488 seconds, with unmeasured cross-observer overlap.",
+      "id": "parent_attributed_calls",
+      "scope": "Do not add Shared inclusive to nested key/encoder terms; do not add Shared and auxiliary intervals as a disjoint total."
+    },
+    {
+      "classification": "OBSERVED_SAVED_PREFIX",
+      "finding": "Seal self CPU is 7.772–8.720 seconds, about 54.04–54.33 percent of the seven-target self CPU union. Next are qualified_unpack (1.966–2.201 seconds), step self (1.584–1.771 seconds), replay_rows self (1.299–1.458 seconds), authenticate self (0.921–1.022 seconds), bare_affected (0.707–0.809 seconds) and qualified_affected (0.131–0.146 seconds).",
+      "id": "native_attributed_calls",
+      "scope": "Measured target boundaries include some observer work and uninstrumented callees; they are not pure original-function CPU."
+    },
+    {
+      "classification": "OBSERVED_SAVED_PREFIX",
+      "finding": "All actual child serializer choices are NO_CHANGE and fast_calls is zero. Exact acceptance targets are 48,348–54,396 of 290,143–326,431 seal calls, about 16.664 percent. Their dispatch time is 0.735–0.824 seconds (2.50–2.58 percent of saved child process CPU), including original serialization and guard/observer work.",
+      "id": "acceptance_scope",
+      "scope": "Not isolated helper overhead or predicted savings. replay_direct also includes basis seal and is not the exact acceptance boundary."
+    },
+    {
+      "classification": "OBSERVED_SAVED_PREFIX",
+      "finding": "Parent checkpoint CPU before the final saved record is 0.0424–0.0484 seconds; auxiliary report CPU is 0.0199–0.0225 seconds. Child checkpoint before the final saved record is 0.0547–0.0610 seconds and native report CPU is 0.0316–0.0351 seconds.",
+      "id": "small_recorded_reporting_terms",
+      "scope": "Checkpoint includes report work; do not add overlapping terms. The current record tail is not included by the before counter. These terms do not measure all observer overhead and do not bound the unrecorded tail."
+    },
+    {
+      "classification": "RECOMPUTED_FROM_SAVED_MEASUREMENTS",
+      "finding": "The fixed four training coordinates have candidate/baseline boundary ratios 2.0668–2.0772 and full signed replay ratios 1.04818–1.05160. The canonical evaluator and saved frozen plan agree on NO_CHANGE.",
+      "id": "candidate_rejected",
+      "scope": "Five rounds, actual full signed historical journal pilot, normal and optimized, observed/reversed whole-journal order. Not a full Native cycle result."
+    }
+  ],
+  "native_completion_claimed": false,
+  "native_cycle_reexecuted_for_this_audit": false,
+  "observed": {
+    "child_prefixes": [
+      {
+        "acceptance_dispatch_fraction_of_saved_process_cpu": 0.025407853748498653,
+        "actual_observer_overhead_cpu_ns": null,
+        "archive_cpu": {
+          "calls": 5856,
+          "guard_cpu_ns": 1538687169,
+          "hits": 5831,
+          "misses": 25,
+          "original_calls": 390,
+          "original_cpu_ns": 400620934,
+          "recheck_calls": 365,
+          "recheck_cpu_ns": 367374453,
+          "total_cpu_ns": 2047017392
+        },
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-normal-27513.jsonl",
+        "bytes": 1033240,
+        "checkpoint_cpu_ns_before_last_record": 60956256,
+        "complete_lifetime_claimed": false,
+        "diagnostic_measurement_filter": false,
+        "distill_cpu": {
+          "calls": 0,
+          "original_calls": 0,
+          "original_cpu_ns": 0,
+          "total_cpu_ns": 0
+        },
+        "exact_acceptance_call_fraction_of_all_seal_calls": 0.1666385851833925,
+        "first_monotonic_ns": 431116515853,
+        "first_process_cpu_ns": 239598747,
+        "first_sequence": 0,
+        "kind": "old",
+        "last_event": "read_before_send",
+        "last_monotonic_ns": 519249828192,
+        "last_process_cpu_ns": 32441585982,
+        "last_sequence": 31,
+        "last_terminal": false,
+        "mode": "normal",
+        "native_install_cpu_ns": 30331867,
+        "native_report_calls": 32,
+        "native_report_cpu_ns": 35096869,
+        "native_target_ranking_by_self_cpu": [
+          {
+            "calls": 326431,
+            "self_cpu_ns": 8719699639,
+            "target": "seal"
+          },
+          {
+            "calls": 5152,
+            "self_cpu_ns": 2201404578,
+            "target": "qualified_unpack"
+          },
+          {
+            "calls": 54396,
+            "self_cpu_ns": 1771419855,
+            "target": "step"
+          },
+          {
+            "calls": 3891,
+            "self_cpu_ns": 1457640245,
+            "target": "replay_rows"
+          },
+          {
+            "calls": 54396,
+            "self_cpu_ns": 1022001106,
+            "target": "authenticate"
+          },
+          {
+            "calls": 3870,
+            "self_cpu_ns": 809289391,
+            "target": "bare_affected"
+          },
+          {
+            "calls": 10308,
+            "self_cpu_ns": 146178855,
+            "target": "qualified_affected"
+          }
+        ],
+        "native_target_self_cpu_union_ns": 16127633669,
+        "native_targets": {
+          "authenticate": {
+            "calls": 54396,
+            "clock_bypass_calls": 0,
+            "completed_calls": 54396,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1672409482,
+            "measured_calls": 54396,
+            "nested_measured_cpu_ns": 650408376,
+            "original_calls": 54396,
+            "self_cpu_ns": 1022001106
+          },
+          "bare_affected": {
+            "calls": 3870,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3870,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 809289391,
+            "measured_calls": 3870,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3870,
+            "self_cpu_ns": 809289391
+          },
+          "qualified_affected": {
+            "calls": 10308,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10308,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 146178855,
+            "measured_calls": 10308,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10308,
+            "self_cpu_ns": 146178855
+          },
+          "qualified_unpack": {
+            "calls": 5152,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5152,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2201404578,
+            "measured_calls": 5152,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5152,
+            "self_cpu_ns": 2201404578
+          },
+          "replay_rows": {
+            "calls": 3891,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3891,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 10474074336,
+            "measured_calls": 3891,
+            "nested_measured_cpu_ns": 9016434091,
+            "original_calls": 3891,
+            "self_cpu_ns": 1457640245
+          },
+          "seal": {
+            "calls": 326431,
+            "clock_bypass_calls": 0,
+            "completed_calls": 326431,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 8719699639,
+            "measured_calls": 326431,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 326431,
+            "self_cpu_ns": 8719699639
+          },
+          "step": {
+            "calls": 54396,
+            "clock_bypass_calls": 0,
+            "completed_calls": 54396,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 6321619281,
+            "measured_calls": 54396,
+            "nested_measured_cpu_ns": 4550199426,
+            "original_calls": 54396,
+            "self_cpu_ns": 1771419855
+          }
+        },
+        "native_uninstall_cpu_ns": 0,
+        "parent_pid": 27509,
+        "pid": 27513,
+        "process_cpu_delta_between_saved_endpoints_ns": 32201987235,
+        "record_count": 32,
+        "replay_direct_self_fraction_of_seven_target_self_union": 0.06339462744402692,
+        "seal_contexts": {
+          "outside_replay": {
+            "calls": 116591,
+            "completed_calls": 116591,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 2496686509,
+            "measured_calls": 116591,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 2496686509
+          },
+          "replay_authenticate": {
+            "calls": 54396,
+            "completed_calls": 54396,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 650408376,
+            "measured_calls": 54396,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 650408376
+          },
+          "replay_direct": {
+            "calls": 58287,
+            "completed_calls": 58287,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 1022405328,
+            "measured_calls": 58287,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 1022405328
+          },
+          "replay_step": {
+            "calls": 97157,
+            "completed_calls": 97157,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 4550199426,
+            "measured_calls": 97157,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 4550199426
+          }
+        },
+        "seal_self_fraction_of_seven_target_self_union": 0.5406682603264182,
+        "serializer": {
+          "checked_exception_calls": 0,
+          "dispatch_cpu_ns": 824271072,
+          "eligible_calls": 54396,
+          "exceptions": 0,
+          "fast_calls": 0,
+          "guard_bypass_calls": 0,
+          "measured_calls": 54396,
+          "original_calls": 54396,
+          "target_calls": 54396
+        },
+        "serializer_choice": "NO_CHANGE",
+        "sha256": "bb7c0b7239f0234c609a2f914cce3df56e1776680ea0bb7a840d4978339e89bb"
+      },
+      {
+        "acceptance_dispatch_fraction_of_saved_process_cpu": 0.02560997975417196,
+        "actual_observer_overhead_cpu_ns": null,
+        "archive_cpu": {
+          "calls": 5802,
+          "guard_cpu_ns": 1493947859,
+          "hits": 5777,
+          "misses": 25,
+          "original_calls": 387,
+          "original_cpu_ns": 405425491,
+          "recheck_calls": 362,
+          "recheck_cpu_ns": 372203681,
+          "total_cpu_ns": 2003382423
+        },
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-child-optimized-28127.jsonl",
+        "bytes": 1000094,
+        "checkpoint_cpu_ns_before_last_record": 58628425,
+        "complete_lifetime_claimed": false,
+        "diagnostic_measurement_filter": false,
+        "distill_cpu": {
+          "calls": 0,
+          "original_calls": 0,
+          "original_cpu_ns": 0,
+          "total_cpu_ns": 0
+        },
+        "exact_acceptance_call_fraction_of_all_seal_calls": 0.1666383226089726,
+        "first_monotonic_ns": 615321121370,
+        "first_process_cpu_ns": 430316100,
+        "first_sequence": 0,
+        "kind": "old",
+        "last_event": "read_before_send",
+        "last_monotonic_ns": 701534697398,
+        "last_process_cpu_ns": 31995897063,
+        "last_sequence": 30,
+        "last_terminal": false,
+        "mode": "optimized",
+        "native_install_cpu_ns": 30103687,
+        "native_report_calls": 31,
+        "native_report_cpu_ns": 33872153,
+        "native_target_ranking_by_self_cpu": [
+          {
+            "calls": 323407,
+            "self_cpu_ns": 8689210879,
+            "target": "seal"
+          },
+          {
+            "calls": 5104,
+            "self_cpu_ns": 2170985612,
+            "target": "qualified_unpack"
+          },
+          {
+            "calls": 53892,
+            "self_cpu_ns": 1753895178,
+            "target": "step"
+          },
+          {
+            "calls": 3855,
+            "self_cpu_ns": 1446581831,
+            "target": "replay_rows"
+          },
+          {
+            "calls": 53892,
+            "self_cpu_ns": 1012869353,
+            "target": "authenticate"
+          },
+          {
+            "calls": 3834,
+            "self_cpu_ns": 781242253,
+            "target": "bare_affected"
+          },
+          {
+            "calls": 10212,
+            "self_cpu_ns": 139364678,
+            "target": "qualified_affected"
+          }
+        ],
+        "native_target_self_cpu_union_ns": 15994149784,
+        "native_targets": {
+          "authenticate": {
+            "calls": 53892,
+            "clock_bypass_calls": 0,
+            "completed_calls": 53892,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1661295752,
+            "measured_calls": 53892,
+            "nested_measured_cpu_ns": 648426399,
+            "original_calls": 53892,
+            "self_cpu_ns": 1012869353
+          },
+          "bare_affected": {
+            "calls": 3834,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3834,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 781242253,
+            "measured_calls": 3834,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3834,
+            "self_cpu_ns": 781242253
+          },
+          "qualified_affected": {
+            "calls": 10212,
+            "clock_bypass_calls": 0,
+            "completed_calls": 10212,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 139364678,
+            "measured_calls": 10212,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 10212,
+            "self_cpu_ns": 139364678
+          },
+          "qualified_unpack": {
+            "calls": 5104,
+            "clock_bypass_calls": 0,
+            "completed_calls": 5104,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 2170985612,
+            "measured_calls": 5104,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 5104,
+            "self_cpu_ns": 2170985612
+          },
+          "replay_rows": {
+            "calls": 3855,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3855,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 10424117135,
+            "measured_calls": 3855,
+            "nested_measured_cpu_ns": 8977535304,
+            "original_calls": 3855,
+            "self_cpu_ns": 1446581831
+          },
+          "seal": {
+            "calls": 323407,
+            "clock_bypass_calls": 0,
+            "completed_calls": 323407,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 8689210879,
+            "measured_calls": 323407,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 323407,
+            "self_cpu_ns": 8689210879
+          },
+          "step": {
+            "calls": 53892,
+            "clock_bypass_calls": 0,
+            "completed_calls": 53892,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 6301479938,
+            "measured_calls": 53892,
+            "nested_measured_cpu_ns": 4547584760,
+            "original_calls": 53892,
+            "self_cpu_ns": 1753895178
+          }
+        },
+        "native_uninstall_cpu_ns": 0,
+        "parent_pid": 28123,
+        "pid": 28127,
+        "process_cpu_delta_between_saved_endpoints_ns": 31565580963,
+        "record_count": 31,
+        "replay_direct_self_fraction_of_seven_target_self_union": 0.06344567405609336,
+        "seal_contexts": {
+          "outside_replay": {
+            "calls": 115511,
+            "completed_calls": 115511,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 2478440106,
+            "measured_calls": 115511,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 2478440106
+          },
+          "replay_authenticate": {
+            "calls": 53892,
+            "completed_calls": 53892,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 648426399,
+            "measured_calls": 53892,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 648426399
+          },
+          "replay_direct": {
+            "calls": 57747,
+            "completed_calls": 57747,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 1014759614,
+            "measured_calls": 57747,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 1014759614
+          },
+          "replay_step": {
+            "calls": 96257,
+            "completed_calls": 96257,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 4547584760,
+            "measured_calls": 96257,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 4547584760
+          }
+        },
+        "seal_self_fraction_of_seven_target_self_union": 0.5432743219456647,
+        "serializer": {
+          "checked_exception_calls": 0,
+          "dispatch_cpu_ns": 819414276,
+          "eligible_calls": 53892,
+          "exceptions": 0,
+          "fast_calls": 0,
+          "guard_bypass_calls": 0,
+          "measured_calls": 53892,
+          "original_calls": 53892,
+          "target_calls": 53892
+        },
+        "serializer_choice": "NO_CHANGE",
+        "sha256": "46d8f55745a8c4e6a87022c28007cc2e2d45480c5abae42722fefdacb6a98c51"
+      },
+      {
+        "acceptance_dispatch_fraction_of_saved_process_cpu": 0.025772548422168952,
+        "actual_observer_overhead_cpu_ns": null,
+        "archive_cpu": {
+          "calls": 5312,
+          "guard_cpu_ns": 1355506707,
+          "hits": 5287,
+          "misses": 25,
+          "original_calls": 356,
+          "original_cpu_ns": 371063203,
+          "recheck_calls": 331,
+          "recheck_cpu_ns": 338111759,
+          "total_cpu_ns": 1820707429
+        },
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-normal-27541.jsonl",
+        "bytes": 933174,
+        "checkpoint_cpu_ns_before_last_record": 54746135,
+        "complete_lifetime_claimed": false,
+        "diagnostic_measurement_filter": false,
+        "distill_cpu": {
+          "calls": 0,
+          "original_calls": 0,
+          "original_cpu_ns": 0,
+          "total_cpu_ns": 0
+        },
+        "exact_acceptance_call_fraction_of_all_seal_calls": 0.16663569181486726,
+        "first_monotonic_ns": 524434440526,
+        "first_process_cpu_ns": 235134687,
+        "first_sequence": 0,
+        "kind": "fresh",
+        "last_event": "read_before_send",
+        "last_monotonic_ns": 603742898132,
+        "last_process_cpu_ns": 29263053488,
+        "last_sequence": 28,
+        "last_terminal": false,
+        "mode": "normal",
+        "native_install_cpu_ns": 30124073,
+        "native_report_calls": 29,
+        "native_report_cpu_ns": 31616209,
+        "native_target_ranking_by_self_cpu": [
+          {
+            "calls": 295939,
+            "self_cpu_ns": 7957923047,
+            "target": "seal"
+          },
+          {
+            "calls": 4666,
+            "self_cpu_ns": 1990853174,
+            "target": "qualified_unpack"
+          },
+          {
+            "calls": 49314,
+            "self_cpu_ns": 1614154982,
+            "target": "step"
+          },
+          {
+            "calls": 3528,
+            "self_cpu_ns": 1325756864,
+            "target": "replay_rows"
+          },
+          {
+            "calls": 49314,
+            "self_cpu_ns": 936676926,
+            "target": "authenticate"
+          },
+          {
+            "calls": 3507,
+            "self_cpu_ns": 727962275,
+            "target": "bare_affected"
+          },
+          {
+            "calls": 9336,
+            "self_cpu_ns": 130986457,
+            "target": "qualified_affected"
+          }
+        ],
+        "native_target_self_cpu_union_ns": 14684313725,
+        "native_targets": {
+          "authenticate": {
+            "calls": 49314,
+            "clock_bypass_calls": 0,
+            "completed_calls": 49314,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1530083382,
+            "measured_calls": 49314,
+            "nested_measured_cpu_ns": 593406456,
+            "original_calls": 49314,
+            "self_cpu_ns": 936676926
+          },
+          "bare_affected": {
+            "calls": 3507,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3507,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 727962275,
+            "measured_calls": 3507,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3507,
+            "self_cpu_ns": 727962275
+          },
+          "qualified_affected": {
+            "calls": 9336,
+            "clock_bypass_calls": 0,
+            "completed_calls": 9336,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 130986457,
+            "measured_calls": 9336,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 9336,
+            "self_cpu_ns": 130986457
+          },
+          "qualified_unpack": {
+            "calls": 4666,
+            "clock_bypass_calls": 0,
+            "completed_calls": 4666,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1990853174,
+            "measured_calls": 4666,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 4666,
+            "self_cpu_ns": 1990853174
+          },
+          "replay_rows": {
+            "calls": 3528,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3528,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 9557365559,
+            "measured_calls": 3528,
+            "nested_measured_cpu_ns": 8231608695,
+            "original_calls": 3528,
+            "self_cpu_ns": 1325756864
+          },
+          "seal": {
+            "calls": 295939,
+            "clock_bypass_calls": 0,
+            "completed_calls": 295939,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7957923047,
+            "measured_calls": 295939,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 295939,
+            "self_cpu_ns": 7957923047
+          },
+          "step": {
+            "calls": 49314,
+            "clock_bypass_calls": 0,
+            "completed_calls": 49314,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 5767757692,
+            "measured_calls": 49314,
+            "nested_measured_cpu_ns": 4153602710,
+            "original_calls": 49314,
+            "self_cpu_ns": 1614154982
+          }
+        },
+        "native_uninstall_cpu_ns": 0,
+        "parent_pid": 27537,
+        "pid": 27541,
+        "process_cpu_delta_between_saved_endpoints_ns": 29027918801,
+        "record_count": 29,
+        "replay_direct_self_fraction_of_seven_target_self_union": 0.06358946277552376,
+        "seal_contexts": {
+          "outside_replay": {
+            "calls": 105701,
+            "completed_calls": 105701,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 2277146260,
+            "measured_calls": 105701,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 2277146260
+          },
+          "replay_authenticate": {
+            "calls": 49314,
+            "completed_calls": 49314,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 593406456,
+            "measured_calls": 49314,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 593406456
+          },
+          "replay_direct": {
+            "calls": 52842,
+            "completed_calls": 52842,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 933767621,
+            "measured_calls": 52842,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 933767621
+          },
+          "replay_step": {
+            "calls": 88082,
+            "completed_calls": 88082,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 4153602710,
+            "measured_calls": 88082,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 4153602710
+          }
+        },
+        "seal_self_fraction_of_seven_target_self_union": 0.5419336031653736,
+        "serializer": {
+          "checked_exception_calls": 0,
+          "dispatch_cpu_ns": 754183463,
+          "eligible_calls": 49314,
+          "exceptions": 0,
+          "fast_calls": 0,
+          "guard_bypass_calls": 0,
+          "measured_calls": 49314,
+          "original_calls": 49314,
+          "target_calls": 49314
+        },
+        "serializer_choice": "NO_CHANGE",
+        "sha256": "8e28c06abd066483bf1b32b6bd11da8a22a115eb33c196454d58d169aa885e2e"
+      },
+      {
+        "acceptance_dispatch_fraction_of_saved_process_cpu": 0.025033103635458125,
+        "actual_observer_overhead_cpu_ns": null,
+        "archive_cpu": {
+          "calls": 5208,
+          "guard_cpu_ns": 1435514489,
+          "hits": 5183,
+          "misses": 25,
+          "original_calls": 349,
+          "original_cpu_ns": 378119843,
+          "recheck_calls": 324,
+          "recheck_cpu_ns": 345226806,
+          "total_cpu_ns": 1913665127
+        },
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-child-optimized-28155.jsonl",
+        "bytes": 933315,
+        "checkpoint_cpu_ns_before_last_record": 55237323,
+        "complete_lifetime_claimed": false,
+        "diagnostic_measurement_filter": false,
+        "distill_cpu": {
+          "calls": 0,
+          "original_calls": 0,
+          "original_cpu_ns": 0,
+          "total_cpu_ns": 0
+        },
+        "exact_acceptance_call_fraction_of_all_seal_calls": 0.1666350730501856,
+        "first_monotonic_ns": 708408380979,
+        "first_process_cpu_ns": 438735995,
+        "first_sequence": 0,
+        "kind": "fresh",
+        "last_event": "read_before_send",
+        "last_monotonic_ns": 787753716287,
+        "last_process_cpu_ns": 29363163941,
+        "last_sequence": 28,
+        "last_terminal": false,
+        "mode": "optimized",
+        "native_install_cpu_ns": 30015837,
+        "native_report_calls": 29,
+        "native_report_cpu_ns": 32371346,
+        "native_target_ranking_by_self_cpu": [
+          {
+            "calls": 290143,
+            "self_cpu_ns": 7771789505,
+            "target": "seal"
+          },
+          {
+            "calls": 4576,
+            "self_cpu_ns": 1965838744,
+            "target": "qualified_unpack"
+          },
+          {
+            "calls": 48348,
+            "self_cpu_ns": 1583613068,
+            "target": "step"
+          },
+          {
+            "calls": 3459,
+            "self_cpu_ns": 1299145588,
+            "target": "replay_rows"
+          },
+          {
+            "calls": 48348,
+            "self_cpu_ns": 921039426,
+            "target": "authenticate"
+          },
+          {
+            "calls": 3438,
+            "self_cpu_ns": 706957016,
+            "target": "bare_affected"
+          },
+          {
+            "calls": 9156,
+            "self_cpu_ns": 132033204,
+            "target": "qualified_affected"
+          }
+        ],
+        "native_target_self_cpu_union_ns": 14380416551,
+        "native_targets": {
+          "authenticate": {
+            "calls": 48348,
+            "clock_bypass_calls": 0,
+            "completed_calls": 48348,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1501532185,
+            "measured_calls": 48348,
+            "nested_measured_cpu_ns": 580492759,
+            "original_calls": 48348,
+            "self_cpu_ns": 921039426
+          },
+          "bare_affected": {
+            "calls": 3438,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3438,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 706957016,
+            "measured_calls": 3438,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 3438,
+            "self_cpu_ns": 706957016
+          },
+          "qualified_affected": {
+            "calls": 9156,
+            "clock_bypass_calls": 0,
+            "completed_calls": 9156,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 132033204,
+            "measured_calls": 9156,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 9156,
+            "self_cpu_ns": 132033204
+          },
+          "qualified_unpack": {
+            "calls": 4576,
+            "clock_bypass_calls": 0,
+            "completed_calls": 4576,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 1965838744,
+            "measured_calls": 4576,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 4576,
+            "self_cpu_ns": 1965838744
+          },
+          "replay_rows": {
+            "calls": 3459,
+            "clock_bypass_calls": 0,
+            "completed_calls": 3459,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 9353023623,
+            "measured_calls": 3459,
+            "nested_measured_cpu_ns": 8053878035,
+            "original_calls": 3459,
+            "self_cpu_ns": 1299145588
+          },
+          "seal": {
+            "calls": 290143,
+            "clock_bypass_calls": 0,
+            "completed_calls": 290143,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 7771789505,
+            "measured_calls": 290143,
+            "nested_measured_cpu_ns": 0,
+            "original_calls": 290143,
+            "self_cpu_ns": 7771789505
+          },
+          "step": {
+            "calls": 48348,
+            "clock_bypass_calls": 0,
+            "completed_calls": 48348,
+            "depth_overflow_calls": 0,
+            "exception_calls": 0,
+            "foreign_thread_calls": 0,
+            "guard_bypass_calls": 0,
+            "inclusive_cpu_ns": 5640763247,
+            "measured_calls": 48348,
+            "nested_measured_cpu_ns": 4057150179,
+            "original_calls": 48348,
+            "self_cpu_ns": 1583613068
+          }
+        },
+        "native_uninstall_cpu_ns": 0,
+        "parent_pid": 28151,
+        "pid": 28155,
+        "process_cpu_delta_between_saved_endpoints_ns": 28924427946,
+        "record_count": 29,
+        "replay_direct_self_fraction_of_seven_target_self_union": 0.06339055616136581,
+        "seal_contexts": {
+          "outside_replay": {
+            "calls": 103631,
+            "completed_calls": 103631,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 2222563964,
+            "measured_calls": 103631,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 2222563964
+          },
+          "replay_authenticate": {
+            "calls": 48348,
+            "completed_calls": 48348,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 580492759,
+            "measured_calls": 48348,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 580492759
+          },
+          "replay_direct": {
+            "calls": 51807,
+            "completed_calls": 51807,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 911582603,
+            "measured_calls": 51807,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 911582603
+          },
+          "replay_step": {
+            "calls": 86357,
+            "completed_calls": 86357,
+            "exception_calls": 0,
+            "inclusive_cpu_ns": 4057150179,
+            "measured_calls": 86357,
+            "nested_measured_cpu_ns": 0,
+            "self_cpu_ns": 4057150179
+          }
+        },
+        "seal_self_fraction_of_seven_target_self_union": 0.5404425857510753,
+        "serializer": {
+          "checked_exception_calls": 0,
+          "dispatch_cpu_ns": 735051126,
+          "eligible_calls": 48348,
+          "exceptions": 0,
+          "fast_calls": 0,
+          "guard_bypass_calls": 0,
+          "measured_calls": 48348,
+          "original_calls": 48348,
+          "target_calls": 48348
+        },
+        "serializer_choice": "NO_CHANGE",
+        "sha256": "50bd6726734f7419e5ea4f4e3c084c8a81995433a6787cbadbdf9a4bb6d129e0"
+      }
+    ],
+    "cycles": [
+      {
+        "artifact_member_path": "r17-control-evidence/r65-cycle-normal.json",
+        "bytes": 232087,
+        "candidate_skipped_for_no_change": true,
+        "candidate_verification_head": "da9fd70bcaf9bf1a1176990ed2fed9c29c6229a2",
+        "cgroup_cpu_usec": 178495739,
+        "cpu_limit_usec": 180000000,
+        "drained": true,
+        "elapsed_ns": 177460011603,
+        "exit_code": -9,
+        "external_monitor_cpu_usec": 1544206,
+        "kill_issued": true,
+        "main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+        "mode": "normal",
+        "outcome_reference": {
+          "artifact_member_path": "r66-r17-r4-cycle-control-normal.json",
+          "bytes": 4287,
+          "sha256": "9f25d507e6fdbae85179432547e9a3cf4a6cfee8dba9def9882644ce1439682d"
+        },
+        "refusal": "CPU_BUDGET",
+        "remaining_child_groups": {
+          "kuuos-r37-cf6bb450a0d143b1aeba70937d65d1b2": {
+            "cpu": {
+              "system_usec": 6689191,
+              "usage_usec": 82660628,
+              "user_usec": 75971436
+            },
+            "inode": 7338,
+            "populated": 0
+          }
+        },
+        "remaining_child_groups_unpopulated": true,
+        "serializer_plan_sha256": "2445d9ac17b217224e060484e10f8a4a9dc4ae5ed747e52c8f12dd42cd85dc36",
+        "sha256": "7141904d9c755bc1c301ef98847564163f79cfa1818330ee06cdcf8f9fc167b5",
+        "total_cpu_usec": 180039945,
+        "wall_limit_ns": 240000000000
+      },
+      {
+        "artifact_member_path": "r17-control-evidence/r65-cycle-optimized.json",
+        "bytes": 229926,
+        "candidate_skipped_for_no_change": true,
+        "candidate_verification_head": "da9fd70bcaf9bf1a1176990ed2fed9c29c6229a2",
+        "cgroup_cpu_usec": 178444188,
+        "cpu_limit_usec": 180000000,
+        "drained": true,
+        "elapsed_ns": 176146806113,
+        "exit_code": -9,
+        "external_monitor_cpu_usec": 1594238,
+        "kill_issued": true,
+        "main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+        "mode": "optimized",
+        "outcome_reference": {
+          "artifact_member_path": "r66-r17-r4-cycle-control-optimized.json",
+          "bytes": 4290,
+          "sha256": "3309393a8f02eb489e33422c08dd3602ee9a92e60734b83f46cd1c22c58d3c9f"
+        },
+        "refusal": "CPU_BUDGET",
+        "remaining_child_groups": {
+          "kuuos-r37-bbaaf739828a45088bd461506a315e9c": {
+            "cpu": {
+              "system_usec": 5910892,
+              "usage_usec": 81301483,
+              "user_usec": 75390591
+            },
+            "inode": 7562,
+            "populated": 0
+          }
+        },
+        "remaining_child_groups_unpopulated": true,
+        "serializer_plan_sha256": "2445d9ac17b217224e060484e10f8a4a9dc4ae5ed747e52c8f12dd42cd85dc36",
+        "sha256": "6b468bebdef4bc9ef86859a04d02367d3e33977b8b32c42ce754fd389cb94ab1",
+        "total_cpu_usec": 180038426,
+        "wall_limit_ns": 240000000000
+      }
+    ],
+    "distinct_process_snapshot_sums": [
+      {
+        "child_last_process_cpu_sum_ns": 61704639470,
+        "four_distinct_pid_last_process_cpu_sum_ns": 166357144386,
+        "mode": "normal",
+        "parent_last_process_cpu_sum_ns": 104652504916,
+        "pids": [
+          27509,
+          27537,
+          27513,
+          27541
+        ],
+        "scope": "Arithmetic sum of four distinct PID last snapshots; not synchronized, excludes unrecorded tails and other processes; not a completed cycle partition or a timing improvement comparison."
+      },
+      {
+        "child_last_process_cpu_sum_ns": 61359061004,
+        "four_distinct_pid_last_process_cpu_sum_ns": 165419598102,
+        "mode": "optimized",
+        "parent_last_process_cpu_sum_ns": 104060537098,
+        "pids": [
+          28123,
+          28151,
+          28127,
+          28155
+        ],
+        "scope": "Arithmetic sum of four distinct PID last snapshots; not synchronized, excludes unrecorded tails and other processes; not a completed cycle partition or a timing improvement comparison."
+      }
+    ],
+    "parent_prefixes": [
+      {
+        "actual_observer_overhead_cpu_ns": null,
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-r10-parent-cost-normal-27509.jsonl",
+        "bytes": 383602,
+        "checkpoint_cpu_ns_before_last_record": 48389015,
+        "complete_lifetime_claimed": false,
+        "cross_observer_overlap_status": "NO_CROSS_OBSERVER_SUBTRACTION_DO_NOT_ADD",
+        "first_monotonic_ns": 429790348349,
+        "first_process_cpu_ns": 409625701,
+        "first_sequence": 0,
+        "guard_checks_passed": true,
+        "kind": "old",
+        "last_event": "wrapper_exception",
+        "last_monotonic_ns": 521882912341,
+        "last_process_cpu_ns": 55558213768,
+        "last_sequence": 30,
+        "last_terminal": true,
+        "mode": "normal",
+        "pid": 27509,
+        "process_cpu_delta_between_saved_endpoints_ns": 55148588067,
+        "record_count": 31,
+        "sha256": "4249ee0abf2f9db1ec49331e7bbc2412233615d2c8c87823fa14c1e8e484c0ab",
+        "shared_inclusive_minus_nested_ns": 3947543458,
+        "shared_nested_original_cpu_ns": 8418304013,
+        "unassigned_wrapper_cpu_ns": null,
+        "wrapper_aux_completed_self_union_cpu_ns": 2649065014,
+        "wrapper_aux_metrics": {
+          "parse_memo": {
+            "calls": 75197,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 2161315844,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 75197,
+            "self_cpu_ns": 2161315844,
+            "status": "OBSERVED_CALLS"
+          },
+          "restore_memo": {
+            "calls": 660,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 487749170,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 660,
+            "self_cpu_ns": 487749170,
+            "status": "OBSERVED_CALLS"
+          }
+        },
+        "wrapper_aux_report_calls": 31,
+        "wrapper_aux_report_cpu_ns": 22511626,
+        "wrapper_aux_setup_cpu_ns": 30033552,
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 49413579,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69380,
+            "cpu_ns": 4410690812,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 378449758,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3263646879,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69380,
+            "cpu_ns": 694552743,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12365847471,
+            "errors": 0
+          }
+        },
+        "wrapper_progress_calls": 655,
+        "wrapper_progress_cpu_ns": 50252106,
+        "wrapper_setup_cpu_ns": 20266166
+      },
+      {
+        "actual_observer_overhead_cpu_ns": null,
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/crash/r66-r17-r10-parent-cost-optimized-28123.jsonl",
+        "bytes": 383867,
+        "checkpoint_cpu_ns_before_last_record": 47026859,
+        "complete_lifetime_claimed": false,
+        "cross_observer_overlap_status": "NO_CROSS_OBSERVER_SUBTRACTION_DO_NOT_ADD",
+        "first_monotonic_ns": 613690413203,
+        "first_process_cpu_ns": 571142251,
+        "first_sequence": 0,
+        "guard_checks_passed": true,
+        "kind": "old",
+        "last_event": "wrapper_exception",
+        "last_monotonic_ns": 704915137713,
+        "last_process_cpu_ns": 55696930160,
+        "last_sequence": 30,
+        "last_terminal": true,
+        "mode": "optimized",
+        "pid": 28123,
+        "process_cpu_delta_between_saved_endpoints_ns": 55125787909,
+        "record_count": 31,
+        "sha256": "9e1babd2c3f68d222bf4337fad6e650b043dca34df0e70c8de5c8fb36bad1a7e",
+        "shared_inclusive_minus_nested_ns": 3951008376,
+        "shared_nested_original_cpu_ns": 8431568056,
+        "unassigned_wrapper_cpu_ns": null,
+        "wrapper_aux_completed_self_union_cpu_ns": 2629919465,
+        "wrapper_aux_metrics": {
+          "parse_memo": {
+            "calls": 75197,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 2149020467,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 75197,
+            "self_cpu_ns": 2149020467,
+            "status": "OBSERVED_CALLS"
+          },
+          "restore_memo": {
+            "calls": 660,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 480898998,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 660,
+            "self_cpu_ns": 480898998,
+            "status": "OBSERVED_CALLS"
+          }
+        },
+        "wrapper_aux_report_calls": 31,
+        "wrapper_aux_report_cpu_ns": 21603810,
+        "wrapper_aux_setup_cpu_ns": 29502265,
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4808,
+            "cpu_ns": 46540233,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 69380,
+            "cpu_ns": 4416619897,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4680,
+            "cpu_ns": 368314645,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 671446,
+            "cpu_ns": 3269796893,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 69380,
+            "cpu_ns": 698611033,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 671626,
+            "cpu_ns": 12382576432,
+            "errors": 0
+          }
+        },
+        "wrapper_progress_calls": 655,
+        "wrapper_progress_cpu_ns": 48764483,
+        "wrapper_setup_cpu_ns": 19975106
+      },
+      {
+        "actual_observer_overhead_cpu_ns": null,
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-r10-parent-cost-normal-27537.jsonl",
+        "bytes": 333635,
+        "checkpoint_cpu_ns_before_last_record": 42802003,
+        "complete_lifetime_claimed": false,
+        "cross_observer_overlap_status": "NO_CROSS_OBSERVER_SUBTRACTION_DO_NOT_ADD",
+        "first_monotonic_ns": 523117072786,
+        "first_process_cpu_ns": 399988208,
+        "first_sequence": 0,
+        "guard_checks_passed": true,
+        "kind": "fresh",
+        "last_event": "interval",
+        "last_monotonic_ns": 603264759649,
+        "last_process_cpu_ns": 49094291148,
+        "last_sequence": 26,
+        "last_terminal": false,
+        "mode": "normal",
+        "pid": 27537,
+        "process_cpu_delta_between_saved_endpoints_ns": 48694302940,
+        "record_count": 27,
+        "sha256": "3dca4e9742b4fd899dff805562cf6059efb53019d7fdbab286be7a37559b260c",
+        "shared_inclusive_minus_nested_ns": 3380050401,
+        "shared_nested_original_cpu_ns": 7392924636,
+        "unassigned_wrapper_cpu_ns": null,
+        "wrapper_aux_completed_self_union_cpu_ns": 2361498589,
+        "wrapper_aux_metrics": {
+          "parse_memo": {
+            "calls": 66158,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 1944238698,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 66158,
+            "self_cpu_ns": 1944238698,
+            "status": "OBSERVED_CALLS"
+          },
+          "restore_memo": {
+            "calls": 580,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 417259891,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 580,
+            "self_cpu_ns": 417259891,
+            "status": "OBSERVED_CALLS"
+          }
+        },
+        "wrapper_aux_report_calls": 27,
+        "wrapper_aux_report_cpu_ns": 19863815,
+        "wrapper_aux_setup_cpu_ns": 29377789,
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4233,
+            "cpu_ns": 41616631,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 60851,
+            "cpu_ns": 3896132894,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4121,
+            "cpu_ns": 329256302,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 590690,
+            "cpu_ns": 2842725709,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 60851,
+            "cpu_ns": 612449402,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 590848,
+            "cpu_ns": 10772975037,
+            "errors": 0
+          }
+        },
+        "wrapper_progress_calls": 577,
+        "wrapper_progress_cpu_ns": 44084151,
+        "wrapper_setup_cpu_ns": 20169132
+      },
+      {
+        "actual_observer_overhead_cpu_ns": null,
+        "artifact_member_path": "r17-control-evidence/reexecution/replay/fresh/r66-r17-r10-parent-cost-optimized-28151.jsonl",
+        "bytes": 333840,
+        "checkpoint_cpu_ns_before_last_record": 42408440,
+        "complete_lifetime_claimed": false,
+        "cross_observer_overlap_status": "NO_CROSS_OBSERVER_SUBTRACTION_DO_NOT_ADD",
+        "first_monotonic_ns": 706739703529,
+        "first_process_cpu_ns": 586135690,
+        "first_sequence": 0,
+        "guard_checks_passed": true,
+        "kind": "fresh",
+        "last_event": "interval",
+        "last_monotonic_ns": 787170305135,
+        "last_process_cpu_ns": 48363606938,
+        "last_sequence": 26,
+        "last_terminal": false,
+        "mode": "optimized",
+        "pid": 28151,
+        "process_cpu_delta_between_saved_endpoints_ns": 47777471248,
+        "record_count": 27,
+        "sha256": "627daff5aaede52024601be9102f7ab706e8f7efe9e97633fc7d73d42e09a861",
+        "shared_inclusive_minus_nested_ns": 3264437019,
+        "shared_nested_original_cpu_ns": 7186609836,
+        "unassigned_wrapper_cpu_ns": null,
+        "wrapper_aux_completed_self_union_cpu_ns": 2328230630,
+        "wrapper_aux_metrics": {
+          "parse_memo": {
+            "calls": 64802,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 1917558613,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 64802,
+            "self_cpu_ns": 1917558613,
+            "status": "OBSERVED_CALLS"
+          },
+          "restore_memo": {
+            "calls": 568,
+            "enabled": true,
+            "errors": 0,
+            "inclusive_cpu_ns": 410672017,
+            "nested_cpu_ns": 0,
+            "pending": 0,
+            "returned": 568,
+            "self_cpu_ns": 410672017,
+            "status": "OBSERVED_CALLS"
+          }
+        },
+        "wrapper_aux_report_calls": 27,
+        "wrapper_aux_report_cpu_ns": 19879195,
+        "wrapper_aux_setup_cpu_ns": 30975597,
+        "wrapper_metrics": {
+          "encoder_shared_bypass": {
+            "calls": 4145,
+            "cpu_ns": 44112139,
+            "errors": 0
+          },
+          "encoder_shared_miss": {
+            "calls": 59632,
+            "cpu_ns": 3769571328,
+            "errors": 0
+          },
+          "fast_key_outside_shared": {
+            "calls": 4037,
+            "cpu_ns": 337108528,
+            "errors": 6
+          },
+          "fast_key_shared_first": {
+            "calls": 578406,
+            "cpu_ns": 2776954906,
+            "errors": 0
+          },
+          "fast_key_shared_mutation_recheck": {
+            "calls": 59632,
+            "cpu_ns": 595971463,
+            "errors": 0
+          },
+          "shared_encode_inclusive": {
+            "calls": 578560,
+            "cpu_ns": 10451046855,
+            "errors": 0
+          }
+        },
+        "wrapper_progress_calls": 565,
+        "wrapper_progress_cpu_ns": 43686623,
+        "wrapper_setup_cpu_ns": 20580891
+      }
+    ],
+    "runner_boundary_probe": {
+      "artifact_member_path": "r66-r17-r12-runner-boundary-selftest.json",
+      "bytes": 9623,
+      "native_cycles_executed": false,
+      "positive_count": 4,
+      "refusal_count": 36,
+      "sha256": "83318383ed6640776d8dbbc901af4d5ce38945f12945907936142f5bd4221f62",
+      "status": "PASS"
+    },
+    "selection": {
+      "artifact_plan_reference": {
+        "artifact_member_path": "r66-r17-r11-serializer-plan.json",
+        "bytes": 8029,
+        "sha256": "2445d9ac17b217224e060484e10f8a4a9dc4ae5ed747e52c8f12dd42cd85dc36"
+      },
+      "audit_support_file": "selection-audit.json",
+      "audit_support_sha256": "5feb0f5852481ffff8d06e59bb583c5f81dabcba1051c4d94da7585edc569849",
+      "boundary_ratios": {
+        "normal-observed": 2.0677928115227515,
+        "normal-reversed": 2.0667973011765635,
+        "optimized-observed": 2.0771503504758004,
+        "optimized-reversed": 2.071162437296531
+      },
+      "canonical_saved_no_change_rederived": true,
+      "clock_reader_substituted": false,
+      "historical_environment_substituted": false,
+      "live_validator_called": false,
+      "raw_five_round_medians_rederived": 36,
+      "trial_contexts_checked": 60,
+      "whole_replay_ratios": {
+        "normal-observed": 1.048182127762134,
+        "normal-reversed": 1.0496297824857383,
+        "optimized-observed": 1.0515983664496173,
+        "optimized-reversed": 1.0490667448763833
+      }
+    }
+  },
+  "optimization_implemented": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "proof_claimed": false,
+  "schema": "r66-r17-r12-cost-findings-v1",
+  "selected_serializer": null,
+  "source_observations": [
+    {
+      "classification": "SOURCE_INSPECTION",
+      "finding": "Every seal wrapper takes an initial clock read and caller frame. _invoke performs callable guards, helper target classification, and target-only eligibility/filter work even for NO_CHANGE. Eligible dispatch counters include original work and ordinary bookkeeping. No separate timer identifies pure observer overhead.",
+      "functions": [
+        "NativeCostObserver._wrapper",
+        "NativeCostObserver._invoke",
+        "NativeCostObserver._intact"
+      ],
+      "id": "no_change_per_seal_diagnostics",
+      "measured_savings_ns": null,
+      "source_file": "r17-r12-sources/r66_r17_r10_native_cost_observer.py"
+    },
+    {
+      "classification": "SOURCE_INSPECTION",
+      "finding": "Source audits run at construction/install and sparse report/uninstall boundaries. Helper audit and observer audit both protect some same sources. Existing measurements do not show these sparse audits dominate CPU.",
+      "functions": [
+        "NativeCostObserver._audit",
+        "NativeCostObserver.report"
+      ],
+      "id": "sparse_report_source_checks",
+      "measured_savings_ns": null,
+      "source_file": "r17-r12-sources/r66_r17_r10_native_cost_observer.py"
+    },
+    {
+      "classification": "SOURCE_INSPECTION",
+      "finding": "Append begins its process timer before report construction; own_cpu_ns is updated after the record is written. Saved checkpoint_cpu_ns_before excludes the current append and includes earlier reporting. Nested checkpoint/report/progress fields are not disjoint.",
+      "functions": [
+        "ParentCostCheckpoints._record",
+        "ParentCostCheckpoints.append"
+      ],
+      "id": "checkpoint_overlap",
+      "source_file": "r17-r12-sources/r66_r17_r10_parent_cost_checkpoints.py"
+    }
+  ],
+  "source_references": [
+    {
+      "artifact_member_path": "r17-r12-sources/r66_r17_r10_native_cost_observer.py",
+      "bytes": 64140,
+      "git_blob": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+      "sha256": "09451a617ffaab27da118ee9122b3f9d7a6e5adc6454fd76ddc5ffb2cfe675ba"
+    },
+    {
+      "artifact_member_path": "r17-r12-sources/r66_r17_r10_acceptance_serialization.py",
+      "bytes": 16027,
+      "git_blob": "221528f7f25975945047eba0e6bf8cd0031310d8",
+      "sha256": "871e6df0f334f495996171424b80eb6121a60d1b0a0a6ddcb3ec234240ef7737"
+    },
+    {
+      "artifact_member_path": "r17-r12-sources/r66_r17_r10_parent_cost_checkpoints.py",
+      "bytes": 10148,
+      "git_blob": "56d3650bcd0ee4f9899502d1546e156f0d6b9f47",
+      "sha256": "86506761d96193b0d0ca2f3c9281b0cbf5e6f4e4714b7ed48cdf5c8eee32efcb"
+    },
+    {
+      "artifact_member_path": "r17-r12-sources/r66_r17_r12_native_child_integration.py",
+      "bytes": 52111,
+      "git_blob": "3eb8cd8952233083b48d820a980e9bcd6b9e14bf",
+      "sha256": "bd983560f2e88f2ea790fc7dda69e70ba74d2e2c14dc729bb1f626084bd8c884"
+    },
+    {
+      "artifact_member_path": "r17-r12-sources/r66_r17_r11_serializer_selection.py",
+      "bytes": 38413,
+      "git_blob": "3640ea8a551f888c4424d648c6cf9145dce1355f",
+      "sha256": "742bbaecb78dd42547ca09c3324949b63f8ae2e16b989d43432c9fc0ca0ca5bd"
+    }
+  ],
+  "status": "CENSORED_PREFIX_DIAGNOSIS_ONLY",
+  "timer_obstruction": {
+    "classification": "SEPARATE_POST_CYCLE_COMMAND_BINDING_OBSTRUCTION",
+    "finding": "Retained R8 timer rejected the R12 finish command at source_binding/command_shape before invoking measure or starting the finish process. This does not replace or explain away the earlier two measured CPU_BUDGET refusals.",
+    "finish_cpu_measurement_available": false,
+    "support_audit_file": "post-timer-error.log",
+    "support_sha256": "8344021e471a81e1e95612eafc8e4ca1eef4273f5942c04e81a8702bc7c1e019",
+    "timer_repair_implemented_in_this_file": false
+  },
+  "unmeasured": {
+    "actual_total_observer_overhead_cpu_ns": null,
+    "completed_full_native_oracle_result": null,
+    "helper_target_classification_overhead_cpu_ns": null,
+    "original_seal_exclusive_cpu_ns": null,
+    "parent_cross_observer_overlap_cpu_ns": null,
+    "per_call_frame_and_clock_overhead_cpu_ns": null,
+    "per_call_guard_overhead_cpu_ns": null,
+    "reason": "Existing counters intentionally mix original callees, guards, bookkeeping and observer overlap. Missing values remain NO_DATA.",
+    "unassigned_wrapper_cpu_ns": null,
+    "unrecorded_tail_cpu_ns": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "actual_committed_workflow_binding_required_in_CI": true,
+  "actual_workflow_binding_verified_locally": false,
+  "allowlist_or_basename_pattern_widened": false,
+  "authority": false,
+  "current_main_certified": false,
+  "date_JST": "2026-12-13",
+  "finish_executed": false,
+  "historical_artifact": 16649367396,
+  "historical_artifact_sha256": "f011621cb057bfd789c9d7540e117bcccec3c69e5509eb28d5137246c45476cf",
+  "historical_candidate": "da9fd70bcaf9bf1a1176990ed2fed9c29c6229a2",
+  "historical_main_and_helpers_changed": false,
+  "historical_run": 49049662211,
+  "historical_timer_changed": false,
+  "independent_runner_certified": false,
+  "new_native_cycles_executed": false,
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "original_CPU_accounting_unchanged": true,
+  "original_command_exit_propagation_unchanged": true,
+  "original_limits": {
+    "cpu_usec": 180000000,
+    "headroom_usec": 135000000,
+    "wall_ns": 240000000000
+  },
+  "parent": "31e5b1782b2ecbbc42b58d19221bd1bdcb2a1cb3",
+  "parent_tree": "c0219d30e603d6f81190dcd115f67e7ff71164a9",
+  "performance_optimization_implemented": false,
+  "posttimer_fault_independent_of_CPU_limit": true,
+  "prior_R12_control_cpu_usec": {
+    "normal": 180039945,
+    "optimized": 180038426
+  },
+  "prior_R12_original_native_oracle_completed": false,
+  "prior_R12_refusal": "CPU_BUDGET",
+  "repair": "One exact retained R12 main and one exact R13 output name; actual workflow argv preflight before any future use of run",
+  "retained_command_main_revision": 12,
+  "retained_main_blob": "88ebf88d548aecd2bc55f85c2e24e94052ac57d6",
+  "schema": "r66-r17-r13-post-cycle-preflight-design-v1",
+  "scope": "Source-bound timer repair and exact historical R12 failure reaudit; no repeated Native workload",
+  "timer_revision": 13
+}

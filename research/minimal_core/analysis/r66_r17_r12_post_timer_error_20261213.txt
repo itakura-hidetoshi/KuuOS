@@ -1,0 +1,10 @@
+2026-12-13T01:23:15.7792925Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T01:23:15.7793949Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py", line 178, in source_binding
+2026-12-13T01:23:15.7795097Z     repo, ref, hist, root, out, control = command_shape(record, command)
+2026-12-13T01:23:15.7795730Z                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T01:23:15.7796756Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py", line 165, in command_shape
+2026-12-13T01:23:15.7798039Z     need(executable.is_absolute() and executable.resolve() == Path(sys.executable).resolve()
+2026-12-13T01:23:15.7799249Z   File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py", line 37, in need
+2026-12-13T01:23:15.7800251Z     raise ValueError("r66r17r8_post_cycle_cpu:" + reason)
+2026-12-13T01:23:15.7800637Z ValueError: r66r17r8_post_cycle_cpu:absolute_python_and_R8_main
+2026-12-13T01:23:15.7942943Z ##[error]Process completed with exit code 1.
