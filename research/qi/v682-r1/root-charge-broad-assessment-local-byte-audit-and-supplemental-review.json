@@ -1,0 +1,272 @@
+{
+  "schema": "kuuos.qi.v682.root-charge.actual-synthesis-preparation-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "research_parent": "7d9b4f7d506f0234f18bea89ac8109ad751de5e6",
+  "scope": "Local byte audit and additional 26 declaration comparisons. Review assertions, not Lean proof, admission or external generation.",
+  "assessment": {
+    "run": 49173031040,
+    "job": 151268023824,
+    "artifact": 16701061398,
+    "head": "59f2331c29c1be10d7b0771ee8f86fdf21fd6469",
+    "zip_bytes": 155962,
+    "zip_sha256": "214685336721ee09e3d916c9f65b81dd0e876575dbfb1dac1e5b02949791fb8e",
+    "crc_members": 12,
+    "receipt_digest": "8337c33d57ccc7b75eea3c311e2eef160ace3398287bc8277dc7cd5cd0b2bae6",
+    "actual_local_byte_audit": true
+  },
+  "prior_subject": {
+    "artifact": 16700615451,
+    "zip_sha256": "1b56f73f9a07dc24aec9960e82976ccd00a293817c771dcdaa93a420a4f30002",
+    "receipt_digest": "bfa6ab9da8f5db6c04396b10e483ff7036bc792c3a2d692ddf1cb1f125887be3",
+    "crc_members": 11,
+    "exact_equal_members": [
+      "actual-assessment-request.json",
+      "actual-assessment-review.json",
+      "anchor-review-67.json",
+      "subject-legacy-review-30.json",
+      "reviewed-59-exact.json",
+      "kernel-assessment.json",
+      "library-assessment.json",
+      "subject-assessment.json"
+    ]
+  },
+  "recall": {
+    "artifact": 16699203015,
+    "zip_bytes": 1208941,
+    "zip_sha256": "1d8882db87690cfbee4f4aa71bb5ae9dae892fb37bed96f546830c6a495fbe34",
+    "crc_members": 210,
+    "receipt_digest": "48199d3fc3cf1f2b0b0d292a428b1aeca8d27a41efc84e52a60506785fa81a67",
+    "exact_source_count": 191
+  },
+  "supplemental_review": {
+    "previous_reviewed": 59,
+    "additional": 26,
+    "remaining_after_this_review": 475,
+    "rows": [
+      {
+        "id": "791f355105902d6299346170768e8fc695877d2cb5bc60c9229cb919d5569425",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+        "source_blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+        "declaration": "nativeGK4EStructuralRouteClass_eq_iff",
+        "relation": "reuse",
+        "comparison": "Exact existing GK4E class equality iff Nonempty actual structural comparison. Reuse for separation; it does not establish soundness of a new raw observer."
+      },
+      {
+        "id": "02170b35a1eea947c1ffaa07c7ad485838c47ff7751ec1ef42d1a3ede46a913c",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_structuralComparison_sound",
+        "relation": "prerequisite",
+        "comparison": "P92B-class observer plus seam invariance; does not construct the raw root observer."
+      },
+      {
+        "id": "5d93f2ea0e3655f2a4bcc927a8af6098b26f99abbf4c39d1e6e946364c15f096",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_rawComparison_sound",
+        "relation": "reuse",
+        "comparison": "Arbitrary raw map and both generator-family soundness hypotheses imply extended comparison soundness; instantiate, do not reprove generic closure."
+      },
+      {
+        "id": "a3601d70f393dbc4b77486c71cd5973c7d8e98bbeee136a863e12debbfde0ff8",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_raw_factor_iff_two_generators",
+        "relation": "reuse",
+        "comparison": "Exact iff for genuine GK4E factor; instantiate with root charge after proving its specific P92B and seam hypotheses."
+      },
+      {
+        "id": "23f44fac3786a5f7fc49b4f9483719e5df5a841d852471ff06f25ce62e5b9120",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_boolean_seam_sound",
+        "relation": "distinct",
+        "comparison": "Boolean zero physical rotation count; counts inside contexts, unlike root charge."
+      },
+      {
+        "id": "fb0c9e6a89cc94e0f2a61da408ffef6c9876940f89a7caddcc377d954c72be5c",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_genuine_leftUnit_option_obstruction",
+        "relation": "distinct",
+        "comparison": "Option Nat observer fails left-unit seam; root charge must instead send empty chain to zero."
+      },
+      {
+        "id": "004bd12180c761538de2779441116248f9f275d5545db1b184c4bd1398b25fd2",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+        "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+        "declaration": "nativeGK4N_physical_north_leftUnit_option_obstruction",
+        "relation": "distinct",
+        "comparison": "Physical north instance of prior Option Nat obstruction, not an embedding-context separator."
+      },
+      {
+        "id": "c787034e59ad38b45e7a57db476d49223c7f24489fea4750e114dcb7586902a0",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "NativeF54StructuralSeam",
+        "relation": "reuse",
+        "comparison": "Exact 14-constructor source witness grammar; retain without extension."
+      },
+      {
+        "id": "406fc5e76fe778647c89b9e7969405417cad06abe0f0c90f22cc5056676c1769",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "NativeF54StructuralSeam.rotationCount_sound",
+        "relation": "distinct",
+        "comparison": "Whole-route physical rotation count, not root-local signed cast minus chain length."
+      },
+      {
+        "id": "c98a8d75f68fa212eb25b3241879be9c3176244b2edd74e8131ae2ed9a8ef2ef",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "NativeF55StructuralComparison",
+        "relation": "reuse",
+        "comparison": "Exact three-constructor typed comparison, unchanged."
+      },
+      {
+        "id": "2b3050c087481aef2fa10e95ec24e833e1c022c89896963db0e568b721828d81",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "NativeF55StructuralComparison.p94cGroupWord",
+        "relation": "distinct",
+        "comparison": "Word-valued observer on comparison witnesses rather than endpoint routes."
+      },
+      {
+        "id": "5c777a8f05965d074059314c46990f835953c4acd3cca6f00a832b9424036208",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "nativeK5FirstSourceStructuralSeam",
+        "relation": "prerequisite",
+        "comparison": "Existing concrete source seam for typed pentagon7, must remain sound."
+      },
+      {
+        "id": "2ff710ca1ca1425c23738d98a47012f7bde8158714cfb8eccbe36f6525794008",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "nativeK5FirstTargetStructuralSeam",
+        "relation": "prerequisite",
+        "comparison": "Existing concrete target seam for typed pentagon7, must remain sound."
+      },
+      {
+        "id": "19baff7c3191057637b399c80643d8a70c80359e35554d8017c3d6d3f6b7d1d2",
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "source_blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+        "declaration": "nativeK5FirstExtendedTypedFace",
+        "relation": "prerequisite",
+        "comparison": "Existing concrete typed comparison with source/target seams; not a general flattening bridge."
+      },
+      {
+        "id": "d84e8e9c471d4b9b118199c720625f3fc2a914f0ea1a2f1bbe58055a3ba6beda",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.squareLeftFirst",
+        "relation": "reuse",
+        "comparison": "Two ofLocalRotation operations on already contexted local rotations, not route-level contexts; root charge proposed -2."
+      },
+      {
+        "id": "3738296f923425b46ce3a19d903099906193d3d154c60da3e77fba5f5a2793e8",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.squareRightFirst",
+        "relation": "reuse",
+        "comparison": "Same two embedded local rotations in opposite order, proposed root charge -2."
+      },
+      {
+        "id": "148924ee3039dd94e5299193ee0a97fb5c8c87632e09180fb1bb855f1f402e16",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.squareLeftFirst_count",
+        "relation": "distinct",
+        "comparison": "Full physical rotation count 2, not a root signed charge theorem."
+      },
+      {
+        "id": "f6b089cb3cb46963fb7140d019f6924b19cdf1d4ccbfa0b7a1123ac3213bf597",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.squareRightFirst_count",
+        "relation": "distinct",
+        "comparison": "Full physical rotation count 2, not a root signed charge theorem."
+      },
+      {
+        "id": "d8c847f6ddab96b88bea3d9117ec2979e540718476b4c097ef11341e2db3802f",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.firstPastingTag",
+        "relation": "distinct",
+        "comparison": "Tag of first outer pasted step; takes same tag on some chain/context embeddings and is not invariant under genuine disjoint square."
+      },
+      {
+        "id": "1d561720c54fcf147a85a76fbcd8fcc17d453621b5127810eed7c650384dab85",
+        "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+        "source_blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.squareLeft_ne_right",
+        "relation": "distinct",
+        "comparison": "Raw syntactic inequality of the two genuine square orders, not structural quotient inequality between embedded and route-context paths."
+      },
+      {
+        "id": "3e31c5e400600c29004d03e494c840fdd4bebdba64ffe456753e0135e73529dc",
+        "path": "formal/Kuu/F112/PolygonNativeF55TypedSquareRouteComparisonP67.lean",
+        "source_blob": "9e41710f941f4d414d9b29c34348ff1188894508",
+        "declaration": "nativeF55SquareRouteClass_orders_eq",
+        "relation": "prerequisite",
+        "comparison": "Positive equality in existing square quotient for two embedded-local-rotation orders; not P90 route-level horizontal paths."
+      },
+      {
+        "id": "0fa263b338fbc6c9c89c45748cc2cc1fd94dfbc6fb48e18be4ef303092dbaa78",
+        "path": "formal/Kuu/F112/PolygonNativeF55TypedSquareRouteComparisonP67.lean",
+        "source_blob": "9e41710f941f4d414d9b29c34348ff1188894508",
+        "declaration": "nativeF55SquareStrictTarget_notInjective",
+        "relation": "distinct",
+        "comparison": "Conditional noninjectivity of strict square object assignment; not the new GK4E embedding obstruction."
+      },
+      {
+        "id": "6e37cd6f4b40fb7fc19ecc54265d8e823cb7a7e05821f71525f42e5c3ef86b8c",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4OPrimitiveSeamTransportCriterion.lean",
+        "source_blob": "e754eea17ab2fb09a48dc7398a7ac5d3c3d842df",
+        "declaration": "nativeGK4OIsPrimitive",
+        "relation": "prerequisite",
+        "comparison": "Seven primitive seam selector on actual witnesses."
+      },
+      {
+        "id": "74c4ba2d681a38a5172fc3b093cab4514ddfb2006e8597bb484127ad0f75aeb4",
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4OPrimitiveSeamTransportCriterion.lean",
+        "source_blob": "e754eea17ab2fb09a48dc7398a7ac5d3c3d842df",
+        "declaration": "nativeGK4O_all_seams_of_seven",
+        "relation": "distinct",
+        "comparison": "Requires a P92B quotient observer family, primitive invariance and four explicit equality-kernel congruences. Do not use as unconditional root-charge soundness; direct raw induction is simpler."
+      },
+      {
+        "id": "d455d2510f9a6f9d7320c29a2401d2a1163ec6bfa93b454df3daabe6b9e8dc5c",
+        "path": "formal/Kuu/F112/PolygonNativeF55C60InterchangeRouteObstructionP66.lean",
+        "source_blob": "45bff17dda5727576da3e45545b46545c17dc7a4",
+        "declaration": "nativeF55StructuralUnitQuotient_square_objects_distinct",
+        "relation": "distinct",
+        "comparison": "P64 identity-only categorical quotient preserves distinct raw square objects, not GK4E separation."
+      },
+      {
+        "id": "1fd2f51c65931bf8c905308d58b0c6c1b18b571481f81ab64b53c19caca40335",
+        "path": "formal/Kuu/F112/PolygonNativeF55C60InterchangeRouteObstructionP66.lean",
+        "source_blob": "45bff17dda5727576da3e45545b46545c17dc7a4",
+        "declaration": "nativeF55StructuralUnitSquareCell",
+        "relation": "prerequisite",
+        "comparison": "Genuine disjoint-square morphism between original embedded local rotation paths persists; do not erase this positive higher witness."
+      }
+    ]
+  },
+  "plan": {
+    "scope": "Narrow actual F54 root-local charge bridge, not global novelty. Reuse GK4N rawComparison_sound and raw_factor_iff_two_generators; no new quotient or weaker hypotheses.",
+    "required": "Bind target, assumptions, delta and consumer in actual v0.9 synthesis request. Preserve 191 exact source texts. Supplementary 475 and original F45 transport 440 remain unresolved; do not infer broad admission. Only a bound source-limited actual synthesis may generate/admit a candidate; real Lean MCP and direct Lean afterward."
+  },
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "candidate_generated": false,
+  "provider_called": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false
+}
