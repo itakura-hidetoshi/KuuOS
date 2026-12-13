@@ -1,0 +1,97 @@
+{
+  "schema": "kuuos.qi.v682.observer-separation-independent.local-byte-audit.v1",
+  "status": "AD_AF_DIAGNOSTIC_INDEPENDENT_BYTE_VERIFIED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "original": {
+    "run": 49164899537,
+    "job": 151242007184,
+    "head": "730b33cf5b0d3a567e45c336adda581b79dc8a37",
+    "runner": 1000449505,
+    "artifact": 16697800991,
+    "size": 71784,
+    "crc_count": 25,
+    "sha256": "c606f9e7a54ec1dfe1a900971a95755f19fcda1bcddc7f55dcfec313b23618e7",
+    "receipt_digest": "e5708908726b6e01adb0b020bb2493075bcb1207560673c570fba05b8a3d7b7f"
+  },
+  "independent": {
+    "run": 49166648241,
+    "job": 151247611743,
+    "head": "69833ed770bbc669ef7c1cc82616ce2578151109",
+    "runner": 1000449509,
+    "artifact": 16697987145,
+    "size": 60262,
+    "crc_count": 14,
+    "sha256": "be7fc7f21503dcdafcdc10f855f4a660600143e1b05078c4f51b37a94f26b251",
+    "receipt_digest": "0a464098b9d904547658bb8821aee77680fff9699ba726ca7826b444c9b0bed0",
+    "all_member_map_digest": "633cfb5596e0e9f0081453732c2a5020244d182a2bb36ac330b2dc02730463d3"
+  },
+  "exact_member_sha256": {
+    "ContextObserverSeparationDiagnostic.lean": "26df8ff449d3dc90d908ca1fd61cbc3ab97f141faf7d1bafc5e28277906e3b49",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "observer-separation-direct-lean.log": "70131bbc454fdacc360e79f1e2df22bd9a71d804474acaabce408a93fb666de2"
+  },
+  "review_binding": {
+    "artifact": 16681283448,
+    "recall_zip_sha256": "6b153e25198d1757782084c78b3edda05e19f663f5702ea0eac99ed4722e3104",
+    "recall_crc_count": 211,
+    "reviewed": 232,
+    "total": 721,
+    "unresolved": 489,
+    "sha256": "0e59933d9aaa8bad4f40abe601052370b6a65a7fa19be0edb18cd8c0fd6b777f",
+    "prior_167_rows_identical": true,
+    "worklist_exact_and_actual_source_blob_checks": 232
+  },
+  "AD_both": [
+    [
+      -2,
+      2
+    ],
+    -2
+  ],
+  "AF_left_then_right": [
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "AF_right_then_left": [
+    [
+      -1,
+      -1
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "true_reductions": 6,
+  "axioms": {
+    "nativeGK4AD_structural_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeGK4AF_leftContext": [],
+    "nativeGK4AF_rightContext": [],
+    "nativeGK4AF_structural_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeGK4AF_trans": [],
+    "nativeGK4EStructuralRouteClass_eq_iff": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "method": "Three actual artifacts downloaded via GitHub MCP; container SHA256, testzip, receipt digests, three raw byte comparisons, original/replay job runner binding, exact 232 worklist IDs and source Git blob checks, prior 167 prefix equality. No new Lean invocation in local audit.",
+  "new_theorems": 0,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "proof_authority": false
+}
