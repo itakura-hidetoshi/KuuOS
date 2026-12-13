@@ -1,0 +1,18 @@
+{
+  "authority": false,
+  "controller_changed": false,
+  "correlated_observations_combined": false,
+  "coverage": {
+    "candidate": {
+      "complete": true,
+      "observations": 8
+    },
+    "control": {
+      "complete": true,
+      "observations": 8
+    }
+  },
+  "performance_certified": false,
+  "status": "CANDIDATE_ACTIVE_PREFIX_PASS",
+  "within_cycle_learning_activated": false
+}

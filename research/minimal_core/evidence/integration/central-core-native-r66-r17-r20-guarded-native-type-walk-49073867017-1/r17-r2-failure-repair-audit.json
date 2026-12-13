@@ -1,0 +1,176 @@
+{
+  "authority": false,
+  "cache_budget_modified": false,
+  "child_saved_context_selftest": {
+    "authority": false,
+    "execution_permission": false,
+    "fabricated_contexts": false,
+    "live_native_reexecuted": false,
+    "native_certification": false,
+    "original_cases": [
+      {
+        "contexts": 2,
+        "kind": "old",
+        "mode": "normal",
+        "worker_pid": 23535
+      },
+      {
+        "contexts": 2,
+        "kind": "old",
+        "mode": "optimized",
+        "worker_pid": 24115
+      },
+      {
+        "contexts": 3,
+        "kind": "fresh",
+        "mode": "normal",
+        "worker_pid": 23561
+      },
+      {
+        "contexts": 3,
+        "kind": "fresh",
+        "mode": "optimized",
+        "worker_pid": 24134
+      }
+    ],
+    "original_files_modified": false,
+    "status": "SAVED_CONTEXT_DOMAIN_SELFTEST_PASS",
+    "synthetic_child_rows_created": false,
+    "wrong_domain_refusals": [
+      {
+        "actual_kind": "old",
+        "mode": "normal",
+        "requested_kind": "fresh"
+      },
+      {
+        "actual_kind": "old",
+        "mode": "optimized",
+        "requested_kind": "fresh"
+      },
+      {
+        "actual_kind": "fresh",
+        "mode": "normal",
+        "requested_kind": "old"
+      },
+      {
+        "actual_kind": "fresh",
+        "mode": "optimized",
+        "requested_kind": "old"
+      }
+    ]
+  },
+  "current_main_certified": false,
+  "execution_permission": false,
+  "failure_byte_audit": {
+    "artifact_id": 16622401170,
+    "candidate": "0e1dfd6e960ea07ea80fae4e4f6b07dd3eab4cc5",
+    "crc_pass": true,
+    "error": "r66r16:target_wait_and_native_cycle_binding",
+    "evidence_commit": "903376a5e26df37e2f21a5349ecacc7357bc26d1",
+    "evidence_subtree": "f8022b2a5f736b5d609558eeb57873b85526626c",
+    "failed_step": "Bind all R16 R2 bytes and reconstruct its diagnostic scope",
+    "full_result_absent": true,
+    "git_blob_files": 50,
+    "job_id": 150672893764,
+    "native_executed": false,
+    "receipt_blob": "775392aaa26d529b4e5460ac0c6af619c6844110",
+    "run_id": 48987068478,
+    "schema": "r66-r17-r1-failure-byte-audit-v1",
+    "sha256_files": 50,
+    "size_bytes": 667836,
+    "status": "R66_R17_HOLD",
+    "verification_step_outcome": "skipped",
+    "zip_sha256": "e63fe7fea0c4735108b1386d96b1fde5a69a437fbb1dfd6d99fa88460202d092"
+  },
+  "failure_trace": {
+    "error_trace": "Traceback (most recent call last):\n2026-12-12T14:47:17.0994153Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py\", line 455, in <module>\n2026-12-12T14:47:17.0995660Z     parent(*(Path(x).resolve() for x in sys.argv[2:]))\n2026-12-12T14:47:17.0997166Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_native_child_restoration.py\", line 135, in parent\n2026-12-12T14:47:17.0998653Z     base._r16_validate_stream(observation, ledger, cycle)\n2026-12-12T14:47:17.1000270Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r16_r2_native_process_cpu_observation.py\", line 160, in validate_current\n2026-12-12T14:47:17.1001877Z     result = validate(observation, ledger, cycle)\n2026-12-12T14:47:17.1002707Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-12T14:47:17.1004074Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py\", line 1803, in _r16_validate_stream\n2026-12-12T14:47:17.1004876Z     need(wait[\"pid\"] == header[\"target_pid\"]\n2026-12-12T14:47:17.1005520Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py\", line 45, in need\n2026-12-12T14:47:17.1006147Z     raise ValueError(\"r66r16:\" + why)\n2026-12-12T14:47:17.1006476Z ValueError: r66r16:target_wait_and_native_cycle_binding\n2026-12-12T14:47:17.1201979Z ##[error]Process completed with exit code 1.\n2026-12-12T14:47:17.1304520Z ",
+    "failure_run": 48987068478,
+    "job_id": 150672893764
+  },
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "historical_real_artifact_selftest": {
+    "authority": false,
+    "current_boot_substituted": false,
+    "current_clock_used": false,
+    "current_main_certified": false,
+    "exact_restoration_rechecked": true,
+    "execution_permission": false,
+    "generated_native_fixture_used": false,
+    "inclusive_cpu_usec": {
+      "normal": 171280057,
+      "optimized": 177052183
+    },
+    "independent_runner_certified": false,
+    "mutation_cases": 15,
+    "native_execution_performed": false,
+    "positive_roles": 8,
+    "production_activation": false,
+    "real_saved_artifact_used": true,
+    "rejected": {
+      "changed_interval_with_updated_stream_hash": "r66r17r2_saved_parent:saved_sampling_policy_and_source:normal",
+      "changed_role_audit": "r66r17r2_saved_parent:exact_saved_role_audit_rederived",
+      "end_before_collector": "r66r17r2_saved_parent:saved_clock_order_and_durations:normal",
+      "invented_qualification": "r66r17r2_saved_parent:saved_inclusive_budget:normal",
+      "relaxed_cpu_limit": "r66r17r2_saved_parent:saved_inclusive_budget:normal",
+      "undercharged_cpu": "r66r17r2_saved_parent:saved_inclusive_budget:normal",
+      "wrong_boot": "r66r17r2_saved_parent:saved_ledger_source_hashes_and_plan:normal",
+      "wrong_duration": "r66r17r2_saved_parent:saved_clock_order_and_durations:normal",
+      "wrong_head": "r66r17r2_saved_parent:saved_ledger_source_hashes_and_plan:normal",
+      "wrong_pid": "r66r17r2_saved_parent:saved_launcher_collector_target_identity:normal",
+      "wrong_role_identity": "native_worker_parent_saved",
+      "wrong_root": "r66r17r2_saved_parent:saved_ledger_source_hashes_and_plan:normal",
+      "wrong_runner": "r66r17r2_saved_parent:saved_ledger_source_hashes_and_plan:normal",
+      "wrong_source": "r66r17r2_saved_parent:saved_ledger_source_hashes_and_plan:normal",
+      "wrong_wait": "r66r17r2_saved_parent:saved_target_wait_binding:normal"
+    },
+    "schema": "r66-r17-r2-historical-parent-selftest-v1",
+    "status": "PASS"
+  },
+  "independent_runner_certified": false,
+  "live_code_modified": false,
+  "main": "0f1bc92f4460aec84d1265eb9a298633069d36a9",
+  "new_source_pins": {
+    "r66_r17_r2_child_report_audit.py": {
+      "bytes": 11679,
+      "git_blob": "601b31044a8cb4991951068ca3f42e5caadf2a2f",
+      "sha256": "44bfe47f0c7799512d965330cb6ba618ee1f88a005ade4f1fa33b9118677e24a"
+    },
+    "r66_r17_r2_historical_parent_audit.py": {
+      "bytes": 26526,
+      "git_blob": "972e2b644f0b6baae0ee7520addc64d7730668c7",
+      "sha256": "8977210ea871ce3ae63a7530f00106ffad32a5646359bd214efc7070eb3861af"
+    },
+    "r66_r17_r2_parent.py": {
+      "bytes": 8264,
+      "git_blob": "56d52347f4e789f22c4ae26c9e33863e4fb49e06",
+      "sha256": "9d1bc5af9200c853686cb5ae7bbb496534067706a5745a15390819782850d5cd"
+    }
+  },
+  "normal_optimized_selftests_identical": true,
+  "not_yet_verified": [
+    "R17 R2 fresh-runner Sandbox",
+    "real Native child observations",
+    "whole-cycle optimization",
+    "current main qualification",
+    "independent certification"
+  ],
+  "observed_at": "2026-12-12 14:57:28 UTC",
+  "parent": "903376a5e26df37e2f21a5349ecacc7357bc26d1",
+  "parent_tree": "00ca0da44a1951b95c3d3fffded30edfc6b3218a",
+  "production_activation": false,
+  "python_compile_optimizations": [
+    0,
+    1,
+    2
+  ],
+  "repair_scope": [
+    "saved R16 R2 boot and clock context",
+    "saved old/fresh service context domain"
+  ],
+  "resource_limits_modified": false,
+  "retained_original_live_entry_blob": "e563217cc3f92642edc717bee9998c5345dee07c",
+  "retained_original_live_integration_blob": "91ab2dc8cfd66aca4162e2d98e80ab5e861731c3",
+  "schema": "r66-r17-r2-failure-repair-audit-v1",
+  "selection_modified": false,
+  "workflow_bash_syntax_blocks": 30
+}

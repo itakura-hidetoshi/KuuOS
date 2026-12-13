@@ -1,0 +1,87 @@
+{
+  "admin_near_total_observed_max_ns": 24454445,
+  "admin_near_total_two_times_max_future_hypothesis_ns": 48908890,
+  "authority": false,
+  "correlation": {
+    "existing_controller": "Each callback starts from PRIOR=(0.5,0.5); each future posterior is saved separately, not applied to next callback",
+    "no_within_cycle_learning_activation": true,
+    "observations": "admin/read use cumulative process and archive CPU counters from the same Native worker",
+    "restriction": "Do not multiply admin/read likelihoods as independent or pool four worker traces as independent sampled data without an explicit justified model"
+  },
+  "cost_interpretation": {
+    "admin_partial": "outcome.measured_optional_cpu_ns_before_write ends before outcome serialization/write/fsync",
+    "cold_warm_confound": "R16 compiles the pinned R15 model lazily at first callback; all observed admin callbacks are first/cold and read callbacks are later/warm",
+    "delta": "following read prior_cpu minus admin initial prior_cpu minus admin partial; includes final outcome serialization/write/fsync and intervening tail",
+    "following_prior": "following read plan context.prior_cpu_ns contains admin finally process CPU accounting after outcome write/fsync",
+    "forecast_is_not_upper_bound": true,
+    "invalid_extrapolation": "Skipping admin moves model initialization into read; the observed warm-read cost cannot predict a cold read",
+    "near_total_excludes": "the final self.spent addition/assignment and callback return after final clock read",
+    "no_general_calibration": true,
+    "old_historical_outputs_not_modified": true,
+    "read_total_status": "NO_DATA_NO_FOLLOWING_ACCOUNTING_CONTEXT"
+  },
+  "current_main_certified": false,
+  "evidence_commit": "9d31661625a669885a20ac42482caa1e93f4d05d",
+  "execution_permission": false,
+  "independent_runner_certified": false,
+  "model_blob": "180d848f60aa26ac81f1ffda6cd7d06e597a856f",
+  "original_active_controller_blob": "64c5758873164c33aa6d7db165419c0f77dec724",
+  "performance_certified": false,
+  "production_activation": false,
+  "r18_design": {
+    "active_controller": "Retain exact pinned R16 ActiveObservation in both arms",
+    "cost_policy_changed": false,
+    "experimental_change": "Only actual Native observer R10 vs R14 under serializer NO_CHANGE",
+    "purpose": "Isolate observer effect; active cost refinement remains a documented future-only candidate",
+    "within_cycle_learning_changed": false
+  },
+  "schema": "r66-r17-r18-active-cost-design-review-v1",
+  "source_scope": "R16 saved worker sidecars from run 49064932533; reviewed original ActiveObservation.after_send and model()",
+  "status": "READ_ONLY_EXACT_SOURCE_REVIEW",
+  "worker_costs": [
+    {
+      "admin_near_full_cpu_ns": 14638330,
+      "admin_partial_ns": 14460608,
+      "admin_start_prior": 0,
+      "admin_write_and_remaining_ns": 177722,
+      "key": "normal-old",
+      "path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r16-native-active-inference-49064932533-1/r17-control-evidence/reexecution/replay/crash/r66-r17-r16-active-normal-28370.jsonl",
+      "read_partial_ns": 795034,
+      "read_prior_cpu_ns": 14638330,
+      "sha": "4dab5dfc3f36b59c96b1775cd6d53c4e59120f53"
+    },
+    {
+      "admin_near_full_cpu_ns": 14395134,
+      "admin_partial_ns": 14269500,
+      "admin_start_prior": 0,
+      "admin_write_and_remaining_ns": 125634,
+      "key": "normal-fresh",
+      "path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r16-native-active-inference-49064932533-1/r17-control-evidence/reexecution/replay/fresh/r66-r17-r16-active-normal-28431.jsonl",
+      "read_partial_ns": 718049,
+      "read_prior_cpu_ns": 14395134,
+      "sha": "53caadb890f613af2c62e448e127ab30c773cc2b"
+    },
+    {
+      "admin_near_full_cpu_ns": 24454445,
+      "admin_partial_ns": 24296751,
+      "admin_start_prior": 0,
+      "admin_write_and_remaining_ns": 157694,
+      "key": "optimized-old",
+      "path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r16-native-active-inference-49064932533-1/r17-control-evidence/reexecution/replay/crash/r66-r17-r16-active-optimized-28998.jsonl",
+      "read_partial_ns": 694927,
+      "read_prior_cpu_ns": 24454445,
+      "sha": "78882306e5fe04d8b7331d70eb2e3ae63ea14a13"
+    },
+    {
+      "admin_near_full_cpu_ns": 23910660,
+      "admin_partial_ns": 23758747,
+      "admin_start_prior": 0,
+      "admin_write_and_remaining_ns": 151913,
+      "key": "optimized-fresh",
+      "path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r16-native-active-inference-49064932533-1/r17-control-evidence/reexecution/replay/fresh/r66-r17-r16-active-optimized-29017.jsonl",
+      "read_partial_ns": 659210,
+      "read_prior_cpu_ns": 23910660,
+      "sha": "b54f28295f4124fb0bbb1ae533b6f82481fda07c"
+    }
+  ]
+}
