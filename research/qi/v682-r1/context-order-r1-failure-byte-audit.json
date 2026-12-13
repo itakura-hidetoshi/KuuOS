@@ -1,0 +1,41 @@
+{
+  "schema": "kuuos.qi.v682.context-order.r1.failure-audit.v1",
+  "status": "DIAGNOSTIC_ENVIRONMENT_FAILURE_NOT_LEAN_RESULT",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "failed_head": "821b809bc7067f00f1930c57b9712f3d6ab43368",
+  "run": 49138008478,
+  "job": 151156153393,
+  "artifact": 16686715645,
+  "zip_size": 21400,
+  "zip_sha256": "8178044d75b64b7363f127faedac6817f321e0a768db81b1d9682f134a5d5035",
+  "crc_count": 7,
+  "members": {
+    "cache-artifact.json": "4a51315b492ba6176723b35b0d82cc3cb76ff53777c8926d9177cdfbcb90fefe",
+    "cache-run.json": "c502cb825a87e492658852372813d9d695115d98e59645d201afe602e96bc8b6",
+    "cache-restore.log": "ffb7b4971fb1733fe261c83109314e94a993a341945b77e9a1e3e1bbfc940da8",
+    "main-ref.json": "41715a03f7c2f385b9ac22bff3ca7700a226a984c68957d19efa06cefebe2c3e",
+    "partial-review-binding.json": "367a9257840f0d81882961e1507345e3919439a34f9b5109f7697f90ef8139d2",
+    "recall-artifact.json": "6a8e78cf5ef38f8ec3b7cb361ed0bccd7606d150875e53f3fa815bafc23eab5c",
+    "recall-run.json": "523dca4dac72720b586ddd1aa54352ec7ee2f2ce7d353cdaa1e7c85ab8332dcb"
+  },
+  "partial_review_binding": {
+    "reviewed": 78,
+    "unresolved": 643,
+    "status": "PARTIAL_REVIEW_BINDING_CHECKED"
+  },
+  "job_failure": "fatal: cannot change to '.lake/packages/mathlib': No such file or directory",
+  "failure_time_utc": "2026-12-13T17:05:50.6207415Z",
+  "dependency_actions_cache_miss": true,
+  "canonical_artifact_restore_success": true,
+  "lean_bootstrap_success": true,
+  "direct_lean_log_present": false,
+  "lean_diagnostic_executed": false,
+  "repair": "Reuse successful v6.81 R2A dependency initialization: if mathlib checkout absent, lake update; if Mathlib.olean absent, lake exe cache get; verify actual mathlib HEAD and unchanged canonical source/pins; retain exact R1 diagnostic source and all 78 review bindings. Capture dependency restoration and direct Lean logs. Do not turn historical failure into success.",
+  "repair_reference": "18d0982ff6228cc31dbf1116469d00fca4c22f56",
+  "fixed_diagnostic_blob": "70510d764f4ebcf97c50bb643d31305bf250e65f",
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "proof_authority": false
+}
