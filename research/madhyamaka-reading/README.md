@@ -254,3 +254,4 @@
 - 10.14：[同一・離存・具備・二方向の所在](readings/10-14.md)・[Lean単体検査](verification/10-14-lean-web-01.md)。
 - 10.15：[論難を別の対象にどう移すか](readings/10-15.md)・[Lean単体検査](verification/10-15-lean-web-01.md)。
 - 10.16：[区別は独立自存を意味しない](readings/10-16.md)・[Lean単体検査](verification/10-16-lean-web-01.md)。観燃可燃品の最終偈。
+- 11.01：[初端が知られないことと無始](readings/11-01.md)・[Lean単体検査](verification/11-01-lean-web-01.md)。観本際品の冒頭。
