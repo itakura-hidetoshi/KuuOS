@@ -245,3 +245,4 @@
 - 10.05：[不要・不達・不滅を分ける](readings/10-05.md)・[Lean単体検査](verification/10-05-lean-web-01.md)。
 - 10.06：[反例と類推を分ける](readings/10-06.md)・[Lean単体検査](verification/10-06-lean-web-01.md)。
 - 10.07：[譬えが届かないことと、関係がないこと](readings/10-07.md)・[Lean単体検査](verification/10-07-lean-web-01.md)。
+- 10.08：[相待と先に成立していること](readings/10-08.md)・[Lean単体検査](verification/10-08-lean-web-01.md)。
