@@ -1,0 +1,30 @@
+{
+  "Native_supervisor_allowlists_changed": false,
+  "authority": false,
+  "candidate_saved_or_CI_started_by_this_local_record": false,
+  "current_main_certified": false,
+  "date_JST": "2026-12-13",
+  "environment_injection": false,
+  "fixed_Native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "full_Native_cycle_executed_locally": false,
+  "independent_runner_certified": false,
+  "measurement_or_selection_parameters_changed": false,
+  "observed_main": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "original_limits": {
+    "cpu_usec": 180000000,
+    "headroom_usec": 135000000,
+    "wall_ns": 240000000000
+  },
+  "parent": "6ac21ae70171bc7963e7116a5c15eda44b068325",
+  "parent_context_not_child_environment_observation": true,
+  "parent_tree": "938d60b1b5902fa9545cb0e2d24ff49519e0b7d7",
+  "performance_certified": false,
+  "prior_candidate": "2ba63937d6755c9133a8e97a38f70868f7537af8",
+  "prior_failure": "Runner identity lost at sanitized outer/inner/worker entry; no real Native cycle started",
+  "prior_run": 49041474538,
+  "prior_selection": "NO_CHANGE",
+  "regression": "Real main entry validators in PATH/LANG-only subprocesses, normal and -O; mismatched or absent context refused",
+  "repair": "Explicit live-only runner delegation after independent restoration plan, fresh kernel boot, original runner observation, actual verification checkout, exact trial and source/plan digests are revalidated",
+  "schema": "r66-r17-r11-runner-context-repair-design-v1",
+  "serializer_guards_changed": false
+}
