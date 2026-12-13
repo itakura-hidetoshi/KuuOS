@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 272, in <module>
+    elif op=="worker":worker(Path(sys.argv[2]).resolve(),Path(sys.argv[3]).resolve(),*sys.argv[4:])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 223, in worker
+    try:r28.worker(root,out,mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r28_native_parent_callsite_observation.py", line 220, in worker
+    memory=r10.memory_at(root)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 217, in memory_at
+    mm=GroupMemo(c,state["r6"],trial if not memos else "control",root);memos.append(mm);c.unpack=mm
+                   ~~~~~^^^^^^
+KeyError: 'r6'
+Traceback (most recent call last):
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 273, in <module>
+    elif op=="meter":meter(Path(sys.argv[2]).resolve(),Path(sys.argv[3]).resolve(),sys.argv[4],sys.argv[5],int(sys.argv[6]),int(sys.argv[7]),*sys.argv[8:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 243, in meter
+    need(v["refusal"] is None and v["drained"] is True and v["result"]=="OBSERVED_RESEARCH_ONLY"
+  File "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r30_exact_image_group_demand.py", line 32, in need
+    if not ok:raise ValueError("R30:"+reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: R30:resource_or_worker
