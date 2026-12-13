@@ -1,0 +1,31 @@
+{
+  "schema": "qi-v679-r2-sandbox-byte-audit-v1",
+  "run": 49068043262,
+  "job": 150934884594,
+  "artifact": 16657169577,
+  "head": "7f53982218685c73eaf1b000ec49ba4c0f609828",
+  "size": 36408245,
+  "sha256": "482ca8fc85398cdc0cc742a18b65c4e7fc883bc776d7ef12df6af0f5f1f506a4",
+  "crc_count": 116,
+  "all_crc_verified": true,
+  "receipt_digest": "a500420ae0d7aaca8549b2d75832845b56caa7ae3ebf574d0601518c7018bb66",
+  "compact_direct_digest": "d4e7ab9d2a2a865feba5b6ac58a6a2e459bfff0c88b51daffeaae537c6875eb5",
+  "mcp_digest": "cd9c51a237c13346ae22c4b5a3bedd8d74606a659174e0b477861ea5686da450",
+  "direct_log_sha256": [
+    "4005dbe1e0b8a34d6d7454c29fc3dab1e81ebe53acda54aa8d236586b1a84d6b",
+    "1bec283cafac7533684a083508a87c38766ea73c589017bdea321fd226fc0c3d",
+    "4cd0ac3e348d926b5510ec2012df64e57e418fa8bf184ee84cc993f8f5bcb462",
+    "fad5f33f1ac57164ade6ac85604b0fd2167cbfb7e60597982ad228711ac9648b",
+    "164d2f83415d4b800a1c81cac8b4191735121a6cb0ce01c432b9567af3a95958"
+  ],
+  "old_raw_hash_and_inventory_equal": 27,
+  "selected_direct_mcp_bindings_equal": 29,
+  "compiled_absent_only_restorations": 74,
+  "new_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "new_tree_derived_from_previous_entries_and_new_agents_blob": "066d0c86e6f54ee046e9eed844d64664b7b8c599",
+  "main_delta": "AGENTS.md only; independent CI verifies GitHub tree and exact source",
+  "independent_ci": false,
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false
+}
