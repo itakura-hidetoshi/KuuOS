@@ -1,0 +1,420 @@
+{
+  "schema": "kuuos.qi.v682.declaration-review-batch5.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall_artifact": 16681283448,
+  "recall_receipt_digest": "cf9e970fb6ea6a85e98fcfddf456675a349499f12ae632ed595b39c441811f76",
+  "worklist_sha256": "adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e",
+  "previous_binding": {
+    "artifact": 16697987145,
+    "member": "review-binding-232.json",
+    "sha256": "0e59933d9aaa8bad4f40abe601052370b6a65a7fa19be0edb18cd8c0fd6b777f",
+    "count": 232
+  },
+  "reviewed_entries": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 83,
+      "declaration": "nativeGK4GStructuralGrade",
+      "relation": "prerequisite",
+      "comparison": "Existing structural quotient grade uses actual witness of zero-rotation iff. Coarser than signed root charge; no equality-reflection or context lift."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 92,
+      "declaration": "nativeGK4GP92Grade",
+      "relation": "distinct",
+      "comparison": "Same grade on old P92B quotient with actual old witness soundness; not the structural quotient."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 116,
+      "declaration": "nativeGK4G_grading_commutes",
+      "relation": "distinct",
+      "comparison": "Projection Q→S preserves the Boolean grade on raw representatives, not an outer tree context square."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 128,
+      "declaration": "nativeGK4GStructuralGrade_unique",
+      "relation": "prerequisite",
+      "comparison": "Quotient induction proves unique observer with fixed raw values. Reuse universal descent pattern; no new witness from numerical equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 142,
+      "declaration": "nativeGK4GStructuralClasses_countable",
+      "relation": "distinct",
+      "comparison": "Countability uses explicit D/E object and all hom countability. Not needed for the proposed transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 246,
+      "declaration": "nativeGK4GStructuralSection",
+      "relation": "distinct",
+      "comparison": "Uses a witnessed physical rotation for false backtrack, zero tower for true. Section only of Boolean observer, not faithful raw history recovery."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 256,
+      "declaration": "nativeGK4GP92Section",
+      "relation": "distinct",
+      "comparison": "Constructs old P92B representatives for the two Boolean values, not the structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "line": 415,
+      "declaration": "nativeGK4G_physical_north_structural_countable_and_graded",
+      "relation": "distinct",
+      "comparison": "Specialized physical countability and surjectivity with actual north rotation and finite incidence sources. No contextual interchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 113,
+      "declaration": "nativeGK4KP92Option",
+      "relation": "distinct",
+      "comparison": "Old P92B observer retains leaf count only at rotation zero, otherwise none. Does not count signed root casts or distinguish root-vs-context embedding."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 128,
+      "declaration": "nativeGK4KP92Option_unique",
+      "relation": "distinct",
+      "comparison": "Unique lift of this particular raw option value through old quotient by representative induction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 141,
+      "declaration": "nativeGK4KP92Option_grade",
+      "relation": "distinct",
+      "comparison": "isSome equals the old zero-rotation Boolean by case split; not a comparison existence criterion."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 153,
+      "declaration": "nativeGK4KP92Option_some_pos",
+      "relation": "obstruction",
+      "comparison": "Positive count on every some value via actual raw leafCount positivity; relates to old missing unit, not signed root charge."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 168,
+      "declaration": "nativeGK4KP92Option_no_zero",
+      "relation": "obstruction",
+      "comparison": "No some 0 in old quotient, immediate from positive leaf count."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 220,
+      "declaration": "nativeGK4KP92Option_compose",
+      "relation": "distinct",
+      "comparison": "Option addition with absorbing none on old P92B composition, proved on two raw representatives. Not a unital structure."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 237,
+      "declaration": "nativeGK4KP92Option_some_compose",
+      "relation": "distinct",
+      "comparison": "Given two some values, composition adds their counts, using existing compose law."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 249,
+      "declaration": "nativeGK4KP92Option_none_left",
+      "relation": "distinct",
+      "comparison": "Absorption when left input has positive rotations; no context or witness construction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 259,
+      "declaration": "nativeGK4KP92Option_none_right",
+      "relation": "distinct",
+      "comparison": "Absorption when right input has positive rotations; no context or witness construction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4KOptionNatQuotientObserver.lean",
+      "blob": "d21254c6a5935e4bd618da57f7c68496834434ca",
+      "line": 273,
+      "declaration": "nativeGK4K_physical_north_P92B_no_zero",
+      "relation": "obstruction",
+      "comparison": "Physical specialization of absence of some zero. Does not prohibit structural GK4I units."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 74,
+      "declaration": "nativeGK4L_factor_iff_fiber_constant",
+      "relation": "prerequisite",
+      "comparison": "Universal factor iff constant on fibers of actual surjective Q→S, via selection of preimages. No implication that an observer is constant on fibers."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 105,
+      "declaration": "nativeGK4L_bool_grade_factors",
+      "relation": "distinct",
+      "comparison": "Reuses proved Boolean projection equality; does not provide full structural context transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 168,
+      "declaration": "nativeGK4L_some_iff_positive",
+      "relation": "distinct",
+      "comparison": "Every positive count attained by actual old unit tower; no countability assumption or raw filler generated."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 196,
+      "declaration": "nativeGK4L_option_not_fiber_constant",
+      "relation": "obstruction",
+      "comparison": "Actual tower 0 and 1 identified in S but separated by Option observer. Retain obstruction to transporting old finer data."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 210,
+      "declaration": "nativeGK4L_no_option_descent",
+      "relation": "obstruction",
+      "comparison": "Fiber criterion excludes every Option lift, not merely a chosen representative."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 223,
+      "declaration": "nativeGK4L_no_raw_structural_option",
+      "relation": "obstruction",
+      "comparison": "Raw-representative factor would descend to forbidden old quotient factor; no such lift."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 240,
+      "declaration": "nativeGK4L_bool_yes_option_no",
+      "relation": "obstruction",
+      "comparison": "Exact contrast of actual Boolean descent and unavailable finer option descent at same tree."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "line": 258,
+      "declaration": "nativeGK4L_physical_north_no_option_descent",
+      "relation": "obstruction",
+      "comparison": "Specializes nonfactorization at real physical north tree with no new assumptions."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 84,
+      "declaration": "nativeGK4MCanonicalLift",
+      "relation": "distinct",
+      "comparison": "Canonical lift of postprocessor through already-descended structural Boolean grade. Not a map between original stage categories."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 90,
+      "declaration": "nativeGK4M_shadow_correct",
+      "relation": "prerequisite",
+      "comparison": "With positive-some constancy, case split on old option and grade law gives factor value. Only a conditional numerical result."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 110,
+      "declaration": "nativeGK4M_canonical_factor_correct",
+      "relation": "prerequisite",
+      "comparison": "Under that constancy, Boolean grade projection law gives actual factor equation Q→S."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 129,
+      "declaration": "nativeGK4M_postprocess_factor_iff",
+      "relation": "prerequisite",
+      "comparison": "Necessity via every unit tower collapsing in S; sufficiency via Boolean lift. Exact condition for this observer family only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 163,
+      "declaration": "nativeGK4M_postprocess_factor_iff_pairwise",
+      "relation": "distinct",
+      "comparison": "Reexpresses positive-some constancy pairwise by specializing index 1. No general root-charge constraint."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 182,
+      "declaration": "nativeGK4M_factor_unique",
+      "relation": "prerequisite",
+      "comparison": "Q→S surjectivity implies uniqueness of any two factors with same pullback."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 204,
+      "declaration": "nativeGK4M_factor_canonical_unique",
+      "relation": "distinct",
+      "comparison": "Specializes uniqueness to the canonical Boolean factor with positive-some constancy."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 219,
+      "declaration": "nativeGK4M_isSome_descends",
+      "relation": "distinct",
+      "comparison": "Reuses Option/Boolean agreement and existing grade factorization; not a proof of source comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 230,
+      "declaration": "nativeGK4M_identity_postprocess_not_factor",
+      "relation": "obstruction",
+      "comparison": "Identity postprocessor fails positive-some condition at 1 and 2."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "line": 248,
+      "declaration": "nativeGK4M_physical_north_postprocess_factor_iff",
+      "relation": "distinct",
+      "comparison": "Exact same postprocessor classification on genuine physical north self-Hom. No F45 node functor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 46,
+      "declaration": "nativeGK4QOfClass",
+      "relation": "distinct",
+      "comparison": "Dependent subtype of observer values attained by actual old P92B classes. Not the witness-existence structural quotient."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 77,
+      "declaration": "nativeGK4Q_map_compose",
+      "relation": "prerequisite",
+      "comparison": "Assumed raw observation multiplication law extended to old quotient by representative induction, not a new witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 101,
+      "declaration": "nativeGK4Q_map_leftContext",
+      "relation": "prerequisite",
+      "comparison": "Given observation action laws, computes value after existing P93 old left-context map. Does not lift all structural F55 tags."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 125,
+      "declaration": "nativeGK4Q_map_rightContext",
+      "relation": "prerequisite",
+      "comparison": "Right analogue, using actual P93 right-context map with same conditional laws."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 176,
+      "declaration": "nativeGK4QImageCompose_ofClass",
+      "relation": "distinct",
+      "comparison": "Image composition agrees with old P92B composition on representatives by Subtype.ext. Not true source equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 200,
+      "declaration": "nativeGK4QImageCompose_unique",
+      "relation": "prerequisite",
+      "comparison": "Surjectivity onto attained image forces any compatible binary operation to be unique. This is not a construction of a bifunctor on S."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 282,
+      "declaration": "nativeGK4QImageLeftContext_ofClass",
+      "relation": "prerequisite",
+      "comparison": "Image action matches actual old left context on attained classes; conditional observer-level transport only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 330,
+      "declaration": "nativeGK4QImageRightContext_ofClass",
+      "relation": "prerequisite",
+      "comparison": "Corresponding right action law on attained image, not full structural witness lift."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 352,
+      "declaration": "nativeGK4QImageLeftContext_unique",
+      "relation": "prerequisite",
+      "comparison": "Unique image context from surjective old projection under the specified action laws."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "line": 378,
+      "declaration": "nativeGK4QImageRightContext_unique",
+      "relation": "prerequisite",
+      "comparison": "Right image context uniqueness with actual old representatives. No converse from observation equality to comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4RObservedUnitsVsSourceNoGo.lean",
+      "blob": "97a14c5876e4d3c8e293e9012031d6bf6877a9f5",
+      "line": 170,
+      "declaration": "nativeGK4RBool_unital_image_but_no_source_identity",
+      "relation": "obstruction",
+      "comparison": "Both Boolean image units hold while no two-sided identity exists in actual old P92B self-Hom; uses GK4J no left identity."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4RObservedUnitsVsSourceNoGo.lean",
+      "blob": "97a14c5876e4d3c8e293e9012031d6bf6877a9f5",
+      "line": 187,
+      "declaration": "nativeGK4RBool_specific_source_unit_not_left",
+      "relation": "obstruction",
+      "comparison": "Selected old zero-chain class fails left unit even though its image is unital."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4RObservedUnitsVsSourceNoGo.lean",
+      "blob": "97a14c5876e4d3c8e293e9012031d6bf6877a9f5",
+      "line": 294,
+      "declaration": "nativeGK4R_physical_north_boolean_observed_unit",
+      "relation": "obstruction",
+      "comparison": "Physical specialization of Boolean observed unit with actual source no-unit. No authorization to add equations to old presentation."
+    }
+  ],
+  "additional_review_count": 49,
+  "cumulative_review_count": 281,
+  "remaining_declaration_count": 440,
+  "review_binding_pending": true,
+  "method": "Read actual exact-source worklist and the corresponding extracted source definitions, hypotheses and proof paths in fixed recall ZIP. Named declarations compared against witness-level F45 transport, not automatically discharged by the observation. Formal review admission remains incomplete.",
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "external_model_called": false
+}
