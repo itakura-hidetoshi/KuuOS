@@ -238,3 +238,4 @@
 - 09.10：[先行条件と、それを取る者](readings/09-10.md)・[Lean単体検査](verification/09-10-lean-web-01.md)。
 - 09.11：[本住の否定はどこまで及ぶか](readings/09-11.md)・[Lean単体検査](verification/09-11-lean-web-01.md)。
 - 09.12：[三時の被覆と、各時の否定](readings/09-12.md)・[Lean単体検査](verification/09-12-lean-web-01.md)。観本住品の最終偈。
+- 10.01：[役割、別異性、独立性、言説](readings/10-01.md)・[Lean単体検査](verification/10-01-lean-web-01.md)。
