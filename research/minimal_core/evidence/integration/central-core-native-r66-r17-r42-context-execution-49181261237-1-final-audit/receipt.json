@@ -1,0 +1,29 @@
+{
+  "adoption": false,
+  "artifact_digest": "60fdcfd0cf66610840363c2a60ba6b6ef22e30875e0effe6f0fdf97ba3cea0dc",
+  "artifact_id": "16704093638",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "bc86c40afc0d8878bb6bdbd2620809ef5cdcc027",
+  "evidence_tree": "dc99217e9c91317596c3a9b690e12f3b47683a64",
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "3e7a12529d59d3aa73937b4912afc8640b0a1bb1203a11ee3c098dd76d12a35d"
+  },
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "new_worker_trials": null,
+  "observed_main": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49181261237",
+  "runner": "GitHub Actions 1000449546",
+  "status": "R42_CONTEXT_EXECUTION_SANDBOX_FAILURE",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "failure",
+    "UPLOAD": "success"
+  },
+  "tested_head": "0287d2380fdde1dbffbb9ed471bce11b8ef3e6bf",
+  "zip_audit_legacy_label": "R37_UPLOADED_ZIP_PASS"
+}
