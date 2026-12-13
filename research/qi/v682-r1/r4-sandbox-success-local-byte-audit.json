@@ -1,0 +1,50 @@
+{
+  "schema": "kuuos.qi.v682.r4.sandbox.local-byte-audit.v1",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "run": 49178139275,
+  "job": 151284356629,
+  "runner_id": 1000449532,
+  "head": "f4a539615ea22d00dca9b4bed025757287867626",
+  "completed_at": "2026-12-13T23:25:23Z",
+  "artifact": {
+    "id": 16703560619,
+    "size": 170815,
+    "sha256": "3f755397d6ae28400a3ca6ef5307d434b6ee8b7de668f7cfd75df5e07a39dd95",
+    "crc_members": 37,
+    "all_member_map_digest": "59367d307162cc32363a241ffd05423105223985d9cb57f9ac24aa096aa92e97"
+  },
+  "receipt_sha256": "24d020454d3b2d1cbadabc3f686d06b53bde4dcb29f85a336bcff4a4e0dd1bcd",
+  "receipt_canonical_digest": "e60d9636e21c5d1a95dd688b2d3daef53476055eccd430ef07da7f328f2de597",
+  "candidate_digest": "80a21e49afde92a1de22c14a3eceda82ceb09dcda8105d2f3cff95d4dda616c2",
+  "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+  "source_sha256": "51a1e7aeff9c1722a827822fec9b016c3ea298d83b06d51a6f73b6c3af614cfb",
+  "patch_sha256": "05721733a9143bd197ad62531064bf4a61241595485f352c6ee6970212d00b0d",
+  "actual_local_audit": {
+    "crc_all_members": true,
+    "r1_r3_r4_source_patch_equal": true,
+    "raw_mcp_complete": true,
+    "individual_theorems": 9,
+    "declarations": 10,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "axiom_digest": "9c234f75167a60902d60ef5898fb5d0e7f0a0dce9e775b75ef34720d2429e8b6",
+    "errors": 0,
+    "warnings": 0,
+    "sorryAx": 0,
+    "patch_apply_checks": 16,
+    "patch_post_checks": 8,
+    "mcp_seconds": 18.462032842999974,
+    "direct_seconds": 3.227091606999977,
+    "leaf_bytes": 413608,
+    "leaf_sha256": "d20eac6f807d1c898d86b5cda3615a73ca294c8bf4ee27152eb238c24bf76d75"
+  },
+  "scope": "Sandbox success only; 10 declarations of unchanged R1 root-charge bridge. Left/right local-vs-route-context comparison absence and left square vs P90 horizontal quotient inequality; no global strict 3/n or hyperdescent claim. Supplemental 475 and original transport 440 unresolved.",
+  "next": "Separate runner independent evaluation reuses exact admitted patch and verifies prior R4 raw evidence without using prior leaf for compilation; compare exact declarations, axioms, dependencies, source, and patch; leaf-byte equality optional.",
+  "independent_ci": false,
+  "proof_authority": false,
+  "merge_authority": false,
+  "canonical_modified": false
+}
