@@ -1,0 +1,58 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "fixture-stage.json": "d5a1c7737a7b512517b5af2dbb8be91f4cb9ad9e39fc5ff24483a02954a88422",
+    "preflight-normal.json": "c51c525f90634db2a32cefccca2a16725cf29715e99949617a350d476559071b",
+    "preflight-optimized.json": "2dde66ee06c718ac0c0b4328d709e583744742d44e9eddfd366c55964f38a1ce",
+    "r30-independent-audit.json": "25cef0b72f42cd1914cd9463ebeda99d812b1f6531dcd95bee5c3f77dca53c47",
+    "r66_r17_r31_parent_integration_bridge.py": "fbe3071bb7d1369c579dafa7ecf8f16ed3a6e43acbd0e429216d8167d651628b",
+    "r66_r17_r31_parent_integration_bridge_20261213.md": "b2cbb8461caf84d3a212de12dff424c71167636cdb567a105ba597aa5ff3d5b1",
+    "result.json": "13fcd1a7edfc27c6beca9cdfbbe6cb59569227917c41ba7e24b9ba34bec521c7",
+    "source-contract.json": "58b3dc0ad3ed32566cd9513d6916c8fef99183145e74b86243ed21bb7ede42a4"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "configurations_per_mode": 7,
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "exact_fixture_roots": 25,
+    "execution_permission": false,
+    "full_cycle_obstruction": [
+      "R20 observer arms differ",
+      "R20 original budget audit requires explicit tightened extension"
+    ],
+    "future_only": true,
+    "independent_runner_certified": false,
+    "matched_arm_full_cycle_preparation_required": true,
+    "native_whole_cycle_executed": false,
+    "performance_certified": false,
+    "prior_independent_result_retained": true,
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "status": "R31_PARENT_BRIDGE_PREFLIGHT_COMPLETE",
+    "whole_cycle_performance": "NO_DATA"
+  },
+  "run_id": "49111775468",
+  "runner": "GitHub Actions 1000449474",
+  "status": "R31_PARENT_BRIDGE_PREFLIGHT_COMPLETE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "success",
+    "MEASURE": "success",
+    "STAGE": "success"
+  },
+  "tested_head": "4d432611dc02b027281393b2b76e2fec49288ac5"
+}
