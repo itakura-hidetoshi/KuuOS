@@ -1,0 +1,55 @@
+{
+  "schema": "qi-v679-r2-formal-merge-observation-v1",
+  "pr": 3763,
+  "merge_method": "merge",
+  "merged_at": "2026-12-13T07:51:23Z",
+  "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "ordered_parents": [
+    "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+    "25c0addb88ffd01ac73010cdfcfc6903db67e13e"
+  ],
+  "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "test_merge": "eb3e6e2bcf8b6e497c22533a51beea032e7fd12b",
+  "test_merge_tree_equal": true,
+  "source_blob": "7ecd62c4413a89221421c155524fdcff2638a59c",
+  "source_path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+  "source_lines": 54,
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4"
+  },
+  "governance": {
+    "run": 49081945310,
+    "conclusion": "success",
+    "evidence_commit": "d5fba9ff54c51e2c2c830aaa6ffe2b4e3d09ba3d"
+  },
+  "postmerge_runs": {
+    "canonical_cache": {
+      "id": 49083969297,
+      "status": "in_progress"
+    },
+    "library_index": {
+      "id": 49083969331,
+      "status": "in_progress"
+    },
+    "formal": {
+      "id": 49083969326,
+      "status": "in_progress"
+    },
+    "runtime": {
+      "id": 49083969286,
+      "status": "in_progress"
+    },
+    "sharded_governance": {
+      "id": 49083969333,
+      "status": "queued"
+    }
+  },
+  "boundaries": {
+    "publication_confirmed": false,
+    "new_scope_kernel_packet_confirmed": false,
+    "new_candidate_generated": false
+  }
+}
