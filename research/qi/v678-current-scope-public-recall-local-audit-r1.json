@@ -1,0 +1,58 @@
+{
+  "status": "LOCAL_PUBLIC_CURRENT_RECALL_MATCH",
+  "seconds": 180.486,
+  "packet_digest": "2ba490addcc322542a267681f811232a4cfe73dcf688848bb40f5e80f43d1e35",
+  "queries": {
+    "current-recall-inverse-weight.json": {
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "match": 0,
+      "unknown": 43,
+      "digest": "3a23f45b8f0561ba52adfa10ba60374b4c069be61ed9111c24934b16156b074b"
+    },
+    "current-recall-isiso-weight.json": {
+      "status": "HOLD_LEXICAL_RECALL",
+      "match": 0,
+      "unknown": 0,
+      "digest": "8a6327b30df7597304a841f811d3ad241291e9b772700546dde8b0a7cca6b666"
+    },
+    "current-recall-native-assoc.json": {
+      "status": "HOLD_LEXICAL_RECALL",
+      "match": 0,
+      "unknown": 0,
+      "digest": "8b6f647656a50207792883a2819130e5be98141b3e2c5c9984f0f0d29ad2063d"
+    },
+    "current-recall-native-unit.json": {
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "match": 0,
+      "unknown": 88,
+      "digest": "c1e68f7c4c6d72bd7e5cdd3db3d82d40d8177f42fd5113dab82a451cbba7f208"
+    },
+    "current-recall-observer.json": {
+      "status": "CURRENT_KERNEL_REVIEW_REQUIRED",
+      "match": 12,
+      "unknown": 1,
+      "digest": "317a7e94431cc828fdea1bcadb07153c33578b4cddcbddafb1fd360f10747ce7"
+    },
+    "current-recall-strict-inverse.json": {
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "match": 0,
+      "unknown": 11,
+      "digest": "9fecea38a2e6b704994483511137f476bcb65e3eef0aba31d0ba34443a9b416c"
+    },
+    "current-recall-strict-isomorphism.json": {
+      "status": "HOLD_LEXICAL_RECALL",
+      "match": 0,
+      "unknown": 0,
+      "digest": "7d9ee94b05987224160e917b80302f421394d87966aead49fad00bea28bdeb8c"
+    },
+    "current-recall-zero-weight.json": {
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "match": 0,
+      "unknown": 9,
+      "digest": "022ed62e9867c7eccd0476276d5d7834fe5493984312e7bac1059102b8a56bff"
+    }
+  },
+  "independent_ci": false,
+  "research_admission_granted": false,
+  "candidate_generated": false
+}

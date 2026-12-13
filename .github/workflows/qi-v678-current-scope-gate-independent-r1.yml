@@ -1,0 +1,66 @@
+name: Qi v6.78 R1 selected current-scope gate verification
+on:
+  push:
+    branches:
+      - validation/qi-v678-current-scope-gate-independent-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: proposal
+      - uses: actions/checkout@v6
+        with:
+          ref: dac30d758687068bb4b3816d3847077323d26aa1
+          persist-credentials: false
+          path: canonical
+      - name: Retrieve fixed published packet and actual runner metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/qi-v678-current-scope-gate-inputs"
+          mkdir "$evidence"
+          mkdir "$RUNNER_TEMP/qi-v678-current-scope-gate"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49047260475" > "$evidence/packet-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49047260475/attempts/1/jobs?per_page=100" > "$evidence/packet-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16647926737" > "$evidence/packet-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16647926737/zip" > "$evidence/packet.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$evidence/current-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$evidence/current-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/contents/research/qi/v678-scope-refresh-r1-observation.json?ref=047641fe7aed267d6df796eadc8408fc47fbeef2" > "$evidence/observation-content.json"
+          python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          evidence = Path(os.environ['RUNNER_TEMP']) / 'qi-v678-current-scope-gate-inputs'
+          obj = json.loads((evidence / 'observation-content.json').read_text())
+          assert obj['sha'] == '6f9e8981da88de6925f0bfab1de66a54a687dfbe'
+          (evidence / 'observation.json').write_bytes(base64.b64decode(obj['content']))
+          PY
+      - name: Rebuild public recall and verify the research route with no candidate
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/qi-v678-current-scope-gate"
+          python3 -m py_compile proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_6.py proposal/scripts/qi_v678_current_scope_gate_independent_r1.py
+          python3 proposal/scripts/qi_v678_current_scope_gate_independent_r1.py \
+            --canonical canonical --proposal proposal \
+            --lookup proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_6.py \
+            --observation "$RUNNER_TEMP/qi-v678-current-scope-gate-inputs/observation.json" \
+            --inputs "$RUNNER_TEMP/qi-v678-current-scope-gate-inputs" \
+            --out "$output" 2>&1 | tee "$output/verification.log"
+      - name: Preserve actual verification and refusal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-current-scope-gate-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v678-current-scope-gate/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,102 @@
+{
+  "actual_mathematical_research_admission": false,
+  "artifact": {
+    "crc_entries": 19,
+    "crc_failures": 0,
+    "id": 16647926737,
+    "sha256": "4bed862e52643d55470fdfde40a1859520a3ff1f86d6b7c7fbc65da4982dc3ed",
+    "size": 111889,
+    "uncompressed_bytes": 1132968
+  },
+  "candidate_generated": false,
+  "certified_scope": "Selected current-scope direct kernel observations and exact current lexical binding; full raw type evidence retained in fixed independent artifact.",
+  "construction_receipt_digest": "37e8bc7a9875931726af6b7e04eec83e563cfb51debe37804ffb8b1cadc64db1",
+  "current_count": 14,
+  "execution_authority": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "historical_count": 13,
+  "independent_research_route_ci": false,
+  "merge_authority": false,
+  "novelty_certified": false,
+  "old_v05_gate_status": "HOLD_REOBSERVE_KERNEL",
+  "packet_construction": {
+    "attempt": 1,
+    "completed_at": "2026-12-13T00:45:53Z",
+    "conclusion": "success",
+    "head": "0108034e650cd4a172f5653cd5f06519ec71c24f",
+    "job": 150867576289,
+    "run": 49047260475,
+    "runner": 1000449305
+  },
+  "packet_digest": "2ba490addcc322542a267681f811232a4cfe73dcf688848bb40f5e80f43d1e35",
+  "proof_authority": false,
+  "protected_pr": {
+    "draft": true,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+    "number": 1558,
+    "state": "open"
+  },
+  "queries": {
+    "inverse-weight": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "3a23f45b8f0561ba52adfa10ba60374b4c069be61ed9111c24934b16156b074b",
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "unobserved": 43
+    },
+    "isiso-weight": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "8a6327b30df7597304a841f811d3ad241291e9b772700546dde8b0a7cca6b666",
+      "status": "HOLD_LEXICAL_RECALL",
+      "unobserved": 0
+    },
+    "native-assoc": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "8b6f647656a50207792883a2819130e5be98141b3e2c5c9984f0f0d29ad2063d",
+      "status": "HOLD_LEXICAL_RECALL",
+      "unobserved": 0
+    },
+    "native-unit": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "c1e68f7c4c6d72bd7e5cdd3db3d82d40d8177f42fd5113dab82a451cbba7f208",
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "unobserved": 88
+    },
+    "observer": {
+      "matched": 12,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "317a7e94431cc828fdea1bcadb07153c33578b4cddcbddafb1fd360f10747ce7",
+      "status": "CURRENT_KERNEL_REVIEW_REQUIRED",
+      "unobserved": 1
+    },
+    "strict-inverse": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "9fecea38a2e6b704994483511137f476bcb65e3eef0aba31d0ba34443a9b416c",
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "unobserved": 11
+    },
+    "strict-isomorphism": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "7d9ee94b05987224160e917b80302f421394d87966aead49fad00bea28bdeb8c",
+      "status": "HOLD_LEXICAL_RECALL",
+      "unobserved": 0
+    },
+    "zero-weight": {
+      "matched": 0,
+      "old_status": "HOLD_REOBSERVE_KERNEL",
+      "receipt_digest": "022ed62e9867c7eccd0476276d5d7834fe5493984312e7bac1059102b8a56bff",
+      "status": "NO_DATA_KERNEL_LEXICAL_REVIEW_ONLY",
+      "unobserved": 9
+    }
+  },
+  "schema": "kuuos.qi.v678.current_scope_packet_publication_audit.r1",
+  "selected_count": 27,
+  "source_head": "dac30d758687068bb4b3816d3847077323d26aa1",
+  "source_tree": "57741fbcd5075cad151a5a8b3700e6e0305bccf0",
+  "status": "PACKET_CONSTRUCTION_PUBLICATION_VERIFIED"
+}
