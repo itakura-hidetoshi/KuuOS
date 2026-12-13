@@ -1,0 +1,58 @@
+name: Qi v6.82 R1 root-local context charge prior-proof recall
+on:
+  push:
+    branches:
+      - validation/qi-v682-root-local-charge-recall-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve four exact certified artifacts and main binding
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v682-root-context-inputs"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" art="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$art/zip" > "$a/$label.zip"
+          }
+          retrieve old-review 49166648241 16697987145
+          retrieve recall 49126395858 16681283448
+          retrieve catalog 49083969331 16663886099
+          retrieve packet 49119471898 16678522694
+      - name: Verify all 281 review bindings and obtain exact root-context research recall
+        run: |
+          set -euo pipefail
+          python3 -m py_compile harness/scripts/qi_v682_root_local_charge_recall_r1.py
+          python3 harness/scripts/qi_v682_root_local_charge_recall_r1.py canonical harness "$RUNNER_TEMP/qi-v682-root-context-inputs" "$RUNNER_TEMP/qi-v682-root-context-recall"
+      - name: Preserve review bindings, exact source inventory and actual gate HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-root-context-recall-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-root-context-recall/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
