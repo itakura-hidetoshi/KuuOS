@@ -1,0 +1,104 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "all_counts": {
+    "authenticate": 192,
+    "replay_rows": 16,
+    "seal": 1163,
+    "step": 192
+  },
+  "archive_stats": {
+    "bypasses": 0,
+    "calls": 61,
+    "entries": 16,
+    "hits": 13,
+    "peak_accounted_cache_bytes": 2869317,
+    "recheck_calls": 1
+  },
+  "arm": "candidate",
+  "authority": false,
+  "boot": "0c13164d-21a9-416b-8d86-63d48ed5cf24",
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "entry_latch": {
+    "active": false,
+    "entries": 7,
+    "exits": 7,
+    "full_stack_walk_per_seal": false,
+    "observer_depth_read_only": true,
+    "outside_record_calls": 3
+  },
+  "excluded_current_reads": true,
+  "excluded_direct_replay": true,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "live_child_attachment_installed": false,
+  "mode": "normal",
+  "native_whole_cycle_executed": false,
+  "original_native_serve_executed": false,
+  "outside": {
+    "direct_replay_exact": true,
+    "external_checkpoint_refusal": true,
+    "provider_calls": 7,
+    "read_digests": {
+      "r18-initial": "aaea6388cbb5f1baa2e1f75cf399e0fd0181d1ce38fe53d0c7968b23c74d6c1a",
+      "r22-first-g3": "c125fbf78a706786af77704c337111333e3037933da8b43ce958e63fdd3631f5"
+    },
+    "sqlite_bytes_unchanged": true
+  },
+  "outside_cpu_ns": 66932666,
+  "parent_pid": 2624,
+  "performance_certified": false,
+  "pid": 2647,
+  "process_local": true,
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "reservation": {
+    "child_bytes": 4194304,
+    "child_entries": 16,
+    "group_bytes": 8388608,
+    "group_entries": 64,
+    "parent_cache_results_transferred": false,
+    "parse_bytes": 8388608,
+    "parse_entries": 16,
+    "restore_bytes": 8388608,
+    "restore_entries": 16,
+    "seal_bytes": 4194304,
+    "seal_entries": 32,
+    "shared_bytes": 33554432,
+    "shared_entries": 368,
+    "simultaneous_wrapper_child": true
+  },
+  "round": 2,
+  "scope": "AuthenticatedArchive.__init__ -> replay_record -> restore -> replay_archive -> replay_rows -> original typed seal",
+  "seal_stats": {
+    "calls": 362,
+    "evictions": 256,
+    "hits": 74,
+    "key_bytes": 1674715,
+    "key_cpu_ns": 4140229,
+    "misses": 288,
+    "peak_bytes": 414363,
+    "peak_entries": 32,
+    "rechecks": 1
+  },
+  "startup_counts": {
+    "authenticate": 92,
+    "replay_rows": 7,
+    "seal": 585,
+    "step": 92
+  },
+  "startup_cpu_ns": 185759551,
+  "states_sha256": {
+    "r18-independent": "0eac3a76337ff4fe972997ae90037f7549fd1b2ec0d9297c7f2850abc2b87d1e",
+    "r18-initial": "2ce6135dba89962f4995e35489578c28548c53f6344caf55741c4e7f6cbcd432",
+    "r21": "4e6a7835c8889e44b3a07efb9a4aacb3a240c39dde31a245ff8461709b8224bc",
+    "r22-first-g3": "070d05532bdc82b230507b25e7fbe92c343d5de9f9dd6fc8148720206025f551",
+    "r22-first-g4": "b85081c5e6f6badf273c8dfcaadc84cec39ebb406a8484d17b0bdec3c53b8940",
+    "r22-independent-g3": "85cf1587dd39cdc841dcfa74037eacff757d4da54ced021d0e4fc48ac5d74a9f",
+    "r22-independent-g4": "d03b9d4713a810f9e0a12d0da4128f4763a4e4d719ce5ad2fb95783c6872563a"
+  },
+  "status": "R36_ARCHIVE_ENTRY_LATCH_PASS",
+  "total_probe_cpu_ns": 372661940
+}
