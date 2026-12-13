@@ -1,0 +1,30 @@
+{
+  "schema": "qi-v679-published-v07-archive-audit-and-derived-bridge-plan-v1",
+  "publication": {
+    "run": 49073375448,
+    "job": 150951800794,
+    "artifact": 16658399141,
+    "head": "8c2f76164670cd16414856cc5674607233879095",
+    "size": 152703,
+    "sha256": "ed482436203d2a286089cf9414fb8e0a9a1fbb47ef4681fd2f3c9c43011f7608",
+    "crc_count": 30,
+    "all_crc_verified": true,
+    "packet_digest": "bbda8d33d1c98fc893c886f874ab9d568adc6862fc4a8a58a728d5511c088c71",
+    "construction_receipt": "3d7b408cb6234e41eb19cbf212caff70f13a95039267afdd94448c16c59e5079"
+  },
+  "source_head": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "source_tree": "066d0c86e6f54ee046e9eed844d64664b7b8c599",
+  "prior_union_count": 162,
+  "current_union_count": 164,
+  "prior_ids_lost": 0,
+  "new_hits": [
+    "selectedV678ZeroWeightStep",
+    "selectedV678ZeroWeightEqToHom"
+  ],
+  "target": "IsIso u ↔ selectedV677Weight f g u = 0",
+  "disposition": "derived typed bridge, no novelty claim",
+  "next": "Independent replay of fixed v0.7 then actual current-source review and DEFER preflight, no candidate yet",
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false
+}
