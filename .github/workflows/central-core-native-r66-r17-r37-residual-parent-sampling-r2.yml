@@ -1,0 +1,221 @@
+name: Central Core Native R66 R17 R37 R2 residual parent sampling Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r37-residual-parent-sampling-r2.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SRC: research/minimal_core/integration/r66_r17_r37_residual_parent_sampling_r2.py
+      ORIGINAL: research/minimal_core/integration/r66_r17_r37_residual_parent_sampling.py
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PIN_MAIN: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact append-only observation and retain R30 and R36 evidence
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r37-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = '4ba7f966fef319ef66231fc724b9c72f26b87757'
+          test "$(git rev-parse HEAD^^{tree})" = 'b1874caad197ab71aab3bb77b58df27e7352962d'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SRC" 'research/minimal_core/analysis/r66_r17_r37_residual_parent_sampling_r2_20261214.md' '.github/workflows/central-core-native-r66-r17-r37-residual-parent-sampling-r2.yml' | sort)"
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object "$ORIGINAL")" = '7e592d92b4bb364fd096a7080a8d53ceb09bd08d'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r37-residual-parent-sampling.yml)" = '7f8c6e640a1c67f9ad7db45f10a63c2b521d6016'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r30_exact_image_group_demand_r2.py)" = '31206b96ef7c6c1243de45d5de9e7f1af09d9b55'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r31_parent_integration_bridge.py)" = 'bc42abc33fe4b130d030ce3b610c562721c647e8'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r36_archive_entry_latch.py)" = '4606a66bbc80cb0194d2b3a6e7758ad44e80e8d7'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$PIN_MAIN"
+          for ref in 78697db8eae1471c7291e5d3c8d204175c529a73 17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          test "$(git rev-parse '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9^{tree}')" = 'bf336f0714dd747d2c0cfbbb184d1320e67882a3'
+          git worktree add --detach "$RUNNER_TEMP/r37-root" 78697db8eae1471c7291e5d3c8d204175c529a73
+          cp "$SRC" "$ORIGINAL" research/minimal_core/analysis/r66_r17_r37_residual_parent_sampling_r2_20261214.md "$E/"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49137769978" -o "$RUNNER_TEMP/r36-run.json"
+          python3 - "$RUNNER_TEMP/r36-run.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          if not (x["id"]==49137769978 and x["head_sha"]=="2a690091af5072c8d94a241c35611b5dc87dcd01" and x["conclusion"]=="success" and x["status"]=="completed"):raise ValueError("R36_scope")
+          PY
+          python3 -I -B "$REPAIR" download 16673823573 "$RUNNER_TEMP/r30-prior.zip" "$E/download-r30.json"
+          python3 -I -B "$REPAIR" download 16685787906 "$RUNNER_TEMP/r36-prior.zip" "$E/download-r36.json"
+          python3 -I -B "$REPAIR" download 16686034135 "$RUNNER_TEMP/r37-r1.zip" "$E/download-r37-r1.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49138754960" -o "$RUNNER_TEMP/r37-r1-run.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/151158518236/logs" -o "$RUNNER_TEMP/r37-r1.log"
+          python3 -I -B "$SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r30-prior.zip" "$RUNNER_TEMP/r36-prior.zip" "$RUNNER_TEMP/r37-r1.zip" "$RUNNER_TEMP/r37-r1-run.json" "$RUNNER_TEMP/r37-r1.log" "$E"
+      - name: Restore exact R31 fixture domain and test sampler mechanism
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r37-evidence"; T="$RUNNER_TEMP/r37-root"
+          python3 -I -B research/minimal_core/integration/r66_r17_r31_parent_integration_bridge.py stage "$T" "$E"
+          test "$(git hash-object "$E/fixture-stage.json")" = '033634fb497937027221641e935b8ae940bfd042'
+          python3 -I -B "$ORIGINAL" selftest "$T" "$E/sampler-selftest-normal.json"
+          python3 -I -B -O "$ORIGINAL" selftest "$T" "$E/sampler-selftest-optimized.json"
+          PY="$(command -v python3)"
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/$SRC" mechanism "$T" "$E/monitor-selftest-normal.json" "$(id -u)" "$(id -g)" "$HOME" "$PY"
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B -O "$GITHUB_WORKSPACE/$SRC" mechanism "$T" "$E/monitor-selftest-optimized.json" "$(id -u)" "$(id -g)" "$HOME" "$PY"
+          test -z "$(git -C "$T" diff --name-only HEAD)"
+      - name: Observe actual R30 parent subpath at two sampling periods in both modes
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r37-evidence"; T="$RUNNER_TEMP/r37-root"; PY="$(command -v python3)"
+          for spec in 'original:normal' 'sample23:optimized' 'sample13:normal' 'sample13:optimized' 'sample23:normal' 'original:optimized'; do
+            arm="${spec%:*}"; mode="${spec#*:}"
+            mkdir -p "$E/$arm/$mode"; cp "$E/prior-audit.json" "$E/$arm/"
+            set +e
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/$SRC" meter "$T" "$E/$arm/$mode" "$mode" "$arm" "$(id -u)" "$(id -g)" "$HOME" "$PY" 2>&1 | tee "$E/$arm/$mode.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            sudo -n chown -R "$(id -u):$(id -g)" "$E/$arm"
+            test "${statuses[0]}" -eq 0; test "${statuses[1]}" -eq 0
+            test -z "$(git -C "$T" diff --name-only HEAD)"
+          done
+      - name: Reconcile exact parent semantics and residual sample ranking
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" finish "$RUNNER_TEMP/r37-evidence"
+      - name: Persist evidence-only repair or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          RETRY: ${{ steps.measure.outcome }}
+          AUDIT: ${{ steps.compare.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r37-evidence"; mkdir -p "$E"
+          sudo -n chown -R "$(id -u):$(id -g)" "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r37-residual-parent-sampling-r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("BIND","STAGE","RETRY","AUDIT")}
+          a=json.loads((d/"r37-r2-result.json").read_bytes()) if (d/"r37-r2-result.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R37_R2_RESIDUAL_PARENT_OBSERVATION_COMPLETE" and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R37_R2_SAMPLE_PREUPLOAD_REAUDIT_PASS" if ok else "R37_R2_SAMPLE_PREUPLOAD_FAILURE",
+                 steps=steps,tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+                 attempt=os.environ["GITHUB_RUN_ATTEMPT"],runner=os.environ["RUNNER_NAME"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",r37_r1_run=49138754960,r37_r1_conclusion="failure",new_zip_certified=False, historical_performance_remeasured=False,
+                 original_candidate_changed=False,performance_remeasured=False,independent_runner_certified=False,
+                 native_whole_cycle_executed=False,performance_certified=False,authority=False,adoption=False,
+                 execution_permission=False,production_activation=False,
+                 files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()})
+          with (d/"receipt.json").open("x") as f: f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R37 R2 residual parent sampling evidence-only reaudit or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R37_R2_SAMPLE_PREUPLOAD_REAUDIT_PASS":raise ValueError("R37_R2_SAMPLE_preupload_failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r37-residual-parent-sampling-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r37-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Verify newly uploaded ZIP with bounded 404 retry and exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r37-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r37.zip" "$F/download-r2.json"
+          python3 -I -B "$SRC" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r37.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final ZIP verification receipt or obstruction separately
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r37-final"; mkdir -p "$F"
+          D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$F" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("PERSIST","UPLOAD","FINALZIP")}
+          a=json.loads((d/"final-zip-audit.json").read_bytes()) if (d/"final-zip-audit.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R37_UPLOADED_ZIP_PASS" and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R37_R2_SAMPLE_EVIDENCE_REPAIR_PASS" if ok else "R37_R2_SAMPLE_EVIDENCE_REPAIR_FAILURE",steps=steps,
+                 tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                 runner=os.environ["RUNNER_NAME"],artifact_id=os.environ["ARTIFACT"],artifact_digest=os.environ["DIGEST"],
+                 evidence_commit=os.environ["COMMIT"],evidence_tree=os.environ["TREE"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",r37_r1_run=49138754960,r37_r1_conclusion="failure",residual_parent_observation_certified=ok,performance_remeasured=False,
+                 independent_runner_certified=False,performance_certified=False,native_whole_cycle_executed=False,
+                 adoption=False,authority=False,execution_permission=False,production_activation=False,
+                 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()})
+          with (d/"receipt.json").open("x") as f:f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R37 R2 residual parent sampling final ZIP audit receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R37_R2_SAMPLE_EVIDENCE_REPAIR_PASS":raise ValueError("R37_R2_SAMPLE_final_failure")
+          PY
