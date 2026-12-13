@@ -1,0 +1,11 @@
+{
+  "schema": "qi-v679-scope-refresh-r2-repair",
+  "failed_run": 49063477220,
+  "failed_artifact": 16655131484,
+  "failed_artifact_sha256": "6b17b09acf632c20345a4ff963bf085385642d4496534b41a4e6372f4a0e362f",
+  "failure": "basename-only selection mixed certified R2 with two deliberately preserved failed R1 members",
+  "source_role_audit": "2cb2534e95345506cb51fbd22c531a643e1bbb3f",
+  "changes": "Exact R2 role paths and explicit distinct R1 byte hashes, retain all existing checks",
+  "candidate_generated": false,
+  "proof_authority": false
+}

@@ -1,0 +1,63 @@
+name: Qi v6.79 R2 post-merge exact-scope prior-proof refresh
+on:
+  push:
+    branches:
+      - validation/qi-v679-scope-refresh-r2-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope-refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 4ba78915642c981052e4d092a2bbe0eb5f08cad0
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 0108034e650cd4a172f5653cd5f06519ec71c24f
+          path: prior
+          persist-credentials: false
+      - name: Bind exact current GitHub scope and fixed completed evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v679-scope-refresh"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/4ba78915642c981052e4d092a2bbe0eb5f08cad0" > "$e/canonical-commit.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/1e1b27a4f8c9247da373980b7b47c6919230492b" > "$e/canonical-tree.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v679-$label.zip"
+          }
+          retrieve refresh 49041780839 16644504861
+          retrieve packet 49047260475 16647926737
+          retrieve gate 49049792262 16649011058
+          retrieve preflight 49051155452 16648534826
+          retrieve independent 49057498156 16653051402
+          retrieve publication 49061336577 16653977805
+      - name: Audit old packet, prove stale-scope refusal, and rebuild v0.1-v0.5 recall
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v679_scope_refresh_r2.py
+          python3 proposal/scripts/qi_v679_scope_refresh_r2.py canonical prior
+      - name: Preserve exact scope refresh and obstruction receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v679-scope-refresh-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v679-scope-refresh/
+          if-no-files-found: warn
+          retention-days: 30
