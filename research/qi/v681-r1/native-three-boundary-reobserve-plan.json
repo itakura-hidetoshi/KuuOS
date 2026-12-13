@@ -1,0 +1,200 @@
+{
+  "schema": "kuuos.qi.v681.native-three-boundary-reobservation.r1",
+  "canonical_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "canonical_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "catalog_digest": "0a3ae1404ff458130ad1ed0b3c47d3ae77196d4bdd9664e1e07e581979487f59",
+  "prior_review": "574982f6738158990709e71484c9465c54031f90",
+  "prior_v08_packet_digest": "72b9ba15b07b4a9527de8e767c2cfd4a48976b2466ecd10509f997e2d5f5a6ba",
+  "prior_v08_mechanism_receipt": "899093ca2ba3953122de01f86c7306d811f2b20e72394a017c2299c7f595e76f",
+  "prior_observer_source_commit": "313895d39a07f2ecc25b90afbebfb64a643d1b4c",
+  "selection": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P90AssociatorSourceBoundary.lean",
+      "blob": "4731484bff7ff03916bd5d89b7802f6019485195",
+      "declarations": [
+        "nativeF54P90_assoc_cast_source_ne"
+      ],
+      "comparison": "Raw bracketings remain different even after exact Nat casts.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P90TripleRouteNaturalityBoundary.lean",
+      "blob": "2602ee7c928f7bacda7ebc12e64a1759c1004c61",
+      "declarations": [
+        "nativeF54P90AssocNaturality_routes_ne"
+      ],
+      "comparison": "Two transported triple routes share endpoints but are not equal.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P91FullWitnessRouteQuotient.lean",
+      "blob": "714a12259bc0db677e8808285cc5ec04c46cba74",
+      "declarations": [
+        "nativeF55P91FullWitnessRouteClass_eq_iff",
+        "nativeF55P91FullWitnessRoute_rotationCount_noDescent"
+      ],
+      "comparison": "Old route quotient exact by original F55 existence; rotation count cannot descend.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P91HorizontalRouteCongruence.lean",
+      "blob": "02f1c03a426ec461857171fa1020491906cd20cc",
+      "declarations": [
+        "nativeF55P91TripleClass_eq_iff_original_filler"
+      ],
+      "comparison": "Original triple equality iff an actual original filler exists.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92OriginalUnitNaturalityNoGo.lean",
+      "blob": "2a339e216891620cda270580ab5be428431f5b9b",
+      "declarations": [
+        "nativeF55P92_original_unit_naturality_no_filler"
+      ],
+      "comparison": "Unit inputs prove old presentation-specific no-go.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "declarations": [
+        "nativeF55P92_unit_old_no_filler_but_new_certificate"
+      ],
+      "comparison": "Explicitly selected extension with new naturality constructor; old no-go retained.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "declarations": [
+        "nativeF55P93TripleClass_assocNaturality"
+      ],
+      "comparison": "All new route classes satisfy transported associator naturality, not literal raw tree equality.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93OriginalToAssocNonfaithfulness.lean",
+      "blob": "600832300d725f790bcdf6b77b2ab45b6adfda34",
+      "declarations": [
+        "nativeF55P93OriginalToAssocClass_not_injective",
+        "nativeF55P93OriginalWords_cannot_descend"
+      ],
+      "comparison": "Old-new map fails injectivity and unit word descent; retain obstruction.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocFourCellCoherence.lean",
+      "blob": "7b86558938d42c2984ae3673b6a75268ba94bb60",
+      "declarations": [
+        "nativeF55P93AssocFourClass_eq_iff"
+      ],
+      "comparison": "Higher proof quotient exact by declared 4-cell evidence, separate from route-object quotient.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94CPentagonPastingBoundary.lean",
+      "blob": "f8718ef1e14e2eb268fda1d0810028c2541ed875",
+      "declarations": [
+        "nativeF55P94CPentagonPasting_class_eq"
+      ],
+      "comparison": "Specific 4-pasting base case, not all higher pentagon coherence.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5CFOriginalPhiTypedPentagonComparison.lean",
+      "blob": "15e2b1026df6ba6ba7e4e7cac63989c4b9190101",
+      "declarations": [
+        "nativeGK5CFPentagonHigherComparison_iff",
+        "nativeGK5CFNoNumericalPentagonToSourceSeam"
+      ],
+      "comparison": "True numerical pentagon does not confer genuine source-to-phi seam; exact local condition.",
+      "disposition": "REUSE_EXISTING_OR_OBSTRUCTION"
+    }
+  ],
+  "additional_source_comparisons": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P91RotationDefectConstraint.lean",
+      "blob": "f90720def1d51177302cfd578546b546d5566e02",
+      "comparison": "P91A rotation count defect = signed pentagon component; necessary, not sufficient, for filler."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93FourQuotientStrictInterchange.lean",
+      "blob": "70461c7b2f54582f7c23155b8aa40e585dea7d99",
+      "comparison": "Exact P93 4-cell witnesses supply vertical category and horizontal interchange; no general higher identity/coherence."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DFiniteGlobularPresentation.lean",
+      "blob": "600cfa8d74720725bc226b87da3bf9f5b5d767b9",
+      "comparison": "Finite globular presentations above actual 14/15-cell root, conditional higher data; not strict n-category construction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5CFiniteTreeNormalizationReachability.lean",
+      "blob": "e1dbff0bfd2f7b93a96e6662a9e51f130f656a7b",
+      "comparison": "Finite endofunctor tree normalization with true NatIso; cannot retype as native F45/F54/F55 source."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5MArbitraryTreeAssociator.lean",
+      "blob": "237abf04ea2a89bc833f69cbb3d5264ab4930660",
+      "comparison": "Arbitrary typed subtree associator naturality in categorical target with pointwise equivalences."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "comparison": "Original native four-cell no-assoc/no-right-unit and distinct explicit formal extension; preserves ordered word and old obstruction."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWitnessPathCoherenceV6_73.lean",
+      "blob": "c2c9082b26e4c03fecc1acb1f362b5d81fa14d5f",
+      "comparison": "Two distinct aligned five-cell terms."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherReplacementDescentV6_74.lean",
+      "blob": "c5971dcbdaf83828b6df62e094144bf8d1472082",
+      "comparison": "Local 4-cell objects/5-cell arrows with sequential declared replacement."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "comparison": "Context-closed extension, exact equality by declared Kuu relations, old identity obstruction."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc",
+      "comparison": "Actual bifunctor on fixed 4/5-cell quotient; additive observer separation."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+      "comparison": "Certified distinctions transported by weight; no full faithfulness or lower dimensional retyping."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60GenuineIncidenceCoreV6_8.lean",
+      "blob": "00851c28b36558c0946dea78e7a0e5c8062d0ba8",
+      "comparison": "Genuine physical incidence order/category equivalence and transport, retained raw flag distinction."
+    }
+  ],
+  "prior_selected": 38,
+  "additional_selected": 14,
+  "total_selected": 52,
+  "scope": "Current-root existing theorem reobservation, no new theorem or candidate. Original proof files and all old packets unchanged.",
+  "research_residual": {
+    "status": "HOLD_INCOMPLETE_RECALL",
+    "target": "Native F45/F54/F55 lower-dimensional presentation with exact boundary transport and all composition laws; compare independent C60 site diagrams without identifying their dimensions.",
+    "obligations": [
+      "Decide the genuine object and lower-cell carrier with explicit typed boundary maps; F45 tree reassociation is not equality.",
+      "Construct lower-cell replacement with boundary and composition congruence, then transport upper cells across it with actual evidence and independence from representatives.",
+      "Compare P92B/P93A transported route associativity with P93C/P94 3-proof quotient; do not conflate distinct endpoints or quotient an observer kernel.",
+      "Prove strict associativity/units/interchange in all relevant directions on the selected same presentation; retain raw P92/P88, noninjectivity, phase and GK5CF seam obstructions.",
+      "Reuse Qi v6.20 and v6.73-v6.79 methods only after exact dimension/type comparisons. GK5 target NatIso is not raw F55 witness.",
+      "Review all remaining relevant declarations before mathematical admission."
+    ]
+  },
+  "math_review_complete": false,
+  "full_transitive_proof_dependencies_verified": false,
+  "global_three_category_proved": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "independent_ci": false,
+  "merge_authority": false
+}
