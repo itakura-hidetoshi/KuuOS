@@ -1,0 +1,128 @@
+name: Qi v6.82 R1 native F45 context order diagnostic
+on:
+  push:
+    branches:
+      - validation/qi-v682-f45-context-order-diagnostic-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact source and recall artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-context-order"
+          mkdir "$e"
+          test "$(git -C canonical rev-parse HEAD)" = 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          test "$(git -C canonical rev-parse HEAD^{tree})" = fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          jq -e '.object.sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8"' "$e/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49126395858" > "$e/recall-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16681283448" > "$e/recall-artifact.json"
+          jq -e '.conclusion == "success" and .head_sha == "aef5f2e6dc8ed9360aeb39a8afe6f13ab074007f"' "$e/recall-run.json"
+          jq -e '.digest == "sha256:6b153e25198d1757782084c78b3edda05e19f663f5702ea0eac99ed4722e3104" and .size_in_bytes == 1142920 and .expired == false' "$e/recall-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16681283448/zip" > "$RUNNER_TEMP/qi-v682-recall.zip"
+          echo "6b153e25198d1757782084c78b3edda05e19f663f5702ea0eac99ed4722e3104  $RUNNER_TEMP/qi-v682-recall.zip" | sha256sum --check
+          python3 - <<'PY'
+          import json, hashlib, os, zipfile
+          from pathlib import Path
+          t=Path(os.environ["RUNNER_TEMP"])
+          e=t/"qi-v682-context-order"
+          with zipfile.ZipFile(t/"qi-v682-recall.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))==211 and z.testzip() is None
+              w=z.read("declaration-review-worklist.json")
+              assert hashlib.sha256(w).hexdigest()=="adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e"
+              work=json.loads(w)
+              assert len(work)==721
+              review=json.loads(Path("harness/research/qi/v682-r1/recall-byte-audit-declaration-review-batch1.json").read_bytes())
+              rows=review["reviewed_entries"]
+              def key(x):
+                  return (x["path"],x.get("source_blob",x.get("blob")),x.get("name_lexical",x.get("declaration")),x["line"])
+              index={key(x):x for x in work}
+              assert len(rows)==len({key(x) for x in rows})==78
+              assert all(key(x) in index for x in rows)
+              for x in rows:
+                  p=Path("canonical")/x["path"]
+                  b=p.read_bytes()
+                  assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==x["blob"]
+              out={"status":"PARTIAL_REVIEW_BINDING_CHECKED","reviewed":78,"unresolved":643,"mathematical_review_complete":False,"research_admission_granted":False,"bound":[{"review":x,"worklist":index[key(x)]} for x in rows]}
+              (e/"partial-review-binding.json").write_text(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2))
+          PY
+      - name: Restore fixed Lean dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact published canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v682-context-order"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49083969297" > "$e/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16663811178" > "$e/cache-artifact.json"
+          jq -e '.conclusion == "success" and .head_sha == "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8"' "$e/cache-run.json"
+          jq -e '.size_in_bytes == 940783126 and .digest == "sha256:8428bdec98f5239ffe167b255fdf02da79b4915961440cc9d7371d360044353a" and .expired == false' "$e/cache-artifact.json"
+          GITHUB_SHA=393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8 2>&1 | tee "$e/cache-restore.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$e/cache-restore.log" | grep -F 16663811178
+      - name: Observe original context orders with direct pinned Lean
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.30.0-rc2"
+          e="$RUNNER_TEMP/qi-v682-context-order"
+          cp ../harness/research/qi/v682-r1/ContextOrderDiagnostic.lean "$e/ContextOrderDiagnostic.lean"
+          lake env lean --version | tee "$e/lean-version.log"
+          timeout 300 lake env lean "$e/ContextOrderDiagnostic.lean" 2>&1 | tee "$e/direct-lean.log"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          e=Path(os.environ["RUNNER_TEMP"])/"qi-v682-context-order"
+          b=(e/"direct-lean.log").read_bytes()
+          t=b.decode()
+          assert sum(x.strip()=="true" for x in t.splitlines())==3, t
+          assert "warning:" not in t and "error:" not in t and "sorryAx" not in t
+          assert all(x in t for x in ["nativeGK4AD_structural_sound", "nativeGK4EStructuralRouteClass_eq_iff","nativeGK4AD_leftContext","nativeGK4AD_rightContext"])
+          r={"status":"CONTEXT_ORDER_DIAGNOSTIC_GREEN","source_head":"393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8","source_tree":"fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3","direct_lean_reductions":3,"left_then_right":[[-1,1],0],"right_then_left":[[-1,1],-1],"diagnostic_sha256":hashlib.sha256((e/"ContextOrderDiagnostic.lean").read_bytes()).hexdigest(),"raw_log_sha256":hashlib.sha256(b).hexdigest(),"new_theorems":0,"candidate_generated":False,"research_admission_granted":False,"mathematical_review_complete":False,"independent_ci":False,"proof_authority":False}
+          r["receipt_digest"]=hashlib.sha256(json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+          (e/"diagnostic-receipt.json").write_text(json.dumps(r,sort_keys=True,indent=2))
+          print(json.dumps(r,sort_keys=True))
+          PY
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Preserve review binding and direct observation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v682-context-order-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v682-context-order/
+          if-no-files-found: error
+          retention-days: 30
