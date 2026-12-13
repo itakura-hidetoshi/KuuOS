@@ -1,0 +1,112 @@
+{
+  "archive_bytes": 25446,
+  "archive_sha256": "62cdab923754616558ff4395140de7b099df345d3ac4c2bd018f74e7801b2257",
+  "artifact_id": 16656683334,
+  "crc": "PASS",
+  "evidence_commit": "9d31661625a669885a20ac42482caa1e93f4d05d",
+  "files": [
+    {
+      "bytes": 17740,
+      "git_blob": "38893995acad7b730554c2a88f254d669dcfc443",
+      "name": "measurement-normal.json",
+      "sha256": "86c40fb35b86c7f62b4d999f48636e676db1fb43b521e3acb7db6af921d25b2b"
+    },
+    {
+      "bytes": 17745,
+      "git_blob": "1cdead4332e9589029a160c91c9afb2b8f7f00c5",
+      "name": "measurement-optimized.json",
+      "sha256": "0b5a1e389d5a57aa138f71d68d9e15c12291f794d0057a7c9130594804c11f83"
+    },
+    {
+      "bytes": 8146,
+      "git_blob": "d76141cfdc242d12bf8e5dacb28ad32fa9a4f566",
+      "name": "prior-audit-stdout.json",
+      "sha256": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078"
+    },
+    {
+      "bytes": 8146,
+      "git_blob": "d76141cfdc242d12bf8e5dacb28ad32fa9a4f566",
+      "name": "r66-r17-r17-prior-live-audit.json",
+      "sha256": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078"
+    },
+    {
+      "bytes": 11664,
+      "git_blob": "83670e35537e438302517b87d7384161eed13c78",
+      "name": "r66_r17_r17_prior_live_audit.py",
+      "sha256": "133ddd8e3582dba91c2195adf9dd241d46728087465a6e4b8f3fafb3d7e47386"
+    },
+    {
+      "bytes": 3193,
+      "git_blob": "3ad3ec060b43eeddae36a8e0eb3ad550d56129b6",
+      "name": "r66_r17_r17_source_reuse_and_cost_calibration_candidate_20261213.md",
+      "sha256": "4879ae19c3a6f8aaa3eb3263262a26c62c6db692e3f1db2c7bfbd871a188ca18"
+    },
+    {
+      "bytes": 10539,
+      "git_blob": "626f2fbc6735beb3a2a15b0e0f219a97bb6a07aa",
+      "name": "r66_r17_r17_source_reuse.py",
+      "sha256": "b4740f83a14aca1a60a3f42d724a7f55d6f0b673d3511ae5cb461d2890e047b3"
+    },
+    {
+      "bytes": 2009,
+      "git_blob": "2894353653146e12878d7dba4fb65f1124ba2ab1",
+      "name": "result.json",
+      "sha256": "cfb0add6cf56e4c15084bc06017cdfbd44121b1790f1d288c86d03a297b1970a"
+    },
+    {
+      "bytes": 663,
+      "git_blob": "6f84acea38fe95469d4c5421520ea087f5e696d2",
+      "name": "selftest-normal.json",
+      "sha256": "4c10dba3457b69971c13947ffa725b4e812393e1dd833e631d01f339ba9748b1"
+    },
+    {
+      "bytes": 663,
+      "git_blob": "6f84acea38fe95469d4c5421520ea087f5e696d2",
+      "name": "selftest-optimized.json",
+      "sha256": "4c10dba3457b69971c13947ffa725b4e812393e1dd833e631d01f339ba9748b1"
+    },
+    {
+      "bytes": 4084,
+      "git_blob": "268b877c7ca3871e3851066e20d1c30ffce15bc4",
+      "name": "workflow-receipt.json",
+      "sha256": "65e456463fe430e39d0f2116354a6fb072d3743b05a9b8c8eae4fa054c9e36f2"
+    }
+  ],
+  "git_files": 11,
+  "independent_native_execution_performed": false,
+  "mode_statistics": {
+    "normal": {
+      "baseline_median_cpu_ns": 12429474.5,
+      "candidate_median_cpu_ns": 6668348.5,
+      "five_percent_local_margin": true,
+      "measurement_sha256": "86c40fb35b86c7f62b4d999f48636e676db1fb43b521e3acb7db6af921d25b2b",
+      "paired_improvements": 24,
+      "pairs": 24,
+      "reduction_fraction": 0.463505194849549
+    },
+    "optimized": {
+      "baseline_median_cpu_ns": 12053053.5,
+      "candidate_median_cpu_ns": 6416202.5,
+      "five_percent_local_margin": true,
+      "measurement_sha256": "0b5a1e389d5a57aa138f71d68d9e15c12291f794d0057a7c9130594804c11f83",
+      "paired_improvements": 24,
+      "pairs": 24,
+      "reduction_fraction": 0.46766995599911676
+    }
+  },
+  "next_experiment": "R18 predeclared actual Native R10 versus R14 observer comparison; identical NO_CHANGE serializer, parse/restoration plan and R16 active observation controller",
+  "observed_main": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "receipt_files": 10,
+  "reviewed_source_blobs": {
+    "r66_r17_r10_native_cost_observer.py": "1c43a976e4d85345ad413e2d5a51a74b2df28413",
+    "r66_r17_r14_native_cost_observer.py": "ef6edc70f2fcd93abbe4be69d73b65902ef7b283",
+    "r66_r17_r16_native_child_integration.py": "7f86a9aa580e661f0ee4c46d6c2c39323ee9386a",
+    "r66_r17_r17_source_reuse.py": "626f2fbc6735beb3a2a15b0e0f219a97bb6a07aa",
+    "r66_r17_r8_native_cost_observer.py": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0"
+  },
+  "run_id": 49068347508,
+  "scope": "saved artifact byte audit and exact reported statistic recomputation; not independent Native execution",
+  "scope_limit": "R17 validates saved R15 reports after the Native cycle. Its local CPU reduction is not a whole-Native-cycle reduction.",
+  "status": "PASS",
+  "tested_head": "c2815a7c96a7396ab30206de9261977ad795cddc"
+}

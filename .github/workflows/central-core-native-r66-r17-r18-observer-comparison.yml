@@ -1,0 +1,733 @@
+name: Central Core Native R66 R17 R18 actual Native observer comparison Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r18-observer-comparison.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r18-observer-comparison
+  cancel-in-progress: false
+jobs:
+  candidate-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind fixed execution root, observed main and historical verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '9d31661625a669885a20ac42482caa1e93f4d05d'
+          test "$(git rev-parse HEAD^^{tree})" = '07fab768de1b0d329c4d77d0dec5dfd5070b59fb'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_cost_audit.py')" = '1c92150d712a50fd9b65e8c976a4ea15f064ab50'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_native_child_integration.py')" = '7875d27bf7a952fc9635d611fe7d459850152339'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py')" = 'b3d05299bf712899561859d9cea5344ba957073f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py')" = '3ab107157b7a035b40e52bf9a0fa1084dc73e8a3'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_prior_artifact_audit.py')" = 'f68441cf6d7f566cc85aeec6c81856c725bb01d3'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_trial_audit.py')" = '9fe6d67d0e8136cd969b17b791c5918e2f2da0f0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_trial_records.py')" = '5f3dd07804292a33dc49c2dd30eccf4a52467b97'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r14_native_cost_observer.py')" = 'ef6edc70f2fcd93abbe4be69d73b65902ef7b283'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_cost_observer.py')" = 'cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r17_prior_live_audit.py')" = '83670e35537e438302517b87d7384161eed13c78'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r16_active_observation.py')" = '64c5758873164c33aa6d7db165419c0f77dec724'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_native_child_integration.py')" = '7875d27bf7a952fc9635d611fe7d459850152339'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_trial_audit.py')" = '9fe6d67d0e8136cd969b17b791c5918e2f2da0f0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_cost_audit.py')" = '1c92150d712a50fd9b65e8c976a4ea15f064ab50'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py')" = 'b3d05299bf712899561859d9cea5344ba957073f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_trial_records.py')" = '5f3dd07804292a33dc49c2dd30eccf4a52467b97'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r16_parent.py')" = 'b863ecf12970720efe5ffdcd23e8aacc9b3bef7d'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py')" = '3ab107157b7a035b40e52bf9a0fa1084dc73e8a3'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r15_active_experiment_model.py')" = '180d848f60aa26ac81f1ffda6cd7d06e597a856f'
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/central-core-native-r66-r17-r18-observer-comparison.yml research/minimal_core/analysis/r66_r17_r17_active_cost_scope_review_20261213.json research/minimal_core/analysis/r66_r17_r17_scoped_source_reuse_post_audit_20261213.json research/minimal_core/analysis/r66_r17_r18_actual_native_observer_comparison_candidate_20261213.md research/minimal_core/analysis/r66_r17_r18_local_implementation_review_20261213.json research/minimal_core/integration/r66_r17_r18_cost_audit.py research/minimal_core/integration/r66_r17_r18_native_child_integration.py research/minimal_core/integration/r66_r17_r18_native_child_restoration.py research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py research/minimal_core/integration/r66_r17_r18_prior_artifact_audit.py research/minimal_core/integration/r66_r17_r18_trial_audit.py research/minimal_core/integration/r66_r17_r18_trial_records.py | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'cd2ca129fc5e04f20a0a07985815fc2d37d85eac'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '546d6cc832838db839c3ef01889830eed5ae16c3'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '071957504b510c9e92544f9b7f08d1f2c5f2b318'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '78697db8eae1471c7291e5d3c8d204175c529a73'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '0f1bc92f4460aec84d1265eb9a298633069d36a9'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'dac30d758687068bb4b3816d3847077323d26aa1'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git worktree add --detach "$RUNNER_TEMP/r64-formal" '0f914aa760d57a98f42b0aaa0788d4da939f6ba2'
+          git worktree add --detach "$RUNNER_TEMP/r64-old-main" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r64-history" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r64-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63-fixed" '3f9b5f656eb838cc17f09e5a498a2c393de010d3'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63i-fixed" '8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea'
+          git worktree add --detach "$RUNNER_TEMP/r64-fixed" 'b0853bd367fc6470fc3efcd86a62c12a23473302'
+          git worktree add --detach "$RUNNER_TEMP/r65-r2-fixed" 'c3b62c8234866c3c432b006294d568510e51b0a6'
+          git worktree add --detach "$RUNNER_TEMP/r65-r3-fixed" '72510e08f936b67c8c8a66571576b1913bc17223'
+          git worktree add --detach "$RUNNER_TEMP/r65-r4-fixed" '01e14f85fdc5338a898bd59dab5029a30454dab1'
+          git worktree add --detach "$RUNNER_TEMP/r65-r5-fixed" '07024ea410303a8a959da3eb54755350cf51afad'
+          git worktree add --detach "$RUNNER_TEMP/r65-r6-fixed" '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          git worktree add --detach "$RUNNER_TEMP/r66-r5-fixed" '3d86e63019c0fde9f5b4db87c49fb08941f367f8'
+          git worktree add --detach "$RUNNER_TEMP/r66-r6-fixed" '8041b0d1eac14ac2d06c60504e8fbda39caf7734'
+          git worktree add --detach "$RUNNER_TEMP/r66-r7-fixed" 'e1571064397e9a0fac3d1528e256180f70dbdd9c'
+          git worktree add --detach "$RUNNER_TEMP/r66-r8-fixed" '834e60c57df80e6502c6d6e67feda52e5826ba37'
+          git worktree add --detach "$RUNNER_TEMP/r66-r9-fixed" '34f32b1f1e52aa69d4074e0538e9c7732be0a277'
+          git worktree add --detach "$RUNNER_TEMP/r66-r10-fixed" '904b4664b4705f4e0337ab2a0ad7c3058ea20446'
+          git worktree add --detach "$RUNNER_TEMP/r66-r10i-fixed" '3a5f4bcaa62737ac9c9fe9f7c21b7c6bc9336b6f'
+          git worktree add --detach "$RUNNER_TEMP/r66-r11-fixed" '7ed344617e80a77b17c72fcaf6bdeee01a4b1208'
+          git worktree add --detach "$RUNNER_TEMP/r66-r12-fixed" 'b3eff22b852d828752e20dd24a44916e2a1bd1ec'
+          git worktree add --detach "$RUNNER_TEMP/r66-r13-fixed" 'a048df338bca419224978ccbd4a4c5729fc2f529'
+          git worktree add --detach "$RUNNER_TEMP/r66-r14-fixed" 'b081c96dd572c4e3193270020a65bf89dc268fb1'
+          git worktree add --detach "$RUNNER_TEMP/r66-r15-fixed" 'dd525c09c8f3dc654d001d97532951aa632e0dac'
+          git worktree add --detach "$RUNNER_TEMP/r66-r16-fixed" '7eb7bf0547f09bda202f4f869741e61bc7f7bf35'
+          git worktree add --detach "$RUNNER_TEMP/r66-r16-r2-fixed" '806578133165d53aa2d3699a8f5408d69efe481b'
+          git worktree add --detach "$RUNNER_TEMP/r17-r2-fixed" 'c17d4c40e5cdbc42b5b14404a0672cc909915d4b'
+          git worktree add --detach "$RUNNER_TEMP/r17-r3-fixed" 'c312d93e6cec3b4fe25fa726c852fb2cdcb2ec5e'
+          git worktree add --detach "$RUNNER_TEMP/r17-r4-fixed" '0705d925d8923806c2e64f466981a234f1cd4cf3'
+          git worktree add --detach "$RUNNER_TEMP/r17-r5-fixed" '2d5356fa3f686c67b374b08c60cc7aaddc0a63f0'
+          git worktree add --detach "$RUNNER_TEMP/r17-r6-fixed" '4babc2a089628f7d981329090b6ee9c2cadab445'
+          git worktree add --detach "$RUNNER_TEMP/r17-r7-fixed" '4a23e6c96bf8f21b2b25533032a7eb1d185839b0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r16_native_process_cpu_observation.py')" = 'cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r16-fixed/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py")" = 'cdcb2b67ef2cd5aaf8bbefe839cb1d8fd0efd0b3'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py')" = '5fcbecba09bdc4c777ce155e0117c4acd2a4559a'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r15-fixed/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py")" = '5fcbecba09bdc4c777ce155e0117c4acd2a4559a'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py')" = '5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r14-fixed/research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py")" = '5a22f4fcf0595bf19e5d7885abba4fc9e84ffe9d'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r13_exact_json_parse.py')" = '925db55ddc18d71f71c744cc90217e76b0a6f7ea'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r13-fixed/research/minimal_core/integration/r66_r13_exact_json_parse.py")" = '925db55ddc18d71f71c744cc90217e76b0a6f7ea'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r12_native_cost_observation.py')" = '3d72e94be2b5222a65122998c99d5b436ac21f08'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py')" = '8817bcef0e29eaa54227319ee943b61d009f30d9'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r10-fixed/research/minimal_core/integration/r66_r10_exact_memory_restoration.py")" = '70f8937d069d157c716ca61b987e2ba46099f273'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py')" = '70f8937d069d157c716ca61b987e2ba46099f273'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r9-fixed/research/minimal_core/integration/r66_r9_selected_overlap_native.py")" = '4fdd3f143792d888e8890eb8bfdddd77e3a97079'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r8-fixed/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py")" = '569462266c2f0b9c665366a324bb8e5bc404bdcf'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r7-fixed/research/minimal_core/integration/r66_r7_contextual_self_organization.py")" = 'a170328516b0bc3be8376716bc1a69ed1a45bc93'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r6-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r6_self_organization.py")" = 'ad0fc9d32d2d33d36cc8cffec482e832e78e70a0'
+          test "$(git hash-object "$RUNNER_TEMP/r66-r5-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r5.py")" = '4fe6bbd50bdf36361ac907532bfd63af9981b8a2'
+          test "$(git hash-object "$RUNNER_TEMP/r65-r6-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py")" = 'bb303d47f3c80d37e4bef189d1d7df483e088b41'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_cost_audit.py')" = 'f3bb1b06191aa46eb8b8e296ef4815fb58dc806b'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_native_child_integration.py')" = 'dc31b2683285dfc8c78fb04750b986fbbcf8bd4b'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_native_child_restoration.py')" = '3d522460841c54e8b7ae68dc0218b79f99f5065c'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_native_cost_observer.py')" = '202762dc3d1fa631422ada8c67b22dbbc55b0573'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_parent.py')" = '440aa7c6a9b0a03c6bad24361e33dc3ff683f9b8'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_parent_cost_checkpoints.py')" = '73f68be98be07d60aae416100ccd74b2646b5c5d'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_trial_audit.py')" = 'f66127bf67728d6c865bea6e33f9cf7c3cb6d28c'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_trial_records.py')" = '666172e54df920ecd390163c1e4c420ffbc004e4'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py')" = 'c02bc6922d7f239222a530db69f79b89da12a563'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_cost_audit.py')" = '0f102cfa8bc98f07f79eb9af144f47293daa36a2'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_native_child_integration.py')" = 'f074061f7db2fabe38fb7526d86e63d13de7dbbc'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_native_child_restoration.py')" = '6acac033dc47a5d92281daf451ad7ee4723a5136'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_parent.py')" = '48938870d56eab21ecd982bb3a630c6dc76f2063'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_trial_audit.py')" = '9c767502a2b3259db0254f56cfa17bc0ba6dd3a9'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r7_trial_records.py')" = '399dd416bc0631cd619a7006e77ba2e56a630a28'
+          test "$(git hash-object 'research/minimal_core/analysis/r66_r17_r6_artifact_byte_auditor_20261213.py')" = '0ba6aea2eecb0192a25268789ef581e0bd2557b5'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_cost_audit.py')" = '50c2d16227f70f8f079ff3f7bd91a7cf36f2eee5'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_child_integration.py')" = '1942e77cf9d5d8c422312d4622d2a84322f3c8f7'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_child_restoration.py')" = 'e71002bfab463ccffe6b6d3c6a96c6684d76ab59'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_native_cost_observer.py')" = 'cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_parent.py')" = '8a73ed194cd81e326d25e96571600b6d02ebfcf9'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_parent_cost_checkpoints.py')" = '185a3238677cd32f3c186a179770958a6c3fb689'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py')" = '3c124b22c3282af7f689dfe8085b02b6f360c7ed'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_trial_audit.py')" = '3c97e8377fd3a0b8f4b85e0f73e7195c7648be5a'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_trial_records.py')" = 'dded624b4482d5a26ffe8af6a1aa890124fb52a9'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r8_wrapper_aux_cost_observer.py')" = 'a5209776dbe7fcfea75deb5e655bb41a19f1f9c1'
+          test "$(git hash-object 'research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17_r8_combined_wrapper_check.py')" = '98baf227f8ab193c4adeb0b39df87687fc1f5f51'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_acceptance_serialization.py')" = '221528f7f25975945047eba0e6bf8cd0031310d8'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_acceptance_semantics.py')" = '58f61b788f4ffe28953a9fef9f39f7724cad3770'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_observer_faults.py')" = 'd8253d6014af6ee4f1a0e754852086764e5eca93'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py')" = '3640ea8a551f888c4424d648c6cf9145dce1355f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_native_cost_observer.py')" = '1c43a976e4d85345ad413e2d5a51a74b2df28413'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_native_child_integration.py')" = '3eb8cd8952233083b48d820a980e9bcd6b9e14bf'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_native_child_restoration.py')" = '88ebf88d548aecd2bc55f85c2e24e94052ac57d6'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_trial_audit.py')" = '44e160190470f727ac7a8282de7039d9bf982bf7'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_trial_records.py')" = 'eaf9beaee5c9a96c28132cb7a95a8183291155be'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_cost_audit.py')" = 'c1bb7000601e5b4139eed7019a63a585111d903f'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r10_parent_cost_checkpoints.py')" = '56d3650bcd0ee4f9899502d1546e156f0d6b9f47'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_parent.py')" = '1946e8716f094b04dc64d8df97d2a07a20caa82b'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r11_prior_r10_audit.py')" = 'b184efb9093fc3586daa519aee275ed76981a1e5'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_runner_boundary_probe.py')" = 'a67d58c9587c930d29935e5d2dc7c1cba236ba21'
+          test "$(git hash-object 'research/minimal_core/integration/r66_r17_r12_prior_r11_audit.py')" = 'e30e8c81cae18953a1b9d4ec69c7611f31ffa679'
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D/reexecution/replay/crash" "$D/reexecution/replay/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          for n in ('research/minimal_core/integration/r66_r10_exact_memory_restoration.py','research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py','research/minimal_core/integration/r66_r15_parse_slot_rebalance.py','research/minimal_core/integration/r66_r16_r2_native_process_cpu_observation.py'):
+              p=Path(n)
+              for o in (0,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          for p in list(Path('research/minimal_core/integration').glob('r66_r17_r[678]_*.py')) + list(Path('research/minimal_core/integration').glob('r66_r17_r1[012]_*.py')):
+              for o in (0,1,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          PY
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r61.zip
+          download 16568392191 r60r6.zip
+          download 16574097618 r62r1.zip
+          download 16575116970 r62r2.zip
+          download 16574134762 r62i.zip
+          download 16575659997 r63r1.zip
+          download 16578037870 r63r2.zip
+          download 16582106580 r63i.zip
+          download 16582930714 formalr1.zip
+          download 16584062674 formalr2.zip
+          download 16588835208 r64-independent.zip
+          download 16589066167 r65-r1-failure.zip
+          download 16590565811 r65-r2-failure.zip
+          download 16590263679 r65-r3-failure.zip
+          download 16596267595 r65-r4-failure.zip
+          download 16596553774 r65-r5-failure.zip
+          download 16598840860 r65-r6-sandbox.zip
+          download 16598569445 r65-r6-independent.zip
+          download 16599053046 r65-formal-r1.zip
+          download 16601106858 r65-formal-r2.zip
+          download 16603858913 r66-r1-failure.zip
+          download 16605096383 r66-r2-failure.zip
+          download 16605524236 r66-r3-failure.zip
+          download 16606479069 r66-r4-failure.zip
+          download 16606694127 r66-r5-failure.zip
+          download 16608830652 r66-r6-shadow.zip
+          download 16609577407 r66-r7-shadow.zip
+          download 16609453320 r66-r8-shadow.zip
+          download 16610846639 r66-r9-failure.zip
+          download 16611946239 r66-r10-sandbox.zip
+          download 16611059846 r66-r10-independent-failure.zip
+          download 16612774040 r66-r11-failure.zip
+          download 16614482374 r66-r12-observation.zip
+          download 16616585072 r66-r13-failure.zip
+          download 16617241833 r66-r14-failure.zip
+          download 16617838059 r66-r15-failure.zip
+          download 16620201689 r66-r16-failure.zip
+          download 16621220513 r66-r16-r2.zip
+          download 16622401170 r66-r17-r1-failure.zip
+          download 16623111135 r66-r17-r2-failure.zip
+          download 16623753533 r66-r17-r3-failure.zip
+          download 16624209974 r66-r17-r4-failure.zip
+          download 16625973096 r66-r17-r5-failure.zip
+          download 16628579516 r66-r17-r6-failure.zip
+          download 16630816161 r66-r17-r7-diagnostic.zip
+          download 16632962847 r66-r17-r8-failure.zip
+          download 16643546394 r66-r17-r9-recovery.zip
+          download 16645930748 r66-r17-r10-early-failure.zip
+          download 16648058095 r66-r17-r11-probe-failure.zip
+          download 15957991959 r23-originals.zip
+      - name: Revalidate formal execution archive and restore canonical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-history" "$D/reexecution/replay/crash"
+          python3 -I -B "$RUNNER_TEMP/r65-r6-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py" stage "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r65-r5-fixed" "$RUNNER_TEMP/r65-r4-fixed" "$RUNNER_TEMP/r65-r3-fixed" "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r65-r2-failure.zip" "$RUNNER_TEMP/r65-r3-failure.zip" "$RUNNER_TEMP/r65-r4-failure.zip" "$RUNNER_TEMP/r65-r5-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r65-r2-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" stage "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r64-independent.zip" "$RUNNER_TEMP/r65-r1-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py" stage "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-formal" "$RUNNER_TEMP/r64-r63i-fixed" "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-r62-fixed" "$RUNNER_TEMP/r64-old-main" "$RUNNER_TEMP/r64-history" "$RUNNER_TEMP/r64-review" "$RUNNER_TEMP/r64-canonical" "$D/reexecution" "$RUNNER_TEMP/r61.zip" "$RUNNER_TEMP/r60r6.zip" "$RUNNER_TEMP/r62r1.zip" "$RUNNER_TEMP/r62r2.zip" "$RUNNER_TEMP/r62i.zip" "$RUNNER_TEMP/r63r1.zip" "$RUNNER_TEMP/r63r2.zip" "$RUNNER_TEMP/r63i.zip" "$RUNNER_TEMP/formalr1.zip" "$RUNNER_TEMP/formalr2.zip"
+      - name: Revalidate R1-R4 obstructions and deterministic full CPU counts; checkout exact canonical root
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r5-fixed/research/minimal_core/integration/r66_canonical_root_bound_native_qualification_r5.py" stage "$RUNNER_TEMP/r66-r5-fixed" "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r64-canonical" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r65-formal-r1.zip" "$RUNNER_TEMP/r65-r6-sandbox.zip" "$RUNNER_TEMP/r65-r6-independent.zip" "$RUNNER_TEMP/r65-formal-r2.zip" "$RUNNER_TEMP/r66-r1-failure.zip" "$RUNNER_TEMP/r66-r2-failure.zip" "$RUNNER_TEMP/r66-r3-failure.zip" "$RUNNER_TEMP/r66-r4-failure.zip"
+      - name: Revalidate R5 obstruction and exact R6 rollback evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r7-fixed/research/minimal_core/integration/r66_r7_contextual_self_organization.py" parent "$RUNNER_TEMP/r66-r7-fixed" "$RUNNER_TEMP/r66-r6-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r5-failure.zip" "$RUNNER_TEMP/r66-r6-shadow.zip"
+      - name: Revalidate exact R7 local-versus-global rollback evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r8-fixed/research/minimal_core/integration/r66_r8_overlap_aware_self_organization.py" parent "$RUNNER_TEMP/r66-r8-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r7-shadow.zip"
+      - name: Revalidate exact R8 evidence and rederive future-only selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r9-fixed/research/minimal_core/integration/r66_r9_selected_overlap_native.py" parent "$RUNNER_TEMP/r66-r9-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r8-shadow.zip"
+      - name: Revalidate R9 exact failure and actual shared-cache measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r10-fixed/research/minimal_core/integration/r66_r10_exact_memory_restoration.py" parent "$RUNNER_TEMP/r66-r10-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r9-failure.zip"
+      - name: Independently verify all fixed R10 Sandbox bytes and rederive raw evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration_independent.py' stage "$RUNNER_TEMP/r66-r10i-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r10-sandbox.zip"
+      - name: Revalidate R10 failure, R11 non-adoption and R12 diagnostic evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r11-fixed/research/minimal_core/integration/r66_r11_dependency_residency.py" parent "$RUNNER_TEMP/r66-r11-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r10-independent-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r66-r12-fixed/research/minimal_core/integration/r66_r12_native_cost_observation.py" parent "$RUNNER_TEMP/r66-r12-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r11-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r66-r13-fixed/research/minimal_core/integration/r66_r13_exact_json_parse.py" parent "$RUNNER_TEMP/r66-r13-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r12-observation.zip"
+      - name: Revalidate R13 exact non-adoption and observed-main scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r14-fixed/research/minimal_core/integration/r66_r14_cost_conditioned_json_parse.py" parent "$RUNNER_TEMP/r66-r14-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r13-failure.zip"
+      - name: Reconstruct R14 full raw oracle and retain its additional headroom obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r15-fixed/research/minimal_core/integration/r66_r15_parse_slot_rebalance.py" parent "$RUNNER_TEMP/r66-r15-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r14-failure.zip"
+      - name: Reconstruct R15 raw evidence and preserve the headroom obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r16-fixed/research/minimal_core/integration/r66_r16_native_process_cpu_observation.py" parent "$RUNNER_TEMP/r66-r16-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r15-failure.zip"
+      - name: Revalidate the original R16 observer-inclusive CPU obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r66-r16-r2-fixed/research/minimal_core/integration/r66_r16_r2_native_process_cpu_observation.py" parent "$RUNNER_TEMP/r66-r16-r2-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r16-failure.zip"
+      - name: Reaudit prior failures and exact R7-R9 evidence without promotion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r16_parent.py' parent "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r17-r5-fixed" "$RUNNER_TEMP/r17-r6-fixed" "$RUNNER_TEMP/r17-r7-fixed" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r66-r17-r5-failure.zip" "$RUNNER_TEMP/r66-r17-r6-failure.zip" "$RUNNER_TEMP/r66-r17-r7-diagnostic.zip" "$RUNNER_TEMP/r66-r17-r8-failure.zip" "$RUNNER_TEMP/r66-r17-r9-recovery.zip"
+          cp 'research/minimal_core/analysis/r66_r17_source_and_local_audit_20261212.json' "$RUNNER_TEMP/r64-evidence/r17-source-and-local-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r2_failure_repair_audit_20261212.json' "$RUNNER_TEMP/r64-evidence/r17-r2-failure-repair-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r3_failure_repair_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r3-failure-repair-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r4_repetition_and_failure_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r4-repetition-and-failure-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r5_nochange_and_original_worker_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r5-nochange-and-original-worker-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r5_native_child_post_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r5-native-child-post-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r6_cost_observation_design_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r6-cost-observation-design.json"
+          P5="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r5-native-child-restoration-48995441556-1"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_parent.py' selftest "$P5" "$P5/receipt.json" "$RUNNER_TEMP/r66-r17-r5-failure.zip" > "$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r6_parent.py' selftest "$P5" "$P5/receipt.json" "$RUNNER_TEMP/r66-r17-r5-failure.zip" > "$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-optimized.json"
+          python3 - "$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-normal.json" "$RUNNER_TEMP/r64-evidence/r66-r17-r6-parent-selftest-optimized.json" <<'PYR6P'
+          import json,sys
+          a,b=(json.load(open(p)) for p in sys.argv[1:])
+          if a.pop('mode')!='normal' or b.pop('mode')!='optimized' or a!=b:raise ValueError('R6_parent_semantic_modes')
+          PYR6P
+          cp 'research/minimal_core/analysis/r66_r17_r6_artifact_byte_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r66_r17_r6_artifact_byte_audit_20261213.json"
+          cp 'research/minimal_core/analysis/r66_r17_r6_main_change_failure_scope_20261213.json' "$RUNNER_TEMP/r64-evidence/r66_r17_r6_main_change_failure_scope_20261213.json"
+          cp 'research/minimal_core/analysis/r66_r17_r7_current_main_compatibility_20261213.json' "$RUNNER_TEMP/r64-evidence/r66_r17_r7_current_main_compatibility_20261213.json"
+          cp 'research/minimal_core/analysis/r66_r17_r6_next_wrapper_hypotheses_20261213.json' "$RUNNER_TEMP/r64-evidence/r66_r17_r6_next_wrapper_hypotheses_20261213.json"
+          cp 'research/minimal_core/analysis/r66_r17_r6_next_native_hypotheses_20261213.json' "$RUNNER_TEMP/r64-evidence/r66_r17_r6_next_native_hypotheses_20261213.json"
+          cp 'research/minimal_core/analysis/r66_r17_r7_main_binding_repair_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r7-main-binding-repair.json"
+          P6="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r6-native-cost-observation-49002350942-1"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r7_parent.py' selftest "$P6" "$P6/receipt.json" "$RUNNER_TEMP/r66-r17-r6-failure.zip" > "$RUNNER_TEMP/r64-evidence/r66-r17-r7-parent-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r7_parent.py' selftest "$P6" "$P6/receipt.json" "$RUNNER_TEMP/r66-r17-r6-failure.zip" > "$RUNNER_TEMP/r64-evidence/r66-r17-r7-parent-selftest-optimized.json"
+          python3 - "$RUNNER_TEMP/r64-evidence/r66-r17-r7-parent-selftest-normal.json" "$RUNNER_TEMP/r64-evidence/r66-r17-r7-parent-selftest-optimized.json" <<'PYR7P'
+          import json,sys
+          a,b=(json.load(open(p)) for p in sys.argv[1:])
+          if a.pop('mode')!='normal' or b.pop('mode')!='optimized' or a!=b:raise ValueError('R7_parent_semantic_modes')
+          PYR7P
+          cp 'research/minimal_core/analysis/r66_r17_r7_native_cost_post_audit_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r7-native-cost-post-audit.json"
+          cp 'research/minimal_core/analysis/r66_r17_r8_inner_cost_observation_design_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r8-inner-cost-observation-design.json"
+          P7="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r7-main-bound-cost-observation-49004925079-1"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r12_parent.py' selftest "$P7" "$P7/receipt.json" "$RUNNER_TEMP/r66-r17-r7-diagnostic.zip" "$RUNNER_TEMP/r65-formal-live/r64-fixed" > "$RUNNER_TEMP/r64-evidence/r66-r17-r8-parent-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r12_parent.py' selftest "$P7" "$P7/receipt.json" "$RUNNER_TEMP/r66-r17-r7-diagnostic.zip" "$RUNNER_TEMP/r65-formal-live/r64-fixed" > "$RUNNER_TEMP/r64-evidence/r66-r17-r8-parent-selftest-optimized.json"
+          python3 - "$RUNNER_TEMP/r64-evidence/r66-r17-r8-parent-selftest-normal.json" "$RUNNER_TEMP/r64-evidence/r66-r17-r8-parent-selftest-optimized.json" <<'PYR8P'
+          import json,sys
+          a,b=(json.load(open(p)) for p in sys.argv[1:])
+          if a.pop('mode')!='normal' or b.pop('mode')!='optimized' or a!=b:raise ValueError('R8_parent_semantic_modes')
+          PYR8P
+          cp -r 'research/minimal_core/analysis/r66_r17_r8_local_checks_20261213' "$RUNNER_TEMP/r64-evidence/r17-r8-local-preflight"
+          cp 'research/minimal_core/analysis/r66_r17_r12_runner_context_refusal_design_20261213.json' "$RUNNER_TEMP/r64-evidence/r17-r12-runner-context-refusal-design.json"
+          mkdir -p "$RUNNER_TEMP/r64-evidence/r17-r12-sources"
+          cp research/minimal_core/integration/r66_r17_r1[012]_*.py "$RUNNER_TEMP/r64-evidence/r17-r12-sources/"
+      - name: Reaudit exact R10 early runner-binding failure without claiming a Native cycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; Z="$RUNNER_TEMP/r66-r17-r10-early-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_prior_r10_audit.py' audit "$GITHUB_WORKSPACE" "$Z" "$D"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_prior_r10_audit.py' selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r11-prior-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r11_prior_r10_audit.py' selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r11-prior-selftest-optimized.json"
+          cmp "$D/r66-r17-r11-prior-selftest-normal.json" "$D/r66-r17-r11-prior-selftest-optimized.json"
+      - name: Reaudit exact R11 missing-context probe obstruction and preserve unexecuted Native scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; Z="$RUNNER_TEMP/r66-r17-r11-probe-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r12_prior_r11_audit.py' audit "$GITHUB_WORKSPACE" "$Z" "$D"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r12_prior_r11_audit.py' selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r12-prior-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r12_prior_r11_audit.py' selftest "$GITHUB_WORKSPACE" "$Z" > "$D/r66-r17-r12-prior-selftest-optimized.json"
+          cmp "$D/r66-r17-r12-prior-selftest-normal.json" "$D/r66-r17-r12-prior-selftest-optimized.json"
+      - name: Restore exact R23 originals and verify all twelve members
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r23-originals.zip" "$RUNNER_TEMP/r17-originals" "$RUNNER_TEMP/r64-evidence" <<'PYR23'
+          from pathlib import Path
+          import hashlib,json,sys,zipfile
+          root,archive,out,evidence_out=map(Path,sys.argv[1:])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          b=archive.read_bytes()
+          if len(b)!=39616 or sha(b)!='ab3925e4e1fcf1905b2eaae79b4ea0533ea0a66190676bb2cb75606a53510a05':raise ValueError('R23_archive')
+          ev=(root/'research/minimal_core/evidence/r23/independent-ci-47580801634-job-145864556067.json').read_bytes()
+          if blob(ev)!='603453a8fd2e7c673a9815a95665d4c85b7499a9':raise ValueError('R23_evidence')
+          expected=json.loads(ev)['artifact']['member_sha256']
+          out.mkdir();(out/'artifact').mkdir()
+          observed={}
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip() is not None:raise ValueError('R23_CRC')
+              names=[i.filename for i in z.infolist() if not i.is_dir()]
+              if len(names)!=12 or set(names)!=set(expected):raise ValueError('R23_members')
+              for name in names:
+                  if Path(name).name!=name:raise ValueError('R23_member_path')
+                  value=z.read(name)
+                  if sha(value)!=expected[name]:raise ValueError('R23_member_hash:'+name)
+                  (out/'artifact'/name).write_bytes(value)
+                  observed[name]=dict(bytes=len(value),sha256=sha(value),git_blob=blob(value))
+          (out/'r23-independent-evidence.json').write_bytes(ev)
+          (out/'bound_archive.py').write_bytes((root/'research/minimal_core/r33_r3/bound_archive.py').read_bytes())
+          (out/'memory_image.py').write_bytes((root/'research/minimal_core/r23/memory_image.py').read_bytes())
+          (evidence_out/'r66-r17-R23-originals.json').write_text(json.dumps(dict(artifact=15957991959,zip_sha256=sha(b),CRC='PASS',members=observed,substitute_fixture=False),sort_keys=True,indent=2)+'\n')
+          PYR23
+      - name: Verify R16 model and re-audit exact R12 and R15 historical evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D"
+          P='research/minimal_core/integration/r66_r17_r16_active_observation.py'
+          python3 -I -B "$P" selftest > "$D/r66-r17-r16-selftest-normal.json"
+          python3 -O -I -B "$P" selftest > "$D/r66-r17-r16-selftest-optimized.json"
+          cmp "$D/r66-r17-r16-selftest-normal.json" "$D/r66-r17-r16-selftest-optimized.json"
+          mkdir -p "$D/r17-r16-sources"
+          cp research/minimal_core/integration/r66_r17_r16_*.py "$D/r17-r16-sources/"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16649367396/zip" -o "$RUNNER_TEMP/r66-r17-r12-failure.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r13_prior_r12_audit.py' audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r66-r17-r12-failure.zip" "$D"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16653708217/zip" -o "$RUNNER_TEMP/r66-r17-r15-completed.zip"
+          python3 - "$RUNNER_TEMP/r66-r17-r15-completed.zip" "$GITHUB_WORKSPACE" "$D" <<'PYR16'
+          import hashlib,json,sys,zipfile
+          from pathlib import Path
+          z,repo,out=map(Path,sys.argv[1:]); data=z.read_bytes()
+          def need(v):
+              if not v: raise ValueError('R16 R15 evidence mismatch')
+          need(len(data)==144730 and hashlib.sha256(data).hexdigest()=='f7e4c15cc83cb66a01239b6942f02374ca54e1b9c76e958aecd73f92eb54bff7')
+          audit=json.loads((repo/'research/minimal_core/analysis/r66_r17_r15_completed_active_experiment_post_audit_20261213.json').read_bytes())
+          inv=audit['byte_audit']['full_Git_inventory']; base=repo/audit['evidence_directory']
+          with zipfile.ZipFile(z) as a:
+              need(a.testzip() is None and len(a.namelist())==len(set(a.namelist()))==20)
+              for name in a.namelist():
+                  b=a.read(name); p=base/name; need(p.is_file() and p.read_bytes()==b)
+              for name,row in inv.items():
+                  b=(base/name).read_bytes(); need(len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256'])
+          (out/'r66-r17-r16-prior-r15-byte-audit.json').write_text(json.dumps(dict(status='PASS',archive_members=20,git_inventory=len(inv),Native_execution_performed=False),sort_keys=True)+'\n')
+          PYR16
+      - name: Reaudit exact R17 result and retain R16 censored Native evidence
+        id: prior
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16656683334/zip" -o "$RUNNER_TEMP/r17-scoped-source-reuse.zip"
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16655843053/zip" -o "$RUNNER_TEMP/r16-native-failure.zip"
+          python3 -I -B research/minimal_core/integration/r66_r17_r18_prior_artifact_audit.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r17-scoped-source-reuse.zip" "$D/r66-r17-r18-prior-byte-audit.json"
+          mkdir -p "$D/r18-prior-live"
+          python3 -I -B research/minimal_core/integration/r66_r17_r17_prior_live_audit.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r16-native-failure.zip" "$RUNNER_TEMP/r66-r17-r15-completed.zip" "$D/r18-prior-live" > "$D/r18-prior-live/stdout.json"
+          mkdir -p "$D/r18-candidate-sources"
+          cp research/minimal_core/integration/r66_r17_r18_*.py "$D/r18-candidate-sources/"
+          cp research/minimal_core/analysis/r66_r17_r18_actual_native_observer_comparison_candidate_20261213.md research/minimal_core/analysis/r66_r17_r17_scoped_source_reuse_post_audit_20261213.json research/minimal_core/analysis/r66_r17_r17_active_cost_scope_review_20261213.json research/minimal_core/analysis/r66_r17_r18_local_implementation_review_20261213.json "$D/r18-candidate-sources/"
+      - name: Exact historical constructor read-through preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$RUNNER_TEMP/r65-formal-live/r64-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py" archive-preflight "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence"
+      - name: Exact serialization reuse preflight on real historical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r9_selected_overlap_native.py' seal-preflight "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r9_selected_overlap_native.py' seal-preflight "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" optimized
+      - name: Train pure restoration on fixed historical products and freeze self-organization selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' train "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' train "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' freeze "$GITHUB_WORKSPACE" "$T" "$D"
+      - name: Reobserve on unused products and preserve combined cache budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' qualify "$D"
+      - name: Recheck R15 semantics and bind its measured parse slot plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' selftest > "$D/r66-r15-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' selftest > "$D/r66-r15-selftest-optimized.json"
+          cmp "$D/r66-r15-selftest-normal.json" "$D/r66-r15-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' train "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' train "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' freeze "$GITHUB_WORKSPACE" "$T" "$D"
+      - name: Reobserve R15 heldout and honor admission or exact original-parser NO_CHANGE
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' heldout "$GITHUB_WORKSPACE" "$T" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r15_parse_slot_rebalance.py' qualify "$D"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r5_parse_choice.py' admit "$D"
+      - name: Validate child guards in both interpreter modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' selftest "$RUNNER_TEMP/r17-originals" > "$D/r66-r17-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' selftest "$RUNNER_TEMP/r17-originals" > "$D/r66-r17-selftest-optimized.json"
+          cmp "$D/r66-r17-selftest-normal.json" "$D/r66-r17-selftest-optimized.json"
+          P4="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r4-native-child-restoration-48993327349-1"
+          P3="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r3-native-child-restoration-48990336797-1"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r5_parse_choice.py' selftest "$P4" "$P3" > "$D/r66-r17-r5-parse-choice-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r5_parse_choice.py' selftest "$P4" "$P3" > "$D/r66-r17-r5-parse-choice-selftest-optimized.json"
+          cmp "$D/r66-r17-r5-parse-choice-selftest-normal.json" "$D/r66-r17-r5-parse-choice-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r5_parent_worker_binding.py' selftest "$P3" > "$D/r66-r17-r5-worker-binding-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r5_parent_worker_binding.py' selftest "$P3" > "$D/r66-r17-r5-worker-binding-selftest-optimized.json"
+          cmp "$D/r66-r17-r5-worker-binding-selftest-normal.json" "$D/r66-r17-r5-worker-binding-selftest-optimized.json"
+      - name: Check transparent cost observers on exact original inputs in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; F="$RUNNER_TEMP/r17-originals/artifact"; D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r6-wrapper-cost-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r6-wrapper-cost-selftest-optimized.json"
+          cmp "$D/r66-r17-r6-wrapper-cost-selftest-normal.json" "$D/r66-r17-r6-wrapper-cost-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_native_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r6-native-cost-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r6_native_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r6-native-cost-selftest-optimized.json"
+          cmp "$D/r66-r17-r6-native-cost-selftest-normal.json" "$D/r66-r17-r6-native-cost-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r10_native_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r10-native-cost-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r10_native_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r10-native-cost-selftest-optimized.json"
+          cmp "$D/r66-r17-r10-native-cost-selftest-normal.json" "$D/r66-r17-r10-native-cost-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r8_wrapper_aux_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r8-wrapper-aux-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r8_wrapper_aux_cost_observer.py' selftest "$T" "$F" > "$D/r66-r17-r8-wrapper-aux-selftest-optimized.json"
+          cmp "$D/r66-r17-r8-wrapper-aux-selftest-normal.json" "$D/r66-r17-r8-wrapper-aux-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py' selftest > "$D/r66-r17-r8-post-cycle-timer-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py' selftest > "$D/r66-r17-r8-post-cycle-timer-selftest-optimized.json"
+          cmp "$D/r66-r17-r8-post-cycle-timer-selftest-normal.json" "$D/r66-r17-r8-post-cycle-timer-selftest-optimized.json"
+          P5="$GITHUB_WORKSPACE/research/minimal_core/evidence/integration/central-core-native-r66-r17-r5-native-child-restoration-48995441556-1"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r12_cost_audit.py' selftest "$P5" > "$D/r66-r17-r6-cost-identity-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r12_cost_audit.py' selftest "$P5" > "$D/r66-r17-r6-cost-identity-selftest-optimized.json"
+          cmp "$D/r66-r17-r6-cost-identity-selftest-normal.json" "$D/r66-r17-r6-cost-identity-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py' probe "$T" "$F" > "$D/r66-r17-r6-wrapper-probe-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r6_wrapper_cost_observer.py' probe "$T" "$F" > "$D/r66-r17-r6-wrapper-probe-optimized.json"
+      - name: Verify unchanged R14 observer faults in both interpreter modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; D="$RUNNER_TEMP/r64-evidence"
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r14_native_cost_probe.py)" = '885fa6c4897dd27efc478e97b2f76d23cde512b6'
+          python3 -I -B research/minimal_core/integration/r66_r17_r14_native_cost_probe.py "$T" > "$D/r66-r17-r18-R14-fault-normal.json"
+          python3 -O -I -B research/minimal_core/integration/r66_r17_r14_native_cost_probe.py "$T" > "$D/r66-r17-r18-R14-fault-optimized.json"
+          cmp "$D/r66-r17-r18-R14-fault-normal.json" "$D/r66-r17-r18-R14-fault-optimized.json"
+      - name: Evaluate finite candidates on exact originals under explicitly constructed repetition
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; F="$RUNNER_TEMP/r17-originals/artifact"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' train "$T" "$F" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' train "$T" "$F" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' freeze "$T" "$D"
+      - name: Reobserve disjoint inputs and retain NO_CHANGE when required
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; F="$RUNNER_TEMP/r17-originals/artifact"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' heldout "$T" "$F" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' heldout "$T" "$F" "$D" optimized
+      - name: Check guarded serializer and finite selection policy in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r10_acceptance_semantics.py' "$T" "$RUNNER_TEMP/r23-originals.zip" > "$D/r66-r17-r10-acceptance-semantics-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r10_acceptance_semantics.py' "$T" "$RUNNER_TEMP/r23-originals.zip" > "$D/r66-r17-r10-acceptance-semantics-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' selftest "$T" > "$D/r66-r17-r11-selection-selftest-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' selftest "$T" > "$D/r66-r17-r11-selection-selftest-optimized.json"
+          cmp "$D/r66-r17-r11-selection-selftest-normal.json" "$D/r66-r17-r11-selection-selftest-optimized.json"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r10_observer_faults.py' "$T" > "$D/r66-r17-r10-observer-faults-normal.json"
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r10_observer_faults.py' "$T" > "$D/r66-r17-r10-observer-faults-optimized.json"
+      - name: Train guarded acceptance serializer on complete signed first-run journals
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; Z="$RUNNER_TEMP/r23-originals.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' train "$T" "$Z" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' train "$T" "$Z" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' freeze "$T" "$D"
+      - name: Reobserve disjoint acceptance boundaries and retain serializer NO_CHANGE
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; Z="$RUNNER_TEMP/r23-originals.zip"
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' heldout "$T" "$Z" "$D" normal
+          python3 -O -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' heldout "$T" "$Z" "$D" optimized
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r11_serializer_selection.py' qualify "$T" "$D"
+      - name: Real nested fault tests before live cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in cpu wall nonzero; do
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$T/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" outer "$T" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "78697db8eae1471c7291e5d3c8d204175c529a73" 2>&1 | tee "$D/r65-fault-$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          done
+          "$PY" -I -B "$T/research/minimal_core/integration/r65_bounded_whole_cycle_native_r3.py" fault-preflight "$R" "$D"
+      - name: Prepare independent control and candidate output namespaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' prepare-trials "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+      - name: Verify actual sanitized live entry and refuse stale delegated contexts in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r12_runner_boundary_probe.py' selftest "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r18_native_child_restoration.py" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control" > "$RUNNER_TEMP/r64-evidence/r66-r17-r12-runner-boundary-selftest.json"
+      - name: Run predeclared observer arms with identical original serializer and original bounded cycles
+        id: live
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/r65-formal-live/r64-fixed"; PY="$(command -v python3)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          observe() {
+            test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'cd2ca129fc5e04f20a0a07985815fc2d37d85eac'
+          }
+          for pair in control:normal candidate:normal candidate:optimized control:optimized; do
+            trial="${pair%:*}"; mode="${pair#*:}"
+            D="$RUNNER_TEMP/r64-evidence"
+            if [ "$trial" = control ]; then D="$RUNNER_TEMP/r17-control"; fi
+            observe
+            "$PY" -I -B 'research/minimal_core/integration/r66_r17_r18_trial_records.py' before "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control" "$trial" "$mode"
+            "$PY" -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' boundary "$T" "$D" "$mode-before"
+            set +e
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r18_native_child_restoration.py" outer "$T" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" '78697db8eae1471c7291e5d3c8d204175c529a73' 2>&1 | tee "$D/reexecution/replay/$mode.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            test "${#statuses[@]}" -eq 2
+            test "${statuses[1]}" -eq 0
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+            "$PY" -I -B 'research/minimal_core/integration/r66_r10_exact_memory_restoration.py' boundary "$T" "$D" "$mode-after"
+            "$PY" -I -B 'research/minimal_core/integration/r66_r17_r18_trial_records.py' after "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control" "$trial" "$mode" "${statuses[0]}"
+            observe
+          done
+          "$PY" -I -B 'research/minimal_core/integration/r66_r17_r18_trial_records.py' finish "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+      - name: Audit bound cost prefixes and retain every original Native adoption gate
+        id: verify
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py' preflight "$RUNNER_TEMP/r64-evidence/r66-r17-r18-post-cycle-cpu.json" /usr/bin/python3 -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r18_native_child_restoration.py" finish "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r64-canonical" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+          /usr/bin/python3 -I -B 'research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py' run "$RUNNER_TEMP/r64-evidence/r66-r17-r18-post-cycle-cpu.json" /usr/bin/python3 -I -B "$GITHUB_WORKSPACE/research/minimal_core/integration/r66_r17_r18_native_child_restoration.py" finish "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r6-fixed" "$RUNNER_TEMP/r64-canonical" "$RUNNER_TEMP/r65-formal-live/r64-fixed" "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+          python3 - "$RUNNER_TEMP/r64-evidence/r66-r17-r18-post-cycle-cpu.json" <<'PYR8CPU'
+          import json,sys
+          r=json.load(open(sys.argv[1]));m=r['measurement']
+          if r['status']!='POST_CYCLE_WAITED_CPU_OBSERVED' or m['command_returncode']!=0 or m['wait4_CHILDREN_consistent'] is not True:raise ValueError('R8_post_cycle_CPU_not_observed')
+          if r['Native_cycle_measurement_boundary_changed'] is not False or r['Native_budget_relaxed'] is not False or r['selected_segment_sum_is_full_pipeline_CPU'] is not False:raise ValueError('R8_CPU_scope_changed')
+          if m['measured_post_cycle_waited_CPU_ns']<=0:raise ValueError('R8_post_cycle_CPU_missing')
+          PYR8CPU
+      - name: Audit actual in-worker policy decisions and future-only observations
+        id: active
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; C="$RUNNER_TEMP/r17-control"
+          mkdir -p "$D"
+          sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          if [ -d "$C" ]; then sudo -n chown -R "$(id -u):$(id -g)" "$C"; fi
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r16_active_observation.py' audit "$D" "$C"
+          python3 - "$D" <<'PYACTIVE'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);a=json.loads((d/'r66-r17-r16-active-audit.json').read_bytes())
+          expected={(mode,kind,channel) for mode in ('normal','optimized') for kind in ('old','fresh') for channel in ('admin','read')}
+          coverage={}
+          for arm in ('candidate','control'):
+              rows=[x for x in a['findings'] if x['arm']==arm]
+              keys={(x['mode'],x['kind'],x['channel']) for x in rows}
+              valid=len(rows)==8 and keys==expected and all(x['original_forwarding_later_observed'] and x['selected']=='OBSERVE_RESTORE_SHARE' for x in rows)
+              coverage[arm]=dict(observations=len(rows),complete=valid)
+          r=dict(status='CANDIDATE_ACTIVE_PREFIX_PASS' if coverage['candidate']['complete'] else 'CANDIDATE_ACTIVE_PREFIX_INCOMPLETE',coverage=coverage,controller_changed=False,correlated_observations_combined=False,within_cycle_learning_activated=False,performance_certified=False,authority=False)
+          (d/'r66-r17-r18-active-coverage.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          if not coverage['candidate']['complete']:raise ValueError('R18_candidate_active_prefix_incomplete')
+          PYACTIVE
+      - name: Preserve both trials and all measured obstruction prefixes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r64-evidence"
+          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r64-evidence"
+          if [ -d "$RUNNER_TEMP/r17-control" ]; then sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r17-control"; fi
+          python3 -I -B 'research/minimal_core/integration/r66_r17_r18_native_child_restoration.py' summary "$RUNNER_TEMP/r64-evidence" "$RUNNER_TEMP/r17-control"
+      - name: Persist R66 evidence or obstruction append-only
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          LIVE_OUTCOME: ${{ steps.live.outcome }}
+          ACTIVE_OUTCOME: ${{ steps.active.outcome }}
+          PRIOR_OUTCOME: ${{ steps.prior.outcome }}
+        run: |
+          set -euo pipefail
+          B='research/minimal-core-v9-r17-native-cycle-20261208'
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r18-observer-comparison-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$B" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export OBSERVED
+          test ! -e "$D"; mkdir -p "$D"
+          if [ -d "$RUNNER_TEMP/r64-evidence" ]; then sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r64-evidence"; cp -r "$RUNNER_TEMP/r64-evidence"/. "$D"/; fi
+          python3 - "$D" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);p=d/'r66-r17-result.json'
+          r=json.loads(p.read_bytes()) if p.is_file() else dict(status='R66_R17_R18_NOT_COMPLETED',authority=False,execution_permission=False,production_activation=False,canonical_scoped_live_reexecution_certified=False,current_native_execution_eligibility='HOLD')
+          r.update(observed_main_at_publication=os.environ['OBSERVED'],current_base_matches=os.environ['OBSERVED']=='78697db8eae1471c7291e5d3c8d204175c529a73',tested_head=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],attempt=os.environ['GITHUB_RUN_ATTEMPT'],runner=os.environ['RUNNER_NAME'],files={x.relative_to(d).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in d.rglob('*') if x.is_file()})
+          r['verification_step_outcome']=os.environ['VERIFY_OUTCOME']
+          r['r17_revision']=18
+          r['workflow_required_steps']={k:os.environ[k] for k in ('VERIFY_OUTCOME','LIVE_OUTCOME','ACTIVE_OUTCOME','PRIOR_OUTCOME')}
+          r['r18_workflow_complete']=all(v=='success' for v in r['workflow_required_steps'].values())
+          r['observer_experiment']='R10 control versus R14 candidate; original serializer NO_CHANGE in both arms'
+          r['R16_active_controller_unchanged']=True
+          r['active_inference_scope']='bounded optional in-worker observation; future-only candidate'
+          r['active_inference_performance_certified']=False
+          r['active_inference_audit_present']=(d/'r66-r17-r16-active-audit.json').is_file()
+          timer=d/'r66-r17-r18-post-cycle-cpu.json'
+          r['post_cycle_CPU_observation']=dict(sha256=hashlib.sha256(timer.read_bytes()).hexdigest(),status=json.loads(timer.read_bytes())['status']) if timer.is_file() else dict(status='NO_DATA_NOT_EXECUTED')
+          r['observed_main_lease_matches']=os.environ['OBSERVED']=='cd2ca129fc5e04f20a0a07985815fc2d37d85eac'
+          r['fixed_execution_root']='78697db8eae1471c7291e5d3c8d204175c529a73'
+          r['serializer_scope']='source-bound acceptance boundary inside original replay_rows'
+          r['same_parse_and_restoration_required']=True
+          r['current_main_certified']=False
+          r['canonical_scoped_live_reexecution_certified']=False
+          r['canonical_scoped_qualification_observed']=False
+          r['independent_runner_certified']=False
+          (d/'receipt.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+          PY
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R66 R17 R18 actual observer comparison and Native outcome'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$B"
+          test "$OBSERVED" = 'cd2ca129fc5e04f20a0a07985815fc2d37d85eac'
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r18-observer-comparison
+          path: ${{ runner.temp }}/r64-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
+

@@ -1,0 +1,323 @@
+{
+  "final_helper_pin_closure": {
+    "helper_count": 17,
+    "main_and_records_match": true,
+    "main_blob": "b3d05299bf712899561859d9cea5344ba957073f",
+    "observer_mapping_identical": true,
+    "status": "PASS"
+  },
+  "final_python_source_blobs": {
+    "research/minimal_core/integration/r66_r17_r18_cost_audit.py": "1c92150d712a50fd9b65e8c976a4ea15f064ab50",
+    "research/minimal_core/integration/r66_r17_r18_native_child_integration.py": "7875d27bf7a952fc9635d611fe7d459850152339",
+    "research/minimal_core/integration/r66_r17_r18_native_child_restoration.py": "b3d05299bf712899561859d9cea5344ba957073f",
+    "research/minimal_core/integration/r66_r17_r18_post_cycle_cpu.py": "3ab107157b7a035b40e52bf9a0fa1084dc73e8a3",
+    "research/minimal_core/integration/r66_r17_r18_prior_artifact_audit.py": "f68441cf6d7f566cc85aeec6c81856c725bb01d3",
+    "research/minimal_core/integration/r66_r17_r18_trial_audit.py": "9fe6d67d0e8136cd969b17b791c5918e2f2da0f0",
+    "research/minimal_core/integration/r66_r17_r18_trial_records.py": "5f3dd07804292a33dc49c2dd30eccf4a52467b97"
+  },
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "integration": {
+    "all_Checkpoints_methods_except_additive_record_metadata_exact_AST": true,
+    "current_main_certified": false,
+    "files": {
+      "r66_r17_r18_cost_audit.py": {
+        "bytes": 27989,
+        "git_blob": "1c92150d712a50fd9b65e8c976a4ea15f064ab50",
+        "sha256": "b91cf7d259bf243c12f369f17e8fb3b123b5c3597920d57630f3d2e3515c4430"
+      },
+      "r66_r17_r18_native_child_integration.py": {
+        "bytes": 58135,
+        "git_blob": "7875d27bf7a952fc9635d611fe7d459850152339",
+        "sha256": "2a79ea8bb35de051a6809169fc59eab9809a1e67d7417d74cb02e9539f15bd9c"
+      }
+    },
+    "independent_runner_certified": false,
+    "new_native_execution_performed": false,
+    "normal_and_optimized_observer_choice_binding": {
+      "negative_cases_per_mode": 18,
+      "positive_finite_choices_and_marker_bytes": true,
+      "rejected_fields_per_arm": [
+        "trial",
+        "observer_blob",
+        "observer_file",
+        "serializer_choice",
+        "diagnostic_only",
+        "adoption_selected",
+        "authority_false_replaced_by_zero",
+        "additional_field",
+        "marker_changed"
+      ],
+      "status": "PASS"
+    },
+    "normal_and_optimized_real_pipe_mechanism": {
+      "actual_sends_per_mode": 872,
+      "dense_interval_and_changed_counter_rejected": true,
+      "original_byte_and_return_equality": true,
+      "original_error_preserved": true,
+      "record_and_byte_caps_enforced": true,
+      "status": "PASS"
+    },
+    "normal_and_optimized_syntax_compile": "PASS",
+    "original_R16_cost_audit_blob": "79044c888115fe307eab7a9b64ffc0fcc23ad03f",
+    "original_R16_integration_blob": "7f86a9aa580e661f0ee4c46d6c2c39323ee9386a",
+    "original_functions_exact_AST": [
+      "pinned_sources",
+      "_original_function",
+      "process_identity",
+      "OriginalArchiveObservation",
+      "DistillObservation",
+      "ObservedPipe",
+      "_validate_checkpoint_schedule",
+      "_payload_view"
+    ],
+    "scope": "local source review, real Pipe mechanism tests, finite observer binding refusals, and synthetic cost-arm flow only",
+    "status": "PASS",
+    "synthetic_cost_arm_flow": {
+      "actual_native_data_used": false,
+      "candidate_PASS_preserved_independently": true,
+      "candidate_status": "PREFIX_COST_OBSERVATIONS_REDERIVED",
+      "combined_status": "PREFIX_COST_OBSERVATIONS_PARTIAL",
+      "control_status": "NO_DATA_QUALIFICATION_CONTEXT",
+      "pairs_exercised": 8,
+      "status": "PASS"
+    }
+  },
+  "new_native_execution_performed": false,
+  "prelaunch_main_change": {
+    "agent_instructions_blob": "509da9d3e53587c8277901615863a3e9896534fa",
+    "changed_files": [
+      "AGENTS.md"
+    ],
+    "current": "cd2ca129fc5e04f20a0a07985815fc2d37d85eac",
+    "current_tree": "570bffe83c05edc808d2a5218937a11bde50f044",
+    "previous": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+    "source_changed": false
+  },
+  "review": {
+    "authority": false,
+    "experiment": {
+      "active_controller_blob": "64c5758873164c33aa6d7db165419c0f77dec724",
+      "active_policy_changed": false,
+      "allowed_arm_difference": "Actual Native observer R10 control versus R14 candidate",
+      "candidate_skipped_for_no_change": false,
+      "preserve_serializer_plan": "Keep exact original plan bytes, sha256 and actual selected field; never forge selected to force candidate execution",
+      "required_cycle_order": [
+        "control-normal",
+        "candidate-normal",
+        "candidate-optimized",
+        "control-optimized"
+      ],
+      "required_worker_pairs": 8,
+      "serializer_actual_choice": "NO_CHANGE in both arms, independently of serializer plan's observed selected field"
+    },
+    "gates": {
+      "candidate_diagnostic_without_complete_control": "Only after candidate own cost bindings and full original oracle complete; comparison and adoption remain false",
+      "censored_control_is_completed_performance": false,
+      "cleanup_drained_before_next_attempt": true,
+      "combined_parent_child_cache_bytes": 67108864,
+      "combined_parent_child_cache_entries": 512,
+      "compare_raw_oracle_projection_and_retained_prior_history": true,
+      "cycle_limit_cpu_usec": 180000000,
+      "cycle_limit_wall_ns": 240000000000,
+      "distinct_outer_cgroups": true,
+      "expected_current_parse_and_restoration_plan_equal": true,
+      "full_adoption": "Both modes and both arms complete under original limits, both original oracles, semantic equality, >=5% whole-cycle CPU improvement in both modes, candidate <=135 CPU seconds in both modes",
+      "headroom_candidate_usec": 135000000,
+      "margin_percent": 5,
+      "original_native_oracle_for_each_completed_arm": true,
+      "poll_interval_ms": 20,
+      "source_before_after_equal": true
+    },
+    "independent_runner_certified": false,
+    "original_runner_boundary_probe_blob": "a67d58c9587c930d29935e5d2dc7c1cba236ba21",
+    "performance_certified": false,
+    "required_adaptations": [
+      "trial_records binding/before/finish must require both observer arms independently of serializer selection",
+      "trial_audit _outcomes and finish selected logic must bind observer experiment, not serializer selected",
+      "result field serializer_is_only_arm_difference must be replaced by observer_is_only_arm_difference",
+      "cost_audit native module/blob selection must be per arm (R10/R14); do not validate R14 with R10 schema",
+      "cost_audit candidate skip branch and expected 4/8 count must agree with two-arm experiment",
+      "cost audit failures must remain per arm to prevent censored control missing contexts suppressing valid candidate diagnostic; adoption still requires both",
+      "retain all original reports and validate omitted R14 fields as NO_DATA_OMITTED rather than zero"
+    ],
+    "retained_cost_audit_blob": "79044c888115fe307eab7a9b64ffc0fcc23ad03f",
+    "retained_trial_audit_blob": "5f97aebd16476e96fac0747a4657fa948f7f8aa5",
+    "runner_boundary": {
+      "direct_context_refusal_retained": true,
+      "main_internal_assertion": "compare actual serializer choice to fixed NO_CHANGE, preserve original plan.selected as observation",
+      "original_probe_checks_serializer_selected": false,
+      "original_probe_rejects_extra_result_keys": false,
+      "positive_cases": 4,
+      "positive_conditions": "schema/status/trial/mode/runner/boot/environment absence/child+serializer+parse digests/receipt hash",
+      "refusal_cases": 36
+    },
+    "schema": "r66-r17-r18-observer-trial-gate-review-v1",
+    "source_ref": "9d31661625a669885a20ac42482caa1e93f4d05d"
+  },
+  "schema": "r66-r17-r18-local-implementation-review-v1",
+  "scope": "local mechanism tests, exact historical classifier reuse and static source review; not new Native execution",
+  "status": "PASS_FOR_SANDBOX_SUBMISSION",
+  "trials": {
+    "checks": [
+      {
+        "mode": "normal",
+        "result_sha256": "48f4e60bf1a54e42c32a15019c5d9e3de1ee47fe97ad16723b82b2db3997c231"
+      },
+      {
+        "mode": "optimized",
+        "result_sha256": "48f4e60bf1a54e42c32a15019c5d9e3de1ee47fe97ad16723b82b2db3997c231"
+      }
+    ],
+    "inputs": {
+      "normal": {
+        "blob": "afad27837c0f8b213f69ae2995ec3964087d6f0f",
+        "sha256": "e229935ba0503215a2e9bf65dbc15156f858616d061cc4d6a66bc2d8f87320c3"
+      },
+      "optimized": {
+        "blob": "2ccf0b2153ca000b1766343f9396b7b0a2f3e250",
+        "sha256": "fc1b776ba215767872539ff6ccac1345ad2430924ab810be4fa60e5816809ed0"
+      }
+    },
+    "original_inspect_cycle_AST_unchanged": true,
+    "scope": "actual historical R3 classifier regression; no new Native execution",
+    "status": "PASS",
+    "synthetic_gate_control_flow": [
+      {
+        "mode": "normal",
+        "result": {
+          "cases": [
+            {
+              "adoption_gate": false,
+              "name": "candidate_full_control_censored",
+              "oracle_stub_calls": [
+                "candidate"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "candidate_cost_missing",
+              "oracle_stub_calls": [],
+              "status": "R66_R17_R18_CANDIDATE_COST_OBSERVATION_FAILURE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "completed_control_cost_missing",
+              "oracle_stub_calls": [
+                "candidate"
+              ],
+              "status": "R66_R17_R18_CONTROL_COST_OBSERVATION_FAILURE"
+            },
+            {
+              "adoption_gate": true,
+              "name": "both_complete_margin_and_headroom",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_FIXED_ROOT_SANDBOX_PASS"
+            },
+            {
+              "adoption_gate": false,
+              "name": "both_complete_headroom_missing",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "both_complete_margin_missing",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "candidate_censored",
+              "oracle_stub_calls": [],
+              "status": "R66_R17_R18_CANDIDATE_NATIVE_FAILURE"
+            }
+          ],
+          "new_Native_execution": false,
+          "scope": "synthetic control-flow only; source/outcome binding and Native oracle stubbed",
+          "status": "PASS",
+          "synthetic_cases": 7
+        },
+        "sha256": "ca610122bf46bab905f0889367a8824f1346d8647a0bc06c0bf5eafc92616dd3"
+      },
+      {
+        "mode": "optimized",
+        "result": {
+          "cases": [
+            {
+              "adoption_gate": false,
+              "name": "candidate_full_control_censored",
+              "oracle_stub_calls": [
+                "candidate"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "candidate_cost_missing",
+              "oracle_stub_calls": [],
+              "status": "R66_R17_R18_CANDIDATE_COST_OBSERVATION_FAILURE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "completed_control_cost_missing",
+              "oracle_stub_calls": [
+                "candidate"
+              ],
+              "status": "R66_R17_R18_CONTROL_COST_OBSERVATION_FAILURE"
+            },
+            {
+              "adoption_gate": true,
+              "name": "both_complete_margin_and_headroom",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_FIXED_ROOT_SANDBOX_PASS"
+            },
+            {
+              "adoption_gate": false,
+              "name": "both_complete_headroom_missing",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "both_complete_margin_missing",
+              "oracle_stub_calls": [
+                "candidate",
+                "control"
+              ],
+              "status": "R66_R17_R18_CANDIDATE_DIAGNOSTIC_COMPLETE"
+            },
+            {
+              "adoption_gate": false,
+              "name": "candidate_censored",
+              "oracle_stub_calls": [],
+              "status": "R66_R17_R18_CANDIDATE_NATIVE_FAILURE"
+            }
+          ],
+          "new_Native_execution": false,
+          "scope": "synthetic control-flow only; source/outcome binding and Native oracle stubbed",
+          "status": "PASS",
+          "synthetic_cases": 7
+        },
+        "sha256": "ca610122bf46bab905f0889367a8824f1346d8647a0bc06c0bf5eafc92616dd3"
+      }
+    ]
+  },
+  "workflow_shell_syntax": "all run blocks bash -n PASS"
+}
