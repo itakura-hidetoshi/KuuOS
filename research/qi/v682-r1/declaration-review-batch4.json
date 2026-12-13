@@ -1,0 +1,553 @@
+{
+  "schema": "kuuos.qi.v682.declaration-review-batch4.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall_artifact": 16681283448,
+  "recall_receipt_digest": "cf9e970fb6ea6a85e98fcfddf456675a349499f12ae632ed595b39c441811f76",
+  "worklist_sha256": "adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e",
+  "previous_binding": {
+    "artifact": 16697800991,
+    "member": "review-binding-167.json",
+    "sha256": "6b47d46959094f2baac408ae4e6fdfe14029e7f9abaa04e1ea30ce9771e65833",
+    "count": 167
+  },
+  "reviewed_entries": [
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 46,
+      "declaration": "NativeV621Four",
+      "relation": "prerequisite",
+      "comparison": "Explicit extension over structural three-proofs with FIXED F45 endpoints; old, identity, reverse, trans, pre/post, assoc, units. No outer F45 context constructor."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 67,
+      "declaration": "nativeV621Embed",
+      "relation": "prerequisite",
+      "comparison": "Embeds old NativeK5 four-cell by the old tag; raw inclusion not an outer context or reflection."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 78,
+      "declaration": "nativeV621NoOldRealizer",
+      "relation": "obstruction",
+      "comparison": "Any total return on an inhabited route would send newly declared associator to old four-cell, contradicting v6.20. No unrestricted old realization."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 86,
+      "declaration": "nativeV621Assoc_word",
+      "relation": "prerequisite",
+      "comparison": "Associativity of ordered free-group sum proves word equality for an explicit formal reassociation; not exchange of lower raw routes."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 91,
+      "declaration": "nativeV621LeftUnit_word",
+      "relation": "prerequisite",
+      "comparison": "Zero word of structural reflexivity gives left unit on words; not raw equality."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 95,
+      "declaration": "nativeV621RightUnit_word",
+      "relation": "prerequisite",
+      "comparison": "Right unit on words from add_zero; not a proof of original right-unit four-cell."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 101,
+      "declaration": "nativeV621WordRelator_mem",
+      "relation": "prerequisite",
+      "comparison": "Induction over all new four tags, conjugation for precomposition and cancellation for postcomposition; membership in existing normal kernel, not converse."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 128,
+      "declaration": "nativeV621Relator",
+      "relation": "distinct",
+      "comparison": "Packages actual four-cell boundary word defect as subgroup element, not outer context lift."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 137,
+      "declaration": "nativeV621ModThree_sound",
+      "relation": "prerequisite",
+      "comparison": "All nine four tags preserve mod-three naturality charge. Old and newly adjoined generators retain this obstruction."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 160,
+      "declaration": "nativeV621NoNOne",
+      "relation": "obstruction",
+      "comparison": "For a loop of naturality count one, mod-three prevents comparison to identity even after explicit four-cell extension."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 171,
+      "declaration": "nativeV621Horizontal",
+      "relation": "distinct",
+      "comparison": "Two four-witnesses at fixed F45 endpoints are composed through post then pre on structural three-cells; not F45 tree horizontal route map."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 176,
+      "declaration": "nativeV621HorizontalAlt",
+      "relation": "distinct",
+      "comparison": "Other order pre then post on four-witnesses with same Tri endpoints; not an equality or lift of F54 route orders."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 182,
+      "declaration": "nativeV621PentagonShort",
+      "relation": "distinct",
+      "comparison": "Two explicit reassociator four-steps between fourfold Tri composites at fixed routes."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 186,
+      "declaration": "nativeV621PentagonLong",
+      "relation": "distinct",
+      "comparison": "Three explicit whiskered reassociator four-steps at the same endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 192,
+      "declaration": "nativeV621TriangleLong",
+      "relation": "distinct",
+      "comparison": "Associator then left unitor whiskered by f, four-level path with fixed route endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 196,
+      "declaration": "nativeV621TriangleShort",
+      "relation": "distinct",
+      "comparison": "Right unitor followed by postcomposition, not F54 route identity."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 203,
+      "declaration": "NativeV621Five",
+      "relation": "prerequisite",
+      "comparison": "Separate formal five-cell grammar with vertical, pre/post, coherence and Peiffer generators. Boundaries are parallel four-proofs; cannot fill distinct lower route boundaries."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 279,
+      "declaration": "nativeV621FiveSetoid",
+      "relation": "prerequisite",
+      "comparison": "Setoid by existence of formal five-cell on parallel four-proofs; not observer equality."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 285,
+      "declaration": "nativeV621Class",
+      "relation": "distinct",
+      "comparison": "Projection of four-proof into existing five-cell quotient, not GK4E route projection."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 288,
+      "declaration": "nativeV621Class_exact",
+      "relation": "prerequisite",
+      "comparison": "Quotient equality iff actual five-witness existence, only with fixed three-proof boundaries."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 296,
+      "declaration": "nativeV621FiveRelator_sound",
+      "relation": "prerequisite",
+      "comparison": "Four-proof relator is determined by already fixed endpoints, hence descends by Subtype.ext/rfl. No source comparison from equality."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 317,
+      "declaration": "nativeV621AssocNat_eq",
+      "relation": "distinct",
+      "comparison": "Equality of two four-proof classes using explicit assocNat five constructor. Not the lower F45 node reassociation."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 324,
+      "declaration": "nativeV621LeftNat_eq",
+      "relation": "distinct",
+      "comparison": "Equality via declared five-cell leftNat, not a left context on F54."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 329,
+      "declaration": "nativeV621RightNat_eq",
+      "relation": "distinct",
+      "comparison": "Equality via declared five-cell rightNat, not a right context on F54."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 334,
+      "declaration": "nativeV621Peiffer_eq",
+      "relation": "distinct",
+      "comparison": "Two horizontal four-proof composites agree modulo explicit peiffer five-cell; no lower structural comparison between opposite F54 context paths follows."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeCoherenceV6_21.lean",
+      "blob": "58f43d45e2a49959d7565ec47f528dea761bb4ca",
+      "line": 344,
+      "declaration": "selectedV621RealizeFour",
+      "relation": "distinct",
+      "comparison": "Recurses over selected Fin9 formal four-cell syntax for actual edge flag. Domain is selected finite proof presentation, not full structural comparison across changed tree endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 60,
+      "declaration": "nativeV622ClassOfFive",
+      "relation": "prerequisite",
+      "comparison": "A genuine formal five-witness identifies four-proof classes by exact quotient criterion. Does not change raw route boundaries."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 98,
+      "declaration": "nativeV622IsoOf",
+      "relation": "distinct",
+      "comparison": "Actual isomorphism of Tri objects from a V621 four-proof, with inverse reverse and cancellation in the five quotient."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 106,
+      "declaration": "nativeV622Representable",
+      "relation": "prerequisite",
+      "comparison": "Every local quotient hom has an actual four-proof representative by quotient induction; choice does not provide arbitrary endpoint transport."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 112,
+      "declaration": "nativeV622Hom_nonempty_iff",
+      "relation": "prerequisite",
+      "comparison": "Equivalence of local categorical hom inhabitance and genuine four-proof existence; requires parallel Tri endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 122,
+      "declaration": "nativeV622Horizontal_congr",
+      "relation": "prerequisite",
+      "comparison": "Existing horizontal four-proof operation preserves five relations via pre/post and vcomp; operates within fixed F45 endpoints."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeBicategoricalCoherenceV6_22.lean",
+      "blob": "81dc1c01cfe2426d4225c7931acc2e537e4297a9",
+      "line": 138,
+      "declaration": "nativeV622MiddleFourWitness",
+      "relation": "distinct",
+      "comparison": "Explicit five-proof for horizontal four-cell middle-four using Peiffer and vertical coherence; not arbitrary F54 exchange."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 151,
+      "declaration": "SelectedV675Space",
+      "relation": "distinct",
+      "comparison": "Kuu contextual quotient has Four objects and Five path arrows, not F54 routes."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 154,
+      "declaration": "selectedV675Project",
+      "relation": "prerequisite",
+      "comparison": "Existing strict Kuu projection at high fixed Tri endpoints; template, not new lower route projection."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 185,
+      "declaration": "selectedV675ObserverUnique",
+      "relation": "prerequisite",
+      "comparison": "Universal descent for functors respecting all declared V675 replacements; no arbitrary observer-defined quotient."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 191,
+      "declaration": "selectedV675OldToNew",
+      "relation": "distinct",
+      "comparison": "Functor from V674 to V675 via declared inclusion, fixed Tri endpoints; not lower tree-context action."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 204,
+      "declaration": "selectedV675Pre",
+      "relation": "distinct",
+      "comparison": "Kuu.descend from actual preContext relation closure, on higher proof arrows after Tri precomposition."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 224,
+      "declaration": "selectedV675Post",
+      "relation": "distinct",
+      "comparison": "Kuu.descend via actual postContext closure, on higher proof arrows after Tri postcomposition."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 244,
+      "declaration": "selectedV675Left",
+      "relation": "distinct",
+      "comparison": "Context by given Four beta₀, map Five histories; not fixed F45 later tree."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17",
+      "line": 264,
+      "declaration": "selectedV675Right",
+      "relation": "distinct",
+      "comparison": "Context by given Four alpha₀, map Five histories; not fixed F45 earlier tree."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "line": 31,
+      "declaration": "selectedV620NativeParity",
+      "relation": "prerequisite",
+      "comparison": "Left-spine parity of genuine structural three-proof composition trees, distinct from F54 route AD/AF observations."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "line": 46,
+      "declaration": "selectedV620NativeParity_sound",
+      "relation": "prerequisite",
+      "comparison": "Actual old NativeK5 four-witness preserves that parity, not a sufficient criterion for existence."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "line": 66,
+      "declaration": "selectedV620NativeNoAssoc",
+      "relation": "obstruction",
+      "comparison": "Original structural three-proof reassociation cannot be filled in the old four grammar by parity separation."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNativeReassociationV6_20.lean",
+      "blob": "2cf6fe9083f27d331460ae998b997300f21f6e1f",
+      "line": 84,
+      "declaration": "selectedV620NativeNoRightUnit",
+      "relation": "obstruction",
+      "comparison": "Original structural three-proof right unit cannot be filled in old grammar; separate V621 formal extension required."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 49,
+      "declaration": "nativeF55P94VerticalComp",
+      "relation": "distinct",
+      "comparison": "Vertical composition of P92B proof classes at fixed raw F54 route boundary, via genuine four-cell whiskering."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 105,
+      "declaration": "nativeF55P94VerticalShadow_comp",
+      "relation": "distinct",
+      "comparison": "Additive shadow observation of that existing composition; not full structural comparison action."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 119,
+      "declaration": "nativeF55P94Horizontal",
+      "relation": "prerequisite",
+      "comparison": "Two-sided P92B three-proof horizontal class operation through P94A horizontalLeft/Right four-witness congruence. Not all structural three-proofs."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 174,
+      "declaration": "nativeF55P94Horizontal_shadow",
+      "relation": "distinct",
+      "comparison": "Shadow of P94A horizontal classes adds by representative reduction; not independent F54 exchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 198,
+      "declaration": "nativeF55P94_interchange",
+      "relation": "distinct",
+      "comparison": "Four arbitrary P92B three-proof classes obey middle-four modulo P94A via explicit interchange witness. Level differs from opposite F54 contextual route orders."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 254,
+      "declaration": "nativeF55P94LeftContext",
+      "relation": "prerequisite",
+      "comparison": "Actual quotient leftContext lift on P92B proof classes with P94A leftContext witness. Does not extend all NativeF55StructuralComparison tags or NativeK5 pentagonator."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourQuotientHorizontalCategory.lean",
+      "blob": "a8ef0ec8201e1f4fb12254963c96de28489fbc0d",
+      "line": 272,
+      "declaration": "nativeF55P94RightContext",
+      "relation": "prerequisite",
+      "comparison": "Actual quotient rightContext lift on P92B proof classes with P94A rightContext witness. Same limitation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourCellPresentation.lean",
+      "blob": "a02df963e325c39fb7a64de00518eb0bfd3f18e7",
+      "line": 361,
+      "declaration": "NativeF55P94UnitFourClasses",
+      "relation": "distinct",
+      "comparison": "Quotient of P92B proof terms by existence of P94A four-witness, not structural route quotient."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourCellPresentation.lean",
+      "blob": "a02df963e325c39fb7a64de00518eb0bfd3f18e7",
+      "line": 367,
+      "declaration": "nativeF55P94UnitFourClass",
+      "relation": "distinct",
+      "comparison": "Projection of raw P92B proof into this existing quotient."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourCellPresentation.lean",
+      "blob": "a02df963e325c39fb7a64de00518eb0bfd3f18e7",
+      "line": 392,
+      "declaration": "nativeF55P94UnitFourToShadow",
+      "relation": "distinct",
+      "comparison": "Shadow descends by actual P94A soundness; equality not a filler."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94UnitFourCellPresentation.lean",
+      "blob": "a02df963e325c39fb7a64de00518eb0bfd3f18e7",
+      "line": 406,
+      "declaration": "nativeF55P93ToP94UnitFour",
+      "relation": "prerequisite",
+      "comparison": "Existing old-to-new class comparison via explicit old four-tag; not automatic injectivity or structural context extension."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean",
+      "blob": "087ce67e7f7e137c9c734f77ee662db366b2f1de",
+      "line": 50,
+      "declaration": "NativeK5StructuralFourCell",
+      "relation": "prerequisite",
+      "comparison": "Seven-constructor actual old/pentagonator/refl/symm/trans/pre/post grammar. New outer F45 context on arbitrary Four cannot be assumed, especially pentagonator with exact five-stage boundary."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean",
+      "blob": "087ce67e7f7e137c9c734f77ee662db366b2f1de",
+      "line": 136,
+      "declaration": "NativeK5StructuralFourCell.modThree_sound",
+      "relation": "prerequisite",
+      "comparison": "All seven actual tags preserve Z/3 naturality; pentagonator uses specific nine-face relator. Does not prove preservation of all words or construct context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean",
+      "blob": "087ce67e7f7e137c9c734f77ee662db366b2f1de",
+      "line": 183,
+      "declaration": "NativeK5StructuralFourCell.setoid",
+      "relation": "distinct",
+      "comparison": "Comparison-existence setoid on structural Tri with fixed r,s; requires higher witness transport before descending outer context."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFourCellModThreeCongruence.lean",
+      "blob": "087ce67e7f7e137c9c734f77ee662db366b2f1de",
+      "line": 261,
+      "declaration": "nativeK5HistoricalWord_no_TypedFourCell",
+      "relation": "obstruction",
+      "comparison": "Given actual loop with historical N=1 word, no native four-witness to identity by mod-three soundness; no old shell fabricated."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60NativeWitnessedHigherTransportV6_56N.lean",
+      "blob": "4320455bc8b7b8ed028ac5bb54dc7c680b1e6f8a",
+      "line": 258,
+      "declaration": "selectedV656NRootedRecovery",
+      "relation": "prerequisite",
+      "comparison": "On all ninety actual edges, given joint and typed step data, select root common proof and transport actual four-witnesses along root paths. Does not supply those data or arbitrary outer F45 context."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.lean",
+      "blob": "3c6370ea961d4553117598cf264a6b8395fa4df5",
+      "line": 213,
+      "declaration": "selectedV655WRep",
+      "relation": "prerequisite",
+      "comparison": "Explicit choice of actual Four representative of given local quotient hom, with class equality. Does not identify chosen raw terms."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.lean",
+      "blob": "3c6370ea961d4553117598cf264a6b8395fa4df5",
+      "line": 297,
+      "declaration": "selectedV655WJointPush",
+      "relation": "prerequisite",
+      "comparison": "Given actual per-flag four-witnesses, transport joint via reverse then existing witness; retains common source."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.lean",
+      "blob": "3c6370ea961d4553117598cf264a6b8395fa4df5",
+      "line": 303,
+      "declaration": "selectedV655WJointPull",
+      "relation": "prerequisite",
+      "comparison": "Given actual per-flag four-witnesses, transport joint back by precomposition, not equality of source terms."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.lean",
+      "blob": "3c6370ea961d4553117598cf264a6b8395fa4df5",
+      "line": 311,
+      "declaration": "selectedV655WJointRoundTrip",
+      "relation": "prerequisite",
+      "comparison": "Round trip related by actual formal five-witness using associativity, inverse and left-unit; no raw equality claimed."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60WeakIncidenceWitnessTransportV6_55W.lean",
+      "blob": "3c6370ea961d4553117598cf264a6b8395fa4df5",
+      "line": 345,
+      "declaration": "selectedV655WFour_word",
+      "relation": "prerequisite",
+      "comparison": "Actual four-proof implies equality in universal normal word quotient, using relator membership; not converse or lower F54 observation."
+    }
+  ],
+  "additional_review_count": 65,
+  "cumulative_review_count": 232,
+  "remaining_declaration_count": 489,
+  "review_binding_pending": true,
+  "method": "Read fixed recall ZIP source and declaration worklist; compare actual type, constructors and proof bodies against the precise low-level outer-tree transport obligation. Higher coherence is retained but not confused with lower exchange.",
+  "residual": {
+    "unary": "Three-case actual structural comparison lift followed by route quotient descent and two unary GK4I functors remains the first bridge. Preserve lower AD/AF route invariants, higher ordered word, mod-three.",
+    "higher": "To transport arbitrary NativeK5StructuralFourCell under F45 outer tree context, refl/symm/trans/pre/post recurse once the Tri lift is defined. Old branch needs P94CGroupFourCell context transport; pentagonator branch needs a genuine typed contextual pentagonator with the new endpoints. Neither follows from V621 local associator/Peiffer or numerical word equality. V621/V675 context operations act on fixed F45 endpoints. No arbitrary four-cell lift claimed.",
+    "strictness": "An ordinary bifunctor on the existing pair of GK4I stage categories with object node and these two specified unary maps would impose commutation of the left and right self-route images, excluded by existing invariant preservation and observed counterexamples. This is an argument, not yet a new certified Lean theorem. Preserve the two raw orders, explore genuine compatible pairs and independently declared relative presentations. No unconditional all-pair quotient by an observer kernel."
+  },
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "external_model_called": false
+}
