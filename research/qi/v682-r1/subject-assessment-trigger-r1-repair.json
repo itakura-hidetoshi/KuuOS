@@ -1,0 +1,13 @@
+{
+  "schema": "kuuos.qi.v682.subject-assessment-trigger-repair.v1",
+  "status": "R1_TRIGGER_MISMATCH_NO_RUN_OBSERVED",
+  "r1_head": "e7fbe73a3183fb5c5f23a3ee6dcec60cffa3d121",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "observed_branch": "validation/qi-v682-root-charge-subject-assessment-r1-20261214",
+  "workflow_branch_filter": "validation/validation/qi-v682-root-charge-subject-assessment-r1-20261214",
+  "observed_push_runs": [],
+  "repair": "Append new R2 workflow with exact R2 branch filter. Keep R1 workflow and exact assessment script unchanged. No Lean candidate or theorem certification.",
+  "r2_branch": "validation/qi-v682-root-charge-subject-assessment-r2-20261214",
+  "proof_authority": false,
+  "research_admission_granted": false
+}
