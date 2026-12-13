@@ -1,0 +1,152 @@
+{
+  "schema": "kuuos.qi.v682.context-weight-classification-math-derivation.v1",
+  "status": "MATHEMATICAL_DERIVATION_NOT_LEAN_CERTIFIED",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "prior_recall_artifact": 16699203015,
+  "prior_recall_receipt": "48199d3fc3cf1f2b0b0d292a428b1aeca8d27a41efc84e52a60506785fa81a67",
+  "prior_review_commit": "e3f4a5cf8fc7b4300b2616c2089056bcabb6416f",
+  "scope": "Mathematical proof sketch for a precisely specified integer-valued family of observations of the unchanged raw F54 route grammar. Not a classification of all observers, all route comparisons, or strict three-categories. No new Lean declaration or proof authority. Direction-sensitive generalization is a follow-up refinement, not included in the already reviewed primary proposition.",
+  "definition": {
+    "word_alphabet": [
+      "L",
+      "R"
+    ],
+    "weight": "w : List Bool → Int, where L/R represent the actual F54 ROUTE-level outer context constructors, not the context syntax of LocalRotation inside a chain.",
+    "prefix_value": "R_w(p,r) on a raw route at prefix p: chain(q) -> -w(p)*Int(q.length); castDepths -> w(p); trans(r,s) -> R_w(p,r)+R_w(p,s); leftContext(r,t) -> R_w(p++[L],r); rightContext(t,r) -> R_w(p++[R],r). Whole observer R_w([],r).",
+    "depth_only": "w(p)=a(length p); root-local rho is a(0)=1 and a(k+1)=0; existing total GK4W Q is constant weights 1."
+  },
+  "fixed_source_basis": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF54DepthRoutes.lean",
+      "blob": "629bf71faa7f800f21b07991cafe486d1ecb5276",
+      "items": [
+        "DepthRotationRoute five constructors",
+        "assoc = trans(castDepths, chain(one forward LocalRotation))",
+        "pentagonLong/Short"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+      "blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+      "items": [
+        "ofLocalRotation",
+        "squareLeftFirst",
+        "squareRightFirst"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P90TripleRouteNaturalityBoundary.lean",
+      "blob": "2602ee7c928f7bacda7ebc12e64a1759c1004c61",
+      "items": [
+        "nativeF54P90HorizontalRoute",
+        "nativeF54P90AssocNaturalityLeftRoute",
+        "nativeF54P90AssocNaturalityRightRoute"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "items": [
+        "assocNaturality",
+        "leftContext",
+        "rightContext"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+      "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6",
+      "items": [
+        "NativeF54StructuralSeam",
+        "NativeF55StructuralComparison"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+      "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+      "items": [
+        "gk4wCastCharge",
+        "nativeGK4W_structural_charge_sound"
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4EQuotientInfiniteFiber.lean",
+      "blob": "f7ae6064d03e0f00ef0a700c6ce4194c30f1396a",
+      "items": [
+        "nativeGK4EStructuralRouteClass_eq_iff"
+      ]
+    }
+  ],
+  "depth_classification": {
+    "proposition": "For this family of depth-only integer weights a : Nat → Int, preservation of the resulting observer on every genuinely typed extended structural comparison is equivalent to forall d, a(d+1)=a(d+2).",
+    "necessity": [
+      "Use actual north physical T=nativeGK4FPhysicalNorthTriple, whose two source and target Blocks agree (same genuine T used in prior independently certified context diagnostics). Let C=castDepths rfl rfl T and I=chain(refl T).",
+      "Use P92B.assocNaturality C I I. The source/target root assoc routes each contribute a(0)-a(0)=0; all I contribute zero. Left triple route places C at depth 2, right at depth 1, giving a(2) and a(1).",
+      "Wrap the actual P92B comparison with d copies of leftContext using T at the same actual matching Blocks, recursively changing the full typed tree endpoints. Then embed it via NativeF55StructuralComparison.original. Whole observer values are a(d+2) and a(d+1), so soundness forces equality for every d."
+    ],
+    "sufficiency": [
+      "From a(d+1)=a(d+2) obtain a(k)=a(1) for all positive k by Nat induction.",
+      "By dependent induction on raw route syntax, R_a([],r)=a(1)*Q(r)+(a(0)-a(1))*rho(r). Q is existing GK4W total signed cast charge; rho is the proposed root-only signed charge. For the context branches, all inner depths are positive and thus their contribution is a(1)*Q of the underlying route.",
+      "Root rho is preserved by the 35 constructors in the prior fixed proof plan; total Q is already proved by GK4W. Thus equality of both gives weighted soundness. This is mathematical derivation, not an already elaborated new Lean theorem."
+    ],
+    "independence": "At the same self-endpoint node T T, compare an actual root cast of node T T with leftContext(C,T): total charge 1 for both, root charge 1 vs 0. This separates the two weight coordinates; proof does not assert the two routes are related."
+  },
+  "directional_followup": {
+    "proposition": "Stronger proposed classification for arbitrary word-dependent weights: soundness on every actual structural comparison iff w is constant on words with the same set of occurring letters. Four independent integer coefficients w([]), w([L]), w([R]), w([L,R]).",
+    "exact_naturality_depths": "At prefix p, P90 left triple places u,v,w at pLL,pLR,pR; right triple at pL,pRL,pRR. Actual assoc root contribution cancels at p, and the order u,v,w is unchanged.",
+    "necessity": [
+      "For any suffix s form a genuine self-route C_s by wrapping actual cast C with the F54 left/rightContext constructors in word s (outer-to-inner), using T at matching Blocks each time. The resulting self-tree T_s still has the same outer Blocks and depth witnesses. R_w(p,C_s)=w(p++s).",
+      "Place C_s successively into the first, second, and third inputs of the actual P92B.assocNaturality; choose genuine zero-chain identities on the remaining trees. All three are composable at the fixed Blocks. Wrap the actual comparison in any prefix p using corresponding P92B contexts, then .original.",
+      "Preservation forces, for all p,s: w(pLLs)=w(pLs), w(pLRs)=w(pRLs), w(pRs)=w(pRRs). These are exactly contextual idempotence and commutation of L and R in the free word presentation. Every word reduces to [],[L],[R],[L,R] by repeated adjacent swap and duplicate removal."
+    ],
+    "sufficiency": [
+      "Assume w depends only on the set of occurring letters. For all prefixes p, simultaneously prove preservation by induction on actual comparison witnesses. Original F55 ident/symm/trans are equality properties, contexts shift prefix, pre/post add common values. Pentagon both zero at any prefix since each real assoc is one cast plus one one-edge chain at the same prefix; square both -2*w(p) because each square is trans of two embedded local rotations.",
+      "P92B.assocNaturality: prefix-dependent observations of u at pLL vs pL, v at pLR vs pRL, third at pR vs pRR are equal for every raw input by induction on that input using equality of supports even after appending any suffix. Both assoc contributions vanish. All other P92B tags reuse original soundness or equality/addition/context laws.",
+      "F54 seam reassoc and units follow Int addition and zero chain; congruences use the same prefix or shifted prefix; left/rightContextTrans compares additive observations at the shifted prefix; left/rightContextUnit compares zero; structural comparison uses original/structural/trans.",
+      "By nativeGK4EStructuralRouteClass_eq_iff, such a sound observer admits witness-descended quotient lift. No converse from observation equality to comparison existence."
+    ],
+    "depth_specialization": "If weights depend only on length, the [L],[R] and [L,R] values must coincide, leaving two independent parameters.",
+    "status": "MATHEMATICAL_DERIVATION_ONLY_NEW_SCOPE_REVIEW_REQUIRED"
+  },
+  "positive_exchange_reuse": {
+    "status": "REUSE_EXISTING_WITNESS_AND_PROPOSED_COMPOSITION",
+    "left": "nativeF54StructuralHorizontalLeftUnit normalizes the genuine P90(unit,r) route to rightContext; opposite order rightContext(r);leftContext(unit) normalizes to the same route using .precompose(rightContext r,.leftContextUnit) then .rightUnit. Compose the first seam with the symmetric second seam.",
+    "right": "Analogous nativeF54StructuralHorizontalRightUnit and left-unit seam. No broad exchange law from a single unit case.",
+    "limits": "P67/P68 genuine local-rotation-embedded square equalities retain actual F55 evidence; P69/P70 explicit representative transport and P71 quotient, P72 corrected shadow, P73/P74 surviving charge only operate in those typed square comparison presentations. Root-local charge separates local-rotation-embedded square from P90 horizontal route if proved; it does not show both P90 orders for primitive rotations are unconnected."
+  },
+  "additional_source_review": [
+    [
+      "formal/Kuu/F112/PolygonNativeF55ContextSquareComparisonP68.lean",
+      "0c02a63c831c2c627bcfb02708b2776d79a13d33",
+      "Actual squareOnly predicate over original F55 syntax, exact witness quotient, left/right context maps. Does not add local-rotation vs route-context flattening."
+    ],
+    [
+      "formal/Kuu/F112/PolygonNativeF55HigherHomTransportBoundaryP69.lean",
+      "295eaebfa3ce90fb42bf8a76536b60dfe249e5ec",
+      "HigherArrowOverClasses retains both raw representatives, equalities to quotient objects and raw F55 proof; no automatic composition."
+    ],
+    [
+      "formal/Kuu/F112/PolygonNativeF55HigherHomRepresentativeTransportP70.lean",
+      "9412c070b8cd887ad2ce40603cc5cc8a82119a7d",
+      "Actual chosen square-only left/right transport and middle bridge; odd phase changes at same class pair. Requires real bridge."
+    ],
+    [
+      "formal/Kuu/F112/PolygonNativeF55HigherTransportQuotientP71.lean",
+      "878f82c74fa7bedac476c5ea549d9405021c9aa4",
+      "Transport relation generated by actual witness-carrying representative changes, not observer equality; raw shadow factorization obstructed."
+    ],
+    [
+      "formal/Kuu/F112/PolygonNativeF55TransportShadowCocycleP72.lean",
+      "a492dae46529cefc743704a9e8d7d033d4b0eecd",
+      "CorrectedTransportShadow and correctedBridgeShadow subtract actual witness contributions; correction depends on witnesses."
+    ]
+  ],
+  "priority": "Complete remaining exact root-local charge review for the initial necessary bridge first; prove rho soundness and embedding separation, then optionally prove depth/word classification. Do not restart already successful diagnostic, do not expand primary review merely to seek novelty. No admission until real CodeAI gate checks complete.",
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "mathematical_review_complete": false,
+  "external_model_called": false,
+  "new_lean_theorems": 0
+}
