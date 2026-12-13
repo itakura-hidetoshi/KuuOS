@@ -1,0 +1,542 @@
+{
+  "schema": "kuuos.qi.v682.declaration-review-batch3.v1",
+  "status": "HOLD_INCOMPLETE_RECALL",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "recall_artifact": 16681283448,
+  "recall_receipt_digest": "cf9e970fb6ea6a85e98fcfddf456675a349499f12ae632ed595b39c441811f76",
+  "worklist_sha256": "adb776f4448b6a3c3cbd1e25ea0d8c4ff20fe98ff02c890d302c49161a8bde9e",
+  "previous_batch2_commit": "8bfed07084f80b26352b1621fa10bd93aa8c3b26",
+  "method": "Inspected actual source bytes, source Git blob, declaration headers and proof bodies from fixed recall archive; individual mathematical comparisons to the proposed F45 outer context transport and the ordered exchange obstruction. No automatic admission from lexical match.",
+  "reviewed_entries": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 275,
+      "declaration": "nativeGK4AH_seam_sound",
+      "relation": "prerequisite",
+      "comparison": "Induction on the 14 original seam tags proves equality of the alternative matrix. Context congruence returns the induction hypothesis; context distribution uses the actual ordered product. No transported F55 comparison constructed."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 311,
+      "declaration": "nativeGK4AH_structural_sound",
+      "relation": "prerequisite",
+      "comparison": "Three actual full comparison tags give equality of the AH matrix by old P92B soundness, seam soundness and transitivity. Matrix separation is a sufficient obstruction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 334,
+      "declaration": "nativeGK4AHP92Value",
+      "relation": "distinct",
+      "comparison": "Quotient.lift on P92B via P92B matrix soundness; output is an observation rather than an outer tree contextual comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 346,
+      "declaration": "nativeGK4AHStructuralValue",
+      "relation": "prerequisite",
+      "comparison": "Structural quotient observer via actual comparison witnesses; codomain is AH matrix, not F45 category."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 368,
+      "declaration": "nativeGK4AH_commutes",
+      "relation": "distinct",
+      "comparison": "Quotient induction identifies the old observer with its image under P92B-to-structural projection. This is not the desired projection square for context maps."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AHAlternativeMatrixInvariant.lean",
+      "blob": "bcb4a395c57ff1dd00ec17b89f6e296edf6b0a74",
+      "line": 377,
+      "declaration": "nativeGK4AHStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Induction on both actual structural classes reduces the composition law to raw ordered matrix multiplication; not a commutation law."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 236,
+      "declaration": "nativeGK4AU_seam_sound",
+      "relation": "prerequisite",
+      "comparison": "All 14 actual structural seam constructors preserve the parameter family as a function. Reassociation/units use family multiplication laws and contexts preserve full families."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 270,
+      "declaration": "nativeGK4AU_structural_sound",
+      "relation": "prerequisite",
+      "comparison": "Three-tag recursion proves full family equality on actual comparisons. Therefore one parameter separating two raw routes forbids a structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 291,
+      "declaration": "nativeGK4AUP92Value",
+      "relation": "distinct",
+      "comparison": "Old P92B quotient descent of parametric matrix using P92B soundness. Not a context functor."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 300,
+      "declaration": "nativeGK4AUStructuralValue",
+      "relation": "prerequisite",
+      "comparison": "Independent structural quotient descent by full witness soundness. Stronger necessary observer constraint than one evaluation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 319,
+      "declaration": "nativeGK4AU_commutes",
+      "relation": "distinct",
+      "comparison": "Projection commutes with this family-valued observer by quotient induction. Does not change F45 endpoints."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParametricMatrixInvariant.lean",
+      "blob": "a51541f9076a9b3c18177e17fe6f4cbf042a97ea",
+      "line": 327,
+      "declaration": "nativeGK4AUStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Actual composition observed by pointwise ordered matrix product, proved on representatives. Context interchange requires that the ordered products agree at each parameter."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 276,
+      "declaration": "nativeGK4AV_seam_sound",
+      "relation": "prerequisite",
+      "comparison": "Every seam preserves the full polynomial matrix by exact induction, including original left/right context congruence and distribution."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 310,
+      "declaration": "nativeGK4AV_structural_sound",
+      "relation": "prerequisite",
+      "comparison": "Full structural comparison implies polynomial-matrix equality. Different polynomial products therefore exclude comparison; equality supplies no witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 331,
+      "declaration": "nativeGK4AVP92Value",
+      "relation": "distinct",
+      "comparison": "P92B quotient lift of raw polynomial-matrix observer, not construction of context comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 340,
+      "declaration": "nativeGK4AVStructuralValue",
+      "relation": "prerequisite",
+      "comparison": "Actual GK4E structural classes receive the polynomial observer through witness soundness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 359,
+      "declaration": "nativeGK4AV_commutes",
+      "relation": "distinct",
+      "comparison": "P92B-to-structural projection preserves polynomial observation by quotient induction, not context naturality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVPolynomialInvariant.lean",
+      "blob": "f0d31693aa5f12abaef6e42fbb0f7c782866637e",
+      "line": 367,
+      "declaration": "nativeGK4AVStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Quotient.inductionOn₂ reduces composition to nativeGK4AV_trans, retaining order of polynomial products."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 195,
+      "declaration": "nativeGK4AUP92_specialize",
+      "relation": "distinct",
+      "comparison": "Evaluation at 1 and 4 recovers AF and AH on old quotient by representative induction. Does not establish interchange or any lifting."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 202,
+      "declaration": "nativeGK4AUStructural_specialize",
+      "relation": "prerequisite",
+      "comparison": "Same two specializations on the genuine structural classes; a contradiction already at AF or AH is enough to exclude family equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 210,
+      "declaration": "nativeGK4AUP92_modEq",
+      "relation": "distinct",
+      "comparison": "Congruent integer parameters give congruent matrices for a fixed old class; does not compare two raw route orders."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 218,
+      "declaration": "nativeGK4AUStructural_modEq",
+      "relation": "distinct",
+      "comparison": "Congruent parameters give congruent structural-class observations. Not a structural comparison construction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 227,
+      "declaration": "nativeGK4AUP92_det",
+      "relation": "distinct",
+      "comparison": "Determinant 1 at any parameter for each old class; determinant alone cannot detect order."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 233,
+      "declaration": "nativeGK4AUStructural_det",
+      "relation": "distinct",
+      "comparison": "Determinant 1 on structural class at every parameter. Does not assert that these matrices commute."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 277,
+      "declaration": "nativeGK4AUP92SelfHom_modEq_iff",
+      "relation": "distinct",
+      "comparison": "Uses actual backtrack matrix entry to reflect parameter congruence for all old self-homs at witnessed rotation. Not reflection of witness existence."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 292,
+      "declaration": "nativeGK4AUStructuralSelfHom_modEq_iff",
+      "relation": "distinct",
+      "comparison": "Same sharp universal parameter criterion on structural self-homs, dependent on witnessed LocalRotation. Does not assert any fixed pair has exchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AUParameterCongruence.lean",
+      "blob": "76dc4b7030a9e905dccfaec7ddec00d5926909dc",
+      "line": 308,
+      "declaration": "nativeGK4AUStructuralParameters_injective",
+      "relation": "distinct",
+      "comparison": "Injectivity of parameter-to-observer map via actual backtrack entry. This is not faithfulness of observer on source route classes."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 278,
+      "declaration": "nativeGK4AVP92_eval",
+      "relation": "distinct",
+      "comparison": "Evaluation of polynomial observation at parameter equals family observation on old class, proved by representative induction."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 286,
+      "declaration": "nativeGK4AVStructural_eval",
+      "relation": "prerequisite",
+      "comparison": "Evaluation of structural polynomial observation agrees with parameter family; one separated evaluation disproves polynomial equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 294,
+      "declaration": "nativeGK4AVP92_det",
+      "relation": "distinct",
+      "comparison": "Polynomial determinant 1 for old class, not witness transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 301,
+      "declaration": "nativeGK4AVStructural_det",
+      "relation": "distinct",
+      "comparison": "Polynomial determinant 1 for structural class; no commutativity of two such matrices follows."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 308,
+      "declaration": "nativeGK4AVP92_degree",
+      "relation": "distinct",
+      "comparison": "Bound on polynomial degree via original old backward count; not a criterion for structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 317,
+      "declaration": "nativeGK4AVStructural_degree",
+      "relation": "distinct",
+      "comparison": "Bound on polynomial degree via actual structural backward count. No converse or faithfulness asserted."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 327,
+      "declaration": "nativeGK4AVP92_recover",
+      "relation": "distinct",
+      "comparison": "Recovers two old fixed matrix observations at 1 and 4 in old quotient, not context map."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AVDegreeEvaluation.lean",
+      "blob": "4edc7e5b1530df2cbeb51688c82d7dbfe24e2c22",
+      "line": 336,
+      "declaration": "nativeGK4AVStructural_recover",
+      "relation": "prerequisite",
+      "comparison": "Recovers both fixed matrices from structural polynomial observer, via family evaluation and specialization; AF order separation implies polynomial separation."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 83,
+      "declaration": "nativeGK4AGMatrixP92_compose",
+      "relation": "distinct",
+      "comparison": "Raw AF multiplication descends to composition of P92B classes; old composition has no units. Not context exchange."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 101,
+      "declaration": "nativeGK4AGP92",
+      "relation": "distinct",
+      "comparison": "Pairs old quadruple observation with AF matrix; observer only."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 108,
+      "declaration": "nativeGK4AGStructural",
+      "relation": "prerequisite",
+      "comparison": "Pairs structural quadruple observation with AF matrix; AF distinguishes classes even when quadruple part agrees."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 130,
+      "declaration": "nativeGK4AG_commutes",
+      "relation": "distinct",
+      "comparison": "Projection square for pair observation by componentwise AE and AF equations; not outer tree context naturality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 139,
+      "declaration": "nativeGK4AGP92_compose",
+      "relation": "distinct",
+      "comparison": "Componentwise composition of old observations in existing P92B classes, not new context law."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AGProductObservation.lean",
+      "blob": "ff0863e36f7ec196c145a6d38784e4a7eca96120",
+      "line": 151,
+      "declaration": "nativeGK4AGStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Componentwise ordered product on actual structural classes. Agreement in AE component cannot erase AF product difference."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 85,
+      "declaration": "nativeGK4AIMatrixP92_compose",
+      "relation": "distinct",
+      "comparison": "Raw AH multiplication descends to old quotient composition, not exchange of distinct outer contexts."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 103,
+      "declaration": "nativeGK4AIP92",
+      "relation": "distinct",
+      "comparison": "Pairs old AG value with additional AH observation, not a witness."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 110,
+      "declaration": "nativeGK4AIStructural",
+      "relation": "prerequisite",
+      "comparison": "Pairs structural AG and AH values, retaining both independent matrix constraints."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 132,
+      "declaration": "nativeGK4AI_commutes",
+      "relation": "distinct",
+      "comparison": "Projection square by AG and AH observation equations. Does not construct context transport."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 141,
+      "declaration": "nativeGK4AIP92_compose",
+      "relation": "distinct",
+      "comparison": "Old quotient componentwise composition, using AG and AH proofs; not a strict category assertion."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AIProductObservation.lean",
+      "blob": "4366f697a7dd9f3075e0e750b2cede0bc180332b",
+      "line": 153,
+      "declaration": "nativeGK4AIStructural_compose",
+      "relation": "prerequisite",
+      "comparison": "Structural class composition maps to ordered combined products; either matrix mismatch excludes equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 127,
+      "declaration": "nativeGK4AEQuadP92_forget",
+      "relation": "distinct",
+      "comparison": "Forgetting moment from old quadruple recovers old triple via gk4aeADFirstPair on representatives. Does not transport witnesses."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 144,
+      "declaration": "nativeGK4AEQuadStructural_forget",
+      "relation": "distinct",
+      "comparison": "Same forget equation on structural representatives, not a comparison of two contextual orders."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 170,
+      "declaration": "nativeGK4AEComparison",
+      "relation": "distinct",
+      "comparison": "Map from structural quotient to old P92B observation-kernel classes using actual seam invariance. Distinct from structural quotient itself."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 177,
+      "declaration": "nativeGK4AEComparison_value",
+      "relation": "distinct",
+      "comparison": "Uses P92B-to-structural surjectivity and kernel-image equivalence to compute image value. Not a faithful inverse."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 188,
+      "declaration": "nativeGK4AEComparison_eq_iff",
+      "relation": "distinct",
+      "comparison": "Equality iff quadruple observation equality holds in the target kernel quotient. It is not iff for original structural class equality."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 225,
+      "declaration": "nativeGK4AEComparison_eq_iff_components",
+      "relation": "prerequisite",
+      "comparison": "Target equality is triple equality plus ordered moment equality. The stronger AF-separated example can satisfy this observer criterion without an actual structural comparison."
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "line": 273,
+      "declaration": "nativeGK4AEValueFunctor",
+      "relation": "distinct",
+      "comparison": "Existing GK4I-to-one-object quadruple observation functor, with unit/composition proofs. Target is not a different fixed-Blocks original F45 category."
+    }
+  ],
+  "additional_review_count": 54,
+  "cumulative_review_count": 167,
+  "remaining_declaration_count": 554,
+  "review_binding_pending": true,
+  "derived_stronger_obstruction": {
+    "status": "DERIVED_FROM_EXISTING_SOURCE_DIAGNOSTIC_PENDING",
+    "scope": "Same genuine north F45 self-route T, with C=cast and B=actual backtrack. P=C;B, Q=B;C. Compare U=(leftContext P T);(rightContext T Q) and V=(rightContext T Q);(leftContext P T). Both raw endpoints node T T.",
+    "heisenberg": {
+      "P": [
+        [
+          -1,
+          1
+        ],
+        0
+      ],
+      "Q": [
+        [
+          -1,
+          1
+        ],
+        -1
+      ],
+      "U": [
+        [
+          -2,
+          2
+        ],
+        -2
+      ],
+      "V": [
+        [
+          -2,
+          2
+        ],
+        -2
+      ],
+      "necessary_condition_ce_eq_db": true
+    },
+    "integer_matrix": {
+      "P": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "Q": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "U": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "V": [
+        [
+          -1,
+          -1
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "basis": [
+      "nativeGK4ADCastBeforeBacktrack",
+      "nativeGK4ADCastAfterBacktrack",
+      "nativeGK4AD_structural_sound",
+      "nativeGK4AF_leftContext",
+      "nativeGK4AF_rightContext",
+      "nativeGK4AF_trans",
+      "nativeGK4AF_structural_sound"
+    ],
+    "conclusion": "Equality of AD observation, even of full ordered moment, is not sufficient for an actual structural comparison. AF inequality excludes the comparison in the current unchanged grammar. This is a calculation from existing definitions; new actual context instance not yet Lean observed or certified. Future formal proof must not define replacement as equality of any observer."
+  },
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false,
+  "novelty_certified": false,
+  "external_model_called": false
+}
