@@ -1,0 +1,98 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "measurement-normal.json": "86c40fb35b86c7f62b4d999f48636e676db1fb43b521e3acb7db6af921d25b2b",
+    "measurement-optimized.json": "0b5a1e389d5a57aa138f71d68d9e15c12291f794d0057a7c9130594804c11f83",
+    "prior-audit-stdout.json": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078",
+    "r66-r17-r17-prior-live-audit.json": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078",
+    "r66_r17_r17_prior_live_audit.py": "133ddd8e3582dba91c2195adf9dd241d46728087465a6e4b8f3fafb3d7e47386",
+    "r66_r17_r17_source_reuse.py": "b4740f83a14aca1a60a3f42d724a7f55d6f0b673d3511ae5cb461d2890e047b3",
+    "r66_r17_r17_source_reuse_and_cost_calibration_candidate_20261213.md": "4879ae19c3a6f8aaa3eb3263262a26c62c6db692e3f1db2c7bfbd871a188ca18",
+    "result.json": "cfb0add6cf56e4c15084bc06017cdfbd44121b1790f1d288c86d03a297b1970a",
+    "selftest-normal.json": "4c10dba3457b69971c13947ffa725b4e812393e1dd833e631d01f339ba9748b1",
+    "selftest-optimized.json": "4c10dba3457b69971c13947ffa725b4e812393e1dd833e631d01f339ba9748b1"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "headroom_135_certified": false,
+  "independent_runner_certified": false,
+  "new_native_cycles_executed": false,
+  "observed_main": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": {
+    "active_now": false,
+    "authority": false,
+    "current_main_certified": false,
+    "current_native_execution_eligibility": "HOLD",
+    "execution_permission": false,
+    "full_original_native_oracle_completed": false,
+    "future_candidate": "REVIEW_SCOPED_COMPILE_REUSE",
+    "future_cost_model_candidate": {
+      "admin": {
+        "final_outcome_write_excluded": true,
+        "n": 4,
+        "observed_max_ns": 24296751,
+        "observed_median_ns": 19109677.5,
+        "observed_min_ns": 14269500,
+        "planning_parameter_ns": 48593502,
+        "prediction_not_upper_bound": true
+      },
+      "read": {
+        "final_outcome_write_excluded": true,
+        "n": 4,
+        "observed_max_ns": 795034,
+        "observed_median_ns": 706488.0,
+        "observed_min_ns": 659210,
+        "planning_parameter_ns": 1590068,
+        "prediction_not_upper_bound": true
+      }
+    },
+    "future_only": true,
+    "headroom_135_certified": false,
+    "historical_R16_failure_preserved": true,
+    "independent_runner_certified": false,
+    "mode_stats": {
+      "normal": {
+        "baseline_median_cpu_ns": 12429474.5,
+        "candidate_median_cpu_ns": 6668348.5,
+        "five_percent_local_margin": true,
+        "measurement_sha256": "86c40fb35b86c7f62b4d999f48636e676db1fb43b521e3acb7db6af921d25b2b",
+        "paired_improvements": 24,
+        "pairs": 24,
+        "reduction_fraction": 0.463505194849549
+      },
+      "optimized": {
+        "baseline_median_cpu_ns": 12053053.5,
+        "candidate_median_cpu_ns": 6416202.5,
+        "five_percent_local_margin": true,
+        "measurement_sha256": "0b5a1e389d5a57aa138f71d68d9e15c12291f794d0057a7c9130594804c11f83",
+        "paired_improvements": 24,
+        "pairs": 24,
+        "reduction_fraction": 0.46766995599911676
+      }
+    },
+    "new_native_cycles_executed": false,
+    "observer_adopted_for_native": false,
+    "performance_certified": false,
+    "prior_live_audit_sha256": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078",
+    "production_activation": false,
+    "status": "R17_SCOPED_SOURCE_REUSE_DIAGNOSTIC_COMPLETE"
+  },
+  "run_id": "49068347508",
+  "runner": "GitHub Actions 1000449368",
+  "status": "R17_DIAGNOSTIC_COMPLETE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "success",
+    "INPUTS": "success",
+    "MEASURE": "success",
+    "SELFTEST": "success"
+  },
+  "tested_head": "c2815a7c96a7396ab30206de9261977ad795cddc"
+}

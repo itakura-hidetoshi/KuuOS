@@ -1,0 +1,59 @@
+{
+  "active_now": false,
+  "authority": false,
+  "current_main_certified": false,
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "full_original_native_oracle_completed": false,
+  "future_candidate": "REVIEW_SCOPED_COMPILE_REUSE",
+  "future_cost_model_candidate": {
+    "admin": {
+      "final_outcome_write_excluded": true,
+      "n": 4,
+      "observed_max_ns": 24296751,
+      "observed_median_ns": 19109677.5,
+      "observed_min_ns": 14269500,
+      "planning_parameter_ns": 48593502,
+      "prediction_not_upper_bound": true
+    },
+    "read": {
+      "final_outcome_write_excluded": true,
+      "n": 4,
+      "observed_max_ns": 795034,
+      "observed_median_ns": 706488.0,
+      "observed_min_ns": 659210,
+      "planning_parameter_ns": 1590068,
+      "prediction_not_upper_bound": true
+    }
+  },
+  "future_only": true,
+  "headroom_135_certified": false,
+  "historical_R16_failure_preserved": true,
+  "independent_runner_certified": false,
+  "mode_stats": {
+    "normal": {
+      "baseline_median_cpu_ns": 12429474.5,
+      "candidate_median_cpu_ns": 6668348.5,
+      "five_percent_local_margin": true,
+      "measurement_sha256": "86c40fb35b86c7f62b4d999f48636e676db1fb43b521e3acb7db6af921d25b2b",
+      "paired_improvements": 24,
+      "pairs": 24,
+      "reduction_fraction": 0.463505194849549
+    },
+    "optimized": {
+      "baseline_median_cpu_ns": 12053053.5,
+      "candidate_median_cpu_ns": 6416202.5,
+      "five_percent_local_margin": true,
+      "measurement_sha256": "0b5a1e389d5a57aa138f71d68d9e15c12291f794d0057a7c9130594804c11f83",
+      "paired_improvements": 24,
+      "pairs": 24,
+      "reduction_fraction": 0.46766995599911676
+    }
+  },
+  "new_native_cycles_executed": false,
+  "observer_adopted_for_native": false,
+  "performance_certified": false,
+  "prior_live_audit_sha256": "31416768df2266a2350b47a0aefdff2dd2fc1960e4905ce7829fe89a18072078",
+  "production_activation": false,
+  "status": "R17_SCOPED_SOURCE_REUSE_DIAGNOSTIC_COMPLETE"
+}
