@@ -1,0 +1,240 @@
+name: Central Core Native R66 R17 R40 native active self-organization Independent
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths:
+      - '.github/workflows/central-core-native-r66-r17-r40-active-self-organization-independent.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      SRC: research/minimal_core/integration/r66_r17_r40_native_active_self_organization.py
+      VERIFY: research/minimal_core/integration/r66_r17_r40_native_active_self_organization_independent.py
+      CORE: runtime/kuuos_native_active_self_organization_v0_1.py
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PIN_MAIN: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind R40 Sandbox bytes, fixed core and R39 positive and negative evidence
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r40-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = '507ce36c276dfebbc76cebd8d37bbbac74c7bb28'
+          test "$(git rev-parse HEAD^^{tree})" = '128caa9eba3690c560f1c8eb82f3b5ef4a2a2201'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$VERIFY" '.github/workflows/central-core-native-r66-r17-r40-active-self-organization-independent.yml' | sort)"
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object "$SRC")" = '15c04abf5406c5be9e3d84df1ab24f1fd871d2a6'
+          test "$(git hash-object '.github/workflows/central-core-native-r66-r17-r40-active-self-organization.yml')" = 'caaf19574d85715c1ba0ec662c45de68e727f018'
+          test "$(git rev-parse 'c9340bdf6495e9bed2025ac95abdc33fa7de6ab5^{tree}')" = '597270edb07849982e820e57850b67d5021961cf'
+          test "$(git hash-object "$CORE")" = '70415ba0663cd3e7bd3193bee46c75e42012b2f7'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r39_unified_root_exact_digest.py)" = '6355c6c6ea8f43207c8ae9288b566e4ed2b3edde'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r39_unified_root_exact_digest_independent.py)" = '8e00d459db9357c83a5d7553b10908d72ad58dda'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r15_active_experiment_model.py)" = '180d848f60aa26ac81f1ffda6cd7d06e597a856f'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r30_exact_image_group_demand_r2.py)" = '31206b96ef7c6c1243de45d5de9e7f1af09d9b55'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r37_residual_parent_sampling.py)" = '7e592d92b4bb364fd096a7080a8d53ceb09bd08d'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r37_residual_parent_sampling_r2.py)" = '7d710c0cda36499cd79edc5e1bb935d4e4303e8b'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$PIN_MAIN"
+          for ref in 78697db8eae1471c7291e5d3c8d204175c529a73 17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          test "$(git rev-parse '17e9f3d0cadb0de91bf51b6eae3eac7694b34ae9^{tree}')" = 'bf336f0714dd747d2c0cfbbb184d1320e67882a3'
+          git worktree add --detach "$RUNNER_TEMP/r40-root" 78697db8eae1471c7291e5d3c8d204175c529a73
+          cp "$SRC" "$CORE" "$VERIFY" research/minimal_core/analysis/r66_r17_r40_native_active_self_organization_20261214.md "$E/"
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r38_residual_digest_demand.py)" = '5325b8298009ea1b1b3157d8e07d4bde64e3f2d9'
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49165953071" -o "$RUNNER_TEMP/r38-run.json"
+          python3 - "$RUNNER_TEMP/r38-run.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          if not (x["id"]==49165953071 and x["head_sha"]=="5052b8df628bb950a21370fb5228252f64e8ffac" and x["conclusion"]=="success" and x["status"]=="completed"):raise ValueError("R37_scope")
+          PY
+          python3 -I -B "$REPAIR" download 16698295831 "$RUNNER_TEMP/r38-prior.zip" "$E/download-r38.json"
+          python3 -I -B "$REPAIR" download 16699218408 "$RUNNER_TEMP/r39-sandbox.zip" "$E/download-r39-sandbox.json"
+          python3 -I -B "$REPAIR" download 16700635176 "$RUNNER_TEMP/r39-independent-failure.zip" "$E/download-r39-independent.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49170490701" -o "$RUNNER_TEMP/r39-independent-run.json"
+          python3 - "$RUNNER_TEMP/r39-independent-run.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          if not (x["id"]==49170490701 and x["head_sha"]=="0a92b1143ba72c334ab1e936e7768747a65496fb" and x["status"]=="completed" and x["conclusion"]=="failure"):raise ValueError("R39_independent_obstruction")
+          PY
+          python3 -I -B "$SRC" audit "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r38-prior.zip" "$RUNNER_TEMP/r39-sandbox.zip" "$RUNNER_TEMP/r39-independent-failure.zip" "$E"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49172918151" -o "$RUNNER_TEMP/r40-sandbox-run.json"
+          python3 - "$RUNNER_TEMP/r40-sandbox-run.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          if not (x["id"]==49172918151 and x["head_sha"]=="c9340bdf6495e9bed2025ac95abdc33fa7de6ab5" and x["status"]=="completed" and x["conclusion"]=="success"):raise ValueError("R40_sandbox")
+          PY
+          python3 -I -B "$REPAIR" download 16701153001 "$RUNNER_TEMP/r40-sandbox.zip" "$E/download-r40-sandbox.json"
+          python3 -I -B "$SRC" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40-sandbox.zip" a589ba195a3886c828ef4822c10163edc869ae78 research/minimal_core/evidence/integration/central-core-native-r66-r17-r40-active-self-organization-49172918151-1 1fcf5197e7ae012bb1b0d6808c77ba7199908151 aa0739fbfe81ebb095750ef8541f68fcbd4f6128513c28d9fbde07dc198b9863 "$E/r40-sandbox-zip-audit.json"
+          python3 -I -B "$VERIFY" audit "$RUNNER_TEMP/r40-sandbox.zip" "$E"
+      - name: Restore fixed root and generate integrated policy
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r40-evidence"; T="$RUNNER_TEMP/r40-root"
+          python3 -I -B research/minimal_core/integration/r66_r17_r31_parent_integration_bridge.py stage "$T" "$E"
+          test "$(git hash-object "$E/fixture-stage.json")" = '033634fb497937027221641e935b8ae940bfd042'
+          python3 -I -B research/minimal_core/integration/r66_r17_r39_unified_root_exact_digest.py selftest "$T" "$E/selftest-normal.json"
+          python3 -I -B -O research/minimal_core/integration/r66_r17_r39_unified_root_exact_digest.py selftest "$T" "$E/selftest-optimized.json"
+          python3 -I -B "$SRC" plan "$T" "$E"
+          test -z "$(git -C "$T" diff --name-only HEAD)"
+      - name: Execute selected structural policy inside actual bounded workers
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r40-evidence"; T="$RUNNER_TEMP/r40-root"; PY="$(command -v python3)"
+          for spec in 'pair1-candidate:normal' 'pair1-baseline:normal' 'pair1-baseline:optimized' 'pair1-candidate:optimized' 'pair2-baseline:normal' 'pair2-candidate:normal' 'pair2-candidate:optimized' 'pair2-baseline:optimized'; do
+            pair="${spec%:*}"; mode="${spec#*:}"; arm="${pair#*-}"
+            mkdir -p "$E/$pair/$mode"; cp "$E/prior-audit.json" "$E/r40-evidence.json" "$E/r40-plan.json" "$E/$pair/"
+            set +e
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$GITHUB_WORKSPACE/$SRC" meter "$T" "$E/$pair/$mode" "$mode" "$arm" "$(id -u)" "$(id -g)" "$HOME" "$PY" 2>&1 | tee "$E/$pair/$mode.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            sudo -n chown -R "$(id -u):$(id -g)" "$E/$pair"
+            test "${statuses[0]}" -eq 0; test "${statuses[1]}" -eq 0
+            test -z "$(git -C "$T" diff --name-only HEAD)"
+          done
+      - name: Reconcile actual outcomes and update future belief and structure policy
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SRC" finish "$RUNNER_TEMP/r40-root" "$RUNNER_TEMP/r40-evidence"
+          python3 -I -B "$VERIFY" verify "$RUNNER_TEMP/r40-evidence"
+      - name: Persist evidence-only repair or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          STAGE: ${{ steps.stage.outcome }}
+          RETRY: ${{ steps.measure.outcome }}
+          AUDIT: ${{ steps.compare.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r40-evidence"; mkdir -p "$E"
+          sudo -n chown -R "$(id -u):$(id -g)" "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r40-active-self-organization-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("BIND","STAGE","RETRY","AUDIT")}
+          a=json.loads((d/"independent-result.json").read_bytes()) if (d/"independent-result.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R40_INDEPENDENT_CLOSED_LOOP_PASS" and a["independent_parent_loop_reproduced"] is True and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R40_INDEPENDENT_PREUPLOAD_REAUDIT_PASS" if ok else "R40_INDEPENDENT_PREUPLOAD_FAILURE",
+                 steps=steps,tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+                 attempt=os.environ["GITHUB_RUN_ATTEMPT"],runner=os.environ["RUNNER_NAME"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",r37_r1_run=49138754960,r37_r1_conclusion="failure",new_zip_certified=False, historical_performance_remeasured=False,
+                 original_candidate_changed=False,performance_remeasured=ok,independent_runner_certified=False,
+                 native_whole_cycle_executed=False,performance_certified=False,authority=False,adoption=False,
+                 execution_permission=False,production_activation=False,
+                 files={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()})
+          with (d/"receipt.json").open("x") as f: f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R40 independent active self-organization evidence-only reaudit or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R40_INDEPENDENT_PREUPLOAD_REAUDIT_PASS":raise ValueError("R40_INDEPENDENT_preupload_failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r40-active-self-organization-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r40-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Verify newly uploaded ZIP with bounded 404 retry and exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r40-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r40.zip" "$F/download-r2.json"
+          python3 -I -B "$SRC" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r40.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final ZIP verification receipt or obstruction separately
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r40-final"; mkdir -p "$F"
+          D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$F" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); steps={k:os.environ[k] for k in ("PERSIST","UPLOAD","FINALZIP")}
+          a=json.loads((d/"final-zip-audit.json").read_bytes()) if (d/"final-zip-audit.json").is_file() else None
+          ok=all(v=="success" for v in steps.values()) and a is not None and a["status"]=="R37_UPLOADED_ZIP_PASS" and os.environ["OBSERVED_MAIN"]==os.environ["PIN_MAIN"]
+          r=dict(status="R40_INDEPENDENT_EVIDENCE_PASS" if ok else "R40_INDEPENDENT_EVIDENCE_FAILURE",steps=steps,
+                 tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                 runner=os.environ["RUNNER_NAME"],artifact_id=os.environ["ARTIFACT"],artifact_digest=os.environ["DIGEST"],
+                 evidence_commit=os.environ["COMMIT"],evidence_tree=os.environ["TREE"],observed_main=os.environ["OBSERVED_MAIN"],
+                 original_run=49116037750,original_conclusion="failure",r34_r1_run=49119507911,r34_r1_conclusion="failure",r37_r1_run=49138754960,r37_r1_conclusion="failure",native_active_self_organization_parent_loop_certified=ok,performance_remeasured=ok,zip_audit_legacy_label="R37_UPLOADED_ZIP_PASS",
+                 independent_runner_certified=ok,performance_certified=False,native_whole_cycle_executed=False,
+                 adoption=False,authority=False,execution_permission=False,production_activation=False,
+                 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()})
+          with (d/"receipt.json").open("x") as f:f.write(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R40 independent active self-organization final ZIP audit receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R40_INDEPENDENT_EVIDENCE_PASS":raise ValueError("R40_INDEPENDENT_final_failure")
+          PY
