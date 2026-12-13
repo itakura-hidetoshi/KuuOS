@@ -1,0 +1,61 @@
+name: Qi v6.81 current-scope kernel packet v0.9 R1
+on:
+  push:
+    branches:
+      - validation/qi-v681-current-kernel-packet-v09-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact five certified archives and actual runner bindings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v681-packet-v09"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v681-packet-$label.zip"
+            if [ "$#" -eq 4 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$4" > "$e/$label-job.json"
+            fi
+          }
+          retrieve sandbox 49107697827 16674188334 151060018725
+          retrieve independent 49114891697 16677736433 151082806905
+          retrieve predecessor 49102333311 16671007405 151043084559
+          retrieve predecessor_mechanism 49103164057 16671638401 151045684019
+          retrieve catalog 49083969331 16663886099
+      - name: Reconstruct pinned 52-theorem v0.9 and exercise retained CodeAI gates
+        run: |
+          set -euo pipefail
+          python3 proposal/scripts/qi_v681_current_kernel_packet_v09_r1.py canonical proposal
+      - name: Preserve construction and refusal evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v681-kernel-packet-v09-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v681-packet-v09/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
