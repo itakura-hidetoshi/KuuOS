@@ -1,0 +1,36 @@
+{
+  "adoption": false,
+  "artifact_digest": "aa0739fbfe81ebb095750ef8541f68fcbd4f6128513c28d9fbde07dc198b9863",
+  "artifact_id": "16701153001",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "a589ba195a3886c828ef4822c10163edc869ae78",
+  "evidence_tree": "1fcf5197e7ae012bb1b0d6808c77ba7199908151",
+  "execution_permission": false,
+  "files": {
+    "download-r2.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "0c2c28a6b3380b0bd6af7571d676907ab5f468e96d013da9840b978613eaa77e"
+  },
+  "independent_runner_certified": false,
+  "native_active_self_organization_parent_loop_certified": true,
+  "native_whole_cycle_executed": false,
+  "observed_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "original_conclusion": "failure",
+  "original_run": 49116037750,
+  "performance_certified": false,
+  "performance_remeasured": false,
+  "production_activation": false,
+  "r34_r1_conclusion": "failure",
+  "r34_r1_run": 49119507911,
+  "r37_r1_conclusion": "failure",
+  "r37_r1_run": 49138754960,
+  "run_id": "49172918151",
+  "runner": "GitHub Actions 1000449520",
+  "status": "R40_ACTIVE_EVIDENCE_REPAIR_PASS",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "success",
+    "UPLOAD": "success"
+  },
+  "tested_head": "c9340bdf6495e9bed2025ac95abdc33fa7de6ab5"
+}
