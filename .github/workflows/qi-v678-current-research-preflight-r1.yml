@@ -1,0 +1,67 @@
+name: Qi v6.78 R1 actual zero-weight research preflight
+on:
+  push:
+    branches:
+      - validation/qi-v678-current-research-preflight-r1-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: proposal
+      - uses: actions/checkout@v6
+        with:
+          ref: dac30d758687068bb4b3816d3847077323d26aa1
+          persist-credentials: false
+          path: canonical
+      - name: Retrieve certified current gate and observe current repository state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/qi-v678-current-research-preflight-inputs"
+          mkdir "$evidence"
+          mkdir "$RUNNER_TEMP/qi-v678-current-research-preflight"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49049792262" > "$evidence/gate-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49049792262/attempts/1/jobs?per_page=100" > "$evidence/gate-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16649011058" > "$evidence/gate-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16649011058/zip" > "$evidence/gate.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$evidence/current-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$evidence/current-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" > "$evidence/main-ref.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/1558" > "$evidence/protected-pr.json"
+          gh api "repos/$GITHUB_REPOSITORY/contents/research/qi/v678-scope-refresh-r1-observation.json?ref=047641fe7aed267d6df796eadc8408fc47fbeef2" > "$evidence/observation-content.json"
+          python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          evidence = Path(os.environ['RUNNER_TEMP']) / 'qi-v678-current-research-preflight-inputs'
+          item = json.loads((evidence / 'observation-content.json').read_text())
+          assert item['sha'] == '6f9e8981da88de6925f0bfab1de66a54a687dfbe'
+          (evidence / 'observation.json').write_bytes(base64.b64decode(item['content']))
+          PY
+      - name: Bind actual mathematical comparisons through all existing CodeAI gates
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/qi-v678-current-research-preflight"
+          python3 -m py_compile proposal/scripts/qi_v678_current_research_preflight_r1.py
+          python3 proposal/scripts/qi_v678_current_research_preflight_r1.py \
+            --canonical canonical --proposal proposal \
+            --observation "$RUNNER_TEMP/qi-v678-current-research-preflight-inputs/observation.json" \
+            --inputs "$RUNNER_TEMP/qi-v678-current-research-preflight-inputs" \
+            --out "$output" 2>&1 | tee "$output/verification.log"
+      - name: Preserve actual pre-generation review and deferred-provider evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-current-research-preflight-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v678-current-research-preflight/
+          if-no-files-found: error
+          retention-days: 30
