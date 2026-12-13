@@ -1,0 +1,207 @@
+{
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "files": {
+    "frozen.json": "7f7dcda8700bdb015a73b5a06c6d9c66e3110c5c476ad724629ad998173e82c1",
+    "heldout-normal.json": "519a0733a0f5f3b6ae446022850857c7fcbb9c32032dceb36019a696a4da16f2",
+    "heldout-optimized.json": "dfc133befdefb002b3b5f7560fc3dd5270d6d89f73c911ede916c0cca0d32f1e",
+    "prior-audit.json": "ea104661e909b6d022eeb8dcfa7d2fc93febbe39baf6b6ccc1b3c17ca3af4239",
+    "r66_r17_r24_parent_demand_dag.py": "009984108bbbc0b3d3cf197b6e4fcecc11e6398d1058eb2c9bbe3159765f7d18",
+    "r66_r17_r24_parent_demand_dag_candidate_20261213.md": "ea47a4fae7a02270c594f9ebd702d7d4bc11f79ff50918ac0eb6bfef50e32e01",
+    "result.json": "17d40517f1b0b9a17629f1f788157202bfcf816208fef47a4a4786fe2ca892d8",
+    "train-normal.json": "c09c5bd1b94a7d8ac6c2073bda29130d90a242b4adfdddff121e9be9a67eca93",
+    "train-optimized.json": "b02db9527f0a23f54ff41b78aec7f836ad037475d428f55ea240b95e14f08aa8"
+  },
+  "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_execution_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "full_original_native_oracle_completed": false,
+  "independent_runner_certified": false,
+  "native_cycle_executed": false,
+  "observed_main": "e36c1ecb07fea51107cb4eeb7d1476aa445cc47f",
+  "performance_certified": false,
+  "production_activation": false,
+  "result": {
+    "R21_R22_R23_NO_CHANGE_preserved": true,
+    "active_now": false,
+    "actual_native_resident_resource_certified": false,
+    "actual_native_reuse_distance": "NO_DATA",
+    "authority": false,
+    "current_main_certified": false,
+    "current_reads_skipped": false,
+    "execution_permission": false,
+    "full_native_performance_certified": false,
+    "full_original_native_oracle_completed": false,
+    "future_only": true,
+    "heldout": {
+      "normal-observed": {
+        "candidate_cpu_ns": 9191607.5,
+        "control_cpu_ns": 23421525.5,
+        "gain": 0.6075572660713325,
+        "node_hash_checks": 546,
+        "node_reuses": 282,
+        "pass_margin": true,
+        "python_heap_probe_bytes": 1743281,
+        "python_heap_probe_pass": true
+      },
+      "normal-reversed": {
+        "candidate_cpu_ns": 9245690.5,
+        "control_cpu_ns": 22899882.5,
+        "gain": 0.5962559851562557,
+        "node_hash_checks": 546,
+        "node_reuses": 312,
+        "pass_margin": true,
+        "python_heap_probe_bytes": 1731444,
+        "python_heap_probe_pass": true
+      },
+      "optimized-observed": {
+        "candidate_cpu_ns": 9217787.5,
+        "control_cpu_ns": 23304933.5,
+        "gain": 0.6044705512676103,
+        "node_hash_checks": 546,
+        "node_reuses": 282,
+        "pass_margin": true,
+        "python_heap_probe_bytes": 1743281,
+        "python_heap_probe_pass": true
+      },
+      "optimized-reversed": {
+        "candidate_cpu_ns": 9556178.5,
+        "control_cpu_ns": 23418323.5,
+        "gain": 0.5919358403260593,
+        "node_hash_checks": 546,
+        "node_reuses": 312,
+        "pass_margin": true,
+        "python_heap_probe_bytes": 1731700,
+        "python_heap_probe_pass": true
+      }
+    },
+    "independent_runner_certified": false,
+    "native_cycle_adoption": false,
+    "native_cycle_executed": false,
+    "next_trial_candidate": "REVIEW_COLD_ARCHIVE_DEMAND_DAG_ONLY",
+    "performance_certified": false,
+    "production_activation": false,
+    "qualification_results_cached": false,
+    "status": "R24_SCOPED_PARENT_DEMAND_DIAGNOSTIC_COMPLETE",
+    "training": {
+      "active_experiment": {
+        "active_now": false,
+        "declared_likelihood": [
+          [
+            0.2,
+            0.8
+          ],
+          [
+            0.8,
+            0.2
+          ]
+        ],
+        "future_only": true,
+        "information": {
+          "ambiguity_nats": 0.5004024235381879,
+          "efe_cross_entropy_minus_information_nats": 0.5666801465257071,
+          "efe_risk_plus_ambiguity_nats": 0.5666801465257071,
+          "entropy_difference_nats": 0.1264670340342383,
+          "expected_information_gain_nats": 0.1264670340342384,
+          "expected_posterior_entropy_nats": 0.37393538950394956,
+          "identities_verified": true,
+          "information_gain_subtracted_twice": false,
+          "mutual_information_nats": 0.12646703403423828,
+          "outcome_risk_nats": 0.06627772298751922,
+          "posterior_entropy_nats": 0.5004024235381879,
+          "predictive_probabilities": [
+            0.32000000000000006,
+            0.6800000000000002
+          ],
+          "preference_cross_entropy_nats": 0.6931471805599454
+        },
+        "likelihood_empirically_calibrated": false,
+        "one_conjunctive_observation": true,
+        "posterior": [
+          0.8,
+          0.2
+        ],
+        "predictive_mass": 0.5,
+        "prior": [
+          0.5,
+          0.5
+        ]
+      },
+      "active_now": false,
+      "authority": false,
+      "current_main_certified": false,
+      "current_reads_skipped": false,
+      "execution_permission": false,
+      "full_original_native_oracle_completed": false,
+      "future_only": true,
+      "independent_runner_certified": false,
+      "native_cycle_adoption": false,
+      "native_cycle_executed": false,
+      "performance_certified": false,
+      "production_activation": false,
+      "qualification_results_cached": false,
+      "selected": "REVIEW_DEMAND_DAG",
+      "stats": {
+        "normal-observed": {
+          "candidate_cpu_ns": 5230005.0,
+          "control_cpu_ns": 11467722.5,
+          "gain": 0.5439369063909595,
+          "node_hash_checks": 354,
+          "node_reuses": 246,
+          "pass_margin": true,
+          "python_heap_probe_bytes": 1027659,
+          "python_heap_probe_pass": true
+        },
+        "normal-reversed": {
+          "candidate_cpu_ns": 5188585.5,
+          "control_cpu_ns": 11695033.5,
+          "gain": 0.556342827064155,
+          "node_hash_checks": 354,
+          "node_reuses": 246,
+          "pass_margin": true,
+          "python_heap_probe_bytes": 1019151,
+          "python_heap_probe_pass": true
+        },
+        "optimized-observed": {
+          "candidate_cpu_ns": 5125708.5,
+          "control_cpu_ns": 11381167.0,
+          "gain": 0.5496324322453049,
+          "node_hash_checks": 354,
+          "node_reuses": 246,
+          "pass_margin": true,
+          "python_heap_probe_bytes": 1027659,
+          "python_heap_probe_pass": true
+        },
+        "optimized-reversed": {
+          "candidate_cpu_ns": 5290590.5,
+          "control_cpu_ns": 11645390.0,
+          "gain": 0.5456922868190761,
+          "node_hash_checks": 354,
+          "node_reuses": 246,
+          "pass_margin": true,
+          "python_heap_probe_bytes": 1018895,
+          "python_heap_probe_pass": true
+        }
+      },
+      "status": "PROVISIONAL",
+      "training_sha256": {
+        "normal": "c09c5bd1b94a7d8ac6c2073bda29130d90a242b4adfdddff121e9be9a67eca93",
+        "optimized": "b02db9527f0a23f54ff41b78aec7f836ad037475d428f55ea240b95e14f08aa8"
+      },
+      "whole_native_chronology_available": false
+    },
+    "whole_native_chronology_available": false
+  },
+  "run_id": "49080077190",
+  "runner": "GitHub Actions 1000449407",
+  "status": "R24_DIAGNOSTIC_COMPLETE",
+  "steps": {
+    "AUDIT": "success",
+    "BINDING": "success",
+    "FINISH": "success",
+    "HELDOUT": "success",
+    "TRAIN": "success"
+  },
+  "tested_head": "6bb26ae7e4837ca6d6f5e9a60660707e44a93b94"
+}
