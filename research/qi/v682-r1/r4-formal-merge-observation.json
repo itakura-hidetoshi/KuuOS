@@ -1,0 +1,59 @@
+{
+  "schema": "kuuos.qi.v682.r4.formal-integration-observation.v1",
+  "status": "MERGED",
+  "pr": 3764,
+  "merge_method": "merge",
+  "canonical_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "canonical_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "parents": [
+    "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+    "0d769381faef093e43fe2abaeea8c952153504fa"
+  ],
+  "merged_at": "2026-12-13T23:57:53Z",
+  "source_path": "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+  "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+  "source_sha256": "51a1e7aeff9c1722a827822fec9b016c3ea298d83b06d51a6f73b6c3af614cfb",
+  "candidate_digest": "80a21e49afde92a1de22c14a3eceda82ceb09dcda8105d2f3cff95d4dda616c2",
+  "changed_files": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+      "status": "added",
+      "additions": 183,
+      "deletions": 0,
+      "blob": "f0067cccc75a557372d0797242c1e30da01a43d5"
+    }
+  ],
+  "test_merge": "f01dc3fa1a774dd87fc94340a20b111eac7bc108",
+  "tree_matches_test_merge": true,
+  "sandbox_run": 49178139275,
+  "independent_run": 49179061183,
+  "governance_run": 49181175838,
+  "governance_audit_commit": "78ca9ec535d79fdd4820821739ff8eb8e4a5643d",
+  "protected_pr": {
+    "id": 1558,
+    "state": "open",
+    "draft": true,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4",
+    "merged": false
+  },
+  "publication": {
+    "cache": {
+      "run": 49181891488,
+      "status": "in_progress",
+      "conclusion": null,
+      "head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d"
+    },
+    "lexical_index": {
+      "run": 49181891516,
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d"
+    }
+  },
+  "unresolved": {
+    "supplemental_root": 475,
+    "original_transport": 440,
+    "auxiliary_search_panic_lines": 22
+  },
+  "scope": "Formal merge of the verified ten declarations only. Canonical cache and lexical catalog publication remain separate; no proof novelty, current v0.9 packet re-certification, or general higher coherence inferred."
+}
