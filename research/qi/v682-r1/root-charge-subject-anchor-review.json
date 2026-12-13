@@ -1,0 +1,509 @@
+{
+  "schema": "kuuos.qi.v682.root-charge.subject-review.v1",
+  "status": "SUBJECT_REVIEW_ASSERTIONS_PENDING_GATE",
+  "source_head": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "source_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "artifact": 16699203015,
+  "artifact_sha256": "1d8882db87690cfbee4f4aa71bb5ae9dae892fb37bed96f546830c6a495fbe34",
+  "subject_receipt_digest": "d9371ca09607773672194fa19dde2a6714c743eb80d08f8c8a72a03f8efc2ef5",
+  "method": "Read subject-receipt.json and its actual source members in the verified archive. Review all 67 exact anchor signatures and their proof paths; review 30 file-level lexical hits in scope of the single root-local charge preservation proposition. Bind ordinal to fixed receipt and source blob in subsequent actual gate. No proof/novelty authority, no new candidate.",
+  "anchors": [
+    {
+      "ordinal": 0,
+      "relation": "distinct",
+      "reason": "GaugeSlot is a map on FivePhase at a fixed physical Vertex; its injectivity follows from rotation, not a F54 route observer."
+    },
+    {
+      "ordinal": 1,
+      "relation": "distinct",
+      "reason": "GaugeSlot surjectivity selects inverse rotation of a Slot index, not a raw route representative."
+    },
+    {
+      "ordinal": 2,
+      "relation": "distinct",
+      "reason": "ZMod5 rotations by 1 and 2 are distinct; unrelated to root-local cast-minus-length."
+    },
+    {
+      "ordinal": 3,
+      "relation": "distinct",
+      "reason": "FivefoldIndex ≃ Slot constructed by subtracting frame, with both inverse laws; not comparison of two dependent route presentations."
+    },
+    {
+      "ordinal": 4,
+      "relation": "distinct",
+      "reason": "Slot successor translates to phase +1 via slotIndex and abel; not F45 node context."
+    },
+    {
+      "ordinal": 5,
+      "relation": "distinct",
+      "reason": "Endpoints of an actual around-edge obtained from slot successor. Physical edges, not F54 structural comparison."
+    },
+    {
+      "ordinal": 6,
+      "relation": "distinct",
+      "reason": "edgeJoins holds in one of two orientations using fivefoldEdge_orientation. Not raw route equality."
+    },
+    {
+      "ordinal": 7,
+      "relation": "distinct",
+      "reason": "Given four families of category equivalences and R, Mathlib whole NatIso pentagon equality via GK5X; not a P92B proof."
+    },
+    {
+      "ordinal": 8,
+      "relation": "distinct",
+      "reason": "Given those equivalences and typed tree t, five whole Phi equations via GK5Y; distinct categorical target, not an observer on F54."
+    },
+    {
+      "ordinal": 9,
+      "relation": "distinct",
+      "reason": "Five actual slot successors return to the same gauge slot, by index order five."
+    },
+    {
+      "ordinal": 10,
+      "relation": "distinct",
+      "reason": "Last physical side closes from p+4 to p using ZMod5. No F54 route comparison."
+    },
+    {
+      "ordinal": 11,
+      "relation": "distinct",
+      "reason": "Whole Phi naturality under physical phase reindexing, with source and target EqToIso. Not comparison of route embeddings."
+    },
+    {
+      "ordinal": 12,
+      "relation": "prerequisite",
+      "reason": "Fin14 selects actual five-stage F45 tree with dependent indices; real source instance, not a root-charge law."
+    },
+    {
+      "ordinal": 13,
+      "relation": "prerequisite",
+      "reason": "All selected five-stage vertices carry five named physical sectors; no assertion of their raw equality."
+    },
+    {
+      "ordinal": 14,
+      "relation": "distinct",
+      "reason": "AQ minimality assumes hcore, base exchange and context closure on a fourteen-cell fiber over W; not unchanged F54 grammar."
+    },
+    {
+      "ordinal": 15,
+      "relation": "distinct",
+      "reason": "AQ quotient Peiffer equality uses a genuine declared 15-cell, not P92B route-level interchange."
+    },
+    {
+      "ordinal": 16,
+      "relation": "prerequisite",
+      "reason": "AQ descent iff core and all contextual exchange observations agree, conditional exact factorization pattern at a different dimension."
+    },
+    {
+      "ordinal": 17,
+      "relation": "obstruction",
+      "reason": "At W and steps, conservative finite tower cannot fill history-distinct critical 14D paths. Preserve; not a no-go for F54 itself."
+    },
+    {
+      "ordinal": 18,
+      "relation": "obstruction",
+      "reason": "Raw fourteenth historyWord cannot descend to the AQ quotient after explicit exchange; not the GK4E quotient."
+    },
+    {
+      "ordinal": 19,
+      "relation": "distinct",
+      "reason": "Left 14D frame cancels in ordered group defect; not the F54 outer leftContext constructor."
+    },
+    {
+      "ordinal": 20,
+      "relation": "distinct",
+      "reason": "Right 14D frame conjugates defect; not root-local signed charge."
+    },
+    {
+      "ordinal": 21,
+      "relation": "prerequisite",
+      "reason": "Normal closure of all contextual defects equals base normal closure via membership induction. Useful descent principle but different proof fiber."
+    },
+    {
+      "ordinal": 22,
+      "relation": "distinct",
+      "reason": "All contextual defects in normal H imply history kernel ≤ H; not a classification of route depth weights."
+    },
+    {
+      "ordinal": 23,
+      "relation": "distinct",
+      "reason": "Quotient.lift gives group word quotient observer on AQ via actual fifteen-cell soundness, not GK4E route classes."
+    },
+    {
+      "ordinal": 24,
+      "relation": "distinct",
+      "reason": "Given group hom respecting every contextual defect, its lift computes on raw word class; not F54 soundness."
+    },
+    {
+      "ordinal": 25,
+      "relation": "obstruction",
+      "reason": "Actual 14D pastings with distinct words become equal in normal quotient, so word-class map is noninjective."
+    },
+    {
+      "ordinal": 26,
+      "relation": "distinct",
+      "reason": "Crossed-module record of normal inclusion and conjugation on the 14D history kernel; not F54 transport."
+    },
+    {
+      "ordinal": 27,
+      "relation": "distinct",
+      "reason": "Peiffer identity follows from subtype equality for normal kernel; does not prove strict interchange of F54 contexts."
+    },
+    {
+      "ordinal": 28,
+      "relation": "distinct",
+      "reason": "Actual right physical frame action maps defect to the false-prefixed context defect; higher history fiber, not lower route constructor."
+    },
+    {
+      "ordinal": 29,
+      "relation": "distinct",
+      "reason": "Exactness at history group is range(boundary)=ker(wordClass), using quotient group kernel. Not witness existence iff charge equality."
+    },
+    {
+      "ordinal": 30,
+      "relation": "prerequisite",
+      "reason": "For group hom from 14D history, descent to AQ iff single base exchange respected. Specific group receiver, not an arbitrary integer route observer."
+    },
+    {
+      "ordinal": 31,
+      "relation": "obstruction",
+      "reason": "A group hom separating critical 14D histories admits no lift on AQ. Distinct presentation-relative no-go."
+    },
+    {
+      "ordinal": 32,
+      "relation": "distinct",
+      "reason": "Finite Bool context acts by accumulated left and right group frames on 14D history; order-sensitive multiplication, not F54 depth weights."
+    },
+    {
+      "ordinal": 33,
+      "relation": "distinct",
+      "reason": "Right frame of xs++ys reverses multiplication order, via list induction. Not LL~L or LR~RL on F54 observer indices."
+    },
+    {
+      "ordinal": 34,
+      "relation": "distinct",
+      "reason": "Finite context conjugates group defect by gauge word, not equality of original route representatives."
+    },
+    {
+      "ordinal": 35,
+      "relation": "prerequisite",
+      "reason": "Actual 15-cell context transport agrees with Peiffer action in normal kernel; requires actual input cell and fixed 14D endpoints."
+    },
+    {
+      "ordinal": 36,
+      "relation": "distinct",
+      "reason": "Group receiver agreement in every context iff at empty context, using context history and map_mul. Not signed root-charge preservation."
+    },
+    {
+      "ordinal": 37,
+      "relation": "obstruction",
+      "reason": "Separation in one context rules out all-raw group receiver descent to AQ via exchange equality."
+    },
+    {
+      "ordinal": 38,
+      "relation": "distinct",
+      "reason": "Two typed fifteen-cell composition paths have equal defects by endpoint computation; no equality of the actual proofs."
+    },
+    {
+      "ordinal": 39,
+      "relation": "distinct",
+      "reason": "Two 15-cell naturality paths share a group defect by rfl after Subtype.ext, not a genuine 16-cell."
+    },
+    {
+      "ordinal": 40,
+      "relation": "prerequisite",
+      "reason": "Type receiver descent to AQ iff base equality under explicit core and whisker compatibility assumptions. Does not supply them for F54."
+    },
+    {
+      "ordinal": 41,
+      "relation": "distinct",
+      "reason": "All actual AQ fifteen-cell witnesses are respected by a group hom iff it respects base exchange, via existing lift. Different dimension."
+    },
+    {
+      "ordinal": 42,
+      "relation": "obstruction",
+      "reason": "Given five actual stages and gauge field, joint physical/curvature/N-count obstruction in P94A normal closure; no source root-charge equation."
+    },
+    {
+      "ordinal": 43,
+      "relation": "obstruction",
+      "reason": "Specializes previous joint obstruction to actual north five stages with naturality count one."
+    },
+    {
+      "ordinal": 44,
+      "relation": "obstruction",
+      "reason": "Conjunction of five real sectors with N=1 and nonmembership; no numerical-to-source seam."
+    },
+    {
+      "ordinal": 45,
+      "relation": "distinct",
+      "reason": "historyWord recurses on actual 14-cell grammar; inverse-frame conjugation on higher symm; not raw five-constructor F54 signed count."
+    },
+    {
+      "ordinal": 46,
+      "relation": "distinct",
+      "reason": "Two 14D pasting orders share integer squareCount by rfl; not a witness of their equality."
+    },
+    {
+      "ordinal": 47,
+      "relation": "obstruction",
+      "reason": "True squareExchange and inverse-frame conjugate do not commute in free group. Distinguishes 14D histories at fixed 13D boundaries."
+    },
+    {
+      "ordinal": 48,
+      "relation": "obstruction",
+      "reason": "Raw 14D pastings differ by applying historyWord to any equality."
+    },
+    {
+      "ordinal": 49,
+      "relation": "obstruction",
+      "reason": "Under explicit word inequality of two 13D pastings, finite conservative tower over CoreFourteenCell cannot fill them, via observer soundness."
+    },
+    {
+      "ordinal": 50,
+      "relation": "obstruction",
+      "reason": "Given same inequality, no return of actual new squareExchange into the old conservative tower. Not a lower-context lift."
+    },
+    {
+      "ordinal": 51,
+      "relation": "obstruction",
+      "reason": "Actual pentagonator fifteen left-first and right-first histories differ, specialization of prior 14D word separation."
+    },
+    {
+      "ordinal": 52,
+      "relation": "obstruction",
+      "reason": "Actual pentagonator higher pastings are distinct raw terms by prior separation, not an F54 claim."
+    },
+    {
+      "ordinal": 53,
+      "relation": "distinct",
+      "reason": "GaugeDart phase injective by incident dart and slot injectivity; does not identify proof terms."
+    },
+    {
+      "ordinal": 54,
+      "relation": "obstruction",
+      "reason": "Both reverse physical edges 04,43 fail positive-oriented endpoint equality via actual reversed edges. Distinct physical/categorical obstruction."
+    },
+    {
+      "ordinal": 55,
+      "relation": "obstruction",
+      "reason": "Any readout factoring through shift of distinct typed five-phase paths is noninjective. Different source from NativeF45Tree."
+    },
+    {
+      "ordinal": 56,
+      "relation": "prerequisite",
+      "reason": "Actual north long/short F54 routes differ but P92B classes agree, plus independent NatIso and physical orientation data. Retain original pentagon witness; no root charge proved."
+    },
+    {
+      "ordinal": 57,
+      "relation": "obstruction",
+      "reason": "Physical darts plus P92B quotient cannot recover total rotationCount, using actual long/short equality. Signed charge is different: casts cancel rotations."
+    },
+    {
+      "ordinal": 58,
+      "relation": "obstruction",
+      "reason": "Under explicit long/short whole-NatIso interpretation equations, physical/P92B/whole readout noninjective. Does not assert raw history recovery."
+    },
+    {
+      "ordinal": 59,
+      "relation": "obstruction",
+      "reason": "No left inverse of that readout under same assumptions, via noninjectivity."
+    },
+    {
+      "ordinal": 60,
+      "relation": "distinct",
+      "reason": "Phase shifts compensated by gauge shift preserve Slot by abel; not route-context transport."
+    },
+    {
+      "ordinal": 61,
+      "relation": "distinct",
+      "reason": "Compensated gauge shift preserves actual Dart by slot covariance."
+    },
+    {
+      "ordinal": 62,
+      "relation": "distinct",
+      "reason": "Compensated gauge shift preserves physical side via slot covariance."
+    },
+    {
+      "ordinal": 63,
+      "relation": "distinct",
+      "reason": "Given SelectedV588UnitFreeTerm, physical side endpoints compute by rfl; not the same tree-context grammar."
+    },
+    {
+      "ordinal": 64,
+      "relation": "distinct",
+      "reason": "Under explicit primitive-unit hypotheses on SelectedLocalEighteen, joint observer equality iff term and original 18D proof equality via V598 decode. No completeness claim for F54."
+    },
+    {
+      "ordinal": 65,
+      "relation": "distinct",
+      "reason": "Same exact equality criterion after independent compensated gauge choices, reducing to prior joint observation."
+    },
+    {
+      "ordinal": 66,
+      "relation": "obstruction",
+      "reason": "At given original primitive-unit 18D proof, strict and reversed strict have same slots/sides/unit histories but different inner brackets/raw proofs. Distinct 18D obstruction."
+    }
+  ],
+  "subject_legacy_files": [
+    {
+      "ordinal": 0,
+      "relation": "distinct",
+      "reason": "FivefoldPhase reindexing and whole typed Phi coherence via index equivalences; lexical hits are Slot maps. No F54 observer definition."
+    },
+    {
+      "ordinal": 1,
+      "relation": "distinct",
+      "reason": "Five-step physical closure and all five Mathlib Phi transport squares; no F54 raw-context flattening."
+    },
+    {
+      "ordinal": 2,
+      "relation": "distinct",
+      "reason": "Last physical side closure and original five whole Phi return with EqToIso; independent categorical target."
+    },
+    {
+      "ordinal": 3,
+      "relation": "obstruction",
+      "reason": "Physical edge orientation and phase-shift history nonfaithfulness; different source than signed F54 routes."
+    },
+    {
+      "ordinal": 4,
+      "relation": "prerequisite",
+      "reason": "Actual north F54 pentagon quotient equality but raw long/short distinction and rotationCount no-descent; source distinction must be preserved."
+    },
+    {
+      "ordinal": 5,
+      "relation": "obstruction",
+      "reason": "Typed full history paired with physical darts is injective, but physical+P92B not; original F54 history vs observer, no new context equation."
+    },
+    {
+      "ordinal": 6,
+      "relation": "prerequisite",
+      "reason": "Actual F55 3-proof history retained by structural translation, not just source F54 route pair; higher scope."
+    },
+    {
+      "ordinal": 7,
+      "relation": "prerequisite",
+      "reason": "P77→P93 four-cell reflection gate with original physical boundary; requires actual four-cell, no raw route equality."
+    },
+    {
+      "ordinal": 8,
+      "relation": "distinct",
+      "reason": "Original P89 interchange and its selected P93 four-cell image at fixed lower routes; not F54 route exchange."
+    },
+    {
+      "ordinal": 9,
+      "relation": "distinct",
+      "reason": "Unified fivefold typed edge data uses physical edge joins; not a signed charge on F54 syntax."
+    },
+    {
+      "ordinal": 10,
+      "relation": "obstruction",
+      "reason": "Actual 18D gauge infinite fiber retains original raw histories while gauge slot remains nonfaithful; distinct carrier."
+    },
+    {
+      "ordinal": 11,
+      "relation": "distinct",
+      "reason": "SelectedLocalEighteen primitive-unit joint observation and compensated gauge covariance; distinct dimensions."
+    },
+    {
+      "ordinal": 12,
+      "relation": "distinct",
+      "reason": "Gauge rotations on physical slots and their injectivity/surjectivity; not F54 proof syntax."
+    },
+    {
+      "ordinal": 13,
+      "relation": "distinct",
+      "reason": "Fivefold physical slot/side index and independently typed Mathlib NatIso pentagon; no F54 comparison."
+    },
+    {
+      "ordinal": 14,
+      "relation": "prerequisite",
+      "reason": "Finite context closure of higher comparisons uses nativeK5ATCellDefect_context at fixed 14D proof fiber; not F45 node map."
+    },
+    {
+      "ordinal": 15,
+      "relation": "prerequisite",
+      "reason": "AX finite relative signature extensions use exact higher boundary and Peiffer equality; no unconditional F54 source comparison."
+    },
+    {
+      "ordinal": 16,
+      "relation": "obstruction",
+      "reason": "Actual north five-stage joint gauge and N=1 nonmembership obstruction in P94A normal kernel."
+    },
+    {
+      "ordinal": 17,
+      "relation": "obstruction",
+      "reason": "Joint three gauge invariants with given five actual F45 stages and nonzero naturality word; no root-depth charge law."
+    },
+    {
+      "ordinal": 18,
+      "relation": "obstruction",
+      "reason": "Physical generator-frame distinction on original high proof fiber, via nativeK5ASPhysicalDefect_right_in_kernel; not lower tree context."
+    },
+    {
+      "ordinal": 19,
+      "relation": "prerequisite",
+      "reason": "Corrected physical Peiffer naturality uses equality of ordered defects; does not identify underlying 15D witnesses."
+    },
+    {
+      "ordinal": 20,
+      "relation": "obstruction",
+      "reason": "Finite conservative higher closure and no-filler distinction; uses naturality defect equality without raw proof equality."
+    },
+    {
+      "ordinal": 21,
+      "relation": "prerequisite",
+      "reason": "AQ 15D context-closed comparison explicitly admits exchange and preserves selected observations; distinct relation from unchanged GK4E."
+    },
+    {
+      "ordinal": 22,
+      "relation": "prerequisite",
+      "reason": "Physical 15D bridge on 14D history fiber with new exchange and separate conservative no-filler; not lower route embedding."
+    },
+    {
+      "ordinal": 23,
+      "relation": "prerequisite",
+      "reason": "AT finite context group-frame action, typed fifteen-cell defect naturality and conditional group descent. Separate fixed fiber."
+    },
+    {
+      "ordinal": 24,
+      "relation": "prerequisite",
+      "reason": "Actual five-stage F45 tree and K5 shell; local naturality squares not automatically original disjointSquare. No arbitrary context equivalence."
+    },
+    {
+      "ordinal": 25,
+      "relation": "obstruction",
+      "reason": "14D historyWord separates equal integer-charge pastings; distinct from F54 cast charge."
+    },
+    {
+      "ordinal": 26,
+      "relation": "distinct",
+      "reason": "Indexed independent fifteen-cell presentation on exact 14D fiber and charge compatibility; not the F54 route grammar."
+    },
+    {
+      "ordinal": 27,
+      "relation": "prerequisite",
+      "reason": "AR actual ordered group defect, normal closure and universal group quotient on higher proof histories. Not root-local charge."
+    },
+    {
+      "ordinal": 28,
+      "relation": "prerequisite",
+      "reason": "AS crossed module, normal kernel exactness and one-base-exchange descent criterion. Different source dimension."
+    },
+    {
+      "ordinal": 29,
+      "relation": "prerequisite",
+      "reason": "AU higher naturality and composition paths compared by group defects; conditional receiver gates only, not F54 structural comparison."
+    }
+  ],
+  "anchor_count": 67,
+  "subject_legacy_count": 30,
+  "broader_literal_file_count": 90,
+  "broader_literal_review_complete": false,
+  "root_remaining_declarations": 501,
+  "original_remaining_declarations": 440,
+  "proof_authority": false,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "candidate_generated": false
+}
