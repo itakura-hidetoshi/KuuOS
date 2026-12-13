@@ -1,0 +1,536 @@
+{
+  "Shared_and_auxiliary_CPU_must_not_be_added": true,
+  "added_native_targets": [
+    "step",
+    "authenticate",
+    "seal"
+  ],
+  "adoption_requires": "Both completed control/candidate modes, original Native oracle and equal projection, five-percent gain and 135 CPU second goal.",
+  "archived_combined_harness_scope": "Exact local-layout mechanism harness, not a CI entry point or Native workload; forced one callback and test clock. Only v2 outputs are eligible for the local guard/cleanup claim.",
+  "authority": false,
+  "common_cache_bytes": 67108864,
+  "common_entries": 512,
+  "current_main_certified": false,
+  "current_reads_and_qualification_and_effects_retained": true,
+  "cycle_cpu_limit_usec": 180000000,
+  "cycle_wall_limit_ns": 240000000000,
+  "date_jst": "2026-12-13",
+  "exact_R23_repetition_schedule_is_chronological_trace": false,
+  "exact_repeated_input_count": "NO_DATA_NOT_OBSERVED",
+  "execution_permission": false,
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "full_pipeline_resource_certification": false,
+  "headroom_goal_usec": 135000000,
+  "in_cycle_observers_and_checkpoints_included": true,
+  "independent_runner_certified": false,
+  "inputs_or_results_retained": false,
+  "local_checks": {
+    "native-observer-normal": {
+      "bytes": 3327,
+      "result": {
+        "arbitrary_keyword_arguments_forwarded": true,
+        "argument_values_recorded": false,
+        "authority": false,
+        "callable_drift_forwarded_and_obstructed": true,
+        "combined_cache_hits": 39,
+        "combined_original_rechecks": 3,
+        "copied_run_common_alias_left_original": true,
+        "current_main_certified": false,
+        "current_reads_skipped": false,
+        "exact_R23_input_pins": {
+          "memory-image.json": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+          "provenance-image.json": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e",
+          "root-inventory.json": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+        },
+        "exact_input_repetition_not_observed": true,
+        "exact_roots_compared": 25,
+        "execution_permission": false,
+        "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+        "foreign_process_measurements_not_inherited": true,
+        "foreign_thread_original_forwarded": true,
+        "four_seal_contexts_partitioned": true,
+        "function_timing_values_not_used_as_performance_certification": true,
+        "independent_runner_certified": false,
+        "input_or_output_retained": false,
+        "keys_recorded": false,
+        "mechanism_only": true,
+        "mutable_results_not_reused": true,
+        "native_execution_performed": false,
+        "nested_self_accounting": true,
+        "new_cache_created": false,
+        "no_data_distinct_from_unused_zero": true,
+        "observed_lazy_restore_exact": true,
+        "observed_module_path_drift_rejected": true,
+        "observer_then_child_memo_guard_compatible": true,
+        "original_authentication_checks_always_executed": true,
+        "original_exception_object_preserved": true,
+        "original_function_results_reused": false,
+        "original_native_oracle_executed": false,
+        "original_seal_exact_bytes": true,
+        "production_activation": false,
+        "qualification_results_cached": false,
+        "refused_mutations": [
+          "wrong_owner",
+          "wrong_source",
+          "fake_zero_for_missing",
+          "counter_mismatch",
+          "observer_obstruction",
+          "overflow",
+          "input_retention",
+          "seal_context_mismatch",
+          "seal_repetition_invented",
+          "seal_alias_scope_widened",
+          "active_replay_depth",
+          "changed_source_bytes",
+          "module_file_path_drift",
+          "callable_replacement_drift",
+          "seal_alias_replacement_drift",
+          "typed_validation_dependency_drift"
+        ],
+        "result_cache_created": false,
+        "schema": "r66-r17-r8-native-cost-selftest-v1",
+        "scoped_seal_aliases_preserved": true,
+        "seal_context_names": [
+          "outside_replay",
+          "replay_direct",
+          "replay_step",
+          "replay_authenticate"
+        ],
+        "seal_original_exception_cases": 3,
+        "seven_target_nested_accounting": true,
+        "signed_replay_exact": true,
+        "source_and_input_nonmutation": true,
+        "source_pins": {
+          "research/minimal_core/memoryos/dependency_residency.py": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+          "research/minimal_core/memoryos/lazy_history.py": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+          "research/minimal_core/r22/lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+          "research/minimal_core/r22/run_common.py": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+          "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+          "research/minimal_core/r3/typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093",
+          "research/minimal_core/r34/terminal_read.py": "a98d3a45974c503e73422b000c701b77ae1f207c",
+          "runtime/kuuos_minimal_core_reassembly_v9_r20.py": "392206ff8913e4c0e98ab80d0e16b4bd101ce356",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1"
+        },
+        "status": "PASS",
+        "stdlib_and_bare_codec_identity_preserved": true,
+        "uninstall_preserves_other_replacements": true
+      },
+      "sha256": "7e553555f4e2d63227edeb519bcc12dbe423d9511326758b41ed07eeec82108c"
+    },
+    "native-observer-optimized": {
+      "bytes": 3327,
+      "result": {
+        "arbitrary_keyword_arguments_forwarded": true,
+        "argument_values_recorded": false,
+        "authority": false,
+        "callable_drift_forwarded_and_obstructed": true,
+        "combined_cache_hits": 39,
+        "combined_original_rechecks": 3,
+        "copied_run_common_alias_left_original": true,
+        "current_main_certified": false,
+        "current_reads_skipped": false,
+        "exact_R23_input_pins": {
+          "memory-image.json": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+          "provenance-image.json": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e",
+          "root-inventory.json": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+        },
+        "exact_input_repetition_not_observed": true,
+        "exact_roots_compared": 25,
+        "execution_permission": false,
+        "fixed_execution_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+        "foreign_process_measurements_not_inherited": true,
+        "foreign_thread_original_forwarded": true,
+        "four_seal_contexts_partitioned": true,
+        "function_timing_values_not_used_as_performance_certification": true,
+        "independent_runner_certified": false,
+        "input_or_output_retained": false,
+        "keys_recorded": false,
+        "mechanism_only": true,
+        "mutable_results_not_reused": true,
+        "native_execution_performed": false,
+        "nested_self_accounting": true,
+        "new_cache_created": false,
+        "no_data_distinct_from_unused_zero": true,
+        "observed_lazy_restore_exact": true,
+        "observed_module_path_drift_rejected": true,
+        "observer_then_child_memo_guard_compatible": true,
+        "original_authentication_checks_always_executed": true,
+        "original_exception_object_preserved": true,
+        "original_function_results_reused": false,
+        "original_native_oracle_executed": false,
+        "original_seal_exact_bytes": true,
+        "production_activation": false,
+        "qualification_results_cached": false,
+        "refused_mutations": [
+          "wrong_owner",
+          "wrong_source",
+          "fake_zero_for_missing",
+          "counter_mismatch",
+          "observer_obstruction",
+          "overflow",
+          "input_retention",
+          "seal_context_mismatch",
+          "seal_repetition_invented",
+          "seal_alias_scope_widened",
+          "active_replay_depth",
+          "changed_source_bytes",
+          "module_file_path_drift",
+          "callable_replacement_drift",
+          "seal_alias_replacement_drift",
+          "typed_validation_dependency_drift"
+        ],
+        "result_cache_created": false,
+        "schema": "r66-r17-r8-native-cost-selftest-v1",
+        "scoped_seal_aliases_preserved": true,
+        "seal_context_names": [
+          "outside_replay",
+          "replay_direct",
+          "replay_step",
+          "replay_authenticate"
+        ],
+        "seal_original_exception_cases": 3,
+        "seven_target_nested_accounting": true,
+        "signed_replay_exact": true,
+        "source_and_input_nonmutation": true,
+        "source_pins": {
+          "research/minimal_core/memoryos/dependency_residency.py": "0e2eff6e6292e8ae0f19dc4cc8f067fdfae9c51a",
+          "research/minimal_core/memoryos/lazy_history.py": "a73a88d9d6f903c9b5265b49eaa284440d904eb0",
+          "research/minimal_core/r22/lifecycle_common.py": "2724d61bf605936d6fed48715a5c9215791dc265",
+          "research/minimal_core/r22/run_common.py": "35a6230a7609af6a41a752a23166ef67fa2016f9",
+          "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce",
+          "research/minimal_core/r3/typed_handoff_adapter.py": "2bb836f8c4970adc56c27d18b465452046af6093",
+          "research/minimal_core/r34/terminal_read.py": "a98d3a45974c503e73422b000c701b77ae1f207c",
+          "runtime/kuuos_minimal_core_reassembly_v9_r20.py": "392206ff8913e4c0e98ab80d0e16b4bd101ce356",
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r8.py": "a32c9ab9499f9bbbc27be0d8d4660684386f5af1"
+        },
+        "status": "PASS",
+        "stdlib_and_bare_codec_identity_preserved": true,
+        "uninstall_preserves_other_replacements": true
+      },
+      "sha256": "7e553555f4e2d63227edeb519bcc12dbe423d9511326758b41ed07eeec82108c"
+    },
+    "wrapper-aux-normal": {
+      "bytes": 1971,
+      "result": {
+        "actual_historical_R21_capsule_obtained": false,
+        "capsule": {
+          "bytes": 82034,
+          "original_image_sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+          "selected": "ref_strings_16",
+          "sha256": "e5d655cae58dbc2813087659b9c13f2559340d33b0ce9bdbde8af79622239b1a"
+        },
+        "fixture_scope": "exact R23 originals through original fixed distill construction",
+        "inputs": {
+          "memory-image.json": {
+            "bytes": 130608,
+            "sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96"
+          },
+          "provenance-image.json": {
+            "bytes": 3829,
+            "sha256": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e"
+          },
+          "root-inventory.json": {
+            "bytes": 2904,
+            "sha256": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+          }
+        },
+        "memory_source_pins": {
+          "research/minimal_core/memoryos/distill_history.py": "92e5a0c41d56f3ebe910813ec6c2b3575ba1cb17",
+          "research/minimal_core/memoryos/inputs.py": "aca97f457aeccb2146d19eecbfed83e73f67b1d2",
+          "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        },
+        "original_native_oracle_executed": false,
+        "performance_certified": false,
+        "schema": "r66-r17-r8-Wrapper-aux-selftest-v1",
+        "source_pins": {
+          "R10": "70f8937d069d157c716ca61b987e2ba46099f273",
+          "R15": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+          "R9": "4fdd3f143792d888e8890eb8bfdddd77e3a97079"
+        },
+        "status": "PASS",
+        "tests": {
+          "NO_CHANGE_disabled_NO_DATA": true,
+          "exact_original_inputs": true,
+          "foreign_PID_original_only": true,
+          "foreign_thread_original_only": true,
+          "fresh_results_and_mutation_isolation": true,
+          "in_flight_completed_only_snapshot": true,
+          "nested_auxiliary_subtraction": true,
+          "no_new_result_cache": true,
+          "original_JSON_pickle_globals_retained": true,
+          "original_active_guards_preserved": true,
+          "original_distill_route": true,
+          "original_parse_restore_errors": true,
+          "owned_hooks_restored": true,
+          "runtime_function_mutation_rejected": true,
+          "saved_record_negative_cases": [
+            "PID",
+            "counter_rewind",
+            "cross_observer",
+            "guard",
+            "nested",
+            "new_cache",
+            "parse_choice",
+            "pending",
+            "source",
+            "union"
+          ],
+          "sparse_reports_only": true
+        }
+      },
+      "sha256": "c315706a1bf53fad6204354f532f28102cd3f8e199d512faccf7cfcc0c0aedbc"
+    },
+    "wrapper-aux-optimized": {
+      "bytes": 1971,
+      "result": {
+        "actual_historical_R21_capsule_obtained": false,
+        "capsule": {
+          "bytes": 82034,
+          "original_image_sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96",
+          "selected": "ref_strings_16",
+          "sha256": "e5d655cae58dbc2813087659b9c13f2559340d33b0ce9bdbde8af79622239b1a"
+        },
+        "fixture_scope": "exact R23 originals through original fixed distill construction",
+        "inputs": {
+          "memory-image.json": {
+            "bytes": 130608,
+            "sha256": "9f8287b34f42b3b8bbe21fed1efcd20d6eecb1d7f85048561d97e28542701e96"
+          },
+          "provenance-image.json": {
+            "bytes": 3829,
+            "sha256": "7f355b201c8f21baa22559d1ab893d0b1ac4bfd29c965e407919a745ae7ebc3e"
+          },
+          "root-inventory.json": {
+            "bytes": 2904,
+            "sha256": "f97b18a838c39b0f5f141060882c0a3ac2edc78b10babec7730027f60378d526"
+          }
+        },
+        "memory_source_pins": {
+          "research/minimal_core/memoryos/distill_history.py": "92e5a0c41d56f3ebe910813ec6c2b3575ba1cb17",
+          "research/minimal_core/memoryos/inputs.py": "aca97f457aeccb2146d19eecbfed83e73f67b1d2",
+          "research/minimal_core/r23/memory_image.py": "558ea0c5707d87ec90b36b8e6944f6f909f1cfce"
+        },
+        "original_native_oracle_executed": false,
+        "performance_certified": false,
+        "schema": "r66-r17-r8-Wrapper-aux-selftest-v1",
+        "source_pins": {
+          "R10": "70f8937d069d157c716ca61b987e2ba46099f273",
+          "R15": "5fcbecba09bdc4c777ce155e0117c4acd2a4559a",
+          "R9": "4fdd3f143792d888e8890eb8bfdddd77e3a97079"
+        },
+        "status": "PASS",
+        "tests": {
+          "NO_CHANGE_disabled_NO_DATA": true,
+          "exact_original_inputs": true,
+          "foreign_PID_original_only": true,
+          "foreign_thread_original_only": true,
+          "fresh_results_and_mutation_isolation": true,
+          "in_flight_completed_only_snapshot": true,
+          "nested_auxiliary_subtraction": true,
+          "no_new_result_cache": true,
+          "original_JSON_pickle_globals_retained": true,
+          "original_active_guards_preserved": true,
+          "original_distill_route": true,
+          "original_parse_restore_errors": true,
+          "owned_hooks_restored": true,
+          "runtime_function_mutation_rejected": true,
+          "saved_record_negative_cases": [
+            "PID",
+            "counter_rewind",
+            "cross_observer",
+            "guard",
+            "nested",
+            "new_cache",
+            "parse_choice",
+            "pending",
+            "source",
+            "union"
+          ],
+          "sparse_reports_only": true
+        }
+      },
+      "sha256": "c315706a1bf53fad6204354f532f28102cd3f8e199d512faccf7cfcc0c0aedbc"
+    }
+  },
+  "local_combined_draft_invalidated": "Initial local harness used assert; its two old outputs are preserved but cannot validate optimized behavior. The v2 harness uses explicit need; both v2 outputs match. Candidate observers were unchanged.",
+  "local_evidence": {
+    "r17-r8-combined-wrapper-draft-invalidation.json": {
+      "bytes": 815,
+      "git_blob": "b27598c02e758443b1f9af387bd4c5c64d14820d",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17-r8-combined-wrapper-draft-invalidation.json",
+      "sha256": "fa7ad8fb0b22f34a97d5a38fd21289f8c470da805885cf0ef6a68f1d48f4b115"
+    },
+    "r17-r8-combined-wrapper-normal-v2.json": {
+      "bytes": 4401,
+      "git_blob": "b48a6a8cf6c4952a4eb8ce2e9560cc1b87dbfc02",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17-r8-combined-wrapper-normal-v2.json",
+      "sha256": "6319d8b52c3d07f44471ecbe1e6bbd0cb7980d8372975806f714a3609195e940"
+    },
+    "r17-r8-combined-wrapper-normal.json": {
+      "bytes": 4401,
+      "git_blob": "b48a6a8cf6c4952a4eb8ce2e9560cc1b87dbfc02",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17-r8-combined-wrapper-normal.json",
+      "sha256": "6319d8b52c3d07f44471ecbe1e6bbd0cb7980d8372975806f714a3609195e940"
+    },
+    "r17-r8-combined-wrapper-optimized-v2.json": {
+      "bytes": 4401,
+      "git_blob": "b48a6a8cf6c4952a4eb8ce2e9560cc1b87dbfc02",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17-r8-combined-wrapper-optimized-v2.json",
+      "sha256": "6319d8b52c3d07f44471ecbe1e6bbd0cb7980d8372975806f714a3609195e940"
+    },
+    "r17-r8-combined-wrapper-optimized.json": {
+      "bytes": 4401,
+      "git_blob": "7761feb17e4febcea4b7832fcc8c616d3f89fa5d",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17-r8-combined-wrapper-optimized.json",
+      "sha256": "1d74f7bbf72a6e8d929f7af1a9c08793307a8d542f1232663048765323845284"
+    },
+    "r17_r8_combined_wrapper_check.py": {
+      "bytes": 10542,
+      "git_blob": "98baf227f8ab193c4adeb0b39df87687fc1f5f51",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17_r8_combined_wrapper_check.py",
+      "sha256": "53ac4c17c7d91062b64962a9dfd52e84a5799871a76195fbab188fe540142776"
+    },
+    "r17_r8_main_selftest_comparison.json": {
+      "bytes": 482,
+      "git_blob": "8ee1f7d962a3e6d4b45407dd80db12c14192e714",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17_r8_main_selftest_comparison.json",
+      "sha256": "10dffc1752325837101be668cdf62aae88f66b952e8874aa2d3f2c50a6991fac"
+    },
+    "r17_r8_parent_and_post_cycle_final_preflight.json": {
+      "bytes": 3643,
+      "git_blob": "4def4b28138921ad5d993bc3405b142b09113de3",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17_r8_parent_and_post_cycle_final_preflight.json",
+      "sha256": "a80f79293e13373efebedb279f6169e754d61f2b19bfa19a56a3a5e1a0b74289"
+    },
+    "r17_r8_source_binding_check.json": {
+      "bytes": 1272,
+      "git_blob": "b66594eef1219d77010b11f60d2f516bb7b942d0",
+      "path": "research/minimal_core/analysis/r66_r17_r8_local_checks_20261213/r17_r8_source_binding_check.json",
+      "sha256": "574c869fe4abc38da0f23587bf96fe5b746d9dc9e99ab3109f8e84637e0766f9"
+    }
+  },
+  "main_local_mechanism_comparison": {
+    "full_Native_executed": false,
+    "main_blob": "e71002bfab463ccffe6b6d3c6a96c6684d76ab59",
+    "normal_optimized_exact_stdout_equal": true,
+    "results": {
+      "normal": {
+        "bytes": 3099,
+        "exit_code": 0,
+        "sha256": "7f3d559e1462229e3a589fb44459b7dcce878f73b381c1a5c7d72ce2ca8ae0d9"
+      },
+      "optimized": {
+        "bytes": 3099,
+        "exit_code": 0,
+        "sha256": "7f3d559e1462229e3a589fb44459b7dcce878f73b381c1a5c7d72ce2ca8ae0d9"
+      }
+    },
+    "status": "PASS"
+  },
+  "new_cache_gain": "NO_DATA_NOT_MEASURED",
+  "new_result_cache_bytes": 0,
+  "observed_main": "6ba7288aae9eec6727efaa905d28cbab7125fe8a",
+  "original_callables_and_exceptions_retained": true,
+  "owner_PID_thread_only": true,
+  "parent": "35b84f92f4764595c4f4a8b641cd83dba7dd7efb",
+  "parent_tree": "68d66ba41dde1118028a0b5701d664059e17be0b",
+  "parse_reservation": [
+    8388608,
+    16
+  ],
+  "pending_wrapper_intervals": "NOT_YET_COMPLETED",
+  "post_cycle_audits_in_cycle_CPU": false,
+  "prior_R7": {
+    "bytes": 75367,
+    "git_blob": "479c6d5968fc1bd0d456fbcef005274c9b883e61",
+    "path": "research/minimal_core/analysis/r66_r17_r7_native_cost_post_audit_20261213.json",
+    "sha256": "bb935f8c0181664aff3f1dde532be05ab6422f730b3cf2a5c93fcc4e73330e5e"
+  },
+  "production_activation": false,
+  "purpose": "Measure replay internals and Wrapper memo costs before further result reuse.",
+  "restore_reservation": [
+    8388608,
+    16
+  ],
+  "schema": "r66-r17-r8-inner-cost-observation-design-v1",
+  "seal_aliases": [
+    "typed_handoff_adapter.seal",
+    "lifecycle_common.seal"
+  ],
+  "self_organization": "Unchanged canonical finite selection including NO_CHANGE, same-runner normal/-O training, freeze, disjoint heldout, future-only and rollback.",
+  "separate_post_cycle_CPU": "RUSAGE_SELF plus waited command RUSAGE_CHILDREN; separate monotonic wall; command exit retained; receipt write follows interval.",
+  "shared_child_pool": [
+    50331648,
+    480
+  ],
+  "source_function_codec_JSON_alias_guards": true,
+  "sources": {
+    "r66_r17_r8_cost_audit.py": {
+      "bytes": 23796,
+      "git_blob": "50c2d16227f70f8f079ff3f7bd91a7cf36f2eee5",
+      "path": "research/minimal_core/integration/r66_r17_r8_cost_audit.py",
+      "sha256": "905e99ad7cf5bd5747ead8ff3f289fb3d7ef9929a8ef1b00f1b028503fcea764"
+    },
+    "r66_r17_r8_native_child_integration.py": {
+      "bytes": 50034,
+      "git_blob": "1942e77cf9d5d8c422312d4622d2a84322f3c8f7",
+      "path": "research/minimal_core/integration/r66_r17_r8_native_child_integration.py",
+      "sha256": "35f27d0f69c5bb6bc8063c82d3f79748125324192105ed298894e78d3de21973"
+    },
+    "r66_r17_r8_native_child_restoration.py": {
+      "bytes": 25100,
+      "git_blob": "e71002bfab463ccffe6b6d3c6a96c6684d76ab59",
+      "path": "research/minimal_core/integration/r66_r17_r8_native_child_restoration.py",
+      "sha256": "5b3aec50ed36edd5ae02ad5822fe149dc56790df99faddc17f210abac79ed0a6"
+    },
+    "r66_r17_r8_native_cost_observer.py": {
+      "bytes": 54004,
+      "git_blob": "cb5e1c96714b44ead615cd34a3f14cdc9de6a8e0",
+      "path": "research/minimal_core/integration/r66_r17_r8_native_cost_observer.py",
+      "sha256": "aa05704db6a982675fb9137332143f4437acf3317bd89a56096c86e438a55e86"
+    },
+    "r66_r17_r8_parent.py": {
+      "bytes": 51383,
+      "git_blob": "8a73ed194cd81e326d25e96571600b6d02ebfcf9",
+      "path": "research/minimal_core/integration/r66_r17_r8_parent.py",
+      "sha256": "9fe8404d0e2f0f6abf11f5d262712f707097e2a5d9a7cb740abe0f4eef33d06d"
+    },
+    "r66_r17_r8_parent_cost_checkpoints.py": {
+      "bytes": 10142,
+      "git_blob": "185a3238677cd32f3c186a179770958a6c3fb689",
+      "path": "research/minimal_core/integration/r66_r17_r8_parent_cost_checkpoints.py",
+      "sha256": "af5555df03653f6a220fc0137000c490752d3b3b05dca63ab639cdd3afbf4a42"
+    },
+    "r66_r17_r8_post_cycle_cpu.py": {
+      "bytes": 18521,
+      "git_blob": "3c124b22c3282af7f689dfe8085b02b6f360c7ed",
+      "path": "research/minimal_core/integration/r66_r17_r8_post_cycle_cpu.py",
+      "sha256": "9f47800374e5da81fad1c26bedf50dc1f993556611d0010bdbb3c5e856f9a38b"
+    },
+    "r66_r17_r8_trial_audit.py": {
+      "bytes": 23791,
+      "git_blob": "3c97e8377fd3a0b8f4b85e0f73e7195c7648be5a",
+      "path": "research/minimal_core/integration/r66_r17_r8_trial_audit.py",
+      "sha256": "cbed25899cab5a8e1a8c17c92bc1ea7be93445898280cd9d9bf54808b94049e0"
+    },
+    "r66_r17_r8_trial_records.py": {
+      "bytes": 5758,
+      "git_blob": "dded624b4482d5a26ffe8af6a1aa890124fb52a9",
+      "path": "research/minimal_core/integration/r66_r17_r8_trial_records.py",
+      "sha256": "e194352d2f332883b4a7042a33f8e8aa1f2c6eb83d1c6c69e2ddd27fe451f05b"
+    },
+    "r66_r17_r8_wrapper_aux_cost_observer.py": {
+      "bytes": 43361,
+      "git_blob": "a5209776dbe7fcfea75deb5e655bb41a19f1f9c1",
+      "path": "research/minimal_core/integration/r66_r17_r8_wrapper_aux_cost_observer.py",
+      "sha256": "297f3d31161ef8a66d73889bfe17fff0c398d325c0c7c7a72ee34e5cac7fb747"
+    }
+  },
+  "status": "CANDIDATE_NOT_SANDBOX_CERTIFIED",
+  "untouched_copied_alias": "run_common.seal",
+  "wrapper_targets": [
+    "existing Shared",
+    "PureJsonParseMemo.parse",
+    "RestoreMemo.__call__"
+  ]
+}
