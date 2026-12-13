@@ -1,0 +1,28 @@
+{
+  "artifact": 16653199933,
+  "cause": "NO_DATA",
+  "expected_bytes": 940783160,
+  "expected_sha256": "5e6a9d5306f88df8c8830555c4a6831654e047e015f60a88626f8a22b8747a04",
+  "fallback": "Read the same fixed published artifact in an authorized GitHub Actions job; preserve its byte-audit result, raw log, metadata, and member hashes. No change to canonical source, producer run, or artifact.",
+  "full_transitive_proof_dependencies_verified": false,
+  "local_artifact_bytes_obtained": false,
+  "local_byte_audit_completed": false,
+  "mcp_download_attempts": [
+    {
+      "error": "Action failed",
+      "error_code": "UNKNOWN",
+      "file_name": "qi-v678-r2-canonical-cache.zip",
+      "isError": true
+    },
+    {
+      "error": "Action failed",
+      "error_code": "UNKNOWN",
+      "file_name": null,
+      "isError": true
+    }
+  ],
+  "producer_head": "4ba78915642c981052e4d092a2bbe0eb5f08cad0",
+  "producer_run": 49060665829,
+  "proof_authority": false,
+  "schema": "qi-v678-r2-canonical-download-obstruction-v1"
+}

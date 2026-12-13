@@ -1,0 +1,95 @@
+name: Qi v6.78 R2 canonical publication byte audit
+on:
+  push:
+    branches:
+      - validation/qi-v678-r2-canonical-publication-audit-20261213
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact audit implementation
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind actual producer and auditor run identities
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/qi-v678-r2-canonical-publication-audit"
+          mkdir "$evidence"
+          test "$(git hash-object scripts/qi_v678_r2_canonical_publication_byte_audit.py)" = 061296762d3d78417f4a3fbc258159c3147b71be
+          test "$(git rev-parse HEAD^)" = d3a40f4935e7fef0f73232edbb2ab364e47382cd
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49060665829" > "$evidence/producer-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49060665829/attempts/1/jobs?per_page=100" > "$evidence/producer-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16653199933" > "$evidence/producer-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/4ba78915642c981052e4d092a2bbe0eb5f08cad0" > "$evidence/source-commit.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/1e1b27a4f8c9247da373980b7b47c6919230492b" > "$evidence/source-tree.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" > "$evidence/observed-main.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$evidence/auditor-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$evidence/auditor-jobs.json"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          d = Path(os.environ['RUNNER_TEMP']) / 'qi-v678-r2-canonical-publication-audit'
+          read = lambda name: json.loads((d / name).read_text())
+          metadata = {key: read(name) for key, name in {
+              'run': 'producer-run.json', 'jobs': 'producer-jobs.json',
+              'artifact': 'producer-artifact.json', 'source_commit': 'source-commit.json',
+              'source_tree': 'source-tree.json'}.items()}
+          a, r = metadata['artifact'], metadata['run']
+          assert a['id'] == 16653199933 and a['size_in_bytes'] == 940783160
+          assert a['digest'] == 'sha256:5e6a9d5306f88df8c8830555c4a6831654e047e015f60a88626f8a22b8747a04'
+          assert r['id'] == 49060665829 and r['run_attempt'] == 1
+          assert r['head_sha'] == metadata['source_commit']['sha'] == '4ba78915642c981052e4d092a2bbe0eb5f08cad0'
+          assert r['status'] == 'completed' and r['conclusion'] == 'success'
+          current, jobs = read('auditor-run.json'), read('auditor-jobs.json')
+          assert current['id'] == int(os.environ['GITHUB_RUN_ID'])
+          assert current['head_sha'] == os.environ['GITHUB_SHA'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert current['run_attempt'] == int(os.environ['GITHUB_RUN_ATTEMPT']) == 1
+          assert jobs['total_count'] == len(jobs['jobs']) == 1
+          j = jobs['jobs'][0]
+          assert j['run_id'] == current['id'] and j['head_sha'] == current['head_sha'] and j['name'] == 'audit'
+          assert j['run_attempt'] == 1 and type(j['runner_id']) is int and j['runner_id'] > 0
+          paths = subprocess.check_output(['git', 'diff', '--name-status', 'HEAD^', 'HEAD'], text=True).splitlines()
+          assert set(paths) == {'A\t' + p for p in [
+              '.github/workflows/qi-v678-r2-canonical-publication-byte-audit.yml',
+              'scripts/qi_v678_r2_canonical_publication_byte_audit.py',
+              'research/qi/v678-r2/canonical-cache-download-obstruction.json']}
+          (d / 'metadata.json').write_text(json.dumps(metadata, sort_keys=True) + '\n')
+          script = Path('scripts/qi_v678_r2_canonical_publication_byte_audit.py').read_bytes()
+          binding = {'run': current['id'], 'attempt': 1, 'head': current['head_sha'],
+              'job': j['id'], 'runner': j['runner_id'], 'producer_run': r['id'],
+              'producer_head': r['head_sha'], 'artifact': a['id'], 'script_sha256': hashlib.sha256(script).hexdigest(),
+              'read_only_artifact_audit': True, 'canonical_mutated': False,
+              'new_lean_execution': False, 'proof_authority': False}
+          (d / 'auditor-binding.json').write_text(json.dumps(binding, sort_keys=True) + '\n')
+          (d / 'auditor-source.py').write_bytes(script)
+          PY
+      - name: Read fixed published archive and audit every byte and member
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/qi-v678-r2-canonical-publication-audit"
+          archive="$RUNNER_TEMP/qi-v678-r2-fixed-canonical-cache.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16653199933/zip" > "$archive"
+          test "$(wc -c < "$archive")" = 940783160
+          python3 scripts/qi_v678_r2_canonical_publication_byte_audit.py \
+            --zip "$archive" --metadata "$evidence/metadata.json" \
+            --out "$evidence/byte-audit" 2>&1 | tee "$evidence/audit-execution.log"
+      - name: Preserve raw byte-audit receipt without embedding the cache archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-v678-r2-canonical-publication-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v678-r2-canonical-publication-audit
+          if-no-files-found: warn
+          retention-days: 30
