@@ -1,0 +1,21 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "certified_report_sha256": "4896f22c50cd44107a8ad5076e7692922f42a92be725a94d9ed2c9c711d0d77a",
+  "execution_permission": false,
+  "future_only": true,
+  "identity": {
+    "boot": "4640ba07-627e-4eb2-be51-7f7c1f01e58a",
+    "runner": "GitHub Actions 1000449649"
+  },
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "plan_digest": "0bb0bb711114df495c82cde08e0dd790d69f0e3e7d3fa1c0ce4a97f52f81e446",
+  "plan_file_sha256": "5a4f5c59f205fbff3a741f5c1588c9e57d61d37a0466ce952d7b14e4a01cdba3",
+  "prior_prospective_outcomes": 0,
+  "production_activation": false,
+  "run_id": 49240469111,
+  "status": "R48_FORECASTS_FROZEN_BEFORE_WORKERS"
+}

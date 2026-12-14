@@ -1,0 +1,20 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "execution_permission": false,
+  "future_only": true,
+  "identity": {
+    "boot": "4640ba07-627e-4eb2-be51-7f7c1f01e58a",
+    "runner": "GitHub Actions 1000449649"
+  },
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "plan_digest": "83f87761098fc3592debfae92c545cc85374069aea517e435ca2e0b6e895dd04",
+  "plan_file_sha256": "8339140b414c53251decb2c804a4790084fd9549c81421f1f8ce37a7744d2ceb",
+  "prior_cycle8_outcomes": 0,
+  "production_activation": false,
+  "run_id": 49240469111,
+  "status": "R51_FORECASTS_FROZEN_BEFORE_WORKERS"
+}

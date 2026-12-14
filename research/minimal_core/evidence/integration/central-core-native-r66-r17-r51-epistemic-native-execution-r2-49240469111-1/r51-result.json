@@ -1,0 +1,466 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "cycle8_executed": true,
+  "cycle9_executed": false,
+  "execution_permission": false,
+  "forecasts_checked": 64,
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "inner_adapter_clusters_added": 0,
+  "memory_head": "ad1967e68805e000aa3dcb70fa6bf19a0522d1a89c8d8f03bd3064fb1bd23fd7",
+  "model_calibrated": false,
+  "model_posteriors_checked": 12,
+  "model_updates": [
+    {
+      "conditional_posterior": [
+        "36/131",
+        "27/131",
+        "18/131",
+        "50/131"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "36/131",
+        "27/131",
+        "18/131",
+        "50/131"
+      ],
+      "entropy_change_nats": -0.065464359140686,
+      "expected_information_nats": 0.05851004073833074,
+      "likelihood": "131/450",
+      "pending_applied": true,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.065464359140687,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "12/77",
+        "9/77",
+        "6/77",
+        "50/77"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "12/77",
+        "9/77",
+        "6/77",
+        "50/77"
+      ],
+      "entropy_change_nats": -0.222616839147558,
+      "expected_information_nats": 0.06833981236246073,
+      "likelihood": "77/225",
+      "pending_applied": true,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.058538380450373,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "4/59",
+        "3/59",
+        "2/59",
+        "50/59"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "4/59",
+        "3/59",
+        "2/59",
+        "50/59"
+      ],
+      "entropy_change_nats": -0.248068721066745,
+      "expected_information_nats": 0.049047717781624145,
+      "likelihood": "59/150",
+      "pending_applied": true,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.033932427512791,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "136/481",
+        "102/481",
+        "68/481",
+        "175/481"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.055816614514522,
+      "expected_information_nats": 0.054599673059754106,
+      "likelihood": "481/1700",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.055816614514522,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "136/831",
+        "34/277",
+        "68/831",
+        "175/277"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": -0.193805363044179,
+      "expected_information_nats": 0.06284195945573644,
+      "likelihood": "277/850",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.049042371938093,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "136/1881",
+        "34/627",
+        "68/1881",
+        "175/209"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": -0.220322228314765,
+      "expected_information_nats": 0.0446711312426665,
+      "likelihood": "627/1700",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.028459316657416,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "128/463",
+        "96/463",
+        "64/463",
+        "175/463"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.063347788533132,
+      "expected_information_nats": 0.05053976562530732,
+      "likelihood": "463/1600",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.063347788533132,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "128/813",
+        "32/271",
+        "64/813",
+        "175/271"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": -0.216617547890156,
+      "expected_information_nats": 0.05770840743392291,
+      "likelihood": "271/800",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.056487712456981,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "128/1863",
+        "32/621",
+        "64/1863",
+        "175/207"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": -0.242403104762735,
+      "expected_information_nats": 0.04123808133468727,
+      "likelihood": "621/1600",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.032764527939593,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "2/7",
+        "3/14",
+        "1/7",
+        "5/14"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.052558333917081,
+      "expected_information_nats": 0.04592858174854728,
+      "likelihood": "7/25",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.052558333917081,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "conditional_posterior": [
+        "1/6",
+        "1/8",
+        "1/12",
+        "5/8"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": -0.18306873155176,
+      "expected_information_nats": 0.05142013771930648,
+      "likelihood": "8/25",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.045742195468246,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "conditional_posterior": [
+        "2/27",
+        "1/18",
+        "1/27",
+        "5/6"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": -0.209617516726528,
+      "expected_information_nats": 0.036344971563267596,
+      "likelihood": "9/25",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.026515468615176,
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "native_whole_cycle_executed": false,
+  "next_head": "7bb3ab4728c3a3bb5c8512ce27583cff040d4624934f1d9a77017015d29f4f47",
+  "observed_count": 1,
+  "performance_certified": false,
+  "prior_r49_hold_retained": true,
+  "production_activation": false,
+  "prospective_scores": [
+    {
+      "brier": "35947554/41280625",
+      "forecast_digest": "86258f837fd17656d50b3fe226a14595261b36d7bf3e9a6f0165f33fb5c95589",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 1,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "55625046/53655625",
+      "forecast_digest": "df2b5eea72d115ef1375ac6aeac91b2eaa5a1453ee43cb8743054d4dad1a8202",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 1,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "1043406/855625",
+      "forecast_digest": "120cb0841b5ffe4cf09b12cfe93444486de2d924b88181a7b582914c0e5eb465",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 1,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "38/81",
+      "forecast_digest": "1c2638a1694a32321270932f1e82fb270fbb5641c4e7f5ef806885c8cb192092",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 1,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "35947554/41280625",
+      "forecast_digest": "b500dc7539d232d2111f32607ae20717751c103eb2c278880d100775f963dcd4",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 1,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "55625046/53655625",
+      "forecast_digest": "545e1f204f2a5b535e707932788a9d4a6fa454599fa204073b696557981e8afc",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 1,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "1043406/855625",
+      "forecast_digest": "e1c95940f1ce2789ce601fb7490de71131c911748ba22211712aab820bca7c62",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 1,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "152/289",
+      "forecast_digest": "320ef149a078e220b31bd65f73dbf38e74ab83b39fe157f48b233b488289e611",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 1,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "150594/180625",
+      "forecast_digest": "2d47155fc8edb2699da592236881e076fa3f57f7470da59906ba5cea426bebc1",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 1,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "220794/225625",
+      "forecast_digest": "6ffd339e729ebe4ee0f549571ec1a096390fdeb2b09bd7a0b4b92f7c50192f45",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 1,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "35226/30625",
+      "forecast_digest": "21c7d332c9ad61e8bfccb6e3ff65016a0a1bfad30759aae0d93c60e1b377e3eb",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 1,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "61/128",
+      "forecast_digest": "94715d5234fd2cd6bb6143e1e84367d6980e4935b7c52e6b1bce61af17da52d0",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 1,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "150594/180625",
+      "forecast_digest": "a334223b9201e0e1c6b8a63843e399a61efa75bcae76f6e9d87e72533844c5ac",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 1,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "220794/225625",
+      "forecast_digest": "70e106e8cf03565a23ea3e7730449c2e10de31a3e20a7e644a70ca2618299a5d",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 1,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "35226/30625",
+      "forecast_digest": "7dcfd5a9003f1f0be9d844ea4d5f79979eab768e5767e5863f0d4f572bc4b0cd",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 1,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "122/225",
+      "forecast_digest": "d55f58a999870deb9f0a3e67f7f3df7e892736759e1bb1d49c7523bdf202df22",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 1,
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "raw_clusters_added": 1,
+  "status": "R51_CYCLE8_CONDITIONAL_LEARNING",
+  "unique_runner_clusters": 18
+}

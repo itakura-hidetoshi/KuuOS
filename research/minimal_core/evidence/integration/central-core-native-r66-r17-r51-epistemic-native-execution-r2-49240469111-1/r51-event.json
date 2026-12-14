@@ -1,0 +1,48 @@
+{
+  "active_now": false,
+  "admission": "R51_RAW_PENDING_FINAL",
+  "adoption": false,
+  "authority": false,
+  "execution_permission": false,
+  "final_ci_certified": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "parent_head": "ad1967e68805e000aa3dcb70fa6bf19a0522d1a89c8d8f03bd3064fb1bd23fd7",
+  "performance_certified": false,
+  "plan_digest": "83f87761098fc3592debfae92c545cc85374069aea517e435ca2e0b6e895dd04",
+  "production_activation": false,
+  "row": {
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "boot": "4640ba07-627e-4eb2-be51-7f7c1f01e58a",
+    "cycle": 8,
+    "eligible_from": 9,
+    "evidence_sha256": "997110a08920856cfb4d9b9461d870dba280108c7874cefbf84ee3b25de590e1",
+    "full_coverage": false,
+    "mode": "normal",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 114889307,
+        "candidate_cpu_usec": 108694142,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 107942326,
+        "candidate_cpu_usec": 103023892,
+        "pass_margin": false
+      }
+    },
+    "plan_digest": "83f87761098fc3592debfae92c545cc85374069aea517e435ca2e0b6e895dd04",
+    "profile": "COMPACT_TRIAL",
+    "resource_checks_passed": true,
+    "run_id": 49240469111,
+    "runner": "GitHub Actions 1000449649",
+    "semantic_exact": true,
+    "source": "R51_EPISTEMIC_SCOPED_TRIAL"
+  }
+}

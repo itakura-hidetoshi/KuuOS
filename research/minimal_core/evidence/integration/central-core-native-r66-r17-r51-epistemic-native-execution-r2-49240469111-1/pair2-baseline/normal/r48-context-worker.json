@@ -1,0 +1,25 @@
+{
+  "active_now": false,
+  "actual_allocation": {
+    "digest_entries": 0,
+    "digest_mib": 0,
+    "shared_entries": 384,
+    "shared_mib": 36
+  },
+  "adoption": false,
+  "arm": "baseline",
+  "authority": false,
+  "execution_permission": false,
+  "future_only": true,
+  "inner_receipt_sha256": "a0e711d0916feef75762225d54179bac771c0e4a27f2157076b8ec958b9a611b",
+  "memory_head": "1c747ade6746ace12bf62c46a2cd00b4b39885305b01ac99caf6d8949ca7317a",
+  "mode": "normal",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "plan_digest": "0bb0bb711114df495c82cde08e0dd790d69f0e3e7d3fa1c0ce4a97f52f81e446",
+  "preexecution_receipt_sha256": "3e4bc20e5e9974f0078311e25fc39795f4a43bae3fd834237f7ad069b2d46334",
+  "production_activation": false,
+  "profile": "COMPACT_TRIAL",
+  "status": "PASS"
+}
