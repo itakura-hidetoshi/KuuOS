@@ -1,0 +1,658 @@
+{
+  "base": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "base_journal": {
+      "chain": [
+        {
+          "eligible_from": 1,
+          "head": "c20bd8be72da74b8c4d7a8129dc23acadfa64c266d6ad817d2aa27af57846fbe",
+          "parent": "0000000000000000000000000000000000000000000000000000000000000000",
+          "row_digest": "703bec7e46aec238f7fe973c34ddfe4dff535ae57eda4d66053bc0d74f7abd59"
+        },
+        {
+          "eligible_from": 1,
+          "head": "09aab58d715687ac871a0fd89f4f19c1e34573493e23f576de4b8ad7026e9162",
+          "parent": "c20bd8be72da74b8c4d7a8129dc23acadfa64c266d6ad817d2aa27af57846fbe",
+          "row_digest": "4c587ea68c41b704bb0c0fc66227ce528d5538a878fb570b3066b7f181a5a206"
+        },
+        {
+          "eligible_from": 2,
+          "head": "d62c147e7216d972add00b9a417592abe2fb01084eaf32f04f913300aeddf6bd",
+          "parent": "09aab58d715687ac871a0fd89f4f19c1e34573493e23f576de4b8ad7026e9162",
+          "row_digest": "c838531787156bfc982d144167d775dc263f033ba76fb2d734d4e7ab0f77b220"
+        },
+        {
+          "eligible_from": 2,
+          "head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+          "parent": "d62c147e7216d972add00b9a417592abe2fb01084eaf32f04f913300aeddf6bd",
+          "row_digest": "3f4019c67e37ec79d1ba7c8cb5454add6f3d89bf6bcc907c7a93f0afd02cd5ec"
+        }
+      ],
+      "cycle": 2,
+      "head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+      "rows": 4,
+      "runner_clusters": 4
+    },
+    "base_packet_digest": "04b2ba3d22069b18ad542b8df0a4e69b3f9066675e148976c4baa6029cf74fd5",
+    "branches": [
+      {
+        "branch_node": {
+          "eligible_from": 4,
+          "head": "c81badb1a407648752b11c4c5fc2eedcb5ca21cc70a0f4f033e013189ed656cc",
+          "parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+          "row_digest": "7d832e1fe705e25e08a5f3e7221589502e606777b75638d295ee29894d099288",
+          "scope": "MODE_ONLY"
+        },
+        "certificate": {
+          "boot": "78ec4b42-7ee4-40c2-bd0d-81bed2424135",
+          "branch_head": "c81badb1a407648752b11c4c5fc2eedcb5ca21cc70a0f4f033e013189ed656cc",
+          "ci_conclusion": "failure",
+          "evidence_tree": "dc99217e9c91317596c3a9b690e12f3b47683a64",
+          "main_gate_matches": false,
+          "numeric_oracle_reaudited": true,
+          "observation_sha256": "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+          "raw_semantics_reaudited": true,
+          "receipt_blob": "f3b2e2942dd0d31d11d8945d0493126f0c373be5",
+          "run_id": 49181261237,
+          "runner": "GitHub Actions 1000449546",
+          "state": "OBSERVED_MAIN_GATE_FAILED",
+          "tested_head": "0287d2380fdde1dbffbb9ed471bce11b8ef3e6bf",
+          "zip_sha256": "60fdcfd0cf66610840363c2a60ba6b6ef22e30875e0effe6f0fdf97ba3cea0dc"
+        },
+        "row": {
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "boot": "78ec4b42-7ee4-40c2-bd0d-81bed2424135",
+          "cycle": 3,
+          "eligible_from": 4,
+          "evidence_sha256": "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+          "full_coverage": false,
+          "mode": "normal",
+          "pairs": {
+            "normal-1": {
+              "baseline_cpu_usec": 95256742,
+              "candidate_cpu_usec": 90472775,
+              "pass_margin": true
+            },
+            "normal-2": {
+              "baseline_cpu_usec": 94412979,
+              "candidate_cpu_usec": 89720256,
+              "pass_margin": false
+            }
+          },
+          "plan_digest": "13636129890f926fad7351df43b34a440ff804fefcee21ef8adee088aef4fd36",
+          "profile": "COMPACT_TRIAL",
+          "resource_checks_passed": true,
+          "runner": "GitHub Actions 1000449546",
+          "semantic_exact": true,
+          "source": "R42_ACTUAL_SCOPED_PARENT_TRIAL"
+        }
+      },
+      {
+        "branch_node": {
+          "eligible_from": 4,
+          "head": "b343c225cf68bb55809fbc956f98cd2332b3d48de0a9b1ff6e0ae3e49a9e087f",
+          "parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+          "row_digest": "edbf197c9a820e77be35f4e8e051d2deed5b7512454d810736d2a73a4be9308a",
+          "scope": "MODE_ONLY"
+        },
+        "certificate": {
+          "boot": "04f7e78c-a82a-47c8-ba4f-b08fdc23794c",
+          "branch_head": "b343c225cf68bb55809fbc956f98cd2332b3d48de0a9b1ff6e0ae3e49a9e087f",
+          "ci_conclusion": "success",
+          "evidence_tree": "9fd888f41fb079e2c6d1e4ac8118a2df313cd330",
+          "main_gate_matches": true,
+          "numeric_oracle_reaudited": true,
+          "observation_sha256": "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+          "raw_semantics_reaudited": true,
+          "receipt_blob": "bf25d7e4cb1c887878069214f0fcdd22441dd165",
+          "run_id": 49182646781,
+          "runner": "GitHub Actions 1000449566",
+          "state": "SANDBOX_PASS",
+          "tested_head": "9260e8d9114ff5eb5e13b4058e18ccbb068f58e6",
+          "zip_sha256": "c7da97a1be3e1522f7746737f2084d92a62f1ae9123eb6be4747bc5b757ae4c9"
+        },
+        "row": {
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "boot": "04f7e78c-a82a-47c8-ba4f-b08fdc23794c",
+          "cycle": 3,
+          "eligible_from": 4,
+          "evidence_sha256": "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+          "full_coverage": false,
+          "mode": "normal",
+          "pairs": {
+            "normal-1": {
+              "baseline_cpu_usec": 74999132,
+              "candidate_cpu_usec": 70055943,
+              "pass_margin": true
+            },
+            "normal-2": {
+              "baseline_cpu_usec": 74359773,
+              "candidate_cpu_usec": 70119760,
+              "pass_margin": true
+            }
+          },
+          "plan_digest": "839f226787e541fe11b3750bfa7aab6f9938ee51d26826e6f3e005510d751cee",
+          "profile": "COMPACT_TRIAL",
+          "resource_checks_passed": true,
+          "runner": "GitHub Actions 1000449566",
+          "semantic_exact": true,
+          "source": "R42_ACTUAL_SCOPED_PARENT_TRIAL"
+        }
+      },
+      {
+        "branch_node": {
+          "eligible_from": 4,
+          "head": "2326f0328075d646728089719a5a51a916472d0fa89eb7e46d127de1394bd4c4",
+          "parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+          "row_digest": "b087ae45a07e7299df46029e0dd00f1c6d49d5a20cee1976d2af3ebd24b68dfb",
+          "scope": "MODE_ONLY"
+        },
+        "certificate": {
+          "boot": "c4bd43b2-b1a3-4e8d-ab9f-0096700d91f4",
+          "branch_head": "2326f0328075d646728089719a5a51a916472d0fa89eb7e46d127de1394bd4c4",
+          "ci_conclusion": "success",
+          "evidence_tree": "9d87ec202959e88ea3f217b81d25b764cb8dc3f5",
+          "main_gate_matches": true,
+          "numeric_oracle_reaudited": true,
+          "observation_sha256": "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+          "raw_semantics_reaudited": true,
+          "receipt_blob": "45872c66b34c259531347d5d10f08b1d7a0bf6ae",
+          "run_id": 49184573833,
+          "runner": "GitHub Actions 1000449567",
+          "state": "INDEPENDENT_PASS",
+          "tested_head": "d60d8f5126b7f743e800c3550c4599fc30d8b5e4",
+          "zip_sha256": "31a83737770f848237bdc68079f28c201e2538980bd14956827491a310d447ed"
+        },
+        "row": {
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "boot": "c4bd43b2-b1a3-4e8d-ab9f-0096700d91f4",
+          "cycle": 3,
+          "eligible_from": 4,
+          "evidence_sha256": "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+          "full_coverage": false,
+          "mode": "normal",
+          "pairs": {
+            "normal-1": {
+              "baseline_cpu_usec": 74709896,
+              "candidate_cpu_usec": 70038729,
+              "pass_margin": true
+            },
+            "normal-2": {
+              "baseline_cpu_usec": 74377463,
+              "candidate_cpu_usec": 69457650,
+              "pass_margin": true
+            }
+          },
+          "plan_digest": "02f16333e2bc65abe146bac371750c95ffddb53f646d791b58484bfcd689ad99",
+          "profile": "COMPACT_TRIAL",
+          "resource_checks_passed": true,
+          "runner": "GitHub Actions 1000449567",
+          "semantic_exact": true,
+          "source": "R42_ACTUAL_SCOPED_PARENT_TRIAL"
+        }
+      }
+    ],
+    "cycle": 4,
+    "execution_permission": false,
+    "future_only": true,
+    "native_whole_cycle_executed": false,
+    "nodes": [
+      {
+        "admission": "MODEL_EVIDENCE_ONLY",
+        "certificate_state": "OBSERVED_MAIN_GATE_FAILED",
+        "entry_digest": "b94d41e9406f43bfdf95daf36e0bedbf0ebb27685ae155787b83870136952978",
+        "head": "f9e62d0af269c8d0ae309e7bfe23cbe2627ac83c80951e47a0e90d2ac75a660c",
+        "original_branch_head": "c81badb1a407648752b11c4c5fc2eedcb5ca21cc70a0f4f033e013189ed656cc",
+        "original_branch_parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+        "previous_union_head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+        "run_id": 49181261237
+      },
+      {
+        "admission": "MODEL_EVIDENCE_ONLY",
+        "certificate_state": "SANDBOX_PASS",
+        "entry_digest": "37c90998dbd32d8099d9c09c858a96ca5a29c7ab687cf2fa504d54c18628ec6e",
+        "head": "6cf8a1a88657e36f986992b38e4d3771d5e96a64e759a7a2cb77b53f4fcdf6b1",
+        "original_branch_head": "b343c225cf68bb55809fbc956f98cd2332b3d48de0a9b1ff6e0ae3e49a9e087f",
+        "original_branch_parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+        "previous_union_head": "f9e62d0af269c8d0ae309e7bfe23cbe2627ac83c80951e47a0e90d2ac75a660c",
+        "run_id": 49182646781
+      },
+      {
+        "admission": "MODEL_EVIDENCE_ONLY",
+        "certificate_state": "INDEPENDENT_PASS",
+        "entry_digest": "d2c5a93bb927cf646a7ff699dd62fa3393f0b06f48222b89548b83ac56453b39",
+        "head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+        "original_branch_head": "2326f0328075d646728089719a5a51a916472d0fa89eb7e46d127de1394bd4c4",
+        "original_branch_parent": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+        "previous_union_head": "6cf8a1a88657e36f986992b38e4d3771d5e96a64e759a7a2cb77b53f4fcdf6b1",
+        "run_id": 49184573833
+      }
+    ],
+    "performance_certified": false,
+    "production_activation": false,
+    "schema": "r43-branch-checkpoint-v1",
+    "sequential_native_cycles_executed": false,
+    "sibling_observations": 3,
+    "union_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+    "unique_runner_clusters": 7
+  },
+  "current_identity": {
+    "boot": "6412eef2-2519-490b-9d4d-348bfaf4e83e",
+    "runner": "GitHub Actions 1000449654"
+  },
+  "entries": [
+    {
+      "certificate": {
+        "branch_head": "c4d7ded80c34ef74ae2c7abf872a338cb5f38be0a7a66d2d0c930ae8713df398",
+        "event_digest": "437f10871997d394b37f15ae036f27165860dfdfc7ee8b18df9a1b537ba27158",
+        "raw_oracle_reaudited": true,
+        "receipt_blob": "ee9d69c790db528c27f74cad2028f0c60ac8db81",
+        "run_id": 49189203166,
+        "status": "R44_SEQUENTIAL_MEMORY_SANDBOX_PASS",
+        "zip_sha256": "50d2043bb453b4186975f17b6b82db3c489a6ab77f948876d9fd907d96ba97db"
+      },
+      "event": {
+        "admission": "LOCAL_RAW_AUDITED_PENDING_FINAL",
+        "final_ci_certified": false,
+        "frozen_plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+        "inner_audit_sha256": "f0d33a7c2b64d02ea557ab698bbf05224e79ed6d61d391b7b825dbacf5984e6f",
+        "inner_observation_sha256": "5b2c33926a3fda6d38bb51cefc532f60d0f01f7ecc2aaa987ca8bc2449985468",
+        "parent_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+        "raw_audit_rederived": true,
+        "row": {
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "boot": "b2ced642-676a-4c02-a682-6eb0711a441e",
+          "cycle": 4,
+          "eligible_from": 5,
+          "evidence_sha256": "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+          "full_coverage": false,
+          "mode": "normal",
+          "pairs": {
+            "normal-1": {
+              "baseline_cpu_usec": 54547558,
+              "candidate_cpu_usec": 51078637,
+              "pass_margin": true
+            },
+            "normal-2": {
+              "baseline_cpu_usec": 57419525,
+              "candidate_cpu_usec": 51557095,
+              "pass_margin": true
+            }
+          },
+          "plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+          "profile": "COMPACT_TRIAL",
+          "resource_checks_passed": true,
+          "run_id": 49189203166,
+          "runner": "GitHub Actions 1000449576",
+          "semantic_exact": true,
+          "source": "R44_CAUSAL_SCOPED_PARENT_TRIAL"
+        }
+      }
+    },
+    {
+      "certificate": {
+        "branch_head": "17bdbfc86e7c5b0d7e2c38d656477e2a1b1653c7cd89823d534107fa96a93bc2",
+        "event_digest": "22e14205fd5e1532a125faf1808e8788da940044e7373784ddc7f9f491b38543",
+        "raw_oracle_reaudited": true,
+        "receipt_blob": "61169fc9f3f21389d1db78424cd7b2ac347df059",
+        "run_id": 49190619479,
+        "status": "R44_SEQUENTIAL_MEMORY_INDEPENDENT_PASS",
+        "zip_sha256": "2e1e5f7b5f2526785ed7395040351994a8eec1f9292221ed2861eb98bd6c2fe8"
+      },
+      "event": {
+        "admission": "LOCAL_RAW_AUDITED_PENDING_FINAL",
+        "final_ci_certified": false,
+        "frozen_plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+        "inner_audit_sha256": "fbfd76208cf482553e2d20427bfc1bd620da977bad38384c2bbd8733a412ebe4",
+        "inner_observation_sha256": "1cd5865d62b4109bf0e43f424ae2feea79706f01e91f79e6cb442f8a388debe0",
+        "parent_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+        "raw_audit_rederived": true,
+        "row": {
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "boot": "a638e7be-d069-432c-af2f-b73ae1cf8832",
+          "cycle": 4,
+          "eligible_from": 5,
+          "evidence_sha256": "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+          "full_coverage": false,
+          "mode": "normal",
+          "pairs": {
+            "normal-1": {
+              "baseline_cpu_usec": 108000210,
+              "candidate_cpu_usec": 103047576,
+              "pass_margin": false
+            },
+            "normal-2": {
+              "baseline_cpu_usec": 108608464,
+              "candidate_cpu_usec": 102784776,
+              "pass_margin": true
+            }
+          },
+          "plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+          "profile": "COMPACT_TRIAL",
+          "resource_checks_passed": true,
+          "run_id": 49190619479,
+          "runner": "GitHub Actions 1000449577",
+          "semantic_exact": true,
+          "source": "R44_CAUSAL_SCOPED_PARENT_TRIAL"
+        }
+      }
+    }
+  ],
+  "historical_summaries": [
+    {
+      "boot": "b2ced642-676a-4c02-a682-6eb0711a441e",
+      "context_models_checked": 48,
+      "event_digest": "437f10871997d394b37f15ae036f27165860dfdfc7ee8b18df9a1b537ba27158",
+      "future": {
+        "dispatch_supported": true,
+        "selection": {
+          "action": "REQUEST_MODE_DIAGNOSTIC",
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "mode": "normal",
+          "profile": "COMPACT_TRIAL",
+          "score": 1.1274361147922198
+        },
+        "view_observations": [
+          8,
+          6
+        ],
+        "views_agree": true
+      },
+      "global_action": "NO_CHANGE",
+      "initial": {
+        "dispatch_supported": true,
+        "selection": {
+          "action": "REQUEST_MODE_DIAGNOSTIC",
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "mode": "normal",
+          "profile": "COMPACT_TRIAL",
+          "score": 1.1287308998162089
+        },
+        "view_observations": [
+          7,
+          6
+        ],
+        "views_agree": true
+      },
+      "initial_checkpoint_digest": "42cd8fe574b3f32cdf85eaa82f522f992cb5400f143fc3f7fb2ee320d268081b",
+      "initial_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+      "initial_plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+      "inner_observation_sha256": "5b2c33926a3fda6d38bb51cefc532f60d0f01f7ecc2aaa987ca8bc2449985468",
+      "next_head": "c4d7ded80c34ef74ae2c7abf872a338cb5f38be0a7a66d2d0c930ae8713df398",
+      "observation_sha256": "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 54547558,
+          "candidate_cpu_usec": 51078637,
+          "pass_margin": true
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 57419525,
+          "candidate_cpu_usec": 51557095,
+          "pass_margin": true
+        }
+      },
+      "pass_count": 2,
+      "raw_observation_used_once": true,
+      "raw_workers": 4,
+      "run_id": 49189203166,
+      "runner": "GitHub Actions 1000449576",
+      "semantic_members": 424,
+      "unique_runner_clusters": 8
+    },
+    {
+      "boot": "a638e7be-d069-432c-af2f-b73ae1cf8832",
+      "context_models_checked": 48,
+      "event_digest": "22e14205fd5e1532a125faf1808e8788da940044e7373784ddc7f9f491b38543",
+      "future": {
+        "dispatch_supported": true,
+        "selection": {
+          "action": "REQUEST_MODE_DIAGNOSTIC",
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "mode": "normal",
+          "profile": "COMPACT_TRIAL",
+          "score": 1.1299086011356532
+        },
+        "view_observations": [
+          8,
+          6
+        ],
+        "views_agree": true
+      },
+      "global_action": "NO_CHANGE",
+      "initial": {
+        "dispatch_supported": true,
+        "selection": {
+          "action": "REQUEST_MODE_DIAGNOSTIC",
+          "allocation": {
+            "digest_entries": 2,
+            "digest_mib": 2,
+            "shared_entries": 382,
+            "shared_mib": 34
+          },
+          "mode": "normal",
+          "profile": "COMPACT_TRIAL",
+          "score": 1.1287308998162089
+        },
+        "view_observations": [
+          7,
+          6
+        ],
+        "views_agree": true
+      },
+      "initial_checkpoint_digest": "42cd8fe574b3f32cdf85eaa82f522f992cb5400f143fc3f7fb2ee320d268081b",
+      "initial_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+      "initial_plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+      "inner_observation_sha256": "1cd5865d62b4109bf0e43f424ae2feea79706f01e91f79e6cb442f8a388debe0",
+      "next_head": "17bdbfc86e7c5b0d7e2c38d656477e2a1b1653c7cd89823d534107fa96a93bc2",
+      "observation_sha256": "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 108000210,
+          "candidate_cpu_usec": 103047576,
+          "pass_margin": false
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 108608464,
+          "candidate_cpu_usec": 102784776,
+          "pass_margin": true
+        }
+      },
+      "pass_count": 1,
+      "raw_observation_used_once": true,
+      "raw_workers": 4,
+      "run_id": 49190619479,
+      "runner": "GitHub Actions 1000449577",
+      "semantic_members": 424,
+      "unique_runner_clusters": 8
+    }
+  ],
+  "packet": {
+    "base_journal_head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+    "base_plan_digest": "803b6eb68cd7ac07149e2b22c5123d4eab1ba6038282f9d1ea6ab0f832078173",
+    "demand": {
+      "cycle": 1,
+      "origin": "AUDITED_R40",
+      "peak_bytes": 1622391,
+      "peak_entries": 2,
+      "root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+      "signature": "8d90f67c7eea994a5253a0aacda0c7b1848e51744c21ce6dbba43638d81aa251"
+    },
+    "root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "rows": [
+      {
+        "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 79589553,
+            "candidate_cpu_usec": 75019413,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 79428005,
+            "candidate_cpu_usec": 75400268,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 81461595,
+            "candidate_cpu_usec": 76658894,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 82239964,
+            "candidate_cpu_usec": 77095147,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_SANDBOX"
+      },
+      {
+        "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 73152757,
+            "candidate_cpu_usec": 69607953,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73678807,
+            "candidate_cpu_usec": 68982593,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74829448,
+            "candidate_cpu_usec": 71850880,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 75005676,
+            "candidate_cpu_usec": 70114002,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_INDEPENDENT_FAILURE"
+      },
+      {
+        "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 74435810,
+            "candidate_cpu_usec": 70264988,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73950235,
+            "candidate_cpu_usec": 69359833,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74721317,
+            "candidate_cpu_usec": 71519789,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 76029000,
+            "candidate_cpu_usec": 70977793,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      },
+      {
+        "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 93618566,
+            "candidate_cpu_usec": 89782014,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 94741282,
+            "candidate_cpu_usec": 89304333,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 95922221,
+            "candidate_cpu_usec": 90916779,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 98211712,
+            "candidate_cpu_usec": 91152638,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      }
+    ]
+  },
+  "run_id": 49247239559
+}
