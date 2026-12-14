@@ -1,0 +1,104 @@
+{
+  "active_now": false,
+  "arm": "candidate",
+  "authority": false,
+  "boot_id": "b560f5e0-0603-4247-9862-7e0cb98e6a28",
+  "cgroup": "kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+  "cpu_delta": {
+    "system_usec": 5961963,
+    "usage_usec": 103414198,
+    "user_usec": 97452235
+  },
+  "current_compute_admission": false,
+  "current_native_execution_eligibility": "HOLD",
+  "descendants_observed": 5,
+  "drained": true,
+  "elapsed_ns": 101994106495,
+  "end_cpu": {
+    "system_usec": 5961963,
+    "usage_usec": 103414198,
+    "user_usec": 97452235
+  },
+  "end_wall_ns": 1797213540730329963,
+  "execution_permission": false,
+  "exit_code": 0,
+  "hard_preemption": false,
+  "host_invoked": false,
+  "inode": 6942,
+  "kernel": "7.0.0-1020-azure",
+  "limits": {
+    "cpu_usec": 175000000,
+    "wall_ns": 240000000000
+  },
+  "members_sampled": [
+    {
+      "argv_sha256": "5bc8d78d48ffaeb45fc2faae79a996bd9488cbd45bf5de6b32dd7d9973b8035d",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5490,
+      "ppid": 5487,
+      "start_ticks": 16583
+    },
+    {
+      "argv_sha256": "006e4af29727ca6b24fdd70c4b7a2de745bfa1f9cccc870e703239da3239e868",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5495,
+      "ppid": 5490,
+      "start_ticks": 16752
+    },
+    {
+      "argv_sha256": "f228aa8db7a486e0d189ce21ef0b34fd639d4493a66a5ec0a46d5d63f0e43cc9",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5496,
+      "ppid": 5490,
+      "start_ticks": 16752
+    },
+    {
+      "argv_sha256": "ab052285b8906cc5b8b8e8a483d27fa57e56625e94cb59fc60773b10ea35c341",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5497,
+      "ppid": 5496,
+      "start_ticks": 16795
+    },
+    {
+      "argv_sha256": "407bfa1444d33d33cffd861b1ad2dffbf96848ce237810ae77fe6d2f16aefd0d",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5498,
+      "ppid": 5496,
+      "start_ticks": 16795
+    },
+    {
+      "argv_sha256": "95df0f0a4905dc193737dfbc4999543149b1ee7f201760dfde2015142d98e8c0",
+      "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+      "pid": 5499,
+      "ppid": 5496,
+      "start_ticks": 16795
+    }
+  ],
+  "membership_samples_are_not_exhaustive": true,
+  "mode": "normal",
+  "monitor_cpu_usec": 2500744,
+  "native_mission_event": false,
+  "native_promotion": "HOLD",
+  "production_activation": false,
+  "production_clock_validated": false,
+  "production_resource_policy": "HOLD",
+  "refusal": null,
+  "result": "OBSERVED_RESEARCH_ONLY",
+  "root_identity": {
+    "argv_sha256": "5bc8d78d48ffaeb45fc2faae79a996bd9488cbd45bf5de6b32dd7d9973b8035d",
+    "cgroup": "0::/kuuos-r37-a439862f91c949639e2f63739aa1bc72",
+    "pid": 5490,
+    "ppid": 5487,
+    "start_ticks": 16583
+  },
+  "schema": "kuuos-r37-cgroup-observation-v1",
+  "scope": "dedicated_cgroup_v2_invocation_including_descendants",
+  "start_cpu": {
+    "system_usec": 0,
+    "usage_usec": 0,
+    "user_usec": 0
+  },
+  "start_wall_ns": 1797213438736222907,
+  "total_observed_cpu_usec": 105914942,
+  "usage_is_kernel_cumulative": true
+}
