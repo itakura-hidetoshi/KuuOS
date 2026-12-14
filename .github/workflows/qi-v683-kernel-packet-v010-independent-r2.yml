@@ -1,0 +1,82 @@
+name: Qi v6.83 v0.10 construction mechanism distinct-runner R2
+on:
+  push:
+    branches:
+      - validation/qi-v683-kernel-packet-v010-independent-r2-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire original construction and actual runner bindings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v683-packet-v010-independent"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49195851992" > "$a/original-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49195851992/attempts/1/jobs" > "$a/original-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16710038545" > "$a/original-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16710038545/zip" > "$RUNNER_TEMP/qi-v683-v010-original.zip"
+      - name: Acquire four pinned certified archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v683-packet-v010"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v683-packet-$label.zip"
+            if [ "$#" -eq 4 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$4" > "$e/$label-job.json"
+            fi
+          }
+          retrieve sandbox 49186989819 16708145964 151312895037
+          retrieve independent 49190762834 16708264774 151325098405
+          retrieve predecessor_mechanism 49119471898 16678522694 151097234211
+          retrieve catalog 49181891516 16704850869
+      - name: Reexecute exact packet construction and actual CodeAI HOLD gate
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v683_current_kernel_packet_v010_r2.py proposal/scripts/qi_v683_kernel_packet_v010_independent_r2.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_10.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_10.py
+          python3 proposal/scripts/qi_v683_current_kernel_packet_v010_r2.py canonical proposal
+      - name: Verify separate actual runner, 32 exact outputs, 12 API identities and explicit label delta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v683-packet-v010-independent"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$a/replay-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$a/replay-jobs.json"
+          python3 proposal/scripts/qi_v683_kernel_packet_v010_independent_r2.py canonical proposal
+      - name: Preserve independent replay or HOLD evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v683-kernel-packet-v010-independent-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v683-packet-v010/
+            ${{ runner.temp }}/qi-v683-packet-v010-independent/
+          if-no-files-found: error
+          retention-days: 30
