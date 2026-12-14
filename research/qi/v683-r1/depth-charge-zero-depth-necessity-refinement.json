@@ -1,0 +1,47 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge.typed-necessity-refinement.v1",
+  "status": "MATHEMATICAL_DERIVATION_NOT_LEAN_CERTIFIED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "prior_review_commit": "b0782a08e6147d2e4af3283c856938403172f96b",
+  "exact_zero_depth_witness": {
+    "path": "formal/Kuu/F112/PolygonNativeF55Square.lean",
+    "blob": "039575f44d7092bed2f1c6e46f150dd345a7a7a2",
+    "line": 179,
+    "definition": "def northHexagonNativeUnit (i : Fin 6) :\n    KuuNativeF45Tree (.hexagon (.top 0)) 0 0\n      northHexagonNativeFrame.firstAxis northHexagonNativeFrame.secondAxis\n      northHexagonNativeFrame.firstAxis northHexagonNativeFrame.secondAxis :=\n  .refl (northHexagonNativeSector i)\n    northHexagonNativeFrame.firstAxis northHexagonNativeFrame.secondAxis\n",
+    "tree": "northHexagonNativeUnit 0",
+    "explanation": "Both actual native categorical blocks coincide at source and target and both Nat depths are 0. Binary node of two such trees has depths 0+0=0 definitionally, with the same exterior blocks. Thus no existential packaging of increasing indices or casts is necessary for the necessity induction."
+  },
+  "weighted_recursion": {
+    "definition_plan": "Use a : Nat -> Int and dependent raw route induction returning a function Nat -> Int of current offset; chain q gives fun d => -a d * Int.ofNat q.length; castDepths gives a; trans adds pointwise; both route contexts evaluate inner function at d+1.",
+    "proof_plan": "Generalize depth by proving the identity for the entire offset family. No new recursor assumptions."
+  },
+  "necessity": {
+    "typed_family": "Fix the actual north-hexagon D/E frame and let Tree be all KuuNativeF45Tree (.hexagon (.top 0)) 0 0 frame.firstAxis frame.secondAxis frame.firstAxis frame.secondAxis. Let T=northHexagonNativeUnit 0. For each d let P(d) mean forall first last : Tree, forall r s of the actual dependent F54 route type, forall w : NativeF55P92AssocComparison p r s, R_a(d,r)=R_a(d,s).",
+    "base": "Uniform structural comparison preservation at offset 0 on this actual zero-depth self-block frame implies P(0) by .original.",
+    "step": "Given P(d), arbitrary r,s,w at first,last : Tree can be placed in .leftContext w T. Both node endpoints remain in Tree definitionally. Applying P(d) there gives R_a(d+1,r)=R_a(d+1,s). Thus P(d+1). Use induction on Nat d; no new or fake comparison witness.",
+    "test": "Take C=.castDepths rfl rfl T, I=.chain (.refl T), and w=.assocNaturality C I I. For every offset d the two exact P90 routes evaluate to a(d+2) and a(d+1), respectively, because assoc consists of cast plus one chain edge at the same offset, whose charges cancel. Applying P(d) proves a(d+1)=a(d+2).",
+    "scope": "Necessity already holds under uniform preservation on the genuine north zero-depth self-block family, not merely on a single fixed pair of endpoints. This is stronger than requiring an arbitrary uninhabited boundary to force the constraint; no global universe quantification trick is required."
+  },
+  "sufficiency": {
+    "tail": "Adjacent positive equality implies forall d, a(d+1)=a(1), by Nat induction.",
+    "formula": "For every dependent F54 route and every offset d, R_a(d,r)=a(1)*Q(r)+(a(d)-a(1))*rho(r).",
+    "proof": "Induct on route with function-valued motive or generalizing offset. Chain/cast compute Q and rho and use ring. Trans uses both proved additive laws and ring. Left/right contexts apply IH at d+1 and positive-tail equality; Q context invariant and rho context=0. All existing structural soundness results for Q and rho reused. No reproof of the 35 constructor cases or added relations.",
+    "descent": "At d=0 apply existing GK4N raw-factor criterion or Quotient.lift on actual GK4E witnesses."
+  },
+  "parameter_independence": {
+    "same_boundary": "At the actual node T T compare the root cast of node T T and the route-level leftContext of C with T. Each is a self-route of the same dependent endpoints; values (Q,rho) are (1,1) and (1,0). Therefore linear coefficient pair is uniquely determined by the observer's values on these routes. Do not infer comparison existence."
+  },
+  "proof_boundary": {
+    "candidate_generated": false,
+    "new_lean_declarations": 0,
+    "new_lean_execution": false,
+    "independent_kernel_ci_complete": false,
+    "mathematical_review_complete": false,
+    "research_admission_granted": false,
+    "novelty_certified": false,
+    "proof_authority": false,
+    "unreviewed_declarations": 157
+  },
+  "reason_for_refinement": "Preserve true source witnesses and reduce dependent index bookkeeping by observing the actual zero-depth physical frame. This is a proposed proof design, not new Lean certification."
+}
