@@ -1,0 +1,72 @@
+name: Qi v6.86 v0.12 construction candidate R2
+on:
+  push:
+    branches:
+      - validation/qi-v686-kernel-packet-v012-r2-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  construct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 2e2c66b6c31128f6a2e9d1270bd50645545c120a
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire five fixed actual evidence archives and run bindings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v012-input"
+          mkdir "$e" "$RUNNER_TEMP/qi-v012-output"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-before.json"
+          jq -e '.object.sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a"' "$e/main-before.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3" job="$4"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$e/$label.zip"
+            if [ "$job" != 0 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$e/$label-job.json"
+            fi
+          }
+          retrieve sandbox 49297420724 16762845087 151680432738
+          retrieve independent_evaluation 49333811204 16784587794 151809959462
+          retrieve comparison_audit 49370554520 16799695490 151941877075
+          retrieve predecessor_mechanism 49247472995 16732770576 151508893766
+          retrieve catalog 49282708583 16749057627 0
+      - name: Reconstruct fixed packet, bind current sources and test candidate gate
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v686_current_kernel_packet_v012_r2.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_12.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_12.py
+          python3 proposal/scripts/qi_v686_current_kernel_packet_v012_r2.py canonical proposal "$RUNNER_TEMP/qi-v012-input" "$RUNNER_TEMP/qi-v012-output"
+      - name: Verify unchanged canonical main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$RUNNER_TEMP/qi-v012-output/main-after.json"
+          jq -e '.object.sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a"' "$RUNNER_TEMP/qi-v012-output/main-after.json"
+      - name: Preserve construction or HOLD evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v686-kernel-packet-v012-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v012-output/
+            ${{ runner.temp }}/qi-v012-input/*-run.json
+            ${{ runner.temp }}/qi-v012-input/*-job.json
+            ${{ runner.temp }}/qi-v012-input/*-artifact.json
+          if-no-files-found: error
+          retention-days: 30

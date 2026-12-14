@@ -1,0 +1,18 @@
+{
+  "schema": "kuuos.qi.v012.r1-static-obstruction.r2.v1",
+  "r1_commit": "1ec8a484cb64efb0acf5109bf2513e8e68c09571",
+  "r1_memory_blob": "581011dad46b927a1b8cdfbc08889523ac597a75",
+  "r1_obstruction": {
+    "field": "historical_reobserved",
+    "incorrect_expected": 90,
+    "actual_receipt_value": 76,
+    "total_selected": 90,
+    "source": "fixed R3A receipt and R1 source"
+  },
+  "r1_static_check_failed": true,
+  "r1_ci_result_claimed": false,
+  "r2_change": "restore exact predecessor count 76; add explicit unknown lexical HOLD exercise; same provisional packet digest; no authority",
+  "old_candidate_preserved": true,
+  "original_independent_workflow_conclusion": "failure",
+  "packet_gate_independent_ci": false
+}
