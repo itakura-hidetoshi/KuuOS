@@ -1,0 +1,70 @@
+{
+  "schema": "kuuos.qi.v684.r2.independent-success-v011-launch.v1",
+  "status": "INDEPENDENT_GREEN_PACKET_CONSTRUCTION_IN_PROGRESS",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "sandbox": {
+    "run": 49234267183,
+    "job": 151465262619,
+    "runner": 1000449638,
+    "artifact": 16727459036,
+    "bytes": 38544336,
+    "crc_members": 455,
+    "zip_sha256": "d578f3fd0b51b93b43577a58968079b9af942866e23c058cfa96610945c8c963",
+    "member_map_digest": "2259a925fc551134848571b95b328f93d97c55f8b39acd4709b227790c698f0e"
+  },
+  "independent": {
+    "run": 49240449974,
+    "job": 151485420344,
+    "runner": 1000449648,
+    "head": "c82b9998bd55132095056668e743a93043e99a97",
+    "artifact": 16730193577,
+    "bytes": 38587377,
+    "crc_members": 458,
+    "zip_sha256": "01ebf41c391b934c9a624fb9d7e784fbfabc079c1348b67388c014f2dc939e70",
+    "member_map_digest": "d7f7fcd0b6553afa227a08e7c9525b60f1249a2a3faf043cd01383c6518c602c",
+    "receipt_digest": "9fb26c75cadc027f19055bacbf44d63beaffb833b863b59fdbf6f81406116dac",
+    "exact_matches": 440,
+    "exact_member_map_digest": "4c782c56a84eda6ba90b55724e66cffa245a71321ed433e054f55ff36f6098f9",
+    "all_required_ci_steps": "success",
+    "distinct_runner": true,
+    "selected": 76,
+    "old": 68,
+    "added": 8
+  },
+  "local_audit": {
+    "both_zip_sha_verified": true,
+    "all_members_read_sha_crc": 913,
+    "source_blobs_verified": 116,
+    "receipt_digests_recomputed": true,
+    "exact_member_map_recomputed": true,
+    "old_packet_common_observation_drift": 0
+  },
+  "construction": {
+    "branch": "validation/qi-v684-kernel-packet-v011-r1-20261214",
+    "head": "fcff7997ac5972f4875f2016edca8e314b5055df",
+    "tree": "ebc332da6521ffd902ac82609395260f58afec9a",
+    "run": 49245824365,
+    "job": 151503357487,
+    "observed_status": "in_progress",
+    "four_pinned_archives": "success",
+    "local_packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+    "predecessor_packet_digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+    "old_packet_relabelled": false,
+    "construction_ci": false,
+    "packet_gate_independent_ci": false
+  },
+  "review": {
+    "reviewed": 110,
+    "total": 234,
+    "prerequisite": 22,
+    "distinct": 88,
+    "unreviewed": 124,
+    "commutation_context": "HOLD_NO_DATA"
+  },
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
