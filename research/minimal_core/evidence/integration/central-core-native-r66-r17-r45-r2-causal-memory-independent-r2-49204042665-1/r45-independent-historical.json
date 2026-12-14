@@ -1,0 +1,72 @@
+{
+  "boot": "b560f5e0-0603-4247-9862-7e0cb98e6a28",
+  "context_models_checked": 48,
+  "cycle6_executed": false,
+  "event_digest": "86e33fca47676beb12c49c2eb76f2082b29434b0dbd314671664a477da9cfb8e",
+  "future": {
+    "dispatch_supported": true,
+    "selection": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1295934549550979
+    },
+    "view_observations": [
+      10,
+      8
+    ],
+    "views_agree": true
+  },
+  "global_action": "NO_CHANGE",
+  "initial": {
+    "dispatch_supported": true,
+    "selection": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1286209778477754
+    },
+    "view_observations": [
+      9,
+      8
+    ],
+    "views_agree": true
+  },
+  "initial_checkpoint_digest": "9a18fcea6ccbc5df4fc35d500f9ae0201c77f7d8b06f8281ceb678d157ce3e93",
+  "initial_head": "c3c51ccf6d061aba9166c8c7a960d3e900ef7bedd2eadc871338e30a0761065e",
+  "initial_plan_digest": "e269949db752fefdda0f325011115e5040d54039f8559a549da0fc23fbb22c9f",
+  "inner_observation_sha256": "d936e3dc348bb02a0a494696842944953e17308e0253916e011671445de858bc",
+  "next_head": "44768a07fcd63dde8c1d73a17d0bb46b3feac5ed52e3fe4fb58a2f7c20208a57",
+  "numerical_learning_effect": true,
+  "observation_sha256": "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+  "pairs": {
+    "normal-1": {
+      "baseline_cpu_usec": 111070044,
+      "candidate_cpu_usec": 105914942,
+      "pass_margin": false
+    },
+    "normal-2": {
+      "baseline_cpu_usec": 106170707,
+      "candidate_cpu_usec": 101229717,
+      "pass_margin": false
+    }
+  },
+  "pass_count": 0,
+  "raw_workers": 4,
+  "run_id": 49194833667,
+  "runner": "GitHub Actions 1000449580",
+  "semantic_members": 424,
+  "unique_runner_clusters": 10
+}
