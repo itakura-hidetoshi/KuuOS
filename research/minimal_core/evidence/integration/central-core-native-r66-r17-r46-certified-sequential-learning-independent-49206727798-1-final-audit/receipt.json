@@ -1,0 +1,32 @@
+{
+  "adoption": false,
+  "artifact_digest": "ff6d0e9e2444285eb5e5d9bed73317586b856a135f281631d6e491ff3a8e87e9",
+  "artifact_id": "16714788629",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "f42b05c95950b2df0da3c0c71a56b4c044e93fe1",
+  "evidence_tree": "b12b9cceeb6c52c4480747dcf39a95f9e129d5f7",
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "f25a18fede1e11188be1160783b5ae2a1c434a9074d1b12ded53b6666c70a74e"
+  },
+  "final_gate_tamper_checks_passed": false,
+  "independent_result_sha256": null,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "new_worker_trials": null,
+  "observed_main": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "obstruction": "[Errno 2] No such file or directory: 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r46-certified-sequential-learning-independent-49206727798-1/independent-result.json'",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49206727798",
+  "runner": "GitHub Actions 1000449594",
+  "status": "R46_CAUSAL_CYCLE6_INDEPENDENT_FAILURE",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "failure",
+    "UPLOAD": "success"
+  },
+  "tested_head": "bda0ebc4b1e5cccacd3faad7893caf4de8f30c5b",
+  "zip_audit_legacy_label": "R37_UPLOADED_ZIP_PASS"
+}
