@@ -1,0 +1,108 @@
+{
+  "schema": "kuuos.qi.v684.v011.independent-green-directional-proof-design.v1",
+  "status": "INDEPENDENT_GREEN_PRELIMINARY_SCOPE_REVIEW_COMPLETE_PROPOSITION_GATE_PENDING",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "construction": {
+    "run": 49245824365,
+    "job": 151503357487,
+    "runner": 1000449653,
+    "artifact": 16732310257,
+    "zip_bytes": 286956,
+    "zip_sha256": "8f8272296245254db54f363ba50743346fe7e9288fa79858d19bc24c5a1be3e2",
+    "member_count": 44,
+    "member_map_digest": "4d5f1a628a630566697fbd9a9d46e080a9426e183d8e90b633478b2e98dd7aca",
+    "receipt_digest": "9cc62e3128fbadd11e0f0ffb29fb4d7fe4adb738309cb686624bbaa1a4753454"
+  },
+  "independent": {
+    "run": 49247472995,
+    "job": 151508893766,
+    "runner": 1000449655,
+    "head": "d7e3092e0b02e2b256c603ff3ab701c01629503d",
+    "artifact": 16732770576,
+    "zip_bytes": 303871,
+    "zip_sha256": "4030d98f8a43810f2849edc33f398caa52bd32af044cd54c744262f4267a1fe8",
+    "member_count": 54,
+    "member_map_digest": "7915fed40c02947c1fb2a07402b4645329c528884abfd8288bd02012b2d60aff",
+    "receipt_digest": "2b156d8110be9de02754dae8176d9f7abd9e01404a8d90919da29365cbfb74f3",
+    "exact_replay_count": 31,
+    "exact_replay_map_digest": "adbb7202c41beed70e3dcaa496d71d81318bb8451f0d940dd5b946f146eba3c3",
+    "api_identity_count": 13,
+    "api_identity_digest": "87d229c7871ecee1b2fa3a8c41e03c4497e54a456338e4de611f486d84c8f087",
+    "distinct_actual_runner": true,
+    "source_repair_performed": false,
+    "packet_gate_independent_ci": true,
+    "all_ci_steps_success": true
+  },
+  "packet": {
+    "digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+    "observations": 76,
+    "old": 68,
+    "added": 8
+  },
+  "local_audit": {
+    "both_zip_bytes_and_all_crc_verified": true,
+    "all_member_count": 98,
+    "all_member_sha_recomputed": true,
+    "exact_replay_hashes_recomputed_on_both_archives": 31,
+    "receipt_digest_recomputed": true,
+    "packet_digest_recomputed": true,
+    "api_identity_map_digest_recomputed": true
+  },
+  "review": {
+    "worklist_sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+    "preliminary_count": 234,
+    "prerequisites": 22,
+    "distinct_scope": 212,
+    "unreviewed_preliminary": 0,
+    "previous_five_batch_index_count": 140,
+    "previous_index_duplicates": 0,
+    "remaining94_record_commit": "fc5dc2130c04b62dd9348362b603aded0ecc9794",
+    "worklist_kernel_observed": 28,
+    "worklist_kernel_unobserved": 206,
+    "subject_anchors": 67,
+    "exact_subject_anchors_matching_worklist_path_name_line_blob": 2,
+    "subject_lexical_hit_files": 30,
+    "literal_hit_files": 28,
+    "subject_literal_file_intersection": 0,
+    "commutation_context": "HOLD_NO_DATA",
+    "previous_root_unresolved": 475,
+    "previous_transport_unresolved": 440,
+    "proposition_bound_review_complete": false
+  },
+  "design": {
+    "status": "MATHEMATICAL_DERIVATION_NOT_LEAN_CERTIFIED",
+    "source_basis": [
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+        "blob": "41dbcf612229c1667b9a90cd031afc6400363eac"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4PCompositionalObserverKernel.lean",
+        "blob": "08f13bbe7f1e64aeeeeef7fba9c6a09c1336c7c7"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+        "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeF55P90TripleRouteNaturalityBoundary.lean",
+        "blob": "2602ee7c928f7bacda7ebc12e64a1759c1004c61"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+        "blob": "c6594a6314b010524dcb955841846dadd24f4ae3"
+      }
+    ],
+    "recovery": "Define w_star(s)=1 iff both L and R occur, 0 otherwise. F_P(r)=R_w_star(P,r) for P empty,L,R,LR. For the signed support counts q, F_empty=q_LR, F_L=q_R+q_LR, F_R=q_L+q_LR, F_LR=q_empty+q_L+q_R+q_LR. Recover q_empty=F_LR-F_L-F_R+F_empty; q_L=F_R-F_empty; q_R=F_L-F_empty; q_LR=F_empty. Four basis cases checked locally as integer finite-state diagnostics, not Lean proof. Thus preservation of a single scalar readout at all prefix states suffices, via linearity, for all four coefficients.",
+    "genuine_sufficiency_obligation": "Use actual F54 recursion with p shifted only by route-level contexts. Original F55 pentagon is composition of root associators (each cast and rotation cancel even at arbitrary prefix), disjoint square is two chain rotations at same prefix. For actual P90/P92B naturality, the two routes place u,v,w at LL,LR,R versus L,RL,RR. Prefix support equality survives arbitrary suffix. Use actual seam trans/unit and context congruences. Verify all constructors in Lean; alternatively reuse GK4P once vector observation laws and seven primitive checks are supplied. No additional equivalence of raw words or high-dimensional routes.",
+    "genuine_independence_proposal": "Use t=northHexagonNativeUnit 0; b=node t t; x=node b b. Four actual self-routes at x: root cast x; leftContext(cast b,b); rightContext(b,cast b); leftContext(rightContext(t,cast t),b). Their predicted V values are the four basis vectors. Unit chain plus repeated actual trans realizes every vector in Nat^4 at this fixed self-boundary. Lean verification pending.",
+    "scalar_action_obstruction_extension": "Conditionally on basis realizability, if typed scalar-only left and right context actions exist, fix the same outer tree and take z in the integer kernel of ell_c; its positive and negative parts are realized at the same boundary. Their equal scalar values imply ell_c T_L z=ell_c T_R z=0. For nonzero c, extending kernel inclusion to Q gives ell_c T_i=lambda_i ell_c; idempotence forces lambda_i in {0,1}. Hence the four families (a,a,a,a), (a,a,0,0), (a,0,a,0), (a,0,0,0), including the zero vector, are necessary even on the genuine observation image; sufficiency is the corresponding identity/zero action. This is a proof plan, not an established Lean result. No assertion that Z^4 is all realized in one hom; no full faithfulness."
+  },
+  "candidate_generated": false,
+  "external_model_called": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
