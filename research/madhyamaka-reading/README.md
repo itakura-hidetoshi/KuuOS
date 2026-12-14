@@ -265,3 +265,4 @@
 - 12.02：[依存することと自作](readings/12-02.md)・[Lean単体検査](verification/12-02-lean-web-01.md)。
 - 12.03：[別であることと離れて成り立つこと](readings/12-03.md)・[Lean単体検査](verification/12-03-lean-web-01.md)。
 - 12.04：[苦を作る人を苦から離れて示せるか](readings/12-04.md)・[Lean単体検査](verification/12-04-lean-web-01.md)。
+- 12.05：[苦を渡すとき、受け手は何に依って立つか](readings/12-05.md)・[Lean単体検査](verification/12-05-lean-web-01.md)。
