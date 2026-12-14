@@ -1,0 +1,9 @@
+{
+  "failed_archive_reaudited": true,
+  "failed_archive_training_rows_added": 0,
+  "independent_status": "R44_INDEPENDENT_PREUPLOAD_PASS",
+  "r1_predicate_reproduced": true,
+  "sandbox_status": "R44_PREUPLOAD_PASS",
+  "status": "EXACT_PREUPLOAD_KIND_REPAIR_PASS",
+  "swapped_kind_refused": true
+}
