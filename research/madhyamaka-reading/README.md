@@ -274,3 +274,4 @@
 - 13.01：[虚誑と、現れを消さないこと](readings/13-01.md)・[Lean単体検査](verification/13-01-lean-web-01.md)。観行品の冒頭。
 - 13.02：[虚誑を説くことと、現れを否定すること](readings/13-02.md)・[Lean単体検査](verification/13-02-lean-web-01.md)。
 - 13.03：[変化・相続・自性を分ける](readings/13-03.md)・[Lean単体検査](verification/13-03-lean-web-01.md)。
+- 13.04–05：[誰の変化か、何が固定されるか](readings/13-04-05.md)・[Lean単体検査](verification/13-04-05-lean-web-01.md)。
