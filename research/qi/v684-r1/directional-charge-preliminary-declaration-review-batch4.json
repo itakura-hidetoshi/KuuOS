@@ -1,0 +1,279 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.preliminary-declaration-review-batch4.v1",
+  "status": "PARTIAL_PRELIMINARY_CATALOG_REVIEW_NOT_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "catalog_digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+  "worklist": {
+    "artifact": 16730193577,
+    "sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+    "order": "actual independently identical R2 worklist zero-based; canonical JSON of full actual rows"
+  },
+  "method": "Read exact source clauses from four GitHub MCP files at canonical main, bind to real independently archived worklist indices/name/line, source blobs, and computed subset digests; classification relative to direction-weight question, no new Lean execution or novelty claim.",
+  "reviewed_files": [
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuContextualObstructionTransportV6_77.lean",
+      "source_blob": "2cdb1c975919eca35df1d7a5cb74a96a6f5d1b45",
+      "actual_worklist_row_subset_digest": "51fd64b033f087f53c37eb032d13034422d37a9cf6c42397833665be5f8c9e68",
+      "assumptions_comparison": "SelectedV675Space quotient arrows of Five between Four cells; Nat-valued descended v6.76 observer. Different dimension and grammar from genuine F54 route signed direction weight.",
+      "comparisons": [
+        {
+          "worklist_index": 0,
+          "line": 35,
+          "declaration": "selectedV677Weight",
+          "relation": "distinct",
+          "conclusion_comparison": "Unwrap the existing v6.76 functor observation on an arbitrary quotient arrow without selecting representatives."
+        },
+        {
+          "worklist_index": 1,
+          "line": 39,
+          "declaration": "selectedV677WeightId",
+          "relation": "distinct",
+          "conclusion_comparison": "map_id gives zero in Nat; not cast weight of F54."
+        },
+        {
+          "worklist_index": 2,
+          "line": 44,
+          "declaration": "selectedV677WeightComp",
+          "relation": "distinct",
+          "conclusion_comparison": "map_comp gives sum for quotient-arrow composition."
+        },
+        {
+          "worklist_index": 3,
+          "line": 51,
+          "declaration": "selectedV677WeightStep",
+          "relation": "distinct",
+          "conclusion_comparison": "Computes the quotient step weight via selectedV676ObserverStep, no new word-weight classification."
+        },
+        {
+          "worklist_index": 4,
+          "line": 59,
+          "declaration": "selectedV677Transport",
+          "relation": "distinct",
+          "conclusion_comparison": "Induction on actual quotient arrows reduces weight invariance under supplied F to step preservation; hypotheses require explicit step law."
+        },
+        {
+          "worklist_index": 5,
+          "line": 74,
+          "declaration": "selectedV677PreWeight",
+          "relation": "distinct",
+          "conclusion_comparison": "Prewhiskering preserves selected weight by step computation and transport."
+        },
+        {
+          "worklist_index": 6,
+          "line": 86,
+          "declaration": "selectedV677PostWeight",
+          "relation": "distinct",
+          "conclusion_comparison": "Postwhiskering preserves selected weight by step computation and transport."
+        },
+        {
+          "worklist_index": 7,
+          "line": 98,
+          "declaration": "selectedV677LeftWeight",
+          "relation": "distinct",
+          "conclusion_comparison": "Fixed left whisker uses vcomp with refl and Nat.add_zero; not F54 route leftContext prefix."
+        },
+        {
+          "worklist_index": 8,
+          "line": 111,
+          "declaration": "selectedV677RightWeight",
+          "relation": "distinct",
+          "conclusion_comparison": "Fixed right whisker uses vcomp with refl and Nat.zero_add; not F54 route rightContext prefix."
+        },
+        {
+          "worklist_index": 9,
+          "line": 125,
+          "declaration": "selectedV677BifunctorWeight",
+          "relation": "distinct",
+          "conclusion_comparison": "Actual v6.76 bifunctor observation is sum of two arbitrary quotient arrow weights via actual composite."
+        },
+        {
+          "worklist_index": 10,
+          "line": 140,
+          "declaration": "selectedV677ContextSeparated",
+          "relation": "distinct",
+          "conclusion_comparison": "Given weight preservation by F, distinct observer values imply distinct mapped arrows. Equality of observations gives no arrow equality."
+        },
+        {
+          "worklist_index": 11,
+          "line": 151,
+          "declaration": "selectedV677BifunctorSeparated",
+          "relation": "distinct",
+          "conclusion_comparison": "Distinct sums imply distinct bifunctor images; proof uses congrArg and bifunctor weight law. No full faithfulness claimed."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQCrossPentagonKernelDescent.lean",
+      "source_blob": "0163ab940e0148d872cdec2e04520cc6bceb230b",
+      "actual_worklist_row_subset_digest": "3879b3cf3593bf66898fdbd68ca9947fadda7aeb1b12e28c43c12f178ab5e58b",
+      "assumptions_comparison": "Genuine original 17D paths and 18D dependent codes, full noncommutative word transport under a chronological AQ List Bool; not F54 route nesting.",
+      "comparisons": [
+        {
+          "worklist_index": 127,
+          "line": 156,
+          "declaration": "nativeC60DWContextPentagonPairs",
+          "relation": "distinct",
+          "conclusion_comparison": "Pair image of all genuine original pentagon pairs under full word transport, not all target closed grammar pairs."
+        },
+        {
+          "worklist_index": 128,
+          "line": 164,
+          "declaration": "nativeC60DWContextPentagonNormalClosure",
+          "relation": "distinct",
+          "conclusion_comparison": "Normal closure of that exact relative pair family."
+        },
+        {
+          "worklist_index": 129,
+          "line": 168,
+          "declaration": "nativeC60DWContextPentagonNormalClosure_normal",
+          "relation": "distinct",
+          "conclusion_comparison": "Normal subgroup proof via the existing DT normal closure instance."
+        },
+        {
+          "worklist_index": 130,
+          "line": 172,
+          "declaration": "NativeC60DWContextPentagonQuotient",
+          "relation": "distinct",
+          "conclusion_comparison": "Group quotient by the relative transported pentagon normal closure."
+        },
+        {
+          "worklist_index": 131,
+          "line": 178,
+          "declaration": "nativeC60DWActualPentagon_image_mem",
+          "relation": "distinct",
+          "conclusion_comparison": "Every actual four-step 17D long/short pair lies in the transported pair family by original pentagon membership."
+        },
+        {
+          "worklist_index": 132,
+          "line": 196,
+          "declaration": "nativeC60DWContextPentagon_normalKernel_mem",
+          "relation": "distinct",
+          "conclusion_comparison": "Original normal closure membership is sent to the transported closure by actual full word transport."
+        },
+        {
+          "worklist_index": 133,
+          "line": 209,
+          "declaration": "nativeC60DWContextPentagonQuotient_factor",
+          "relation": "distinct",
+          "conclusion_comparison": "A group hom factors original pentagon quotient to relative transported quotient with explicit commuting equation; no geometric 19D cell follows."
+        },
+        {
+          "worklist_index": 134,
+          "line": 225,
+          "declaration": "nativeC60DWContextPentagon_typed_words_equal",
+          "relation": "distinct",
+          "conclusion_comparison": "Actual transported 18D paths become equal as group words only in explicit pentagon quotient."
+        },
+        {
+          "worklist_index": 135,
+          "line": 252,
+          "declaration": "nativeC60DWActualTreePentagonQuotient_factor",
+          "relation": "distinct",
+          "conclusion_comparison": "Instantiates quotient factor for every genuine AQ context tree using its full chronological word."
+        },
+        {
+          "worklist_index": 136,
+          "line": 268,
+          "declaration": "nativeC60DWActualTreePentagonPairs_refinement",
+          "relation": "distinct",
+          "conclusion_comparison": "Equality of ordered tree steps implies equality of transported pair sets; no commutation or idempotence of letters."
+        },
+        {
+          "worklist_index": 137,
+          "line": 276,
+          "declaration": "nativeC60DWActualTreePentagonKernel_refinement",
+          "relation": "distinct",
+          "conclusion_comparison": "Equality of ordered steps implies equality of corresponding normal closures; not merely occurrence-set equality."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonFreeAbelianEmbedding.lean",
+      "source_blob": "adf9521e62bc2d807e5554d5f55d6eb8f66e7af4",
+      "actual_worklist_row_subset_digest": "600a431fc245c0baef920e0d8202ac61cdd4f4c8d76818968c1b5fb4730ba1b3",
+      "assumptions_comparison": "Genuine 18D AQ quotient kernel abelianization, fixed original 17D generator and full context word; indexed finitely supported coefficients.",
+      "comparisons": [
+        {
+          "worklist_index": 138,
+          "line": 104,
+          "declaration": "nativeC60EDFiniteSupportEmbedding",
+          "relation": "distinct",
+          "conclusion_comparison": "Map algebraic direct sum Nat →₀ Int into abelianization of actual kernel via free abelian lift."
+        },
+        {
+          "worklist_index": 139,
+          "line": 145,
+          "declaration": "nativeC60EDCoordinate_finiteSupport",
+          "relation": "distinct",
+          "conclusion_comparison": "Each original integer character recovers the corresponding Finsupp coefficient exactly."
+        },
+        {
+          "worklist_index": 140,
+          "line": 174,
+          "declaration": "nativeC60EDAllCoordinates_finiteSupport",
+          "relation": "distinct",
+          "conclusion_comparison": "Pointwise recovery into product Nat → Int, without product surjectivity or completion."
+        },
+        {
+          "worklist_index": 141,
+          "line": 188,
+          "declaration": "nativeC60EDFiniteSupportEmbedding_injective",
+          "relation": "distinct",
+          "conclusion_comparison": "Injectivity follows from coordinate recovery and Finsupp.ext. Infinite family must not be replaced by four F54 coordinates."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60SharedRawPairDescentObstruction.lean",
+      "source_blob": "cbf0ae2978595926473f619065a0425616fa1057",
+      "actual_worklist_row_subset_digest": "8704a7d69c817fad339bb35ca19bd5c9d0628dea8e7c2c97dfd395fc194b2671",
+      "assumptions_comparison": "Complete dependent 16D raw arrow bundles, actual shared AQ frame and exact raw-pair representation quotient.",
+      "comparisons": [
+        {
+          "worklist_index": 214,
+          "line": 66,
+          "declaration": "nativeC60BRRawPairContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Applies the actual full raw context independently to each complete bundle coordinate."
+        },
+        {
+          "worklist_index": 215,
+          "line": 76,
+          "declaration": "nativeC60BRRawPair_frame",
+          "relation": "distinct",
+          "conclusion_comparison": "Exact shared framing naturality via Prod.ext on the two decoded proof bundles."
+        },
+        {
+          "worklist_index": 216,
+          "line": 170,
+          "declaration": "nativeC60BRDescend_frame",
+          "relation": "distinct",
+          "conclusion_comparison": "Exact raw-pair descent commutes with all finite frame actions by quotient induction."
+        },
+        {
+          "worklist_index": 217,
+          "line": 205,
+          "declaration": "nativeC60BRRawSourceBoundary_frame",
+          "relation": "distinct",
+          "conclusion_comparison": "Equality of the full lower source boundary projections is preserved by the actual context transport; not observation equality."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed": 31,
+  "batch_prerequisites": 0,
+  "batch_distinct_scope": 31,
+  "cumulative_reviewed": 110,
+  "cumulative_prerequisites": 22,
+  "cumulative_distinct_scope": 88,
+  "remaining_preliminary": 124,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "commutation_context": "HOLD_NO_DATA",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
