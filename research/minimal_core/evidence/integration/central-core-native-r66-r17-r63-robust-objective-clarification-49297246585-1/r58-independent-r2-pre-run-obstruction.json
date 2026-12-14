@@ -1,0 +1,11 @@
+{
+  "artifacts": 0,
+  "authority": false,
+  "execution_permission": false,
+  "head": "f4eaeb0bce94f538ad2b92049c23962bcd4f135e",
+  "jobs": 0,
+  "possible_workflow_expression_interpolation": true,
+  "root_cause_confirmed": false,
+  "run_id": 49275041101,
+  "status": "R58_INDEPENDENT_R2_PRE_RUN_FAILURE"
+}
