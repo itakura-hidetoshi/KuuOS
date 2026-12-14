@@ -1,0 +1,65 @@
+{
+  "adoption": false,
+  "authority": false,
+  "contexts_checked": 24,
+  "current_boot": "921e7043-d730-44da-bb86-c22dfc6d5ba1",
+  "current_runner": "GitHub Actions 1000449575",
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "global_action": "NO_CHANGE",
+  "model_calibrated": false,
+  "new_worker_trials": 0,
+  "old_new_normal_optimized_byte_identical": true,
+  "original_failure_retained": true,
+  "performance_certified": false,
+  "permutations_checked": 6,
+  "production_activation": false,
+  "projections": [
+    {
+      "admitted_R42_rows": 3,
+      "contexts_checked": 12,
+      "selected": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1287308998162089
+      },
+      "view": "ALL_AUDITED_OBSERVATIONS"
+    },
+    {
+      "admitted_R42_rows": 2,
+      "contexts_checked": 12,
+      "selected": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1278771650939865
+      },
+      "view": "R42_FINAL_PASS_ONLY"
+    }
+  ],
+  "restore_prefixes_checked": 4,
+  "runner_name_distinct": true,
+  "sandbox_boot": "NO_DATA",
+  "sandbox_boot_comparison": "NO_DATA",
+  "sandbox_runner": "GitHub Actions 1000449571",
+  "semantic_members_reaudited": 1272,
+  "sequential_native_cycles_executed": false,
+  "sibling_observations": 3,
+  "status": "R43_INDEPENDENT_BRANCH_MEMORY_PASS",
+  "unchanged_contexts": 18,
+  "union_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+  "unique_runner_clusters": 7
+}
