@@ -1,0 +1,290 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "41fac709-e126-4309-9e5f-8870a28f916f",
+  "budget_cases_checked": 14,
+  "cycle9_executed": false,
+  "dependence_identified": false,
+  "execution_permission": false,
+  "fresh": {
+    "active_now": false,
+    "actual_gate_status": {
+      "execution_permission": false,
+      "status": "HOLD_MISSING_QUALIFICATION",
+      "tokens": {
+        "current_evidence_scope": "MISSING",
+        "executor_qualification": "MISSING",
+        "objective_scope": "MISSING",
+        "resource_grant": "MISSING"
+      }
+    },
+    "adoption": false,
+    "affine_segments_checked": 30,
+    "authority": false,
+    "budget_cases_checked": 7,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "execution_permission": false,
+    "full_objective_uncertainty": {
+      "envelope_minimax_preference": 1,
+      "envelope_regret": {
+        "1": {
+          "central": "118015253196541039945/24316742459402004797178",
+          "lower": "118015225796400209945/24316742459402004797178",
+          "upper": "39338426865560623315/8105580819800668265726"
+        },
+        "2": {
+          "central": "4899974461577308966559/227697318454243699542965",
+          "lower": "4899974451290594820809/227697318454243699542965",
+          "upper": "4899974471864023112309/227697318454243699542965"
+        }
+      },
+      "hi": "1",
+      "interval_dominance": "HOLD_NO_INTERVAL_DOMINANCE",
+      "lo": "0",
+      "paired_scenario_minimax_preference": 2,
+      "paired_scenario_regret": {
+        "1": {
+          "central": "73031890917/590974486966",
+          "lower": "219095670751/1772923460898",
+          "upper": "219095674751/1772923460898"
+        },
+        "2": {
+          "central": "250117403981772817923195/3921829116200597118232144",
+          "lower": "250117403805429146853195/3921829116200597118232144",
+          "upper": "250117404158116488993195/3921829116200597118232144"
+        }
+      },
+      "worst_weight_witnesses": {
+        "1": [
+          {
+            "band": "lower",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          },
+          {
+            "band": "central",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          },
+          {
+            "band": "upper",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          }
+        ],
+        "2": [
+          {
+            "band": "lower",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          },
+          {
+            "band": "central",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          },
+          {
+            "band": "upper",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          }
+        ]
+      }
+    },
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "interval_counts": {
+      "dominance_1": 78,
+      "dominance_2": 45,
+      "dominance_hold": 177,
+      "regret_preference_disagreements": 176,
+      "robust_regret_1": 219,
+      "robust_regret_2": 75,
+      "robust_regret_hold": 6,
+      "scenario_regret_1": 49,
+      "scenario_regret_2": 251,
+      "scenario_regret_hold": 0
+    },
+    "intervals_checked": 300,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "objective_weight_authorized": false,
+    "option_rates_checked": 72,
+    "performance_certified": false,
+    "production_activation": false,
+    "regret_band_values_checked": 3600,
+    "regret_preference_disagreements": 176,
+    "scenario_count": 36,
+    "stochastic_independence_certified": false,
+    "synthetic_gate_cases_checked": 81,
+    "synthetic_gate_counts": {
+      "CONDITIONAL_PRECONDITIONS_SATISFIED_NOT_DISPATCH": 1,
+      "HOLD_MISSING_QUALIFICATION": 15,
+      "NOT_ELIGIBLE_DECLARED_DENIAL": 65
+    },
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true,
+    "weight_endpoints_checked": 24
+  },
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_tamper_refusals": true,
+  "input_sha256": "e92ffcad5c9390886d653735b5648e8a3fbd623336be1216a27a0a7b5fcfcb73",
+  "intervals_checked": 600,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_native_workers": 0,
+  "new_observation_clusters": 0,
+  "objective_weight_authorized": false,
+  "option_rates_checked": 144,
+  "performance_certified": false,
+  "prior_archives_reaudited": 38,
+  "production_activation": false,
+  "r1_failure_reaudit_sha256": "206abf512843ac3346051b58cd313f9f006b01700fc1fefd8301994740346c17",
+  "r1_failure_reaudited": true,
+  "regret_band_values_checked": 7200,
+  "report_sha256": "2a86f17b56080a3e43791dbceab7bfc172f7b74ef586046f3762ce4019649b01",
+  "run_id": 49261704532,
+  "runner": "GitHub Actions 1000449674",
+  "sandbox": {
+    "active_now": false,
+    "actual_gate_status": {
+      "execution_permission": false,
+      "status": "HOLD_MISSING_QUALIFICATION",
+      "tokens": {
+        "current_evidence_scope": "MISSING",
+        "executor_qualification": "MISSING",
+        "objective_scope": "MISSING",
+        "resource_grant": "MISSING"
+      }
+    },
+    "adoption": false,
+    "affine_segments_checked": 30,
+    "authority": false,
+    "budget_cases_checked": 7,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "execution_permission": false,
+    "full_objective_uncertainty": {
+      "envelope_minimax_preference": 1,
+      "envelope_regret": {
+        "1": {
+          "central": "118015253196541039945/24316742459402004797178",
+          "lower": "118015225796400209945/24316742459402004797178",
+          "upper": "39338426865560623315/8105580819800668265726"
+        },
+        "2": {
+          "central": "4899974461577308966559/227697318454243699542965",
+          "lower": "4899974451290594820809/227697318454243699542965",
+          "upper": "4899974471864023112309/227697318454243699542965"
+        }
+      },
+      "hi": "1",
+      "interval_dominance": "HOLD_NO_INTERVAL_DOMINANCE",
+      "lo": "0",
+      "paired_scenario_minimax_preference": 2,
+      "paired_scenario_regret": {
+        "1": {
+          "central": "73031890917/590974486966",
+          "lower": "219095670751/1772923460898",
+          "upper": "219095674751/1772923460898"
+        },
+        "2": {
+          "central": "250117403981772817923195/3921829116200597118232144",
+          "lower": "250117403805429146853195/3921829116200597118232144",
+          "upper": "250117404158116488993195/3921829116200597118232144"
+        }
+      },
+      "worst_weight_witnesses": {
+        "1": [
+          {
+            "band": "lower",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          },
+          {
+            "band": "central",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          },
+          {
+            "band": "upper",
+            "envelope_worst_weight": "1",
+            "scenario_worst_weight": "1"
+          }
+        ],
+        "2": [
+          {
+            "band": "lower",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          },
+          {
+            "band": "central",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          },
+          {
+            "band": "upper",
+            "envelope_worst_weight": "0",
+            "scenario_worst_weight": "0"
+          }
+        ]
+      }
+    },
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "interval_counts": {
+      "dominance_1": 78,
+      "dominance_2": 45,
+      "dominance_hold": 177,
+      "regret_preference_disagreements": 176,
+      "robust_regret_1": 219,
+      "robust_regret_2": 75,
+      "robust_regret_hold": 6,
+      "scenario_regret_1": 49,
+      "scenario_regret_2": 251,
+      "scenario_regret_hold": 0
+    },
+    "intervals_checked": 300,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "objective_weight_authorized": false,
+    "option_rates_checked": 72,
+    "performance_certified": false,
+    "production_activation": false,
+    "regret_band_values_checked": 3600,
+    "regret_preference_disagreements": 176,
+    "scenario_count": 36,
+    "stochastic_independence_certified": false,
+    "synthetic_gate_cases_checked": 81,
+    "synthetic_gate_counts": {
+      "CONDITIONAL_PRECONDITIONS_SATISFIED_NOT_DISPATCH": 1,
+      "HOLD_MISSING_QUALIFICATION": 15,
+      "NOT_ELIGIBLE_DECLARED_DENIAL": 65
+    },
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true,
+    "weight_endpoints_checked": 24
+  },
+  "sandbox_boot": "4b19e529-c26b-4eec-9189-ef51123fa5a4",
+  "sandbox_run": 49258381108,
+  "sandbox_runner": "GitHub Actions 1000449668",
+  "status": "R55_INDEPENDENT_OBJECTIVE_RESOURCE_ELIGIBILITY_PASS",
+  "stochastic_independence_certified": false,
+  "synthetic_gate_cases_checked": 162,
+  "total_cpu_budget_authorized": false,
+  "unique_runner_clusters": 19
+}
