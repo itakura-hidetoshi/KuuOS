@@ -1,0 +1,214 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge-declaration-comparison-batch3.v1",
+  "status": "PARTIAL_MATHEMATICAL_COMPARISON_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+  "worklist": {
+    "artifact": 16708264774,
+    "member": "declaration-worklist.json",
+    "sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "reviewed_indices_0_based": [
+      0,
+      17
+    ],
+    "full_rows_digest": "753a2e10d1f94bae6e22ae98e12b4a7d397c538c804404b125d027d16284e52a"
+  },
+  "method": "Exact archived source proof-block comparison, raw Git blob recomputation and independent GitHub MCP fixed-main blob identity for all 14 source files. Batch1 and batch2 are confined to formal/Kuu/F112; these 18 formal/KUOS rows do not overlap. Distinct mathematical scope is not irrelevance or permission to ignore known obstructions. No new Lean execution.",
+  "reviewed": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CGNorthP77PentagonatorChargeV4_51.lean",
+      "source_blob": "8d01c095eba4daf6a594a6798704122b11645c8b",
+      "line": 158,
+      "name": "fivefoldGK5CGNorthFour_noOldRetraction",
+      "id": "8a86ec41eccea46e8be544cd27cc3824c9a00f12446c61880f58bf6f3ddf5996",
+      "signature_digest": "15db92a2cb8f628310d0239dae88697c012fbda003a6632b450a988ff8745bf0",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Given concrete north F55 source and four-proof boundaries, rules out a retraction from adjoined to conservative GK5CG five-cells by nativeGK5CGNoConservativeRetraction. Higher-dimensional obstruction, not observer on raw F54 routes. Retain the obstruction."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CGUnifiedFivefoldTypedEdgesV4_52.lean",
+      "source_blob": "88101bb1136e9615a23835eb8b97e042b17fb342",
+      "line": 99,
+      "name": "fivefoldF55OriginalP77Edge_assocCharge_one",
+      "id": "b6d4d808e401e6afbbd71a8f5b3018b7ef68ab9528bab8302342e6878a17ad2a",
+      "signature_digest": "97434c70d4acad8d983d9d00e7c99b74175a0735d085a3da2f5ce76573ad010c",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Actual P77 raw vertical four-cell edge has gk5cgAssocCharge=1 by cases on FivefoldEdge and norm_num; a fixed higher associator count, not a function of depth of F54 cast/chain."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CGUnifiedFivefoldTypedEdgesV4_52.lean",
+      "source_blob": "88101bb1136e9615a23835eb8b97e042b17fb342",
+      "line": 143,
+      "name": "fivefoldF55OriginalPentagon_charge",
+      "id": "b39b0df8e223b052daf0d7a43b9498ac89c6f4e6bb837d489b87826b0c45b304",
+      "signature_digest": "4cdc6e47fca56004fde7b73a6efc0fb452f33325f3c635aab7a43e6802cedbef",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Given four composable original F55 cells, compares two P77 four-cell pentagon paths with charges 3 and 2 by addition of unit edge evaluations; preserve higher obstruction, no arbitrary a on F54 route."
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77FiniteCutTreeNormalCoherenceV4_68.lean",
+      "source_blob": "346bdf3e5be258fb833e8153a44fa6376d2eea2e",
+      "line": 68,
+      "name": "FivefoldP77RawPatchCutTree",
+      "id": "92c4572b825fb618e41bfea5befb21e7029691036f616a75960f5f2df5656037",
+      "signature_digest": "649ec99d114bba49546c3d94c6bda2e64fe810fd277cca9784b0141cb5375068",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Inductive leaf of FivefoldP77RawPatchChain and typed node composition at FivefoldPathVertex. Records ordered cuts of higher patch histories, not F54 left/right context recursion or a weight conservation theorem."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuCrossEdgeOriginalSourceBeckChevalleyV5_286.lean",
+      "source_blob": "9beb8f6dddfd62d69a0611707ac6319353c0c635",
+      "line": 334,
+      "name": "c60F120CrossEdgeBC_originalObstructions",
+      "id": "073001fc994325ad0c6eee574b65738fdd2283f9e1ce178b07d853b14bf5d584",
+      "signature_digest": "e164ca2084d99dcaad213aae2d42e6389003a684c40a899bb34542d1b7f0413f",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "For distinct-edge overlaps with chosen odd face pairs and atlas, retains two odd phases, north curvature -5/nonzero and two original F55 nonlifts via c60F112CrossEdgeOriginalF55_nonlift. Neither assumes nor constructs a new native F55 structural comparison."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuCrossEdgePhysicalOverlapF47V5_277.lean",
+      "source_blob": "34053b0349d7f8f9d085f08d9c91965e2d1d72ae",
+      "line": 476,
+      "name": "c60F112CrossEdge_withNorthCurvature",
+      "id": "cc498d82a6849c8bd557282094381500e427ded2f2c05e9a82613b0041521726",
+      "signature_digest": "a85f4a57126be12398348b0cc30b4d4802392bd6829d9e90e36dc1e91bf7a54a",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Specific north physical atlas curvature and original F55 nonlift at one overlap via prior curvature/nonlift theorems. The old source and obstruction must not be replaced by depth-weight soundness."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuLocalizedWitnessedTotalSourceEquivalenceV5_289.lean",
+      "source_blob": "a7d4b825fa38c0c11a0628a723ce95fc3071b7c2",
+      "line": 296,
+      "name": "c60F123LocalizedTotal_originalCurvedObstruction",
+      "id": "a17885c279a927f634c19d1e6a384a7d54028a3169550acb671f742ec0e27993",
+      "signature_digest": "8da5b9de95bcee1bd6863cd3754fd8dab62ee42d7a1c2ddbeac2c97a82d3c2c2",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Witnessed overlap path and two chosen odd-pair families: nonzero curvature, nonexistence of vertex gauge and two original nonlifts retained by invoking F122. Localization is not raw F54 charge descent."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuObservedContextPentagonV5_257.lean",
+      "source_blob": "cf0e0d6f58ec18459c1e565612d185ca8e6a2c8e",
+      "line": 475,
+      "name": "c60F103F102ZeroChargeRoute_unique",
+      "id": "4d621dac53c04f53207f769fc398ac20267dc30c4e39941f0dc0fb3f1e5fc06c",
+      "signature_digest": "00e824e5fd4f18deda5743ada8f05926620082b6e25f10d0ddcdd93067db5b8c",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Assumes componentwise zero Int×Int charge of natural transformation between F102 LRHV/RLVH path-context functors; uses F103 uniqueness and additive quotient charge to identify it with one composite. Different carrier and already zero charge, not classify arbitrary a."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuObservedContextPentagonV5_257.lean",
+      "source_blob": "cf0e0d6f58ec18459c1e565612d185ca8e6a2c8e",
+      "line": 511,
+      "name": "c60F103F102ZeroChargeRoute_second",
+      "id": "aea9c7dee56b7fe253b71a07c96500ecf94694811969610e16bf9ca40583dc13",
+      "signature_digest": "bb0853bbdaa79bfcd72366db3a948fd38e72b02d66d450ba7055289c905a06da",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Same assumed zero-charge natural transformation equals second mixed/context composite by preceding uniqueness and F102OrderMixedSquare_natTrans; does not imply arbitrary raw F54 observer soundness."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuWitnessedGrothendieckSourceEquivalenceV5_288.lean",
+      "source_blob": "f10ba98619d93b986972d3368592c6ff1db443e5",
+      "line": 233,
+      "name": "c60F122WitnessedF47Totals_curvedSourceObstruction",
+      "id": "6fa723b696d201f2eb2c10137b026ce069b454329c21b722f436d597eb98beb1",
+      "signature_digest": "4bc72add735b35cfd00b82765817b04e8a579b532229774af3a85f8b810bb035",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Witnessed F47 total source equivalence does not eliminate curvature, gauge obstruction or two old-source nonlifts; combines prior F112 total/path results. Distinct from route context-depth observer."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60AtomicSourceRigidityV5_187.lean",
+      "source_blob": "892fcaa7f856c2fb346daabc4e8abd0c645dedeb",
+      "line": 142,
+      "name": "c60F39AtomicSource_squareCharge_zero",
+      "id": "2facbeb71e312fd98be329b8219b86fb1cfc9678c615fdf6cf789a05abb6fe28",
+      "signature_digest": "b2b08c583d4e32616a1058741eb547437991571db0afd1a186e14b63a09d6e2c",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "For original nine-constructor PresentedCell and atomic starting route, square charge zero by induction; the atomic hypothesis excludes contexts/pentagon/square. Not raw F54 signed cast/rotation charge at unrestricted context depth."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55NonneutralBraidingTransportV5_177.lean",
+      "source_blob": "6e19346d69be3b2462956bb8ef2211155dfa9b04",
+      "line": 229,
+      "name": "c60F29BraidedSource_components",
+      "id": "0371411408a3b08568c134389c9c49b453ab1f729a36d8a20b1a66119a95e3f9",
+      "signature_digest": "8cf4370225f6bc8f7b03465d15a3fe90ba307f78a171e8e1753715069cb9fad5",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "For original F55 cell and two ZMod 2 braid parameters, target charge unchanged and phase shifted by product; simp/rfl. Not a Nat→Int context-weight law; do not erase phase."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55ParityMonoidalProjectionV5_179.lean",
+      "source_blob": "76ffcfcbb36f973c15da6bf08bf243c829f15602",
+      "line": 285,
+      "name": "c60F31ParityBraidedSource_components",
+      "id": "3512691917b7a3d4d531315c09d77a9443f6d37a1ab2d2fdfd414e21c6857127",
+      "signature_digest": "6815a8e2290e8a91e0dae2f82cdcb9913091c238c37b565aa12951792607de07",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Parity projection returns original charge and phase for a braided original F55 source via F29 and phase membership; a target projection, not preservation on genuine native F54 routes."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55SourcePhaseLockedAtlasV5_175.lean",
+      "source_blob": "66727688c3ae64ca6d0dc3e153f54e3e825343a9",
+      "line": 224,
+      "name": "c60F55SourceNative_phase_eq_F58SquareParity",
+      "id": "5c584f164197f4ca57d62e1730e882b219b4d18c42913369b1b4ea2ed7c7b92b",
+      "signature_digest": "421829053f91ac200e13618a33240cafacc4d61bc1e7b42fa6301dc04fa9620f",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Original F55 source target phase equals parity of F58 square-charge coordinate using phase membership and braidedPhase_charge_eq_F58. Does not classify depth-dependent weights on F54 route."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55SourcePhaseLockedAtlasV5_175.lean",
+      "source_blob": "66727688c3ae64ca6d0dc3e153f54e3e825343a9",
+      "line": 251,
+      "name": "c60F55SourceNative_eq_iff_F58Charge_eq",
+      "id": "2ec5f08b8eac90e9a23d07efe3662cd9beadd477a7f47b92c42cd23ee5e7a05f",
+      "signature_digest": "71ecadbbff42f67847e5a08e2bf1c6d606ab24b897754f63a109ea710aa68ab9",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "For parallel original F55 cells, target equality iff F58 generatorCharge interpretation equality via GradedThreeCell.ext and phase parity. This is equality of evaluated target, not raw source equality or construction of witnesses from numerical equality."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55SourceSquareRigidityV5_168.lean",
+      "source_blob": "c296cc4a10d52fdaa8917a209dcdbac088c0e725",
+      "line": 176,
+      "name": "C60F55SquareWord.toOriginalF55",
+      "id": "cf395d9132afbac2938424c91128424071b4a4739631cc4ffd32cbf4904e877b",
+      "signature_digest": "46bb560bd45a34eacb389431b4b7108dd456e4efb1b8bb5f6af496dc58dd319f",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Typed recursive interpretation of boolean-indexed square-only words to original F55 ident/disjointSquare/symm/trans. No native P92B naturality or observer on route contexts."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55SourceSquareRigidityV5_168.lean",
+      "source_blob": "c296cc4a10d52fdaa8917a209dcdbac088c0e725",
+      "line": 236,
+      "name": "C60F55SquareWord.fixedBoundary_charge_phase",
+      "id": "b50339d278a6d2872ad3966bca4bd753bbb17bb67c6525940fe1151b6c90a9be",
+      "signature_digest": "e3e8cdc5e91682d20d7b4a194dd4a63c74675b12c08af7200c6de29b5cfeaf0a",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Fixed false→true square word interpreted at original F55 braidedPhase target has charge (0,1), phase 1 via braided rigidity. This retains the square-only fixed-boundary obstruction; not a depth recursion on F54."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60F55SourceWhiskeringInterchangeV5_176.lean",
+      "source_blob": "bf8b4370e44c36ff374499d72b86a3d62b10ca9d",
+      "line": 373,
+      "name": "c60F55SourceHorizontalInterchange_components",
+      "id": "0404758d03c8ed10fedc220a59c5fa804b38508f80fbf67502f927cf86949444",
+      "signature_digest": "eb35c18ca7cc26a2d289a98cfa12d5428cbe6ac90035007fd69a9aebb0ee6238",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "For two typed original F55 cells, left/right horizontal composition has equal charge and phase in evaluated target via Subtype.val and congrArg. Not raw F54 route equality, nor unconditional native higher interchange, nor depth-weight classifier."
+    }
+  ],
+  "batch_reviewed_count": 18,
+  "batch_distinct_scope_count": 18,
+  "batch_prerequisite_count": 0,
+  "cumulative_reviewed_count": 155,
+  "cumulative_prerequisite_count": 44,
+  "cumulative_distinct_scope_count": 111,
+  "remaining": 125,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "novelty_certified": false,
+  "proof_authority": false
+}
