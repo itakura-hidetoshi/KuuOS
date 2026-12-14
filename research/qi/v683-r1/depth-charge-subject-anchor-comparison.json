@@ -1,0 +1,689 @@
+{
+  "schema": "kuuos.qi.v683.r2.subject-anchor-comparison.v1",
+  "status": "67_SUBJECT_ANCHORS_COMPARED_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "subject": {
+    "artifact": 16708264774,
+    "member": "subject-receipt.json",
+    "query": "C60 F45 P92B depth charge context route naturality",
+    "receipt_digest": "2e99223086ee2404740ae9f0049d9fd36310e4682d85125dfb5a5939fdfc9333",
+    "anchor_rows_digest": "2fe4ce16c0bc1852d67304fd2fb0bc4883eb42aa1e0551d824fb00527e3ff7e7",
+    "anchor_count": 67,
+    "anchor_index_base": 0
+  },
+  "method": "Recomputed subject receipt digest; rehashed each of 15 archived exact source blobs and SHA-256 and matched current catalog. All 67 anchors matched unique declaration lines in catalog; none identical to 280 worklist rows by (path, blob, line). Source-local statement, assumption and relevant proof-clause comparison, no new Lean invocation. Use these exact subject receipt anchors, not a different future query, for any later gate rejoin.",
+  "anchor_comparisons_by_source": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingNativeC60GaugeV3_4.lean",
+      "source_blob": "836a0cccc0263e33d652da6b9391e4d5c07cb368",
+      "anchor_subset_digest": "7c3a382d4c34bd0c8fc4d4595cef9f0d707f7740cfae04ca26d9d1ea709f223e",
+      "assumptions_comparison": "Finite five-phase chart and original C60 slots.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 0,
+          "line": 58,
+          "declaration": "nativeC60GaugeSlot_injective",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Slot index equality reduces to injectivity of rotation(frame v)."
+        },
+        {
+          "anchor_index": 1,
+          "line": 116,
+          "declaration": "nativeC60GaugeSlot_surjective",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Every slot has inverse-rotation preimage of slotIndex; nativeC60SlotIndex_injective."
+        },
+        {
+          "anchor_index": 2,
+          "line": 106,
+          "declaration": "nativeC60Gauge_sheng_ke_distinct",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Rotation by 1 differs from rotation by 2, using generation_ne_control."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingPentagonUnifiedV3_5.lean",
+      "source_blob": "c1b8a0997804efc10cccc44bc8432a2441e37f58",
+      "anchor_subset_digest": "21a5de2b43b386ed2627608773b7e0b07e1e487317d8c6c6e0b32baf60ce1e80",
+      "assumptions_comparison": "FivefoldIndex, physical slot/edge maps and separate GK5 categorical equivalence receivers.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 3,
+          "line": 43,
+          "declaration": "fivefoldSlotEquiv",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Actual phase-slot equivalence via inverse subtracting frame, abel."
+        },
+        {
+          "anchor_index": 4,
+          "line": 63,
+          "declaration": "fivefoldSlot_successor",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Physical slotNext corresponds to phase +1 by slot index injectivity."
+        },
+        {
+          "anchor_index": 5,
+          "line": 83,
+          "declaration": "fivefoldSide_endpoints",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Physical side endpoint pair is consecutive phase darts via successor theorem."
+        },
+        {
+          "anchor_index": 6,
+          "line": 135,
+          "declaration": "fivefoldPhysicalEdge_joins",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Actual physical edge joins categorical endpoints in either orientation; disjunction retained."
+        },
+        {
+          "anchor_index": 7,
+          "line": 255,
+          "declaration": "fivefoldCategoricalPentagon",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Whole NatIso three-edge and two-edge composite equality for four supplied equivalence families, by GK5X pentagon."
+        },
+        {
+          "anchor_index": 8,
+          "line": 273,
+          "declaration": "fivefoldDirectPhi_allEdges",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Five whole categorical squares commute for typed tree via GK5Y theorem; not raw F54 route equality."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5ADFivePhaseHolonomyV3_7.lean",
+      "source_blob": "4ef1153c2d6f42eeaa86cffca59ed3829fa0a62a",
+      "anchor_subset_digest": "1bd622198637125cac26aae4dd2e32ecf271aadefc6495c0f3ad6360e37241d1",
+      "assumptions_comparison": "Five-phase reindexing, original physical sides and whole NatIso observations.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 9,
+          "line": 66,
+          "declaration": "fivefoldPhasePhysicalFive_closed",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Five slotNext operations return to original slot by fivefold phase index identity."
+        },
+        {
+          "anchor_index": 10,
+          "line": 82,
+          "declaration": "fivefoldPhaseLastPhysicalSide_closed",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Fifth side joins phase p+4 dart to p, since +5=0."
+        },
+        {
+          "anchor_index": 11,
+          "line": 315,
+          "declaration": "fivefoldPhysicalAllFivePhi_five_whole",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Conjunction of five DirectPhi whole compatibility equations under fivefold reindex and exact source/target transports; uses five previously proven component theorems."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveStageTypedShell.lean",
+      "source_blob": "8fe81aefb66486a906fee90c53a835eb99b8dccf",
+      "anchor_subset_digest": "24f7f3139fb89d246fe028c0ba3c68dbe52a6619f610b0488af951c2fa316dfd",
+      "assumptions_comparison": "Actual five-stage K5 shell on physical north polygon.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 12,
+          "line": 454,
+          "declaration": "northK5TypedVertex",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Instantiates nativeK5TypedVertex with five real north stages and Fin 14 index."
+        },
+        {
+          "anchor_index": 13,
+          "line": 460,
+          "declaration": "northK5TypedVertex_physical_five_sectors",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Each of fourteen typed vertices retains the original ordered five sectors, by fin_cases/rfl."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "source_blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "anchor_subset_digest": "8de5b5f31ab05b68f969aaed043c3fe6a192d83ef215e28e65d5f8e8a182148e",
+      "assumptions_comparison": "AQ 15D typed quotient on fourteen-cell fiber for supplied thirteen-cell W.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 14,
+          "line": 395,
+          "declaration": "nativeK5AQ_minimal_closed",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Any setoid containing history/count core and base critical pair and closed under both whiskers contains AQ relation; induction over finite context."
+        },
+        {
+          "anchor_index": 15,
+          "line": 446,
+          "declaration": "nativeK5AQPeiffer_quotient",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Left/right whisker commute on AQ quotient via actual typed Peiffer cell and Quotient.sound."
+        },
+        {
+          "anchor_index": 16,
+          "line": 498,
+          "declaration": "nativeK5AQ_factors_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Observer on fourteen-cell fiber descends iff preserves history/count core and every List Bool indexed AQ exchange; generic family criterion."
+        },
+        {
+          "anchor_index": 17,
+          "line": 518,
+          "declaration": "nativeK5AQ_noFiniteCoreFiller",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "For every finite context and depth no conservative core filler of given typed exchange, using history inequality."
+        },
+        {
+          "anchor_index": 18,
+          "line": 548,
+          "declaration": "nativeK5AQ_historyNoDescent",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Raw fourteen-history word cannot factor through AQ, by empty-context critical pair."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "source_blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "anchor_subset_digest": "5fe10dbfca27f9588574cb22397f6217033757e47d6133e7d71dc73e9adc236f",
+      "assumptions_comparison": "AR group quotient of fourteen-cell history word for AQ typed exchanges.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 19,
+          "line": 73,
+          "declaration": "nativeK5ARWordDefect_left",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Left frame multiplication cancels from group defect R⁻¹S."
+        },
+        {
+          "anchor_index": 20,
+          "line": 87,
+          "declaration": "nativeK5ARWordDefect_right",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Right frame conjugates defect; noncommutative order retained."
+        },
+        {
+          "anchor_index": 21,
+          "line": 198,
+          "declaration": "nativeK5ARHistoryKernel_eq_base",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "All context defect normal closure equals base normal closure by two inclusions."
+        },
+        {
+          "anchor_index": 22,
+          "line": 220,
+          "declaration": "nativeK5ARHistoryKernel_minimal",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Any normal subgroup containing all actual contextual defects contains kernel."
+        },
+        {
+          "anchor_index": 23,
+          "line": 276,
+          "declaration": "nativeK5ARGaugeHistory",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Quotient.lift of corrected word class through actual AQ cell soundness."
+        },
+        {
+          "anchor_index": 24,
+          "line": 367,
+          "declaration": "nativeK5ARHistoryLift_mk",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Group receiver preserving all indexed exchanges factors with computation on raw word by QuotientGroup.lift_mk'."
+        },
+        {
+          "anchor_index": 25,
+          "line": 329,
+          "declaration": "nativeK5ARWordClass_not_injective",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Corrected word projection noninjective by actual square-exchange distinct word pair."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PeifferNormalKernelExactDescent.lean",
+      "source_blob": "34c0f771e460f96e904cc9bc620f8edf450afd2b",
+      "anchor_subset_digest": "97ddd228d8138d99f9e8ef9a3e7d64ebb0df3179aca264091ced7257078a92d7",
+      "assumptions_comparison": "AS algebraic crossed module of 15D word defects.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 26,
+          "line": 162,
+          "declaration": "nativeK5ASCrossedModule",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Constructs boundary/action with equivariance and Peiffer laws from actual words."
+        },
+        {
+          "anchor_index": 27,
+          "line": 139,
+          "declaration": "nativeK5ASPeiffer_identity",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Kernel action by own boundary equals conjugation, Subtype.ext/rfl."
+        },
+        {
+          "anchor_index": 28,
+          "line": 229,
+          "declaration": "nativeK5ASPhysicalDefect_right_in_kernel",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Right-frame inverse action agrees with false::steps contextual defect, by Subtype.ext."
+        },
+        {
+          "anchor_index": 29,
+          "line": 269,
+          "declaration": "nativeK5AS_exact_at_history",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Boundary range equals corrected history quotient kernel."
+        },
+        {
+          "anchor_index": 30,
+          "line": 313,
+          "declaration": "nativeK5ASGroupHistoryDescent_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "For group hom f, AQ descent iff identifies actual base history critical pair; reverse uses normalClosure_le_normal and quotient group lift."
+        },
+        {
+          "anchor_index": 31,
+          "line": 357,
+          "declaration": "nativeK5ASGroupHistory_noDescent",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Receiver separating base critical histories cannot descend by iff."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "source_blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "anchor_subset_digest": "f1b55ec426295192996458b3e1b81ddab56e9bbdb9e6d4a6c0682c9fed5a5033",
+      "assumptions_comparison": "Finite left/right contexts on AQ fourteen-cell fiber, group-valued history.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 32,
+          "line": 79,
+          "declaration": "nativeK5ATContext_history",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "List Bool context gives left-frame * history * right-frame, list induction."
+        },
+        {
+          "anchor_index": 33,
+          "line": 139,
+          "declaration": "nativeK5ATRightContextWord_append",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Right-frame word reverses concatenation order, list induction."
+        },
+        {
+          "anchor_index": 34,
+          "line": 206,
+          "declaration": "nativeK5ATContext_defect",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Context defect conjugated by inverse right-frame gauge."
+        },
+        {
+          "anchor_index": 35,
+          "line": 247,
+          "declaration": "nativeK5ATCellDefect_context",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Actual AQ cell's typed defect under context equals Peiffer action."
+        },
+        {
+          "anchor_index": 36,
+          "line": 318,
+          "declaration": "nativeK5ATGroupReceiver_allContexts_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Group hom preserving base critical pair preserves every contextual pair, by history formula and map_mul."
+        },
+        {
+          "anchor_index": 37,
+          "line": 346,
+          "declaration": "nativeK5ATGroupReceiver_context_noDescent",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Separating any actual contextual pair prevents AQ factor, via quotient equality."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedFifteenNaturalityCoherenceBoundary.lean",
+      "source_blob": "051689ee1390dc4a5dec51ac80bdd450e0b5eeee",
+      "anchor_subset_digest": "55945da155c05035197db4f1c31a2ca89804a67461bed67df14b94e2377a4f78",
+      "assumptions_comparison": "AU typed fifteen-cell context composition/naturality and receivers.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 38,
+          "line": 123,
+          "declaration": "nativeK5AUComposition_defect_eq",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Two typed context-composition paths have equal kernel defect by Subtype.ext/rfl, not raw path equality."
+        },
+        {
+          "anchor_index": 39,
+          "line": 281,
+          "declaration": "nativeK5AUNaturality_defect_eq",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Source/target naturality paths have equal defect by Subtype.ext/rfl."
+        },
+        {
+          "anchor_index": 40,
+          "line": 348,
+          "declaration": "nativeK5AUTypeReceiver_descent_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Given core soundness and equality preserved under whisker, arbitrary observer descends iff base critical pair equal. AQ specific assumptions retained."
+        },
+        {
+          "anchor_index": 41,
+          "line": 380,
+          "declaration": "nativeK5AUGroupReceiver_allCells_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Group receiver respects every actual AQ 15-cell iff base critical histories identified; uses actual factor and Quotient.sound."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5TripleGaugeBridge.lean",
+      "source_blob": "e9bc8cf34d81351c55a95ebdba4c9752ba645fb4",
+      "anchor_subset_digest": "9e4bed1109290eadabfaf00c67e84fa8f6ed6dcf063ef89ff03cb1b9dcce441d",
+      "assumptions_comparison": "Given north five typed stages, phase/incidence/gauge word observations.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 42,
+          "line": 56,
+          "declaration": "nativeC60NorthWuxingK5_threeGauge_obstructions",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Sheng +1, ke +2; gauge curvature invariant, shadow zero, NCount 1, no typed normal closure membership, from prior bridge."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60NorthWuxingK5ActualFiveStageGauge.lean",
+      "source_blob": "2e6d06993abdc962ca5ef9003fb43db6692fd4a4",
+      "anchor_subset_digest": "cb14c48872c092a424172811c7a01855a4510d88c3001d3719b801c2d973357b",
+      "assumptions_comparison": "Concrete north five-stage source.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 43,
+          "line": 29,
+          "declaration": "nativeC60NorthWuxingK5_actualFiveStage_obstruction",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Specializes triple gauge theorem to actual five north stages."
+        },
+        {
+          "anchor_index": 44,
+          "line": 64,
+          "declaration": "nativeC60NorthWuxingK5_actualFiveSectors_and_gauge",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Retains five-sector list and NCount 1 / nonmembership at each of fourteen typed vertices."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FourteenCellNonabelianPasting.lean",
+      "source_blob": "928b6f5bdb59c6ba74fbb8122666fc6e274f4d7c",
+      "anchor_subset_digest": "f2ca1e67b42fde4fd815561fa6378ff3a7f6a89b3fd3d3aa332f3f61c2c03de4",
+      "assumptions_comparison": "Raw fourteen-cell syntax, free-group history and conservative tower.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 45,
+          "line": 45,
+          "declaration": "NativeK5StructuralFourteenCell.historyWord",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Core maps to 1, squareExchange letter, inverse/group product, special conjugation under thirteenSymmRespect; structurally recursive."
+        },
+        {
+          "anchor_index": 46,
+          "line": 186,
+          "declaration": "nativeK5FourteenPasting_integerBlind",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Two pasting orders have identical squareCount by rfl."
+        },
+        {
+          "anchor_index": 47,
+          "line": 208,
+          "declaration": "nativeK5FourteenSquareExchange_pastingWord_ne",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Actual exchange pair yields noncommuting word products."
+        },
+        {
+          "anchor_index": 48,
+          "line": 223,
+          "declaration": "nativeK5FourteenSquareExchange_pastingRaw_ne",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Raw proof inequality follows by congrArg historyWord."
+        },
+        {
+          "anchor_index": 49,
+          "line": 236,
+          "declaration": "nativeK5Fourteen_noFiniteCoreFiller",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Given unequal thirteen-cell histories, all finite conservative closures fail to fill by invariant tower theorem."
+        },
+        {
+          "anchor_index": 50,
+          "line": 258,
+          "declaration": "nativeK5Fourteen_noFiniteCoreRetraction",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Actual independently adjoined fourteen-cell cannot retract into any finite conservative tower under history inequality."
+        },
+        {
+          "anchor_index": 51,
+          "line": 314,
+          "declaration": "nativeK5PentagonatorFifteen_history_ne",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Specialization to actual five-stage pentagonator exchange, unequal histories."
+        },
+        {
+          "anchor_index": 52,
+          "line": 320,
+          "declaration": "nativeK5PentagonatorFifteen_raw_ne",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Same five-stage actual fourteen-cell pair has raw inequality."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AFPhysicalCategoricalObstructionV3_9.lean",
+      "source_blob": "8af5aec40f0e26c104602171048752359b3d0602",
+      "anchor_subset_digest": "747ac876f471e1569bd74ec6c6e48ef79e714c5c446990e93bf300540711121f",
+      "assumptions_comparison": "Phase-dart and WuxingShift path observations.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 53,
+          "line": 54,
+          "declaration": "fivefoldOriginalDart_phase_injective",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Physical dart equality implies phase equality via slot and incidentDart injectivity."
+        },
+        {
+          "anchor_index": 54,
+          "line": 101,
+          "declaration": "fivefoldGK5AFBothReverseObstructions",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Two designated categorical edges e04/e43 cannot match physical forward endpoints."
+        },
+        {
+          "anchor_index": 55,
+          "line": 129,
+          "declaration": "fivefoldGK5AFHistoryFactor_noFaithfulReturn",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Any readout factoring through WuxingShift not injective on supplied mixed typed paths, equal shifts and distinct paths."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5AGOriginalNorthHistoryDescentV4_0.lean",
+      "source_blob": "da532424d1331294d9f1f137e97da55eea4b271e",
+      "anchor_subset_digest": "17ff72dd4982eaa5bac52f8b524ab20d09ec4ca5e9af1d844ddf6cd336fe4dec",
+      "assumptions_comparison": "Original physical north history, P92B classes, whole NatIso readouts with supplied category equivalences.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 56,
+          "line": 70,
+          "declaration": "fivefoldGK5AGNorthRealParallelEvidence",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Conjoins physical fifth-edge endpoint, distinct F54 long/short, equal P92B classes, nonempty parallel categorical evidence and reversed-edge obstructions."
+        },
+        {
+          "anchor_index": 57,
+          "line": 112,
+          "declaration": "fivefoldGK5AGNorthRotationCount_noPhysicalP92Descent",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Unweighted rotationCount cannot factor even with fixed physical dart pair and P92B class; reduces to prior noP92Descent. Not the signed cast-minus-rotation invariant."
+        },
+        {
+          "anchor_index": 58,
+          "line": 169,
+          "declaration": "fivefoldGK5AGNorthPhysicalP92Whole_not_injective",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Assuming interpret sends long/short to specified equal whole NatIso paths, joint readout noninjective via actual distinct routes."
+        },
+        {
+          "anchor_index": 59,
+          "line": 216,
+          "declaration": "fivefoldGK5AGNorthNoWholeHistoryRecovery",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "No recovery left inverse for that readout under same hypotheses, follows noninjectivity."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77C60GaugeOriginalSourceBridgeV5_99.lean",
+      "source_blob": "1cb4ef177ada5f15f0faf53876cc046c1e6c35e8",
+      "anchor_subset_digest": "da01e4e348fd235f1d30e804b1c01965cf3b4515a8f5c665dc094dffb7bfbb28",
+      "assumptions_comparison": "Original old18D typed primitive unit payload, compensated physical C60 gauge observations.",
+      "anchor_comparisons": [
+        {
+          "anchor_index": 60,
+          "line": 105,
+          "declaration": "selectedV599C60GaugeSlot_covariant",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Compensated phase/frame shift preserves slot by index injectivity and abel."
+        },
+        {
+          "anchor_index": 61,
+          "line": 117,
+          "declaration": "selectedV599C60GaugeDart_covariant",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Preserves physical dart via slot covariance."
+        },
+        {
+          "anchor_index": 62,
+          "line": 131,
+          "declaration": "selectedV599C60GaugeSide_covariant",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Preserves physical around-edge by slot covariance."
+        },
+        {
+          "anchor_index": 63,
+          "line": 142,
+          "declaration": "selectedV599C60ContextSide_endpoints",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Context-selected side has physical dart and slotNext incident dart endpoints by rfl."
+        },
+        {
+          "anchor_index": 64,
+          "line": 196,
+          "declaration": "selectedV599C60OriginalJointObservation_eq_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Under two supplied original primitive-unit hypotheses, joint observation equal iff unit-free terms and raw payloads equal, via reverseLeft_jointEq_iff."
+        },
+        {
+          "anchor_index": 65,
+          "line": 252,
+          "declaration": "selectedV599C60Compensated_jointEq_iff",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "Same conditional injectivity after independently compensated frame shifts."
+        },
+        {
+          "anchor_index": 66,
+          "line": 273,
+          "declaration": "selectedV599C60PhysicalShadow_notRawFaithful",
+          "relation": "distinct_scope",
+          "reason": "Different source/observer from arbitrary F54 cast-minus-rotation weight at route nesting depth; retain the actual theorem and its conditions.",
+          "conclusion_comparison": "With supplied actual primitive unit, strict and reversed strict share physical slot/side and payload history, yet brackets/raw values differ."
+        }
+      ]
+    }
+  ],
+  "reviewed": 67,
+  "distinct_scope": 67,
+  "unreviewed_anchors": 0,
+  "lower_gate_remaining": {
+    "separate_literal_source_files": 27,
+    "subject_underlying_lexical_source_files": 30,
+    "kernel_matches_and_request_binding": "UNREVIEWED_AS_ACTUAL_REQUEST",
+    "previous_root_worklist": 475,
+    "previous_transport_worklist": 440
+  },
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
