@@ -1,0 +1,30 @@
+{
+  "adoption": false,
+  "artifact_digest": "b46f9d48e695df8f061436ba2bef62ceacd6ac81f7b1b8410d42f93a54113cb0",
+  "artifact_id": "16727240969",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "178c969039af86d3060e2e5c4fb499e3ef945c98",
+  "evidence_tree": "cabd4b851f63a4b51fdb83ee3d5fd6c81a61dda1",
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "3efcba243fb5fb36685ed44cb4771ebaa9c8719230d56fc29c6f7b3b13628484"
+  },
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_worker_trials": 0,
+  "observed_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "obstruction": null,
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49234542430",
+  "runner": "GitHub Actions 1000449639",
+  "status": "R49_QUALIFIED_MODEL_SANDBOX_PASS",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "success",
+    "UPLOAD": "success"
+  },
+  "tested_head": "2128f6070f00b7581056593276cfc92aa455cffd"
+}
