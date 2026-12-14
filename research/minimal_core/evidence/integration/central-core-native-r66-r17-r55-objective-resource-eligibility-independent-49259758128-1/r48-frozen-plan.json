@@ -1,0 +1,732 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "all_forecast_digest": "7a02ec393f428a8005a45a102b6265e68e416cc16fd1602069bc3fc92320f676",
+  "authority": false,
+  "certified_forecast_receipt_blobs": [
+    "e1e3710940ce959ac5ba5db401b16cba039b198c",
+    "bd99f6d7c112d65f314a161d8b43181920bca574"
+  ],
+  "certified_input_sha256": "512a5880a7080ebf700175e5ceda4f7822616642877d0661c32b1dde097d5340",
+  "certified_report_sha256": "4896f22c50cd44107a8ad5076e7692922f42a92be725a94d9ed2c9c711d0d77a",
+  "checkpoint_digest": "d00cf8ff7b2d3ecb584574c8f246363bfd718c0b34e423df5d71a2cef2c82398",
+  "context_model_choices": [
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "view": "ALL_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "view": "ALL_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "view": "ALL_RAW"
+    },
+    {
+      "context_action": "NO_CHANGE",
+      "model": "DIRICHLET_COUNT_111",
+      "view": "ALL_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "context_action": "NO_CHANGE",
+      "model": "DIRICHLET_COUNT_111",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "context_action": "REQUEST_MODE_DIAGNOSTIC",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "context_action": "NO_CHANGE",
+      "model": "DIRICHLET_COUNT_111",
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "cycle": 7,
+  "execution_permission": false,
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "identity": {
+    "boot": "e2d68502-5087-492f-a6a6-2fbfb6483b9f",
+    "runner": "GitHub Actions 1000449670"
+  },
+  "inner_executor_plan_digest": "cd73c8416e272373361d47f036eeae7d097c35b53f884d2016450b5ca661b503",
+  "memory_head": "1c747ade6746ace12bf62c46a2cd00b4b39885305b01ac99caf6d8949ca7317a",
+  "model_adoption": "HOLD",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "packet_digest": "67d8969e9d35c9a20f352250bfa0fcbc3c826614fa8f479ee42d2c56da3044c6",
+  "performance_certified": false,
+  "production_activation": false,
+  "prospective_outcomes_observed": 0,
+  "protocol": {
+    "action": "FIXED_RESEARCH_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "model_choice_not_dispatch_authority": true,
+    "pairs": 2,
+    "preexisting_executor_required": true,
+    "profile": "COMPACT_TRIAL",
+    "worker_trials": 4
+  },
+  "run_id": 49259758128,
+  "schema": "r48-prospective-plan-v1",
+  "target_forecasts": [
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.653410787161,
+      "both_pass_probability": "1048577/1638425",
+      "cost_penalty": 0.025084768785,
+      "cycle": 7,
+      "diagnostic_efe": 1.129720930174,
+      "expected_cpu_usec": "671816341/2",
+      "expected_information_gain_nats": 1.2674987e-05,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "65552/1638425",
+        "8/25",
+        "1048577/1638425"
+      ],
+      "posterior": {
+        "high_latent_weight": "65536/65537",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "0"
+      },
+      "preference_cross_entropy_nats": 1.104648836376,
+      "probabilities_decimal": [
+        0.040009155134,
+        0.32,
+        0.639990844866
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 12,
+      "training_digest": "8f5201e20ec398fe5c132e92bc3780ee322d81968ad52e7f55ebd5280e87c4ea",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "ALL_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.626802785303,
+      "both_pass_probability": "1419889/2088425",
+      "cost_penalty": 0.025084768785,
+      "cycle": 7,
+      "diagnostic_efe": 1.054906222646,
+      "expected_cpu_usec": "671816341/2",
+      "expected_information_gain_nats": 0.000153264731,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "167314/2088425",
+        "6/25",
+        "1419889/2088425"
+      ],
+      "posterior": {
+        "high_latent_weight": "83521/83537",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/4"
+      },
+      "preference_cross_entropy_nats": 1.029974718593,
+      "probabilities_decimal": [
+        0.080114919138,
+        0.24,
+        0.679885080862
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 12,
+      "training_digest": "8f5201e20ec398fe5c132e92bc3780ee322d81968ad52e7f55ebd5280e87c4ea",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "ALL_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.592779047342,
+      "both_pass_probability": "23331/32425",
+      "cost_penalty": 0.025084768785,
+      "cycle": 7,
+      "diagnostic_efe": 0.980227548215,
+      "expected_cpu_usec": "671816341/2",
+      "expected_information_gain_nats": 0.000610653139,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "3906/32425",
+        "4/25",
+        "23331/32425"
+      ],
+      "posterior": {
+        "high_latent_weight": "1296/1297",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/2"
+      },
+      "preference_cross_entropy_nats": 0.955753432569,
+      "probabilities_decimal": [
+        0.120462606014,
+        0.16,
+        0.719537393986
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 12,
+      "training_digest": "8f5201e20ec398fe5c132e92bc3780ee322d81968ad52e7f55ebd5280e87c4ea",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "ALL_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.640848040848,
+      "both_pass_probability": "2/5",
+      "cost_penalty": 0.025084768785,
+      "cycle": 7,
+      "diagnostic_efe": 1.546785364857,
+      "expected_cpu_usec": "671816341/2",
+      "expected_information_gain_nats": 0.032163626161,
+      "mode": "normal",
+      "model": "DIRICHLET_COUNT_111",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "2/15",
+        "7/15",
+        "2/5"
+      ],
+      "posterior": {
+        "alpha": [
+          2,
+          7,
+          6
+        ],
+        "kind": "DIRICHLET_COUNT"
+      },
+      "preference_cross_entropy_nats": 1.553864222233,
+      "probabilities_decimal": [
+        0.133333333333,
+        0.466666666667,
+        0.4
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 12,
+      "training_digest": "8f5201e20ec398fe5c132e92bc3780ee322d81968ad52e7f55ebd5280e87c4ea",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "ALL_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.653299699786,
+      "both_pass_probability": "65537/102425",
+      "cost_penalty": 0.02481205928,
+      "cycle": 7,
+      "diagnostic_efe": 1.129515172152,
+      "expected_cpu_usec": "3651792690/11",
+      "expected_information_gain_nats": 0.000202709753,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "4112/102425",
+        "8/25",
+        "65537/102425"
+      ],
+      "posterior": {
+        "high_latent_weight": "4096/4097",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "0"
+      },
+      "preference_cross_entropy_nats": 1.104905822625,
+      "probabilities_decimal": [
+        0.040146448621,
+        0.32,
+        0.639853551379
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 11,
+      "training_digest": "898783fcf5c8dea62daecaf3af391d5bd915749fffef54fd2983881e30d39d60",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.626303556193,
+      "both_pass_probability": "83537/123025",
+      "cost_penalty": 0.02481205928,
+      "cycle": 7,
+      "diagnostic_efe": 1.0550984953,
+      "expected_cpu_usec": "3651792690/11",
+      "expected_information_gain_nats": 0.001298954053,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "9962/123025",
+        "6/25",
+        "83537/123025"
+      ],
+      "posterior": {
+        "high_latent_weight": "4913/4921",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/4"
+      },
+      "preference_cross_entropy_nats": 1.031585390073,
+      "probabilities_decimal": [
+        0.080975411502,
+        0.24,
+        0.679024588498
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 11,
+      "training_digest": "898783fcf5c8dea62daecaf3af391d5bd915749fffef54fd2983881e30d39d60",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.591911712258,
+      "both_pass_probability": "3891/5425",
+      "cost_penalty": 0.02481205928,
+      "cycle": 7,
+      "diagnostic_efe": 0.981240978167,
+      "expected_cpu_usec": "3651792690/11",
+      "expected_information_gain_nats": 0.003634096628,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "666/5425",
+        "4/25",
+        "3891/5425"
+      ],
+      "posterior": {
+        "high_latent_weight": "216/217",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/2"
+      },
+      "preference_cross_entropy_nats": 0.960063015515,
+      "probabilities_decimal": [
+        0.122764976959,
+        0.16,
+        0.717235023041
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 11,
+      "training_digest": "898783fcf5c8dea62daecaf3af391d5bd915749fffef54fd2983881e30d39d60",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.617463687107,
+      "both_pass_probability": "5/14",
+      "cost_penalty": 0.02481205928,
+      "cycle": 7,
+      "diagnostic_efe": 1.624603500743,
+      "expected_cpu_usec": "3651792690/11",
+      "expected_information_gain_nats": 0.034292874066,
+      "mode": "normal",
+      "model": "DIRICHLET_COUNT_111",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "1/7",
+        "1/2",
+        "5/14"
+      ],
+      "posterior": {
+        "alpha": [
+          2,
+          7,
+          5
+        ],
+        "kind": "DIRICHLET_COUNT"
+      },
+      "preference_cross_entropy_nats": 1.634084315529,
+      "probabilities_decimal": [
+        0.142857142857,
+        0.5,
+        0.357142857143
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 11,
+      "training_digest": "898783fcf5c8dea62daecaf3af391d5bd915749fffef54fd2983881e30d39d60",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.653299699786,
+      "both_pass_probability": "65537/102425",
+      "cost_penalty": 0.024548992625,
+      "cycle": 7,
+      "diagnostic_efe": 1.129252105497,
+      "expected_cpu_usec": "1640964969/5",
+      "expected_information_gain_nats": 0.000202709753,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "4112/102425",
+        "8/25",
+        "65537/102425"
+      ],
+      "posterior": {
+        "high_latent_weight": "4096/4097",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "0"
+      },
+      "preference_cross_entropy_nats": 1.104905822625,
+      "probabilities_decimal": [
+        0.040146448621,
+        0.32,
+        0.639853551379
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 10,
+      "training_digest": "f7c4e1943c22f78e41c1978ea85da3db62506b333d82fb40d1c9e12b60b31751",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.626303556193,
+      "both_pass_probability": "83537/123025",
+      "cost_penalty": 0.024548992625,
+      "cycle": 7,
+      "diagnostic_efe": 1.054835428645,
+      "expected_cpu_usec": "1640964969/5",
+      "expected_information_gain_nats": 0.001298954053,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "9962/123025",
+        "6/25",
+        "83537/123025"
+      ],
+      "posterior": {
+        "high_latent_weight": "4913/4921",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/4"
+      },
+      "preference_cross_entropy_nats": 1.031585390073,
+      "probabilities_decimal": [
+        0.080975411502,
+        0.24,
+        0.679024588498
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 10,
+      "training_digest": "f7c4e1943c22f78e41c1978ea85da3db62506b333d82fb40d1c9e12b60b31751",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.591911712258,
+      "both_pass_probability": "3891/5425",
+      "cost_penalty": 0.024548992625,
+      "cycle": 7,
+      "diagnostic_efe": 0.980977911511,
+      "expected_cpu_usec": "1640964969/5",
+      "expected_information_gain_nats": 0.003634096628,
+      "mode": "normal",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "666/5425",
+        "4/25",
+        "3891/5425"
+      ],
+      "posterior": {
+        "high_latent_weight": "216/217",
+        "kind": "TWO_HYPOTHESIS",
+        "rho": "1/2"
+      },
+      "preference_cross_entropy_nats": 0.960063015515,
+      "probabilities_decimal": [
+        0.122764976959,
+        0.16,
+        0.717235023041
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 10,
+      "training_digest": "f7c4e1943c22f78e41c1978ea85da3db62506b333d82fb40d1c9e12b60b31751",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "ambiguity_nats": 0.629401154401,
+      "both_pass_probability": "5/13",
+      "cost_penalty": 0.024548992625,
+      "cycle": 7,
+      "diagnostic_efe": 1.570332883413,
+      "expected_cpu_usec": "1640964969/5",
+      "expected_information_gain_nats": 0.036877288014,
+      "mode": "normal",
+      "model": "DIRICHLET_COUNT_111",
+      "no_change_efe": 1.38629436112,
+      "outcome_probabilities": [
+        "2/13",
+        "6/13",
+        "5/13"
+      ],
+      "posterior": {
+        "alpha": [
+          2,
+          6,
+          5
+        ],
+        "kind": "DIRICHLET_COUNT"
+      },
+      "preference_cross_entropy_nats": 1.582661178801,
+      "probabilities_decimal": [
+        0.153846153846,
+        0.461538461538,
+        0.384615384615
+      ],
+      "profile": "COMPACT_TRIAL",
+      "training_count": 10,
+      "training_digest": "f7c4e1943c22f78e41c1978ea85da3db62506b333d82fb40d1c9e12b60b31751",
+      "training_ids": [
+        "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+        "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+        "0e22882e2cb4f205bda250cac53572f3ad2ead1eeb2c9169987988403ccec99a",
+        "ff178b4a3270e92c2197258c6694086fbbb617f9566622880a7175819abe4931",
+        "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+        "732a55396519e7c2d3912f90c0bd4c4fe607a3058ce96447cf1240880171c5d4",
+        "8d745bfa1af9f53c883adac2a0fb2a844bcc8724e8b269891f81a375f9c2b7da",
+        "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87"
+      ],
+      "view": "INHERITED_STRICT"
+    }
+  ]
+}
