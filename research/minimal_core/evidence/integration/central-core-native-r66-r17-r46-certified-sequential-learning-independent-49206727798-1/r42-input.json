@@ -1,0 +1,166 @@
+{
+  "audits": [
+    {
+      "kind": "sandbox",
+      "members": 10,
+      "receipt_blob": "4935a02778c266b3992f2d0f158f10a2b079a45a",
+      "sha256": "cc9e31c0462a9d75ed7e192226465f5361089d8eb401385957d6ee90702bc008",
+      "tree": "a31310f06d302a1ef8d97384f49dfc2e060fd019"
+    },
+    {
+      "kind": "independent",
+      "members": 16,
+      "receipt_blob": "afef86ee46b302b0d4ff3a982f4d2e97cdd36c0b",
+      "sha256": "7139dece6c48aa786a71f55c18b9cf1f24b4c8c08e30a53bf79ccab3bd1eb990",
+      "tree": "b247dcf6875a5f69d3eeae7409add2d8479b9379"
+    }
+  ],
+  "base_journal_head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+  "base_plan_digest": "803b6eb68cd7ac07149e2b22c5123d4eab1ba6038282f9d1ea6ab0f832078173",
+  "current_identity": {
+    "boot": "c77724c6-90c1-4724-8a85-2790bc9ab2d6",
+    "runner": "GitHub Actions 1000449594"
+  },
+  "demand": {
+    "cycle": 1,
+    "origin": "AUDITED_R40",
+    "peak_bytes": 1622391,
+    "peak_entries": 2,
+    "root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "signature": "8d90f67c7eea994a5253a0aacda0c7b1848e51744c21ce6dbba43638d81aa251"
+  },
+  "r41_replay_sha256": "fb9d9c2121c6a6f95443290f5b176d169bb2a0adcadb94a377b1f2b7ed8a3d23",
+  "root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "rows": [
+    {
+      "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+      "cycle": 0,
+      "eligible_from": 1,
+      "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 79589553,
+          "candidate_cpu_usec": 75019413,
+          "pass_margin": true
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 79428005,
+          "candidate_cpu_usec": 75400268,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 81461595,
+          "candidate_cpu_usec": 76658894,
+          "pass_margin": true
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 82239964,
+          "candidate_cpu_usec": 77095147,
+          "pass_margin": true
+        }
+      },
+      "profile": "R39_WIDE",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R39_SANDBOX"
+    },
+    {
+      "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+      "cycle": 0,
+      "eligible_from": 1,
+      "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 73152757,
+          "candidate_cpu_usec": 69607953,
+          "pass_margin": false
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 73678807,
+          "candidate_cpu_usec": 68982593,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 74829448,
+          "candidate_cpu_usec": 71850880,
+          "pass_margin": false
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 75005676,
+          "candidate_cpu_usec": 70114002,
+          "pass_margin": true
+        }
+      },
+      "profile": "R39_WIDE",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R39_INDEPENDENT_FAILURE"
+    },
+    {
+      "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+      "cycle": 1,
+      "eligible_from": 2,
+      "evidence_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 74435810,
+          "candidate_cpu_usec": 70264988,
+          "pass_margin": true
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 73950235,
+          "candidate_cpu_usec": 69359833,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 74721317,
+          "candidate_cpu_usec": 71519789,
+          "pass_margin": false
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 76029000,
+          "candidate_cpu_usec": 70977793,
+          "pass_margin": true
+        }
+      },
+      "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+      "profile": "COMPACT_TRIAL",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+    },
+    {
+      "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+      "cycle": 1,
+      "eligible_from": 2,
+      "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 93618566,
+          "candidate_cpu_usec": 89782014,
+          "pass_margin": false
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 94741282,
+          "candidate_cpu_usec": 89304333,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 95922221,
+          "candidate_cpu_usec": 90916779,
+          "pass_margin": true
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 98211712,
+          "candidate_cpu_usec": 91152638,
+          "pass_margin": true
+        }
+      },
+      "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+      "profile": "COMPACT_TRIAL",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+    }
+  ]
+}
