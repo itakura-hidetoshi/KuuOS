@@ -1,0 +1,62 @@
+/-!
+Append-only supplement to the 393-line v6.85 material, not a standalone
+candidate. Insert inside the existing namespace and noncomputable section
+after selectedV685GlobalNoThinningHom. Use the existing v6.21 unit rules,
+actual v6.58 generator and v6.23 flag counts. No new relation.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+-/
+
+/-- At any actual receiver, identity raw Four components have explicit
+naturalities from the existing vRight and vLeft Five constructors.
+No assumption that an arbitrary heterogeneous witness fibre is inhabited. -/
+def selectedV685SelfWitness (A : SelectedV671Steps F)
+    (q : SelectedV623Flag) : SelectedV685Local A A q where
+  raw e := .ident (F.obj (selectedV664Project.obj e) q).term
+  squares g := .trans (.vRight (A.step g q))
+    (.symm (.vLeft (A.step g q)))
+
+def selectedV685SelfGlobal (A : SelectedV671Steps F) :
+    SelectedV685Global A A :=
+  fun q => selectedV685SelfWitness A q
+
+theorem selectedV685SelfSquareWeight (A : SelectedV671Steps F)
+    (q : SelectedV623Flag) (g : SelectedV658Generator) :
+    selectedV685SquareWeight (selectedV685SelfWitness A q) g = 2 := by
+  rfl
+
+theorem selectedV685SelfThickSquareWeight (A : SelectedV671Steps F)
+    (q : SelectedV623Flag) (g : SelectedV658Generator) :
+    selectedV685SquareWeight (selectedV685Thicken
+      (selectedV685SelfWitness A q)) g = 5 := by
+  rfl
+
+/-- The physical two-cycle obstruction has actual objects even without
+assuming a supplied heterogeneous naturality witness. Both objects have
+the same lower lift. The higher compatible Hom types in BOTH directions
+are empty. The actual physical flag and generator are supplied by their
+certified positive finite cardinalities, not invented adjacency. -/
+theorem selectedV685SelfGlobalObstruction (A : SelectedV671Steps F) :
+    ∃ X Y : SelectedV685Global A A,
+      selectedV671Lift ((selectedV685WitnessEquiv A A).symm X) =
+        selectedV671Lift ((selectedV685WitnessEquiv A A).symm Y) ∧
+      (¬ Nonempty (X ⟶ Y)) ∧ (¬ Nonempty (Y ⟶ X)) := by
+  let X := selectedV685SelfGlobal A
+  let Y := selectedV685GlobalThicken X
+  have hq : Nonempty SelectedV623Flag :=
+    Fintype.card_pos_iff.mp (by rw [selectedV623Flag_card]; decide)
+  have hg : Nonempty SelectedV658Generator :=
+    Fintype.card_pos_iff.mp (by rw [selectedV658GeneratorCount]; decide)
+  rcases hq with ⟨q⟩
+  rcases hg with ⟨g⟩
+  refine ⟨X, Y, ?_, ?_, ?_⟩
+  · apply (selectedV671Lift_eq_iff _ _).2
+    intro e q'
+    exact ⟨.refl _⟩
+  · exact selectedV685GlobalNoThickeningHom X q g
+  · exact selectedV685GlobalNoThinningHom X q g
+
+#print axioms selectedV685SelfWitness
+#print axioms selectedV685SelfGlobal
+#print axioms selectedV685SelfSquareWeight
+#print axioms selectedV685SelfThickSquareWeight
+#print axioms selectedV685SelfGlobalObstruction
