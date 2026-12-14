@@ -1,0 +1,69 @@
+name: Qi v6.85 genuine higher incidence proposition-bound review R1
+on:
+  push:
+    branches:
+      - validation/qi-v685-genuine-higher-incidence-gate-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 699921d822f298cb7c7b6a7925963d4df2da4d04
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 23a70345fbdf1aed9edffb13f63eb5caeb0b4249
+          path: records
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire fixed independently certified packet and higher incidence recall
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v685-higher-incidence-gate"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          get() {
+            local label="$1" run="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/qi-v685-gate-$label.zip"
+          }
+          get packet 49247472995 16732770576
+          get recall 49258095650 16736906822
+      - name: Exact review rejoin and actual v0.11 v0.3 v0.2 v0.1 assessments
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v685_genuine_higher_incidence_gate_r1.py
+          python3 proposal/scripts/qi_v685_genuine_higher_incidence_gate_r1.py canonical proposal records
+      - name: Reobserve live canonical main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v685-higher-incidence-gate"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref-after.json"
+          jq -e '.object.sha == "699921d822f298cb7c7b6a7925963d4df2da4d04"' "$a/main-ref-after.json"
+      - name: Preserve actual assessments or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v685-higher-incidence-gate-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v685-higher-incidence-gate/
+          if-no-files-found: error
+          retention-days: 30
