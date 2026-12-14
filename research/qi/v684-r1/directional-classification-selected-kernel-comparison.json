@@ -1,0 +1,231 @@
+{
+  "schema": "kuuos.qi.v684.directional-classification.kernel-comparison.v1",
+  "status": "SELECTED_KERNEL_COMPARISONS_PREPARED_NOT_GATE_EXECUTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "worklist_sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+  "binding_array_definition": "In worklist order, for each observed lexical_id emit {index,id,observation_digest,type_expr_sha256}; digest is SHA256 of canonical compact sorted-key JSON UTF8.",
+  "binding_array_digest": "6439e7f42b3a1b3be82fc1b5f0a0dbd022c3d0f74f3ce999fe252ab684c16c31",
+  "unobserved_id_array_digest": "607750c33f5d05129550ec57c7b1d228f4f1ad132c0180093acb4e5ac31ed050",
+  "observed_count": 28,
+  "unobserved_count": 206,
+  "per_query_observed": [
+    0,
+    18,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14,
+    0,
+    0,
+    0,
+    9
+  ],
+  "comparisons": [
+    {
+      "worklist_index": 1,
+      "declaration": "selectedV677WeightId",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Identity of a selected quotient arrow has Nat weight zero by the existing functor law; F54 castDepths is not that identity.",
+      "proof_reference_review": "selectedV676Observer, selectedV677Weight"
+    },
+    {
+      "worklist_index": 2,
+      "declaration": "selectedV677WeightComp",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Weight of selected quotient-arrow composition is additive; its receiver is Nat, not a List Bool-indexed integer charge.",
+      "proof_reference_review": "selectedV676Observer, selectedV677Weight"
+    },
+    {
+      "worklist_index": 3,
+      "declaration": "selectedV677WeightStep",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Selected Five-cell step weight reduces to the certified v6.76 weight, not to F54 signed primitive count.",
+      "proof_reference_review": "selectedV676ObserverStep, selectedV675Step, selectedV676Weight"
+    },
+    {
+      "worklist_index": 4,
+      "declaration": "selectedV677Transport",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Supplied generator weight invariance implies invariance on all selected quotient arrows. It assumes a functor and a step law, not the directional F54 classification.",
+      "proof_reference_review": "selectedV676Induction, selectedV677WeightComp, selectedV677WeightId"
+    },
+    {
+      "worklist_index": 5,
+      "declaration": "selectedV677PreWeight",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Selected quotient prewhisker preserves the Nat weight under the existing transport construction.",
+      "proof_reference_review": "selectedV675PreStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 6,
+      "declaration": "selectedV677PostWeight",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Selected quotient postwhisker preserves the Nat weight under the same transport construction.",
+      "proof_reference_review": "selectedV675PostStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 7,
+      "declaration": "selectedV677LeftWeight",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "The selected Five-cell left whisker is vcomp with refl and is weight invariant; not the F54 leftContext constructor.",
+      "proof_reference_review": "selectedV675LeftStep, selectedV677Transport, selectedV676Weight"
+    },
+    {
+      "worklist_index": 8,
+      "declaration": "selectedV677RightWeight",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "The selected Five-cell right whisker is vcomp with refl on the other side; not F54 rightContext.",
+      "proof_reference_review": "selectedV675RightStep, selectedV677Transport, selectedV676Weight"
+    },
+    {
+      "worklist_index": 9,
+      "declaration": "selectedV677BifunctorWeight",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "The actual v6.76 selected bifunctor weight is the sum of both selected arrow weights.",
+      "proof_reference_review": "selectedV676Bifunctor, selectedV677LeftWeight, selectedV677RightWeight, selectedV677WeightComp"
+    },
+    {
+      "worklist_index": 10,
+      "declaration": "selectedV677ContextSeparated",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Given explicit preservation by a functor, unequal scalar weights imply unequal image arrows. This is a one-way detector, not faithfulness.",
+      "proof_reference_review": "SelectedV675Space, selectedV677Weight"
+    },
+    {
+      "worklist_index": 11,
+      "declaration": "selectedV677BifunctorSeparated",
+      "relation": "distinct",
+      "type_assumptions_and_conclusion_comparison": "Unequal weight sums imply unequal selected bifunctor images; no converse.",
+      "proof_reference_review": "selectedV677BifunctorWeight, selectedV676Bifunctor"
+    },
+    {
+      "worklist_index": 190,
+      "declaration": "nativeV683_tail",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Adjacent-depth equations force weight(d+1)=weight(1) for Nat depth. Directional word support needs additional independent relations.",
+      "proof_reference_review": "Nat induction; no native theorem dependency in observed proof constants"
+    },
+    {
+      "worklist_index": 192,
+      "declaration": "nativeV683_linear",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Depth-charge reduces to total charge and root-local charge under the adjacent-depth hypothesis. It cannot distinguish the two directions.",
+      "proof_reference_review": "nativeV683_tail, nativeGK4W_charge_trans, nativeV682RootCharge_trans"
+    },
+    {
+      "worklist_index": 193,
+      "declaration": "nativeV683_structural_sound",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Depth-only preservation follows from the two-invariant expression and previously certified full structural preservation. Reuse special case; it does not give directional sufficiency.",
+      "proof_reference_review": "nativeV683_linear, nativeGK4W_structural_charge_sound, nativeV682RootCharge_structural_sound"
+    },
+    {
+      "worklist_index": 194,
+      "declaration": "nativeV683_factor",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Depth-charge factors through the genuine GK4E structural quotient via the two-generator criterion.",
+      "proof_reference_review": "nativeGK4N_raw_factor_iff_two_generators, nativeV683_structural_sound"
+    },
+    {
+      "worklist_index": 198,
+      "declaration": "nativeV683_north_depthStep",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Actual left context of the P92B cell shifts depth by one within the inhabited north zero-depth family. Generalize separately to both letters.",
+      "proof_reference_review": "NativeF55P92AssocComparison.leftContext, northHexagonNativeUnit"
+    },
+    {
+      "worklist_index": 199,
+      "declaration": "nativeV683_north_necessary",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Tests a real cast and two units in actual assocNaturality after arbitrary depth shift. It yields only adjacent-depth equations, not every prefix/suffix word equation.",
+      "proof_reference_review": "nativeV683_north_depthStep, NativeF55P92AssocComparison.assocNaturality, nativeF54P90AssocNaturalityLeftRoute, nativeF54P90AssocNaturalityRightRoute"
+    },
+    {
+      "worklist_index": 200,
+      "declaration": "nativeV683_north_classification",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "The genuine north depth soundness iff adjacent-depth equality is the certified special case, not the directional theorem.",
+      "proof_reference_review": "nativeV683_north_necessary, nativeV683_structural_sound"
+    },
+    {
+      "worklist_index": 201,
+      "declaration": "nativeV683_coefficients_unique",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Root cast and left-context cast at the same actual boundary separate two coefficients; four genuine witnesses are still needed.",
+      "proof_reference_review": "castDepths, leftContext, nativeV682RootCharge, gk4wCastCharge"
+    },
+    {
+      "worklist_index": 205,
+      "declaration": "nativeV682RootCharge_trans",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Root-local charge is additive for genuine route trans, and is the empty-support coordinate.",
+      "proof_reference_review": "nativeV682RootCharge"
+    },
+    {
+      "worklist_index": 206,
+      "declaration": "nativeV682RootCharge_original_sound",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Original F55 cases preserve root-local charge; context cases vanish. For arbitrary directional prefixes these cases require prefix-parametric induction.",
+      "proof_reference_review": "PresentedCell.rec, nativeV682RootCharge_trans"
+    },
+    {
+      "worklist_index": 207,
+      "declaration": "nativeV682RootCharge_p92_sound",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "P92B induction includes assocNaturality and the original soundness case, but root-local observation erases all argument contexts.",
+      "proof_reference_review": "NativeF55P92AssocComparison.rec, nativeV682RootCharge_original_sound"
+    },
+    {
+      "worklist_index": 208,
+      "declaration": "nativeV682RootCharge_seam_sound",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Structural seam unit, composition and congruence preserve root charge. Nonempty contexts vanish only in this particular observer.",
+      "proof_reference_review": "NativeF54StructuralSeam.rec, nativeV682RootCharge_trans"
+    },
+    {
+      "worklist_index": 209,
+      "declaration": "nativeV682RootCharge_structural_sound",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "GK4N combines the two actual P92/seam preservation obligations.",
+      "proof_reference_review": "nativeGK4N_rawComparison_sound, nativeV682RootCharge_p92_sound, nativeV682RootCharge_seam_sound"
+    },
+    {
+      "worklist_index": 210,
+      "declaration": "nativeV682RootCharge_factor",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Certified root-local factor uses actual two-generator quotient criterion.",
+      "proof_reference_review": "nativeGK4N_raw_factor_iff_two_generators"
+    },
+    {
+      "worklist_index": 211,
+      "declaration": "nativeV682LeftEmbedding_noComparison",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "LocalRotation left embedding and route-level leftContext are distinguished by root charge; never flatten them.",
+      "proof_reference_review": "nativeV682RootCharge_structural_sound, LocalRotation.leftContext, DepthRotationRoute.leftContext"
+    },
+    {
+      "worklist_index": 212,
+      "declaration": "nativeV682RightEmbedding_noComparison",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "The analogous genuine right embedding obstruction survives.",
+      "proof_reference_review": "nativeV682RootCharge_structural_sound, LocalRotation.rightContext, DepthRotationRoute.rightContext"
+    },
+    {
+      "worklist_index": 213,
+      "declaration": "nativeV682SquareLeft_ne_horizontal_class",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Original square-left and actual P90 horizontal class differ by root charge. No denial of the original square evidence.",
+      "proof_reference_review": "nativeGK4EStructuralRouteClass_eq_iff, nativeV682RootCharge_structural_sound"
+    }
+  ],
+  "method": "Recompute exact construction and independent ZIP member equality; rejoin selected packet observations to the actual archived worklist by lexical ID; compare actual elaborated types and selected direct expression constants to the bounded F54 proposition. Direct references do not imply the transitive dependency closure.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
