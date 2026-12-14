@@ -1,0 +1,41 @@
+{
+  "schema": "kuuos.qi.v683.current-kernel-packet-v010-construction-attempt.v1",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "local_packet_reconstruction": {
+    "digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+    "selected_count": 68,
+    "old_exact_common_fields": 52,
+    "additional_count": 16,
+    "archived_evidence_reconstructed": true,
+    "fresh_runtime_catalog_rebuild_locally": false
+  },
+  "proposal": {
+    "branch": "validation/qi-v683-kernel-packet-v010-r1-20261214",
+    "head": "452ea931ec0110a4fdd34b6536d601db084d7b37",
+    "tree": "49a8a5e5ec7e23a869bdcf6c21e13fcbec05b8db",
+    "run": 49195851992,
+    "job": 151341501625,
+    "status_at_observation": "in_progress",
+    "archive_acquisition": "success",
+    "packet_gate_exercise": "in_progress"
+  },
+  "known_label_obstruction": {
+    "actual_candidate_success_status_literal": "QI_V683_CURRENT_KERNEL_PACKET_V09_R1_GREEN",
+    "expected_label": "QI_V683_CURRENT_KERNEL_PACKET_V010_R1_GREEN",
+    "disposition": "Preserve R1 result, repair label before independent mechanism certification; do not silently reinterpret status. Packet schema and digest are v0.10."
+  },
+  "mathematical_review": {
+    "reviewed": 137,
+    "remaining": 143,
+    "older_unresolved_root": 475,
+    "older_unresolved_transport": 440
+  },
+  "packet_gate_independent_ci": false,
+  "current_packet_runtime_certified": false,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
