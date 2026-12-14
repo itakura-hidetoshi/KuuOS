@@ -261,3 +261,4 @@
 - 11.05：[一時の成立と相互原因](readings/11-05.md)・[Lean単体検査](verification/11-05-lean-web-01.md)。
 - 11.06：[三つの時序と決定相](readings/11-06.md)・[Lean単体検査](verification/11-06-lean-web-01.md)。
 - 11.07–08：[輪廻から諸法へ](readings/11-07-08.md)・[Lean単体検査](verification/11-07-08-lean-web-01.md)。観本際品の終わり。
+- 12.01：[苦の経験と作り手の帰属](readings/12-01.md)・[Lean単体検査](verification/12-01-lean-web-01.md)。観苦品の冒頭。
