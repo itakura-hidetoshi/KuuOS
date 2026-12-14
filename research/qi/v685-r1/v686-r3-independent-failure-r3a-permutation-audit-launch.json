@@ -1,0 +1,108 @@
+{
+  "schema": "kuuos.qi.v686.r3-independent-failure-r3a-comparator-audit.v1",
+  "status": "ACTUAL_INDEPENDENT_90_EVALUATIONS_SUCCEEDED_ORIGINAL_BYTE_GATE_FAILED_R3A_STARTED",
+  "canonical_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "canonical_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "sandbox": {
+    "run": 49297420724,
+    "job": 151680432738,
+    "runner": 1000449750,
+    "artifact": 16762845087,
+    "zip_bytes": 63332294,
+    "sha256": "555cc6fa4b2eae71f2e789a7033738571b42b52569c1e6373ee8bd96596e41da",
+    "members": 509,
+    "member_map_digest": "07421079e05993ddc1fa2371aea7eb481db40263d29ece9f2503593fd94fa316"
+  },
+  "independent": {
+    "run": 49333811204,
+    "job": 151809959462,
+    "runner": 1000449752,
+    "head": "59387dde103f054bb4111314139c09eaf581eec1",
+    "artifact": 16784587794,
+    "zip_bytes": 63376706,
+    "sha256": "dc2fc6ebef04365c46bf55cb6fc4f1c61e16a553016d60722caa33eb9a8f4cb8",
+    "members": 512,
+    "member_map_digest": "589633043571a1108221426f6d601fc61d109343877cf91e3ec46c59489bdfb3",
+    "workflow_conclusion": "failure",
+    "actual_direct_count": 90,
+    "actual_mcp_count": 90,
+    "actual_evaluation_step_success": true,
+    "input_checkpoints": 104,
+    "receipt_byte_equal": true,
+    "receipt_digest": "8d91754de607eb3bc7dfd6497ff5fac497cc06de0e917c18bbe7ca6d3728e5ae",
+    "native_leaf_byte_equal": true,
+    "native_leaf_sha256": "b155be0ed1acb35def4cdc986f6b1d8e3dd738976aa27039478f52a990b9a6ab",
+    "required_raw_exact_count": 498,
+    "actual_raw_exact_count": 497,
+    "exact_497_member_map_digest": "f6f34eefa3ccff000463a18b573791be051d92e856c49b2ff0a05c4475e93754",
+    "original_gate_success": false
+  },
+  "local_audit": {
+    "streamed_every_zip_member_crc_sha256": true,
+    "total_members": 1021,
+    "sole_difference": "mcp-diagnostics-21.json",
+    "sandbox_raw_sha256": "d5d06401c29287e43ba0c88647ab3903a4477c7097384b5fa571e43f46818543",
+    "independent_raw_sha256": "ac0c3b96e890e21aaf184908ad9330634d310224c9d67b01910a725a58f67ed9",
+    "sandbox_line_order": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      3
+    ],
+    "independent_line_order": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "all_nine_items_equal_by_line": true,
+    "sorted_complete_items_digest": "f2c85dbe2efa7b158e0fff5fc1f802b3463f6f05b7010cdf0c801980cfd94f55",
+    "text_structured_views_equal_in_each": true,
+    "whole_original_byte_streams_reconstructed_both_directions": true,
+    "original_raw_hashes_distinct": true,
+    "original_evidence_rewritten": false
+  },
+  "r3a": {
+    "branch": "validation/qi-v686-higher-incidence-independent-r3a-comparison-20261215",
+    "head": "7ce9479de630c8a20dfe29917912c7fcc27e2990",
+    "tree": "398a73bf1e7c7c37f3756ae13e4d02d662c99369",
+    "run": 49370554520,
+    "observed_jobs": [
+      {
+        "id": 151941877075,
+        "status": "in_progress",
+        "conclusion": null,
+        "runner_id": 1000449758,
+        "active_steps": [
+          "Audit both actual 90-theorem runs and prove the one reversible byte permutation"
+        ]
+      }
+    ],
+    "script_blob": "5c1ff460312189aaddf40d6fa1477119baf56e95",
+    "workflow_blob": "88246eefe9af083dbd959eb4456462922c227f66",
+    "third_runner_required": true,
+    "scope": "fixed recorded pair and exact reversible permutation of one nine-item information-only diagnostic",
+    "general_normalization_allowed": false,
+    "remaining_497_raw_byte_gate_retained": true,
+    "new_lean_run_in_audit": false,
+    "comparison_audit_success": false
+  },
+  "boundaries": {
+    "old_packet_76_maintained": true,
+    "new_packet_90_constructed": false,
+    "original_independent_ci_success": false,
+    "proof_authority": false,
+    "global_strict_three_category_constructed": false,
+    "hyperdescent_proved": false
+  }
+}
