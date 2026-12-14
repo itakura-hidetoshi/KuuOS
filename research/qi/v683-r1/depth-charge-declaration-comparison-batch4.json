@@ -1,0 +1,223 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge-declaration-comparison-batch4.v1",
+  "status": "PARTIAL_MATHEMATICAL_COMPARISON_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "worklist": {
+    "artifact": 16708264774,
+    "member": "declaration-worklist.json",
+    "sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "reviewed_indices_0_based": [
+      18,
+      36
+    ],
+    "full_rows_digest": "c072b942e9ecb58fbfb68fadcc2f3dd9956b2e9bbbe052757e4f264df8b722e3"
+  },
+  "method": "Archived exact-source statement and proof-block review, raw Git blob checks and fixed-main MCP blob match for four sources. Previous batch3 covers indices 0–17; batches 1 and 2 use formal/Kuu/F112, not these formal/KUOS rows. Distinct_scope does not mean prior obstructions are discarded.",
+  "reviewed": [
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 95,
+      "name": "c60F36FullNinePentagonCharge_eq_rotationDifference",
+      "id": "516b318540159870cbf0c1f529ff514ec011af2edcfcd0e907b7a04fb41144ae",
+      "signature_digest": "c07b080d4cc8e72d7a0b4bd73e38fcb521d1fb12f9a304efae359a3e2a857d08",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Original nine-constructor F55 cell: first charge equals difference of unweighted source and target rotation counts by induction on cells; not raw native F54 observer with arbitrary context depths. The older pentagon charge need not vanish."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 157,
+      "name": "c60F36TypedSourceImage_requires_pentagonDifference",
+      "id": "f8173c4649573fb8729ce058e87989f44755bf2773e6c0b5bd1ed43788756b86",
+      "signature_digest": "a0a07ff6fbff42ae666a3f26df09edba3ccb04a8bfea806a6b3f3acd37b16caa",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Given existence of actual typed original source lift, its evaluated target first charge must be rotation-count difference; uses preceding theorem after rewriting by actual lift equality."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 188,
+      "name": "c60F36AnyFullNineFixedSquareSource_pentagonCharge_zero",
+      "id": "f3933371628f61581997270733affc3756072fc4a1f77175c71927ac71c99513",
+      "signature_digest": "3778cadecb415b157609084a7a375cdc4b02f479afa7b2998e0b8567a896b6a9",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Specializes original full-nine source to exact left/right square route orders with equal rotation counts; pentagon charge zero. Does not assert equality of routes."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 351,
+      "name": "c60F36NorthCross_noFullNineF55FixedSquareLift",
+      "id": "ad8f2a52a554f2d14eaeccc20439be98351a885819ce73dd17ccf709d650faf3",
+      "signature_digest": "875333cd890372d2dccad81f91d35f77ec194b875a74bb4275d6afbddcf86bab",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "North-cross target first charge one versus source square first charge zero; congrArg contradiction proves nonlift even for all nine original constructors. Preserve this physical obstruction."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 382,
+      "name": "c60F36FlatLocked_but_noFullNineFixedSquareSourceAtlas",
+      "id": "8ea33a39c23e1c38adcf1d3bb4fbd12fcc5f6ef1a338ba690009d4a80e4c1776",
+      "signature_digest": "ccf61ec6c254157d1b7790247255ad38ed26c819ed3f9e9632c46a43753e0ad2",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "All 32 faces flat and 90 edges phase locked, yet no fixed-square original F55 family; follows by north-cross obstruction. Explicitly retains distinction between target flatness and actual source witnesses."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 426,
+      "name": "c60F36All90TypedSourceLift_iff_phaseAndOriginalF58",
+      "id": "09b54cd9c66fea8166ee913937184d9814963ee40ea34616a6675b3479552633",
+      "signature_digest": "29c9b4ad0d0c3704e83856479717533204b3a1fb5c4c2c5e9d787593aa68aed2",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Edgewise original F55 lift criterion: phase lock plus actual typed F58 charge witness on each edge; applies F35 both directions and classical choice. Not existence from observer equality."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 464,
+      "name": "c60F36WangBiAll90TypedLift_iff_phaseAndOriginalF58",
+      "id": "dda292d76331f56d11f7733be2b9e4ea6e0b105ae8eabd6e8015ffec40ff9c67",
+      "signature_digest": "4b041dc9b91b42f39ae77e961f5996ac8061db645209df97e0f5c07b49ae58d9",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Equivalent edgewise criterion for Wang Bi global graded atlas via existing grade faithfulness, not raw source equality or native context-weight descent."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60FullF55ChargeObstructionV5_184.lean",
+      "source_blob": "93119d5a9c0436196e3f5a8e09bd5fcdce44426e",
+      "line": 497,
+      "name": "c60F36All90BraidedFlatTypedLift_iff",
+      "id": "62b36ebd3ba0cf7f65c0c848eec74f93726c1d76956253863dfe99ec550d3728",
+      "signature_digest": "de170570d8ef3e1447a12add36a8026c8e863db7de9fb5b128b0342adf088eda",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Simultaneous braided face flatness and original typed lifting iff affine correction, phase defect cancellation, actual F58 witness at each edge; combines F34/F36. Distinct carrier and constraints."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 158,
+      "name": "c60F38F55SquarePeriod_hasOriginalLoopWitness",
+      "id": "4edc1004009eeeb43bf495e41e157e1c2891e0e56b7ea7bfb6940dda7646bfbd",
+      "signature_digest": "61ffca2a01e251eb639fb45c9d609f0366b8bd4dc65793505fb08f061267bb6c",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Period belongs to original square-loop subgroup by zmultiples, so witnessed original F55 loop with period charge. Not a native raw F54 route observer."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 184,
+      "name": "c60F38SquareCharge_realizable_iff_period_dvd",
+      "id": "d464d1917b9d2fb39035ec20b3211cf8fd61e7895de20c0a8fb972d964cd8cf8",
+      "signature_digest": "4c38671da43b4d8a618f815e277b0be5fba016403e5ce3a0cadfc7d1347747ac",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Given actual original typed F55 anchor, reachable second charges form affine congruence modulo source-loop period; derives from F37 coset and divisibility. Does not classify functions Nat→Int on F54 nesting depth."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 197,
+      "name": "c60F38ParallelSourceSquareDifference_period_dvd",
+      "id": "10e11f833750296cf2a81b0e6b5caea9aa81d7bd8315220ec9848d5acfc33d76",
+      "signature_digest": "bae40f27ca979cd3abda1376f6bdbc1e0f1cf457f36417ada20b16c212812d56",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Two parallel original source cells give square-charge difference divisible by source-loop period, using realizability with one actual anchor."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 208,
+      "name": "c60F38TypedSourceLift_iff_phase_pentagon_periodDvd",
+      "id": "4900325e289125600ca9a0293236e5d1348e73d661dc61e6589bb9001841c3d4",
+      "signature_digest": "45457095fb98dd84458c190fdf3608e004da62547f1c15c2cd4340d758198651",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Original typed F55 lift with anchor iff phase lock, exact first-charge rotation difference and second-charge divisibility; rewrites earlier F37 coset criterion."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 256,
+      "name": "c60F38UnitPeriod_allCompatibleTargetsLift",
+      "id": "750b32f88229f35d55b1b4fa806a4a583de484a1cba4edf4e7363b44eadfa997",
+      "signature_digest": "71e23d74e941f829a517296447844bd0c7a1517f26adaea11a062b60009cc7fc",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Actual anchor and unit loop period remove divisibility restriction for phase-locked target with compatible pentagon charge; not unconditional lift or new comparison generated from depth-weight equality."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 292,
+      "name": "c60F38PhysicalSquareSourceLift_iff_periodDvd",
+      "id": "b50b241d1fafed222699944dd699b04e0589310d59f33bfe23a103a0236dcb8f",
+      "signature_digest": "5a1f727533df42329f0b6a2e8d1fb6bb1821665cad9c40be4ef095ebc9891210",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Physical original square routes: phase lock, first charge zero and divisibility of second charge minus one. No numerical period assumption."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 325,
+      "name": "c60F38All90TypedSourceLift_iff_periodDvd",
+      "id": "8a675137b89a1e9192dda908362382ccca2d1e274df77fcbd5d9efa44a6562f4",
+      "signature_digest": "b8a0aea493bf80a12ea97fd2fb085a0d1b7bc3f4b41ae125d9a1c99d405d2808",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Given independently supplied original typed route pair and anchor at each physical edge, simultaneous lifting iff local phase/count/divisibility constraints via F37. Not native depth observer."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 344,
+      "name": "c60F38WangBiAll90TypedLift_iff_periodDvd",
+      "id": "066c696bddeb48d8ec70e8159484ded210841df7ce5b70266756a806f0b013a5",
+      "signature_digest": "1cdddefc11bc0f7db6381d27fe3ba9e60e556079b30cd2f5e702cae8443df1bd",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Same original edgewise criterion in Wang Bi natural transformations, by existing coset criterion and period divisibility; different functorial target."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60IntegerSquarePeriodV5_186.lean",
+      "source_blob": "e78d7b72e7d50b99c79016843515cb8b977c800d",
+      "line": 366,
+      "name": "c60F38BraidedFlatTypedLift_iff_periodDvd",
+      "id": "cdf0118bba1737bf7fbbe56c4171f4c14a9410293a288f18d9a29208ef7e8a60",
+      "signature_digest": "022f2a45f73fad49abf2a4ef6f530329b4b92ac5992f600edb3dc75efc7260cf",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "With original edgewise anchors, braided flatness plus typed lift iff affine correction, phase defect cancellation, rotation difference and period divisibility, by F37. Retain all source conditions."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60OriginalF55ThreeHomV5_192.lean",
+      "source_blob": "0674a9a157a8e8f691f1f31b7d77f46e462e261e",
+      "line": 199,
+      "name": "c60F44GenuineF55Square_categorical_components",
+      "id": "dbe3c9d06248b7eb6657e72a389c0fa8403b459747f14f4b10d09f57ab872380",
+      "signature_digest": "c6d2c22ed90db6abbe9e9bb4f2f9bebc0db4b37ddf97c739303571eebe46efe1",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Evaluates categorical functor on original genuine disjointSquare to (0,1), odd phase, by originalF55BraidedSquareGenerator_complete. This is not a strict native F54 route equivalence."
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60SquareLoopCosetV5_185.lean",
+      "source_blob": "7ce691350d2e891a528a32bea0960c0464d4d756",
+      "line": 92,
+      "name": "c60F37SquareCharge",
+      "id": "65b58e05016ac28151fa0c920b96ca2be71069bcb857a8ddbf51ea826b4772f1",
+      "signature_digest": "03ae8a75b8173631cb768c85e990e59251d11983b09bd480e5a4b15c010d93e3",
+      "relation": "distinct_scope",
+      "assumptions_and_conclusion_comparison": "Definition on original F55 PresentedCell: second coordinate of c60F55SourceNative. No native F54 context recursion."
+    }
+  ],
+  "batch_reviewed_count": 19,
+  "batch_distinct_scope_count": 19,
+  "batch_prerequisite_count": 0,
+  "cumulative_reviewed_count": 174,
+  "cumulative_prerequisite_count": 44,
+  "cumulative_distinct_scope_count": 130,
+  "remaining": 106,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
