@@ -1,0 +1,182 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.preliminary-declaration-review-batch3.v1",
+  "status": "PARTIAL_PRELIMINARY_CATALOG_REVIEW_NOT_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "catalog_digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+  "worklist": {
+    "artifact": 16727459036,
+    "sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+    "order": "actual R2 declaration-worklist.json zero based; per-source digest uses canonical JSON sorted keys UTF-8 of selected full actual rows"
+  },
+  "method": "Compared named declarations and source proof clauses from exact main GitHub MCP files with actual audited R2 worklist indices and source blobs; no new Lean proof. High-dimensional results are retained independent of finite F54 observer.",
+  "reviewed_files": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalInfiniteRootSupport.lean",
+      "source_blob": "7fa0e3213045b3d350b3ab4658ce2341affb68cc",
+      "actual_worklist_row_subset_digest": "9f6f56080f229854bc7f4c41a6fdfdc3fcac43db2c72a1d46503a04c0ae8c389",
+      "assumptions_comparison": "Actual original fully dependent 18D code tower, 17D context collision and physical nonempty finite AQ words; not F54 route-level weight.",
+      "comparisons": [
+        {
+          "worklist_index": 159,
+          "line": 111,
+          "declaration": "nativeC60FUTowerCode_depth",
+          "relation": "distinct",
+          "conclusion_comparison": "Post recursion increments exact original 18D code depth n+1. Induction on n; depth cannot be replaced with a four-state support label."
+        },
+        {
+          "worklist_index": 160,
+          "line": 128,
+          "declaration": "nativeC60FUTowerCode_collision",
+          "relation": "distinct",
+          "conclusion_comparison": "Given an actual equality of context-transported 17D objects, receiving 18D codes coincide at all tower depths; recursion uses closed-post congruence, not scalar equality."
+        },
+        {
+          "worklist_index": 161,
+          "line": 159,
+          "declaration": "nativeC60FUTowerCode_distinct_collision",
+          "relation": "distinct",
+          "conclusion_comparison": "Original distinct lower objects imply distinct original 18D codes even while actual transported codes coincide. Retain distinction of original histories."
+        },
+        {
+          "worklist_index": 162,
+          "line": 180,
+          "declaration": "nativeC60FUActiveTowerLetter",
+          "relation": "distinct",
+          "conclusion_comparison": "Classically selects either original colliding tower code depending on its actual-image fiber root; does not construct an F54 weight."
+        },
+        {
+          "worklist_index": 163,
+          "line": 194,
+          "declaration": "nativeC60FUActiveTowerLetter_mem",
+          "relation": "distinct",
+          "conclusion_comparison": "Under distinctness and transport collision assumptions selected code is outside its chosen fiber root, using equal roots for equal images."
+        },
+        {
+          "worklist_index": 164,
+          "line": 229,
+          "declaration": "nativeC60FUActiveTowerLetter_depth",
+          "relation": "distinct",
+          "conclusion_comparison": "Both choices retain depth n+1; proof by case split on fiber-root test."
+        },
+        {
+          "worklist_index": 165,
+          "line": 250,
+          "declaration": "nativeC60FUActiveSupport_infinite_of_context_collision",
+          "relation": "distinct",
+          "conclusion_comparison": "Injects Nat into actual active source letters via original code depth. Does not imply finite normal generation impossible without further proof."
+        },
+        {
+          "worklist_index": 166,
+          "line": 304,
+          "declaration": "nativeK5FUTowerPhysical_distinct_collision",
+          "relation": "distinct",
+          "conclusion_comparison": "For actual physical W and R and nonempty word, FJ distinct 17D histories yield original distinct 18D tower codes with equal receiving image at each depth."
+        },
+        {
+          "worklist_index": 167,
+          "line": 331,
+          "declaration": "nativeK5FUPhysical_activeSource_infinite",
+          "relation": "distinct",
+          "conclusion_comparison": "Uses the physical FJ collision and tower injection to obtain infinite active source subtype for every nonempty physical AQ word."
+        },
+        {
+          "worklist_index": 168,
+          "line": 347,
+          "declaration": "nativeK5FUPhysical_canonicalActiveSource_infinite",
+          "relation": "distinct",
+          "conclusion_comparison": "Specializes physical infinite support to existing canonical critical-left fiber; four F54 support states cannot replace this genuine source subtype."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNonFiniteNormalKernel.lean",
+      "source_blob": "818b2a002b20375d7c706674fba25c326b530dd0",
+      "actual_worklist_row_subset_digest": "8a1a4ed7af5bbe0eb151fa4cedb3f2933adb16e4b08320f7e78f9cf222ad7de9",
+      "assumptions_comparison": "Arbitrary full noncommutative FreeGroup source words; integer detector on individual original generators, not F54 route contexts.",
+      "comparisons": [
+        {
+          "worklist_index": 186,
+          "line": 87,
+          "declaration": "nativeC60FVWord_finiteCoordinateSupport",
+          "relation": "distinct",
+          "conclusion_comparison": "FreeGroup induction establishes each ordered signed word has finite coordinate support; no global four-coordinate completeness."
+        },
+        {
+          "worklist_index": 187,
+          "line": 126,
+          "declaration": "nativeC60FVWordSupport",
+          "relation": "distinct",
+          "conclusion_comparison": "Classical choice of a finite original source-letter support from the previous existential theorem."
+        },
+        {
+          "worklist_index": 188,
+          "line": 130,
+          "declaration": "nativeC60FVWordSupport_outside",
+          "relation": "distinct",
+          "conclusion_comparison": "Integer coordinate vanishes outside chosen support by Classical.choose_spec. Distinct from classifying weight preservation under P92B."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60ContextualPeifferMiddleFour.lean",
+      "source_blob": "e8bce05773eef2882fe251d72d0b0f4d0c974c33",
+      "actual_worklist_row_subset_digest": "4c6645c787dc1a0e175ce2c8fb79ae9ee7dfd6bb3b07a94d9f9758919b3ea5b1",
+      "assumptions_comparison": "Selected replacement signature, actual whiskering with left/right equivariance and respecting group weight.",
+      "comparisons": [
+        {
+          "worklist_index": 189,
+          "line": 195,
+          "declaration": "nativeC60BIHolonomy_context_obstruction",
+          "relation": "distinct",
+          "conclusion_comparison": "A contextual horizontal RL/LR holonomy mismatch refutes all-context Peiffer replacement by prior equivalence; a one-way detector, not F54 weight iff classification or its converse."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60FiniteContextStrictFunctorDescent.lean",
+      "source_blob": "1f02971dfaf3c078efc3b28c7f2041ef6d377912",
+      "actual_worklist_row_subset_digest": "578ac11edaa5a26831e1bcb5a4878177741288984e4e11f908184abacbf4e4aa",
+      "assumptions_comparison": "Actual physical C60 strict context functor, noncommutative AS Peiffer group and gauge word.",
+      "comparisons": [
+        {
+          "worklist_index": 202,
+          "line": 364,
+          "declaration": "nativeK5BDPhysicalStrictContext_peiffer",
+          "relation": "distinct",
+          "conclusion_comparison": "At an actual raw proof-carrying object Peiffer is covariant under the gauge-word action; reduces to nativeK5BCContext_peiffer. No quotient of context words by occurrence sets claimed."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60GeometricSixteenDescentObstruction.lean",
+      "source_blob": "ea9708736131af247d254fcff3e7eeb040142283",
+      "actual_worklist_row_subset_digest": "54b76979003386dff1579acc80d7490944c04a68a6942bd5d8603222991cd4a8",
+      "assumptions_comparison": "Actual AU primitive in free receiver under all finite physical AQ contexts.",
+      "comparisons": [
+        {
+          "worklist_index": 203,
+          "line": 289,
+          "declaration": "nativeK5CEPhysicalAU_all_frames_nontrivial",
+          "relation": "distinct",
+          "conclusion_comparison": "For every word the shifted actual AU primitive free holonomy is nonidentity via atomic free nontriviality. Keep obstruction separate from F54 scalar observation."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed": 16,
+  "batch_prerequisites": 0,
+  "batch_distinct_scope": 16,
+  "cumulative_reviewed": 79,
+  "cumulative_prerequisites": 22,
+  "cumulative_distinct_scope": 57,
+  "remaining_preliminary": 155,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "commutation_context": "HOLD_NO_DATA",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
