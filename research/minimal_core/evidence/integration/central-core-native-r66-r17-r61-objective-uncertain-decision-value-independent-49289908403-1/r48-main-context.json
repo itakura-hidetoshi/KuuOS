@@ -1,0 +1,20 @@
+{
+  "added_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+  "added_lines": 194,
+  "added_path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "existing_files_changed": 0,
+  "existing_files_deleted": 0,
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_native_root_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "historical_main": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "historical_main_pins_retained": true,
+  "new_main_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "observed_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "old_main_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "performance_certified": false,
+  "scope": "SOURCE_DELTA_DISJOINT_FROM_FIXED_NATIVE_EXECUTION",
+  "status": "R48_EXACT_MAIN_CONTEXT_TRANSITION"
+}
