@@ -1,0 +1,825 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge-declaration-comparison-batch5.v1",
+  "status": "ALL_280_WORKLIST_ROWS_COMPARED_NOT_RESEARCH_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+  "worklist": {
+    "artifact": 16708264774,
+    "member": "declaration-worklist.json",
+    "sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "index_base": 0,
+    "remaining_subset_full_rows_digest": "b366d4a931aa0601f5919e6ac9167ed14735bbf9f95856ef1438e3335990eaab",
+    "prior_subset_full_rows_digests": [
+      "037d3cb9bbef1c8407c10a77442703100c636e742995fe69d715de95a1e9fde0",
+      "99e42bffb968db2f1a43973d72108399e9bc77612dc3ae478b433d45b5a492fd",
+      "753a2e10d1f94bae6e22ae98e12b4a7d397c538c804404b125d027d16284e52a",
+      "c072b942e9ecb58fbfb68fadcc2f3dd9956b2e9bbbe052757e4f264df8b722e3"
+    ]
+  },
+  "method": "Source-local comparison of exact statement, definition and relevant proof clauses from independently certified GitHub MCP downloaded ZIP. Recomputed all 28 archived Git blobs and raw SHA-256; matched all 106 row IDs, lines and signature digests to independently published fixed-main catalog, whose raw ZIP SHA-256 and catalog digest were recomputed. Each row index plus fixed raw worklist digest and per-source row digest binds the exact original lexical ID and signature. Fresh independent GitHub MCP per-file refetch batch hit the tool-call limit; no claim of 28 live blob refetches is made. No new Lean invocation.",
+  "reviewed_files": [
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60SquareLoopCosetV5_185.lean",
+      "source_blob": "7ce691350d2e891a528a32bea0960c0464d4d756",
+      "full_worklist_rows_digest": "c5dd26a9d9c843b300f93feff4c7d4b586ee8ee6e07be4fbb3e47de984cc48ef",
+      "assumptions_comparison": "OriginalF45BracketTree original F55 PresentedCell; affine coset and lifts require actual typed anchor.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 37,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SquareCharge_eq_originalF58: second coordinate of braided interpretation equals F58 by congrArg Prod.snd."
+        },
+        {
+          "worklist_index": 38,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SquareCharge_ident: original higher identity square charge zero (rfl)."
+        },
+        {
+          "worklist_index": 39,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SquareCharge_symm: higher inversion negates square charge by reduction."
+        },
+        {
+          "worklist_index": 40,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SquareCharge_trans: vertical higher composition adds square charges by rfl."
+        },
+        {
+          "worklist_index": 41,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SourceLoop_pentagonCharge_zero: first charge of genuine loop vanishes by rotation-count difference."
+        },
+        {
+          "worklist_index": 42,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37SquareCharge_realizable_iff_affineCoset: actual anchor r→s gives reachable second charges through trans cell (symm anchor) and trans loop anchor."
+        },
+        {
+          "worklist_index": 43,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37AffineSquareCoset_anchor_independent: two actual anchors yield same coset by rewriting to common realizability existential."
+        },
+        {
+          "worklist_index": 44,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37TypedSourceLift_iff_phase_pentagon_squareCoset: typed target lift iff phase lock, unweighted rotation-count difference and anchor coset membership."
+        },
+        {
+          "worklist_index": 45,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37OriginalSquareAnchor_squareCharge_one: original disjointSquare evaluates to one by rfl."
+        },
+        {
+          "worklist_index": 46,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37OriginalSquareAllNineLift_iff_coset: fixed square boundary, phase lock, first charge zero, second charge minus one in loop subgroup."
+        },
+        {
+          "worklist_index": 47,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37All90TypedLift_iff_squareLoopCosets: supplied original route pair and anchor per edge, edgewise lift iff three local conditions via choice."
+        },
+        {
+          "worklist_index": 48,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37WangBiAll90TypedLift_iff_squareLoopCosets: transfers edgewise criterion to evaluated Wang Bi atlas, not raw proof equality."
+        },
+        {
+          "worklist_index": 49,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F37BraidedFlatTypedLift_iff_squareLoopCosets: actual lifts and flatness iff affine cochain correction, phase defect, count difference and coset membership."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayC60TypedF55LiftV5_183.lean",
+      "source_blob": "1948fe67dd933bdb0827a4a1f7740ad90636e3d0",
+      "full_worklist_rows_digest": "02602b4911b4c8f8d0a1d5ab45c84c52940b34176f863e7cec34d9975fa0f754",
+      "assumptions_comparison": "Original typed F55 cell and graded target.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 50,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "F35TypedSourceLift_iff_phaseAndF58Realization: lift iff phase lock and actual typed F58 charge witness; reverse uses GradedThreeCell.ext and parity."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationGrayF55PhaseRealizationV5_156.lean",
+      "source_blob": "e24adcbeefea294545295819b67b9d302b109e81",
+      "full_worklist_rows_digest": "bcc63def4b071a4e65fa1d3e01690c062ab5f5ec72abcb5e5dcdc1db077217a8",
+      "assumptions_comparison": "Original nine-constructor F55 interpretation.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 51,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "braidedPhase_charge_eq_F58: cell induction equates charge projection of braided target with F58 generatorCharge."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationTruncatedIcosahedralCyclicHigherChargeCollarV5_155.lean",
+      "source_blob": "d17acdf50e8c60b9549f7c327df1d364915e84ab",
+      "full_worklist_rows_digest": "8dba0f68dee66a4f84c0640cce0edd96a2afee39c0e0014cc466d2b389f554a7",
+      "assumptions_comparison": "Concrete C60 pentagon and five chosen original typed squares.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 52,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60PentagonSquareCollar_complete: consecutive shared flags, pentagon charge (1,0), collar (1,5), assembled from three previous theorems."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationTruncatedIcosahedralHigherGeneratorChargeV5_155.lean",
+      "source_blob": "c9288946c56698286d1472546f3bbbfe28dff239",
+      "full_worklist_rows_digest": "7649d790f6693f1f58e2fd1e27470ca18f4ca98176634e960df15c5953db81c1",
+      "assumptions_comparison": "Original F55 higher-cell Int×Int target.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 53,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "HigherCellTarget.generatorCharge: identity 0, pentagon (1,0), square (0,1), negate/add and unchanged contexts."
+        },
+        {
+          "worklist_index": 54,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalF55Pentagon_generatorCharge: evaluates original presented pentagon to (1,0) by rfl."
+        },
+        {
+          "worklist_index": 55,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalF55Square_generatorCharge: disjointSquare with actual independent rotations evaluates to (0,1)."
+        },
+        {
+          "worklist_index": 56,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalF55Identity_generatorCharge: higher identity evaluates to zero."
+        },
+        {
+          "worklist_index": 57,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60Pentagon_generatorCharge: physical vertex-indexed pentagon pasting (1,0)."
+        },
+        {
+          "worklist_index": 58,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60Pentagon_generatorCharge_ne_zero: nonzero by previous evaluation and decide."
+        },
+        {
+          "worklist_index": 59,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60FlagSquare_generatorCharge: physical canonical around-edge square with supplied rotations (0,1)."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationTruncatedIcosahedralOriginalChosenMateChargeV5_155.lean",
+      "source_blob": "ba50da539b2dae0c43e4466bab76de7714780b7f",
+      "full_worklist_rows_digest": "223a8713d83ba928f70589473dfe03080582ccba7536b577ce664d04e43a5f29",
+      "assumptions_comparison": "Original typed route, chosen mate receiver functor and higher generator charge.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 60,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60PentagonChosenMateAndCharge: original pentagon side/route chosen-mate compatibility and charge (1,0)."
+        },
+        {
+          "worklist_index": 61,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60PentagonTypedRoutes_distinct: long/short original routes unequal and physical generator charge nonzero; retains raw history."
+        },
+        {
+          "worklist_index": 62,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "originalC60FlagSquareChosenMateAndCharge: supplied rotations/edge, both chosen-mate route compatibility and square charge (0,1)."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3P92Decoder.lean",
+      "source_blob": "ac3e2a1aa9dc5315817190489b69cf88ae7c90d8",
+      "full_worklist_rows_digest": "b2c796226c26094723c099f8b21f6f1cc3b687528350a41917723c0c231c6766",
+      "assumptions_comparison": "P92B typed comparison code.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 67,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK3P92Decode: recursive Option decoder, exact typed boundaries in context/composition operations; not weight soundness."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK3P92TypedCode.lean",
+      "source_blob": "aaae61e325ba7b54f678f104f0c42dc9d317f2ff",
+      "full_worklist_rows_digest": "6db507d27be98b7617de4160430e151844230d6c578650b9a94a7692d0af2b6a",
+      "assumptions_comparison": "P92B comparison encoding.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 68,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeGK3P92PlainSyntax: countable syntax of original/naturality/groupoid/context/route wrappers."
+        },
+        {
+          "worklist_index": 69,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK3PackNaturality: packages three typed routes and boundary data into P92 naturality atom."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5AIStructuralF55WholeCellBridge.lean",
+      "source_blob": "6be80950884957700b20e2fe3a3fa58637c76d8b",
+      "full_worklist_rows_digest": "abe8e16813a2e695a94b0bc7209830bf62aeb273943f6c4982bf8afc73e75514",
+      "assumptions_comparison": "Specific north unit triple, original F55 vs P92B.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 114,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5AINorthAddedUnitAssocCell: actual P92B assocNaturality on three unit routes; not cast witness."
+        },
+        {
+          "worklist_index": 115,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5AINorthAddedUnitAssoc_noOriginalPreimage: no original preimage via unit no-filler."
+        },
+        {
+          "worklist_index": 116,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5AINorthAddedUnitAssoc_strictBoundary: new slot inhabited and old slot empty."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5CGP77FiveCellAssociatorCharge.lean",
+      "source_blob": "3422eb34b862f5ef2f890a05535ec11fcc2783e2",
+      "full_worklist_rows_digest": "cbbabb2ed1ac1466ffef6dfe396fe3a1bfe12222163a41119eea0a092a1500d0",
+      "assumptions_comparison": "P77 four-proof and conservative/adjoined five-cell syntax, not F54 route.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 167,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "gk5cgAssocCharge: induction counts signed assoc constructors; units zero, trans adds, inverse negates, whisker unchanged."
+        },
+        {
+          "worklist_index": 168,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAssocCharge_symm: four-cell inverse negates charge."
+        },
+        {
+          "worklist_index": 169,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAssocCharge_trans: four-cell composition adds charge."
+        },
+        {
+          "worklist_index": 170,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAssocCharge_leftWhisker: left whisker preserves four-cell charge."
+        },
+        {
+          "worklist_index": 171,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAssocCharge_rightWhisker: right whisker preserves four-cell charge."
+        },
+        {
+          "worklist_index": 172,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGUpperPath_assocCharge_three: upper P77 path on four composable cells evaluates to 3."
+        },
+        {
+          "worklist_index": 173,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGLowerPath_assocCharge_two: lower path evaluates to 2."
+        },
+        {
+          "worklist_index": 174,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGOriginalPentagon_charge_defect_one: subtracts established 3 and 2."
+        },
+        {
+          "worklist_index": 175,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGOriginalUpper_ne_lower: congrArg charge refutes raw equality."
+        },
+        {
+          "worklist_index": 176,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeGK5CGConservativeFiveCell: typed grammar on P77 four-proofs without pentagonator."
+        },
+        {
+          "worklist_index": 177,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "assocCharge_sound: induction over conservative five-cell grammar preserves FOUR-cell associator count."
+        },
+        {
+          "worklist_index": 178,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGOriginalPentagon_noConservativeFiveCell: soundness contradicts 3≠2."
+        },
+        {
+          "worklist_index": 179,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGP94TwoPaths_but_noOriginalFiveCell: P94A comparison exists, conservative original P77 five-cell absent."
+        },
+        {
+          "worklist_index": 180,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGNumericPentagon_and_fiveCellObstruction: RingHom pentagon valid, actual conservative five-cell absent."
+        },
+        {
+          "worklist_index": 181,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeGK5CGAdjoinedPentagonFiveCell: explicitly enlarged grammar adds pentagon; old grammar retained."
+        },
+        {
+          "worklist_index": 182,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAdjoinedPentagonator: constructs new generator on actual supplied F55 tuple."
+        },
+        {
+          "worklist_index": 183,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGAdjoined_vs_conservative_split: new slot inhabited, conservative slot empty."
+        },
+        {
+          "worklist_index": 184,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeGK5CGNoConservativeRetraction: endpoint-preserving retraction impossible by actual adjoined witness and old obstruction."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60K5TypedGaugeCoherence.lean",
+      "source_blob": "8539df6040d815345160b6a262fbad0327579201",
+      "full_worklist_rows_digest": "4889377f94fdf1bb6b3d927e5863ab2391f9ba2906151a387f5f59fcf11fb63d",
+      "assumptions_comparison": "P92B free words with P94A four-cell.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 185,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5TypedFourCell_gauge_NCount_sound: gauge-reframed NCount equal using reframing invariance and four-cell soundness."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55ChargeRigidity.lean",
+      "source_blob": "d7d912db06cc51d5ae4c986f24b048f3086c508a",
+      "full_worklist_rows_digest": "8f9c4b97691bfb95213b46d61c1417c4ea52036e6a4755696dcb638930d8bef1",
+      "assumptions_comparison": "Original native F55, E7P4 chosen shadow quotient (not GK4E route quotient).",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 193,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55ShadowRel_iff_charge_eq: shadow equality iff signed charges equal by phase parity."
+        },
+        {
+          "worklist_index": 194,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55ThreeHom.phase_squareParity: quotient induction proves phase parity on selected 3-Hom."
+        },
+        {
+          "worklist_index": 195,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55ThreeEval_charge_injective: signed pair determines selected quotient arrow, not raw proof."
+        },
+        {
+          "worklist_index": 196,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "northNativeF55PentagonWithUnit: concrete original pentagon followed by higher identity."
+        },
+        {
+          "worklist_index": 197,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "northNativeF55Pentagon_quotient_not_injective: projection not injective by actual with-unit raw inequality."
+        },
+        {
+          "worklist_index": 198,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55ThreeEval_charge_eq_interpret_charge: quotient evaluation equals independent charge receiver."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55FunctorCells.lean",
+      "source_blob": "158be80b8279b17140b0012f04dd246ab4b4a27c",
+      "full_worklist_rows_digest": "88c2c0a1dab9a80ae1e0f6a622bb4c68413c74725addbd182bf4c373f03c36bb",
+      "assumptions_comparison": "Original F55 cells with mapped pentagon data.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 199,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "charge_mapAxesGivenPentagon: F/G mapped cell preserves signed shadow via congrArg Prod.fst."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55FunctorReceivers.lean",
+      "source_blob": "8dd3246da801eb8e8b9c4b322e45ffe72f7614c2",
+      "full_worklist_rows_digest": "6cf0ef2b60799892a3999e2aba3f771c18139d3d327f8d21f26c9a8e78dfa2d9",
+      "assumptions_comparison": "Original F55 receiver with explicit mapped pentagon.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 200,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "interpret_charge_mapAxesGivenPentagon: receiver transport via shadow equality and mapped charge theorem."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93FourQuotientStrictInterchange.lean",
+      "source_blob": "70461c7b2f54582f7c23155b8aa40e585dea7d99",
+      "full_worklist_rows_digest": "2b1db7fae434a4d3695ed80731f6d7dfbeb15ce1275df5341fc50f6e6109bc25",
+      "assumptions_comparison": "Three-unit naturality boundary; old P89 and new P93C.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 233,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55P93AssocFour_new_not_old_unit: old P89 slot empty by quotient induction and no-filler; new P93C inhabited by actual P92B generator."
+        },
+        {
+          "worklist_index": 234,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "northNativeF55P93AssocFour_new_not_old_unit: physical north specialization."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93OriginalToAssocNonfaithfulness.lean",
+      "source_blob": "600832300d725f790bcdf6b77b2ab45b6adfda34",
+      "full_worklist_rows_digest": "cfc777309259cb848fb4fed7b02e84ab6b253098e2c6198594155dfb2898dc26",
+      "assumptions_comparison": "P91 full-original witness route quotient, three units.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 235,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55P93_original_unit_classes_distinct: equality in old quotient would supply forbidden original P90 unit witness, not new P92B naturality."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94CPentagonPastingBoundary.lean",
+      "source_blob": "f8718ef1e14e2eb268fda1d0810028c2541ed875",
+      "full_worklist_rows_digest": "d575802121cc28892addd8c042183e1d86585e9d8ef9c578314307acdea67ca3",
+      "assumptions_comparison": "P92B comparison on fixed long/short pentagon.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 236,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55P94CPentagon_any_charge_one: every actual comparison has first shadow charge 1 from unweighted rotation count defect."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiveCellShapeCharge.lean",
+      "source_blob": "abddfe7ab2e9087dc835454c5361de3289ea7300",
+      "full_worklist_rows_digest": "e049f824541c6b8d32cfb3652a0b04ef1bde2adf68a3632d3c3eaa14a32a8e68",
+      "assumptions_comparison": "Structural four/five-cell syntax, shape observer.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 237,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "isVerticalComposite: Bool detects top-level four-cell trans."
+        },
+        {
+          "worklist_index": 238,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "shapeCharge: signed five-cell interchanger count selected by four-cell argument shape."
+        },
+        {
+          "worklist_index": 239,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5UnitFiveReduction: actual verticalLeftUnit on reflexive four-cell factors."
+        },
+        {
+          "worklist_index": 240,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5LeftNaturality_shapeCounts: left unit naturality paths first shape 0 vs 1."
+        },
+        {
+          "worklist_index": 241,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5RightNaturality_shapeCounts: right unit naturality paths second shape 0 vs 1."
+        },
+        {
+          "worklist_index": 242,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5LeftNaturality_equalCoarseCharge: same left paths equal total interchanger charge."
+        },
+        {
+          "worklist_index": 243,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5LeftNaturality_raw_ne: congrArg first shape refutes raw equality."
+        },
+        {
+          "worklist_index": 244,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5RightNaturality_raw_ne: second shape refutes right raw equality."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5InterchangeWordNoDescent.lean",
+      "source_blob": "97f8f5aaba264c68c2c1d4d608e9924dce4d0582",
+      "full_worklist_rows_digest": "0703636501ee4cb89706766410d4f67901a02e3a663534c4e62c37987a112b3e",
+      "assumptions_comparison": "P94A/P94C2 quotients of P92B comparison proofs with supplied P,N words.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 245,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5Interchange_no_freeWord_descent_P94A: related pastings have distinct free words, so no factor through P94A."
+        },
+        {
+          "worklist_index": 246,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5Interchange_no_freeWord_descent_groupoid: same word mismatch prevents descent through P94C2 groupoid."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5OrientedNaturalityObstruction.lean",
+      "source_blob": "2ae9ed21a40439a9f503dccffa8bae4272e37d6d",
+      "full_worklist_rows_digest": "a036612bbc769a7c041e323a6df12b9d7c79011fa57109190736032c1c09ca23",
+      "assumptions_comparison": "NCount of P92B comparison words, P93/P94 four-cells.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 247,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55P93AssocFourCell.nCount_sound: induction preserves NCount, horizontal additive clause."
+        },
+        {
+          "worklist_index": 248,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55P94UnitFourCell.nCount_sound: extends count to P94A units/interchange."
+        },
+        {
+          "worklist_index": 249,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55P94GroupFourCell.nCount_sound: typed word soundness implies count equality."
+        },
+        {
+          "worklist_index": 250,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55P94CGroupFourCell.nCount_sound: separate P94C2 typed word soundness implies count equality."
+        },
+        {
+          "worklist_index": 251,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5NineAnchoredFaceFormalWord_no_P94C2_boundary: claimed word difference of actual four-cell lies in typed relator subgroup, but given nine-face word does not."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5PreNaturalitySixCellObstruction.lean",
+      "source_blob": "453fa57fedae602e688d22a9ca19f3ac1ffcd6ee",
+      "full_worklist_rows_digest": "deb97f8560d601b46ab0ebca875adf4a3d2f66c8174420186a7dda840cefc1b2",
+      "assumptions_comparison": "Conservative pre-naturality six-cell.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 252,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "shapeCharge_sound: induction preserves both selected shape charges on old five-cell syntax."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5SevenCellNonabelianPasting.lean",
+      "source_blob": "e4e3e5edbf09e9be7e6238a2ce42a8f1c044b837",
+      "full_worklist_rows_digest": "3070a20cdb8e089a140cb441877fa07f8e049edf3021bc8a3b5d36ae37a01c63",
+      "assumptions_comparison": "Seven-cell syntax.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 253,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "comparisonCharge: signed comparison-generator count, core zero, target comparison one."
+        },
+        {
+          "worklist_index": 254,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SevenPasting_abelianBlind: two source-dependent 7D pasting orders same integer count, despite nonabelian obstruction."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5SevenCellSixGroupoid.lean",
+      "source_blob": "b97b84cfd0935d897e2896d4c9dfc2b099f0ff11",
+      "full_worklist_rows_digest": "25647b04a9ffa16dcf4b832077b7535741805873e4b79f9f05e5cd7037502784",
+      "assumptions_comparison": "Seven-cell quotient of six-cell.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 255,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SevenCellSixTotalCharge: Quotient.lift of totalSquareProvenance using seven-cell soundness."
+        },
+        {
+          "worklist_index": 256,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SevenCellSixTotalCharge_comp: additive quotient composition via two quotient inductions."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ThirteenCellNonabelianPasting.lean",
+      "source_blob": "657461025d27785fe3e17a2593f0fa9d164da3fc",
+      "full_worklist_rows_digest": "f18a345b00a9a2104b5f89cedda1c58cc5a171ca1a47ca5a5a8f4f096efb070b",
+      "assumptions_comparison": "Dependent eleven-cell X, twelve-cell modulo thirteen-cell.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 257,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5Thirteen_originObserverSeparation: square-count factor exists, history-word factor impossible via actual squareExchange and word inequality."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedSixCellChargeAndGroupoid.lean",
+      "source_blob": "09ab60620f557b32562de1c267477e2bb4c35802",
+      "full_worklist_rows_digest": "51256d049377d9658cb2f5143ae212e676dda1b8fcddde9bc1e879ce0434e672",
+      "assumptions_comparison": "Five-cell syntax, actual six-cell comparison quotient.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 258,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "interchangerCharge: signed five-cell interchanger count; trans adds, inverse negates."
+        },
+        {
+          "worklist_index": 259,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "charge_sound: all selected six-cell constructors preserve total interchanger charge; mixed naturality/square use add_comm."
+        },
+        {
+          "worklist_index": 260,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCell_charge_obstruction: unequal counts imply no genuine six-cell."
+        },
+        {
+          "worklist_index": 261,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5TypedInterchanger_charge_one: actual interchanger has unit charge."
+        },
+        {
+          "worklist_index": 262,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeK5StructuralSixCell.setoid: Nonempty actual six-cell is equivalence, not count equality."
+        },
+        {
+          "worklist_index": 263,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeK5SixCellFiveClasses: quotient of five-cell by actual six-cell setoid."
+        },
+        {
+          "worklist_index": 264,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCellFiveClass: canonical Quotient.mk."
+        },
+        {
+          "worklist_index": 265,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCellFiveCharge: lift of interchanger charge by genuine six-cell soundness."
+        },
+        {
+          "worklist_index": 266,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCellFiveVerticalComp: quotient composition via genuine verticalLeft/Right six-cells."
+        },
+        {
+          "worklist_index": 267,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCellFiveInverse: quotient inverse via inverseRespect."
+        },
+        {
+          "worklist_index": 268,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeK5SixCellFiveCharge_comp: additive quotient vertical comp by induction."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55PentagonChargeTransportDescentP73.lean",
+      "source_blob": "aed17b87ad8165e47c071b33264b6708158ca399",
+      "full_worklist_rows_digest": "0b8247a4d37779917e998995cccc4e65067e98b16ee0c2136b77f3e581853f9b",
+      "assumptions_comparison": "Original F55 square-only witnesses, P70 bridge and P71 higher-arrow transport.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 269,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "squareOnly_pentagon_zero: induction with squareOnly=true excludes pentagon; first shadow charge zero."
+        },
+        {
+          "worklist_index": 270,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55SquareOnlyCell.pentagon_zero: projects actual typed certificate."
+        },
+        {
+          "worklist_index": 271,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "changeRepresentatives_pentagon: actual left/right square-only transports zero first charge, preserve original first charge."
+        },
+        {
+          "worklist_index": 272,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "composeWithBridge_pentagon: actual selected square-only bridge zero first charge, resulting charge is sum."
+        },
+        {
+          "worklist_index": 273,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "NativeF55HigherTransportRel.pentagon_eq: induction over all P71 constructors preserves first shadow charge."
+        },
+        {
+          "worklist_index": 274,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55HigherTransportPentagonCharge: Quotient.lift of first shadow charge through P71."
+        },
+        {
+          "worklist_index": 275,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55HigherTransportPentagonCharge_spec: raw projection computation rfl."
+        },
+        {
+          "worklist_index": 276,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "nativeF55HigherTransport_no_phase_factor_of_related: actual related arrows with different phases refute any phase factor."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55PhaseChoice.lean",
+      "source_blob": "380775aff7035a470ec0d84a87adb14b4e77d936",
+      "full_worklist_rows_digest": "a37a7a1ecbed913ce482e8d9cdf1c17cf9619307ead66e1cdd2e46c28fc39d1a",
+      "assumptions_comparison": "Original F55 cell and chosen even/full receiver.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 277,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "interpret_evenPhase_eq_charge_zero: induction gives (signed pair,0); calibration not forced by raw syntax."
+        },
+        {
+          "worklist_index": 278,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "interpret_evenPhase_charge_eq_full: even/full receivers share signed charge by prior interpretation theorems."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55Receivers.lean",
+      "source_blob": "408d4fb9362cfd0e588aaf6d20bc1a52bb2f3c9d",
+      "full_worklist_rows_digest": "8c36c1932e338216bcb7634ddf519b3b15dcca9882e165ac72915dd8ed272f44",
+      "assumptions_comparison": "Original native F55 independent charge receiver.",
+      "scope_difference": "Not the arbitrary Nat→Int weighting of signed chain/cast charges on raw native F54 route context depth; no classification of that family. Preserve the stated source assumptions and negative results.",
+      "declaration_comparisons": [
+        {
+          "worklist_index": 279,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "interpret_charge_eq_shadow_fst: induction over nine original constructors equates charge receiver and first shadow projection."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed_count": 106,
+  "batch_prerequisite_count": 0,
+  "batch_distinct_scope_count": 106,
+  "cumulative_reviewed_count": 280,
+  "cumulative_prerequisite_count": 44,
+  "cumulative_distinct_scope_count": 236,
+  "remaining_worklist": 0,
+  "worklist_comparison_complete": true,
+  "lower_gate_review_complete": false,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "novelty_certified": false,
+  "proof_authority": false,
+  "notes": [
+    "Historical root-charge and context-transport worklists remain separate. Subject anchors, literal-source hits, selected kernel observations and actual synthesis-request binding remain to be reconciled with the actual query. No blanket novelty conclusion.",
+    "The earlier standalone batch1 key digest serialization remains unconfirmed, but its full-row subset digest and all other full-row subset digests match."
+  ]
+}
