@@ -1,0 +1,108 @@
+{
+  "schema": "kuuos.qi.v684.directional-classification.source-comparison.v1",
+  "status": "PARTIAL_PROPOSITION_COMPARISON_NOT_GATE_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "target": "Classify uniform F54 directional cast-minus-rotation charge preservation for weights List Bool → Int, false=L and true=R, on the actual north zero-depth family. Generic sufficient preservation at every prefix; actual quotient factor via GK4N.",
+  "literal_receipt_digest": "9962ef5889098fe56b2f8d2b6b712d7e4b289ba3ff1080bfd6dbf4f8c35feab1",
+  "literal_hits_digest": "71e1c18b9ee35f28cb2902c5d646122617a3c762ca4c501370529fe8b56dfab1",
+  "reviewed": [
+    {
+      "hit_index": 1,
+      "relation": "distinct",
+      "reason": "GK4AD naturality combines ordered values associatively; its left/right context cases both return the recursive value unchanged."
+    },
+    {
+      "hit_index": 3,
+      "relation": "distinct",
+      "reason": "GK4AF matrix naturality follows from associative matrix combination; route-level left/right contexts act identically."
+    },
+    {
+      "hit_index": 4,
+      "relation": "distinct",
+      "reason": "GK4AH alternative matrix has context-independent recursive values."
+    },
+    {
+      "hit_index": 5,
+      "relation": "distinct",
+      "reason": "GK4AU parameterized matrix family retains its own multiplicative invariant, not a word-indexed signed weight."
+    },
+    {
+      "hit_index": 6,
+      "relation": "distinct",
+      "reason": "GK4AV polynomial observation ignores the two route-context constructors."
+    },
+    {
+      "hit_index": 7,
+      "relation": "distinct",
+      "reason": "GK4C counts unit-context words, not their signed cast-minus-rotation charge."
+    },
+    {
+      "hit_index": 8,
+      "relation": "prerequisite",
+      "reason": "GK4W total cast-minus-rotation charge and original/P92/seam preservation supply the constant-weight special case."
+    },
+    {
+      "hit_index": 11,
+      "relation": "distinct",
+      "reason": "GK4Z counts backward rotations and ignores context and casts."
+    },
+    {
+      "hit_index": 16,
+      "relation": "prerequisite",
+      "reason": "v6.83 proves depth-only classification, using adjacent depth equations and genuine north cast/unit witnesses; not directional classification."
+    },
+    {
+      "hit_index": 17,
+      "relation": "prerequisite",
+      "reason": "v6.82 root-only charge, full comparison soundness and GK4N factor criterion; retain local-rotation versus route-context obstruction."
+    },
+    {
+      "hit_index": 18,
+      "relation": "prerequisite",
+      "reason": "Actual P90 left/right triple naturality routes with identical dependent boundaries and different raw terms."
+    },
+    {
+      "hit_index": 19,
+      "relation": "distinct",
+      "reason": "P91 original witness-class equality iff original naturality cell is inhabited; no new old-F55 witness inferred."
+    },
+    {
+      "hit_index": 21,
+      "relation": "distinct",
+      "reason": "P91 necessary zero pentagon shadow under an actual original F55 naturality cell; not arbitrary word weights."
+    },
+    {
+      "hit_index": 22,
+      "relation": "prerequisite",
+      "reason": "Reuse actual P92B added assocNaturality constructor; retain original-to-selected boundary."
+    },
+    {
+      "hit_index": 23,
+      "relation": "prerequisite",
+      "reason": "Original three-unit context words are LL,LR,R versus L,RL,RR; test each argument with a suffix cast in the selected P92B presentation."
+    },
+    {
+      "hit_index": 24,
+      "relation": "prerequisite",
+      "reason": "P93 actual triple classes agree in selected quotient; original unit context words cannot be recovered."
+    },
+    {
+      "hit_index": 25,
+      "relation": "distinct",
+      "reason": "P93 selected four-class unit case has evidence absent in the original P89 four-class."
+    },
+    {
+      "hit_index": 26,
+      "relation": "prerequisite",
+      "reason": "Original unit classes distinct with nonfaithful map to selected assoc quotient; equal weight does not imply raw equality."
+    }
+  ],
+  "method": "Read corresponding actual source clauses in independently certified archived source; use exact fixed hit array, not file-name similarity. The remaining literal hits and subject/kernel comparisons must be joined before executing the gate.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
