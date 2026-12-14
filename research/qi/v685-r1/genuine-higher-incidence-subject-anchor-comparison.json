@@ -1,0 +1,485 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.subject-anchor-comparison.v1",
+  "status": "SOURCE_COMPARISONS_PREPARED_NOT_ADMITTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "subject_receipt_digest": "026ccc2f6b8510d65f5bf609ff4285811c07c61d442d22d087840d5b48984f88",
+  "anchor_rows_digest": "2fe4ce16c0bc1852d67304fd2fb0bc4883eb42aa1e0551d824fb00527e3ff7e7",
+  "comparisons": [
+    {
+      "anchor_index": 0,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Slot map injective by slotIndex and fixed rotation. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Slot map injective by slotIndex and fixed rotation."
+    },
+    {
+      "anchor_index": 1,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Slot map surjective by inverse rotation. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Slot map surjective by inverse rotation."
+    },
+    {
+      "anchor_index": 2,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Generation and control rotations distinct. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Generation and control rotations distinct."
+    },
+    {
+      "anchor_index": 3,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Fivefold index/Slot equivalence by explicit inverse. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Fivefold index/Slot equivalence by explicit inverse."
+    },
+    {
+      "anchor_index": 4,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Slot successor matches phase increment. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Slot successor matches phase increment."
+    },
+    {
+      "anchor_index": 5,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Actual side endpoints retain two specified gauge darts. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual side endpoints retain two specified gauge darts."
+    },
+    {
+      "anchor_index": 6,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Actual selected physical edge joins from/to darts. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual selected physical edge joins from/to darts."
+    },
+    {
+      "anchor_index": 7,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Categorical natural-isomorphism pentagon for supplied equivalences. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Categorical natural-isomorphism pentagon for supplied equivalences."
+    },
+    {
+      "anchor_index": 8,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "All direct typed-tree Phi edge comparisons. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "All direct typed-tree Phi edge comparisons."
+    },
+    {
+      "anchor_index": 9,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Five slotNext iterations close. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Five slotNext iterations close."
+    },
+    {
+      "anchor_index": 10,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Last side closes from p+4 to p. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Last side closes from p+4 to p."
+    },
+    {
+      "anchor_index": 11,
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed physical five-phase gauge/vertex, physical dart/edge and supplied category equivalence families",
+      "conclusion_comparison": "Whole categorical Phi return on phase-reindexed typed tree. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Whole categorical Phi return on phase-reindexed typed tree."
+    },
+    {
+      "anchor_index": 12,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon five-stage typed tree at 14 bracketings",
+      "conclusion_comparison": "Typed vertex built from five original stages. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Typed vertex built from five original stages."
+    },
+    {
+      "anchor_index": 13,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon five-stage typed tree at 14 bracketings",
+      "conclusion_comparison": "The actual five physical sectors are retained. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "The actual five physical sectors are retained."
+    },
+    {
+      "anchor_index": 14,
+      "relation": "distinct",
+      "assumptions_comparison": "Original 14D history/charge fibre and AQ 15D contextual exchange",
+      "conclusion_comparison": "Minimality of AQ setoid under supplied core/exchange/whisker compatibility. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Minimality of AQ setoid under supplied core/exchange/whisker compatibility."
+    },
+    {
+      "anchor_index": 15,
+      "relation": "distinct",
+      "assumptions_comparison": "Original 14D history/charge fibre and AQ 15D contextual exchange",
+      "conclusion_comparison": "True/false whisker commutation on selected AQ classes, not raw proof equality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "True/false whisker commutation on selected AQ classes, not raw proof equality."
+    },
+    {
+      "anchor_index": 16,
+      "relation": "distinct",
+      "assumptions_comparison": "Original 14D history/charge fibre and AQ 15D contextual exchange",
+      "conclusion_comparison": "Receiver factor iff core and contextual exchange compatibility. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Receiver factor iff core and contextual exchange compatibility."
+    },
+    {
+      "anchor_index": 17,
+      "relation": "distinct",
+      "assumptions_comparison": "Original 14D history/charge fibre and AQ 15D contextual exchange",
+      "conclusion_comparison": "No finite conservative core filler of actual contextual exchange. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "No finite conservative core filler of actual contextual exchange."
+    },
+    {
+      "anchor_index": 18,
+      "relation": "distinct",
+      "assumptions_comparison": "Original 14D history/charge fibre and AQ 15D contextual exchange",
+      "conclusion_comparison": "Full nonabelian raw history cannot descend. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Full nonabelian raw history cannot descend."
+    },
+    {
+      "anchor_index": 19,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Left whiskering cancels in word defect. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Left whiskering cancels in word defect."
+    },
+    {
+      "anchor_index": 20,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Right whiskering conjugates the defect. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Right whiskering conjugates the defect."
+    },
+    {
+      "anchor_index": 21,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Normal closures of all contextual defects and base defect coincide. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Normal closures of all contextual defects and base defect coincide."
+    },
+    {
+      "anchor_index": 22,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Normal closure is minimal among normal subgroups containing contextual defects. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Normal closure is minimal among normal subgroups containing contextual defects."
+    },
+    {
+      "anchor_index": 23,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Gauge history descends to AR quotient via actual AQ soundness. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Gauge history descends to AR quotient via actual AQ soundness."
+    },
+    {
+      "anchor_index": 24,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Group receiver lift computes on a word class under contextual exchange hypotheses. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Group receiver lift computes on a word class under contextual exchange hypotheses."
+    },
+    {
+      "anchor_index": 25,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group word defects on original 14D fibre",
+      "conclusion_comparison": "Word-to-class map not injective. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Word-to-class map not injective."
+    },
+    {
+      "anchor_index": 26,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Crossed module with actual boundary/action/equivariance laws. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Crossed module with actual boundary/action/equivariance laws."
+    },
+    {
+      "anchor_index": 27,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Boundary action is conjugation inside kernel. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Boundary action is conjugation inside kernel."
+    },
+    {
+      "anchor_index": 28,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Physical right-frame defect uses inverse frame action. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Physical right-frame defect uses inverse frame action."
+    },
+    {
+      "anchor_index": 29,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Range of boundary equals kernel of history quotient. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Range of boundary equals kernel of history quotient."
+    },
+    {
+      "anchor_index": 30,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Group history receiver factors iff base exchange histories agree. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Group history receiver factors iff base exchange histories agree."
+    },
+    {
+      "anchor_index": 31,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer kernel of original history group and crossed module",
+      "conclusion_comparison": "Separation of base exchange histories prevents descent. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Separation of base exchange histories prevents descent."
+    },
+    {
+      "anchor_index": 32,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "Context history is left word times original history times right word. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Context history is left word times original history times right word."
+    },
+    {
+      "anchor_index": 33,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "Right context append reverses product order. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Right context append reverses product order."
+    },
+    {
+      "anchor_index": 34,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "Context defect conjugates by actual gauge word. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Context defect conjugates by actual gauge word."
+    },
+    {
+      "anchor_index": 35,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "Actual contextual cell defect transforms by Peiffer action. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual contextual cell defect transforms by Peiffer action."
+    },
+    {
+      "anchor_index": 36,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "All-context group receiver equality iff base exchange equality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "All-context group receiver equality iff base exchange equality."
+    },
+    {
+      "anchor_index": 37,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual ordered contexts and Peiffer defect for 14D/15D AQ",
+      "conclusion_comparison": "A receiver separating actual contextual exchange cannot descend. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "A receiver separating actual contextual exchange cannot descend."
+    },
+    {
+      "anchor_index": 38,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual AQ higher naturality/Type and group receivers",
+      "conclusion_comparison": "Two context composition paths have equal Peiffer defect, not raw equality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Two context composition paths have equal Peiffer defect, not raw equality."
+    },
+    {
+      "anchor_index": 39,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual AQ higher naturality/Type and group receivers",
+      "conclusion_comparison": "Two naturality paths have equal Peiffer defect, not raw equality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Two naturality paths have equal Peiffer defect, not raw equality."
+    },
+    {
+      "anchor_index": 40,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual AQ higher naturality/Type and group receivers",
+      "conclusion_comparison": "Given core and whisker compatibility, Type receiver descent iff base equality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Given core and whisker compatibility, Type receiver descent iff base equality."
+    },
+    {
+      "anchor_index": 41,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual AQ higher naturality/Type and group receivers",
+      "conclusion_comparison": "Group receiver preserves all actual AQ cells iff base histories equal. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Group receiver preserves all actual AQ cells iff base histories equal."
+    },
+    {
+      "anchor_index": 42,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north physical gauge, curvature and K5 obstruction",
+      "conclusion_comparison": "Generation/control phase and gauge curvature invariance coexist with nontrivial typed obstruction. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Generation/control phase and gauge curvature invariance coexist with nontrivial typed obstruction."
+    },
+    {
+      "anchor_index": 43,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north physical gauge, curvature and K5 obstruction",
+      "conclusion_comparison": "Same obstruction package at the actual five-stage north pentagon. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Same obstruction package at the actual five-stage north pentagon."
+    },
+    {
+      "anchor_index": 44,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north physical gauge, curvature and K5 obstruction",
+      "conclusion_comparison": "Actual five-sector trace and gauge/normal-closure obstruction retained. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual five-sector trace and gauge/normal-closure obstruction retained."
+    },
+    {
+      "anchor_index": 45,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Actual free-history recursion on original 14D cells. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual free-history recursion on original 14D cells."
+    },
+    {
+      "anchor_index": 46,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Two actual pasting orders have equal square count. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Two actual pasting orders have equal square count."
+    },
+    {
+      "anchor_index": 47,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Actual square-exchange pastings have different history words. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual square-exchange pastings have different history words."
+    },
+    {
+      "anchor_index": 48,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Raw pastings distinct via history observer. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Raw pastings distinct via history observer."
+    },
+    {
+      "anchor_index": 49,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "No finite conservative core filler under given history inequality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "No finite conservative core filler under given history inequality."
+    },
+    {
+      "anchor_index": 50,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "No finite conservative core retraction under that inequality. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "No finite conservative core retraction under that inequality."
+    },
+    {
+      "anchor_index": 51,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Actual pentagonator pastings have distinct histories. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual pentagonator pastings have distinct histories."
+    },
+    {
+      "anchor_index": 52,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent 14D nonabelian pasting and 15D pentagonator witnesses",
+      "conclusion_comparison": "Actual pentagonator raw pastings distinct. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual pentagonator raw pastings distinct."
+    },
+    {
+      "anchor_index": 53,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical phase dart and phase-path observations",
+      "conclusion_comparison": "Dart injective at fixed gauge/vertex. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Dart injective at fixed gauge/vertex."
+    },
+    {
+      "anchor_index": 54,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical phase dart and phase-path observations",
+      "conclusion_comparison": "Two reversed physical sides lack specified forward endpoints. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Two reversed physical sides lack specified forward endpoints."
+    },
+    {
+      "anchor_index": 55,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical phase dart and phase-path observations",
+      "conclusion_comparison": "Phase-shift-only readout cannot faithfully recover actual mixed paths. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Phase-shift-only readout cannot faithfully recover actual mixed paths."
+    },
+    {
+      "anchor_index": 56,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north parallel histories and coarser selected P92 class",
+      "conclusion_comparison": "Retains actual distinct long/short histories with selected quotient equality and physical/categorical evidence. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Retains actual distinct long/short histories with selected quotient equality and physical/categorical evidence."
+    },
+    {
+      "anchor_index": 57,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north parallel histories and coarser selected P92 class",
+      "conclusion_comparison": "Rotation count cannot factor through physical P92 receiver. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Rotation count cannot factor through physical P92 receiver."
+    },
+    {
+      "anchor_index": 58,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north parallel histories and coarser selected P92 class",
+      "conclusion_comparison": "Any supplied interpretation satisfying two actual long/short equations is noninjective. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Any supplied interpretation satisfying two actual long/short equations is noninjective."
+    },
+    {
+      "anchor_index": 59,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north parallel histories and coarser selected P92 class",
+      "conclusion_comparison": "No recovery of complete original history under those same equations. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "No recovery of complete original history under those same equations."
+    },
+    {
+      "anchor_index": 60,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Gauge shift/rephase preserves physical Slot. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Gauge shift/rephase preserves physical Slot."
+    },
+    {
+      "anchor_index": 61,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Same compensation preserves Dart. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Same compensation preserves Dart."
+    },
+    {
+      "anchor_index": 62,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Same compensation preserves physical side. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Same compensation preserves physical side."
+    },
+    {
+      "anchor_index": 63,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Actual unit-free term's side endpoints. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Actual unit-free term's side endpoints."
+    },
+    {
+      "anchor_index": 64,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Joint equality iff term and actual raw selected18 value equal under primitive-unit hypotheses. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Joint equality iff term and actual raw selected18 value equal under primitive-unit hypotheses."
+    },
+    {
+      "anchor_index": 65,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Compensated joint equality under the same primitive-unit hypotheses. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Compensated joint equality under the same primitive-unit hypotheses."
+    },
+    {
+      "anchor_index": 66,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 original primitive-unit joint observation",
+      "conclusion_comparison": "Physical shadow cannot recover original raw context term. The existing receiver, boundary and/or dimension differ from v6.85's fixed F,G,A,B v6.71 witnessed objects and v6.75-compatible higher arrow category. Retain this result, without claiming it already supplies the new physical two-cycle no-Hom or Cat limit.",
+      "reason": "Physical shadow cannot recover original raw context term."
+    }
+  ],
+  "method": "Actual v6.85 archived source, fixed anchor array and exact previously verified source bytes. Same anchor inventory as v6.84, but comparison is against the new witnessed-Hom receiver, not directional charge.",
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
