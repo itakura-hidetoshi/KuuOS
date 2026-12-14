@@ -1,0 +1,76 @@
+{
+  "boot": "4764a639-1e99-49d1-b05e-c2e868dc81e2",
+  "context_models_checked": 72,
+  "cycle7_executed": false,
+  "event_digest": "2e805a12bf995abf283d5c6ac469eaffe15bfaf2ec08f14115d587bc5990a435",
+  "future": {
+    "dispatch_supported": true,
+    "selection": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1300280276394419
+    },
+    "view_observations": [
+      13,
+      11,
+      10
+    ],
+    "views_agree": true
+  },
+  "global_action": "NO_CHANGE",
+  "initial": {
+    "dispatch_supported": true,
+    "selection": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1294956121533308
+    },
+    "view_observations": [
+      12,
+      11,
+      10
+    ],
+    "views_agree": true
+  },
+  "initial_checkpoint_digest": "bd02500fb50e2622fe0296c813065457cda697bca5ff496cd689455cd067979d",
+  "initial_head": "3f815f5092314646c1315a43acffa9755cc275e4b162af3b2bd37ddcfa05aaff",
+  "initial_plan_digest": "cd73c8416e272373361d47f036eeae7d097c35b53f884d2016450b5ca661b503",
+  "inner_observation_sha256": "e7e420d2475c2028debdb5484a8bb5c9fa6c85761f882dc78b28e65d680d2db2",
+  "inner_restore_scope": "OUTER_R46_RESTORE_BOUND_HISTORICAL",
+  "nested_R45_checkpoint_and_policy_rederived": true,
+  "next_head": "924e133445f3b0a1428d4ee6c0517871f00352e35cc712360655eeefa918dbdd",
+  "numerical_learning_effect": true,
+  "observation_sha256": "dcea250045ecb1bdce0d6488ab8ebf4de54bc42569a0b757e0132ceb94327b87",
+  "pairs": {
+    "normal-1": {
+      "baseline_cpu_usec": 109306354,
+      "candidate_cpu_usec": 101700848,
+      "pass_margin": true
+    },
+    "normal-2": {
+      "baseline_cpu_usec": 104146169,
+      "candidate_cpu_usec": 101844831,
+      "pass_margin": false
+    }
+  },
+  "pass_count": 1,
+  "raw_workers": 4,
+  "run_id": 49205418379,
+  "runner": "GitHub Actions 1000449592",
+  "semantic_members": 424,
+  "unique_runner_clusters": 13
+}
