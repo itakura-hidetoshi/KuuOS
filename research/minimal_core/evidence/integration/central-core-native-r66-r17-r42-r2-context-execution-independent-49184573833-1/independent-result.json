@@ -1,0 +1,556 @@
+{
+  "adoption": false,
+  "authority": false,
+  "fresh": {
+    "boot": "c4bd43b2-b1a3-4e8d-ab9f-0096700d91f4",
+    "future": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1293918252448507
+    },
+    "global_action": "NO_CHANGE",
+    "history": [
+      {
+        "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 79589553,
+            "candidate_cpu_usec": 75019413,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 79428005,
+            "candidate_cpu_usec": 75400268,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 81461595,
+            "candidate_cpu_usec": 76658894,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 82239964,
+            "candidate_cpu_usec": 77095147,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_SANDBOX"
+      },
+      {
+        "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 73152757,
+            "candidate_cpu_usec": 69607953,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73678807,
+            "candidate_cpu_usec": 68982593,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74829448,
+            "candidate_cpu_usec": 71850880,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 75005676,
+            "candidate_cpu_usec": 70114002,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_INDEPENDENT_FAILURE"
+      },
+      {
+        "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 74435810,
+            "candidate_cpu_usec": 70264988,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73950235,
+            "candidate_cpu_usec": 69359833,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74721317,
+            "candidate_cpu_usec": 71519789,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 76029000,
+            "candidate_cpu_usec": 70977793,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      },
+      {
+        "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 93618566,
+            "candidate_cpu_usec": 89782014,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 94741282,
+            "candidate_cpu_usec": 89304333,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 95922221,
+            "candidate_cpu_usec": 90916779,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 98211712,
+            "candidate_cpu_usec": 91152638,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      }
+    ],
+    "initial": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1490155434521792
+    },
+    "journal_head": "2326f0328075d646728089719a5a51a916472d0fa89eb7e46d127de1394bd4c4",
+    "observation_sha256": "8cc76a61e938a82c41f82e4321a65f15274d6a5691c05cab0134b39c1a6bd185",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 74709896,
+        "candidate_cpu_usec": 70038729,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 74377463,
+        "candidate_cpu_usec": 69457650,
+        "pass_margin": true
+      }
+    },
+    "pass_count": 2,
+    "raw_workers": 4,
+    "retained_contexts": 9,
+    "runner": "GitHub Actions 1000449567",
+    "semantic_members": 424,
+    "updated_contexts": 3
+  },
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "global_action": "NO_CHANGE",
+  "historical_failure_retained": true,
+  "independent_numeric_oracle": true,
+  "independent_parent_loop_reproduced": true,
+  "independent_raw_semantics": true,
+  "local_performance_margin_reproduced": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "r1": {
+    "boot": "78ec4b42-7ee4-40c2-bd0d-81bed2424135",
+    "future": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "optimized",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1495014527577347
+    },
+    "global_action": "NO_CHANGE",
+    "history": [
+      {
+        "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 79589553,
+            "candidate_cpu_usec": 75019413,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 79428005,
+            "candidate_cpu_usec": 75400268,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 81461595,
+            "candidate_cpu_usec": 76658894,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 82239964,
+            "candidate_cpu_usec": 77095147,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_SANDBOX"
+      },
+      {
+        "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 73152757,
+            "candidate_cpu_usec": 69607953,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73678807,
+            "candidate_cpu_usec": 68982593,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74829448,
+            "candidate_cpu_usec": 71850880,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 75005676,
+            "candidate_cpu_usec": 70114002,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_INDEPENDENT_FAILURE"
+      },
+      {
+        "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 74435810,
+            "candidate_cpu_usec": 70264988,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73950235,
+            "candidate_cpu_usec": 69359833,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74721317,
+            "candidate_cpu_usec": 71519789,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 76029000,
+            "candidate_cpu_usec": 70977793,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      },
+      {
+        "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 93618566,
+            "candidate_cpu_usec": 89782014,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 94741282,
+            "candidate_cpu_usec": 89304333,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 95922221,
+            "candidate_cpu_usec": 90916779,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 98211712,
+            "candidate_cpu_usec": 91152638,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      }
+    ],
+    "initial": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1490155434521792
+    },
+    "journal_head": "c81badb1a407648752b11c4c5fc2eedcb5ca21cc70a0f4f033e013189ed656cc",
+    "observation_sha256": "8f94f13500986fe16be1807e68e044ce77b7ff3fdb7e5eb26158f69292c486aa",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 95256742,
+        "candidate_cpu_usec": 90472775,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 94412979,
+        "candidate_cpu_usec": 89720256,
+        "pass_margin": false
+      }
+    },
+    "pass_count": 1,
+    "raw_workers": 4,
+    "retained_contexts": 9,
+    "runner": "GitHub Actions 1000449546",
+    "semantic_members": 424,
+    "updated_contexts": 3
+  },
+  "same_initial_history": true,
+  "sandbox": {
+    "boot": "04f7e78c-a82a-47c8-ba4f-b08fdc23794c",
+    "future": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1294138361476285
+    },
+    "global_action": "NO_CHANGE",
+    "history": [
+      {
+        "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 79589553,
+            "candidate_cpu_usec": 75019413,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 79428005,
+            "candidate_cpu_usec": 75400268,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 81461595,
+            "candidate_cpu_usec": 76658894,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 82239964,
+            "candidate_cpu_usec": 77095147,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_SANDBOX"
+      },
+      {
+        "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+        "cycle": 0,
+        "eligible_from": 1,
+        "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 73152757,
+            "candidate_cpu_usec": 69607953,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73678807,
+            "candidate_cpu_usec": 68982593,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74829448,
+            "candidate_cpu_usec": 71850880,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 75005676,
+            "candidate_cpu_usec": 70114002,
+            "pass_margin": true
+          }
+        },
+        "profile": "R39_WIDE",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R39_INDEPENDENT_FAILURE"
+      },
+      {
+        "boot": "f8778f0d-a0f2-4b2c-ac39-4cfab210d058",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "a8a6b16aed4afc14c3a6c37372fcf1749a41b3f7fffbd0226f61e9b8392aa601",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 74435810,
+            "candidate_cpu_usec": 70264988,
+            "pass_margin": true
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 73950235,
+            "candidate_cpu_usec": 69359833,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 74721317,
+            "candidate_cpu_usec": 71519789,
+            "pass_margin": false
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 76029000,
+            "candidate_cpu_usec": 70977793,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      },
+      {
+        "boot": "fafc87bc-0b9e-4cae-a200-e387b821749d",
+        "cycle": 1,
+        "eligible_from": 2,
+        "evidence_sha256": "d011e602c83cf68a776a96febd3143a3dea340a3c2764104e798080e4dc29de6",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 93618566,
+            "candidate_cpu_usec": 89782014,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 94741282,
+            "candidate_cpu_usec": 89304333,
+            "pass_margin": true
+          },
+          "optimized-1": {
+            "baseline_cpu_usec": 95922221,
+            "candidate_cpu_usec": 90916779,
+            "pass_margin": true
+          },
+          "optimized-2": {
+            "baseline_cpu_usec": 98211712,
+            "candidate_cpu_usec": 91152638,
+            "pass_margin": true
+          }
+        },
+        "plan_sha256": "e3d418f51afe7949c93974fc5bcd4073ce9b552a55a0e47346fde8ab99b5ba5d",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "semantic_exact": true,
+        "source": "R40_ACTUAL_COMPACT_PARENT_TRIAL"
+      }
+    ],
+    "initial": {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1490155434521792
+    },
+    "journal_head": "b343c225cf68bb55809fbc956f98cd2332b3d48de0a9b1ff6e0ae3e49a9e087f",
+    "observation_sha256": "0b13bc86bd8acfa234b317f55f687f10246a678fee709b16d700842bf6f2f1ec",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 74999132,
+        "candidate_cpu_usec": 70055943,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 74359773,
+        "candidate_cpu_usec": 70119760,
+        "pass_margin": true
+      }
+    },
+    "pass_count": 2,
+    "raw_workers": 4,
+    "retained_contexts": 9,
+    "runner": "GitHub Actions 1000449566",
+    "semantic_members": 424,
+    "updated_contexts": 3
+  },
+  "status": "R42_R2_INDEPENDENT_SCOPED_EXECUTION_PASS"
+}

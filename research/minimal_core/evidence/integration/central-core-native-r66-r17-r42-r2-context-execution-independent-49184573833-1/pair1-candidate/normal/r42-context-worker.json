@@ -1,0 +1,22 @@
+{
+  "active_now": false,
+  "actual_allocation": {
+    "digest_entries": 2,
+    "digest_mib": 2,
+    "shared_entries": 382,
+    "shared_mib": 34
+  },
+  "adoption": false,
+  "arm": "candidate",
+  "authority": false,
+  "execution_permission": false,
+  "future_only": true,
+  "mode": "normal",
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "plan_digest": "02f16333e2bc65abe146bac371750c95ffddb53f646d791b58484bfcd689ad99",
+  "production_activation": false,
+  "profile": "COMPACT_TRIAL",
+  "r40_worker_sha256": "fb0a572bb5d92e060ee12d8caad897429bbae5d1d0a9fd8c9ea80573be4f09b8",
+  "status": "PASS"
+}
