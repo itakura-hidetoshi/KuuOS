@@ -1,0 +1,505 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.preliminary-review-batch2.v1",
+  "status": "PRELIMINARY_WORKLIST_SCOPE_COMPLETE_NOT_GATE_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "worklist_sha256": "20f745f9f7f9cabd646b90e05efa2fce196ccb5d057ead6dc94a451fb7a5408e",
+  "subset": {
+    "indices": "126..192 inclusive",
+    "digest": "26e7ff7afd7edbf492f3aa2156ccbb8ace567723efc47f2c2f95c3c828d844a8",
+    "definition": "canonical JSON sorted keys of actual archived rows in original worklist order"
+  },
+  "method": "Read actual archived statements and selected proof clauses. Distinct scope means comparison relative to the fixed v6.85 proposition; it is not proof of novelty or irrelevance to future global/hyperdescent goals.",
+  "comparisons": [
+    {
+      "worklist_index": 126,
+      "declaration": "c60F88DirectUnitPair_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F85 transported quotient, two integer F77 charges on actual typed tensorator arrows",
+      "conclusion_comparison": "The direct unit pair charge is the sum of the two mediator inverse-unit charges. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 127,
+      "declaration": "c60F88Obstruction_charge_fourFactors",
+      "relation": "distinct",
+      "assumptions_comparison": "F85 transported quotient, two integer F77 charges on actual typed tensorator arrows",
+      "conclusion_comparison": "Obstruction charge equals the actual four-factor composite charge sum. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 128,
+      "declaration": "c60F88Obstruction_charge_fiveFactors",
+      "relation": "distinct",
+      "assumptions_comparison": "F85 transported quotient, two integer F77 charges on actual typed tensorator arrows",
+      "conclusion_comparison": "Expands direct-unit pair into its two factors to obtain the five-factor sum. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 129,
+      "declaration": "c60F88Tensorator_eq_F82_iff_charge_fourFactors_zero",
+      "relation": "distinct",
+      "assumptions_comparison": "F85 transported quotient, two integer F77 charges on actual typed tensorator arrows",
+      "conclusion_comparison": "Equality of old tensorator components iff four-factor charge sum vanishes in the specified quotient. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 130,
+      "declaration": "c60F106NonzeroIncidenceDefect_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "F106 singleton F95 semantics over supplied physical overlap and patch family",
+      "conclusion_comparison": "Nonzero overlap charge defect excludes a natural isomorphism whose components all have zero added charge; not a general no-Hom statement. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 131,
+      "declaration": "c60F112TowerHistory_withPhaseObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual physical refinement tower in F111 observed chart histories",
+      "conclusion_comparison": "Zero added transition charge under tower restriction coexists with historical phase-retraction obstruction. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 132,
+      "declaration": "c60F124AllOriginalFlags_conditionalAndCurved",
+      "relation": "distinct",
+      "assumptions_comparison": "F124 supplied curved incidence extension and atlas",
+      "conclusion_comparison": "All actual physical flags commute for the supplied extension while its correction is nonzero with north second charge 5. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 133,
+      "declaration": "c60F104AtlasNonzeroCharge_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "F104 actual original path-pair atlas observation",
+      "conclusion_comparison": "Nonzero component charge implies proposed comparison differs from canonical transition hom. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 134,
+      "declaration": "c60F112IndependentFaces_towerObserved_obstructions",
+      "relation": "distinct",
+      "assumptions_comparison": "F112 independent odd-face pair, refinement tower and observed chart chains",
+      "conclusion_comparison": "Restricts observed transition history via typed HEq while retaining independent face/phase and curvature obstructions. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 135,
+      "declaration": "c60F125KuuIncidenceCatMap",
+      "relation": "distinct",
+      "assumptions_comparison": "F125 original source Kuu slices for supplied F108 context family",
+      "conclusion_comparison": "Cat diagram map is Over.map on the existing original source arrow. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 136,
+      "declaration": "c60F125KuuAllOriginalFlags_coherent",
+      "relation": "distinct",
+      "assumptions_comparison": "F125 original source Kuu slices for supplied F108 context family",
+      "conclusion_comparison": "Two-step vertex-edge-face agrees with diagonal in existing Kuu source by actual physical flag coherence. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 137,
+      "declaration": "c60F125KuuAllOriginalCatFlags_coherent",
+      "relation": "distinct",
+      "assumptions_comparison": "F125 original source Kuu slices for supplied F108 context family",
+      "conclusion_comparison": "Corresponding Cat flag equality via actual functor map_comp. Do not substitute F125 slices for v6.23 flag fibres. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 138,
+      "declaration": "C60F105OverlapRestrictions",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Types original patch restrictions from common O into each actual local quotient. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 139,
+      "declaration": "c60F105PatchObserved",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Composes each supplied restriction with its F95→F77 functor. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 140,
+      "declaration": "c60F105OverlapChargeDefect",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Difference of actual two integer charges on a common overlap arrow. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 141,
+      "declaration": "c60F105OverlapDefect_skew",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Signed pairwise discrepancy is antisymmetric. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 142,
+      "declaration": "c60F105OverlapDefect_cocycle",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Discrepancies add along three patch indices, independent of flatness. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 143,
+      "declaration": "c60F105OverlapDefect_zero_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Zero defect iff observed two-coordinate charges agree. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 144,
+      "declaration": "c60F105ZeroChargeIso_forces_defect_zero",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Actual natural isomorphism with zero-added-charge components forces zero defect by naturality. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 145,
+      "declaration": "c60F105NonzeroOverlapDefect_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Nonzero defect excludes such zero-charge isomorphism, not all morphisms. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 146,
+      "declaration": "c60F105PairConditionalNatIso",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Given actual observed object equality and zero defect for every arrow, construct actual isomorphism by eqToIso and F77 faithfulness. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 147,
+      "declaration": "c60F105PairConditionalNatIso_charge_zero",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Its components have zero charge by eqToHom charge theorem. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 148,
+      "declaration": "c60F105PairGluing_iff_zero_defect",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Under object equality, zero defect on every overlap arrow iff zero-charge iso exists. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 149,
+      "declaration": "C60F105OverlapCompatibility",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Explicit observed object equality and zero charge defects across all patches. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 150,
+      "declaration": "c60F105PhysicalPatchTransition",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Constructs transition isomorphism using supplied compatibility. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 151,
+      "declaration": "c60F105PhysicalPatchTransition_charge_zero",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Each transition component has zero charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 152,
+      "declaration": "c60F105PhysicalPatchTransition_cocycle",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Three patch transitions compose to direct transition by lower zero-charge uniqueness. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 153,
+      "declaration": "c60F105PhysicalPatchTransitionChain",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Recursively composes actual comparison chain in observed receiver. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 154,
+      "declaration": "c60F105PhysicalPatchTransitionChain_eq_direct",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "All supplied finite compatible patch comparison histories equal direct transition in F77; no equality of raw higher witness histories. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 155,
+      "declaration": "c60F105ObservedGlue_retainsNorthCurvature",
+      "relation": "distinct",
+      "assumptions_comparison": "F105 physical patch restrictions into F95 and F77 quotient; observed Int×Int charges, not v6.75 Five arrows",
+      "conclusion_comparison": "Zero transition charge and north second curvature -5 both retained. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 156,
+      "declaration": "c60F112WitnessedOverlapSites",
+      "relation": "distinct",
+      "assumptions_comparison": "F112 old witnessed overlap paths of independently chosen original edge contexts",
+      "conclusion_comparison": "Lists actual shared sites of a path, preserving chronology. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 157,
+      "declaration": "c60F112NoIncidenceEdgePreservingFunctor",
+      "relation": "distinct",
+      "assumptions_comparison": "F112 old witnessed overlap paths of independently chosen original edge contexts",
+      "conclusion_comparison": "Distinct edge-to-edge overlap arrow cannot be sent to the physical incidence poset while preserving edge objects. Keep overlap graph and target support-incidence diagram separate. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 158,
+      "declaration": "c60F89GradeConnection_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F89 native quotient grade connection",
+      "conclusion_comparison": "Canonical grade connection has zero two-coordinate charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 159,
+      "declaration": "c60F92ChosenGauge_eq_counitInv",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "Chosen gauge charge equals inverse counit component charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 160,
+      "declaration": "c60F92ChosenGaugeInverse_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "Inverse of an actual F79 unit has negative integer charge, unlike v6.76 symm constructor. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 161,
+      "declaration": "c60F92F88InputUnit_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "F88 input mediator inverse unit has chosen gauge charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 162,
+      "declaration": "c60F92F88MediatedBack_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "Mediated-back component is inverse unit at transported tensor, with negative gauge charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 163,
+      "declaration": "c60F92F88OriginalBeta_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "Original beta is inverse unit at direct tensor, also negative gauge charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 164,
+      "declaration": "c60F92GaugeGrade_eq_F91Comparison",
+      "relation": "distinct",
+      "assumptions_comparison": "F92 existing charge gauge in F79 equivalence and transported tensor",
+      "conclusion_comparison": "Grade-specific gauge charge equals actual F91 comparison charge. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 165,
+      "declaration": "c60F86TensoratorObstruction_charge",
+      "relation": "distinct",
+      "assumptions_comparison": "F86 actual obstruction isomorphism in F77 charge quotient",
+      "conclusion_comparison": "Obstruction charge is sum of the two actual comparison arrow charges. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 166,
+      "declaration": "c60F86Obstruction_identity_iff_charge_zero",
+      "relation": "distinct",
+      "assumptions_comparison": "F86 actual obstruction isomorphism in F77 charge quotient",
+      "conclusion_comparison": "Identity iff charge zero in the specified faithful F77 quotient. Cannot export faithfulness to v6.75. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 167,
+      "declaration": "c60F86TensoratorObstruction_components_zero_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "F86 actual obstruction isomorphism in F77 charge quotient",
+      "conclusion_comparison": "Old tensorator equals inverse of original comparison iff obstruction charge zero. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 168,
+      "declaration": "stageIIFiniteDepthInverseLimit_restrict",
+      "relation": "distinct",
+      "assumptions_comparison": "Stage II finite-depth inverse limit of sets",
+      "conclusion_comparison": "A compatible section satisfies stipulated finite-depth restriction; not a higher Cat limit on real flags. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 169,
+      "declaration": "nativeK5DADouble_symm_strict_ne",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual K5 14-dimensional physical family with full strict free Nat embedding",
+      "conclusion_comparison": "Different free Nat generator labels k+2 and k stay distinct via actual injective embedding. Preserve independently. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 170,
+      "declaration": "nativeC60DSFreeStrictReceiver",
+      "relation": "distinct",
+      "assumptions_comparison": "Full DS original 18D evidence under no additional relations",
+      "conclusion_comparison": "Actual descended full noncommutative FreeGroup receiver with complete dependent generator codes. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 171,
+      "declaration": "nativeC60DSStrict_equal_implies_free_equal",
+      "relation": "distinct",
+      "assumptions_comparison": "Full DS original 18D evidence under no additional relations",
+      "conclusion_comparison": "Strict equality implies equality in complete free receiver, not vice versa by default. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 172,
+      "declaration": "nativeC60DSPentagon_no_original_strict_equality",
+      "relation": "distinct",
+      "assumptions_comparison": "Full DS original 18D evidence under no additional relations",
+      "conclusion_comparison": "Actual four-input 18D long/short pentagon arrows unequal in original strict space. No incompatible filler is authorized. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 173,
+      "declaration": "nativeC60BHReplacement_obstruction_pullback",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual contextual full 16D raw bundles and supplied whiskering equivariance",
+      "conclusion_comparison": "A nonreplaceability after actual context/whiskering transport implies original nonreplaceability under the supplied equivariance. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 174,
+      "declaration": "nativeC60BBPeiffer_holonomy_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Genuine strict higher Peiffer interchange and group-valued holonomy",
+      "conclusion_comparison": "Different group holonomies of actual LR and RL paths obstruct Peiffer soundness under a relation-preserving weight. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 175,
+      "declaration": "nativeK5BBPhysicalPeiffer_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Genuine strict higher Peiffer interchange and group-valued holonomy",
+      "conclusion_comparison": "Instantiates this on original physical K5 signature and actual physical defect. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 176,
+      "declaration": "nativeC60BWFreeStrictHolonomy",
+      "relation": "distinct",
+      "assumptions_comparison": "Context-closed actual 16D signature",
+      "conclusion_comparison": "Strict free holonomy functor retaining full generator codes with no extra relations. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 177,
+      "declaration": "nativeC60CECompatible_iff_original_strict",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual 16D context-closed signature and declared proposed relation R",
+      "conclusion_comparison": "Geometric compatibility iff each proposed relation preserves original strict equality. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 178,
+      "declaration": "nativeC60CECompatible_iff_all_frames",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual 16D context-closed signature and declared proposed relation R",
+      "conclusion_comparison": "Equivalent compatibility under all actual frame words. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 179,
+      "declaration": "nativeC60CECompatible_iff_holonomy_factor",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual 16D context-closed signature and declared proposed relation R",
+      "conclusion_comparison": "Equivalent to actual full free holonomy factoring through the proposed quotient. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 180,
+      "declaration": "nativeC60CEHolonomyMismatch_all_frames",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual 16D context-closed signature and declared proposed relation R",
+      "conclusion_comparison": "A full holonomy mismatch remains strict inequality after any frame word. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 181,
+      "declaration": "nativeC60CEHolonomyMismatch_no_factor",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual 16D context-closed signature and declared proposed relation R",
+      "conclusion_comparison": "If proposed relation equates a mismatched pair, full holonomy cannot factor. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 182,
+      "declaration": "nativeC60CKDistinct_fork_no_strict_identity",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual context-closed distinct dependent generators",
+      "conclusion_comparison": "Mixed fork from distinct generators is not identity even after arbitrary actual frame word. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 183,
+      "declaration": "nativeC60CQGenericKernelPart_ne_one_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Kernel part nonidentity iff original z differs from its section-retraction image. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 184,
+      "declaration": "nativeC60CQGenericKernel_nontrivial_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Nontrivial kernel iff there exists z not equal to section of retraction. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 185,
+      "declaration": "nativeC60CQGenericAction_trivial_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Action trivial iff embedded factor centralizes kernel. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 186,
+      "declaration": "nativeC60CQGenericAction_nontrivial_of_noncommute",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Explicit noncommutation gives nontrivial conjugation action. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 187,
+      "declaration": "nativeC60CQGenericDirectProduct",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Direct product equivalence under actual splitting and centralization, not unconditional. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 188,
+      "declaration": "nativeC60CQRawLoop_mem_kernel_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Actual contextual raw loop in kernel iff decoded full word retracts to identity. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 189,
+      "declaration": "nativeC60CQRawLoop_ne_one_of_full",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Nontrivial complete raw holonomy implies nonidentity loop. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 190,
+      "declaration": "nativeC60CQTypedKernel_witness",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Actual typed chain with trivial decode and nontrivial full word gives nontrivial kernel. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 191,
+      "declaration": "nativeC60CQAction_trivial_iff_letters",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Action trivial iff all actual free generator letters commute with kernel. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    },
+    {
+      "worklist_index": 192,
+      "declaration": "nativeK5CQPhysical_kernel_nontrivial_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Split original group retraction and section, actual strict isotropy kernel",
+      "conclusion_comparison": "Physical K5 instantiated kernel nontrivial iff actual isotropy element differs from retraction-section image. This is distinct from the proposed fixed-v6.71 witness-object category, v6.75-compatible higher arrows, and its physical two-cycle nonexistence theorem."
+    }
+  ],
+  "reviewed": 67,
+  "batch_distinct": 67,
+  "cumulative_reviewed": 193,
+  "cumulative_prerequisites": 92,
+  "cumulative_distinct": 101,
+  "remaining_preliminary": 0,
+  "subject_anchor_review_pending": 67,
+  "subject_legacy_hit_review_pending": 30,
+  "literal_hit_review_pending": 35,
+  "selected_kernel_review_pending": 16,
+  "unobserved_kernel": 177,
+  "no_data_queries": [
+    2,
+    7,
+    8
+  ],
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
