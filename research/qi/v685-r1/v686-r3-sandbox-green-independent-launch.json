@@ -1,0 +1,87 @@
+{
+  "schema": "kuuos.qi.v686.r3-success-independent-launch.v1",
+  "status": "R3_SANDBOX_GREEN_INDEPENDENT_CI_STARTED",
+  "canonical_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "canonical_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "sandbox": {
+    "run": 49297420724,
+    "job": 151680432738,
+    "runner": 1000449750,
+    "head": "7406218bd5438f25445cb099754282b5cb86183f",
+    "artifact": 16762845087,
+    "zip_bytes": 63332294,
+    "zip_sha256": "555cc6fa4b2eae71f2e789a7033738571b42b52569c1e6373ee8bd96596e41da",
+    "crc_members": 509,
+    "member_map_digest": "07421079e05993ddc1fa2371aea7eb481db40263d29ece9f2503593fd94fa316",
+    "actual_local_zip_read_all_members_sha256_and_crc": true,
+    "uncompressed_bytes": 3328317427,
+    "receipt_digest": "8d91754de607eb3bc7dfd6497ff5fac497cc06de0e917c18bbe7ca6d3728e5ae",
+    "receipt_recomputed": true,
+    "old_count": 76,
+    "new_count": 14,
+    "direct_count": 90,
+    "mcp_count": 90,
+    "direct_digest": "efe00c5893e828eef97140aea7683f62788215cb96cf82c2e225571301a2652c",
+    "mcp_digest": "2a6a1fbedac93d2f1fb111ea5d4983342ba7bfdbd5b34c1d2edb782511e58c9f",
+    "r1_r2_failure_members_reassessed": 824,
+    "old_raw_log_exact": 27,
+    "r1_raw_direct_exact": 28,
+    "checkpoint_count": 104,
+    "checkpoint_failures": 0,
+    "selected_inputs_before_after_byte_equal": true,
+    "historical_inputs_before_after_byte_equal": true,
+    "source_sha256": "1fbd3bb86263a65aab4f295689cc1bebff99867e848851aadd2c2f99321af7cf",
+    "native_leaf_sha256": "b155be0ed1acb35def4cdc986f6b1d8e3dd738976aa27039478f52a990b9a6ab",
+    "native_leaf_bytes": 886864,
+    "standalone_leaf_sha256": "0166d7088aa36a9087ae10c34f9b3c6d0409f0e8c9908f48854d3ebeadc2a507",
+    "native_leaf_matches_R2_observed": true,
+    "existing_leaf_overwritten": false,
+    "completed_at_utc": "2026-12-14T14:09:35Z"
+  },
+  "independent": {
+    "branch": "validation/qi-v686-higher-incidence-current-kernel-independent-r3-20261215",
+    "head": "59387dde103f054bb4111314139c09eaf581eec1",
+    "tree": "7613d3e5e030a9ab1a7cad6f3e31eed9160b00a0",
+    "run": 49333811204,
+    "observed_jobs": [
+      {
+        "id": 151809959462,
+        "status": "in_progress",
+        "conclusion": null,
+        "runner_id": 1000449752,
+        "active_steps": [
+          "Retrieve exact published catalog and certified parent evidence"
+        ]
+      }
+    ],
+    "script_blob": "ddc0296f0ea2e36f39766d42c9bc88ba3869f2bf",
+    "workflow_blob": "34c3056eb296a754aa37f8ac08f63a79f476a57e",
+    "unchanged_r3_evaluator_blob": "f72f7a85541190d2a02a2895439212d836f81023",
+    "exact_member_count_required": 498,
+    "exact_member_map_digest_required": "833947541a8b5d2fc86ff7f381ee17b7c1374a9e51ab2ec3076760894c5242cf",
+    "runtime_members_excluded_from_byte_equality": [
+      "acquisition-start.json",
+      "cache-artifact.json",
+      "cache-restore.log",
+      "cache-run.json",
+      "certified-input-differences-before.json",
+      "certified-inputs-before-recovery.json",
+      "dependency-recovery-r2.json",
+      "lean-version.log",
+      "mcp-init.json",
+      "native-leaf-preflight-mcp-init.json",
+      "no-recompute-import.log"
+    ],
+    "requires_actual_distinct_runner": true,
+    "normalization_used": false,
+    "independent_success": false
+  },
+  "boundaries": {
+    "canonical_changed": false,
+    "predecessor_packet_76_maintained": true,
+    "new_packet_90_constructed": false,
+    "independent_ci": false,
+    "proof_authority": false,
+    "hyperdescent_proved": false
+  }
+}
