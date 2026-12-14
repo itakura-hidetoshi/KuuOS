@@ -1,0 +1,2069 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "ec77e6e3-126f-47c2-8ffc-a8df5cf41815",
+  "conditional_posterior_outcomes_checked": 432,
+  "conditional_updates_checked": 24,
+  "coupling_witnesses_checked": 120,
+  "cycle9_executed": false,
+  "execution_permission": false,
+  "frechet_coordinate_bounds_checked": 96,
+  "fresh": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "conditional_epistemic_preference": {
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL"
+    },
+    "conditional_posterior_outcomes_checked": 216,
+    "conditional_updates_checked": 12,
+    "coupling_witnesses": [
+      {
+        "prior": "1/4",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/12",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/6",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/4",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "3/34",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "3/17",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "9/34",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "5/64",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "5/32",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "15/64",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/12",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/6",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/4",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      }
+    ],
+    "coupling_witnesses_checked": 60,
+    "cycle9_executed": false,
+    "execution_permission": false,
+    "frechet_coordinate_bounds_checked": 48,
+    "future_forecasts_checked": 64,
+    "future_only": true,
+    "future_option_scenarios_checked": 48,
+    "future_plan_digest": "f24e5518d9734af0b30f4b47d7cc1a1e5fb8b2eb5a52305fdb4dd92a767c595d",
+    "global_action": "NO_CHANGE",
+    "joint_models_checked": 24,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "observed_counts": [
+      1,
+      2
+    ],
+    "old_forecasts_checked": 64,
+    "performance_certified": false,
+    "production_activation": false,
+    "retained_forecasts": 48,
+    "sequential_joint_checks": 32,
+    "stochastic_independence_certified": false,
+    "unique_runner_clusters": 19,
+    "updated_forecasts": 16,
+    "view_cluster_counts": {
+      "ALL_RAW": 19,
+      "INHERITED_STRICT": 16,
+      "R45_R48_FINAL_PASS_INHERITED_RAW": 17,
+      "R48_FINAL_PASS_INHERITED_RAW": 18
+    }
+  },
+  "future_forecasts_checked": 128,
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_tamper_refusals": true,
+  "input_sha256": "41bf6b5403fc18ef5593f3f875721a20ca39391a097987d9f3d9a14df0dfe944",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_native_workers": 0,
+  "performance_certified": false,
+  "prior_archives_reaudited": 31,
+  "production_activation": false,
+  "report_sha256": "e61379e6b09e85e0667d114dcc28122a18432d0d393ef5304bb35517c7c28f03",
+  "run_id": 49277632992,
+  "runner": "GitHub Actions 1000449707",
+  "sandbox": {
+    "active_now": false,
+    "adoption": false,
+    "authority": false,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "conditional_epistemic_preference": {
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL"
+    },
+    "conditional_posterior_outcomes_checked": 216,
+    "conditional_updates_checked": 12,
+    "coupling_witnesses": [
+      {
+        "prior": "1/4",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/12",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/6",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "ALL_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/4",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "3/34",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "3/17",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "6/17"
+            ],
+            "observation_probability": "9/34",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "5/64",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "5/32",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "R45_R48_FINAL_PASS_INHERITED_RAW",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "5/16"
+            ],
+            "observation_probability": "15/64",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/4",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/25",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "3/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/12",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/25"
+            ],
+            "observation_probability": "4/25",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "1/2",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/25",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/6",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/75"
+            ],
+            "observation_probability": "8/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      },
+      {
+        "prior": "3/4",
+        "view": "INHERITED_STRICT",
+        "witnesses": [
+          {
+            "conditional_event_likelihoods": [
+              "8/25",
+              "0",
+              "0",
+              "0"
+            ],
+            "observation_probability": "2/75",
+            "target": [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "6/25",
+              "0",
+              "0"
+            ],
+            "observation_probability": "1/50",
+            "target": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "4/25",
+              "0"
+            ],
+            "observation_probability": "1/75",
+            "target": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "0",
+              "0",
+              "0",
+              "1/3"
+            ],
+            "observation_probability": "1/4",
+            "target": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "conditional_event_likelihoods": [
+              "4/25",
+              "4/25",
+              "4/25",
+              "4/225"
+            ],
+            "observation_probability": "4/75",
+            "target": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        ]
+      }
+    ],
+    "coupling_witnesses_checked": 60,
+    "cycle9_executed": false,
+    "execution_permission": false,
+    "frechet_coordinate_bounds_checked": 48,
+    "future_forecasts_checked": 64,
+    "future_only": true,
+    "future_option_scenarios_checked": 48,
+    "future_plan_digest": "f24e5518d9734af0b30f4b47d7cc1a1e5fb8b2eb5a52305fdb4dd92a767c595d",
+    "global_action": "NO_CHANGE",
+    "joint_models_checked": 24,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "observed_counts": [
+      1,
+      2
+    ],
+    "old_forecasts_checked": 64,
+    "performance_certified": false,
+    "production_activation": false,
+    "retained_forecasts": 48,
+    "sequential_joint_checks": 32,
+    "stochastic_independence_certified": false,
+    "unique_runner_clusters": 19,
+    "updated_forecasts": 16,
+    "view_cluster_counts": {
+      "ALL_RAW": 19,
+      "INHERITED_STRICT": 16,
+      "R45_R48_FINAL_PASS_INHERITED_RAW": 17,
+      "R48_FINAL_PASS_INHERITED_RAW": 18
+    }
+  },
+  "sandbox_boot": "dd8a5935-442a-4023-9d2a-f67bb1d1e41e",
+  "sandbox_run": 49244878896,
+  "sandbox_runner": "GitHub Actions 1000449651",
+  "sequential_joint_checks": 64,
+  "status": "R52_INDEPENDENT_EPISTEMIC_SIBLING_PASS",
+  "stochastic_independence_certified": false,
+  "unique_runner_clusters": 19
+}
