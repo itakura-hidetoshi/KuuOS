@@ -1,0 +1,907 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.preliminary-review-batch1.v1",
+  "status": "PRELIMINARY_SOURCE_COMPARISONS_NOT_RESEARCH_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "worklist_sha256": "20f745f9f7f9cabd646b90e05efa2fce196ccb5d057ead6dc94a451fb7a5408e",
+  "subset": {
+    "indices": "0..125 inclusive",
+    "digest": "0823ec45a37da678b5a5ea430f56695acb49049f14d3f1a36dc05c3f1f890114",
+    "definition": "canonical JSON sorted keys of actual archived rows in original worklist order"
+  },
+  "target": "Fixed F,G,A,B genuine witness-preserving higher Hom category at each flag with actual v6.75 arrow compatibility, bidirectional physical-cycle no-Hom and face-supported incidence Cat limit. Not full source-graph descent.",
+  "method": "Read actual source signatures and proof clauses in audited archive and compare each declaration to bounded v6.85 proof obligations. A subsequent gate must rejoin exact ids/blob/signature/line and actual kernel observations; this is not a semantic proof-closure claim.",
+  "comparisons": [
+    {
+      "worklist_index": 0,
+      "declaration": "SelectedV623Over",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.23 face-supported flag diagram",
+      "conclusion_comparison": "Use exactly the subtype of flags whose supporting face contains s."
+    },
+    {
+      "worklist_index": 1,
+      "declaration": "selectedV623Include",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.23 face-supported flag diagram",
+      "conclusion_comparison": "Use the actual restriction inclusion along s≤t, preserving q.val."
+    },
+    {
+      "worklist_index": 2,
+      "declaration": "selectedV623LocalObstruction",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.23 face-supported flag diagram",
+      "conclusion_comparison": "Projection of a product morphism into any missing coordinate is impossible; reuse argument with new higher Hom, not lower fibre."
+    },
+    {
+      "worklist_index": 3,
+      "declaration": "selectedV634Hom_heq",
+      "relation": "distinct",
+      "assumptions_comparison": "Compatible strong-transformation modification family; fixed transported endpoints",
+      "conclusion_comparison": "With equal endpoints and HEq component maps, the existing lower modification family is HEq. The new square objects are actual four-terms plus chosen five-terms."
+    },
+    {
+      "worklist_index": 4,
+      "declaration": "selectedV632LiftApp_fac",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Fixed strict pseudofunctors and local modifications",
+      "conclusion_comparison": "Facewise component lift computes local modification component using compatibility; proof template for new fixed witness coordinates."
+    },
+    {
+      "worklist_index": 5,
+      "declaration": "selectedV624NoNOne",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing native flag category and count-one unit obstruction",
+      "conclusion_comparison": "For a given flag with naturality count one, no lower morphism to identity. Retain independently of the new cycle obstruction."
+    },
+    {
+      "worklist_index": 6,
+      "declaration": "selectedV648Hom_heq",
+      "relation": "distinct",
+      "assumptions_comparison": "Compatible arbitrary non-strict pseudofunctor modification family",
+      "conclusion_comparison": "HEq of lower local modifications from endpoint equalities and pointwise HEq. Not the category of modifications of chosen five-cell squares."
+    },
+    {
+      "worklist_index": 7,
+      "declaration": "selectedV646LiftApp_fac",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Fixed arbitrary pseudofunctors and actual strong transformations",
+      "conclusion_comparison": "Computes face-recovered lower modification app on original incidence coordinates; reuse as a gluing pattern only."
+    },
+    {
+      "worklist_index": 8,
+      "declaration": "selectedV644Id_compatible",
+      "relation": "distinct",
+      "assumptions_comparison": "Weak cone of actual pseudofunctors, normalized on genuine flags",
+      "conclusion_comparison": "Normalized unit constraint agrees on restricted flag coordinates after transport; not identity of a compatible higher arrow."
+    },
+    {
+      "worklist_index": 9,
+      "declaration": "selectedV644Comp_compatible",
+      "relation": "distinct",
+      "assumptions_comparison": "Weak cone of actual pseudofunctors, normalized on genuine flags",
+      "conclusion_comparison": "Normalized compositor agrees on restricted flags after transport; not a composition of new higher Hom arrows."
+    },
+    {
+      "worklist_index": 10,
+      "declaration": "selectedV645LiftApp_fac",
+      "relation": "distinct",
+      "assumptions_comparison": "Compatible non-strict strong transformation families",
+      "conclusion_comparison": "Computes reconstructed lower transformation components; no retained five-square choices."
+    },
+    {
+      "worklist_index": 11,
+      "declaration": "SelectedV625Global",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Use same all-flag indexing but new local category."
+    },
+    {
+      "worklist_index": 12,
+      "declaration": "selectedV625Project",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Use projection to face-supported coordinate subtype."
+    },
+    {
+      "worklist_index": 13,
+      "declaration": "selectedV625Project_restrict",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Projection/restriction strict equation follows from underlying flag identity."
+    },
+    {
+      "worklist_index": 14,
+      "declaration": "selectedV625FaceEval",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Evaluation at q in its own supporting face."
+    },
+    {
+      "worklist_index": 15,
+      "declaration": "selectedV625Project_faceEval",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Global projection then face evaluation is evaluation at q."
+    },
+    {
+      "worklist_index": 16,
+      "declaration": "selectedV625Cone",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Construct actual cone in Cat with restriction naturality."
+    },
+    {
+      "worklist_index": 17,
+      "declaration": "selectedV625LiftFunctor",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Build arbitrary cone lift using product functor of face evaluations."
+    },
+    {
+      "worklist_index": 18,
+      "declaration": "selectedV625Lift",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Convert actual lift functor into Cat morphism."
+    },
+    {
+      "worklist_index": 19,
+      "declaration": "selectedV625Lift_fac",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Prove factorization using cone w at q.property and pi_ext."
+    },
+    {
+      "worklist_index": 20,
+      "declaration": "selectedV625Lift_uniq",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Prove uniqueness by functor ext and each supporting face."
+    },
+    {
+      "worklist_index": 21,
+      "declaration": "selectedV625IsLimit",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Use actual IsLimit construction with lift/fac/uniq on new fibres; no claim new limit already proved."
+    },
+    {
+      "worklist_index": 22,
+      "declaration": "selectedV625Faces_obj_reflect",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Use same coordinate evaluation argument for reflection of new witness objects."
+    },
+    {
+      "worklist_index": 23,
+      "declaration": "selectedV625Faces_hom_reflect",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Use same component evaluation argument for higher Hom arrows."
+    },
+    {
+      "worklist_index": 24,
+      "declaration": "selectedV625Horizontal",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Coordinatewise horizontal bifunctor of lower native categories, not coherent five-square modifications."
+    },
+    {
+      "worklist_index": 25,
+      "declaration": "selectedV625Horizontal_project",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Lower horizontal bifunctor strictly projects; corresponding higher bifunctor still to construct."
+    },
+    {
+      "worklist_index": 26,
+      "declaration": "selectedV625Identity",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Existing lower identity object from nativeV621Id; different from higher Hom identity."
+    },
+    {
+      "worklist_index": 27,
+      "declaration": "selectedV625Identity_project",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Existing lower identity agrees under projection."
+    },
+    {
+      "worklist_index": 28,
+      "declaration": "selectedV625Hom_nonempty_iff",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Dependent product Hom inhabitation iff each coordinate inhabited; apply argument after new local category exists."
+    },
+    {
+      "worklist_index": 29,
+      "declaration": "selectedV625NoNOne",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.25 dependent product of original v6.23 local categories; not the proposed witness-square category",
+      "conclusion_comparison": "Existing lower count-one nonlift to identity at a specified flag, not absence of arrows between equal-raw different-square objects."
+    },
+    {
+      "worklist_index": 30,
+      "declaration": "selectedV616LocalObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing shared-edge replacement closure on paired actual three-cell realizations",
+      "conclusion_comparison": "Local no-closure implies no joint closure via known realization map; distinct relation from v6.85 compatibility."
+    },
+    {
+      "worklist_index": 31,
+      "declaration": "selectedV631LiftApp_fac",
+      "relation": "distinct",
+      "assumptions_comparison": "Fixed strict strong transformations",
+      "conclusion_comparison": "Facewise lower transformation lift computes compatible local component, no chosen-square comparison."
+    },
+    {
+      "worklist_index": 32,
+      "declaration": "SelectedV665GeneratorNatural",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.65 receiver F,G: SelectedV664Space ⥤ SelectedV625Global",
+      "conclusion_comparison": "Use genuine source generator g and fixed q; actual source lower naturality equation gives boundaries for v6.71 squares."
+    },
+    {
+      "worklist_index": 33,
+      "declaration": "selectedV665PathNatural",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.65 receiver F,G: SelectedV664Space ⥤ SelectedV625Global",
+      "conclusion_comparison": "Raw path induction extends lower generator naturality, not yet higher compatibility along source paths."
+    },
+    {
+      "worklist_index": 34,
+      "declaration": "selectedV665Unique_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual v6.65 receiver F,G: SelectedV664Space ⥤ SelectedV625Global",
+      "conclusion_comparison": "Unique lower natural transformation for compatible lower components; does not recover selected square witnesses."
+    },
+    {
+      "worklist_index": 35,
+      "declaration": "selectedV665Obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual v6.65 receiver F,G: SelectedV664Space ⥤ SelectedV625Global",
+      "conclusion_comparison": "Lower generator naturality failure obstructs lift; new example has compatible lower components but differing actual witnesses."
+    },
+    {
+      "worklist_index": 36,
+      "declaration": "selectedV665Lift_site_app",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Actual v6.65 receiver F,G: SelectedV664Space ⥤ SelectedV625Global",
+      "conclusion_comparison": "Actual incidence evaluation of lifted lower transformation specifies the fixed boundaries."
+    },
+    {
+      "worklist_index": 37,
+      "declaration": "selectedV664CornerObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Actual corner relation on given native edge path data",
+      "conclusion_comparison": "Failure of a given corner check obstructs factoring raw receiver through existing quotient; no higher modification claim."
+    },
+    {
+      "worklist_index": 38,
+      "declaration": "selectedV666GeneratorClosed",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.66 lower horizontal receiver composition",
+      "conclusion_comparison": "Existing horizontal components are lower generator-natural for compatible input comparisons."
+    },
+    {
+      "worklist_index": 39,
+      "declaration": "selectedV666Unique_iff",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.66 lower horizontal receiver composition",
+      "conclusion_comparison": "Existence and uniqueness of lower horizontal lift iff generator naturality."
+    },
+    {
+      "worklist_index": 40,
+      "declaration": "selectedV666Obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.66 lower horizontal receiver composition",
+      "conclusion_comparison": "Failure of lower horizontal generator condition prevents its global lift."
+    },
+    {
+      "worklist_index": 41,
+      "declaration": "selectedV666Site_app",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.66 lower horizontal receiver composition",
+      "conclusion_comparison": "Evaluates lower horizontal lift in exact original flag; used when later defining higher horizontal composition."
+    },
+    {
+      "worklist_index": 42,
+      "declaration": "selectedV677Weight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Use existing quotient-arrow weight, not a new observer."
+    },
+    {
+      "worklist_index": 43,
+      "declaration": "selectedV677WeightId",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Identity weight zero."
+    },
+    {
+      "worklist_index": 44,
+      "declaration": "selectedV677WeightComp",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Actual quotient composition has additive weight; apply to both sides of the new square."
+    },
+    {
+      "worklist_index": 45,
+      "declaration": "selectedV677WeightStep",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Weight of actual projected Five witness equals constructor weight."
+    },
+    {
+      "worklist_index": 46,
+      "declaration": "selectedV677Transport",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Generator-preserving functor transports weight on all quotient arrows by induction."
+    },
+    {
+      "worklist_index": 47,
+      "declaration": "selectedV677PreWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Prewhiskering at the lower Tri level preserves arrow weight; future composition input."
+    },
+    {
+      "worklist_index": 48,
+      "declaration": "selectedV677PostWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Postwhiskering at the lower Tri level preserves arrow weight."
+    },
+    {
+      "worklist_index": 49,
+      "declaration": "selectedV677LeftWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Fixed right Four factor whisker preserves arbitrary quotient-arrow weight; supplies outgoing side of balance."
+    },
+    {
+      "worklist_index": 50,
+      "declaration": "selectedV677RightWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Fixed left Four factor whisker preserves arbitrary quotient-arrow weight; supplies incoming side of balance."
+    },
+    {
+      "worklist_index": 51,
+      "declaration": "selectedV677BifunctorWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Existing two-arrow composition has additive weight; useful for later functorial composition."
+    },
+    {
+      "worklist_index": 52,
+      "declaration": "selectedV677ContextSeparated",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Unequal observations remain unequal under a weight-preserving functor. Do not infer converse."
+    },
+    {
+      "worklist_index": 53,
+      "declaration": "selectedV677BifunctorSeparated",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 contextual quotient with certified v6.77 Nat observer on all arrows",
+      "conclusion_comparison": "Different sums imply distinct bifunctor images; no general faithfulness."
+    },
+    {
+      "worklist_index": 54,
+      "declaration": "selectedV671Natural_iff",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Lower naturality iff each actual Five square is inhabited; not uniqueness of square."
+    },
+    {
+      "worklist_index": 55,
+      "declaration": "SelectedV671Witnessed",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Retain both raw and squares fields as new flag-local objects."
+    },
+    {
+      "worklist_index": 56,
+      "declaration": "selectedV671OfNatural",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Classical choice of square given actual lower naturality; not canonical choice or equality."
+    },
+    {
+      "worklist_index": 57,
+      "declaration": "selectedV671Compatible",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Forgets chosen square after deriving lower compatibility; new objects retain it."
+    },
+    {
+      "worklist_index": 58,
+      "declaration": "selectedV671Lift",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Maps actual witnessed input to lower natural transformation via compatible classes."
+    },
+    {
+      "worklist_index": 59,
+      "declaration": "selectedV671Lift_app",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Lower lift computes raw class at each physical e,q."
+    },
+    {
+      "worklist_index": 60,
+      "declaration": "selectedV671Obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Missing actual Five square obstructs lower lift. New no-Hom example uses inhabited square on both sides."
+    },
+    {
+      "worklist_index": 61,
+      "declaration": "selectedV671Lift_eq_iff",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Equality of lower lifts iff actual raw-component Five evidence exists pointwise; omits selected naturality-square identity."
+    },
+    {
+      "worklist_index": 62,
+      "declaration": "selectedV671Read",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Chooses genuine representative and square from a lower transformation."
+    },
+    {
+      "worklist_index": 63,
+      "declaration": "selectedV671Read_lift",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Read after lift recovers lower compatible class only; cannot identify distinct chosen squares."
+    },
+    {
+      "worklist_index": 64,
+      "declaration": "selectedV671Comp",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Vertical composition of actual witness objects preserves chosen evidence through vAssoc/vcomp; future higher arrow composition needs additional compatibility."
+    },
+    {
+      "worklist_index": 65,
+      "declaration": "selectedV671Lift_comp",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Lower lift of explicit vertical composition equals lower composite."
+    },
+    {
+      "worklist_index": 66,
+      "declaration": "selectedV671Horizontal",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Horizontal witness object by actual raw horizontal operation and chosen squares from naturality."
+    },
+    {
+      "worklist_index": 67,
+      "declaration": "selectedV671Lift_horizontal",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Its lower lift agrees with actual v6.66 global horizontal comparison."
+    },
+    {
+      "worklist_index": 68,
+      "declaration": "selectedV671ActualLift",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.71 actual Four components and dependent Five naturality witnesses for fixed F,G,A,B",
+      "conclusion_comparison": "Actual v6.70 strict lift map₂ computes witnessed lower lift."
+    },
+    {
+      "worklist_index": 69,
+      "declaration": "selectedV672Squares",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Builds actual Five squares with middle-four comparison, pre/post and vcomp."
+    },
+    {
+      "worklist_index": 70,
+      "declaration": "selectedV672Horizontal",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Combines raw and explicit square fields."
+    },
+    {
+      "worklist_index": 71,
+      "declaration": "selectedV672Horizontal_raw",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Computes raw component exactly."
+    },
+    {
+      "worklist_index": 72,
+      "declaration": "selectedV672Lift_horizontal",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Explicit object horizontal agrees with lower global horizontal."
+    },
+    {
+      "worklist_index": 73,
+      "declaration": "selectedV672SameDescent",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Choice-dependent and explicit square constructions give same lower lift, not equal witnessed objects."
+    },
+    {
+      "worklist_index": 74,
+      "declaration": "selectedV672Interchange",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Actual Five witness compares raw components of two compositions. Does not by itself satisfy new higher modification square."
+    },
+    {
+      "worklist_index": 75,
+      "declaration": "selectedV672Lift_interchange",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.72 explicitly witnessed horizontal operation",
+      "conclusion_comparison": "Lower class interchange equality, not equality of actual parallel five-square paths."
+    },
+    {
+      "worklist_index": 76,
+      "declaration": "selectedV676Induction",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Prove predicates on arbitrary quotient arrows from identity, composition and actual Five generator."
+    },
+    {
+      "worklist_index": 77,
+      "declaration": "selectedV676SquareGenerator",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Middle-four square for one actual generator and any other quotient arrow."
+    },
+    {
+      "worklist_index": 78,
+      "declaration": "selectedV676Square",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Middle-four equality for arbitrary quotient arrows."
+    },
+    {
+      "worklist_index": 79,
+      "declaration": "selectedV676Bifunctor",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Actual product functor on v6.75 spaces; object uses raw Four trans; map uses descended whiskers."
+    },
+    {
+      "worklist_index": 80,
+      "declaration": "selectedV676BifunctorStep",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "On pairs of Five generators actual bifunctor map equals vcomp step."
+    },
+    {
+      "worklist_index": 81,
+      "declaration": "selectedV676Interchange",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Functor map_comp gives interchange for actual quotient arrows, not full global strictification."
+    },
+    {
+      "worklist_index": 82,
+      "declaration": "selectedV676Weight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Actual recursion counts refl zero, trans/vcomp additive, pre/post transparent, other constructors including symm one."
+    },
+    {
+      "worklist_index": 83,
+      "declaration": "selectedV676WeightPref",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Raw quiver generator weight map to single-object Nat category."
+    },
+    {
+      "worklist_index": 84,
+      "declaration": "selectedV676RawWeight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Paths.lift gives raw functor."
+    },
+    {
+      "worklist_index": 85,
+      "declaration": "selectedV676RawWeightArrow",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Computes raw generator weight."
+    },
+    {
+      "worklist_index": 86,
+      "declaration": "selectedV676RawInvariant",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Generator weight equality extends to raw paths."
+    },
+    {
+      "worklist_index": 87,
+      "declaration": "selectedV676PreInvariant",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Pre context preserves raw path weight."
+    },
+    {
+      "worklist_index": 88,
+      "declaration": "selectedV676PostInvariant",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Post context preserves raw path weight."
+    },
+    {
+      "worklist_index": 89,
+      "declaration": "selectedV676LeftInvariant",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Actual raw left whisker preserves path weight."
+    },
+    {
+      "worklist_index": 90,
+      "declaration": "selectedV676RightInvariant",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Actual raw right whisker preserves path weight."
+    },
+    {
+      "worklist_index": 91,
+      "declaration": "selectedV676WeightRespects",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Checks all declared contextual replacement relations; observation descends without adding relations."
+    },
+    {
+      "worklist_index": 92,
+      "declaration": "selectedV676Observer",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Actual Kuu.descend gives quotient observer."
+    },
+    {
+      "worklist_index": 93,
+      "declaration": "selectedV676ObserverStep",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Computes quotient step under observer."
+    },
+    {
+      "worklist_index": 94,
+      "declaration": "selectedV676WeightSound",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Equality of projected Five steps entails equal weights; used to distinguish thickened squares."
+    },
+    {
+      "worklist_index": 95,
+      "declaration": "selectedV676RetainsLoop",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Forward then symm remains distinct from refl. New theorem additionally concerns nonexistence of compatible morphisms around a real physical cycle."
+    },
+    {
+      "worklist_index": 96,
+      "declaration": "selectedV676InterchangeStillDistinct",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.76 actual strict Kuu contextual quotient and its existing observer",
+      "conclusion_comparison": "Two supplied aligned v6.73 paths remain distinct in v6.75. Do not assert these alone instantiate the new object-level obstruction."
+    },
+    {
+      "worklist_index": 97,
+      "declaration": "selectedV678ZeroWeightStep",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.78 zero-weight identity transport in the actual contextual quotient",
+      "conclusion_comparison": "Zero actual Five weight forces raw Four endpoints equal and step identity transport."
+    },
+    {
+      "worklist_index": 98,
+      "declaration": "selectedV678ZeroWeightEqToHom",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.78 zero-weight identity transport in the actual contextual quotient",
+      "conclusion_comparison": "For any quotient arrow, zero weight gives endpoint equality and eqToHom. Later use for higher invertibility."
+    },
+    {
+      "worklist_index": 99,
+      "declaration": "selectedV674InterchangeStillDistinct",
+      "relation": "distinct",
+      "assumptions_comparison": "Old v6.74 sequential quotient",
+      "conclusion_comparison": "Old quotient retains aligned parallel paths; v6.85 deliberately uses v6.75, not old sequential-only quotient."
+    },
+    {
+      "worklist_index": 100,
+      "declaration": "SelectedV675Space",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Use this actual category for each edge component and naturality square."
+    },
+    {
+      "worklist_index": 101,
+      "declaration": "selectedV675Project",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Project actual raw terms and paths into that category."
+    },
+    {
+      "worklist_index": 102,
+      "declaration": "selectedV675ObserverUnique",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Universal descent for any raw functor respecting existing relations; not permission for new relation."
+    },
+    {
+      "worklist_index": 103,
+      "declaration": "selectedV675OldToNew",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Existing old-to-new quotient functor preserves sequential relations."
+    },
+    {
+      "worklist_index": 104,
+      "declaration": "selectedV675Pre",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Actual descended pre-whiskering functor."
+    },
+    {
+      "worklist_index": 105,
+      "declaration": "selectedV675Post",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Actual descended post-whiskering functor."
+    },
+    {
+      "worklist_index": 106,
+      "declaration": "selectedV675Left",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Actual descended whisker by fixed right Four; outgoing side of higher square."
+    },
+    {
+      "worklist_index": 107,
+      "declaration": "selectedV675Right",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Actual descended whisker by fixed left Four; incoming side of higher square."
+    },
+    {
+      "worklist_index": 108,
+      "declaration": "selectedV675OldPreObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Old prewhiskering of refl differs from refl at precomposed object; preserve as justification for declared contextual relations."
+    },
+    {
+      "worklist_index": 109,
+      "declaration": "selectedV675OldPostObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.75 unchanged context-closed replacement quotient on original Four and Five data",
+      "conclusion_comparison": "Analogous old postwhiskering obstruction; not a new six-cell."
+    },
+    {
+      "worklist_index": 110,
+      "declaration": "SelectedV673Parallel",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.73 genuinely parallel actual naturality paths for four supplied witnessed inputs",
+      "conclusion_comparison": "Exact shared typed Five boundary aligns both actual paths."
+    },
+    {
+      "worklist_index": 111,
+      "declaration": "selectedV673PathLeft",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.73 genuinely parallel actual naturality paths for four supplied witnessed inputs",
+      "conclusion_comparison": "First actual path uses horizontal of vertical composites and middle-four at source edge."
+    },
+    {
+      "worklist_index": 112,
+      "declaration": "selectedV673PathRight",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.73 genuinely parallel actual naturality paths for four supplied witnessed inputs",
+      "conclusion_comparison": "Second actual path uses middle-four at target edge and vertical of horizontal composites."
+    },
+    {
+      "worklist_index": 113,
+      "declaration": "selectedV673PathDistinct",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.73 genuinely parallel actual naturality paths for four supplied witnessed inputs",
+      "conclusion_comparison": "Raw syntax detector proves distinctness, not arbitrary quotient distinctness; latter v6.76."
+    },
+    {
+      "worklist_index": 114,
+      "declaration": "selectedV673Parallel_not_subsingleton",
+      "relation": "prerequisite",
+      "assumptions_comparison": "v6.73 genuinely parallel actual naturality paths for four supplied witnessed inputs",
+      "conclusion_comparison": "Actual parallel Five Type not subsingleton given actual supplied witness data."
+    },
+    {
+      "worklist_index": 115,
+      "declaration": "selectedV669LocalObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "Local comparison without lower generator naturality cannot exist."
+    },
+    {
+      "worklist_index": 116,
+      "declaration": "SelectedV670Isomorphism",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "Strict pseudofunctor lift/read inverse laws for fixed local/global receiver bicategories; not a strict three-category."
+    },
+    {
+      "worklist_index": 117,
+      "declaration": "selectedV670Isomorphism",
+      "relation": "prerequisite",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "Actual implementation of that lower isomorphism."
+    },
+    {
+      "worklist_index": 118,
+      "declaration": "selectedV670LocalObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "Lower incompatibility is retained through isomorphism."
+    },
+    {
+      "worklist_index": 119,
+      "declaration": "selectedV667AssocObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "An incompatible candidate lower associator cannot lift; higher associator naturality still requires proof."
+    },
+    {
+      "worklist_index": 120,
+      "declaration": "selectedV668LocalObstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Existing lower local receiver categories and their bicategory structure",
+      "conclusion_comparison": "Subtype of lower generator-natural comparisons excludes incompatible components."
+    },
+    {
+      "worklist_index": 121,
+      "declaration": "selectedV655WAnchor",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.55W weak section with actual isomorphism transitions",
+      "conclusion_comparison": "Supporting-face transition is actual local isomorphism, unlike first target strict restriction."
+    },
+    {
+      "worklist_index": 122,
+      "declaration": "selectedV655WAnchor_coherent",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.55W weak section with actual isomorphism transitions",
+      "conclusion_comparison": "Transition cocycle ensures coherence of normalization, not chosen-square morphism compatibility."
+    },
+    {
+      "worklist_index": 123,
+      "declaration": "selectedV655WTransition_word",
+      "relation": "distinct",
+      "assumptions_comparison": "v6.55W weak section with actual isomorphism transitions",
+      "conclusion_comparison": "Preserves old word class along actual transition; keep its old obstruction separate."
+    },
+    {
+      "worklist_index": 124,
+      "declaration": "selectedV603Uncovered_obstruction",
+      "relation": "distinct",
+      "assumptions_comparison": "Other original dependent higher source carriers",
+      "conclusion_comparison": "An uncovered site gives two Nat functions with same local values; demonstrates need for cover but not new Hom category."
+    },
+    {
+      "worklist_index": 125,
+      "declaration": "selectedMixedLowerHigherPacket_witness",
+      "relation": "distinct",
+      "assumptions_comparison": "Other original dependent higher source carriers",
+      "conclusion_comparison": "Actual supplied 7/11/13-dimensional inputs produce a genuine packet with unequal mixed naturality paths; no v6.71/75 higher incidence modification."
+    }
+  ],
+  "reviewed": 126,
+  "prerequisites": 92,
+  "distinct": 34,
+  "remaining": 67,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
