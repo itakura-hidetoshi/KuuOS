@@ -1,0 +1,89 @@
+{
+  "schema": "kuuos.qi.v684.directional-classification.source-comparison.v1",
+  "status": "LITERAL_SCOPE_COMPARISON_COMPLETE_GATE_NOT_EXECUTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "literal_receipt_digest": "9962ef5889098fe56b2f8d2b6b712d7e4b289ba3ff1080bfd6dbf4f8c35feab1",
+  "literal_hits_digest": "71e1c18b9ee35f28cb2902c5d646122617a3c762ca4c501370529fe8b56dfab1",
+  "previous_record_head": "46bea331372e72d82fea2ff301872ed5863a0ea8",
+  "reviewed": [
+    {
+      "hit_index": 0,
+      "line": 94,
+      "declaration": "nativeGK4AATripleP92_class",
+      "relation": "distinct",
+      "reason": "The genuine quotient readout returns grade, total signed charge and backward count. GK4AA laws use identity actions for both route contexts. This does not classify context-word weights."
+    },
+    {
+      "hit_index": 2,
+      "line": 81,
+      "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4aeADFirstPair",
+      "relation": "distinct",
+      "reason": "Route induction identifies the first pair of the ordered AD observer with total charge and backward count; both context cases use context-invariant component laws, not prefix-sensitive weights."
+    },
+    {
+      "hit_index": 9,
+      "line": 59,
+      "declaration": "nativeGK4WCastRoute_charge",
+      "relation": "prerequisite",
+      "reason": "The actual castDepths rfl rfl route has charge one, while the actual chain-refl has zero. Reuse this genuine witness pattern for each suffix rather than identifying cast and unit."
+    },
+    {
+      "hit_index": 10,
+      "line": 56,
+      "declaration": "nativeGK4XChargeP92",
+      "relation": "distinct",
+      "reason": "Quotient.lift of the existing total signed charge using actual P92 soundness, also separately lifted to GK4E. No direction-dependent classification."
+    },
+    {
+      "hit_index": 12,
+      "line": 71,
+      "declaration": "nativeGK4ZBacktrack_charge",
+      "relation": "distinct",
+      "reason": "Actual two-edge backtrack has charge -2; the balanced step adds two actual casts to give zero while retaining backward count one. Numerical equality cannot imply equality of raw routes."
+    },
+    {
+      "hit_index": 13,
+      "line": 162,
+      "declaration": "nativeGK5AINorthAddedUnitAssocCell",
+      "relation": "prerequisite",
+      "reason": "Explicit P92B assocNaturality witness on actual north pentagon unit routes, separate from the original F55 source-type obstruction. Reuse the constructor, not an asserted original filler."
+    },
+    {
+      "hit_index": 14,
+      "line": 255,
+      "declaration": "nativeGK5AQNorthUnitAssocSelected",
+      "relation": "distinct",
+      "reason": "Original and selected unit associator witness types differ; the original-to-selected map is nonsurjective. This is not a scalar observer kernel-pair theorem."
+    },
+    {
+      "hit_index": 15,
+      "line": 97,
+      "declaration": "nativeGKInterpretP92Naturality",
+      "relation": "prerequisite",
+      "reason": "Packs the genuine P90 left/right routes and actual assocNaturality u v w into an original P92 total witness. No additional comparisons required."
+    },
+    {
+      "hit_index": 20,
+      "line": 258,
+      "declaration": "nativeF55P91TripleLeftClass_spec",
+      "relation": "prerequisite",
+      "reason": "Both triple-class computation theorems are reflexive for the exact P90 routes. The subsequent equality iff original filler is a different relation from the selected P92B constructor."
+    },
+    {
+      "hit_index": 27,
+      "line": 93,
+      "declaration": "nativeK5NaturalitySquare0",
+      "relation": "prerequisite",
+      "reason": "Three genuine naturality squares select one associator route and two unit routes in the three positions. The new classification uses the same positions with genuine suffix casts."
+    }
+  ],
+  "cumulative_reviewed": 28,
+  "method": "Recomputed each of the ten corresponding Git blob SHAs on the actual archived source, matched the selected literal lines and read their statements and proof clauses. Classification remains relative to the F54 direction-word proposition.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
