@@ -1,0 +1,28 @@
+{
+  "schema": "kuuos.qi.v683.aligned-recall.local-byte-audit.v1",
+  "status": "DIAGNOSTIC_GREEN_LOCAL_BYTE_AUDITED",
+  "head": "9b58d48890c7bd7afdd9b00323a7cc17ef2f648d",
+  "run": 49205123974,
+  "job": 151371502015,
+  "runner": 1000449591,
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "artifact": {
+    "id": 16714650418,
+    "size": 221875,
+    "sha256": "a98fc92261a5b4bac0f6f87c33bc5d1bd6472c6fdb56d3a1987cfe9139f3b87e",
+    "crc_count": 25,
+    "member_map_digest": "c2310fc89449e9c4ee90640e158dbbc0778c3eacb24f9c48356a51bc3068d508"
+  },
+  "receipt_digest": "326fb8d4d17aee0d0121c128fb0c8738e08ef26fee6212bc186a20f304fdd007",
+  "receipt_digest_recomputed": true,
+  "query_alignment_groups": 6,
+  "union_declarations": 280,
+  "kernel_matches": 13,
+  "unknown": 267,
+  "packet_digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false
+}

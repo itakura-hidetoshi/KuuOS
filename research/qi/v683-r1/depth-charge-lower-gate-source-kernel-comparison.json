@@ -1,0 +1,529 @@
+{
+  "schema": "kuuos.qi.v683.depth-charge.lower-gate.source-and-kernel-comparison.v1",
+  "status": "LOWER_SOURCE_AND_SELECTED_KERNEL_COMPARISONS_RECORDED_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "alignment_artifact": 16714650418,
+  "alignment_receipt_digest": "326fb8d4d17aee0d0121c128fb0c8738e08ef26fee6212bc186a20f304fdd007",
+  "source_archive": 16708264774,
+  "method": "File-level v0.1 scope comparisons using actual saved match lines and relevant exact source declarations/proof clauses; each source blob was recomputed from downloaded archive. Index into exact pinned receipt hits binds path and blob; do not silently reclassify unknowns. Kernel rows refer to exact aligned union order; actual elaborated types, named direct constants and reported axiom sets inspected; not transitive audit. Historical per-declaration comparisons remain intact. The executable gate requires 'distinct' rather than archival 'distinct_scope'; translate only after exact row binding.",
+  "literal": {
+    "receipt_digest": "c1d97b008f3640ea8230abd08137ec86740a4e07608f101c1693be1caa726b3b",
+    "hits_digest": "46d84f0f346256be7f924580cfbf4882947f543877fe4426783d6f51ec1fd2be",
+    "comparisons": [
+      {
+        "hit_index": 0,
+        "line": 94,
+        "declaration": "nativeGK4AATripleStructural",
+        "relation": "distinct",
+        "reason": "Three-component structural observer uses Boolean grading and fixed cast charge plus backward count; not arbitrary depth weighting."
+      },
+      {
+        "hit_index": 1,
+        "line": 207,
+        "declaration": "nativeGK4AD_assocNaturality",
+        "relation": "distinct",
+        "reason": "Heisenberg-type ordered cast/backward history; product moment c*e distinguishes order, contexts preserve value; associator acts as unit. Not a depth-indexed weight."
+      },
+      {
+        "hit_index": 2,
+        "line": 81,
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4aeADFirstPair",
+        "relation": "distinct",
+        "reason": "Forgets ordered history moment to existing cast charge/backward pair; projection identity rather than arbitrary weight classification."
+      },
+      {
+        "hit_index": 3,
+        "line": 212,
+        "declaration": "nativeGK4AF_assocNaturality",
+        "relation": "distinct",
+        "reason": "Integer 2×2 matrix monoid observer on actual chains/casts; C*F=I, horizontal multiplication, contexts do not change inner value; not a function Nat→Int of context depth."
+      },
+      {
+        "hit_index": 4,
+        "line": 209,
+        "declaration": "nativeGK4AH_assocNaturality",
+        "relation": "distinct",
+        "reason": "Alternative backward matrix R4 has different infinite-order residual information. Cast/forward inverse matrices independent of nesting; not target classifier."
+      },
+      {
+        "hit_index": 5,
+        "line": 171,
+        "declaration": "nativeGK4AU_assocNaturality",
+        "relation": "distinct",
+        "reason": "Int-parameter family of matrices varies backward generator parameter, not a function assigning signed charge by nesting depth. Whole family preserved."
+      },
+      {
+        "hit_index": 6,
+        "line": 198,
+        "declaration": "nativeGK4AV_assocNaturality",
+        "relation": "distinct",
+        "reason": "Polynomial matrix in Z[X] encodes backward-generator parameter; exact typed comparison preserved. Parameter is not context depth."
+      },
+      {
+        "hit_index": 7,
+        "line": 170,
+        "declaration": "nativeGK4C_assocNaturality_unitCount",
+        "relation": "distinct",
+        "reason": "Unit count on original F54 routes under actual P92 naturality, not signed cast-minus-chain count at nested depths; preserve unit-count scope."
+      },
+      {
+        "hit_index": 8,
+        "line": 64,
+        "declaration": "KuuNativeF45Tree.DepthRotationRoute.gk4wCastCharge",
+        "relation": "prerequisite",
+        "reason": "Q=total castCount−rotationCount; trans and contexts laws and full original/P92/seam/structural soundness are used rather than reproved. No classification of arbitrary depth weights."
+      },
+      {
+        "hit_index": 9,
+        "line": 146,
+        "declaration": "nativeGK4WCastTower_charge",
+        "relation": "prerequisite",
+        "reason": "Actual castDepths rfl rfl evaluates Q=1 and chain refl to zero; tower k has Q=k, Boolean grade nonfaithfulness. Use cast route evaluation as coefficient test; keep nonfaithfulness."
+      },
+      {
+        "hit_index": 10,
+        "line": 56,
+        "declaration": "nativeGK4XChargeP92",
+        "relation": "distinct",
+        "reason": "P92 and structural charge lifts and Boolean+Q enhanced observer are fixed-coordinate constructions; no arbitrary depth weight classification."
+      },
+      {
+        "hit_index": 11,
+        "line": 157,
+        "declaration": "nativeGK4ZBackward_assocNaturality",
+        "relation": "distinct",
+        "reason": "Counts actual backward RotationEdges, independent of cast and forward rotation; preserves P92 naturality with fixed count."
+      },
+      {
+        "hit_index": 12,
+        "line": 71,
+        "declaration": "nativeGK4ZBalancedTower_charge",
+        "relation": "distinct",
+        "reason": "Actual backtrack/cast tower has charge −2 for every k but increasing backward count; stronger observer separates. Does not imply completeness of Q and rho for all observer families."
+      },
+      {
+        "hit_index": 13,
+        "line": 162,
+        "declaration": "nativeGK5AINorthAddedUnitAssocCell",
+        "relation": "prerequisite",
+        "reason": "Actual P92B constructor on three unit routes and old F55 no-preimage separation; use new P92 constructor, not an old F55 filler. Cast necessity uses different test route."
+      },
+      {
+        "hit_index": 14,
+        "line": 255,
+        "declaration": "nativeGK5AQNorthUnitAssocSelected",
+        "relation": "distinct",
+        "reason": "North new P92B unit naturality proof has no original F55 preimage; P89→P94A reflection obstruction is separately defined and not concluded from this. Not F54 observer classification."
+      },
+      {
+        "hit_index": 15,
+        "line": 97,
+        "declaration": "nativeGKInterpretP92Naturality",
+        "relation": "distinct",
+        "reason": "Packs actual six trees, three routes and their indices into genuine P92 naturality atom. Countability requires objects and hom fibers countable; not signed depth weighting."
+      },
+      {
+        "hit_index": 16,
+        "line": 21,
+        "declaration": "nativeV682RootCharge",
+        "relation": "prerequisite",
+        "reason": "rho weights outer chain/cast, contexts zero. Reuse trans, original/P92/seam/structural soundness and factor; retain left/right embedding and square-vs-horizontal noncomparison."
+      },
+      {
+        "hit_index": 17,
+        "line": 80,
+        "declaration": "nativeF54P90AssocNaturalityLeftRoute",
+        "relation": "prerequisite",
+        "reason": "Exact left horizontal then assoc vs assoc then right horizontal; primitive cast+forward assoc and nested left/right contexts give necessity test. Equal unweighted rotation count is not raw equality."
+      },
+      {
+        "hit_index": 18,
+        "line": 250,
+        "declaration": "nativeF55P91AssocNaturalityFullWitnessClass_eq_iff",
+        "relation": "distinct",
+        "reason": "Original nine-constructor witness quotient equality iff actual original P90 slot inhabited; not adjoined P92 witness existence. No old filler inferred."
+      },
+      {
+        "hit_index": 19,
+        "line": 258,
+        "declaration": "nativeF55P91TripleLeftClass_spec",
+        "relation": "distinct",
+        "reason": "P91B quotient horizontal representative equations via old typed congruence; old naturality equality conditional on actual original filler. Not arbitrary depth-weight soundness."
+      },
+      {
+        "hit_index": 20,
+        "line": 111,
+        "declaration": "nativeF55P91_assocNaturalityCell_pentagonCharge_zero",
+        "relation": "distinct",
+        "reason": "Original F55 pentagon charge equals unweighted count defect; if original P90 filler exists, its pentagon charge is zero. No existence conclusion."
+      },
+      {
+        "hit_index": 21,
+        "line": 87,
+        "declaration": "NativeF55P92AssocComparison",
+        "relation": "prerequisite",
+        "reason": "New actual Type-valued assocNaturality constructor and leftContext preserve genuine typed endpoints. Need these actual constructors for P(d) induction and cast test; shadow zero is not arbitrary observer equality."
+      },
+      {
+        "hit_index": 22,
+        "line": 125,
+        "declaration": "nativeF55P92_unit_assoc_left_words",
+        "relation": "prerequisite",
+        "reason": "True chain-refl unit and left/right words LL, LR, R vs L, RL, RR; no original F55 unit naturality filler. Use actual P92B, not old witness."
+      },
+      {
+        "hit_index": 23,
+        "line": 294,
+        "declaration": "nativeF55P93TripleLeftClass_spec",
+        "relation": "prerequisite",
+        "reason": "P92 class horizontal representative evaluation and actual naturality class equality; use for quotient consumers; not necessary for raw recurrence."
+      },
+      {
+        "hit_index": 24,
+        "line": 280,
+        "declaration": "nativeF55P93AssocFour_new_not_old_unit",
+        "relation": "distinct",
+        "reason": "Old P89 four slot empty, new P93C inhabited by actual P92B naturality on unit boundary. Not F54 route weight."
+      },
+      {
+        "hit_index": 25,
+        "line": 97,
+        "declaration": "nativeF55P93_original_unit_classes_distinct",
+        "relation": "distinct",
+        "reason": "Old full original-witness classes distinct; new P92 class identifies actual unit pair. Preserve original-to-new nonfaithfulness."
+      },
+      {
+        "hit_index": 26,
+        "line": 93,
+        "declaration": "nativeK5NaturalitySquare0",
+        "relation": "distinct",
+        "reason": "Three genuine K5 faces use P92 assocNaturality on actual F54 associator and two unit routes; not arbitrary cast test or depth classification; no global filler."
+      }
+    ]
+  },
+  "subject_legacy": {
+    "receipt_digest": "f8b5a6c6d6afa15ba8f73f8092f38fc3ce355a3a26ef326045677a2800d2a2b2",
+    "hits_digest": "5634667f298827b6127a3d41949f2072691e56e4b83b2b2fc46a2107ff8489e8",
+    "comparisons": [
+      {
+        "hit_index": 0,
+        "line": 46,
+        "declaration": "fivefoldPhaseReindexOne_physical",
+        "relation": "distinct",
+        "reason": "FivePhase+1 chart corresponds to real slotNext; all five NatIso values transported by dependent index equalities. Not raw F54 route weights."
+      },
+      {
+        "hit_index": 1,
+        "line": 55,
+        "declaration": "fivefoldPhaseFive_physical",
+        "relation": "distinct",
+        "reason": "Five phase steps return physical slot, with exact whole-Phi transport boundaries; not context nesting."
+      },
+      {
+        "hit_index": 2,
+        "line": 61,
+        "declaration": "fivefoldPhaseLastPhysicalSide_closed_kernel",
+        "relation": "distinct",
+        "reason": "Actual last physical side and independent whole NatIso pentagon coexist, reversed directions 04/43 retained."
+      },
+      {
+        "hit_index": 3,
+        "line": 54,
+        "declaration": "fivefoldOriginalDart_phase_injective",
+        "relation": "distinct",
+        "reason": "Physical dart phase injectivity and reversed edges, shift-factor nonfaithfulness for different generation/control histories."
+      },
+      {
+        "hit_index": 4,
+        "line": 70,
+        "declaration": "fivefoldGK5AGNorthRealParallelEvidence",
+        "relation": "distinct",
+        "reason": "Actual north pentagon raw history difference but P92B equality; rotationCount no physical P92 descent, whole-NatIso recovery obstruction; not signed depth weighting."
+      },
+      {
+        "hit_index": 5,
+        "line": 116,
+        "declaration": "fivefoldGK5AHTypedNorthOrientationEvidence",
+        "relation": "distinct",
+        "reason": "Full original F54 typed history fiber with physical darts vs P92 class loss; conditional whole-NatIso matching; no source collapse."
+      },
+      {
+        "hit_index": 6,
+        "line": 232,
+        "declaration": "fivefoldGK5AIStructuralAndOrientationWitnesses",
+        "relation": "distinct",
+        "reason": "Distinct original F55 higher-proof histories tested with physical darts/full F54 routes/P92 classes/whole NatIso, structural P92B Type evidence is separate."
+      },
+      {
+        "hit_index": 7,
+        "line": 191,
+        "declaration": "fivefoldGK5AJNorthRealFourCellAndOrientation",
+        "relation": "distinct",
+        "reason": "Actual north source P77/selected P93 four-cell reflection criterion, physical endpoints cannot confer reflection."
+      },
+      {
+        "hit_index": 8,
+        "line": 259,
+        "declaration": "fivefoldGK5AKNorthPhysicalInterchangeAndOrientation",
+        "relation": "distinct",
+        "reason": "Actual two-stage P89 interchange and selected P93 image, conditional reflection; no unconditional interchange beyond named grammar."
+      },
+      {
+        "hit_index": 9,
+        "line": 216,
+        "declaration": "fivefoldOriginalPhysicalPair",
+        "relation": "distinct",
+        "reason": "Actual physical edge/dart pair and typed P77 four-cell product, not equality of physical and categorical edges."
+      },
+      {
+        "hit_index": 10,
+        "line": 46,
+        "declaration": "selectedV600Slot_eq_iff",
+        "relation": "distinct",
+        "reason": "Physical slot equality iff phase equality for selected unit-free terms, from slot injectivity."
+      },
+      {
+        "hit_index": 11,
+        "line": 105,
+        "declaration": "selectedV599C60GaugeSlot_covariant",
+        "relation": "distinct",
+        "reason": "Compensated frame/phase shift preserves physical slot/dart/side. Joint observation injectivity requires actual primitive-unit hypotheses; physical shadow not raw faithful."
+      },
+      {
+        "hit_index": 12,
+        "line": 58,
+        "declaration": "nativeC60GaugeSlot_injective",
+        "relation": "distinct",
+        "reason": "Chart on ZMod5 physical slot is permutation; sheng/ke distinct. Not F54 charge."
+      },
+      {
+        "hit_index": 13,
+        "line": 43,
+        "declaration": "fivefoldSlotEquiv",
+        "relation": "distinct",
+        "reason": "Actual fivefold chart equivalence, physical side/dart endpoints and independent categorical pentagon."
+      },
+      {
+        "hit_index": 14,
+        "line": 311,
+        "declaration": "nativeK5BCContext_pack_peiffer",
+        "relation": "distinct",
+        "reason": "Finite context of actual AQ15 cell transports Peiffer defect by group action; not raw F54 route context count."
+      },
+      {
+        "hit_index": 15,
+        "line": 318,
+        "declaration": "nativeK5AXPeiffer_step_sound",
+        "relation": "distinct",
+        "reason": "Declared optional Kuu comparisons preserve Peiffer defect in finite relative extension; no arbitrary new identifications."
+      },
+      {
+        "hit_index": 16,
+        "line": 29,
+        "declaration": "nativeC60NorthWuxingK5_actualFiveStage_obstruction",
+        "relation": "distinct",
+        "reason": "Actual north five stages instantiate gauge/curvature/NCount obstruction; no compatibility morphism inferred."
+      },
+      {
+        "hit_index": 17,
+        "line": 56,
+        "declaration": "nativeC60NorthWuxingK5_threeGauge_obstructions",
+        "relation": "distinct",
+        "reason": "Given actual five stages, Qi slot and Site curvature plus NCount/nonmembership observations; conjunction not gauge equivalence."
+      },
+      {
+        "hit_index": 18,
+        "line": 135,
+        "declaration": "nativeK5BJPhysicalDefect_right",
+        "relation": "distinct",
+        "reason": "Actual right singleton whisker conjugates Peiffer element by inverse right boundary history; finite-context nonvanishing remains."
+      },
+      {
+        "hit_index": 19,
+        "line": 170,
+        "declaration": "nativeK5BMTwoFrame_target_formula",
+        "relation": "distinct",
+        "reason": "Peiffer target formula for composed finite context; corrected strict iso in chosen category not geometric 16-cell."
+      },
+      {
+        "hit_index": 20,
+        "line": 286,
+        "declaration": "nativeK5AWNaturality_Peiffer_equal",
+        "relation": "distinct",
+        "reason": "Equal Peiffer defects of two typed15D naturality paths; finite empty-higher model lacks 16D filler (relative no-go)."
+      },
+      {
+        "hit_index": 21,
+        "line": 262,
+        "declaration": "nativeK5AQBoundary_history_ne",
+        "relation": "distinct",
+        "reason": "Every List Bool contextual exchange retains history separation; AQ factor iff core soundness and all actual exchanges. Different dimension and observer."
+      },
+      {
+        "hit_index": 22,
+        "line": 120,
+        "declaration": "nativeK5FifteenSquareExchange",
+        "relation": "distinct",
+        "reason": "Actual independent 15D comparison using integer blindness between distinct fourteen-cell proofs; no finite conservative filler/retraction relative to grammar."
+      },
+      {
+        "hit_index": 23,
+        "line": 79,
+        "declaration": "nativeK5ATContext_history",
+        "relation": "distinct",
+        "reason": "Noncommutative left/right history frames for arbitrary finite context; right conjugates defect, group hom criterion base pair; no raw 15D equality."
+      },
+      {
+        "hit_index": 24,
+        "line": 454,
+        "declaration": "northK5TypedVertex",
+        "relation": "distinct",
+        "reason": "Fourteen bracketings and actual ordered five physical stages; shell and oriented face combinatorics not global filler."
+      },
+      {
+        "hit_index": 25,
+        "line": 45,
+        "declaration": "NativeK5StructuralFourteenCell.historyWord",
+        "relation": "distinct",
+        "reason": "Free-group history distinguishes actual pasting orders despite equal signed squareCount; relative conservative tower obstruction."
+      },
+      {
+        "hit_index": 26,
+        "line": 73,
+        "declaration": "nativeK5ARWordDefect_left",
+        "relation": "distinct",
+        "reason": "Left frame cancels and right frame conjugates ordered free-group defect; normal closure of all contextual defects equals base closure; quotient not raw proof."
+      },
+      {
+        "hit_index": 27,
+        "line": 69,
+        "declaration": "nativeK5APChargeEq",
+        "relation": "distinct",
+        "reason": "Original dependent fourteen-cell critical pair charge equality, indexed 15D quotient equivalence and history no-descent; not F54 weighting."
+      },
+      {
+        "hit_index": 28,
+        "line": 139,
+        "declaration": "nativeK5ASPeiffer_identity",
+        "relation": "distinct",
+        "reason": "Actual Peiffer normal inclusion crossed module; exactness and group-receiver base-critical-pair criterion in AQ15D."
+      },
+      {
+        "hit_index": 29,
+        "line": 123,
+        "declaration": "nativeK5AUComposition_defect_eq",
+        "relation": "distinct",
+        "reason": "Two typed15D composition/naturality paths have equal defect, not geometric16D witness; receiver descent criterion under core/context hypotheses."
+      }
+    ]
+  },
+  "kernel": {
+    "union_digest": "f63c2ed39bad37960059cb614dd2a0de980a7cd5ac6e5a51291b8246b53a8896",
+    "comparisons": [
+      {
+        "union_index": 0,
+        "name": "nativeV682LeftEmbedding_noComparison",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Given actual local rotation and later tree, no structural comparison between ofLocalRotation(leftContext rot later) and route-leftContext; same typed endpoints. Root observer separates; retain obstruction.",
+        "proof_reference_review": "Direct constants include nativeV682RootCharge_structural_sound, nativeV682RootCharge and actual source constructors; not proof dependency closure."
+      },
+      {
+        "union_index": 1,
+        "name": "nativeGK4N_rawComparison_sound",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Fixed dependent first/last and B-valued raw map, hypotheses preserving P92B and seams imply preservation for actual structural comparison.",
+        "proof_reference_review": "Direct structural comparison recursor and Eq.trans; no axioms reported."
+      },
+      {
+        "union_index": 2,
+        "name": "nativeGK4W_charge_trans",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "For any composable dependent F54 routes, Q(trans u v)=Q(u)+Q(v). Required for linear decomposition.",
+        "proof_reference_review": "Direct gk4wCastCount, rotationCount, gk4wCastCharge, Int algebra and local proof helper."
+      },
+      {
+        "union_index": 3,
+        "name": "nativeGK4W_charge_assocNaturality",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "For arbitrary three typed composable axis stages, Q of exact left/right naturality routes equal; no constraint on arbitrary a.",
+        "proof_reference_review": "Direct Q assoc/horizontal/trans laws and actual P90 left/right route definitions; reuse."
+      },
+      {
+        "union_index": 4,
+        "name": "nativeF55P93TripleClass_assocNaturality",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "P92B quotient triple left/right class equality for supplied three classes; does not imply arbitrary raw observer invariant.",
+        "proof_reference_review": "Direct new P92 class equality and P93 triple class definitions; quotient induction."
+      },
+      {
+        "union_index": 5,
+        "name": "nativeV682RootCharge_factor",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "For fixed dependent endpoints there exists rho factor through actual GK4E route classes, with raw computation.",
+        "proof_reference_review": "Direct GK4N raw factor iff two generators and rho P92/seam soundness."
+      },
+      {
+        "union_index": 6,
+        "name": "nativeV682RootCharge_trans",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Rho additive under trans for arbitrary composable raw F54 routes.",
+        "proof_reference_review": "Direct rho and definitional equality; no axioms reported."
+      },
+      {
+        "union_index": 7,
+        "name": "nativeGK4N_raw_factor_iff_two_generators",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "For any B-valued raw map on fixed typed endpoints, factor through GK4E iff it respects actual P92B and structural seams.",
+        "proof_reference_review": "Direct GK4E class/setoid/equality iff, GK4N rawComparison_sound; reuse, no new quotient."
+      },
+      {
+        "union_index": 8,
+        "name": "nativeV682SquareLeft_ne_horizontal_class",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Actual square-left route class differs from P90 horizontal route class at corresponding boundary. Maintain both raw and quotient distinctions.",
+        "proof_reference_review": "Direct root charge structural soundness and GK4E class equality iff; no converse from scalar equality."
+      },
+      {
+        "union_index": 9,
+        "name": "nativeV682RootCharge_original_sound",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "For genuine original nine-constructor PresentedCell, rho agrees on r,s. Full structural soundness is separately available.",
+        "proof_reference_review": "Direct original cell recursor, rho/trans and original pentagon/square/context constructors."
+      },
+      {
+        "union_index": 10,
+        "name": "nativeF55P92_unit_old_no_filler_but_new_certificate",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Three arbitrary composable actual trees, old naturality slot empty but new P92B slot inhabited on unit routes; use only actual added generator.",
+        "proof_reference_review": "Direct assocNaturality constructor, old no-filler and true unit route; no axioms reported."
+      },
+      {
+        "union_index": 11,
+        "name": "nativeF55P92_original_unit_naturality_no_filler",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Original P90 slot on three unit routes empty for supplied typed trees, not a universal no-go on new P92B.",
+        "proof_reference_review": "Direct original unit-word soundness, left/right word evaluations, congrArg; no axioms reported."
+      },
+      {
+        "union_index": 12,
+        "name": "nativeV682RightEmbedding_noComparison",
+        "relation": "prerequisite",
+        "type_assumptions_and_conclusion_comparison": "Given actual earlier tree and local rotation, route-rightContext and contextual local-rotation route have no actual structural comparison.",
+        "proof_reference_review": "Direct rho structural soundness and actual right context/source constructors."
+      }
+    ],
+    "unknown_count": 267
+  },
+  "counts": {
+    "literal": 27,
+    "subject_legacy": 30,
+    "kernel": 13
+  },
+  "next": "Rejoin all five library batches, subject anchors, file and kernel reviews to exact IDs/receipts and actual request; compare gate enum and consistency. Use genuine v0.10 gate without relaxing conditions. Historical 475/440 worklists retained.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
