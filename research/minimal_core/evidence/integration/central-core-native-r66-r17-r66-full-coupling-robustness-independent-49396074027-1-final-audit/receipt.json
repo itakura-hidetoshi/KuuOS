@@ -1,0 +1,35 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "artifact_digest": "35e2b4136ebf1234066f4bfde7685cd69630f4223fa9aebbd6f384dc63ab36c9",
+  "artifact_id": "16812396444",
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "evidence_commit": "b6d66568a0ab92c076f2721f3944ed85d39cec01",
+  "evidence_tree": "4368f814e2d3c8ca4209c38249c8850acc4f429b",
+  "execution_permission": false,
+  "files": {
+    "download.json": "f1591b9e306594e5cc0159e2ef8769cb13d6ca34b497d1c7dd21ef03433d6a55",
+    "final-zip-audit.json": "d186e4e9a3fb94f83cd2e8bcbfb152af0e92948eb000df9d78288cba1f401dc1"
+  },
+  "final_gate_tamper_checks_passed": false,
+  "future_only": true,
+  "independent_result_sha256": null,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "obstruction": "[Errno 2] No such file or directory: 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r66-full-coupling-robustness-independent-49396074027-1/r66-coupling-independent-result.json'",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49396074027",
+  "runner": "GitHub Actions 1000449768",
+  "status": "R66_COUPLING_INDEPENDENT_FAILURE",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "failure",
+    "UPLOAD": "success"
+  },
+  "tested_head": "ebe65d8eec4d90723db645e10a9f1978ba137865"
+}
