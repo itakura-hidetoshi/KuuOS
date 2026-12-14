@@ -1,0 +1,104 @@
+{
+  "schema": "kuuos.qi.v683.r3.sandbox-success-independent-start.local-byte-audit.v1",
+  "status": "SANDBOX_GREEN_INDEPENDENT_STARTED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "sandbox": {
+    "head": "63150a67be64274e010af467400edcca834552ab",
+    "run": 49208938995,
+    "job": 151386894843,
+    "runner": 1000449601,
+    "synthesis_job": 151383816543,
+    "synthesis_runner": 1000449599,
+    "completed_utc": "2026-12-14T04:10:22Z",
+    "synthesis_artifact": {
+      "id": 16716341459,
+      "size": 452468,
+      "sha256": "56560624ed8a9c0143abf33f9214d271b1accc5ae01e778473603ab297216a91",
+      "crc_members": 21,
+      "all_member_map_digest": "8dec0968bad657b9e1092f2ec61fd3304785e8b6cd45a58d860bef22e254cd04"
+    },
+    "sandbox_artifact": {
+      "id": 16716810957,
+      "size": 583668,
+      "sha256": "1a622220517d13ee027a84471a2918269d347af12b346b02bfd9aca9170a2084",
+      "crc_members": 52,
+      "all_member_map_digest": "799f4a6a8c9f8e50f100582de5105b916d9303db0d0d1fd2d779f96bd9b65899"
+    }
+  },
+  "candidate": {
+    "digest": "1ac9958064bf1b3df90955501ad235fa2dafa8969472e54084b7bf9be9563926",
+    "candidate_receipt_digest": "deb20dcad87fbb56c8df417d8379a6105a37716752f796f9bd4c3079db48dec7",
+    "synthesis_receipt_digest": "d29627150e65e88bf87e2c105766864ff98cd226a790f482c5f5afccd926ee15",
+    "request_digest": "a45236b0e1caf993b0ed7dab9d2c64ab2927bac9ceac60532ac758d1db6ce410",
+    "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+    "source_size": 8296,
+    "source_sha256": "8b0b13b3cb670b7e1f15b6945c379838484390e90047c2afddf8fb4ce5f4de74",
+    "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+    "patch_size": 8747,
+    "patch_sha256": "272e509208aaed9eed8e7c57db40d63995932331fb54bf3bd625fe9ef32c0ca1",
+    "external_model_called": false,
+    "provider_context_exact_archived": 118
+  },
+  "local_checks": {
+    "zip_members": 73,
+    "exact_synthesis_sandbox_copies": 21,
+    "exact_r2_original_members_in_synthesis": 8,
+    "old_r2_crc_members": 41,
+    "old_r2_map_digest": "e7cc5a11590819adbade342883af17e05bd0d3e54df0a7eacd055d3412a905be",
+    "sole_tactic_replacement_verified": true,
+    "request_and_three_candidate_synthesis_seals_recomputed": true,
+    "source_blob_recomputed": true,
+    "source_context_sha256_and_git_blob_matches": 118,
+    "actual_full_mcp_structured_raw_agreement": true,
+    "individual_mcp_raw_structured_agreement": 8,
+    "direct_axioms_match_mcp": 12,
+    "error_count": 0,
+    "warning_count": 0,
+    "sorryAx_count": 0
+  },
+  "proof": {
+    "declarations": 12,
+    "theorems": 8,
+    "axiom_set_counts": {
+      "none": 2,
+      "quot_and_propext": 3,
+      "all_standard": 7
+    },
+    "direct_lean_seconds": 2.9768692339999916,
+    "mcp_seconds": 15.014727501000039,
+    "leaf": {
+      "size": 322432,
+      "sha256": "fbc7df7872a776cca1bee6af8e4dc8273b77ff2ac1b11aceb7f7cd9479816bfc"
+    },
+    "direct_log_sha256": "2ece9f4f67d15774b791170592ce4735e2cd6869cdc27380046c6bbf7f4da43e",
+    "mcp_full_sha256": "ff49cc94c864d463ab88395f04ec50cbc8fad35cca3adced03e197e0576f13c3",
+    "sandbox_receipt_sha256": "3a80d4e7efdb17537a03bd4ed76b409746fb6d53250df7efec752f1296035ea3",
+    "necessity_scope": "uniform preservation at offset zero on genuine north hexagon zero-depth self-block family",
+    "sufficiency_scope": "arbitrary typed native F54 route endpoints and offsets for actual structural comparisons under positive-depth constant weight condition",
+    "factor_scope": "actual structural route quotient under same weight condition",
+    "uniqueness_scope": "two coefficients separated by actual north self-routes; no inference from equal observer to actual comparison"
+  },
+  "independent": {
+    "head": "ba5955e77ebf297885458da83d9d3f86257b6443",
+    "tree": "195cf8b87149c790df4cef11ed7759fb8b0a9d21",
+    "branch": "validation/qi-v683-depth-charge-independent-r3-20261214",
+    "run": 49219795467,
+    "job": 151418570547,
+    "runner": 1000449604,
+    "status_at_observation": "in_progress",
+    "expected_exact_outputs": 31,
+    "expected_individual_mcp": 8,
+    "expected_full_axiom_sets": 12,
+    "compiled_leaf_byte_equality_required": false
+  },
+  "limitations": [
+    "Independent runner observed but result not yet certified.",
+    "Source-local mathematical reviews are not full transitive proof closure; 475 root and 440 transport older unresolved comparisons retained.",
+    "No formal merge, publication or universal classification of all observers."
+  ],
+  "independent_ci": false,
+  "formal_merge": false,
+  "canonical_modified": false,
+  "proof_authority": false
+}
