@@ -1,0 +1,1171 @@
+{
+  "active_now": false,
+  "actual_acquisition_cost": "NO_DATA",
+  "actual_dispatch_allowed": false,
+  "actual_probability_model": "NO_DATA",
+  "actual_review_ready": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "c32217e2-5e20-4738-ae51-eb2e99625c89",
+  "conditional_convolution_root_checks": 288,
+  "cross_prior_cases_checked": 648,
+  "cycle9_executed": false,
+  "dependence_identified": false,
+  "execution_permission": false,
+  "fresh": {
+    "active_now": false,
+    "actual_acquisition_cost": "NO_DATA",
+    "actual_dispatch_allowed": false,
+    "actual_probability_model": "NO_DATA",
+    "actual_review_ready": false,
+    "adoption": false,
+    "authority": false,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "conditional_convolution_root_checks": 144,
+    "conditional_oracle_checks": 72,
+    "convolution_cache_states": 1696,
+    "convolution_rows": [
+      {
+        "budget": 13,
+        "conditional_success": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "budget": 14,
+        "conditional_success": [
+          "1/16384",
+          "583443/4194304",
+          "81/134217728",
+          "81/8192"
+        ]
+      },
+      {
+        "budget": 16,
+        "conditional_success": [
+          "1/2048",
+          "42591339/134217728",
+          "25677/4294967296",
+          "2511/65536"
+        ]
+      },
+      {
+        "budget": 18,
+        "conditional_success": [
+          "443/262144",
+          "7105752297/17179869184",
+          "13236291/549755813888",
+          "151227/2097152"
+        ]
+      }
+    ],
+    "cross_prior_cases_checked": 324,
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "exact_variance_reductions": [
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "request_review"
+      }
+    ],
+    "execution_permission": false,
+    "fixed_policy_cache_states": 7452,
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "local_information_cases_checked": 81,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "model_revealed_bound_equal_cases": 36,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "nonzero_posterior_covariances": 207,
+    "objective_weight_authorized": false,
+    "performance_certified": false,
+    "policy_cases_checked": 36,
+    "production_activation": false,
+    "robust_budget_cases_checked": 4,
+    "scalar_cache_states": 10062,
+    "stochastic_independence_certified": false,
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true,
+    "zero_grid_maximin_gap_cases": 4
+  },
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_tamper_refusals": true,
+  "input_sha256": "c83b4980bd91a7f68e50536a808901c60929c7c3daebf9afbeb2edd7add896c2",
+  "local_information_cases_checked": 162,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_native_workers": 0,
+  "new_observation_clusters": 0,
+  "objective_weight_authorized": false,
+  "performance_certified": false,
+  "policy_cases_checked": 72,
+  "prior_archives_reaudited": 45,
+  "production_activation": false,
+  "report_sha256": "9312e1c59b0178562b907d53541df4a215c915b66b50d60b0b70de0c9094c700",
+  "robust_budget_cases_checked": 8,
+  "run_id": 49294840510,
+  "runner": "GitHub Actions 1000449748",
+  "sandbox": {
+    "active_now": false,
+    "actual_acquisition_cost": "NO_DATA",
+    "actual_dispatch_allowed": false,
+    "actual_probability_model": "NO_DATA",
+    "actual_review_ready": false,
+    "adoption": false,
+    "authority": false,
+    "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+    "conditional_convolution_root_checks": 144,
+    "conditional_oracle_checks": 72,
+    "convolution_cache_states": 1696,
+    "convolution_rows": [
+      {
+        "budget": 13,
+        "conditional_success": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "budget": 14,
+        "conditional_success": [
+          "1/16384",
+          "583443/4194304",
+          "81/134217728",
+          "81/8192"
+        ]
+      },
+      {
+        "budget": 16,
+        "conditional_success": [
+          "1/2048",
+          "42591339/134217728",
+          "25677/4294967296",
+          "2511/65536"
+        ]
+      },
+      {
+        "budget": 18,
+        "conditional_success": [
+          "443/262144",
+          "7105752297/17179869184",
+          "13236291/549755813888",
+          "151227/2097152"
+        ]
+      }
+    ],
+    "cross_prior_cases_checked": 324,
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "exact_variance_reductions": [
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/448",
+        "prior_id": 0,
+        "readiness_reduction": "9/448",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "45135/9334784",
+        "prior_id": 0,
+        "readiness_reduction": "328815/9334784",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "3/1232",
+        "prior_id": 1,
+        "readiness_reduction": "3/77",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "21/3712",
+        "prior_id": 1,
+        "readiness_reduction": "4465/77952",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "3/1024",
+        "prior_id": 2,
+        "readiness_reduction": "27/1024",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "16581/2317312",
+        "prior_id": 2,
+        "readiness_reduction": "77925/2317312",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/255",
+        "prior_id": 3,
+        "readiness_reduction": "27/1360",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "575/65664",
+        "prior_id": 3,
+        "readiness_reduction": "239/7296",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/240",
+        "prior_id": 4,
+        "readiness_reduction": "3/80",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "367/36608",
+        "prior_id": 4,
+        "readiness_reduction": "1871/36608",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "1/207",
+        "prior_id": 5,
+        "readiness_reduction": "9/368",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "6199/502656",
+        "prior_id": 5,
+        "readiness_reduction": "4773/167552",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/4096",
+        "prior_id": 6,
+        "readiness_reduction": "81/4096",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "291/56320",
+        "prior_id": 6,
+        "readiness_reduction": "1731/56320",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/3952",
+        "prior_id": 7,
+        "readiness_reduction": "9/247",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "17/2944",
+        "prior_id": 7,
+        "readiness_reduction": "1217/26496",
+        "task": "request_review"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "objective_spec"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "criterion_spec"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "conditional_model_scope"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "executor_binding"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "current_evidence_binding"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "total_resource_bound"
+      },
+      {
+        "model_reduction": "9/3520",
+        "prior_id": 8,
+        "readiness_reduction": "81/3520",
+        "task": "objective_recheck"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "resource_grant"
+      },
+      {
+        "model_reduction": "61839/8941568",
+        "prior_id": 8,
+        "readiness_reduction": "218223/8941568",
+        "task": "request_review"
+      }
+    ],
+    "execution_permission": false,
+    "fixed_policy_cache_states": 7452,
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "local_information_cases_checked": 81,
+    "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+    "model_calibrated": false,
+    "model_revealed_bound_equal_cases": 36,
+    "native_whole_cycle_executed": false,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "nonzero_posterior_covariances": 207,
+    "objective_weight_authorized": false,
+    "performance_certified": false,
+    "policy_cases_checked": 36,
+    "production_activation": false,
+    "robust_budget_cases_checked": 4,
+    "scalar_cache_states": 10062,
+    "stochastic_independence_certified": false,
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true,
+    "zero_grid_maximin_gap_cases": 4
+  },
+  "sandbox_boot": "66c53220-8f85-4075-aafe-06b6e014460b",
+  "sandbox_run": 49272509666,
+  "sandbox_runner": "GitHub Actions 1000449698",
+  "status": "R58_INDEPENDENT_ROBUST_ACQUISITION_PASS",
+  "stochastic_independence_certified": false,
+  "total_cpu_budget_authorized": false,
+  "unique_runner_clusters": 19,
+  "unrestricted_dependence_bounds_retained": true
+}
