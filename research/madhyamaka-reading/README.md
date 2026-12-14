@@ -269,3 +269,4 @@
 - 12.06：[苦を送る側は何に依って立つか](readings/12-06.md)・[Lean単体検査](verification/12-06-lean-web-01.md)。
 - 12.07：[他作から作り手にとっての自作へ](readings/12-07.md)・[Lean単体検査](verification/12-07-lean-web-01.md)。
 - 12.08：[自己作用と作り手自身の成立を分ける](readings/12-08.md)・[Lean単体検査](verification/12-08-lean-web-01.md)。
+- 12.09：[共作と単独十分性を分ける](readings/12-09.md)・[Lean単体検査](verification/12-09-lean-web-01.md)。
