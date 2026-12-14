@@ -257,3 +257,4 @@
 - 11.01：[初端が知られないことと無始](readings/11-01.md)・[Lean単体検査](verification/11-01-lean-web-01.md)。観本際品の冒頭。
 - 11.02：[全体の両端に依る中と局所の中](readings/11-02.md)・[Lean単体検査](verification/11-02-lean-web-01.md)。
 - 11.03：[時刻の先後と成立の条件を区別する](readings/11-03.md)・[Lean単体検査](verification/11-03-lean-web-01.md)。
+- 11.04：[指定された先行条件を欠くことと無因](readings/11-04.md)・[Lean単体検査](verification/11-04-lean-web-01.md)。
