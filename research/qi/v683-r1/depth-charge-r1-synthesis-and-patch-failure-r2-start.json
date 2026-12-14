@@ -1,0 +1,89 @@
+{
+  "schema": "kuuos.qi.v683.r1.actual-synthesis-and-patch-failure.local-byte-audit.v1",
+  "status": "SYNTHESIS_GREEN_PATCH_SCOPE_FAILURE_REPRODUCED_R2_STARTED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "historical": {
+    "run": 49206665021,
+    "head": "3653438bc3e94df1a7d79c4c32cf95238fbddb5e",
+    "synthesis_job": 151376526803,
+    "synthesis_runner": 1000449593,
+    "synthesis_conclusion": "success",
+    "sandbox_job": 151378475662,
+    "sandbox_runner": 1000449596,
+    "sandbox_conclusion": "failure",
+    "finished_utc": "2026-12-14T03:45:59Z",
+    "synthesis_artifact": {
+      "id": 16715251412,
+      "size": 444667,
+      "sha256": "85561df6425af2b0aa2d3b7a44bbf2e293142d93f504c981c6400e7bf0466813",
+      "crc_members": 12,
+      "all_member_map_digest": "1e8c5cd7aad5cc6ae36e90a53a43a9f5a14ea0e713ae18fac1445492f9448295"
+    },
+    "sandbox_artifact": {
+      "id": 16714954145,
+      "size": 3186,
+      "sha256": "ab1d2a6fcb59834a1b671339216a67e09ba047d608edbc33ca1ab22c365f48ee",
+      "crc_members": 5,
+      "all_member_map_digest": "4593366c49376c9899d1d6a3e016e19f3a8f673d7f561cc7f1b541f2ec844083"
+    },
+    "cache_restore_and_pins": "success",
+    "patch_application_step": "failure",
+    "actual_failed_command": "NOT_OBSERVED",
+    "real_lean_evaluation": "skipped"
+  },
+  "candidate": {
+    "status": "CANDIDATE_READY_FOR_SANDBOX",
+    "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+    "source_size": 8169,
+    "source_blob": "8bcaf281cdf04c8242a54fbc8599a6e7079bc267",
+    "source_sha256": "6bba5147429932380c279088cf64645a74c4ce2d4a0524e203400e8c92c96a93",
+    "patch_size": 8618,
+    "patch_sha256": "c87d89876834fe247742eb8c518d75bf585d7acda9e74334d9ae7126d4087fa2",
+    "candidate_digest": "c9db810f8f8dc11b7187f7954cbf01d601c267f4291c99da08703ccc7a05d168",
+    "candidate_receipt_digest": "c9d7e25876417c1e31466d89aafbc4216d1efbc990ef5d198770494694dd4171",
+    "synthesis_receipt_digest": "00fd6a52526ec38b512e5e9c7d6130f5cfe0510a4dc2ce17b29d13e56d4d32a7",
+    "request_digest": "719566ec121ecb4aac2521d97c38323e7638c2ff84b1b7dba38ad58c828cb118",
+    "review_digest": "72039c6b35181c6eed19edfa527a87bcc66631269e043f305cebfbf7887207b7",
+    "gate_assessment_digest": "53208db7b52993f1ca416061bcf2f130b9b68c2b1c5040c78cd6bcd8af17c827",
+    "provider_context": "118/118 exact archived source bytes, sha256 and Git blobs",
+    "provider": "assistant-authored local adapter",
+    "external_model_called": false,
+    "proposed_theorems": 8,
+    "proposed_declarations": 12
+  },
+  "local_reproduction": {
+    "scope": "isolated synthetic Git repository, exact accepted patch, mock .lake artifact; not historical runner replay",
+    "old_git_apply_check_exit": 0,
+    "old_git_apply_exit": 0,
+    "source_bytes_exact": true,
+    "old_untracked": [
+      ".lake/build/lib/lean/Example.olean",
+      "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean"
+    ],
+    "old_single_file_check": false,
+    "repaired_git_apply_index_check_exit": 0,
+    "repaired_git_apply_index_exit": 0,
+    "exact_single_staged_addition": true,
+    "index_worktree_equal": true,
+    "unrelated_non_cache_untracked_empty": true,
+    "staged_source_bytes_exact": true
+  },
+  "repair": {
+    "method": "Reuse v6.82 R4 exact indexed patch check and R2 dual real Lean/MCP evaluator, preserve historical job log and ZIP evidence, verify all current dependency pins, record command-level outcomes, independently observe direct Lean even when MCP fails.",
+    "candidate_changed": false,
+    "head": "bc2fae8edda31f0c74337491dc312954fb7db3b8",
+    "tree": "0a14c5fd78a38997715a274404ec5354d59d51be",
+    "branch": "validation/qi-v683-depth-charge-sandbox-r2-20261214",
+    "run": 49208119336,
+    "job": 151381208358,
+    "runner": 1000449597,
+    "status_at_observation": "in_progress"
+  },
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "proof_authority": false,
+  "independent_ci": false,
+  "formal_merge": false,
+  "canonical_modified": false
+}
