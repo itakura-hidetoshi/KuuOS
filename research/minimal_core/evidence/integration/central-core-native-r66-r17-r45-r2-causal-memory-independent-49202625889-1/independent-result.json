@@ -1,0 +1,171 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "all_local_margins_passed": false,
+  "authority": false,
+  "context_models_checked": 96,
+  "cycle6_executed": false,
+  "execution_permission": false,
+  "fresh": {
+    "boot": "889b1a8c-4446-4218-98bf-0c39c8ebb70b",
+    "context_models_checked": 48,
+    "cycle6_executed": false,
+    "event_digest": "4ed73b086f1185301c9039e2caea73f29ceb7c52860b6f69fd21ca6c7c8e6283",
+    "future": {
+      "dispatch_supported": true,
+      "selection": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1291292647322448
+      },
+      "view_observations": [
+        10,
+        8
+      ],
+      "views_agree": true
+    },
+    "global_action": "NO_CHANGE",
+    "initial": {
+      "dispatch_supported": true,
+      "selection": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1286209778477754
+      },
+      "view_observations": [
+        9,
+        8
+      ],
+      "views_agree": true
+    },
+    "initial_checkpoint_digest": "9a18fcea6ccbc5df4fc35d500f9ae0201c77f7d8b06f8281ceb678d157ce3e93",
+    "initial_head": "c3c51ccf6d061aba9166c8c7a960d3e900ef7bedd2eadc871338e30a0761065e",
+    "initial_plan_digest": "e269949db752fefdda0f325011115e5040d54039f8559a549da0fc23fbb22c9f",
+    "inner_observation_sha256": "570990f98aaf1933bdda8ba5f12277a7d92fbba15a865a6907e4d65b083e6869",
+    "next_head": "92e7b8debededb2aea636b737f88331e3c46eb93a7269ff32c04d345b502d35a",
+    "numerical_learning_effect": true,
+    "observation_sha256": "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 98224161,
+        "candidate_cpu_usec": 91878576,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 97007204,
+        "candidate_cpu_usec": 91995415,
+        "pass_margin": true
+      }
+    },
+    "pass_count": 2,
+    "raw_workers": 4,
+    "run_id": 49202625889,
+    "runner": "GitHub Actions 1000449587",
+    "semantic_members": 424,
+    "unique_runner_clusters": 10
+  },
+  "fresh_local_margin_pass_count": 2,
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_checkpoint_rederived": true,
+  "independent_join_reconstructed": true,
+  "independent_raw_oracle": true,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "prior_R44_context_models_reaudited": 96,
+  "prior_R44_semantic_members_reaudited": 848,
+  "production_activation": false,
+  "same_certified_start": true,
+  "sandbox": {
+    "boot": "b560f5e0-0603-4247-9862-7e0cb98e6a28",
+    "context_models_checked": 48,
+    "cycle6_executed": false,
+    "event_digest": "86e33fca47676beb12c49c2eb76f2082b29434b0dbd314671664a477da9cfb8e",
+    "future": {
+      "dispatch_supported": true,
+      "selection": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1295934549550979
+      },
+      "view_observations": [
+        10,
+        8
+      ],
+      "views_agree": true
+    },
+    "global_action": "NO_CHANGE",
+    "initial": {
+      "dispatch_supported": true,
+      "selection": {
+        "action": "REQUEST_MODE_DIAGNOSTIC",
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL",
+        "score": 1.1286209778477754
+      },
+      "view_observations": [
+        9,
+        8
+      ],
+      "views_agree": true
+    },
+    "initial_checkpoint_digest": "9a18fcea6ccbc5df4fc35d500f9ae0201c77f7d8b06f8281ceb678d157ce3e93",
+    "initial_head": "c3c51ccf6d061aba9166c8c7a960d3e900ef7bedd2eadc871338e30a0761065e",
+    "initial_plan_digest": "e269949db752fefdda0f325011115e5040d54039f8559a549da0fc23fbb22c9f",
+    "inner_observation_sha256": "d936e3dc348bb02a0a494696842944953e17308e0253916e011671445de858bc",
+    "next_head": "44768a07fcd63dde8c1d73a17d0bb46b3feac5ed52e3fe4fb58a2f7c20208a57",
+    "numerical_learning_effect": true,
+    "observation_sha256": "478b6248abf32e751cf65e08ccb2f9c2c8b8c9fbce1b7542604595be2b7e0669",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 111070044,
+        "candidate_cpu_usec": 105914942,
+        "pass_margin": false
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 106170707,
+        "candidate_cpu_usec": 101229717,
+        "pass_margin": false
+      }
+    },
+    "pass_count": 0,
+    "raw_workers": 4,
+    "run_id": 49194833667,
+    "runner": "GitHub Actions 1000449580",
+    "semantic_members": 424,
+    "unique_runner_clusters": 10
+  },
+  "sandbox_failed_margin_retained": true,
+  "semantic_members_reaudited": 848,
+  "status": "R45_R2_INDEPENDENT_CAUSAL_CYCLE5_PASS",
+  "successor_siblings_not_sequentially_merged": true
+}

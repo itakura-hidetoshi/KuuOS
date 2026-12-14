@@ -1,0 +1,247 @@
+{
+  "artifact_digests": {
+    "act": "59c145de1c7b81f515b1ec0fc3dc83db9292b1f4164f548fe5c8a78ec43fa041",
+    "learn": "e949146123c2c15aeec021e86439898f3a3d8f9c83adb53e7aaee3c2e71c9269",
+    "mission": "b4d72274a2a8e20dc0c0f69734570174be0c129ddfefa0cd74aeb1ec2b55b689",
+    "observe": "485ab799710c36033cb6b4eab3d55322252d25ac3a2e431fa19196d157f5bb66",
+    "plan": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+    "replan": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+    "verify": "b2088839d02eea4ae456d0bb43867c64ad2149ba1d79a50484893a54c3f75392"
+  },
+  "boundary": {
+    "act_requires_lower_authority_receipts": true,
+    "foreground_user_control_preserved": true,
+    "graph_semantics_forbidden": true,
+    "learning_is_future_only": true,
+    "lower_execution_authority_preserved": true,
+    "mission_contract_is_source_authority": true,
+    "observe_does_not_rewrite_action": true,
+    "phase_order_is_strict": true,
+    "replan_is_append_only": true,
+    "replay_is_idempotent": true,
+    "snapshot_is_derived_from_append_only_ledger": true,
+    "verify_does_not_grant_truth_authority": true
+  },
+  "completed_cycles": 2,
+  "contract_digest": "b4d72274a2a8e20dc0c0f69734570174be0c129ddfefa0cd74aeb1ec2b55b689",
+  "cumulative_cost": 2.0,
+  "current_phase": "plan",
+  "cycle_cost": 0.0,
+  "cycle_index": 2,
+  "cycle_summaries": [
+    {
+      "artifact_digests": {
+        "act": "r6-synthetic-inconclusive-act",
+        "learn": "r6-synthetic-inconclusive-learn",
+        "mission": "b4d72274a2a8e20dc0c0f69734570174be0c129ddfefa0cd74aeb1ec2b55b689",
+        "observe": "r6-synthetic-inconclusive-observe",
+        "plan": "r6-synthetic-inconclusive-plan",
+        "replan": "184a2795f47cb1c997e63368edd21d06e5aaaf53c11553b208d28913a5d95263",
+        "verify": "r6-synthetic-inconclusive-verify"
+      },
+      "closed_by_event_digest": "c7503ce1eaf6b069f9bf9788d88cd2c9b457f7a51d9eb783f60d7bd6b90d9704",
+      "cycle_cost": 1.0,
+      "cycle_index": 0,
+      "verification_verdict": "failed"
+    },
+    {
+      "artifact_digests": {
+        "act": "59c145de1c7b81f515b1ec0fc3dc83db9292b1f4164f548fe5c8a78ec43fa041",
+        "learn": "e949146123c2c15aeec021e86439898f3a3d8f9c83adb53e7aaee3c2e71c9269",
+        "mission": "b4d72274a2a8e20dc0c0f69734570174be0c129ddfefa0cd74aeb1ec2b55b689",
+        "observe": "485ab799710c36033cb6b4eab3d55322252d25ac3a2e431fa19196d157f5bb66",
+        "plan": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+        "replan": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+        "verify": "b2088839d02eea4ae456d0bb43867c64ad2149ba1d79a50484893a54c3f75392"
+      },
+      "closed_by_event_digest": "c2dbffe16ef5ed6655dd1c829a6c2f6059ab9d71db33dd606fa0d8d2f74406c9",
+      "cycle_cost": 1.0,
+      "cycle_index": 1,
+      "verification_verdict": "indeterminate"
+    }
+  ],
+  "event_count": 13,
+  "event_history": [
+    {
+      "artifact_digest": "r6-synthetic-inconclusive-plan",
+      "artifact_kind": "plan",
+      "cost": 0.0,
+      "cycle_index": 0,
+      "event_digest": "8125df609ff3eb6c3487b6936fe1b1ece9c88419e9d6cd1c51006786e96afbf9",
+      "event_index": 1,
+      "from_phase": "mission",
+      "issued_at_ms": 40001,
+      "to_phase": "plan"
+    },
+    {
+      "artifact_digest": "r6-synthetic-inconclusive-act",
+      "artifact_kind": "action_receipt",
+      "cost": 1.0,
+      "cycle_index": 0,
+      "event_digest": "9b7efd09512f80d18d8099346579ffc519bb1e0bfef6c6de8ff3639f5d8995c0",
+      "event_index": 2,
+      "from_phase": "plan",
+      "issued_at_ms": 40002,
+      "to_phase": "act"
+    },
+    {
+      "artifact_digest": "r6-synthetic-inconclusive-observe",
+      "artifact_kind": "observation",
+      "cost": 0.0,
+      "cycle_index": 0,
+      "event_digest": "0cf6f9a79c07331306b92f15f6a7fcd21583e31d13ba8036b490a8cdf57f5199",
+      "event_index": 3,
+      "from_phase": "act",
+      "issued_at_ms": 40003,
+      "to_phase": "observe"
+    },
+    {
+      "artifact_digest": "r6-synthetic-inconclusive-verify",
+      "artifact_kind": "verification",
+      "cost": 0.0,
+      "cycle_index": 0,
+      "event_digest": "92ac4bb083a0942b12d71a2ae392dc106a128824ef20a5abf0f28d6c4bd13dc9",
+      "event_index": 4,
+      "from_phase": "observe",
+      "issued_at_ms": 40004,
+      "to_phase": "verify",
+      "verification_verdict": "failed"
+    },
+    {
+      "artifact_digest": "r6-synthetic-inconclusive-learn",
+      "artifact_kind": "learning",
+      "cost": 0.0,
+      "cycle_index": 0,
+      "event_digest": "c421634844602873eb557565d132491e025e3628c5684b58d9d69e483c3e10c7",
+      "event_index": 5,
+      "from_phase": "verify",
+      "issued_at_ms": 40005,
+      "to_phase": "learn"
+    },
+    {
+      "artifact_digest": "184a2795f47cb1c997e63368edd21d06e5aaaf53c11553b208d28913a5d95263",
+      "artifact_kind": "replan",
+      "cost": 0.0,
+      "cycle_index": 0,
+      "event_digest": "c7503ce1eaf6b069f9bf9788d88cd2c9b457f7a51d9eb783f60d7bd6b90d9704",
+      "event_index": 6,
+      "from_phase": "learn",
+      "issued_at_ms": 40006,
+      "to_phase": "replan"
+    },
+    {
+      "artifact_digest": "13bd9ef780e9fe2ff16cc2896089b22ef3459e1d075b4ef748c367d33d94c561",
+      "artifact_kind": "plan",
+      "cost": 0.0,
+      "cycle_index": 1,
+      "event_digest": "cc2cb0e6c65288d3d084832e0f3a964ad9183654d55f6bf50ec6d0474f8515ed",
+      "event_index": 7,
+      "from_phase": "replan",
+      "issued_at_ms": 80000,
+      "to_phase": "plan"
+    },
+    {
+      "artifact_digest": "59c145de1c7b81f515b1ec0fc3dc83db9292b1f4164f548fe5c8a78ec43fa041",
+      "artifact_kind": "action_receipt",
+      "cost": 1.0,
+      "cycle_index": 1,
+      "event_digest": "fa2db9382c1f2860b00570b20ada31f0d28ba0a4ee6410c610a8eafdb472ac11",
+      "event_index": 8,
+      "from_phase": "plan",
+      "issued_at_ms": 95000,
+      "to_phase": "act"
+    },
+    {
+      "artifact_digest": "485ab799710c36033cb6b4eab3d55322252d25ac3a2e431fa19196d157f5bb66",
+      "artifact_kind": "observation",
+      "cost": 0.0,
+      "cycle_index": 1,
+      "event_digest": "4ddaa99da2f653cd9611dd34a1c3e73ff4e187c377d6c9431d07d3110bf10f8a",
+      "event_index": 9,
+      "from_phase": "act",
+      "issued_at_ms": 105000,
+      "to_phase": "observe"
+    },
+    {
+      "artifact_digest": "b2088839d02eea4ae456d0bb43867c64ad2149ba1d79a50484893a54c3f75392",
+      "artifact_kind": "verification",
+      "cost": 0.0,
+      "cycle_index": 1,
+      "event_digest": "4d98c9a2b88e6741c0ec1e9e346ea6b1a7b720e1784b22fd44d77be8a0008e65",
+      "event_index": 10,
+      "from_phase": "observe",
+      "issued_at_ms": 130000,
+      "to_phase": "verify",
+      "verification_verdict": "indeterminate"
+    },
+    {
+      "artifact_digest": "e949146123c2c15aeec021e86439898f3a3d8f9c83adb53e7aaee3c2e71c9269",
+      "artifact_kind": "learning",
+      "cost": 0.0,
+      "cycle_index": 1,
+      "event_digest": "b8f6bd68cfead082c929222e9fd2128e877c805d275e4d4a84d0abb2c1948982",
+      "event_index": 11,
+      "from_phase": "verify",
+      "issued_at_ms": 220000,
+      "to_phase": "learn"
+    },
+    {
+      "artifact_digest": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+      "artifact_kind": "replan",
+      "cost": 0.0,
+      "cycle_index": 1,
+      "event_digest": "c2dbffe16ef5ed6655dd1c829a6c2f6059ab9d71db33dd606fa0d8d2f74406c9",
+      "event_index": 12,
+      "from_phase": "learn",
+      "issued_at_ms": 330000,
+      "to_phase": "replan"
+    },
+    {
+      "artifact_digest": "f90cab6e75beb2699bdf0c424f711bbba20cf5d5277637ef52626cd914eb83e8",
+      "artifact_kind": "plan",
+      "cost": 0.0,
+      "cycle_index": 2,
+      "event_digest": "7427a615b9560c9cd39b3652709a18c5d5602bda017dfb97c5352fdd74a07fb3",
+      "event_index": 13,
+      "from_phase": "replan",
+      "issued_at_ms": 340000,
+      "to_phase": "plan"
+    }
+  ],
+  "latest_verification_verdict": "",
+  "lineage_id": "r7-inconclusive-lineage",
+  "mission_cycle_state_digest": "aa4f3554a4dcf362900df6d3c5ff4d66d68521842fa4efecada3cbeaf4b637a8",
+  "mission_id": "r7-inconclusive-mission",
+  "mission_state_digest": "025b0e793ba2250497e4a5f34c7a409712529b8e13b7ac22f253b09d89c987d2",
+  "non_authority": {
+    "grants_clinical_authority": false,
+    "grants_execution_authority": false,
+    "grants_final_commitment_authority": false,
+    "grants_memory_overwrite_authority": false,
+    "grants_network_authority": false,
+    "grants_self_modification_authority": false,
+    "grants_shell_authority": false,
+    "grants_theorem_authority": false,
+    "grants_tool_authority": false,
+    "grants_truth_authority": false
+  },
+  "phase_index": 13,
+  "predecessor_cycle_state_digest": "ae01de5b5225332d57472a5f5b12bc980991a32f2f3acc8f3c5899d8da3d5baa",
+  "processed_event_digests": [
+    "8125df609ff3eb6c3487b6936fe1b1ece9c88419e9d6cd1c51006786e96afbf9",
+    "9b7efd09512f80d18d8099346579ffc519bb1e0bfef6c6de8ff3639f5d8995c0",
+    "0cf6f9a79c07331306b92f15f6a7fcd21583e31d13ba8036b490a8cdf57f5199",
+    "92ac4bb083a0942b12d71a2ae392dc106a128824ef20a5abf0f28d6c4bd13dc9",
+    "c421634844602873eb557565d132491e025e3628c5684b58d9d69e483c3e10c7",
+    "c7503ce1eaf6b069f9bf9788d88cd2c9b457f7a51d9eb783f60d7bd6b90d9704",
+    "cc2cb0e6c65288d3d084832e0f3a964ad9183654d55f6bf50ec6d0474f8515ed",
+    "fa2db9382c1f2860b00570b20ada31f0d28ba0a4ee6410c610a8eafdb472ac11",
+    "4ddaa99da2f653cd9611dd34a1c3e73ff4e187c377d6c9431d07d3110bf10f8a",
+    "4d98c9a2b88e6741c0ec1e9e346ea6b1a7b720e1784b22fd44d77be8a0008e65",
+    "b8f6bd68cfead082c929222e9fd2128e877c805d275e4d4a84d0abb2c1948982",
+    "c2dbffe16ef5ed6655dd1c829a6c2f6059ab9d71db33dd606fa0d8d2f74406c9",
+    "7427a615b9560c9cd39b3652709a18c5d5602bda017dfb97c5352fdd74a07fb3"
+  ],
+  "updated_at_ms": 340000,
+  "version": "kuuos_autonomous_mission_cycle_state_v0_21"
+}
