@@ -1,0 +1,67 @@
+{
+  "schema": "kuuos.qi.v686.r1-failure-r2-staged-reobservation.v1",
+  "status": "R1_ACTUAL_EVALUATIONS_COMPLETE_FINAL_STABILITY_HOLD_R2_STARTED",
+  "canonical_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "canonical_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "r1": {
+    "run": 49284553446,
+    "job": 151635705555,
+    "runner": 1000449743,
+    "head": "b46e3d4d000ebc7279cbab6287bbd699a5c11458",
+    "artifact": 16753296258,
+    "zip_bytes": 62478865,
+    "zip_sha256": "2c7614217cfb6f7097ef3e690ebefb2522552e59d92914ee865550225cfb6a31",
+    "crc_members": 379,
+    "member_map_digest": "e5f2fdc23f485e1cfe33600a2c0d7542adeb09e437004c2e552d5945d1803c9d",
+    "actual_zip_crc_and_member_sha256_recomputed": true,
+    "direct_count": 90,
+    "mcp_count": 90,
+    "cross_report_agreement": 90,
+    "old_source_local_log_exact": 27,
+    "old_source_local_probe_exact": 27,
+    "old_mcp_diagnostics_exact": 27,
+    "direct_digest": "efe00c5893e828eef97140aea7683f62788215cb96cf82c2e225571301a2652c",
+    "mcp_digest": "2a6a1fbedac93d2f1fb111ea5d4983342ba7bfdbd5b34c1d2edb782511e58c9f",
+    "absent_only_historical_restored": 75,
+    "new_leaf_absent_only_restored": true,
+    "overwrites": 0,
+    "obstruction": "HOLD: input stability",
+    "after_input_snapshot_saved": false,
+    "failed_predicate_identity": "NO_DATA",
+    "root_cause_confirmed": false,
+    "sandbox_success": false
+  },
+  "r2": {
+    "branch": "validation/qi-v686-higher-incidence-current-kernel-r2-20261214",
+    "head": "1bdf13521fc55f02f93cb44ce4243e7fcf1f848c",
+    "tree": "f006b6d9055f3b3f65f67f9b6d7c11bd33e3415c",
+    "run": 49291070124,
+    "observed_jobs": [
+      {
+        "id": 151658346164,
+        "status": "in_progress",
+        "conclusion": null,
+        "active_steps": [
+          "Retrieve exact published catalog and certified parent evidence"
+        ]
+      }
+    ],
+    "script_blob": "9e6075c69666c1619738a20c99fde506a6c0a0f6",
+    "workflow_blob": "f47bda539b3864a4b1728df61f0f1c0d3e30aaf4",
+    "preserves_R1_and_requires_exact_fresh_28_direct_logs_and_90_direct_mcp_results": true,
+    "staged_selected_input_tracked_status_catalog_historical_dependency_checks": true,
+    "root_cause_remediation_certified": false,
+    "original_stability_predicates_retained": true,
+    "actual_new_Lean_observation_complete": false
+  },
+  "boundaries": {
+    "theorem_changes": 0,
+    "assumption_changes": 0,
+    "canonical_changed": false,
+    "predecessor_packet_76_maintained": true,
+    "new_packet_90_certified": false,
+    "independent_ci": false,
+    "proof_authority": false,
+    "hyperdescent_proved": false
+  }
+}
