@@ -1,0 +1,21 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "catalogue_rows": 432,
+  "deterministic_exact_cases": 30,
+  "execution_permission": false,
+  "future_only": true,
+  "group_cases": 36,
+  "historical_mixed_closed": 6,
+  "independent_bellman_recomputed": false,
+  "mixed_exact_cases": 36,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_columns": 1,
+  "performance_certified": false,
+  "pricing_rounds": 37,
+  "production_activation": false,
+  "report_sha256": "9905edea7bd5ca29cbb801869258a62189a82f996f22239d6f91cd40e7a8eb1d",
+  "status": "R62_EXACT_FINITE_LP_CERTIFICATES_PASS"
+}

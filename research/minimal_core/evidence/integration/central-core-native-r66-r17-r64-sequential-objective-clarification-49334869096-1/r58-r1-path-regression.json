@@ -1,0 +1,23 @@
+{
+  "authority": false,
+  "checks": [
+    {
+      "commit": "92719b7cbf6960c320b06c581da2a19e7af31371",
+      "corrected_path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r57-evidence-acquisition-policy-49265572552-1",
+      "corrected_tree": "1eaa300eb4ac0340a47c8a225e8606d8458b021a",
+      "old_exit": 128,
+      "old_path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-evidence-acquisition-policy-49265572552-1"
+    },
+    {
+      "commit": "2f5d6159e1ba3529f05a50b688dd215b3dba47ab",
+      "corrected_path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r57-evidence-acquisition-policy-independent-49266997309-1",
+      "corrected_tree": "f5d57c0aac0d888cabc43cebf46cd3cd19044c67",
+      "old_exit": 128,
+      "old_path": "research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-evidence-acquisition-policy-independent-49266997309-1"
+    }
+  ],
+  "execution_permission": false,
+  "historical_archives": 44,
+  "r1_files": 144,
+  "status": "R58_R1_PATH_FAILURE_REPRODUCED"
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+  "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+  "parent_final_receipt_blob": "476dd16808d0f45199a081f13b3e8f41fd9966ff",
+  "parent_graph_report_sha256": "1f379e39ddfbee3ebff0af2ea9182744753b1579b820a62baa49180e89a9cb37",
+  "parent_independent_result_sha256": "5466cf3fcbe76d18d045d89ed0382f48c780246c1f99b638e06af9a8d69f6092",
+  "parent_input_sha256": "c83b4980bd91a7f68e50536a808901c60929c7c3daebf9afbeb2edd7add896c2",
+  "parent_report_digest": "44060ba5122bad93df0fc3853add3a11eecfc5a81d5495f4e8c7add37f974caf",
+  "parent_report_sha256": "9312e1c59b0178562b907d53541df4a215c915b66b50d60b0b70de0c9094c700",
+  "parent_summary_digest": "49c79d704b8e1465ce6d83d7662a4c460a1e8d04951a285c43ef3a8db2531650",
+  "prior_git_archives": 46,
+  "raw_failure_artifacts": 1,
+  "schema": "r59-success-preserving-information-cost-input-v1"
+}

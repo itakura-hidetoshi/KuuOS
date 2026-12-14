@@ -1,0 +1,33 @@
+{
+  "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_native_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+  "parent_file_sha256": {
+    "r56-normal.json": "1f379e39ddfbee3ebff0af2ea9182744753b1579b820a62baa49180e89a9cb37",
+    "r57-normal.json": "0dc22a12a62eaedc534fc05137c304421e845447804a655a93883b6b7326e7ab",
+    "r58-independent-r1-failure.zip": "feddfc56fc1c4766cedfe26f05e43133998fb6b0b24f1a78df84603db420eef1",
+    "r58-normal.json": "9312e1c59b0178562b907d53541df4a215c915b66b50d60b0b70de0c9094c700",
+    "r59-r1-git-obstruction.json": "cea88a19cc882687344317bd1da104c8c8401fa197a5aaa1a7e1690221522556",
+    "r60-normal.json": "f789cb59126ffd761e70b446bef9d235fefe775e25a6278ea2cd1149cf37d36e",
+    "r61-input.json": "0e3b0b09a4bcefabd285dd738a440bc2f44e2ab6ea6ee6bb1b4c19f289d28599",
+    "r61-normal.json": "72e91cf44f16c18e2bc934466b03908036fa2be94c119a7b26c3ba5e2375dc56",
+    "r61-optimized.json": "72e91cf44f16c18e2bc934466b03908036fa2be94c119a7b26c3ba5e2375dc56",
+    "r62-certificate-audit.json": "d50bcc1487964a68f30d6b76d31e20cb66e86b7ffb007182ba1e20c6474129e9",
+    "r62-input.json": "45a760d82ebecd74d5c402ccdbf20c6f120d6f1a99364883aaedaebd9ca839e5",
+    "r62-normal.json": "9905edea7bd5ca29cbb801869258a62189a82f996f22239d6f91cd40e7a8eb1d",
+    "r62-optimized.json": "9905edea7bd5ca29cbb801869258a62189a82f996f22239d6f91cd40e7a8eb1d",
+    "r63-certificate-audit.json": "4c4e365423636b214127bd3117359c7a5454009fc131fa6dd3b396a8f88f1d7e",
+    "r63-input.json": "69f044963334c134516bc4ee64359a826d6c22753c51402f2a9c36f68d65cebc",
+    "r63-normal.json": "ed6e4e92778e0f0d3843bde785f0132e0d2ddabf14723fe9ea4a84518fe857de",
+    "r63-optimized.json": "ed6e4e92778e0f0d3843bde785f0132e0d2ddabf14723fe9ea4a84518fe857de"
+  },
+  "parent_final_receipt_blob": "8f555d6824b2dccca440d27b30498947b1c7b875",
+  "parent_independent_result_sha256": "491e1fae54b00f9e4f5526245dcf3b070e73b02641f515e1c66ec67dd510fced",
+  "parent_report_digest": "2f272abd7b2d8ac1bd60b05f356ea206818793d669ba8fc896ed81e3c89d92ae",
+  "parent_summary_digest": "5a4e57caf905baaf10506a358c529f1c7504eeee61f1c76fd632e1b0d7598fba",
+  "parent_zip_sha256": "9dd95ffc1aee20dcc7e0572cff78247e5c1987694343b65988385ff6d407ce28",
+  "prior_git_archives": 56,
+  "raw_failure_artifacts": 1,
+  "schema": "r64-sequential-objective-clarification-input-v1"
+}
