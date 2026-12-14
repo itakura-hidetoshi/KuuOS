@@ -1,0 +1,66 @@
+{
+  "schema": "kuuos.qi.v683.r2.independent.local-byte-audit.v1",
+  "status": "INDEPENDENT_REOBSERVATION_LOCAL_BYTE_AUDIT_SUCCESS",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "research_parent": "bb16c8e44ed76dd8958638a0fa012b1e94913009",
+  "sandbox": {
+    "run": 49186989819,
+    "job": 151312895037,
+    "runner_id": 1000449573,
+    "head": "828cb555d77aa58e9d8828095478f893ca312244",
+    "artifact": 16708145964,
+    "size": 38477831,
+    "zip_sha256": "31cd7d7ee66060aeac9a94d03ac871cabf05349c1c5103d2aef4895ce7b84aec",
+    "crc_members": 426,
+    "all_member_map_digest": "b74308339fdfbe014e0ecd2aecd8813c7c3843671194162d3deb8e298607c711",
+    "receipt_digest": "2c96771ae8ab6ae37cc68ad0c32ca3c5bae778be7b1e3d150a17837d4c0d5398"
+  },
+  "independent": {
+    "run": 49190762834,
+    "job": 151325098405,
+    "runner_id": 1000449578,
+    "head": "7603b80de2a22c0a89fcfd3765a264a0a9429616",
+    "artifact": 16708264774,
+    "size": 38518288,
+    "zip_sha256": "c942c3a8b119fd467cdefd223d10f73239345c112d03248697f0313ce87e7089",
+    "crc_members": 429,
+    "all_member_map_digest": "6ae34450b6e073394ad7a72e606a76b8ecaf282528e5821402f634b0287b273b",
+    "receipt_digest": "4a9575a0d2235fe8a31c5e1586399fd6f176b9533b14c9144441ca6a24ad8698",
+    "api_conclusion": "success"
+  },
+  "local_audit": {
+    "actual_zip_bytes": true,
+    "streamed_all_members": true,
+    "exact_required_members": 411,
+    "exact_matched_members": 411,
+    "exact_member_map_digest": "bc1c43af34d85bc4bee94ba9096141428b84ddabff7d30e2cbcb2f5e714f71a4",
+    "sandbox_map_equal_to_independent_parent_record": true,
+    "normalization_used": false,
+    "independent_receipt_digest_recomputed": true,
+    "worklist_sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930"
+  },
+  "certified_receipt_observations": {
+    "selected_count": 68,
+    "historical_reobserved": 52,
+    "new_theorems": 9,
+    "prerequisites": 7,
+    "raw_mcp_theorems": 68,
+    "raw_direct_groups": 26,
+    "distinct_actual_runner": true
+  },
+  "limitations": [
+    "Local audit rehashes and checks persisted evidence; does not rerun Lean or prove the new depth classifier.",
+    "Full transitive proof dependency closure is not certified.",
+    "The v0.10 packet and research gate are not yet constructed or independently certified."
+  ],
+  "independent_ci": true,
+  "current_packet_constructed": false,
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "novelty_certified": false,
+  "proof_authority": false,
+  "execution_authority": false,
+  "merge_authority": false
+}
