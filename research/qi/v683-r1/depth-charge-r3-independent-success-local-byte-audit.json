@@ -1,0 +1,80 @@
+{
+  "schema": "kuuos.qi.v683.r3.independent-success-formal-preparation.local-byte-audit.v1",
+  "status": "INDEPENDENT_GREEN_FORMAL_CANDIDATE_PREPARED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "sandbox": {
+    "run": 49208938995,
+    "job": 151386894843,
+    "runner": 1000449601,
+    "artifact": 16716810957,
+    "zip_size": 583668,
+    "zip_sha256": "1a622220517d13ee027a84471a2918269d347af12b346b02bfd9aca9170a2084",
+    "crc_members": 52,
+    "member_map_digest": "799f4a6a8c9f8e50f100582de5105b916d9303db0d0d1fd2d779f96bd9b65899"
+  },
+  "independent": {
+    "run": 49219795467,
+    "job": 151418570547,
+    "runner": 1000449604,
+    "head": "ba5955e77ebf297885458da83d9d3f86257b6443",
+    "completed_utc": "2026-12-14T05:33:51Z",
+    "artifact": 16720249523,
+    "zip_size": 589597,
+    "zip_sha256": "afa1c56552fa7ed798314f3d8aa56b44a22b6b6f8ef0492b364b7efbd730039f",
+    "crc_members": 54,
+    "member_map_digest": "d602f9b0fa38cb05042f9d189fc5db00d6eb3ac102abd06b491d1eb3ad423b62",
+    "receipt_digest": "bf927f9a2484e5082679913aa656da40b4e84afdc8af9b0219de09e4d23dc37c"
+  },
+  "candidate": {
+    "digest": "1ac9958064bf1b3df90955501ad235fa2dafa8969472e54084b7bf9be9563926",
+    "candidate_receipt_digest": "deb20dcad87fbb56c8df417d8379a6105a37716752f796f9bd4c3079db48dec7",
+    "synthesis_receipt_digest": "d29627150e65e88bf87e2c105766864ff98cd226a790f482c5f5afccd926ee15",
+    "request_digest": "a45236b0e1caf993b0ed7dab9d2c64ab2927bac9ceac60532ac758d1db6ce410",
+    "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+    "source_sha256": "8b0b13b3cb670b7e1f15b6945c379838484390e90047c2afddf8fb4ce5f4de74",
+    "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+    "source_size": 8296,
+    "patch_sha256": "272e509208aaed9eed8e7c57db40d63995932331fb54bf3bd625fe9ef32c0ca1"
+  },
+  "local_checks": {
+    "zip_members": 106,
+    "all_crc_passed": true,
+    "independent_receipt_digest_recomputed": true,
+    "exact_member_count": 31,
+    "exact_member_map_digest": "5088e151d237904b2a96b5d2e0bc56d6df52ee656c47e6a8ebd73bc46fb29d99",
+    "raw_mcp_exact_byte_matches": 9,
+    "leaf_byte_equal": true,
+    "leaf_size": 322432,
+    "leaf_sha256": "fbc7df7872a776cca1bee6af8e4dc8273b77ff2ac1b11aceb7f7cd9479816bfc",
+    "source_blob_recomputed": true,
+    "full_axiom_sets_agree": 12,
+    "individual_theorem_count": 8,
+    "error_count": 0,
+    "warning_count": 0,
+    "sorryAx_count": 0
+  },
+  "formal": {
+    "branch": "formal/qi-v683-depth-context-charge-r3-20261214",
+    "head": "788aa8f9393e4985119d0577b5d58894e7bc82f6",
+    "tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+    "comparison": {
+      "ahead": 1,
+      "behind": 0,
+      "added_files": 1,
+      "additions": 194,
+      "deletions": 0
+    },
+    "governance": "not yet certified",
+    "merge": false
+  },
+  "limitations": [
+    "Only the specified integer-weighted depth observer is classified; no global higher-category result.",
+    "Previous 475 root and 440 transport worklists retain unresolved comparisons.",
+    "Formal candidate uses exact certified source blob only; fresh required Governance and base/test-merge binding required before merge."
+  ],
+  "independent_ci": true,
+  "formal_merge": false,
+  "canonical_modified": false,
+  "merge_authority": false
+}
