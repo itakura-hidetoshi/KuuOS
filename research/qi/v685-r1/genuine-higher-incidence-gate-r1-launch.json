@@ -1,0 +1,55 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.gate-launch.v1",
+  "status": "PROPOSITION_BOUND_REVIEW_CI_STARTED_NOT_ADMITTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "review_head": "23a70345fbdf1aed9edffb13f63eb5caeb0b4249",
+  "recall_artifact": 16736906822,
+  "recall_receipt_digest": "3b6e51a5a0e3a0205ffae9648ecbc1fd3482368ef26a0a5cac5b576a91b43ce7",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "reviews": {
+    "declarations": 193,
+    "prerequisite": 92,
+    "distinct": 101,
+    "subject_anchors": 67,
+    "subject_source_hits": 30,
+    "literal_source_hits": 35,
+    "kernel_observed": 16,
+    "kernel_unobserved": 177,
+    "no_data_queries": [
+      2,
+      7,
+      8
+    ]
+  },
+  "material": {
+    "original_blob": "92acf7579fda0fcf8dcbe118e71f74ce763d23c1",
+    "append_only_supplement_blob": "d0e76f54cb04ea37558da976bfe28bb14f0fabeb",
+    "supplement_line_count": 63,
+    "proof_goal": "Same-lower-lift distinct square families constructed on identity raw Four and vRight/symm(vLeft) Five squares; no compatible Hom either direction via physical two-cycle; ordinary support-incidence Cat limit."
+  },
+  "gate": {
+    "branch": "validation/qi-v685-genuine-higher-incidence-gate-r1-20261214",
+    "head": "23c4b476ef0e00a7f31ea6d67a912cb10bae5691",
+    "tree": "bc1907a1ddc45de09b17d2fcc3067545b9604818",
+    "run": 49262898101,
+    "observed_jobs": [
+      {
+        "id": 151561138526,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "positive_queries": 12,
+    "mode": "actual review assessment, no provider invocation"
+  },
+  "candidate_generated": false,
+  "provider_called": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "actual_lean_run": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}
