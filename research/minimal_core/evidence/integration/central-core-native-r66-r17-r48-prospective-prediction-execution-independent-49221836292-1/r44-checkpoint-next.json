@@ -1,0 +1,72 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "base_checkpoint_digest": "69e8aaf28f9f6f16d320aebcea675cc4027e673c3d32b1312403a233c505234b",
+  "base_union": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+  "cycle": 5,
+  "events": [
+    {
+      "admission": "LOCAL_RAW_AUDITED_PENDING_FINAL",
+      "final_ci_certified": false,
+      "frozen_plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+      "inner_audit_sha256": "bcdbfcdb67adc1d3bfd8647d45e5c64db89d018c24a1f3470cb8146378f97143",
+      "inner_observation_sha256": "cc638cba9518ba2d8057d939e25a3b9e0a44879f139f3eaf94cff4eedf435a68",
+      "parent_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+      "raw_audit_rederived": true,
+      "row": {
+        "allocation": {
+          "digest_entries": 2,
+          "digest_mib": 2,
+          "shared_entries": 382,
+          "shared_mib": 34
+        },
+        "boot": "cbbc7e09-c2e3-438e-9eb1-3970cebce9bd",
+        "cycle": 4,
+        "eligible_from": 5,
+        "evidence_sha256": "896f0369f8e8267ddcd3dafa72e8dd8df44f2f90dc7d704e1eeb0e35e67b6d1c",
+        "full_coverage": false,
+        "mode": "normal",
+        "pairs": {
+          "normal-1": {
+            "baseline_cpu_usec": 74633902,
+            "candidate_cpu_usec": 71924662,
+            "pass_margin": false
+          },
+          "normal-2": {
+            "baseline_cpu_usec": 76246586,
+            "candidate_cpu_usec": 71030141,
+            "pass_margin": true
+          }
+        },
+        "plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+        "profile": "COMPACT_TRIAL",
+        "resource_checks_passed": true,
+        "run_id": 49221836292,
+        "runner": "GitHub Actions 1000449609",
+        "semantic_exact": true,
+        "source": "R44_CAUSAL_SCOPED_PARENT_TRIAL"
+      }
+    }
+  ],
+  "execution_permission": false,
+  "future_only": true,
+  "head": "79acd1215f2b0de2142da2c72cad02bbe17532e3a4628fa328df2ed7157ba780",
+  "native_whole_cycle_executed": false,
+  "nodes": [
+    {
+      "admission": "LOCAL_RAW_AUDITED_PENDING_FINAL",
+      "cycle": 4,
+      "eligible_from": 5,
+      "event_digest": "f897c3217abd3e8c8c107a1e1d7febc5b22615849f2caf6d1a0fafbad96ee894",
+      "head": "79acd1215f2b0de2142da2c72cad02bbe17532e3a4628fa328df2ed7157ba780",
+      "parent": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+      "scope": "SEQUENTIAL_MODE_ONLY"
+    }
+  ],
+  "packet_digest": "04b2ba3d22069b18ad542b8df0a4e69b3f9066675e148976c4baa6029cf74fd5",
+  "performance_certified": false,
+  "production_activation": false,
+  "schema": "r44-sequential-checkpoint-v1",
+  "unique_runner_clusters": 8
+}

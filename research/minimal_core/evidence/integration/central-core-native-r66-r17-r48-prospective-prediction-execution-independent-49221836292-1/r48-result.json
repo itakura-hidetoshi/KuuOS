@@ -1,0 +1,150 @@
+{
+  "active_now": false,
+  "actual_worker_trials": 4,
+  "adoption": false,
+  "authority": false,
+  "cycle7_executed": true,
+  "cycle8_executed": false,
+  "event_digest": "e43df1f7ad3599aeb44eea5748d7c1ce6752d0814df4a10d0754b9b5b8e0508e",
+  "execution_permission": false,
+  "execution_policy_changed": false,
+  "forecast_adoption": "HOLD",
+  "frozen_plan_digest": "eb8d7f11b3e22d9f334dd8fe159681ebeb05f76689e423703fa4adbef1996c9f",
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_arithmetic_scores_checked": 12,
+  "independent_future_forecasts_checked": 48,
+  "initial_memory_head": "1c747ade6746ace12bf62c46a2cd00b4b39885305b01ac99caf6d8949ca7317a",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_memory_head": "247dff2883b5fed753e7a136c0791411a0ffe983482c1a28a45246d5ece7be59",
+  "observed_count": 1,
+  "performance_certified": false,
+  "production_activation": false,
+  "prospective_observation_clusters": 1,
+  "prospective_scores": [
+    {
+      "brier": "2345094218274/2684436480625",
+      "brier_decimal": 0.873589014007,
+      "forecast_digest": "d13b3d4d27a8745ea18d4d7b6a23e432c2de982e707d2e39dbd9cb98c70b277f",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "observed_count": 1,
+      "probability_of_observed_count": "8/25",
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "4563292110126/4361518980625",
+      "brier_decimal": 1.046262123448,
+      "forecast_digest": "f301b39deb469720be01924fe814ec6ed03bf46457e10d2232a40b42f2227bf0",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "observed_count": 1,
+      "probability_of_observed_count": "6/25",
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "1301446566/1051380625",
+      "brier_decimal": 1.237845300792,
+      "forecast_digest": "6b96a9bbb230b0da1a7a4bcf8040b967351f883896d98cab516f1f62ec640722",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "observed_count": 1,
+      "probability_of_observed_count": "4/25",
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "104/225",
+      "brier_decimal": 0.462222222222,
+      "forecast_digest": "843ce87964b68c5db20922fd5db36a07b08c218a42931a0ebca4fcd9759a85f3",
+      "model": "DIRICHLET_COUNT_111",
+      "observed_count": 1,
+      "probability_of_observed_count": "7/15",
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "9162990114/10490880625",
+      "brier_decimal": 0.873424304549,
+      "forecast_digest": "a1304f23162c95a5bad212d376ffaff33ada5dc3431cb897be02e8ed1eeb9190",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "observed_count": 1,
+      "probability_of_observed_count": "8/25",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "15819734814/15135150625",
+      "brier_decimal": 1.045231409053,
+      "forecast_digest": "9c4e0bb38e37c572fa4438327ace6c6d39db2deffb38c08cb8f69f9cace91409",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "observed_count": 1,
+      "probability_of_observed_count": "6/25",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "36349686/29430625",
+      "brier_decimal": 1.235097317845,
+      "forecast_digest": "ea537d893d86e91a3be927354ceae142940233cbf88278cae0d1db54c91ae827",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "observed_count": 1,
+      "probability_of_observed_count": "4/25",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "39/98",
+      "brier_decimal": 0.397959183673,
+      "forecast_digest": "1241c22cfdd76d6a9df7fb421afd659ceebe7ff4ee6a65f14479de351b8110d5",
+      "model": "DIRICHLET_COUNT_111",
+      "observed_count": 1,
+      "probability_of_observed_count": "1/2",
+      "view": "R45_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "9162990114/10490880625",
+      "brier_decimal": 0.873424304549,
+      "forecast_digest": "be27846e7caf86dbbc746a60842512614608b511deb020b081055eda7e70368d",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "observed_count": 1,
+      "probability_of_observed_count": "8/25",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "15819734814/15135150625",
+      "brier_decimal": 1.045231409053,
+      "forecast_digest": "b15f40cb067cd774b436db9ab80ed078352cfa065e3d5fe658cc50ee832dceb0",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "observed_count": 1,
+      "probability_of_observed_count": "6/25",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "36349686/29430625",
+      "brier_decimal": 1.235097317845,
+      "forecast_digest": "27f8a8585216ecd2284419e5d816515db5ace3308c4dc3a8931498ec551f6ccc",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "observed_count": 1,
+      "probability_of_observed_count": "4/25",
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "6/13",
+      "brier_decimal": 0.461538461538,
+      "forecast_digest": "a27ca6e3942215e11b60449e432e55fe986840dde19a73c3d8a7ec1fc27f1ab5",
+      "model": "DIRICHLET_COUNT_111",
+      "observed_count": 1,
+      "probability_of_observed_count": "6/13",
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "raw_inner_observation_used_once": true,
+  "refusals": {
+    "duplicate_evidence": true,
+    "false_final": true,
+    "same_cycle": true,
+    "wrong_frozen_plan": true,
+    "wrong_parent": true
+  },
+  "retained_forecasts": 44,
+  "semantic_members": 424,
+  "status": "R48_PROSPECTIVE_CYCLE7_SCORED",
+  "unique_runner_clusters": 15,
+  "updated_forecasts": 4
+}

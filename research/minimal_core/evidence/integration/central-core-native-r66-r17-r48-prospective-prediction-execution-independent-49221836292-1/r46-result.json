@@ -1,0 +1,127 @@
+{
+  "active_now": false,
+  "actual_worker_trials": 4,
+  "adoption": false,
+  "authority": false,
+  "changed_contexts": [
+    {
+      "belief_after": [
+        0.9999847414437646,
+        1.5258556235409041e-05
+      ],
+      "belief_before": [
+        0.9999847414437646,
+        1.5258556235409036e-05
+      ],
+      "numerical_effect": true,
+      "rho": 0.0,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1292504840283308
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1294956121533308
+      }
+    },
+    {
+      "belief_after": [
+        0.999808468103954,
+        0.0001915318960460637
+      ],
+      "belief_before": [
+        0.999808468103954,
+        0.00019153189604606365
+      ],
+      "numerical_effect": true,
+      "rho": 0.25,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0544357765005707
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0546809046255707
+      }
+    },
+    {
+      "belief_after": [
+        0.9992289899768696,
+        0.0007710100231303029
+      ],
+      "belief_before": [
+        0.9992289899768696,
+        0.0007710100231303026
+      ],
+      "numerical_effect": true,
+      "rho": 0.5,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198901,
+        "REQUEST_MODE_DIAGNOSTIC": 0.9797571020687409
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198901,
+        "REQUEST_MODE_DIAGNOSTIC": 0.9800022301937409
+      }
+    }
+  ],
+  "cluster_identity": "DISTINCT_BOOTS_NOT_PHYSICAL_RUNNERS",
+  "cycle5_final_receipts_bound": true,
+  "cycle6_executed": true,
+  "cycle7_executed": false,
+  "cycle7_plan_generated": true,
+  "event_digest": "f232b41d1c69f53a00540f77c6ecdec28e6b4123bb8f071ea446a44d4dc3e69a",
+  "execution_permission": false,
+  "failed_final_receipt_retained_not_certified": true,
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_dispatch_supported": true,
+  "future_only": true,
+  "future_policy": {
+    "action": "REQUEST_MODE_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "profile": "COMPACT_TRIAL",
+    "score": 1.1292504840283308
+  },
+  "global_action": "NO_CHANGE",
+  "historical_refutation_retained": true,
+  "initial_memory_head": "3f815f5092314646c1315a43acffa9755cc275e4b162af3b2bd37ddcfa05aaff",
+  "native_whole_cycle_executed": false,
+  "new_memory_head": "41671d1dc387c89eee7a9a020a40301a74e5baadaa68c77ddf743e17a987353d",
+  "numerical_learning_effect": true,
+  "old_policy": {
+    "action": "REQUEST_MODE_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "profile": "COMPACT_TRIAL",
+    "score": 1.1294956121533308
+  },
+  "performance_certified": false,
+  "production_activation": false,
+  "raw_inner_observation_used_once": true,
+  "refusals": {
+    "drop_history": true,
+    "dropped_sibling": true,
+    "duplicate_event": true,
+    "duplicate_sibling": true,
+    "failed_receipt_promoted": true,
+    "false_final": true,
+    "same_cycle": true,
+    "wrong_parent": true
+  },
+  "retained_contexts": 9,
+  "semantic_members": 424,
+  "status": "R46_CAUSAL_CYCLE6_COMPLETE",
+  "unique_runner_clusters": 13
+}
