@@ -267,3 +267,4 @@
 - 12.04：[苦を作る人を苦から離れて示せるか](readings/12-04.md)・[Lean単体検査](verification/12-04-lean-web-01.md)。
 - 12.05：[苦を渡すとき、受け手は何に依って立つか](readings/12-05.md)・[Lean単体検査](verification/12-05-lean-web-01.md)。
 - 12.06：[苦を送る側は何に依って立つか](readings/12-06.md)・[Lean単体検査](verification/12-06-lean-web-01.md)。
+- 12.07：[他作から作り手にとっての自作へ](readings/12-07.md)・[Lean単体検査](verification/12-07-lean-web-01.md)。
