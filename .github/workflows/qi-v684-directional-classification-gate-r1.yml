@@ -1,0 +1,69 @@
+name: Qi v6.84 directional classification proposition-bound review R1
+on:
+  push:
+    branches:
+      - validation/qi-v684-directional-classification-gate-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 699921d822f298cb7c7b6a7925963d4df2da4d04
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 261ea76dd1bf9a6a6420d591a4d92084e06dce41
+          path: records
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve fixed packet and independent source observations
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v684-directional-gate"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          get() {
+            local label="$1" run="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/qi-v684-gate-$label.zip"
+          }
+          get packet 49247472995 16732770576
+          get reobserve 49240449974 16730193577
+      - name: Exact review rejoin and actual proposition-bound kernel library and lower gate assessment
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v684_directional_classification_gate_r1.py
+          python3 proposal/scripts/qi_v684_directional_classification_gate_r1.py canonical proposal records
+      - name: Reobserve canonical main before publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v684-directional-gate"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref-after.json"
+          jq -e '.object.sha == "699921d822f298cb7c7b6a7925963d4df2da4d04"' "$a/main-ref-after.json"
+      - name: Preserve actual review assessments or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v684-directional-classification-gate-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v684-directional-gate/
+          if-no-files-found: error
+          retention-days: 30
