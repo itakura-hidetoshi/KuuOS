@@ -1,0 +1,68 @@
+{
+  "schema": "kuuos.qi.v683.r2.proof-failure-r3-repair.local-byte-audit.v1",
+  "status": "R2_REAL_LEAN_PROOF_FAILURE_OBSERVED_R3_STARTED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "r2": {
+    "run": 49208119336,
+    "job": 151381208358,
+    "runner": 1000449597,
+    "head": "bc2fae8edda31f0c74337491dc312954fb7db3b8",
+    "completed_utc": "2026-12-14T03:53:47Z",
+    "artifact": 16715667421,
+    "size": 565749,
+    "zip_sha256": "b777f299fe5e7bb28c2a58fcf46930bd9364cdb9299945661809080c2774e043",
+    "crc_members": 41,
+    "all_member_map_digest": "e7cc5a11590819adbade342883af17e05bd0d3e54df0a7eacd055d3412a905be",
+    "direct_log_sha256": "744b199574c0d0026d6cadaaa3e16c5e4070136f073fbe242f9900cf0b6fa68b",
+    "mcp_full_sha256": "a8ad9e264ae395a7066d39332a361ab10c4911914b93b6bec896bd3ef9520520",
+    "sandbox_receipt_sha256": "dcc03ebfe85b0453372c11165a91a10eda0c18cd5c1867e56ba73fc47c31b545",
+    "source_sha256": "6bba5147429932380c279088cf64645a74c4ce2d4a0524e203400e8c92c96a93",
+    "candidate_digest": "c9db810f8f8dc11b7187f7954cbf01d601c267f4291c99da08703ccc7a05d168",
+    "patch_apply_and_post": "success",
+    "direct_lean_returncode": 1,
+    "error_count": 1,
+    "warning_count": 0,
+    "error_line": 153,
+    "error": "omega could not prove the goal",
+    "axiom_observations": 12,
+    "standard_only": 10,
+    "forbidden_observations": [
+      "nativeV683_north_necessary",
+      "nativeV683_north_classification"
+    ],
+    "forbidden_axiom": "sorryAx",
+    "full_mcp_direct_axiom_agreement": true,
+    "individual_theorem_checks": "blocked_by_full_file_error"
+  },
+  "repair": {
+    "method": "At unique failing tactic, introduce hd : d+1+1 = d+2, rewrite hw using hd, then simpa only [mul_zero, mul_one, add_zero, zero_add, add_neg_cancel] using hw.symm. Localized text substitution checked on exact downloaded source bytes. Proposed tactic repair not Lean-certified.",
+    "source_sha256": "8b0b13b3cb670b7e1f15b6945c379838484390e90047c2afddf8fb4ce5f4de74",
+    "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+    "declaration_statements_changed": false,
+    "assumptions_weakened": false,
+    "source_bytes": 8296,
+    "material": "research/qi/v683-r1/depth-charge-r3-assistant-material.lean.txt",
+    "prior_candidate_digest_bound": true
+  },
+  "r3": {
+    "head": "63150a67be64274e010af467400edcca834552ab",
+    "tree": "53bf21002fdb2b709cde362d84f366b813f286bf",
+    "branch": "validation/qi-v683-depth-charge-synthesis-sandbox-r3-20261214",
+    "run": 49208938995,
+    "synthesis_job": 151383816543,
+    "synthesis_runner": 1000449599,
+    "observed_status": "in_progress",
+    "sandbox": "conditional on actual repaired candidate acceptance"
+  },
+  "limitations": [
+    "R2 standard-only axiom observations are not individual theorem certification; all individual tests were blocked by full-file failure.",
+    "The exact reason omega failed is a diagnosis of the observed arithmetic goals; the repair is not yet Lean-tested.",
+    "R3 uses assistant-authored repair material through actual CodeAI gates, not an external model."
+  ],
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "proof_authority": false,
+  "independent_ci": false,
+  "canonical_modified": false
+}
