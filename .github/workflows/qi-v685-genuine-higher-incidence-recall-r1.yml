@@ -1,0 +1,62 @@
+name: Qi v6.85 genuine higher incidence prior-proof recall R1
+on:
+  push:
+    branches:
+      - validation/qi-v685-genuine-higher-incidence-recall-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 699921d822f298cb7c7b6a7925963d4df2da4d04
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire fixed catalog and independently certified v0.11 packet
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v685-higher-incidence-recall"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          get() {
+            local label="$1" run="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/qi-v685-recall-$label.zip"
+          }
+          get catalog 49222605686 16721730829
+          get packet 49247472995 16732770576
+      - name: Rebuild real catalog and bind 15 new research recalls to selected kernel evidence
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v685_genuine_higher_incidence_recall_r1.py
+          python3 proposal/scripts/qi_v685_genuine_higher_incidence_recall_r1.py canonical proposal
+      - name: Reobserve main scope
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$RUNNER_TEMP/qi-v685-higher-incidence-recall/main-ref-after.json"
+          jq -e '.object.sha == "699921d822f298cb7c7b6a7925963d4df2da4d04"' "$RUNNER_TEMP/qi-v685-higher-incidence-recall/main-ref-after.json"
+      - name: Preserve recall, source and explicit unknowns or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v685-higher-incidence-recall-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v685-higher-incidence-recall/
+          if-no-files-found: error
+          retention-days: 30

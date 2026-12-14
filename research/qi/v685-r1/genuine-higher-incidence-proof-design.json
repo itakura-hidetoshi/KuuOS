@@ -1,0 +1,96 @@
+{
+  "schema": "kuuos.qi.v685.genuine-higher-incidence.research-design.v1",
+  "status": "BOUNDED_PROOF_DESIGN_NOT_LEAN_CERTIFIED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "user_goal": "Return to genuine global strict 3/n-category, original C60 full incidence diagram, genuine higher evidence and obstruction preservation, and (infinity,3)-hyperdescent. Directional charge is auxiliary, not main research.",
+  "baseline": {
+    "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+    "mechanism_independent_receipt": "2b156d8110be9de02754dae8176d9f7abd9e01404a8d90919da29365cbfb74f3",
+    "local_zip_audit": {
+      "catalog_artifact": 16721730829,
+      "packet_artifact": 16732770576,
+      "crc_members": 60,
+      "all_crc_passed": true,
+      "zip_sha256_match": true,
+      "catalog_digest_recomputed": true,
+      "packet_digest_recomputed": true,
+      "mechanism_receipt_digest_recomputed": true
+    },
+    "directional_gate_run": 49254207320,
+    "directional_gate_job_conclusion": "success",
+    "directional_provider_not_started_in_this_turn": true,
+    "repair_memory_search_records": 0
+  },
+  "source_basis": [
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeFaceSupportedIncidenceDiagramV6_23.lean",
+      "blob": "02f8a5e8c1afe4d220a9237f3b44316ad9b52748"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeStrictIncidenceLimitV6_25.lean",
+      "blob": "96622dbe0faa34da82ef99b3ea7cc746bf93f80b"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60FiniteWitnessedHolonomyV6_58.lean",
+      "blob": "f82c225d091b1fe2e4be8693c3dc0062276ca6da"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictComparisonDescentV6_65.lean",
+      "blob": "56cd567b1b2cbc23323d194f78cbf593cff3b7fc"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictLocalGlobalIsomorphismV6_70.lean",
+      "blob": "90228708170ca351e347b0f84bf4bc82aac04055"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuEvidenceCoherentTransportV6_71.lean",
+      "blob": "b104b00e1521fdf935327125eb56c17bfe3dd990"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherWhiskeringCompositionDescentV6_75.lean",
+      "blob": "642ae38d31732e1a7afa8d32c1b245f724d71c17"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherBifunctorObstructionV6_76.lean",
+      "blob": "972d8fb9dce5e53b85ab293ad2bfef8a5e0318cc"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60StrictKuuHigherInvertibilityClassificationV6_79.lean",
+      "blob": "7ecd62c4413a89221421c155524fdcff2638a59c"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeModificationDescentV6_32.lean",
+      "blob": "6514e4cfaf3d5deaf919938f95f2e949f56ce961"
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiC60SharedEdgeNonStrictModificationDescentV6_46.lean",
+      "blob": "9f87a5b36453f0349bdd91c5f742cd6361f7fba2"
+    }
+  ],
+  "scope": {
+    "target": "Construct a category of witness-preserving higher modifications between actual chosen v6.71 evidence families at each physical flag, then prove its strict ordinary Cat limit over the exact existing v6.23 face-supported physical incidence diagram.",
+    "fixed_data": "F,G : SelectedV665Receiver a b and A : SelectedV671Steps F, B : SelectedV671Steps G; fixed q : SelectedV623Flag. At each physical edge retain raw NativeV621Four; at each actual SelectedV658Generator retain the original Type-valued NativeV621Five naturality square. Objects retain all such data.",
+    "hom": "For each e take a morphism between the v6.75 projected raw four-cell objects, in SelectedV675Space with their actual typed three-cell endpoints. For every g, require equality in the actual v6.75 target hom: selectedV675Step (W.squares g q) ≫ (selectedV675Left _ _ (B.step g q)).map (eta g.1 q) = (selectedV675Right (A.step g q) _).map (eta g.2.1 q) ≫ selectedV675Step (V.squares g q). This is a compatibility equation, not a geometric six-cell.",
+    "composition": "For eta : W -> V and theta : V -> U, let R = post-whisker by B.step and L = pre-whisker by A.step. sigma_W · R(eta theta) = sigma_W · R(eta) · R(theta) = L(eta) · sigma_V · R(theta) = L(eta) · L(theta) · sigma_U = L(eta theta) · sigma_U by functor laws, the two actual square equations and category associativity. Identity similarly. Pointwise equality of component arrows implies equality of hom structures via proof irrelevance of the compatibility proof only, not of stored naturality witnesses.",
+    "gluing": "Currying the actual raw and square fields gives object reconstruction between SelectedV671Witnessed A B and a dependent family of the flag-local witness objects. Use SelectedV623Over(s) and selectedV623Include h to build restrictions of the flag-local categories, face evaluation, global product cone and actual arbitrary-cone IsLimit, adapting v6.25. The source SharedSite generator equations still range over the full source edge graph at each flag; this first target is descent in the flag-support incidence variable, not arbitrary weak descent in the source-graph variable.",
+    "obstruction": "If two witnessed families have exactly the same raw four-cell components but distinct chosen naturality arrows in the v6.75 quotient at some actual g,q, an identity-component modification is impossible. Prove pointwise invertibility criterion by inverting compatible components; v6.79 then implies any isomorphism at identical raw components is identity-component, so distinct quotient squares obstruct even isomorphism. Do not assert v6.76 aligned paths instantiate such witnessed families before constructing that typed realization.",
+    "next": "After actual category and Cat limit, prove compatibility of global higher composition with associator/unit witnesses, actual parallel-obstruction realizations and source-incidence restrictions; then strict 3/n and hypercover comparisons. Distinguish strict equations in a selected presentation from raw witness equality. Retain nativeC60DSNoCompatibleNineteenPentagonFiller and nativeC60DSAnyNineteenFiller_forces_BV_loss. No geometric six-cell or unconditional invertibility above dimension 3."
+  },
+  "catalog_preview": {
+    "files": 2898,
+    "named_declarations": 35265,
+    "queries": 15,
+    "worklist": 193,
+    "observed_kernel": 16,
+    "unobserved_kernel": 177,
+    "library_sources": 50,
+    "parse_gaps": 0,
+    "method": "Actual verified archive; locally repeated lexical matching rule as read from v0.3. Not an execution of full CodeAI runtime. New CI rebuilds catalog and executes runtime recall."
+  },
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "proof_authority": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}
