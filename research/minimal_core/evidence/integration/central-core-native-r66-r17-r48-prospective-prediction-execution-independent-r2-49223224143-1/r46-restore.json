@@ -1,0 +1,20 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "checkpoint_digest": "5e9275d5689bee36421d612e356b891db1f6be12d512cfe9addf80a79c04c258",
+  "cycle": 7,
+  "cycle7_executed": false,
+  "execution_permission": false,
+  "future_only": true,
+  "future_plan_digest": "8d8a6ce43c1cf4e07146d561ba81f28d611c2d737aabda6d5d2187a9ebe04d23",
+  "global_action": "NO_CHANGE",
+  "initial_head": "3f815f5092314646c1315a43acffa9755cc275e4b162af3b2bd37ddcfa05aaff",
+  "native_whole_cycle_executed": false,
+  "next_head": "f89fc58a6fea21cf681c365b1b1e1b42a2768c2e1904908a953106d65f60e128",
+  "performance_certified": false,
+  "production_activation": false,
+  "raw_observation_reaudited": true,
+  "status": "R46_SEPARATE_PROCESS_RESTORE_PASS",
+  "unique_runner_clusters": 13
+}

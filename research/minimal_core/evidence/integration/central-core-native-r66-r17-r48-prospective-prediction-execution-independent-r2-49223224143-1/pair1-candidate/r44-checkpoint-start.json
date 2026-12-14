@@ -1,0 +1,19 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "base_checkpoint_digest": "69e8aaf28f9f6f16d320aebcea675cc4027e673c3d32b1312403a233c505234b",
+  "base_union": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+  "cycle": 4,
+  "events": [],
+  "execution_permission": false,
+  "future_only": true,
+  "head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+  "native_whole_cycle_executed": false,
+  "nodes": [],
+  "packet_digest": "04b2ba3d22069b18ad542b8df0a4e69b3f9066675e148976c4baa6029cf74fd5",
+  "performance_certified": false,
+  "production_activation": false,
+  "schema": "r44-sequential-checkpoint-v1",
+  "unique_runner_clusters": 7
+}

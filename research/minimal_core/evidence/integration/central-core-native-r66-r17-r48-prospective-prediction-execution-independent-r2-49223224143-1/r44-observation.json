@@ -1,0 +1,37 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "a1218867-115e-46f5-8934-b869c4343d0a",
+  "execution_permission": false,
+  "future_only": true,
+  "inner_audit_sha256": "99c348f3527f9605794eeae2f30f2dccd0c9d8fc8180e47df5c03156928caef2",
+  "inner_observation_sha256": "d568b7de8117f2a79ad56c1b5b534834daf087908bb00c63a3338398776d6759",
+  "memory_head": "05fd2130f8ab05768b5448e0f1d7d47d89d000cc09b689167580badd3284e0b2",
+  "native_whole_cycle_executed": false,
+  "pairs": {
+    "normal-1": {
+      "baseline_cpu_usec": 105558382,
+      "candidate_cpu_usec": 100532191,
+      "pass_margin": false
+    },
+    "normal-2": {
+      "baseline_cpu_usec": 105583592,
+      "candidate_cpu_usec": 100589152,
+      "pass_margin": false
+    }
+  },
+  "performance_certified": false,
+  "plan_digest": "e1c0b46c85ed3a7abcc9537bc3f423400f34f10eb032020fb535f71c212fea05",
+  "production_activation": false,
+  "run_id": 49223224143,
+  "runner": "GitHub Actions 1000449630",
+  "semantic_members": 424,
+  "status": "RAW_SCOPED_OBSERVATION",
+  "worker_receipts": {
+    "pair1-baseline/normal/r44-context-worker.json": "38c24a29d7f1b7de7d3febd4c4d1bf11942cb42b573cb5c2785dc0565ce6a632",
+    "pair1-candidate/normal/r44-context-worker.json": "7c6049a6a23d212e3f8ef89199b232689f78dd30ecffaa7bfa48f5c1282a7d79",
+    "pair2-baseline/normal/r44-context-worker.json": "38c24a29d7f1b7de7d3febd4c4d1bf11942cb42b573cb5c2785dc0565ce6a632",
+    "pair2-candidate/normal/r44-context-worker.json": "7c6049a6a23d212e3f8ef89199b232689f78dd30ecffaa7bfa48f5c1282a7d79"
+  }
+}
