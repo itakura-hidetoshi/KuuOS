@@ -270,3 +270,4 @@
 - 12.07：[他作から作り手にとっての自作へ](readings/12-07.md)・[Lean単体検査](verification/12-07-lean-web-01.md)。
 - 12.08：[自己作用と作り手自身の成立を分ける](readings/12-08.md)・[Lean単体検査](verification/12-08-lean-web-01.md)。
 - 12.09：[共作と単独十分性を分ける](readings/12-09.md)・[Lean単体検査](verification/12-09-lean-web-01.md)。
+- 12.10：[苦から外物へ、世俗の成立を残す](readings/12-10.md)・[Lean単体検査](verification/12-10-lean-web-01.md)。観苦品の終わり。
