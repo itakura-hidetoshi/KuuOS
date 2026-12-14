@@ -1,0 +1,106 @@
+{
+  "schema": "kuuos.qi.v683.depth-charge.research-plan.v1",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+  "status": "MATHEMATICAL_DERIVATION_CURRENT_SCOPE_REVIEW_REQUIRED",
+  "prior_publication_record": "1e6820d63e9accfdd7182417e47cb6961a1ad0f7",
+  "scope": "Depth-only integer weights on unchanged raw F54 route grammar. Not classification of arbitrary observers or four-cell inversion weights. No new theorem generated.",
+  "review": {
+    "method": "Local exact published catalog scan (v0.3 normalization) and actual GitHub source inspection. CI will rebuild the catalog and source retrieval receipts; all retrieved declaration reviews remain open until actually compared.",
+    "primary": {
+      "terms": [
+        "depth",
+        "charge",
+        "route"
+      ],
+      "hits": 136
+    },
+    "supplemental": {
+      "queries": [
+        [
+          "context",
+          "charge",
+          "route"
+        ],
+        [
+          "root",
+          "charge",
+          "route"
+        ],
+        [
+          "depth",
+          "weight",
+          "route"
+        ],
+        [
+          "naturality",
+          "route",
+          "p92"
+        ],
+        [
+          "observer",
+          "structural",
+          "route"
+        ]
+      ],
+      "union_declarations": 280,
+      "union_source_files": 69
+    },
+    "workbench_result": "No version-bound repair records returned; not novelty evidence.",
+    "known_reuse": [
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+        "blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+        "role": "Exact root-local charge and structural soundness, quotient factor. Reuse."
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+        "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+        "role": "Total charge and structural soundness; reuse."
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BFDoubleInversionWeightObstruction.lean",
+        "blob": "2908b97b9f0dd74865c0a765560766f7a81b4134",
+        "role": "Distinct carrier: Nat observer on P92B comparison witnesses and inverse depth, not Int charge on F54 endpoint routes."
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeF55P90TripleRouteNaturalityBoundary.lean",
+        "blob": "2602ee7c928f7bacda7ebc12e64a1759c1004c61",
+        "role": "Actual naturality route definitions place first input at depths 2 and 1; source and target root assoc charge cancels."
+      }
+    ]
+  },
+  "derivation": {
+    "definition": "R_a(d,r) with explicit current offset d, chain = -a(d)*length, cast = a(d), trans = add, left/right context = R_a(d+1,inner).",
+    "target": "Uniform preservation on all actual well-typed NativeF55StructuralComparison at offset 0 iff forall d:Nat, a(d+1)=a(d+2).",
+    "sufficient": "From adjacent positive equality prove a(d+1)=a(1) by Nat induction. Prove by dependent raw-route induction the stronger uniform-offset identity R_a(d,r)=a(1)*Q(r)+(a(d)-a(1))*rho(r) for every d. In context case use IH at d+1, positive-tail equality, rho(context)=0 and Q context invariant. At d=0 reuse both formally proved structural soundness theorems. No need to reprove all 35 constructors.",
+    "necessary": "Use genuine north self-block tree T, C=castDepths rfl rfl T, I=chain(refl T). Actual P92B.assocNaturality C I I gives R_a(e,left)=a(e+2) and R_a(e,right)=a(e+1) for each offset e. Obtain depth d by inductively wrapping this actual comparison in leftContext with T. Because wrapping changes dependent Nat depths and both typed endpoints, use an existential package of the four depths, first/last trees, two routes, actual P92B witness, and offset-uniform evaluation equalities. Then use .original and global preservation at offset zero. This is a concrete witness proof, not a free numerical model.",
+    "factor": "Instantiate existing GK4N descent criterion or lift through GK4E setoid using proven preservation. Do not change equivalence relation.",
+    "scope_warning": "Necessity is a uniform global statement across all typed boundaries. Do not claim it for a single arbitrary fixed boundary or for an empty carrier. Root vs positive-tail coefficients independent on genuine cast and contexted cast loops; optional later theorem."
+  },
+  "kernel_reobservation": {
+    "old_packet": "f4edff15c5d1e5de6e0c44b9925049f9b3874467fab36b14038f4b8af97f3877",
+    "prior": 52,
+    "new_v682_theorems": 9,
+    "additional_prerequisites": 7,
+    "total": 68,
+    "old_packet_relabelled": false,
+    "new_packet_constructed": false,
+    "independent_ci": false,
+    "definition_source_review_only": [
+      "nativeV682RootCharge",
+      "KuuNativeF45Tree.DepthRotationRoute.gk4wCastCharge"
+    ]
+  },
+  "unresolved_previous": {
+    "root": 475,
+    "original_transport": 440
+  },
+  "candidate_generated": false,
+  "provider_called": false,
+  "proof_authority": false,
+  "research_admission_granted": false,
+  "mathematical_review_complete": false,
+  "novelty_certified": false
+}
