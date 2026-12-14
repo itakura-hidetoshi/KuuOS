@@ -1,0 +1,58 @@
+{
+  "schema": "kuuos.qi.v683.r1.failure-byte-audit.v1",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "run": 49185297698,
+  "job": 151307434713,
+  "head": "8eab383c2739de43f568c848f1381a9e7467ac97",
+  "artifact": {
+    "id": 16706610138,
+    "size": 608525,
+    "sha256": "fec876e30d5b6e3f9c7a7996814351f16654cd3882fb143e10f20c6f2128d9dc",
+    "crc_members": 146,
+    "member_map_digest": "50131320ad6eea7cb161f181ebf8e95afc43135eab19fdb180ea93552f2497d7"
+  },
+  "actual_failure": "RuntimeError('HOLD: published module missing KUOS.Architecture.QiC60StrictKuuContextualObstructionTransportV6_77')",
+  "recall": {
+    "queries": 6,
+    "primary_hits": 136,
+    "unique_declarations": 280,
+    "complete_source_files": 118,
+    "subject_anchors": 67,
+    "literal_source_hits": 27,
+    "selected_theorems": 68,
+    "selection_sha256": "bc8dd7e03e51ac5f20d2f5fe23e21eddffed448e23e9040b8fb14160163d65a1",
+    "source_inventory_sha256": "2fa97b1b454a4fd5f6f6e6f10780483b32e5779aa6dd54ceb0cba1e181cd01f2",
+    "worklist_sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "source_member_blob_and_sha256_checks": "118/118",
+    "replay_members": 133,
+    "replay_digest": "3845f1132bbaac9af12094284e34ecc406f6bce6ee58947f81fa1029435a741c",
+    "unreviewed_declarations": 280
+  },
+  "recovery": {
+    "v679_artifact": {
+      "id": 16661244188,
+      "size": 20592786,
+      "sha256": "b2869820c98ea0df1a36d30365d8507f33f10f5eb45476b9e983a1f5089ca053",
+      "crc_members": 159,
+      "capsule_hash_checks": "74/74",
+      "input_map_sha256": "cf3d73966023a59f0014e7f8f63cb0c56e5700b357bbb5014362ff9caf04278a",
+      "v677_capsule_sha256": "676e2b2155f9529110e264a20dc48be44995e555d6c1151098baa41906e50081",
+      "v677_source_sha256": "9149553405491f7ace2d1870dd9f001e447eedd01fb32181de54f9aec5edd9d0"
+    },
+    "v681_artifact": {
+      "id": 16677736433,
+      "size": 38019783,
+      "sha256": "adbe68034725e1df7f9b69846fd313b1cf9bf9fbda19d1521ddb136dce26c356",
+      "crc_members": 270,
+      "historical_input_map_sha256": "3b9ab2c45ce41a657b7a3d33b1552ae2f2239c6931cf4f3bf0ded5a5711288ef",
+      "stable_before_after": true
+    },
+    "policy": "restore only absent modules with exact historical source and certified olean hash, require all historical inputs and 11 additional module inputs before and after. Fail closed on mismatch. No source modifications or recompilation to fill missing inputs."
+  },
+  "actual_lean_observed_in_r1": 0,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "research_admission_granted": false,
+  "independent_ci": false
+}
