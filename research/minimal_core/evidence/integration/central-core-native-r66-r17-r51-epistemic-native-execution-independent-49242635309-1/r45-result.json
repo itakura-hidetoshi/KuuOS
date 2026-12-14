@@ -1,0 +1,124 @@
+{
+  "active_now": false,
+  "actual_worker_trials": 4,
+  "adoption": false,
+  "authority": false,
+  "changed_contexts": [
+    {
+      "belief_after": [
+        0.9999990463265931,
+        9.536734069124164e-07
+      ],
+      "belief_before": [
+        0.9999847414437646,
+        1.5258556235409019e-05
+      ],
+      "numerical_effect": true,
+      "rho": 0.0,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1284325056350226
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1286209778477754
+      }
+    },
+    {
+      "belief_after": [
+        0.9999774630270395,
+        2.2536972960562418e-05
+      ],
+      "belief_before": [
+        0.999808468103954,
+        0.0001915318960460635
+      ],
+      "numerical_effect": true,
+      "rho": 0.25,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.05356741322497
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0538062703200153
+      }
+    },
+    {
+      "belief_after": [
+        0.999871415713,
+        0.00012858428700012877
+      ],
+      "belief_before": [
+        0.9992289899768696,
+        0.0007710100231303017
+      ],
+      "numerical_effect": true,
+      "rho": 0.5,
+      "scores_after": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 0.9787305485646752
+      },
+      "scores_before": {
+        "NO_CHANGE": 1.3862943611198901,
+        "REQUEST_MODE_DIAGNOSTIC": 0.9791275958881853
+      }
+    }
+  ],
+  "cluster_identity": "DISTINCT_BOOTS_NOT_PHYSICAL_RUNNERS",
+  "cycle5_executed": true,
+  "cycle6_executed": false,
+  "cycle6_plan_generated": true,
+  "event_digest": "f214b4fda94591a90821f4c93ffdfc333e0c8d9eb452c3538d4cda7053fc4c45",
+  "execution_permission": false,
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_dispatch_supported": true,
+  "future_only": true,
+  "future_policy": {
+    "action": "REQUEST_MODE_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "profile": "COMPACT_TRIAL",
+    "score": 1.1284325056350226
+  },
+  "global_action": "NO_CHANGE",
+  "historical_refutation_retained": true,
+  "initial_memory_head": "c3c51ccf6d061aba9166c8c7a960d3e900ef7bedd2eadc871338e30a0761065e",
+  "native_whole_cycle_executed": false,
+  "new_memory_head": "034a55df2095138f1cdcd218f054dab133ef2a02f2e2cfe2e3703de4c27d0e2d",
+  "numerical_learning_effect": true,
+  "old_policy": {
+    "action": "REQUEST_MODE_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "profile": "COMPACT_TRIAL",
+    "score": 1.1286209778477754
+  },
+  "performance_certified": false,
+  "production_activation": false,
+  "raw_inner_observation_used_once": true,
+  "refusals": {
+    "drop_history": true,
+    "duplicate_event": true,
+    "duplicate_sibling": true,
+    "false_certificate": true,
+    "false_final": true,
+    "same_cycle": true,
+    "wrong_parent": true
+  },
+  "retained_contexts": 9,
+  "semantic_members": 424,
+  "status": "R45_CAUSAL_CYCLE5_COMPLETE",
+  "unique_runner_clusters": 10
+}

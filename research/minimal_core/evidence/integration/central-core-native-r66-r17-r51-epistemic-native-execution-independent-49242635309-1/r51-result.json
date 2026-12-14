@@ -1,0 +1,466 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "cycle8_executed": true,
+  "cycle9_executed": false,
+  "execution_permission": false,
+  "forecasts_checked": 64,
+  "full_native_cycle": "NO_DATA",
+  "full_resident_accounting": "NO_DATA",
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "inner_adapter_clusters_added": 0,
+  "memory_head": "ad1967e68805e000aa3dcb70fa6bf19a0522d1a89c8d8f03bd3064fb1bd23fd7",
+  "model_calibrated": false,
+  "model_posteriors_checked": 12,
+  "model_updates": [
+    {
+      "conditional_posterior": [
+        "133246731/490344376",
+        "140381367/490344376",
+        "147062853/490344376",
+        "69653425/490344376"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "133246731/490344376",
+        "140381367/490344376",
+        "147062853/490344376",
+        "69653425/490344376"
+      ],
+      "entropy_change_nats": -0.035767410704361,
+      "expected_information_nats": 0.05851004073833074,
+      "likelihood": "122586094/208960275",
+      "pending_applied": true,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.035767410704361,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "44415577/209883742",
+        "46793789/209883742",
+        "49020951/209883742",
+        "69653425/209883742"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "44415577/209883742",
+        "46793789/209883742",
+        "49020951/209883742",
+        "69653425/209883742"
+      ],
+      "entropy_change_nats": 0.126517688207069,
+      "expected_information_nats": 0.06833981236246073,
+      "likelihood": "104941871/208960275",
+      "pending_applied": true,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.058195620475988,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "44415577/349190592",
+        "46793789/349190592",
+        "16340317/116396864",
+        "69653425/116396864"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "44415577/349190592",
+        "46793789/349190592",
+        "16340317/116396864",
+        "69653425/116396864"
+      ],
+      "entropy_change_nats": 0.277524450076729,
+      "expected_information_nats": 0.049047717781624145,
+      "likelihood": "29099216/69653425",
+      "pending_applied": true,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.055545695383556,
+      "view": "ALL_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "755064809/2801835939",
+        "113642059/400262277",
+        "39683627/133420759",
+        "139306850/933945313"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.030991288929397,
+      "expected_information_nats": 0.054599673059754106,
+      "likelihood": "2801835939/4736432900",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.030991288929397,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "755064809/3637677039",
+        "795494413/3637677039",
+        "277785389/1212559013",
+        "417920550/1212559013"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": 0.121058605866446,
+      "expected_information_nats": 0.06284195945573644,
+      "likelihood": "1212559013/2368216450",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.049599862771403,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "755064809/6145200339",
+        "795494413/6145200339",
+        "8960819/66077423",
+        "1253761650/2048400113"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": 0.256697350740208,
+      "expected_information_nats": 0.0446711312426665,
+      "likelihood": "2048400113/4736432900",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.046368631796576,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "546896/1961041",
+        "557872/1961041",
+        "573648/1961041",
+        "282625/1961041"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.033806205380392,
+      "expected_information_nats": 0.05053976562530732,
+      "likelihood": "1961041/3617600",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.033806205380393,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "546896/2526291",
+        "557872/2526291",
+        "191216/842097",
+        "282625/842097"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": 0.125402143068757,
+      "expected_information_nats": 0.05770840743392291,
+      "likelihood": "842097/1808800",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.055187216756121,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "546896/4222041",
+        "557872/4222041",
+        "191216/1407347",
+        "847875/1407347"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": 0.271674176540033,
+      "expected_information_nats": 0.04123808133468727,
+      "likelihood": "1407347/3617600",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.052496958525697,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "conditional_posterior": [
+        "102543/371228",
+        "104601/371228",
+        "107559/371228",
+        "56525/371228"
+      ],
+      "dirichlet_family_prior": "1/4",
+      "eligible_cycle9_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "entropy_change_nats": -0.028507443490315,
+      "expected_information_nats": 0.04592858174854728,
+      "likelihood": "92807/169575",
+      "pending_applied": false,
+      "prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "realized_kl_nats": 0.028507443490316,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "conditional_posterior": [
+        "34181/161426",
+        "34867/161426",
+        "35853/161426",
+        "56525/161426"
+      ],
+      "dirichlet_family_prior": "1/2",
+      "eligible_cycle9_weights": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "entropy_change_nats": 0.118889318668885,
+      "expected_information_nats": 0.05142013771930648,
+      "likelihood": "80713/169575",
+      "pending_applied": false,
+      "prior": [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/2"
+      ],
+      "realized_kl_nats": 0.045726257745721,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "conditional_posterior": [
+        "133/1068",
+        "34867/274476",
+        "11951/91492",
+        "56525/91492"
+      ],
+      "dirichlet_family_prior": "3/4",
+      "eligible_cycle9_weights": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "entropy_change_nats": 0.247937324097271,
+      "expected_information_nats": 0.036344971563267596,
+      "likelihood": "22873/56525",
+      "pending_applied": false,
+      "prior": [
+        "1/12",
+        "1/12",
+        "1/12",
+        "3/4"
+      ],
+      "realized_kl_nats": 0.042505928190407,
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "native_whole_cycle_executed": false,
+  "next_head": "01f4491cd785a0a792c325fa07c00bf4bb2c49718f94856ea8ec6a7563852b69",
+  "observed_count": 2,
+  "performance_certified": false,
+  "prior_r49_hold_retained": true,
+  "production_activation": false,
+  "prospective_scores": [
+    {
+      "brier": "9720704/41280625",
+      "forecast_digest": "86258f837fd17656d50b3fe226a14595261b36d7bf3e9a6f0165f33fb5c95589",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 2,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "9287096/53655625",
+      "forecast_digest": "df2b5eea72d115ef1375ac6aeac91b2eaa5a1453ee43cb8743054d4dad1a8202",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 2,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "112856/855625",
+      "forecast_digest": "120cb0841b5ffe4cf09b12cfe93444486de2d924b88181a7b582914c0e5eb465",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 2,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "56/81",
+      "forecast_digest": "1c2638a1694a32321270932f1e82fb270fbb5641c4e7f5ef806885c8cb192092",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 2,
+      "view": "ALL_RAW"
+    },
+    {
+      "brier": "9720704/41280625",
+      "forecast_digest": "b500dc7539d232d2111f32607ae20717751c103eb2c278880d100775f963dcd4",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 2,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "9287096/53655625",
+      "forecast_digest": "545e1f204f2a5b535e707932788a9d4a6fa454599fa204073b696557981e8afc",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 2,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "112856/855625",
+      "forecast_digest": "e1c95940f1ce2789ce601fb7490de71131c911748ba22211712aab820bca7c62",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 2,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "186/289",
+      "forecast_digest": "320ef149a078e220b31bd65f73dbf38e74ab83b39fe157f48b233b488289e611",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 2,
+      "view": "R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "47744/180625",
+      "forecast_digest": "2d47155fc8edb2699da592236881e076fa3f57f7470da59906ba5cea426bebc1",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 2,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "50744/225625",
+      "forecast_digest": "6ffd339e729ebe4ee0f549571ec1a096390fdeb2b09bd7a0b4b92f7c50192f45",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 2,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "6176/30625",
+      "forecast_digest": "21c7d332c9ad61e8bfccb6e3ff65016a0a1bfad30759aae0d93c60e1b377e3eb",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 2,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "93/128",
+      "forecast_digest": "94715d5234fd2cd6bb6143e1e84367d6980e4935b7c52e6b1bce61af17da52d0",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 2,
+      "view": "R45_R48_FINAL_PASS_INHERITED_RAW"
+    },
+    {
+      "brier": "47744/180625",
+      "forecast_digest": "a334223b9201e0e1c6b8a63843e399a61efa75bcae76f6e9d87e72533844c5ac",
+      "model": "TWO_HYPOTHESIS_RHO_0",
+      "outcome": 2,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "50744/225625",
+      "forecast_digest": "70e106e8cf03565a23ea3e7730449c2e10de31a3e20a7e644a70ca2618299a5d",
+      "model": "TWO_HYPOTHESIS_RHO_1_4",
+      "outcome": 2,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "6176/30625",
+      "forecast_digest": "7dcfd5a9003f1f0be9d844ea4d5f79979eab768e5767e5863f0d4f572bc4b0cd",
+      "model": "TWO_HYPOTHESIS_RHO_1_2",
+      "outcome": 2,
+      "view": "INHERITED_STRICT"
+    },
+    {
+      "brier": "152/225",
+      "forecast_digest": "d55f58a999870deb9f0a3e67f7f3df7e892736759e1bb1d49c7523bdf202df22",
+      "model": "DIRICHLET_COUNT_111",
+      "outcome": 2,
+      "view": "INHERITED_STRICT"
+    }
+  ],
+  "raw_clusters_added": 1,
+  "status": "R51_CYCLE8_CONDITIONAL_LEARNING",
+  "unique_runner_clusters": 18
+}

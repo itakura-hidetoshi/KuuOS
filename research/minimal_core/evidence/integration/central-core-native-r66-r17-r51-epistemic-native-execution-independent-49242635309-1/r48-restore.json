@@ -1,0 +1,25 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "checkpoint_digest": "771ccb0f0e970347f51202b2396090ae032f0a4242243fd4ee761f03e0adf845",
+  "cycle": 8,
+  "cycle8_executed": false,
+  "execution_permission": false,
+  "future_forecast_digest": "936dcd259f71483a8f6c014c36df6b394c4c3ae2301fe4fbc2316cb7a92008ee",
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "initial_head": "1c747ade6746ace12bf62c46a2cd00b4b39885305b01ac99caf6d8949ca7317a",
+  "inner_restore_sha256": {
+    "r45-restore.json": "8c1adff6b1b13aa92df0d4af6e2f6ddacd1976af0c762fa4b18afce17d3fb4d1",
+    "r46-restore.json": "27563cd1033f7c9579362b21dac6e6249dc1bdeb27a52f87523e594956b478f0"
+  },
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "next_head": "1743fcb6d1a8835008c435ef6b7765c696c725293e3b5b6cad90db491a609009",
+  "performance_certified": false,
+  "production_activation": false,
+  "prospective_observation_clusters": 1,
+  "raw_observation_reaudited": true,
+  "status": "R48_SEPARATE_PROCESS_RESTORE_PASS"
+}

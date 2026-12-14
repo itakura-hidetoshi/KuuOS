@@ -1,0 +1,48 @@
+{
+  "active_now": false,
+  "admission": "R51_RAW_PENDING_FINAL",
+  "adoption": false,
+  "authority": false,
+  "execution_permission": false,
+  "final_ci_certified": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "parent_head": "ad1967e68805e000aa3dcb70fa6bf19a0522d1a89c8d8f03bd3064fb1bd23fd7",
+  "performance_certified": false,
+  "plan_digest": "4b254bcb7f9585e1f5ae56cccb54b4bdebf134ee8c0e64389ad665ae1eb9a02f",
+  "production_activation": false,
+  "row": {
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "boot": "4e10093b-1b70-4ab0-b026-17ff9214f78c",
+    "cycle": 8,
+    "eligible_from": 9,
+    "evidence_sha256": "31cc3d3bd478debdb1d903fa0bdbc7f57f5a9edfd9eeeda373e8efcd8c4937d6",
+    "full_coverage": false,
+    "mode": "normal",
+    "pairs": {
+      "normal-1": {
+        "baseline_cpu_usec": 77131947,
+        "candidate_cpu_usec": 72862430,
+        "pass_margin": true
+      },
+      "normal-2": {
+        "baseline_cpu_usec": 76709710,
+        "candidate_cpu_usec": 72134623,
+        "pass_margin": true
+      }
+    },
+    "plan_digest": "4b254bcb7f9585e1f5ae56cccb54b4bdebf134ee8c0e64389ad665ae1eb9a02f",
+    "profile": "COMPACT_TRIAL",
+    "resource_checks_passed": true,
+    "run_id": 49242635309,
+    "runner": "GitHub Actions 1000449650",
+    "semantic_exact": true,
+    "source": "R51_EPISTEMIC_SCOPED_TRIAL"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "active_now": false,
+  "actual_native_workers": 0,
+  "adoption": false,
+  "authority": false,
+  "cases": [
+    {
+      "actual_observation": false,
+      "conditional_posteriors_checked": 12,
+      "eligible_for_learning": false,
+      "forecasts_checked": 64,
+      "synthetic_count": 0
+    },
+    {
+      "actual_observation": false,
+      "conditional_posteriors_checked": 12,
+      "eligible_for_learning": false,
+      "forecasts_checked": 64,
+      "synthetic_count": 1
+    },
+    {
+      "actual_observation": false,
+      "conditional_posteriors_checked": 12,
+      "eligible_for_learning": false,
+      "forecasts_checked": 64,
+      "synthetic_count": 2
+    }
+  ],
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "status": "R51_ALL_OUTCOMES_ARITHMETIC_SELFTEST_PASS",
+  "training_rows_added": 0
+}
