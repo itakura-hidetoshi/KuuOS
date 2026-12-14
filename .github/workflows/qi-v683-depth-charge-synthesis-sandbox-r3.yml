@@ -1,0 +1,177 @@
+name: Qi v6.83 depth charge R3 localized necessity proof repair and real Lean Sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v683-depth-charge-synthesis-sandbox-r3-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  synthesis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: dce54b8737ed02325923b0fd585023204c5fcb4b
+          path: reviews
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact aligned recall, independent packet and source archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v683-synthesis-inputs"
+          mkdir "$a"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref.json"
+          get() {
+            local label="$1" rid="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid" > "$a/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$a/$label.zip"
+          }
+          get aligned 49205123974 16714650418
+          get packet 49202529958 16713576513
+          get reobserve 49190762834 16708264774
+          get r2 49208119336 16715667421
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49208119336/attempts/1/jobs" > "$a/r2-jobs.json"
+      - name: Reobserve actual R2 proof failure and exact localized repair
+        run: |
+          set -euo pipefail
+          python3 harness/scripts/qi_v683_depth_charge_r3_failure_audit.py "$RUNNER_TEMP/qi-v683-synthesis-inputs" harness "$RUNNER_TEMP/qi-v683-actual-synthesis"
+      - name: Rejoin all mathematical comparisons and run actual request-bound CodeAI
+        run: |
+          set -euo pipefail
+          python3 -m py_compile harness/scripts/qi_v683_depth_charge_actual_synthesis_r3.py
+          python3 harness/scripts/qi_v683_depth_charge_actual_synthesis_r3.py canonical harness reviews "$RUNNER_TEMP/qi-v683-synthesis-inputs" "$RUNNER_TEMP/qi-v683-actual-synthesis"
+      - name: Preserve actual synthesis or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v683-actual-synthesis-r3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v683-actual-synthesis/
+          if-no-files-found: error
+          retention-days: 30
+  sandbox:
+    needs: synthesis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: qi-v683-actual-synthesis-r3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v683-actual-synthesis
+      - name: Validate exact R3 accepted patch and retained R2 proof failure
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/qi-v683-r3"
+          printf '%s\n' '{"status":"R3_ACCEPTANCE_AUDIT_STARTED","proof_authority":false}' > "$RUNNER_TEMP/qi-v683-r3/acquisition-start.json"
+          python3 -m py_compile harness/scripts/qi_v683_depth_charge_r3_accept.py harness/scripts/qi_v683_depth_charge_r3_apply.py harness/scripts/qi_v683_depth_charge_sandbox_r3.py
+          python3 harness/scripts/qi_v683_depth_charge_r3_accept.py "$RUNNER_TEMP/qi-v683-actual-synthesis" "$RUNNER_TEMP/qi-v683-r3" harness
+      - name: Restore fixed Lean dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Bootstrap pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact published cache and verify all dependency pins
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v683-r3"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49181891488" > "$a/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16705155005" > "$a/cache-artifact.json"
+          jq -e '.id == 49181891488 and .head_sha == "d6ce707c07ccf580c707a6ee61e4d4de82386a1d" and .status == "completed" and .conclusion == "success"' "$a/cache-run.json"
+          jq -e '.id == 16705155005 and .size_in_bytes == 941037731 and .digest == "sha256:7ec2b3768657908ee5ce23f57197f7ab6b2c56b55014ff7ba2296a50803bc572" and .workflow_run.id == 49181891488 and .workflow_run.head_sha == "d6ce707c07ccf580c707a6ee61e4d4de82386a1d" and .expired == false' "$a/cache-artifact.json"
+          GITHUB_SHA=d6ce707c07ccf580c707a6ee61e4d4de82386a1d python3 scripts/ci_verified_lean_project_cache_v1.py restore --base d6ce707c07ccf580c707a6ee61e4d4de82386a1d 2>&1 | tee "$a/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$a/cache-restore.log" | grep -F 16705155005
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update 2>&1 | tee "$a/lake-dependencies.log"; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get 2>&1 | tee "$a/mathlib-cache.log"; fi
+          python3 - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_bytes())
+          seen={}
+          for p in m["packages"]:
+            if p.get("type")=="git":
+              h=subprocess.check_output(["git","-C",str(Path(m["packagesDir"])/p["name"]),"rev-parse","HEAD"],text=True).strip()
+              assert h==p["rev"]
+              seen[p["name"]]=h
+          assert seen["mathlib"]=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v683-r3"/"locked-dependencies.json").write_text(json.dumps(seen,sort_keys=True,indent=2))
+          PY
+          lake env lean --version | tee "$a/lean-version.log"
+          grep -F '4.30.0-rc2' "$a/lean-version.log"
+          printf '%s\n' 'import Kuu.F112.PolygonNativeC60RootLocalContextChargeV6_82' 'import Kuu.F112.PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant' > "$a/ImportProbe.lean"
+          lake env lean "$a/ImportProbe.lean" 2>&1 | tee "$a/no-recompute-import.log"
+          git diff --exit-code
+      - name: Apply and audit exact accepted patch in isolated runner index
+        working-directory: canonical
+        run: python3 ../harness/scripts/qi_v683_depth_charge_r3_apply.py apply
+      - name: Prepare pinned real Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v683-r3-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v683-r3-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v683-r3-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v683-r3-pinned-bin" >> "$GITHUB_PATH"
+      - name: Real Lean MCP direct Lean and exact axiom agreement
+        working-directory: canonical
+        run: python3 ../harness/scripts/qi_v683_depth_charge_sandbox_r3.py
+      - name: Confirm exact candidate and unchanged other sources after Lean
+        if: always()
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          if test -f "$RUNNER_TEMP/qi-v683-r3/patch-apply-receipt.json"; then
+            python3 ../harness/scripts/qi_v683_depth_charge_r3_apply.py post
+          fi
+      - name: Preserve historical evidence and R3 Sandbox outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v683-depth-charge-sandbox-r3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v683-r3/
+          if-no-files-found: error
+          retention-days: 30
