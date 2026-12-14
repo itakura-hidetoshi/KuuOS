@@ -1,0 +1,61 @@
+{
+  "schema": "kuuos.qi.v683.r3.formal-merge-observation.v1",
+  "status": "MERGED_PUBLICATION_IN_PROGRESS",
+  "pr": 3765,
+  "merge_method": "merge",
+  "old_main": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "formal_candidate": "788aa8f9393e4985119d0577b5d58894e7bc82f6",
+  "test_merge": "a0e05a37b8d35c1fde75983ff90479c326f4e79e",
+  "new_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "parents": [
+    "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+    "788aa8f9393e4985119d0577b5d58894e7bc82f6"
+  ],
+  "tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "source": {
+    "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+    "blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+    "sha256": "8b0b13b3cb670b7e1f15b6945c379838484390e90047c2afddf8fb4ce5f4de74",
+    "declarations": 12,
+    "theorems": 8
+  },
+  "governance_run": 49221806028,
+  "governance_audit_commit": "43054ef3ad49a722dd17b5319a7f5ffcf6bf4277",
+  "independent_run": 49219795467,
+  "independent_receipt": "bf927f9a2484e5082679913aa656da40b4e84afdc8af9b0219de09e4d23dc37c",
+  "post_merge": {
+    "observed_main_matches": true,
+    "pr_merged": true,
+    "tree_equal_test_merge": true,
+    "source_blob_equal": true,
+    "protected_1558": {
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    "canonical_cache": {
+      "run": 49222605754,
+      "status": "in_progress"
+    },
+    "library_catalog": {
+      "run": 49222605686,
+      "status": "in_progress"
+    },
+    "main_lean": {
+      "run": 49222605657,
+      "status": "in_progress"
+    },
+    "runtime": {
+      "run": 49222605612,
+      "status": "in_progress"
+    },
+    "sharded_governance": {
+      "run": 49222605667,
+      "status": "queued"
+    }
+  },
+  "canonical_publication": false,
+  "full_main_checks_complete": false,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440
+}
