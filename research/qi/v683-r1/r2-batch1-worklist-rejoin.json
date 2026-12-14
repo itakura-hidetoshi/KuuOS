@@ -1,0 +1,43 @@
+{
+  "schema": "kuuos.qi.v683.r2.batch1.worklist-rejoin.v1",
+  "status": "PARTIAL_COMPARISON_REJOINED_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "audit_parent": "d466197446c6b2b4bd09bb66d4c20b1a5f62794e",
+  "batch1": {
+    "path": "research/qi/v683-r1/depth-charge-declaration-comparison-batch1.json",
+    "blob": "e6f1345d9b4339e39587a7aa67eb5ae04fde4557",
+    "reviewed_files": 20,
+    "reviewed_count": 123,
+    "prerequisite_count": 41,
+    "distinct_scope_count": 82
+  },
+  "worklist": {
+    "artifact": 16708264774,
+    "member": "declaration-worklist.json",
+    "sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "total": 280
+  },
+  "join": {
+    "key": "(path, source_blob, declaration line)",
+    "unique_matches": 123,
+    "duplicate_keys": 0,
+    "unmatched": 0,
+    "matched_full_rows_digest": "037d3cb9bbef1c8407c10a77442703100c636e742995fe69d715de95a1e9fde0",
+    "full_row_digest_matches_batch1": true,
+    "recomputed_sorted_tuple_key_digest": "613a616f9f53cd6ae3cd7bc58746235974baae881923efbb53ab51511a1ba3ab",
+    "prior_reported_key_digest": "ae19b6f51452f1cea6d4341b756f3e26fee2011c29490824c49dd82215bdfb2c",
+    "prior_key_serialization_reconstruction": "NO_DATA",
+    "note": "The full selected worklist rows digest exactly matches the recorded subset; this binds ID, blob and signature. Prior standalone key digest encoding was not reconstructed. No reclassification or new mathematical review is asserted."
+  },
+  "remaining": {
+    "current": 157,
+    "earlier_root_charge": 475,
+    "earlier_context_transport": 440
+  },
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "novelty_certified": false,
+  "candidate_generated": false,
+  "proof_authority": false
+}
