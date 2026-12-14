@@ -1,0 +1,27 @@
+{
+  "schema": "kuuos.qi.v687.r1.research-candidate.v1",
+  "source_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "source_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "parent_packet_digest": "5dd25e14bc69a9d7ef5cfe6b30c234c2d5d79f1e8ccfb6b5e3f9bdf0529db890",
+  "parent_mechanism_receipt_digest": "36f74777c10794b5bed030a6d20cde4e371d10d074c26c4ddb331ff63af17898",
+  "parent_run": 49383612636,
+  "parent_artifact": 16805038622,
+  "source_review": [
+    "v6.21 raw Four/Five constructors",
+    "v6.71 witnessed composition",
+    "v6.75 four context maps",
+    "v6.76 component bifunctor",
+    "v6.77 weight transport",
+    "v6.85 genuine local/global category and balance"
+  ],
+  "new_target": "fixed witness-preserving vertical paste between receivers; physical two-cycle invariant, unit obstruction, explicit conditional compatibility lift",
+  "not_general_no_go": true,
+  "unconditional_paste_compatibility_proved": false,
+  "actual_lean_candidate_evaluation": false,
+  "independent_ci": false,
+  "provider_forwarded": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}

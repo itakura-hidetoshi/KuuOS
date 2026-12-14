@@ -1,0 +1,152 @@
+name: Qi v6.87 R1 genuine higher Hom pasting and unit obstruction
+on:
+  push:
+    branches:
+      - validation/qi-v687-genuine-higher-hom-pasting-r1-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 2e2c66b6c31128f6a2e9d1270bd50645545c120a
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact published catalog and certified parent evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v686-inputs"
+          mkdir "$a" "$RUNNER_TEMP/qi-v686-reobserve"
+          printf '%s\n' '{"status":"INPUT_ACQUISITION_STARTED","proof_authority":false}' > "$RUNNER_TEMP/qi-v686-reobserve/acquisition-start.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main.json"
+          get() {
+            local name="$1" rid="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid" > "$a/$name-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$name-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$a/$name.zip"
+          }
+          get catalog 49282708583 16749057627
+          get packet 49247472995 16732770576
+          get old-kernel 49240449974 16730193577
+          get new-proof 49275041574 16747520097
+          get v681-kernel 49114891697 16677736433
+          get v679-capsule 49079293328 16661244188
+          get r1 49284553446 16753296258
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151635705555" > "$a/r1-job.json"
+          get r2 49291070124 16754219664
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151658346164" > "$a/r2-job.json"
+          mkdir "$a/fixed-helpers"
+          git -C canonical show 4563ed4f303c7163f19cd800581dc2c729c06e91:scripts/qi_v657_r4_codeai_sandbox.py > "$a/fixed-helpers/qi_v657_r4_codeai_sandbox.py"
+          test "$(git -C canonical hash-object "$a/fixed-helpers/qi_v657_r4_codeai_sandbox.py")" = 7263ad0af7e5143feb5c15518a8086d27648c65e
+          python3 -m py_compile harness/scripts/qi_v686_higher_incidence_kernel_reobserve_r3.py harness/scripts/qi_v683_depth_charge_recovery_r2.py
+      - name: Acquire independent v0.12 mechanism and exact candidate provenance
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v687-input"
+          mkdir "$a" "$RUNNER_TEMP/qi-v687-output"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49383612636" > "$a/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49383612636/attempts/1/jobs" > "$a/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16805038622" > "$a/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16805038622/zip" > "$a/v012.zip"
+          python3 -m py_compile harness/scripts/qi_v687_genuine_higher_hom_pasting_r1.py
+      - name: Restore fixed Lean dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-2e2c66b6c31128f6a2e9d1270bd50645545c120a
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact newly published canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v686-reobserve"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49282708465" > "$a/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16749811234" > "$a/cache-artifact.json"
+          jq -e '.id == 49282708465 and .head_sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a" and .status == "completed" and .conclusion == "success"' "$a/cache-run.json"
+          jq -e '.id == 16749811234 and .size_in_bytes == 941255952 and .digest == "sha256:c8d36b3787900de8070611eed423759ddf24a6ff0ffc9929dac6aa03ebfb3f0b" and .workflow_run.id == 49282708465 and .workflow_run.head_sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a" and .expired == false' "$a/cache-artifact.json"
+          GITHUB_SHA=2e2c66b6c31128f6a2e9d1270bd50645545c120a python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 2e2c66b6c31128f6a2e9d1270bd50645545c120a 2>&1 | tee "$a/cache-restore.log"
+          grep -F 'KUUOS_VERIFIED_LEAN_PROJECT_RESTORED' "$a/cache-restore.log" | grep -F 16749811234
+      - name: Require pinned dependencies and actual no-recompute import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v686-reobserve"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_bytes());seen={}
+          for p in m["packages"]:
+           if p.get("type")=="git":
+            h=subprocess.check_output(["git","-C",str(Path(m["packagesDir"])/p["name"]),"rev-parse","HEAD"],text=True).strip()
+            assert h==p["rev"]
+            seen[p["name"]]=h
+          assert seen["mathlib"]=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v686-reobserve"/"locked-dependencies.json").write_text(json.dumps(seen,sort_keys=True,indent=2))
+          PY
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          lake env lean --version | tee "$a/lean-version.log"
+          grep -F '4.30.0-rc2' "$a/lean-version.log"
+          printf '%s\n' 'import Kuu.F112.PolygonNativeC60DepthContextChargeV6_83' 'import Kuu.F112.PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant' > "$a/ImportProbe.lean"
+          lake env lean "$a/ImportProbe.lean" 2>&1 | tee "$a/no-recompute-import.log"
+          git diff --exit-code
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v686-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v686-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v686-pinned-bin/rg"
+          echo "$RUNNER_TEMP/qi-v686-pinned-bin" >> "$GITHUB_PATH"
+      - name: Exact source recall and actual 90-theorem Lean MCP reobservation
+        run: python3 harness/scripts/qi_v686_higher_incidence_kernel_reobserve_r3.py canonical "$RUNNER_TEMP/qi-v686-inputs" "$RUNNER_TEMP/qi-v686-reobserve"
+      - name: Evaluate actual new higher Hom paste and unit obstruction in Lean and MCP
+        run: python3 harness/scripts/qi_v687_genuine_higher_hom_pasting_r1.py canonical harness "$RUNNER_TEMP/qi-v687-input" "$RUNNER_TEMP/qi-v686-reobserve" "$RUNNER_TEMP/qi-v687-output"
+      - name: Reobserve canonical main before publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v686-reobserve"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-ref-after.json"
+          jq -e '.object.sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a"' "$a/main-ref-after.json"
+      - name: Preserve actual source retrieval, raw type and MCP observations or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v687-higher-hom-pasting-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qi-v686-reobserve/
+            ${{ runner.temp }}/qi-v687-output/
+            ${{ runner.temp }}/qi-v687-input/*.json
+          if-no-files-found: error
+          retention-days: 30
