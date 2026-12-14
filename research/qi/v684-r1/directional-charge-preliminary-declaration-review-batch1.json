@@ -1,0 +1,350 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.initial-declaration-review.v1",
+  "status": "PARTIAL_PRELIMINARY_CATALOG_REVIEW_NOT_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "catalog_digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+  "worklist": {
+    "catalog_artifact": 16721730829,
+    "sorted_union_id_digest": "c842bf72c0971cb0e5ad7e85037fcfab4a9196ab6ade5a01afcbb01bca7f9349",
+    "canonical_base_declaration_rows_digest": "bff565f78ce33a160dce588201db404ae7d9f00216a59ccb6e6f9155e6cb0430",
+    "order": "path,line,id; zero based; base catalog declaration fields, no query-dependent score/matched_terms",
+    "prior_v683_overlap": 13,
+    "prior_overlap_id_digest": "335b26baf496a991982de6c92d36756830f829f22597fcb777581c41b8f78c64",
+    "new_ids": 221,
+    "new_ids_digest": "ce70e279ade1b248a9d23d6ea1c4b260c89169e7cb744361503094819920ffd5",
+    "overlap_exact_source_blob_signature_line_name": true
+  },
+  "method": "Recomputed catalog digest and query membership. Compared fixed-main MCP source statement, definitions and relevant proof clauses of three files. Rejoin preliminary indices to actual current-scope worklist by id/source blob/signature after CI; no completed gate or global novelty claim.",
+  "reviewed_files": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+      "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+      "catalog_declaration_subset_digest": "7cd4205c2babe13c9f28ee3428622e8596a10d7fa2996175c2bf70e23221ee89",
+      "assumptions_comparison": "Genuine dependent F54 raw routes and actual P92B/GK4E comparisons. Weight a : Nat → Int measures route-context nesting depth, not direction support.",
+      "comparisons": [
+        {
+          "worklist_index": 190,
+          "line": 16,
+          "declaration": "nativeV683_tail",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Adjacent equality on positive Nat indices gives a(d+1)=a(1) by induction. Reuse for depth specialization, not word normalization."
+        },
+        {
+          "worklist_index": 191,
+          "line": 34,
+          "declaration": "nativeV683DepthCharge",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Recursion returns Nat→Int; chain contributes -a(d)*length, cast a(d), trans adds, both contexts shift d+1. Generalization must keep raw constructors and refine offset."
+        },
+        {
+          "worklist_index": 192,
+          "line": 43,
+          "declaration": "nativeV683_linear",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Under positive-tail constancy, induction writes depth charge at every offset as a(1)*Q+(a(d)-a(1))*rho. Recover this formula for length-dependent directional weight; it does not constrain L/R separately."
+        },
+        {
+          "worklist_index": 193,
+          "line": 82,
+          "declaration": "nativeV683_structural_sound",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Existing Q and rho soundness proves depth observer equality under actual structural comparison for all offsets. Directional case needs independent preservation of support states."
+        },
+        {
+          "worklist_index": 194,
+          "line": 91,
+          "declaration": "nativeV683_factor",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Uses actual GK4N two-generator factor criterion under the depth condition. Reuse criterion, not a new relation."
+        },
+        {
+          "worklist_index": 195,
+          "line": 103,
+          "declaration": "NativeV683NorthTree",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual north hexagon 0/0 F45 tree type with same external Blocks, inhabited by physical unit. Reuse to avoid changing dependent endpoints."
+        },
+        {
+          "worklist_index": 196,
+          "line": 108,
+          "declaration": "nativeV683NorthP92Sound",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Uniform P92B preservation for all typed north source/target trees and offset d. Refine d to word prefix."
+        },
+        {
+          "worklist_index": 197,
+          "line": 114,
+          "declaration": "nativeV683NorthStructuralSound",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Uniform structural comparison preservation at offset zero on that physical family. Directional version uses [] and does not assume a filler at each boundary."
+        },
+        {
+          "worklist_index": 198,
+          "line": 120,
+          "declaration": "nativeV683_north_depthStep",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual .leftContext of cell and routes with north unit changes offset by 1. Need both directional context steps to extend to every prefix."
+        },
+        {
+          "worklist_index": 199,
+          "line": 131,
+          "declaration": "nativeV683_north_necessary",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual assocNaturality cast/unit/unit gives a(d+2)=a(d+1). Directional necessity uses three input positions and actual cast route C_s at every suffix."
+        },
+        {
+          "worklist_index": 200,
+          "line": 157,
+          "declaration": "nativeV683_north_classification",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Iff for depth-only weight family. This is the exact specialization of proposed support theorem when w(p)=a(length p), not its converse for all word weights."
+        },
+        {
+          "worklist_index": 201,
+          "line": 165,
+          "declaration": "nativeV683_coefficients_unique",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Uses two self-routes of node t t (root cast and route-context cast) to separate Q and rho. Four-support proof requires four actual self-routes of a common balanced tree."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonIndependentContextCharges.lean",
+      "source_blob": "acc8ea6b89962857bba182a660b2af51d1ce9e09",
+      "catalog_declaration_subset_digest": "8e04f57eade1ce72219ebf11cbc2bc01d1b7cf3013debc45ccfdfe9d0aca6e11",
+      "assumptions_comparison": "Given NativeC60AXLayer L, actual signature S and frame F, relative original-transported vs full-closed 17D/18D typed generators and free-group/normal-closure quotients. Not the F54 route-level chain/cast family or its P92B+seam relation.",
+      "comparisons": [
+        {
+          "worklist_index": 142,
+          "line": 54,
+          "declaration": "nativeC60EATag",
+          "relation": "distinct",
+          "conclusion_comparison": "Actual tag replicate(n+1,false) ++ word. Infinite word information retained in this higher grammar; not reduced to support."
+        },
+        {
+          "worklist_index": 143,
+          "line": 57,
+          "declaration": "nativeC60EATag_ne_source",
+          "relation": "distinct",
+          "conclusion_comparison": "Strict length increase rules out equality with fixed source word."
+        },
+        {
+          "worklist_index": 144,
+          "line": 65,
+          "declaration": "nativeC60EATag_injective",
+          "relation": "distinct",
+          "conclusion_comparison": "List length equality implies n=m; infinitely many actual tags."
+        },
+        {
+          "worklist_index": 145,
+          "line": 90,
+          "declaration": "nativeC60EAClosedPrefix_transport_ne",
+          "relation": "distinct",
+          "conclusion_comparison": "For tag≠word, transported original 17D atom has source word or none for other constructors, so cannot match the new tag."
+        },
+        {
+          "worklist_index": 146,
+          "line": 111,
+          "declaration": "nativeC60EAPostPrefix_transport_ne",
+          "relation": "distinct",
+          "conclusion_comparison": "Induction on transported original 18D generator, assoc/post/pre cases preserve tag exclusion."
+        },
+        {
+          "worklist_index": 147,
+          "line": 130,
+          "declaration": "nativeC60EACharge_transport_one",
+          "relation": "distinct",
+          "conclusion_comparison": "Tag indicator on complete transported 18D code evaluates to multiplicative identity when tag≠word."
+        },
+        {
+          "worklist_index": 148,
+          "line": 144,
+          "declaration": "nativeC60EACharacter_transport_one",
+          "relation": "distinct",
+          "conclusion_comparison": "FreeGroup.ext_hom extends vanishing on actual generators to every transported original free word."
+        },
+        {
+          "worklist_index": 149,
+          "line": 162,
+          "declaration": "nativeC60EAImageKernel_le_character_ker",
+          "relation": "distinct",
+          "conclusion_comparison": "Normal closure of transported original pentagon relators is contained in character kernel using their actual transport provenance."
+        },
+        {
+          "worklist_index": 150,
+          "line": 180,
+          "declaration": "nativeC60EACharacter_full_pentagon",
+          "relation": "distinct",
+          "conclusion_comparison": "Evaluates genuine full target 18D long/short defect to integer one iff first atom carries selected tag; calculates signed product q*q*(q)^-1."
+        },
+        {
+          "worklist_index": 151,
+          "line": 260,
+          "declaration": "nativeC60EAImageCharacter",
+          "relation": "distinct",
+          "conclusion_comparison": "Lifts tag-specific character through image quotient by transported-original relators; not through the full target quotient."
+        },
+        {
+          "worklist_index": 152,
+          "line": 269,
+          "declaration": "nativeC60EAImageCharacter_mk",
+          "relation": "distinct",
+          "conclusion_comparison": "Computation of that quotient lift on representative free word."
+        },
+        {
+          "worklist_index": 153,
+          "line": 279,
+          "declaration": "nativeC60EAOutsideClass",
+          "relation": "distinct",
+          "conclusion_comparison": "Actual contextual defect projected into transported-original quotient."
+        },
+        {
+          "worklist_index": 154,
+          "line": 286,
+          "declaration": "nativeC60EAOutsideClass_mem_kernel",
+          "relation": "distinct",
+          "conclusion_comparison": "Class maps to identity in full target quotient because actual full pentagon defect belongs to its normal closure."
+        },
+        {
+          "worklist_index": 155,
+          "line": 299,
+          "declaration": "nativeC60EACharacter_orthogonal",
+          "relation": "distinct",
+          "conclusion_comparison": "Kronecker values on pair of finite tags via tag injection and full-pentagon calculation."
+        },
+        {
+          "worklist_index": 156,
+          "line": 319,
+          "declaration": "nativeC60EAOutsideClass_ne_one",
+          "relation": "distinct",
+          "conclusion_comparison": "Own tag character distinguishes actual class from identity in image quotient."
+        },
+        {
+          "worklist_index": 157,
+          "line": 340,
+          "declaration": "nativeC60EAOutsideClass_injective",
+          "relation": "distinct",
+          "conclusion_comparison": "Orthogonal characters distinguish all selected classes, not merely a single obstruction."
+        },
+        {
+          "worklist_index": 158,
+          "line": 356,
+          "declaration": "nativeC60EAOutsideClass_powers_injective",
+          "relation": "distinct",
+          "conclusion_comparison": "Own character on powers yields distinct natural integer multiples. Infinite higher-context information remains even if proposed F54 observer collapses words with the same support."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4QDependentObservationImage.lean",
+      "source_blob": "38399e35466ff4ef7c6c36f1e6592d81a7815352",
+      "catalog_declaration_subset_digest": "f0faf12934b0a30757b77f8bf02cbdf0a6a0c38fa2b77d2267df9a16b7725bce",
+      "assumptions_comparison": "Generic B-valued observation family on actual P92B quotient, with supplied combine and left/right context actions and NativeGK4PObservationLaws. Conditional image constructions; not the existence/classification of these laws for arbitrary word-weighted F54 charges.",
+      "comparisons": [
+        {
+          "worklist_index": 173,
+          "line": 77,
+          "declaration": "nativeGK4Q_map_compose",
+          "relation": "distinct",
+          "conclusion_comparison": "Quotient induction in both representatives extends supplied raw map_trans law to actual P92B class composition."
+        },
+        {
+          "worklist_index": 174,
+          "line": 101,
+          "declaration": "nativeGK4Q_map_leftContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Quotient induction uses supplied map_leftContext, not automatically true for any scalar observer."
+        },
+        {
+          "worklist_index": 175,
+          "line": 125,
+          "declaration": "nativeGK4Q_map_rightContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Analogous P93 right context action under supplied law."
+        },
+        {
+          "worklist_index": 176,
+          "line": 149,
+          "declaration": "nativeGK4QImageCompose",
+          "relation": "distinct",
+          "conclusion_comparison": "Compose values in actual subtype image by extracting two class witnesses and using map_compose."
+        },
+        {
+          "worklist_index": 177,
+          "line": 176,
+          "declaration": "nativeGK4QImageCompose_ofClass",
+          "relation": "distinct",
+          "conclusion_comparison": "Strict image factor on two genuine classes, via Subtype.ext and prior equation."
+        },
+        {
+          "worklist_index": 178,
+          "line": 200,
+          "declaration": "nativeGK4QImageCompose_unique",
+          "relation": "distinct",
+          "conclusion_comparison": "Every image value has preimage, so commuting operation uniquely determined; no raw proof equality."
+        },
+        {
+          "worklist_index": 179,
+          "line": 230,
+          "declaration": "nativeGK4QImageCompose_assoc",
+          "relation": "distinct",
+          "conclusion_comparison": "Associativity of value product implies associativity on image; explicitly not original P92B three-route associativity."
+        },
+        {
+          "worklist_index": 180,
+          "line": 256,
+          "declaration": "nativeGK4QImageLeftContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Left action closes on image using actual P93 context class of supplied witness."
+        },
+        {
+          "worklist_index": 181,
+          "line": 282,
+          "declaration": "nativeGK4QImageLeftContext_ofClass",
+          "relation": "distinct",
+          "conclusion_comparison": "Projection commutes with left action by subtype equality and map_leftContext."
+        },
+        {
+          "worklist_index": 182,
+          "line": 304,
+          "declaration": "nativeGK4QImageRightContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Right action closes on actual image, same dependence on supplied observation law."
+        },
+        {
+          "worklist_index": 183,
+          "line": 330,
+          "declaration": "nativeGK4QImageRightContext_ofClass",
+          "relation": "distinct",
+          "conclusion_comparison": "Strict factor on genuine right whiskering."
+        },
+        {
+          "worklist_index": 184,
+          "line": 352,
+          "declaration": "nativeGK4QImageLeftContext_unique",
+          "relation": "distinct",
+          "conclusion_comparison": "Surjective image projection gives uniqueness of operation commuting with left class action."
+        },
+        {
+          "worklist_index": 185,
+          "line": 378,
+          "declaration": "nativeGK4QImageRightContext_unique",
+          "relation": "distinct",
+          "conclusion_comparison": "Analogous right uniqueness. Potential consumer of a vector-valued four-support observer after proving laws; a scalar weighted observer need not carry enough information for context action."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed": 42,
+  "prerequisites": 12,
+  "distinct_scope": 30,
+  "remaining_preliminary": 192,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440
+}

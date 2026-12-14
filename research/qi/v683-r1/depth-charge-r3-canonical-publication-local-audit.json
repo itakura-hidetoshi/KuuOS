@@ -1,0 +1,62 @@
+{
+  "schema": "kuuos.qi.v683.r3.canonical-publication-local-audit.v1",
+  "status": "MERGED_PUBLISHED",
+  "pr": 3765,
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+  "cache": {
+    "run": 49222605754,
+    "artifact": 16720999770,
+    "bytes": 941255687,
+    "sha256": "91db9a898361d79e377b38c0f0713e33149441794e1f12445df37f7766bfeba9",
+    "completed_utc": "2026-12-14T05:56:06Z",
+    "full_cache_bytes_local_audited": false
+  },
+  "diagnostics": {
+    "artifact": 16721517686,
+    "bytes": 237794,
+    "sha256": "7d0c3f439affe517d89ab144f19a01fb39471d213bc7bce52a11d77135a517d7",
+    "crc_members": 1,
+    "member_map_digest": "71577fecf7d4795912468ea4a8c9768de499ccb13acba824a23956110c32b3f1",
+    "log_lines": 36454,
+    "build_completed_jobs": 10435,
+    "new_declaration_axiom_lines": 12,
+    "new_axiom_counts": {
+      "none": 2,
+      "quot_and_propext": 3,
+      "standard_three": 7
+    },
+    "error_warning_lines": 0,
+    "old_native_decide_dependencies_present_in_other_historical_modules": true
+  },
+  "catalog": {
+    "run": 49222605686,
+    "artifact": 16721730829,
+    "sha256": "e6b140be26cb8d9435a13a00ecac4d069225fe39160ed7848bd879cd5e0e541c",
+    "crc_members": 6,
+    "digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2"
+  },
+  "runtime_full_check": {
+    "run": 49222605612,
+    "conclusion": "success"
+  },
+  "sharded_governance": {
+    "run": 49222605667,
+    "conclusion": "success"
+  },
+  "separate_main_lean": {
+    "run": 49222605657,
+    "status": "in_progress_at_observation"
+  },
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "limitations": [
+    "The 941 MB cache artifact identity was confirmed by GitHub run/artifact metadata; its full ZIP bytes were not locally downloaded. The new recall CI will restore and validate exact cache in its runner.",
+    "Strict-build diagnostics include historical native_decide dependencies in other modules; new v6.83 declarations remain within standard axioms. No global three-axiom claim."
+  ]
+}
