@@ -1,0 +1,759 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "contexts": [
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.9411764705882354,
+        0.05882352941176472
+      ],
+      "cost_penalty": 0.026904838472222227,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.624860897907847,
+        "efe_cross_entropy_minus_information_nats": 1.124498805257735,
+        "efe_risk_plus_ambiguity_nats": 1.1244988052577347,
+        "entropy_difference_nats": 0.04619650076287782,
+        "expected_information_gain_nats": 0.04619650076287787,
+        "expected_posterior_entropy_nats": 0.17752157530295584,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.046196500762877825,
+        "outcome_risk_nats": 0.4996379073498877,
+        "posterior_entropy_nats": 0.22371807606583366,
+        "predictive_probabilities": [
+          0.6047058823529413,
+          0.39529411764705885,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1706953060206127
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6047058823529413,
+      "performance_certified": false,
+      "predicted_cpu_usec": 297429674,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.0,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1514036437299568
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473686
+      ],
+      "cost_penalty": 0.026904838472222227,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.5902273432772853,
+        "efe_cross_entropy_minus_information_nats": 1.0726171136215557,
+        "efe_risk_plus_ambiguity_nats": 1.0726171136215557,
+        "entropy_difference_nats": 0.0753615839363505,
+        "expected_information_gain_nats": 0.07536158393635059,
+        "expected_posterior_entropy_nats": 0.2611341736471655,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.07536158393635056,
+        "outcome_risk_nats": 0.48238977034427033,
+        "posterior_entropy_nats": 0.336495757583516,
+        "predictive_probabilities": [
+          0.6168421052631581,
+          0.38315789473684214,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1479786975579063
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6168421052631581,
+      "performance_certified": false,
+      "predicted_cpu_usec": 297429674,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.25,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0995219520937778
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.8571428571428571,
+        0.14285714285714293
+      ],
+      "cost_penalty": 0.026904838472222227,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.560663556565365,
+        "efe_cross_entropy_minus_information_nats": 1.0193559787479618,
+        "efe_risk_plus_ambiguity_nats": 1.019355978747962,
+        "entropy_difference_nats": 0.09597173346850274,
+        "expected_information_gain_nats": 0.09597173346850278,
+        "expected_posterior_entropy_nats": 0.31414458481990637,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.09597173346850277,
+        "outcome_risk_nats": 0.4586924221825969,
+        "posterior_entropy_nats": 0.4101163182884091,
+        "predictive_probabilities": [
+          0.6342857142857143,
+          0.3657142857142857,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1153277122164647
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6342857142857143,
+      "performance_certified": false,
+      "predicted_cpu_usec": 297429674,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.5,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0462608172201842
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.9411764705882354,
+        0.05882352941176472
+      ],
+      "cost_penalty": 0.02740470854166667,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.624860897907847,
+        "efe_cross_entropy_minus_information_nats": 1.124498805257735,
+        "efe_risk_plus_ambiguity_nats": 1.1244988052577347,
+        "entropy_difference_nats": 0.04619650076287782,
+        "expected_information_gain_nats": 0.04619650076287787,
+        "expected_posterior_entropy_nats": 0.17752157530295584,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.046196500762877825,
+        "outcome_risk_nats": 0.4996379073498877,
+        "posterior_entropy_nats": 0.22371807606583366,
+        "predictive_probabilities": [
+          0.6047058823529413,
+          0.39529411764705885,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1706953060206127
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6047058823529413,
+      "performance_certified": false,
+      "predicted_cpu_usec": 304627803,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.0,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1519035137994014
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473686
+      ],
+      "cost_penalty": 0.02740470854166667,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.5902273432772853,
+        "efe_cross_entropy_minus_information_nats": 1.0726171136215557,
+        "efe_risk_plus_ambiguity_nats": 1.0726171136215557,
+        "entropy_difference_nats": 0.0753615839363505,
+        "expected_information_gain_nats": 0.07536158393635059,
+        "expected_posterior_entropy_nats": 0.2611341736471655,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.07536158393635056,
+        "outcome_risk_nats": 0.48238977034427033,
+        "posterior_entropy_nats": 0.336495757583516,
+        "predictive_probabilities": [
+          0.6168421052631581,
+          0.38315789473684214,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1479786975579063
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6168421052631581,
+      "performance_certified": false,
+      "predicted_cpu_usec": 304627803,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.25,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1000218221632223
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "authority": false,
+      "belief": [
+        0.8571428571428571,
+        0.14285714285714293
+      ],
+      "cost_penalty": 0.02740470854166667,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.560663556565365,
+        "efe_cross_entropy_minus_information_nats": 1.0193559787479618,
+        "efe_risk_plus_ambiguity_nats": 1.019355978747962,
+        "entropy_difference_nats": 0.09597173346850274,
+        "expected_information_gain_nats": 0.09597173346850278,
+        "expected_posterior_entropy_nats": 0.31414458481990637,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.09597173346850277,
+        "outcome_risk_nats": 0.4586924221825969,
+        "posterior_entropy_nats": 0.4101163182884091,
+        "predictive_probabilities": [
+          0.6342857142857143,
+          0.3657142857142857,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1153277122164647
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6342857142857143,
+      "performance_certified": false,
+      "predicted_cpu_usec": 304627803,
+      "production_activation": false,
+      "profile": "R39_WIDE",
+      "rho": 0.5,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0467606872896287
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.9411764705882354,
+        0.05882352941176472
+      ],
+      "cost_penalty": 0.024516738194444446,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.624860897907847,
+        "efe_cross_entropy_minus_information_nats": 1.124498805257735,
+        "efe_risk_plus_ambiguity_nats": 1.1244988052577347,
+        "entropy_difference_nats": 0.04619650076287782,
+        "expected_information_gain_nats": 0.04619650076287787,
+        "expected_posterior_entropy_nats": 0.17752157530295584,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.046196500762877825,
+        "outcome_risk_nats": 0.4996379073498877,
+        "posterior_entropy_nats": 0.22371807606583366,
+        "predictive_probabilities": [
+          0.6047058823529413,
+          0.39529411764705885,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1706953060206127
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6047058823529413,
+      "performance_certified": false,
+      "predicted_cpu_usec": 327728530,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.0,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1490155434521792
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.8947368421052632,
+        0.10526315789473686
+      ],
+      "cost_penalty": 0.024516738194444446,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.5902273432772853,
+        "efe_cross_entropy_minus_information_nats": 1.0726171136215557,
+        "efe_risk_plus_ambiguity_nats": 1.0726171136215557,
+        "entropy_difference_nats": 0.0753615839363505,
+        "expected_information_gain_nats": 0.07536158393635059,
+        "expected_posterior_entropy_nats": 0.2611341736471655,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.07536158393635056,
+        "outcome_risk_nats": 0.48238977034427033,
+        "posterior_entropy_nats": 0.336495757583516,
+        "predictive_probabilities": [
+          0.6168421052631581,
+          0.38315789473684214,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1479786975579063
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6168421052631581,
+      "performance_certified": false,
+      "predicted_cpu_usec": 327728530,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.25,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.097133851816
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.8571428571428571,
+        0.14285714285714293
+      ],
+      "cost_penalty": 0.024516738194444446,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.560663556565365,
+        "efe_cross_entropy_minus_information_nats": 1.0193559787479618,
+        "efe_risk_plus_ambiguity_nats": 1.019355978747962,
+        "entropy_difference_nats": 0.09597173346850274,
+        "expected_information_gain_nats": 0.09597173346850278,
+        "expected_posterior_entropy_nats": 0.31414458481990637,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.09597173346850277,
+        "outcome_risk_nats": 0.4586924221825969,
+        "posterior_entropy_nats": 0.4101163182884091,
+        "predictive_probabilities": [
+          0.6342857142857143,
+          0.3657142857142857,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1153277122164647
+      },
+      "mode": "normal",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6342857142857143,
+      "performance_certified": false,
+      "predicted_cpu_usec": 327728530,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.5,
+      "runner_pass_counts": [
+        2,
+        1
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0438727169424065
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.9411764705882353,
+        0.058823529411764726
+      ],
+      "cost_penalty": 0.025002647500000003,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.624860897907847,
+        "efe_cross_entropy_minus_information_nats": 1.1244988052577347,
+        "efe_risk_plus_ambiguity_nats": 1.1244988052577345,
+        "entropy_difference_nats": 0.04619650076287796,
+        "expected_information_gain_nats": 0.04619650076287794,
+        "expected_posterior_entropy_nats": 0.17752157530295584,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.04619650076287801,
+        "outcome_risk_nats": 0.4996379073498875,
+        "posterior_entropy_nats": 0.2237180760658338,
+        "predictive_probabilities": [
+          0.6047058823529412,
+          0.3952941176470588,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1706953060206127
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6047058823529412,
+      "performance_certified": false,
+      "predicted_cpu_usec": 334725624,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.0,
+      "runner_pass_counts": [
+        1,
+        2
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198906,
+        "REQUEST_MODE_DIAGNOSTIC": 1.1495014527577345
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.894736842105263,
+        0.10526315789473686
+      ],
+      "cost_penalty": 0.025002647500000003,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.5902273432772853,
+        "efe_cross_entropy_minus_information_nats": 1.0726171136215554,
+        "efe_risk_plus_ambiguity_nats": 1.0726171136215554,
+        "entropy_difference_nats": 0.07536158393635062,
+        "expected_information_gain_nats": 0.07536158393635065,
+        "expected_posterior_entropy_nats": 0.2611341736471655,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.07536158393635069,
+        "outcome_risk_nats": 0.48238977034427005,
+        "posterior_entropy_nats": 0.33649575758351613,
+        "predictive_probabilities": [
+          0.616842105263158,
+          0.3831578947368421,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.147978697557906
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.616842105263158,
+      "performance_certified": false,
+      "predicted_cpu_usec": 334725624,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.25,
+      "runner_pass_counts": [
+        1,
+        2
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198901,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0976197611215555
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    },
+    {
+      "active_now": false,
+      "adoption": false,
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "authority": false,
+      "belief": [
+        0.857142857142857,
+        0.1428571428571429
+      ],
+      "cost_penalty": 0.025002647500000003,
+      "execution_permission": false,
+      "future_only": true,
+      "metrics": {
+        "ambiguity_nats": 0.560663556565365,
+        "efe_cross_entropy_minus_information_nats": 1.0193559787479618,
+        "efe_risk_plus_ambiguity_nats": 1.0193559787479618,
+        "entropy_difference_nats": 0.09597173346850285,
+        "expected_information_gain_nats": 0.09597173346850288,
+        "expected_posterior_entropy_nats": 0.31414458481990637,
+        "identities_verified": true,
+        "information_gain_subtracted_twice": false,
+        "mutual_information_nats": 0.09597173346850285,
+        "outcome_risk_nats": 0.45869242218259676,
+        "posterior_entropy_nats": 0.4101163182884092,
+        "predictive_probabilities": [
+          0.6342857142857142,
+          0.36571428571428566,
+          0.0
+        ],
+        "preference_cross_entropy_nats": 1.1153277122164647
+      },
+      "mode": "optimized",
+      "model_calibrated": false,
+      "native_whole_cycle_executed": false,
+      "pass_two_prediction": 0.6342857142857142,
+      "performance_certified": false,
+      "predicted_cpu_usec": 334725624,
+      "production_activation": false,
+      "profile": "COMPACT_TRIAL",
+      "rho": 0.5,
+      "runner_pass_counts": [
+        1,
+        2
+      ],
+      "scores": {
+        "NO_CHANGE": 1.3862943611198901,
+        "REQUEST_MODE_DIAGNOSTIC": 1.0443586262479618
+      },
+      "selected": "REQUEST_MODE_DIAGNOSTIC",
+      "status": "MODEL_ONLY"
+    }
+  ],
+  "cycle": 3,
+  "execution_permission": false,
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "journal_head": "dce47eaa8f6389be2f55f031c185887887db6ec2f5bf2602b7494292893f8db4",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "options": [
+    {
+      "action": "NO_CHANGE",
+      "allocation": null,
+      "mode": null,
+      "profile": null,
+      "score": 1.3862943611198906
+    },
+    {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "normal",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1490155434521792
+    },
+    {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 2,
+        "digest_mib": 2,
+        "shared_entries": 382,
+        "shared_mib": 34
+      },
+      "mode": "optimized",
+      "profile": "COMPACT_TRIAL",
+      "score": 1.1495014527577345
+    },
+    {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "mode": "normal",
+      "profile": "R39_WIDE",
+      "score": 1.1514036437299568
+    },
+    {
+      "action": "REQUEST_MODE_DIAGNOSTIC",
+      "allocation": {
+        "digest_entries": 32,
+        "digest_mib": 4,
+        "shared_entries": 352,
+        "shared_mib": 32
+      },
+      "mode": "optimized",
+      "profile": "R39_WIDE",
+      "score": 1.1519035137994014
+    }
+  ],
+  "packet_digest": "87bbc1af6d2929f7d943dbdb6dc1c60d65f96908cad3460079cbdfc48d3fb7c9",
+  "performance_certified": false,
+  "production_activation": false,
+  "schema": "r42-context-plan-v1",
+  "selected": {
+    "action": "REQUEST_MODE_DIAGNOSTIC",
+    "allocation": {
+      "digest_entries": 2,
+      "digest_mib": 2,
+      "shared_entries": 382,
+      "shared_mib": 34
+    },
+    "mode": "normal",
+    "profile": "COMPACT_TRIAL",
+    "score": 1.1490155434521792
+  }
+}
