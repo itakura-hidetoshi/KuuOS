@@ -1,0 +1,62 @@
+{
+  "schema": "kuuos.qi.v683.depth-charge.r1.actual-synthesis-start.v1",
+  "status": "ACTUAL_SYNTHESIS_WORKFLOW_IN_PROGRESS",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "review_head": "dce54b8737ed02325923b0fd585023204c5fcb4b",
+  "aligned_recall": {
+    "run": 49205123974,
+    "artifact": 16714650418,
+    "receipt_digest": "326fb8d4d17aee0d0121c128fb0c8738e08ef26fee6212bc186a20f304fdd007"
+  },
+  "packet": {
+    "run": 49202529958,
+    "artifact": 16713576513,
+    "digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7"
+  },
+  "comparisons": {
+    "library": 280,
+    "anchors": 67,
+    "literal": 27,
+    "subject_legacy": 30,
+    "kernel": 13,
+    "unknown_kernel": 267,
+    "previous_root_unresolved": 475,
+    "previous_transport_unresolved": 440
+  },
+  "candidate_material": {
+    "path": "research/qi/v683-r1/depth-charge-r1-assistant-material.lean.txt",
+    "new_source_path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+    "theorem_count": 8,
+    "axiom_query_count": 12,
+    "kind": "assistant-authored material, not an accepted CodeAI candidate or verified Lean proof",
+    "necessity_scope": "genuine north hexagon zero-depth self-block family, uniform over all its first and last trees",
+    "sufficiency_scope": "generic actual structural comparison, all offsets and endpoints",
+    "classification": "a(d+1)=a(d+2) for every d",
+    "reuse": [
+      "nativeGK4W_structural_charge_sound",
+      "nativeV682RootCharge_structural_sound",
+      "nativeGK4N_raw_factor_iff_two_generators"
+    ],
+    "coefficient_uniqueness": true
+  },
+  "workflow": {
+    "branch": "validation/qi-v683-depth-charge-synthesis-sandbox-r1-20261214",
+    "head": "3653438bc3e94df1a7d79c4c32cf95238fbddb5e",
+    "tree": "69c066c077e0325cbab19e6e2f05714f7068df39",
+    "run": 49206665021,
+    "synthesis_job": 151376526803,
+    "observed_status": "in_progress",
+    "sandbox": "conditional on actual CodeAI acceptance"
+  },
+  "limitations": [
+    "Actual full-row rejoin and executable gate assessments are pending; comparisons do not confer admission.",
+    "No external model call is planned; local adapter submits assistant material through original CodeAI only after gates.",
+    "No new Lean execution or candidate acceptance observed yet. No proof or merge authority."
+  ],
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false,
+  "independent_ci": false
+}
