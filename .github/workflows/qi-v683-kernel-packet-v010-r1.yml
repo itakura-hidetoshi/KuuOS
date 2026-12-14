@@ -1,0 +1,60 @@
+name: Qi v6.83 current-scope kernel packet v0.10 construction R1
+on:
+  push:
+    branches:
+      - validation/qi-v683-kernel-packet-v010-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  construct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire four pinned certified archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/qi-v683-packet-v010"
+          mkdir "$e"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$e/main-ref.json"
+          retrieve() {
+            local label="$1" run="$2" artifact="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$e/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/qi-v683-packet-$label.zip"
+            if [ "$#" -eq 4 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$4" > "$e/$label-job.json"
+            fi
+          }
+          retrieve sandbox 49186989819 16708145964 151312895037
+          retrieve independent 49190762834 16708264774 151325098405
+          retrieve predecessor_mechanism 49119471898 16678522694 151097234211
+          retrieve catalog 49181891516 16704850869
+      - name: Construct exact 68-theorem packet and exercise original CodeAI HOLD boundary
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v683_current_kernel_packet_v010_r1.py proposal/runtime/kuuos_codeai_prior_proof_kernel_memory_v0_10.py proposal/runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_10.py
+          python3 proposal/scripts/qi_v683_current_kernel_packet_v010_r1.py canonical proposal
+      - name: Preserve construction or HOLD evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v683-kernel-packet-v010-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v683-packet-v010/
+          if-no-files-found: error
+          retention-days: 30
