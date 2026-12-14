@@ -1,0 +1,170 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge-declaration-comparison-batch2.v1",
+  "status": "PARTIAL_MATHEMATICAL_COMPARISON_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+  "worklist": {
+    "artifact": 16708264774,
+    "member": "declaration-worklist.json",
+    "sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "review_subset_full_worklist_rows_digest": "99e42bffb968db2f1a43973d72108399e9bc77612dc3ae478b433d45b5a492fd"
+  },
+  "method": "Read exact canonical source signatures, definitions and proof clauses via GitHub MCP at pinned commit. Blob and exact worklist row ID/signature digest identified; no new Lean replay. Reuse P93 only for class-level consumers, not assumed new depth-weight soundness.",
+  "reviewed_files": [
+    {
+      "path": "formal/Kuu/F112/PolygonDepthGeneralRoutes.lean",
+      "source_blob": "675360f494161a62a6808a190cc082793258a6e8",
+      "assumptions_comparison": "PolygonDepthTree/PolygonDepthRoute, sector depth indices n,m; not arbitrary weights on nesting of genuine F54 native cast/chain routes.",
+      "declaration_comparisons": [
+        {
+          "line": 300,
+          "name": "polygonPhysicalWeightedLeaf",
+          "id": "2eeb02ab954f44f1fd49f9f70c14fccb943ea8d165f1e162d087ac164d06f05a",
+          "signature_digest": "9956fc089bc1e69ee9b65c23608e665dbbeb34f8947443056176cdd27cb1190e",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Assigns independent physical leaf depths n,m, not a function a : Nat → Int of route context nesting."
+        },
+        {
+          "line": 306,
+          "name": "northWeightedPentagonLong",
+          "id": "e942bb46040f3aa84a3fc7063342703b66506fa82a1e697bd90f9ef253c7a893",
+          "signature_digest": "5ec78386deab8a45f4fc006fcf2fa0ad16e0b3d5f8c07bdef7acb06ef4887972",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Specific four weighted-sector long route, defined through polygonDepthPentagonLongGeneral."
+        },
+        {
+          "line": 324,
+          "name": "northWeightedPentagonShort",
+          "id": "483b3d5023a3fe9e7d4d224338b95135768182f5820be5252087d846b67c33a5",
+          "signature_digest": "943b2c7b8ef2ceba49ede02b089f74edc2cbdc8a09963ec9b0d45aeedd8bbb80",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Specific short route at the same leaf depths, not classification of raw F54 signed charge."
+        },
+        {
+          "line": 342,
+          "name": "northWeightedPentagon_ne",
+          "id": "1cfed099642511c37067596fe5910a92c8b7d1547eb5ac0ac300ae29672c1b54",
+          "signature_digest": "889b72e6f906b4480db5b9c90fa1819e28ca77ffc5a4ddfa7912a8928fb05fb5",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Raw long/short inequality by existing generalized pentagon theorem; neither structural-comparison soundness nor arbitrary context-weight condition."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55LinearChargeDescentP74.lean",
+      "source_blob": "50157f4899dc5897059df12f7e7938adc4b2378f",
+      "assumptions_comparison": "Fixed P71 quotient of NativeF55HigherArrowOverClasses; two signed F55 generator coordinates; necessity assumes actual related arrows with unit square increment.",
+      "declaration_comparisons": [
+        {
+          "line": 52,
+          "name": "NativeF55HigherArrowOverClasses.signedLinearCharge",
+          "id": "80dcf0fec56384a787c38a15b4facc994bef61b4a7d11fa5cce7e2b2bd3faff4",
+          "signature_digest": "0324e8cbd6e84bbbab45063e83580c1b49fbb323959f5b16abdaa321504f36de",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Linear combination of F55 cell shadow pentagon/square charges, not cast-minus-rotation of raw F54 route."
+        },
+        {
+          "line": 68,
+          "name": "nativeF55HigherTransportLinearPentagonCharge",
+          "id": "544afbd9f1e1c218d40e72d6f6e67d02adfccbf40e0071c3d247033dff8de093",
+          "signature_digest": "1ea95e5c0ed9c26d08dbf02b17fb8a283fcd614eec3e30723f76522a449281a4",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Scalar multiple of already descended P73 pentagon coordinate on P71 higher transport quotient."
+        },
+        {
+          "line": 83,
+          "name": "nativeF55HigherTransportLinearPentagonCharge_spec",
+          "id": "860b13fe8ecfce43ec751608e00f6815c4e2ee2e002f3356bda59c56c408c32f",
+          "signature_digest": "e053d07a9d0743d9237830bbda0fffb4a21ddbb27062940fa6759c8f7b788169",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Factor equation uses P73 quotient readout and zero square coefficient; no F54 depth recursion."
+        },
+        {
+          "line": 113,
+          "name": "nativeF55HigherTransport_linearDescends_iff_squareCoeff_zero",
+          "id": "7b0a9b7f71bd9fddb4686bcd19ec5aa2e2b22f5fc80e7e7168a5b70e12dbb3e2",
+          "signature_digest": "cda8e7e4098f062e8c0ee932d2f3751bede3daa4d6be373b967c68c6c01468de",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Analogous necessity/sufficiency method using actual unit shift and P73 invariance, but classifies two F55 higher-cell coefficients b=0 under fixed related pair, not a(d+1)=a(d+2) for all F54 context depths."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P91RotationDefectConstraint.lean",
+      "source_blob": "f90720def1d51177302cfd578546b546d5566e02",
+      "assumptions_comparison": "Original nine-constructor F55 PresentedCell (not P92B expanded comparison); F54 route endpoints; signed pentagon shadow.",
+      "declaration_comparisons": [
+        {
+          "line": 47,
+          "name": "KuuNativeF45Tree.DepthRotationRoute.PresentedCell.p91_pentagonCharge_eq_countDefect",
+          "id": "90656979154ce5deac5d1c6ef7a43661b87cba3112ee93ef1ec11186cb65d895",
+          "signature_digest": "d3edc27599f7ebaa34fddfea0a34b1316b6bd6e2edb24000ab525736abfd74af",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Original F55 cell induction yields rotationCount(source)-rotationCount(target)=pentagon shadow; not preservation of a depth-weighted cast-minus-rotation observer."
+        },
+        {
+          "line": 92,
+          "name": "nativeF55P91_assocNaturalityCell_pentagonCharge_zero",
+          "id": "314d466556931a718a76a6651a485c91d8e6a20db71cfbad67eeb3421ded31a3",
+          "signature_digest": "e87b171f3b82ef48ccb77facf69ed23fe6c9783f4cfac6c317b2db1e2e69de98",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Conditional zero pentagon charge on an original F55 inhabitant of P90 naturality slot, using count equality. Does not construct that inhabitant or address new P92B constructor weight constraints."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P93AssocQuotientHorizontalCoherence.lean",
+      "source_blob": "b0a73d9ba9f4bb4cfc0ebaea610b9f3488fc63a0",
+      "assumptions_comparison": "P92B quotient over genuine native F54 routes and typed triple-horizontal operations; no arbitrary observer weight.",
+      "declaration_comparisons": [
+        {
+          "line": 271,
+          "name": "nativeF55P93TripleLeftClass_spec",
+          "id": "fdaa628f94b9fee3730e636b842a464393d0ae1aefa1c80ad1c0399e70f6eb4f",
+          "signature_digest": "00316e30ad20fd63ef7f00c0d9231f33047b463802647fb085cf5bc01f9b55a3",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Existing rfl computation of left triple-horizontal quotient on representatives to exact raw P90 naturality route. Reuse for a quotient-level consumer; not required for raw depth recursion."
+        },
+        {
+          "line": 299,
+          "name": "nativeF55P93TripleRightClass_spec",
+          "id": "d179d2d13a1607fe07025b055f76603b16e675ac9eebf3cc90014506a40d8cb8",
+          "signature_digest": "784b0419c8067acd8a8924d8d2075fc58b00c4fa44dce727c4bae457a5498039",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Existing rfl computation of right triple-horizontal quotient on representatives; reuse class boundary, not new weight law."
+        },
+        {
+          "line": 330,
+          "name": "nativeF55P93TripleClass_assocNaturality",
+          "id": "96f23b5e215cb36b39e94852a3fc6265e84f2518d3723c4382d882810718cae4",
+          "signature_digest": "fe269bf3207f6cc058233a1e01cb491687829a14f980c440c106b2680987859c",
+          "relation": "prerequisite",
+          "conclusion_comparison": "Existing quotient naturality via three Quotient.inductionOn steps and nativeF55P92_assocNaturality_new_class_eq. Reuse class-level equality, not proof that arbitrary a descends."
+        },
+        {
+          "line": 362,
+          "name": "nativeF55P93_original_unit_contextWords_lost",
+          "id": "e6478f81634635d25d2883a8cf84d27a74ffd8e1876d8fa9d9c798f42793a821",
+          "signature_digest": "bcc5f12f9fe13e35322ba93e4a096dbb0dd19e77c560e75e70415972371bc1b5",
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Concrete difference of unit context-word observer despite equality in NEW P92B quotient, derived from left/right words and new class equality. Preserve this obstruction; it does not give signed cast depth relation, since it uses unit routes and different observer."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed_count": 14,
+  "batch_prerequisite_count": 3,
+  "batch_distinct_scope_count": 11,
+  "cumulative_reviewed_count": 137,
+  "cumulative_prerequisite_count": 44,
+  "cumulative_distinct_scope_count": 93,
+  "remaining": 143,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "research_admission_granted": false,
+  "novelty_certified": false,
+  "proof_authority": false
+}
