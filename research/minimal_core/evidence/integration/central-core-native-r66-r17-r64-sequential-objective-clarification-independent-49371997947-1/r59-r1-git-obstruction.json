@@ -1,0 +1,21 @@
+{
+  "authority": false,
+  "execution_permission": false,
+  "fixed_upload_path": "r59-evidence",
+  "git_members": 252,
+  "manifest_hashes_verified": 251,
+  "old_evidence_commit": "fe719a207288d1a400c36cbdc7436d1a53c062e8",
+  "old_evidence_tree": "b7ab97b2966c5385ad290cd5ab323ff5019197ba",
+  "old_final_receipt_commit": "df1f3aded06c6d6dffbc20248a5501c052e25480",
+  "old_head": "bd51f62a412c36b613b165adc573d1d5fc62335e",
+  "old_run": 49276719256,
+  "old_upload_path": "r58-evidence",
+  "original_artifact": false,
+  "original_final_certificate": false,
+  "result_digests": {
+    "r59-input.json": "3b3a6c63d392eeeb91e600bc6e8bf846f80f85e88b4a076a60f4563408daaf3b",
+    "r59-normal.json": "b6dcb1bf1136eef1209bc63a4c39f4aa233f21425fa1625bc8beb74a9831defa",
+    "r59-optimized.json": "b6dcb1bf1136eef1209bc63a4c39f4aa233f21425fa1625bc8beb74a9831defa"
+  },
+  "status": "R59_R1_ARTIFACT_PATH_OBSTRUCTION_REPRODUCED"
+}

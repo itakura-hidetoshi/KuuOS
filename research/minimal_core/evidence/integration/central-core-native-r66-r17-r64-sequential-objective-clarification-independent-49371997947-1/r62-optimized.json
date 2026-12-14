@@ -1,0 +1,7529 @@
+{
+  "active_now": false,
+  "actual_acquisition_cost": "NO_DATA",
+  "actual_dispatch_allowed": false,
+  "actual_future_review_executed": false,
+  "actual_probability_model": "NO_DATA",
+  "actual_review_ready": false,
+  "adoption": false,
+  "authority": false,
+  "catalogue_rows": 432,
+  "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+  "cycle": 9,
+  "cycle9_executed": false,
+  "dependence_identified": false,
+  "deterministic_exact_cases": 30,
+  "dispatch_decision": "HOLD_NO_CALIBRATED_ACQUISITION_MODEL_OR_AUTHORITY",
+  "execution_permission": false,
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "group_cases": 36,
+  "groups": [
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "9/16",
+        "3/16",
+        "3/16",
+        "1/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 0,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 1,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "9/16",
+        "1/16",
+        "3/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 2,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 3,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 4,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "3/8",
+        "1/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 5,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "1/16",
+        "9/16",
+        "3/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 6,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "1/8",
+        "3/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 7,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 13,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/16",
+        "3/16",
+        "3/16",
+        "9/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 8,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 1,
+            "conditional_cost": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "conditional_success": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "execution_permission": false,
+            "expected_cost": "0",
+            "first_task": null,
+            "policy_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "policy_states": 0,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "9/16",
+        "3/16",
+        "3/16",
+        "1/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 0,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "404943131/134217728",
+            "first_task": "executor_binding",
+            "policy_digest": "775fa646dbc798b943d4c6a68ce648e38e2759cb5057fbde3a8fa197071a70a9",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 1,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "272677033/67108864",
+            "first_task": "executor_binding",
+            "policy_digest": "bc1333aed49c477f1654131273693fa75492c314b1af11be53e98507851c5c3d",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "9/16",
+        "1/16",
+        "3/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 2,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "685765001/134217728",
+            "first_task": "executor_binding",
+            "policy_digest": "159bc19c3688f1f143ceb2157bbe2f9a746a05d44b2b11d6b47d6bd4e8ad568a",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 3,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "184578939/67108864",
+            "first_task": "executor_binding",
+            "policy_digest": "1016b7e2f0f17aaa706213c46b4c3efd252c8f36ce1c01ffce71d2e2941e04df",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 4,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "122190601/33554432",
+            "first_task": "executor_binding",
+            "policy_digest": "278eb31d1172b20b134b4e3ab9eda1fa18c530b9ca0622cb06db795105cb80d4",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "3/8",
+        "1/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 5,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "304183465/67108864",
+            "first_task": "executor_binding",
+            "policy_digest": "97c875bab6bfe4c3ba7c0aeb2df814783989d76849df335e8364c4e10e5e27e3",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "1/16",
+        "9/16",
+        "3/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 6,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "333372625/134217728",
+            "first_task": "executor_binding",
+            "policy_digest": "e23738eb4d6bd26666fcde4798e09ee46f47ca25dd6ab77960eec4e58d499ecc",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "1/8",
+        "3/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 7,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "216085371/67108864",
+            "first_task": "executor_binding",
+            "policy_digest": "3bfafb9fd23213d25893564c03d13385074b9cb344df848b933ae2ae8abf2e79",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 14,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/16",
+        "3/16",
+        "3/16",
+        "9/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 8,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 119,
+            "conditional_cost": [
+              "4265/2048",
+              "3610861/524288",
+              "13724729/8388608",
+              "8111/2048"
+            ],
+            "conditional_success": [
+              "1/16384",
+              "583443/4194304",
+              "81/134217728",
+              "81/8192"
+            ],
+            "execution_permission": false,
+            "expected_cost": "530968859/134217728",
+            "first_task": "executor_binding",
+            "policy_digest": "b0e09d1ba82a5365079a557669f7a0be20a592ee2c5d78ca216e1fb1ed223eae",
+            "policy_states": 9,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "51047157576834403822971/724342310367502190772224",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "12612791336947407/144115188075855872",
+      "dual_weights": [
+        "4204263778982469/21587083052620357",
+        "17382819273637888/21587083052620357",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "51047157576834403822971/724342310367502190772224",
+        "51047157576834403822971/724342310367502190772224",
+        "51047157576834403822971/724342310367502190772224"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "12141759/33554432",
+            "0",
+            "12141759/33554432"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "7623223/16777216",
+            "1186092078029005/72057594037927936",
+            "946065109055243/2251799813685248"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "9/16",
+        "3/16",
+        "3/16",
+        "1/16"
+      ],
+      "lower": "51047157576834403822971/724342310367502190772224",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "17382819273637888/21587083052620357",
+          "regrets": [
+            "0",
+            "12612791336947407/144115188075855872",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "probability": "4204263778982469/21587083052620357",
+          "regrets": [
+            "12141759/33554432",
+            "0",
+            "12141759/33554432"
+          ]
+        }
+      ],
+      "old_gap": "12612791336947407/288230376151711744",
+      "old_lower": "12612791336947407/288230376151711744",
+      "old_upper": "12612791336947407/144115188075855872",
+      "pricing_lower": "51047157576834403822971/724342310367502190772224",
+      "prior_id": 0,
+      "rounds": [
+        {
+          "dual_weights": [
+            "4204263778982469/21587083052620357",
+            "17382819273637888/21587083052620357",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "22022441049/4294967296",
+            "first_task": "objective_spec",
+            "policy_digest": "2bd39e854f482f36f06af48d6136628362372cc66f2888f1ecb1d77077457239",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "12612791336947407/144115188075855872",
+              "0"
+            ],
+            "weighted_regret": "51047157576834403822971/724342310367502190772224",
+            "weights": [
+              "4204263778982469/21587083052620357",
+              "17382819273637888/21587083052620357",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "51047157576834403822971/724342310367502190772224",
+            "51047157576834403822971/724342310367502190772224",
+            "51047157576834403822971/724342310367502190772224"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "17382819273637888/21587083052620357",
+              "regrets": [
+                "0",
+                "12612791336947407/144115188075855872",
+                "0"
+              ]
+            },
+            {
+              "id": "FIXED_REWARD_128",
+              "probability": "4204263778982469/21587083052620357",
+              "regrets": [
+                "12141759/33554432",
+                "0",
+                "12141759/33554432"
+              ]
+            }
+          ],
+          "restricted_value": "51047157576834403822971/724342310367502190772224",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "51047157576834403822971/724342310367502190772224"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 1,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "13730683411/2147483648",
+            "first_task": "objective_spec",
+            "policy_digest": "3f2248fd48162ffb051e9a38457003126d59a1523228d4c99816aa6441c1dc9b",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "4367839590830933827/16163756371963077984256",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "995259/2147483648",
+      "dual_weights": [
+        "9414568312832/22580506799691",
+        "13165938486859/22580506799691",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "4367839590830933827/16163756371963077984256",
+        "4367839590830933827/16163756371963077984256",
+        "4367839590830933827/16163756371963077984256"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "995259/2147483648",
+            "995259/2147483648"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "39497815460577/72057594037927936",
+            "153531/2147483648",
+            "153531/2147483648"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "995259/2147483648",
+            "995259/2147483648"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "39497815460577/72057594037927936",
+            "153531/2147483648",
+            "153531/2147483648"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "39497815460577/72057594037927936",
+            "153531/2147483648",
+            "153531/2147483648"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "114667397654753301/147573952589676412928",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "9/16",
+        "1/16",
+        "3/16"
+      ],
+      "lower": "4367839590830933827/16163756371963077984256",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "FIXED_REWARD_32",
+          "probability": "11448723320395/22580506799691",
+          "regrets": [
+            "0",
+            "995259/2147483648",
+            "995259/2147483648"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "probability": "11131783479296/22580506799691",
+          "regrets": [
+            "39497815460577/72057594037927936",
+            "153531/2147483648",
+            "153531/2147483648"
+          ]
+        }
+      ],
+      "old_gap": "995259/4294967296",
+      "old_lower": "995259/4294967296",
+      "old_upper": "995259/2147483648",
+      "pricing_lower": "4367839590830933827/16163756371963077984256",
+      "prior_id": 2,
+      "rounds": [
+        {
+          "dual_weights": [
+            "9414568312832/22580506799691",
+            "13165938486859/22580506799691",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "1043/256",
+              "165581157/16777216",
+              "865191577/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "32900599657/4294967296",
+            "first_task": "objective_spec",
+            "policy_digest": "5e8e3925917fa7c6486c27ff09829c18f61d331f5eef880a7c6d9565853f6d2b",
+            "policy_states": 38,
+            "regrets": [
+              "39497815460577/72057594037927936",
+              "153531/2147483648",
+              "153531/2147483648"
+            ],
+            "weighted_regret": "4367839590830933827/16163756371963077984256",
+            "weights": [
+              "9414568312832/22580506799691",
+              "13165938486859/22580506799691",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "4367839590830933827/16163756371963077984256",
+            "4367839590830933827/16163756371963077984256",
+            "4367839590830933827/16163756371963077984256"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "FIXED_REWARD_32",
+              "probability": "11448723320395/22580506799691",
+              "regrets": [
+                "0",
+                "995259/2147483648",
+                "995259/2147483648"
+              ]
+            },
+            {
+              "id": "REVEALED_UNIFORM",
+              "probability": "11131783479296/22580506799691",
+              "regrets": [
+                "39497815460577/72057594037927936",
+                "153531/2147483648",
+                "153531/2147483648"
+              ]
+            }
+          ],
+          "restricted_value": "4367839590830933827/16163756371963077984256",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "4367839590830933827/16163756371963077984256"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "7371447/16777216",
+            "30566711355962939/144115188075855872",
+            "455332268402763/1125899906842624"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "3992631/8388608",
+            "15426182912571259/72057594037927936",
+            "496524695758923/1125899906842624"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "3992631/8388608",
+            "15426182912571259/72057594037927936",
+            "496524695758923/1125899906842624"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 3,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "10162445241/2147483648",
+            "first_task": "objective_spec",
+            "policy_digest": "ad01c8dacbdf9de6a7b6c47579b746b51a26bd5d26843553466f1382939ae0ad",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 4,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "6244953459/1073741824",
+            "first_task": "objective_spec",
+            "policy_digest": "70b5ea7050c0c98ce1f04dc8ef72e171f697ee8c0c4fa97407c7ec562c4f0461",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "3/8",
+        "1/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 5,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "14817368595/2147483648",
+            "first_task": "objective_spec",
+            "policy_digest": "9c296039e1cca2f1db782d18b95c7d3713b9243ce16b777be4a867855ee17837",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "15556645/33554432",
+            "451636896498128177/1152921504606846976",
+            "723665086872801/2251799813685248"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "15556645/33554432",
+            "451636896498128177/1152921504606846976",
+            "723665086872801/2251799813685248"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "1/16",
+        "9/16",
+        "3/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 6,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "18627339915/4294967296",
+            "first_task": "objective_spec",
+            "policy_digest": "90e45a395d37167b85e6da93525740bcbb9690ee045f2006d37b5de621d98e54",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "1/8",
+        "3/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 7,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "11249130425/2147483648",
+            "first_task": "objective_spec",
+            "policy_digest": "eae836cef3c21547b29e18054c25ad3f92335072ca934b20134a4ebf06a03b7f",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 16,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/16",
+        "3/16",
+        "3/16",
+        "9/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 8,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 341,
+            "conditional_cost": [
+              "33373/8192",
+              "165581157/16777216",
+              "865179427/268435456",
+              "99909/16384"
+            ],
+            "conditional_success": [
+              "1/2048",
+              "42591339/134217728",
+              "25677/4294967296",
+              "2511/65536"
+            ],
+            "execution_permission": false,
+            "expected_cost": "26369181785/4294967296",
+            "first_task": "objective_spec",
+            "policy_digest": "e97e0413e55bfa454ef38926b466c2dafd57ae29ed743e1e65bf70d8e1a31cac",
+            "policy_states": 39,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "1809653396769421/144115188075855872",
+      "dual_weights": [
+        "0",
+        "115817817393242944/1521982771172416521",
+        "1406164953779173577/1521982771172416521"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "150940159839460160626405277/13073732454521961069970194432",
+        "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+        "662705396866252476884991356367217265/56151253328825630109307152780201295872"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "2346227445/34359738368",
+            "0",
+            "11650444554242701/144115188075855872"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "6444407/33554432",
+            "366205704390304206965/2361183241434822606848",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "2994507509/34359738368",
+            "42989134001778889/4611686018427387904",
+            "13063812342520677/144115188075855872"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "2994507509/34359738368",
+            "42989134001778889/4611686018427387904",
+            "13063812342520677/144115188075855872"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "9/16",
+        "3/16",
+        "3/16",
+        "1/16"
+      ],
+      "lower": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "366205704390304206965/389627589420138629376",
+          "regrets": [
+            "0",
+            "6227476222835771253/2361183241434822606848",
+            "1809653396769421/144115188075855872"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "probability": "23421885029834422411/389627589420138629376",
+          "regrets": [
+            "6444407/33554432",
+            "366205704390304206965/2361183241434822606848",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "53071246282504616075/9444732965739290427392",
+      "old_lower": "65526198728176158581/9444732965739290427392",
+      "old_upper": "1809653396769421/144115188075855872",
+      "pricing_lower": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+      "prior_id": 0,
+      "rounds": [
+        {
+          "dual_weights": [
+            "0",
+            "115817817393242944/1521982771172416521",
+            "1406164953779173577/1521982771172416521"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "3478092322281/549755813888",
+            "first_task": "objective_spec",
+            "policy_digest": "686ad587623fa6c9972105ee07ff56c3b58a09762b4cf7795959c0ec37c8505f",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "6227476222835771253/2361183241434822606848",
+              "1809653396769421/144115188075855872"
+            ],
+            "weighted_regret": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+            "weights": [
+              "0",
+              "115817817393242944/1521982771172416521",
+              "1406164953779173577/1521982771172416521"
+            ]
+          },
+          "restricted_expected_regret": [
+            "150940159839460160626405277/13073732454521961069970194432",
+            "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+            "662705396866252476884991356367217265/56151253328825630109307152780201295872"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "366205704390304206965/389627589420138629376",
+              "regrets": [
+                "0",
+                "6227476222835771253/2361183241434822606848",
+                "1809653396769421/144115188075855872"
+              ]
+            },
+            {
+              "id": "FIXED_REWARD_512",
+              "probability": "23421885029834422411/389627589420138629376",
+              "regrets": [
+                "6444407/33554432",
+                "366205704390304206965/2361183241434822606848",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "662705396866252476884991356367217265/56151253328825630109307152780201295872"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "2550269/16777216",
+            "27353526972358941/576460752303423488",
+            "311675152244865/2251799813685248"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "2550269/16777216",
+            "27353526972358941/576460752303423488",
+            "311675152244865/2251799813685248"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 1,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "2073588447107/274877906944",
+            "first_task": "objective_spec",
+            "policy_digest": "33d4b8eeb2020c04b4b220b697be2d6902ae1ba40a159e9bce3056d3ae65b7f5",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "246858086341805189/1373957420314200637440",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "15765/67108864",
+      "dual_weights": [
+        "72224170049536/307103414903775",
+        "234879244854239/307103414903775",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "246858086341805189/1373957420314200637440",
+        "246858086341805189/1373957420314200637440",
+        "246858086341805189/1373957420314200637440"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "9/16",
+        "1/16",
+        "3/16"
+      ],
+      "lower": "246858086341805189/1373957420314200637440",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "72224170049536/307103414903775",
+          "regrets": [
+            "3523188672813585/4611686018427387904",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "probability": "234879244854239/307103414903775",
+          "regrets": [
+            "0",
+            "15765/67108864",
+            "15765/67108864"
+          ]
+        }
+      ],
+      "old_gap": "15765/268435456",
+      "old_lower": "47295/268435456",
+      "old_upper": "15765/67108864",
+      "pricing_lower": "246858086341805189/1373957420314200637440",
+      "prior_id": 2,
+      "rounds": [
+        {
+          "dual_weights": [
+            "72224170049536/307103414903775",
+            "234879244854239/307103414903775",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "4816261466147/549755813888",
+            "first_task": "objective_spec",
+            "policy_digest": "7d2c21ff4ef9e548a48f7fe44c4e1cf61e177c22725b4aa45766b5831afc4db0",
+            "policy_states": 75,
+            "regrets": [
+              "3523188672813585/4611686018427387904",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "246858086341805189/1373957420314200637440",
+            "weights": [
+              "72224170049536/307103414903775",
+              "234879244854239/307103414903775",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "246858086341805189/1373957420314200637440",
+            "246858086341805189/1373957420314200637440",
+            "246858086341805189/1373957420314200637440"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "72224170049536/307103414903775",
+              "regrets": [
+                "3523188672813585/4611686018427387904",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "id": "FIXED_REWARD_32",
+              "probability": "234879244854239/307103414903775",
+              "regrets": [
+                "0",
+                "15765/67108864",
+                "15765/67108864"
+              ]
+            }
+          ],
+          "restricted_value": "246858086341805189/1373957420314200637440",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "246858086341805189/1373957420314200637440"
+    },
+    {
+      "added_columns": [
+        {
+          "bellman_states": 657,
+          "conditional_cost": [
+            "184813/32768",
+            "23476024023/2147483648",
+            "150203387699/34359738368",
+            "3865109/524288"
+          ],
+          "conditional_success": [
+            "443/262144",
+            "7105752297/17179869184",
+            "13236291/549755813888",
+            "151227/2097152"
+          ],
+          "execution_permission": false,
+          "expected_cost": "1660901759753/274877906944",
+          "first_task": "objective_spec",
+          "id": "PRICE_0",
+          "policy_digest": "8125bb763580302565cfa2bd871b56d3d0e87dea3391a4fac82f5b0c4e9acb32",
+          "policy_states": 86,
+          "regrets": [
+            "6295223/33554432",
+            "197818670626311203509/1180591620717411303424",
+            "111701245874205/144115188075855872"
+          ],
+          "weighted_regret": "7024790677822583393419/280668368645630619287552",
+          "weights": [
+            "2171643115762621/16729138412811197",
+            "0",
+            "14557495297048576/16729138412811197"
+          ]
+        }
+      ],
+      "budget": 18,
+      "deterministic_lower": "13670977690140514259483/524612838638851163422720",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "2171643115762621/72057594037927936",
+      "dual_weights": [
+        "4231584985651037/31269361891678045",
+        "0",
+        "27037776906027008/31269361891678045"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "13670977690140514259483/524612838638851163422720",
+        "863323860908262490543039200476408129/36916346634495441336928400562014126080",
+        "13670977690140514259483/524612838638851163422720"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "14106357/17179869184",
+            "0",
+            "2230809465353149/72057594037927936"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "3389431/16777216",
+            "212012165088491138869/1180591620717411303424",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "692479/8388608",
+            "44308297234343565365/1180591620717411303424",
+            "7749567293477781/72057594037927936"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "692479/8388608",
+            "44308297234343565365/1180591620717411303424",
+            "7749567293477781/72057594037927936"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/8",
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "lower": "13670977690140514259483/524612838638851163422720",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "26926075660152803/31269361891678045",
+          "regrets": [
+            "0",
+            "153782247760152117/1180591620717411303424",
+            "2171643115762621/72057594037927936"
+          ]
+        },
+        {
+          "id": "PRICE_0",
+          "probability": "4343286231525242/31269361891678045",
+          "regrets": [
+            "6295223/33554432",
+            "197818670626311203509/1180591620717411303424",
+            "111701245874205/144115188075855872"
+          ]
+        }
+      ],
+      "old_gap": "71006619369549412811/4722366482869645213696",
+      "old_lower": "71314183865069717045/4722366482869645213696",
+      "old_upper": "2171643115762621/72057594037927936",
+      "pricing_lower": "13670977690140514259483/524612838638851163422720",
+      "prior_id": 3,
+      "rounds": [
+        {
+          "dual_weights": [
+            "2171643115762621/16729138412811197",
+            "0",
+            "14557495297048576/16729138412811197"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "184813/32768",
+              "23476024023/2147483648",
+              "150203387699/34359738368",
+              "3865109/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "1660901759753/274877906944",
+            "first_task": "objective_spec",
+            "policy_digest": "8125bb763580302565cfa2bd871b56d3d0e87dea3391a4fac82f5b0c4e9acb32",
+            "policy_states": 86,
+            "regrets": [
+              "6295223/33554432",
+              "197818670626311203509/1180591620717411303424",
+              "111701245874205/144115188075855872"
+            ],
+            "weighted_regret": "7024790677822583393419/280668368645630619287552",
+            "weights": [
+              "2171643115762621/16729138412811197",
+              "0",
+              "14557495297048576/16729138412811197"
+            ]
+          },
+          "restricted_expected_regret": [
+            "7360634497502416258651/280668368645630619287552",
+            "462653443120888050169022228648651041/19750280631986672814264527419791638528",
+            "7360634497502416258651/280668368645630619287552"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "14557495297048576/16729138412811197",
+              "regrets": [
+                "0",
+                "153782247760152117/1180591620717411303424",
+                "2171643115762621/72057594037927936"
+              ]
+            },
+            {
+              "id": "FIXED_REWARD_512",
+              "probability": "2171643115762621/16729138412811197",
+              "regrets": [
+                "3389431/16777216",
+                "212012165088491138869/1180591620717411303424",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "7360634497502416258651/280668368645630619287552",
+          "round": 0,
+          "strict_violation": true
+        },
+        {
+          "dual_weights": [
+            "4231584985651037/31269361891678045",
+            "0",
+            "27037776906027008/31269361891678045"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "1609331292937/274877906944",
+            "first_task": "objective_spec",
+            "policy_digest": "fb108629ffb61478d9a56428ad6f0423971a26ae34e0789a6ca7c94cb5919cfe",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "153782247760152117/1180591620717411303424",
+              "2171643115762621/72057594037927936"
+            ],
+            "weighted_regret": "13670977690140514259483/524612838638851163422720",
+            "weights": [
+              "4231584985651037/31269361891678045",
+              "0",
+              "27037776906027008/31269361891678045"
+            ]
+          },
+          "restricted_expected_regret": [
+            "13670977690140514259483/524612838638851163422720",
+            "863323860908262490543039200476408129/36916346634495441336928400562014126080",
+            "13670977690140514259483/524612838638851163422720"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "26926075660152803/31269361891678045",
+              "regrets": [
+                "0",
+                "153782247760152117/1180591620717411303424",
+                "2171643115762621/72057594037927936"
+              ]
+            },
+            {
+              "id": "PRICE_0",
+              "probability": "4343286231525242/31269361891678045",
+              "regrets": [
+                "6295223/33554432",
+                "197818670626311203509/1180591620717411303424",
+                "111701245874205/144115188075855872"
+              ]
+            }
+          ],
+          "restricted_value": "13670977690140514259483/524612838638851163422720",
+          "round": 1,
+          "strict_violation": false
+        }
+      ],
+      "upper": "13670977690140514259483/524612838638851163422720"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "67/512",
+            "14317791257211/140737488355328",
+            "67/512"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 4,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "951736491171/137438953472",
+            "first_task": "objective_spec",
+            "policy_digest": "9d0fafcc47566765713b940aac72ad3b02925b4cc7dcce3d2b7987fead24b756",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "3/8",
+        "1/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 5,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "2197614671747/274877906944",
+            "first_task": "objective_spec",
+            "policy_digest": "943b362872a05323fcf3b121f0bb9e3f0cdebc032a68b63c51367c702e2d8f35",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "193752374786011572756291/4825358043957616162373632",
+      "deterministic_status": "BOUNDED_NOT_CERTIFIED_OPTIMAL",
+      "deterministic_upper": "14495578007811399/288230376151711744",
+      "dual_weights": [
+        "14495578007811399/71903438031041863",
+        "0",
+        "57407860023230464/71903438031041863"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "193752374786011572756291/4825358043957616162373632",
+        "52225658617589520852871709878141917/1326384319378463476961009611055300608",
+        "193752374786011572756291/4825358043957616162373632"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": true,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "13366309/67108864",
+            "3602868308490084283/18446744073709551616",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "2470461/33554432",
+            "607840415870115771/9223372036854775808",
+            "35364707055506007/288230376151711744"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "3/16",
+        "1/16",
+        "9/16",
+        "3/16"
+      ],
+      "lower": "193752374786011572756291/4825358043957616162373632",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "57407860023230464/71903438031041863",
+          "regrets": [
+            "0",
+            "0",
+            "14495578007811399/288230376151711744"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "probability": "14495578007811399/71903438031041863",
+          "regrets": [
+            "13366309/67108864",
+            "3602868308490084283/18446744073709551616",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "14495578007811399/576460752303423488",
+      "old_lower": "14495578007811399/576460752303423488",
+      "old_upper": "14495578007811399/288230376151711744",
+      "pricing_lower": "193752374786011572756291/4825358043957616162373632",
+      "prior_id": 6,
+      "rounds": [
+        {
+          "dual_weights": [
+            "14495578007811399/71903438031041863",
+            "0",
+            "57407860023230464/71903438031041863"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "2959232849467/549755813888",
+            "first_task": "objective_spec",
+            "policy_digest": "9979266c354f4b726d181c31b47638eb1c9fe34aed8baf8ff62ed33a75045c2d",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "14495578007811399/288230376151711744"
+            ],
+            "weighted_regret": "193752374786011572756291/4825358043957616162373632",
+            "weights": [
+              "14495578007811399/71903438031041863",
+              "0",
+              "57407860023230464/71903438031041863"
+            ]
+          },
+          "restricted_expected_regret": [
+            "193752374786011572756291/4825358043957616162373632",
+            "52225658617589520852871709878141917/1326384319378463476961009611055300608",
+            "193752374786011572756291/4825358043957616162373632"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "57407860023230464/71903438031041863",
+              "regrets": [
+                "0",
+                "0",
+                "14495578007811399/288230376151711744"
+              ]
+            },
+            {
+              "id": "FIXED_REWARD_512",
+              "probability": "14495578007811399/71903438031041863",
+              "regrets": [
+                "13366309/67108864",
+                "3602868308490084283/18446744073709551616",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "193752374786011572756291/4825358043957616162373632",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "193752374786011572756291/4825358043957616162373632"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "5684919/33554432",
+            "167185672294548619/1152921504606846976",
+            "367600874738371/2251799813685248"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/8",
+        "1/8",
+        "3/8",
+        "3/8"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 7,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "1733357517577/274877906944",
+            "first_task": "objective_spec",
+            "policy_digest": "8c91da9977393f0d848b2a39c26dfb337713600422534b4b4f2591c65bfd71cc",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    },
+    {
+      "added_columns": [],
+      "budget": 18,
+      "deterministic_lower": "0",
+      "deterministic_status": "EXACT_BOUNDS_MEET",
+      "deterministic_upper": "0",
+      "dual_weights": [
+        "1",
+        "0",
+        "0"
+      ],
+      "execution_permission": false,
+      "expected_regret": [
+        "0",
+        "0",
+        "0"
+      ],
+      "gap": "0",
+      "historical_obstruction_preserved": false,
+      "initial_columns": [
+        {
+          "id": "R58_BASELINE",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_32",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_128",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "FIXED_REWARD_512",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "REVEALED_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_UNIFORM",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_LOW_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_MID_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "id": "HIDDEN_HIGH_HEAVY",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "joint_prior": [
+        "1/16",
+        "3/16",
+        "3/16",
+        "9/16"
+      ],
+      "lower": "0",
+      "mixed_status": "EXACT_FULL_STATED_FINITE_CLASS",
+      "mixture": [
+        {
+          "id": "R58_BASELINE",
+          "probability": "1",
+          "regrets": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "old_gap": "0",
+      "old_lower": "0",
+      "old_upper": "0",
+      "pricing_lower": "0",
+      "prior_id": 8,
+      "rounds": [
+        {
+          "dual_weights": [
+            "1",
+            "0",
+            "0"
+          ],
+          "pricing": {
+            "bellman_states": 657,
+            "conditional_cost": [
+              "178077/32768",
+              "23387419351/2147483648",
+              "142070132531/34359738368",
+              "3795477/524288"
+            ],
+            "conditional_success": [
+              "443/262144",
+              "7105752297/17179869184",
+              "13236291/549755813888",
+              "151227/2097152"
+            ],
+            "execution_permission": false,
+            "expected_cost": "3974197220841/549755813888",
+            "first_task": "objective_spec",
+            "policy_digest": "1415f0a01ac05aa1c9f8e91510b95e5c8edc141fc28784779609398dd9d1208d",
+            "policy_states": 75,
+            "regrets": [
+              "0",
+              "0",
+              "0"
+            ],
+            "weighted_regret": "0",
+            "weights": [
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          "restricted_expected_regret": [
+            "0",
+            "0",
+            "0"
+          ],
+          "restricted_mixture": [
+            {
+              "id": "R58_BASELINE",
+              "probability": "1",
+              "regrets": [
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "restricted_value": "0",
+          "round": 0,
+          "strict_violation": false
+        }
+      ],
+      "upper": "0"
+    }
+  ],
+  "historical_mixed_closed": 6,
+  "historical_obstructions": 6,
+  "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+  "mixed_exact_cases": 36,
+  "mixture_scope": "ROOT_RANDOMIZATION_INDEPENDENT_OF_LATENT_STATE_AND_UNOBSERVED_OBJECTIVE",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_columns": 1,
+  "new_native_workers": 0,
+  "new_observation_clusters": 0,
+  "objective_scope": "R61_REVEALED_FUTURE_FIXED_SYNTHETIC_REWARDS_ONLY",
+  "objective_weight_authorized": false,
+  "parent_report_digest": "72775356d89094d860a3b549e64e9252ec87adb208704e43605e40a622ec4329",
+  "parent_summary_digest": "42228cee703bd117bfe2215c53193b47f16f4602f0459afef29331d68782e550",
+  "performance_certified": false,
+  "policy_scope": "R61_FIXED_HORIZON_SUCCESS_PRESERVING_FORCED_CONTINUATION_CLASS",
+  "pricing_limit": 64,
+  "pricing_rounds": 37,
+  "prior_git_archives": 52,
+  "production_activation": false,
+  "raw_failure_artifacts": 1,
+  "schema": "r62-exact-robust-objective-mixture-v1",
+  "status": "R62_CONDITIONAL_EXACT_ROBUST_OBJECTIVE_MIXTURE",
+  "stochastic_independence_certified": false,
+  "total_cpu_budget_authorized": false,
+  "unique_runner_clusters": 19,
+  "unrestricted_dependence_bounds_retained": true
+}
