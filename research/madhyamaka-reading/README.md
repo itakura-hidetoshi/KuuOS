@@ -258,3 +258,4 @@
 - 11.02：[全体の両端に依る中と局所の中](readings/11-02.md)・[Lean単体検査](verification/11-02-lean-web-01.md)。
 - 11.03：[時刻の先後と成立の条件を区別する](readings/11-03.md)・[Lean単体検査](verification/11-03-lean-web-01.md)。
 - 11.04：[指定された先行条件を欠くことと無因](readings/11-04.md)・[Lean単体検査](verification/11-04-lean-web-01.md)。
+- 11.05：[一時の成立と相互原因](readings/11-05.md)・[Lean単体検査](verification/11-05-lean-web-01.md)。
