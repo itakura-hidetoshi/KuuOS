@@ -1,0 +1,37 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "artifact_digest": "e0405d5a33b529e576a1f003ada1c8854a05c0f4abf628c70ad3d0be5dd5fded",
+  "artifact_id": "16750751331",
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "evidence_commit": "96e7ac5fce0469581f744ba190675bbb03f5319e",
+  "evidence_tree": "fd099b540172ddc4bdd27ad61f6c706ddbe82efb",
+  "execution_permission": false,
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "299eb0b9e8af86b574ef229eb784b5e05025c8c1c11fffda27c834446e79d452"
+  },
+  "final_gate_tamper_checks_passed": true,
+  "future_only": true,
+  "historical_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "independent_result_sha256": "6c986a8933b6efc141294c6290cbda1b52e66acaa5f8809576fcb930e01a68a4",
+  "independent_runner_certified": true,
+  "main_context_transition_verified": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "obstruction": null,
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49283998311",
+  "runner": "GitHub Actions 1000449741",
+  "status": "R60_PROSPECTIVE_VALUE_INDEPENDENT_PASS",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "success",
+    "UPLOAD": "success"
+  },
+  "tested_head": "c5d274783e8aadb9807ecd9ca93363dfb5212857"
+}
