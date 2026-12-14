@@ -1,0 +1,132 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.selected-kernel-comparison.v1",
+  "status": "SELECTED_KERNEL_SCOPE_COMPARISONS_PREPARED_NOT_GATE_EXECUTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "worklist_sha256": "20f745f9f7f9cabd646b90e05efa2fce196ccb5d057ead6dc94a451fb7a5408e",
+  "matched_kernel_union_digest": "54eef64309380cdaf10afcd2cf5598fd70999a0aafe82f36f70d7f909153af5b",
+  "matched_kernel_union_artifact": 16736906822,
+  "observed": 16,
+  "unobserved": 177,
+  "comparisons": [
+    {
+      "worklist_index": 43,
+      "declaration": "selectedV677WeightId",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Identity in the exact selectedV675Space has weight zero.",
+      "proof_reference_review": "selectedV676Observer, selectedV677Weight"
+    },
+    {
+      "worklist_index": 44,
+      "declaration": "selectedV677WeightComp",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "For composable arrows in the unchanged v6.75 quotient, weight of composite equals sum. Required for the new compatibility balance.",
+      "proof_reference_review": "selectedV676Observer, selectedV677Weight"
+    },
+    {
+      "worklist_index": 45,
+      "declaration": "selectedV677WeightStep",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Actual Five step's quotient-arrow weight equals constructor weight, retaining its dependent endpoints.",
+      "proof_reference_review": "selectedV675Project, selectedV675Step, selectedV676ObserverStep, selectedV676Weight, selectedV677Weight"
+    },
+    {
+      "worklist_index": 46,
+      "declaration": "selectedV677Transport",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Given weight equality on all genuine steps, preserves weight on arbitrary quotient arrows. Does not grant faithfulness.",
+      "proof_reference_review": "selectedV676Induction, selectedV677WeightComp, selectedV677WeightId"
+    },
+    {
+      "worklist_index": 47,
+      "declaration": "selectedV677PreWeight",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "The actual pre-whisker functor preserves weight on arbitrary quotient arrows.",
+      "proof_reference_review": "selectedV675Pre, selectedV675PreStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 48,
+      "declaration": "selectedV677PostWeight",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "The actual post-whisker functor preserves weight on arbitrary quotient arrows.",
+      "proof_reference_review": "selectedV675Post, selectedV675PostStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 49,
+      "declaration": "selectedV677LeftWeight",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Whisker by fixed right Four term preserves arbitrary arrow weight. Supplies outgoing side of v6.85 balance.",
+      "proof_reference_review": "selectedV675Left, selectedV675LeftStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 50,
+      "declaration": "selectedV677RightWeight",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Whisker by fixed left Four term preserves arbitrary arrow weight. Supplies incoming side of v6.85 balance.",
+      "proof_reference_review": "selectedV675Right, selectedV675RightStep, selectedV677Transport, selectedV677WeightStep"
+    },
+    {
+      "worklist_index": 51,
+      "declaration": "selectedV677BifunctorWeight",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "The actual product functor yields additive component weight; relevant to subsequent higher composition, not proof of its compatibility.",
+      "proof_reference_review": "selectedV676Bifunctor, selectedV677LeftWeight, selectedV677RightWeight, selectedV677WeightComp"
+    },
+    {
+      "worklist_index": 52,
+      "declaration": "selectedV677ContextSeparated",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Given actual weight-preserving functor, distinct weights imply distinct images. No implication in reverse direction.",
+      "proof_reference_review": "selectedV677Weight, selectedV675Relations"
+    },
+    {
+      "worklist_index": 53,
+      "declaration": "selectedV677BifunctorSeparated",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Distinct sums separate image arrows of actual bifunctor. Does not prove arbitrary distinct arrows remain distinct.",
+      "proof_reference_review": "selectedV676Bifunctor, selectedV677BifunctorWeight, selectedV677Weight"
+    },
+    {
+      "worklist_index": 76,
+      "declaration": "selectedV676Induction",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Arbitrary quotient-arrow induction from identities, composition and actual projected Five generators at fixed dependent endpoints.",
+      "proof_reference_review": "selectedV674Quiver, selectedV675Project, selectedV675Relations, selectedV675Step"
+    },
+    {
+      "worklist_index": 95,
+      "declaration": "selectedV676RetainsLoop",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Forward then syntactic symm differs from refl in actual quotient. New thickening uses forward/reverse/forward with common endpoints and strengthens to two-cycle no-Hom.",
+      "proof_reference_review": "selectedV675Step, selectedV676Weight, selectedV676WeightSound"
+    },
+    {
+      "worklist_index": 96,
+      "declaration": "selectedV676InterchangeStillDistinct",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Two actual v6.73 aligned parallel witnesses remain distinct in v6.75, under supplied witness families. This does not alone construct compatible modifications between new objects.",
+      "proof_reference_review": "selectedV673PathLeft, selectedV673PathRight, selectedV675Step, selectedV676Weight, selectedV676WeightSound"
+    },
+    {
+      "worklist_index": 97,
+      "declaration": "selectedV678ZeroWeightStep",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Zero weight of actual Five implies equality of raw Four endpoints and step eqToHom. Useful for later exact invertibility.",
+      "proof_reference_review": "selectedV675Comp, selectedV675PreStep, selectedV675PostStep, selectedV675Refl, selectedV676BifunctorStep, selectedV676Weight"
+    },
+    {
+      "worklist_index": 98,
+      "declaration": "selectedV678ZeroWeightEqToHom",
+      "relation": "prerequisite",
+      "type_assumptions_and_conclusion_comparison": "Any zero-weight quotient arrow equals eqToHom of an endpoint equality. This is not a classification of new compatible Hom arrows.",
+      "proof_reference_review": "selectedV676Induction, selectedV677WeightComp, selectedV677WeightStep, selectedV678ZeroWeightStep"
+    }
+  ],
+  "method": "Rejoin actual archived lexical IDs to matched observations, verify each observation digest and inspect exact source statements and observed proof constants. Review limited to selected direct references; no full transitive dependency claim.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
