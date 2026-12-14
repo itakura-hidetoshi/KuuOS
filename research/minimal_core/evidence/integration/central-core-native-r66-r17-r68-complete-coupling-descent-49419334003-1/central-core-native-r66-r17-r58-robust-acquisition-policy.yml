@@ -1,0 +1,505 @@
+name: Central Core Native R66 R17 R58 robust acquisition policy Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: ['.github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PIN_MAIN: 699921d822f298cb7c7b6a7925963d4df2da4d04
+      SRC: research/minimal_core/integration/r66_r17_r50_epistemic_exploration.py
+      ORACLE: research/minimal_core/integration/r66_r17_r46_certified_sequential_learning_independent_r2.py
+      AUDITOR: research/minimal_core/integration/r66_r17_r47_prequential_predictive_memory_independent.py
+      INDEPENDENT_ORACLE: research/minimal_core/integration/r66_r17_r48_prospective_prediction_execution_independent.py
+      MAIN_REPAIR: research/minimal_core/integration/r66_r17_r48_independent_main_context_repair.py
+      R49_ORACLE: research/minimal_core/integration/r66_r17_r49_qualified_predictive_model_selection_independent.py
+      R50_ORACLE: research/minimal_core/integration/r66_r17_r50_epistemic_exploration_independent.py
+      CORE: runtime/kuuos_native_active_self_organization_epistemic_exploration_v0_11.py
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      R51: research/minimal_core/integration/r66_r17_r51_epistemic_native_execution.py
+      R51_R2: research/minimal_core/integration/r66_r17_r51_epistemic_native_execution_r2.py
+      R51_INDEPENDENT: research/minimal_core/integration/r66_r17_r51_epistemic_native_execution_independent.py
+      R52: research/minimal_core/integration/r66_r17_r52_epistemic_sibling_join.py
+      R52_INDEPENDENT: research/minimal_core/integration/r66_r17_r52_epistemic_sibling_join_independent.py
+      R53: research/minimal_core/integration/r66_r17_r53_dependence_hypothesis_learning.py
+      R53_ORACLE: research/minimal_core/integration/r66_r17_r53_dependence_hypothesis_learning_independent.py
+      R54: research/minimal_core/integration/r66_r17_r54_objective_conditioned_selection.py
+      R54_ORACLE: research/minimal_core/integration/r66_r17_r54_objective_conditioned_selection_independent.py
+      R55: research/minimal_core/integration/r66_r17_r55_objective_resource_eligibility.py
+      R55_R1_ORACLE: research/minimal_core/integration/r66_r17_r55_objective_resource_eligibility_independent.py
+      R55_ORACLE: research/minimal_core/integration/r66_r17_r55_objective_resource_eligibility_independent_r2.py
+      R56: research/minimal_core/integration/r66_r17_r56_obstruction_directed_exploration.py
+      R56_ORACLE: research/minimal_core/integration/r66_r17_r56_obstruction_directed_exploration_independent.py
+      R57: research/minimal_core/integration/r66_r17_r57_evidence_acquisition_policy.py
+      R57_ORACLE: research/minimal_core/integration/r66_r17_r57_evidence_acquisition_policy_independent.py
+      R58: research/minimal_core/integration/r66_r17_r58_robust_acquisition_policy.py
+      R58_CORE: runtime/kuuos_native_active_self_organization_robust_acquisition_v0_19.py
+      R57_CORE: runtime/kuuos_native_active_self_organization_evidence_acquisition_v0_18.py
+      R56_CORE: runtime/kuuos_native_active_self_organization_obstruction_exploration_v0_17.py
+      R55_CORE: runtime/kuuos_native_active_self_organization_objective_resource_v0_16.py
+      R54_CORE: runtime/kuuos_native_active_self_organization_objective_selection_v0_15.py
+      R53_CORE: runtime/kuuos_native_active_self_organization_dependence_learning_v0_14.py
+      R52_CORE: runtime/kuuos_native_active_self_organization_epistemic_sibling_join_v0_13.py
+      R51_CORE: runtime/kuuos_native_active_self_organization_epistemic_posterior_v0_12.py
+      R40: research/minimal_core/integration/r66_r17_r40_native_active_self_organization.py
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify main transition and reaudit forty-three historical archives including R57 independent certificate
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = 'bd24747097b490f08620c25270945a6949d248bd'
+          test "$(git rev-parse HEAD^^{tree})" = '9bed6ca5e5b43e6575f3dae167140bd3cda0e064'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$R58" "$R58_CORE" '.github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy.yml' | sort)"
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r43_branch_memory.py)" = '6b25adccff82d7ab7d5230e756d524d6e4f93fbb'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_branch_memory_v0_4.py)" = 'd4aabfd6afe3ecb115885d7a0efa05a06ee2cdbf'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r43_branch_memory_independent.py)" = 'f0cc7b14a0168d716799a2c55c0d55abbb7b789f'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r45_causal_memory_continuation.py)" = 'fd9ef0f461aba8676c8d7cd93b097465bce3c70a'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_causal_memory_v0_6.py)" = '09a224672acebf6bb28e168b022041fd45d19983'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r45_r2_causal_memory_continuation.py)" = 'ef8824de263cfa32f64b12a4a299af3b86a8c5ec'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r45_r2_causal_memory_independent.py)" = 'f32f0a3a446080ee9c00c0eaf1a9d047a4ec115c'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r45_r2_independent_final_receipt_repair.py)" = '7ee3cd112506e0346a29c583a20adcf12a78a316'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r44_sequential_memory_execution.py)" = '6112ab05081d556b0383762449158ebcb1675c77'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_sequential_memory_v0_5.py)" = '40ec747c5cb6430577f7fcb913de932972c39eaa'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r44_sequential_memory_independent.py)" = '611723cc4143340ec0eb3736826c202ac9ab2cda'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r46_certified_sequential_learning_independent.py)" = '8ec4a213cacf797b3d56369452b3336ed02a6fde'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r46_certified_sequential_learning.py)" = '315293cf7b119b1e2dba4b1b611c2f6ad3358561'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_causal_memory_v0_7.py)" = '581b48c15d1a5a627ea77f378d57ecb8a494d645'
+          test "$(git hash-object "$ORACLE")" = '5c77c2168ee4ab270a157b5d9b788a9d70eadd8e'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r47_prequential_predictive_memory.py)" = '1211e061f95a37575a7801748cd1fc642da4c34a'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_predictive_memory_v0_8.py)" = '9f9b4939a0e6ea0f86be98770ee2d9d7406a2904'
+          test "$(git hash-object "$AUDITOR")" = 'e6ea51ff97bc4130f97b6038021a2a97d64d9fcb'
+          test "$(git hash-object "$INDEPENDENT_ORACLE")" = '3babd0adaed367bd564ffd37aee3ceb0b21749c2'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r48_prospective_prediction_execution.py)" = 'd298bcf3fe741e6341d310a0156c4d329efeb5f0'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_prospective_memory_v0_9.py)" = '9752fc03cd66d9c18e002807c238daaf3b6d56f9'
+          test "$(git hash-object "$MAIN_REPAIR")" = '59c7dc32eefff90812791b0305a288a2915a880b'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r49_qualified_predictive_model_selection.py)" = 'c00d1430970924a4e54a1687dee923741c2e2415'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_model_selection_v0_10.py)" = 'a7e43e6f7a2a3e10436b5bcaa12bdaa751f9d095'
+          test "$(git hash-object "$R49_ORACLE")" = 'f550cb51ca8b168af77263cfd2e4b5026a2b1749'
+          test "$(git hash-object "$SRC")" = '5acf1edd4ca81a35fd138e6f8a179732029f2662'
+          test "$(git hash-object "$CORE")" = 'b162bf2f54bdae6ff46ce02aca3019060a7305f5'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$SRC" "$CORE" "$ORACLE" "$AUDITOR" "$INDEPENDENT_ORACLE" "$MAIN_REPAIR" "$R49_ORACLE" "$R50_ORACLE"
+          test "$(git hash-object "$R50_ORACLE")" = '8b56fcacf7aac144dabcdd26e3786680969c4e6d'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R51" "$R51_CORE"
+          test "$(git hash-object "$R51")" = '736481562cd675e6828f98fb5078a9439d4f2bac'
+          test "$(git hash-object "$R51_CORE")" = '4c49a09c76fac8c9c349431a3dc9c4890a4e38ec'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R51_R2"
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object "$R40")" = '15c04abf5406c5be9e3d84df1ab24f1fd871d2a6'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r42_context_execution.py)" = '4f7d707b9b73043e383a50d75873dff5e63a93f4'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r42_r2_context_execution_independent.py)" = 'e2d1576646c4972a83770fb987dbde023c3262cd'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_context_execution_v0_3.py)" = '547ae44fcb5b53a9e6cba2e039113b8b65b20cf7'
+          test "$(git rev-parse '78697db8eae1471c7291e5d3c8d204175c529a73^{tree}')" = 'f2d111b66287503712e4722eb736583a3f1213d7'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$PIN_MAIN"
+          for ref in 78697db8eae1471c7291e5d3c8d204175c529a73 a589ba195a3886c828ef4822c10163edc869ae78 ac6ee99ac8fcdad344c4ec2bcce1794c07185fbf; do
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$ref"
+          done
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$PIN_MAIN"
+          python3 -I -B "$MAIN_REPAIR" context "$E/r48-main-context.json"
+          test "$(git hash-object "$R51_R2")" = 'b1311ce7ddd6e2c5d5f15b9eee055405a83a99ac'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R51_INDEPENDENT"
+          test "$(git hash-object "$R51_INDEPENDENT")" = '00aac897a20ce41fe7212d5f133bb2d3eca8aa44'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R52" "$R52_CORE"
+          test "$(git hash-object "$R52")" = '5c1c2b5796dc71e1d39e6428d04cb1e202db1e1c'
+          test "$(git hash-object "$R52_CORE")" = '8e534a0873594e9beb818157884e3390274a60e9'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R52_INDEPENDENT"
+          test "$(git hash-object "$R52_INDEPENDENT")" = '438d2ef465bdaf17b00346ba435a85c221c22d4b'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R53" "$R53_CORE"
+          test "$(git hash-object "$R53")" = 'b0b77c489d10dca21dade3e3771f05d029b962f5'
+          test "$(git hash-object "$R53_CORE")" = '2523c061267e022d439893a0a245ccd92b0cbad5'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R53_ORACLE"
+          test "$(git hash-object "$R53_ORACLE")" = 'b7f30b6acfb227df61fc286ded4fabf6344b1aa1'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R54" "$R54_CORE"
+          test "$(git hash-object "$R54")" = '7d6f86b9eee4025edd4f3b67029415d932d0bfab'
+          test "$(git hash-object "$R54_CORE")" = '627c4e637770bc89c5860e3e80a124f24cbbccab'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R54_ORACLE"
+          test "$(git hash-object "$R54_ORACLE")" = '4e6b7cc921c0631beb70128d9f0c209d04d8a34e'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R55" "$R55_CORE"
+          test "$(git hash-object "$R55")" = 'b97c493fad7dfe94692edc70a1c07b70639f2761'
+          test "$(git hash-object "$R55_CORE")" = '738acda694a450070c7f5f8b82dcc494d7feaf91'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R55_ORACLE"
+          test "$(git hash-object "$R55_R1_ORACLE")" = '2cc0c06741cba6b4becd91cab84775bf723a15e9'
+          test "$(git hash-object "$R55_ORACLE")" = 'ff2eab24ff534b1ff24c3a7bd3dc154e656cf236'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R56" "$R56_CORE"
+          test "$(git hash-object "$R56")" = 'd768a21028f4281f31c3b72f24dd8a2e908423da'
+          test "$(git hash-object "$R56_CORE")" = '603a80667179362c547417ed7a64e78b8ddfee2f'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R56_ORACLE"
+          test "$(git hash-object "$R56_ORACLE")" = '91f44a0ac2884b2f1ca47ca59677369867bb0b7e'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R57" "$R57_CORE"
+          test "$(git hash-object "$R57")" = '2856210673fce24c65586eaf772a1518fdc53db9'
+          test "$(git hash-object "$R57_CORE")" = '1af059595e41267c51722ab8f457e93cc1d0bdc2'
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R57_ORACLE"
+          test "$(git hash-object "$R57_ORACLE")" = 'c2ba90ea22df45fd66fbc417723bd62aea81eb46'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read(),filename=p) for p in sys.argv[1:]]' "$R58" "$R58_CORE"
+          cp "$R58" "$R58_CORE" "$R57_ORACLE" "$R57" "$R57_CORE" "$R56_ORACLE" "$R56" "$R56_CORE" "$R55_R1_ORACLE" "$R55_ORACLE" "$R55" "$R55_CORE" "$R54_ORACLE" "$R54" "$R54_CORE" "$R53_ORACLE" "$R53" "$R53_CORE" "$R52_INDEPENDENT" "$R52" "$R52_CORE" "$R51_INDEPENDENT" "$R51_R2" "$R51" "$R51_CORE" "$SRC" "$CORE" "$ORACLE" "$AUDITOR" "$INDEPENDENT_ORACLE" "$MAIN_REPAIR" "$R49_ORACLE" "$R50_ORACLE" '.github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy.yml' "$E/"
+          python3 -I -B "$REPAIR" download 16701153001 "$RUNNER_TEMP/r40-sandbox.zip" "$E/download-sandbox.json"
+          python3 -I -B "$REPAIR" download 16702089298 "$RUNNER_TEMP/r40-independent.zip" "$E/download-independent.json"
+          python3 -I -B "$REPAIR" download 16703446315 "$RUNNER_TEMP/r41-sandbox.zip" "$E/download-r41-sandbox.json"
+          python3 -I -B "$REPAIR" download 16703842001 "$RUNNER_TEMP/r41-independent.zip" "$E/download-r41-independent.json"
+          python3 -I -B "$REPAIR" download 16704093638 "$RUNNER_TEMP/r42-r1.zip" "$E/download-r42-r1.json"
+          python3 -I -B "$REPAIR" download 16704274891 "$RUNNER_TEMP/r42-r2.zip" "$E/download-r42-r2.json"
+          python3 -I -B "$REPAIR" download 16705792888 "$RUNNER_TEMP/r42-independent.zip" "$E/download-r42-independent.json"
+          python3 -I -B "$REPAIR" download 16706885287 "$RUNNER_TEMP/r43-sandbox.zip" "$E/download-r43-sandbox.json"
+          python3 -I -B "$REPAIR" download 16706571818 "$RUNNER_TEMP/r43-independent.zip" "$E/download-r43-independent.json"
+          python3 -I -B "$REPAIR" download 16707533410 "$RUNNER_TEMP/r44-sandbox.zip" "$E/download-r44-sandbox.json"
+          python3 -I -B "$REPAIR" download 16707852963 "$RUNNER_TEMP/r44-independent.zip" "$E/download-r44-independent.json"
+          python3 -I -B "$REPAIR" download 16709270956 "$RUNNER_TEMP/r45-r1-failure.zip" "$E/download-r45-r1-failure.json"
+          for run in 49181261237 49182646781 49184573833 49186826475 49187349489 49189203166 49190619479 49192848684 49194833667 49202625889 49204042665 49205418379 49206727798 49207228285 49208535813 49209175818 49220014765 49221836292 49223224143 49234542430 49235579671 49236489576 49237693175 49239787687 49240469111 49242635309 49244878896 49247239559 49249253548 49250407670 49252439784 49253527949 49258381108 49259758128 49261704532 49262916309 49264166718 49265572552 49266997309; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$run" -o "$E/$run-run.json"
+          done
+          python3 -I -B "$REPAIR" download 16710371914 "$RUNNER_TEMP/r45-r2-sandbox.zip" "$E/download-r45-r2-sandbox.json"
+          python3 -I -B "$REPAIR" download 16713766193 "$RUNNER_TEMP/r45-independent-failed.zip" "$E/download-r45-independent-failed.json"
+          python3 -I -B "$REPAIR" download 16713768113 "$RUNNER_TEMP/r45-independent-pass.zip" "$E/download-r45-independent-pass.json"
+          python3 -I -B "$REPAIR" download 16715110711 "$RUNNER_TEMP/r46-sandbox.zip" "$E/download-r46-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r46-sandbox.zip" '13ec7d6c627d792ded464556704b9e63c32f8453' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r46-certified-sequential-learning-49205418379-1' 'ad5235e9395e10484a7cafe44ead05091ae0bbfa' 'd47b6fbc0411d3651b0c6affad6aefba087d193f92f36e0b5ce7fe47cf19aa66' "$E/49205418379-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16714788629 "$RUNNER_TEMP/r46-independent-failed.zip" "$E/download-r46-independent-failed.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r46-independent-failed.zip" 'f42b05c95950b2df0da3c0c71a56b4c044e93fe1' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r46-certified-sequential-learning-independent-49206727798-1' 'b12b9cceeb6c52c4480747dcf39a95f9e129d5f7' 'ff6d0e9e2444285eb5e5d9bed73317586b856a135f281631d6e491ff3a8e87e9' "$E/49206727798-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16715890084 "$RUNNER_TEMP/r46-independent-pass.zip" "$E/download-r46-independent-pass.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r46-independent-pass.zip" 'b01357a43c97c27021d7ec5d112d3df230ad34b7' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r46-certified-sequential-learning-independent-r2-49207228285-1' '2be767451e2bab71f36f562a92a0ed58cd567075' 'c469f3ab54b6c47be61bd2f4671cd75e8b61dc8fe6c94b76afc7c5cdab61465c' "$E/49207228285-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16714973653 "$RUNNER_TEMP/r47-sandbox.zip" "$E/download-r47-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r47-sandbox.zip" 'e01edd80512b9ab0ba4d554a32840ebfc8342451' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r47-prequential-predictive-memory-49208535813-1' 'ce60ad80afd07a0f6e63ea1023712d3ac28e4eb8' 'd9bb32924bf2909e7283199ca8557a2718b0470c9e4ff82eed4ff7f651cf1be2' "$E/49208535813-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16715848458 "$RUNNER_TEMP/r47-independent.zip" "$E/download-r47-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r47-independent.zip" '698c15d50587aef5d05e7033ce8e89a8ba6be70c' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r47-prequential-predictive-memory-independent-49209175818-1' 'db2291251c2a561e1ff4eb2ab4a76c16544eec17' 'dc00fa2a69a699eb1fe68fa3521ea4ee256a17d09ddd45ac691a7f2b3fbd77bf' "$E/49209175818-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16720323018 "$RUNNER_TEMP/r48-sandbox.zip" "$E/download-r48-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r48-sandbox.zip" 'b8e7d3ae7cf434ee5fa2565719fd0f4e6906e49d' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r48-prospective-prediction-execution-49220014765-1' 'a0face969a705d08fa1924dc4bd9dbeb35872a16' '2f0875d31469019699043300d95ea10b280865117296d1b14723da7d14b38370' "$E/49220014765-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16721960745 "$RUNNER_TEMP/r48-independent-failed.zip" "$E/download-r48-independent-failed.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r48-independent-failed.zip" '16a57c0c14cf92266dabfcd634f52c33479644cb' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r48-prospective-prediction-execution-independent-49221836292-1' 'b0129158f12c109df31303552126dca8ce7a3358' 'a4dcb8fe6cea160430902f219e070908560733346fac6a1ca30d7b4f5a96ee7a' "$E/49221836292-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16722401896 "$RUNNER_TEMP/r48-independent-pass.zip" "$E/download-r48-independent-pass.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r48-independent-pass.zip" 'ae3261364ba546a3204baf7e8bcb6d37c3cd912e' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r48-prospective-prediction-execution-independent-r2-49223224143-1' 'f47f2d2476d590c8490417127859ce259e86acfa' '68aa012b99c54a0d47af41c5defcd828fef90e2277797778d4ba5edb4ea2d153' "$E/49223224143-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16727240969 "$RUNNER_TEMP/r49-sandbox.zip" "$E/download-r49-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r49-sandbox.zip" '178c969039af86d3060e2e5c4fb499e3ef945c98' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r49-qualified-predictive-model-selection-49234542430-1' 'cabd4b851f63a4b51fdb83ee3d5fd6c81a61dda1' 'b46f9d48e695df8f061436ba2bef62ceacd6ac81f7b1b8410d42f93a54113cb0' "$E/49234542430-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16727600491 "$RUNNER_TEMP/r49-independent.zip" "$E/download-r49-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r49-independent.zip" '5d12d66e01b4b6981aea058a7405bf0eab95207e' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r49-qualified-predictive-model-selection-independent-49235579671-1' 'afcb3506ce1ec37403f045f2a65d82d0cfff1c92' 'dcc81d07c856441056a67b380ed05700be22cf267e393647682c598b0ee5a26b' "$E/49235579671-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16727627770 "$RUNNER_TEMP/r50-sandbox.zip" "$E/download-r50-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r50-sandbox.zip" '313574626430b74f8f1444e4a73cbf96e1c98aa2' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r50-epistemic-exploration-49236489576-1' '26f59b2d28b691796c0c0af7d14186d88d53cada' '2cdbf09e63cc906dea8ab63d65f1fd4fc1405983866ea7f4e8fcb9d2bead1c62' "$E/49236489576-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16727487534 "$RUNNER_TEMP/r50-independent.zip" "$E/download-r50-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r50-independent.zip" 'f8aecc3102ccbc39ade9c229c65c264485315f3c' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r50-epistemic-exploration-independent-49237693175-1' '44d055013cb245bf670b4eeffae163d1fe4f6976' '733cbdd0cc111ff91f8290e3d132ceec8599a83ecdab443df2f5de9798f3dcf3' "$E/49237693175-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16729121836 "$RUNNER_TEMP/r51-r1-failure.zip" "$E/download-r51-r1-failure.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r51-r1-failure.zip" 'ed9c26f397e0ad8a0b2cdde429d6a1bc761fd2b4' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r51-epistemic-native-execution-49239787687-1' '2d6ac47fb28ba3127e8085f2ea72a51875d08d7f' '5ddff85f2f429a0a9f654067522fff415c9a1478bb791e73c33d1f8db655ad6d' "$E/49239787687-zip-audit.json"
+          python3 -I -B "$R51_R2" audit "$RUNNER_TEMP/r51-r1-failure.zip" "$E"
+          python3 -I -B "$REPAIR" download 16728419386 "$RUNNER_TEMP/r51-r2-sandbox.zip" "$E/download-r51-r2-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r51-r2-sandbox.zip" 'a06f2e82a4d32715b5fa5543f10023a2e6af31a7' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r51-epistemic-native-execution-r2-49240469111-1' '6c46d7f23169d111d330f5aab5db1cd918a71a1d' '37a88f82036e225ad5bae5fb91cbc9e4bc14bce3b532967aa384aba97b7cb27a' "$E/49240469111-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16731100313 "$RUNNER_TEMP/r51-independent.zip" "$E/download-r51-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r51-independent.zip" '0175af74c34240b3c8cc501122c64cd142246a1a' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r51-epistemic-native-execution-independent-49242635309-1' 'a931cef5bbee52d8e25971e325c3b155501af53c' 'f111bebc6ee818ba628c6f385336086f9f1a907a2ff02ba6f17c94f0a5ed0ce8' "$E/49242635309-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16729839386 "$RUNNER_TEMP/r52-sandbox.zip" "$E/download-r52-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r52-sandbox.zip" '16c41f0baca75ad71f05b548d632dd8354037b2a' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r52-epistemic-sibling-join-49244878896-1' 'e662175c465b860bcddb123a88af837c005cd3a4' '2cd4b261d1c2edeef09da6fbc389091e7022faf8ab6005ca71bf162e51918217' "$E/49244878896-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16731824042 "$RUNNER_TEMP/r52-independent.zip" "$E/download-r52-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r52-independent.zip" '7d49c558161ace186ce9d760ea1ee2704c3baab4' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r52-epistemic-sibling-join-independent-49247239559-1' '2d0c013aefaca1f1aa55541974534683337f8db0' 'cd638000003d81a76ca0c7001e0c86986c4b4a3fb6b148301f65bcac060f9b62' "$E/49247239559-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16733485413 "$RUNNER_TEMP/r53-sandbox.zip" "$E/download-r53-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r53-sandbox.zip" '1ed02c06748aa481cf0dc8c4b801738d11f89d51' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r53-dependence-hypothesis-learning-49249253548-1' '14e5ad321ddf530d609fdcfbc47e06faa18a5274' 'e42a194fd13e7713a312286c8b069069de80190ab9ac370b5a4be2121d6a1d88' "$E/49249253548-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16733057720 "$RUNNER_TEMP/r53-independent.zip" "$E/download-r53-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r53-independent.zip" 'aad7f38d13643f47152fe7d3eede1b395ff08fcc' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r53-dependence-hypothesis-learning-independent-49250407670-1' 'c29a35f858c59efa2b2045e85c32ccc0e381da5b' '579ead67c68ab000580a9ea7dae53f89957da2a51f2054db725f594e34dc8679' "$E/49250407670-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16734556179 "$RUNNER_TEMP/r54-sandbox.zip" "$E/download-r54-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r54-sandbox.zip" 'f908f9889b827eff472083623151da38bd0eb485' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r54-objective-conditioned-selection-49252439784-1' '0b0e4098de62e9d23587e67bd77fd4c50693679e' '6d0bcd01838b06db3db3642b8600f98077cf6bfc363acee3be072fc433ca6760' "$E/49252439784-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16733644532 "$RUNNER_TEMP/r54-independent.zip" "$E/download-r54-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r54-independent.zip" 'cb1c67642aecbf281c8ea2617714ac27f80f6466' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r54-objective-conditioned-selection-independent-49253527949-1' 'a713e5e525cfb979dc34b791d1a704bb9da743ce' '9e76e7e62b804e04e427f4a4c7208f51bdfb69c47e54527455f19ec0bc0e0c8d' "$E/49253527949-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16737515709 "$RUNNER_TEMP/r55-sandbox.zip" "$E/download-r55-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r55-sandbox.zip" '85ced5ec1e2ad6236810aac4e34395127ceffd8e' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r55-objective-resource-eligibility-49258381108-1' 'b4a094ea37c74d856edb8bdc2db7150d35016ef1' 'dbcb9a71f91e8ab0bfd6e9d29577ec1dab98f3533d9710e32b7e547c6d8b6649' "$E/49258381108-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16737194652 "$RUNNER_TEMP/r55-independent-r1-failure.zip" "$E/download-r55-independent-r1-failure.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r55-independent-r1-failure.zip" '72988608615bf8c689923f2b8180a6d66f6a5903' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r55-objective-resource-eligibility-independent-49259758128-1' '19b793564c4d0a776883bf61680629bb3e56d0c6' '40b78e7780bc194d1ddae2cff1d24e8762da59bfb237a3467b12dc1a98f6964a' "$E/49259758128-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16738106794 "$RUNNER_TEMP/r55-independent-r2.zip" "$E/download-r55-independent-r2.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r55-independent-r2.zip" 'd68444aa1a21ce01ae7427230bb5a60d0a8ad43d' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r55-objective-resource-eligibility-independent-r2-49261704532-1' '4267a8a87c82d5c360b3e0d01f8c1e2d920fe1b1' '87b63d3e41133fd21ed84f9001026087869dd05900d504c05cc1942801fc5692' "$E/49261704532-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16738354781 "$RUNNER_TEMP/r56-sandbox.zip" "$E/download-r56-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r56-sandbox.zip" '080a6ac4c76f2a0a18617e6b0fee845efabd1868' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r56-obstruction-directed-exploration-49262916309-1' '910f1b7e2dba7a2e4b3816b445aa135ec2e48791' '03dbce01d680736b0d92689e8f497a81d1c034439d866a52b58b215ad7aa943b' "$E/49262916309-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16740225895 "$RUNNER_TEMP/r56-independent.zip" "$E/download-r56-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r56-independent.zip" '4be6077ac3827474a20842bc9b1bcf80cfdf986d' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r56-obstruction-directed-exploration-independent-49264166718-1' 'd432f3a6a9b9156036db6c058acf9b3abc40056b' '7326816ba4e19d4a00afd158234a2838f2a8a57a167ea4fc87bf1724b94e766c' "$E/49264166718-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16738674347 "$RUNNER_TEMP/r57-sandbox.zip" "$E/download-r57-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r57-sandbox.zip" '92719b7cbf6960c320b06c581da2a19e7af31371' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-evidence-acquisition-policy-49265572552-1' '1eaa300eb4ac0340a47c8a225e8606d8458b021a' '65a50232f51e602fc1cf6e63e874239afca991351cb6ea75e76df5f152cc05a2' "$E/49265572552-zip-audit.json"
+          python3 -I -B "$REPAIR" download 16740364912 "$RUNNER_TEMP/r57-independent.zip" "$E/download-r57-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r57-independent.zip" '2f5d6159e1ba3529f05a50b688dd215b3dba47ab' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-evidence-acquisition-policy-independent-49266997309-1' 'f5d57c0aac0d888cabc43cebf46cd3cd19044c67' '34656b451e5a01e18592626cb242a83e22dede04af522c156ffe7eb7352e3d57' "$E/49266997309-zip-audit.json"
+          python3 -I -B "$SRC" bind "$RUNNER_TEMP/r40-sandbox.zip" "$RUNNER_TEMP/r40-independent.zip" "$RUNNER_TEMP/r41-sandbox.zip" "$RUNNER_TEMP/r41-independent.zip" "$RUNNER_TEMP/r42-r1.zip" "$RUNNER_TEMP/r42-r2.zip" "$RUNNER_TEMP/r42-independent.zip" "$RUNNER_TEMP/r43-sandbox.zip" "$RUNNER_TEMP/r43-independent.zip" "$RUNNER_TEMP/r44-sandbox.zip" "$RUNNER_TEMP/r44-independent.zip" "$RUNNER_TEMP/r45-r1-failure.zip" "$RUNNER_TEMP/r45-r2-sandbox.zip" "$RUNNER_TEMP/r45-independent-failed.zip" "$RUNNER_TEMP/r45-independent-pass.zip" "$RUNNER_TEMP/r46-sandbox.zip" "$RUNNER_TEMP/r46-independent-failed.zip" "$RUNNER_TEMP/r46-independent-pass.zip" "$RUNNER_TEMP/r47-sandbox.zip" "$RUNNER_TEMP/r47-independent.zip" "$RUNNER_TEMP/r48-sandbox.zip" "$RUNNER_TEMP/r48-independent-failed.zip" "$RUNNER_TEMP/r48-independent-pass.zip" "$RUNNER_TEMP/r49-sandbox.zip" "$RUNNER_TEMP/r49-independent.zip" "$E"
+      - name: Evaluate epistemic information, conditional posteriors and robust preference
+        id: r50replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$SRC" replay "$E/r50-input.json" "$E/r50-normal.json"
+      - name: Replay in separate optimized process and compare exact bytes
+        id: r50restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$SRC" replay "$E/r50-input.json" "$E/r50-optimized.json"
+          cmp "$E/r50-normal.json" "$E/r50-optimized.json"
+      - name: Reobserve R50 gate and bind both R51 final receipts and raw observations
+        id: history
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R50_ORACLE" compare "$RUNNER_TEMP/r44-sandbox.zip" "$RUNNER_TEMP/r44-independent.zip" "$RUNNER_TEMP/r45-r2-sandbox.zip" "$RUNNER_TEMP/r45-independent-failed.zip" "$RUNNER_TEMP/r45-independent-pass.zip" "$RUNNER_TEMP/r46-sandbox.zip" "$RUNNER_TEMP/r46-independent-pass.zip" "$RUNNER_TEMP/r47-sandbox.zip" "$RUNNER_TEMP/r47-independent.zip" "$RUNNER_TEMP/r48-sandbox.zip" "$RUNNER_TEMP/r48-independent-failed.zip" "$RUNNER_TEMP/r48-independent-pass.zip" "$RUNNER_TEMP/r49-sandbox.zip" "$RUNNER_TEMP/r49-independent.zip" "$RUNNER_TEMP/r50-sandbox.zip" "$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R51" bind "$RUNNER_TEMP/r50-independent.zip" "$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R52" bind "$RUNNER_TEMP/r44-sandbox.zip" "$RUNNER_TEMP/r44-independent.zip" "$RUNNER_TEMP/r45-r2-sandbox.zip" "$RUNNER_TEMP/r45-independent-failed.zip" "$RUNNER_TEMP/r45-independent-pass.zip" "$RUNNER_TEMP/r46-sandbox.zip" "$RUNNER_TEMP/r46-independent-pass.zip" "$RUNNER_TEMP/r47-sandbox.zip" "$RUNNER_TEMP/r47-independent.zip" "$RUNNER_TEMP/r51-r2-sandbox.zip" "$RUNNER_TEMP/r51-independent.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Join certified sibling observations and evaluate dependence-sensitive posterior learning
+        id: replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R52" replay "$E" "$E/r52-normal.json"
+      - name: Restore in separate optimized process and compare exact result bytes
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R52" replay "$E" "$E/r52-optimized.json"
+          cmp "$E/r52-normal.json" "$E/r52-optimized.json"
+      - name: Independent exact sibling posterior and constructive coupling witness audit
+        id: independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R52_INDEPENDENT" compare "$RUNNER_TEMP/r52-sandbox.zip" "$RUNNER_TEMP/r51-independent.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R52 final independent receipt and evaluate eight-state model dependence learning
+        id: dependence
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R53" bind "$RUNNER_TEMP/r52-independent.zip" "$E"
+          python3 -I -B "$R53" replay "$E" "$E/r53-normal.json"
+      - name: Restore conditional dependence report in separate optimized process
+        id: dependence_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R53" replay "$E" "$E/r53-optimized.json"
+          cmp "$E/r53-normal.json" "$E/r53-optimized.json"
+      - name: Independently rederive eight-state posteriors, conditional information and conflicting objective rankings
+        id: r53_independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R53_ORACLE" compare "$RUNNER_TEMP/r53-sandbox.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R53 final independent receipt and evaluate conditional objective regions
+        id: objective
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R54" bind "$RUNNER_TEMP/r53-independent.zip" "$E"
+          python3 -I -B "$R54" replay "$E" "$E/r54-normal.json"
+      - name: Restore objective regions in separate optimized process
+        id: objective_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R54" replay "$E" "$E/r54-optimized.json"
+          cmp "$E/r54-normal.json" "$E/r54-optimized.json"
+      - name: Independently intersect affine minimizer domains and verify complete preference partition
+        id: r54_independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R54_ORACLE" compare "$RUNNER_TEMP/r54-sandbox.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R54 independent receipt and evaluate objective intervals, regret, resource and synthetic eligibility
+        id: eligibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R55" bind "$RUNNER_TEMP/r54-independent.zip" "$E"
+          python3 -I -B "$R55" replay "$E" "$E/r55-normal.json"
+      - name: Restore conditional objective resource report in separate optimized process
+        id: eligibility_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R55" replay "$E" "$E/r55-optimized.json"
+          cmp "$E/r55-normal.json" "$E/r55-optimized.json"
+      - name: Reproduce R1 digest failure and independently reconstruct all interval regret bands and qualification
+        id: r55_independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R55_ORACLE" compare "$RUNNER_TEMP/r55-sandbox.zip" "$RUNNER_TEMP/r55-independent-r1-failure.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R55 independent R2 receipt and derive obstruction-directed conditional refinement and evidence obligations
+        id: obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R56" bind "$RUNNER_TEMP/r55-independent-r2.zip" "$E"
+          python3 -I -B "$R56" replay "$E" "$E/r56-normal.json"
+      - name: Restore obstruction and obligation report in separate optimized process
+        id: obstruction_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R56" replay "$E" "$E/r56-optimized.json"
+          cmp "$E/r56-normal.json" "$E/r56-optimized.json"
+      - name: Independently verify containment-maximal refinements and reachable evidence obligation states
+        id: r56_independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R56_ORACLE" compare "$RUNNER_TEMP/r56-sandbox.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R56 independent receipt and solve finite Bayesian evidence acquisition policies
+        id: acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R57" bind "$RUNNER_TEMP/r56-independent.zip" "$E"
+          python3 -I -B "$R57" replay "$E" "$E/r57-normal.json"
+      - name: Restore synthetic acquisition policy in separate optimized process
+        id: acquisition_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R57" replay "$E" "$E/r57-optimized.json"
+          cmp "$E/r57-normal.json" "$E/r57-optimized.json"
+      - name: Independently solve acquisition policy with integer likelihood masses and exact budget bounds
+        id: r57_independent
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$R57_ORACLE" compare "$RUNNER_TEMP/r57-sandbox.zip" "$RUNNER_TEMP/r58-evidence"
+      - name: Bind R57 independent receipt and solve common policies under synthetic model uncertainty
+        id: robust
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B "$R58" bind "$RUNNER_TEMP/r57-independent.zip" "$E"
+          python3 -I -B "$R58" replay "$E" "$E/r58-normal.json"
+      - name: Restore robust acquisition policy in separate optimized process
+        id: robust_restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"
+          python3 -I -B -O "$R58" replay "$E" "$E/r58-optimized.json"
+          cmp "$E/r58-normal.json" "$E/r58-optimized.json"
+      - name: Persist successor or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          R50REPLAY: ${{ steps.r50replay.outcome }}
+          R50RESTORE: ${{ steps.r50restore.outcome }}
+          HISTORY: ${{ steps.history.outcome }}
+          INDEPENDENT: ${{ steps.independent.outcome }}
+          DEPENDENCE: ${{ steps.dependence.outcome }}
+          DEPENDENCE_RESTORE: ${{ steps.dependence_restore.outcome }}
+          R53_INDEPENDENT: ${{ steps.r53_independent.outcome }}
+          OBJECTIVE: ${{ steps.objective.outcome }}
+          OBJECTIVE_RESTORE: ${{ steps.objective_restore.outcome }}
+          R54_INDEPENDENT: ${{ steps.r54_independent.outcome }}
+          ELIGIBILITY: ${{ steps.eligibility.outcome }}
+          ELIGIBILITY_RESTORE: ${{ steps.eligibility_restore.outcome }}
+          R55_INDEPENDENT: ${{ steps.r55_independent.outcome }}
+          OBSTRUCTION: ${{ steps.obstruction.outcome }}
+          OBSTRUCTION_RESTORE: ${{ steps.obstruction_restore.outcome }}
+          R56_INDEPENDENT: ${{ steps.r56_independent.outcome }}
+          ACQUISITION: ${{ steps.acquisition.outcome }}
+          ACQUISITION_RESTORE: ${{ steps.acquisition_restore.outcome }}
+          R57_INDEPENDENT: ${{ steps.r57_independent.outcome }}
+          ROBUST: ${{ steps.robust.outcome }}
+          ROBUST_RESTORE: ${{ steps.robust_restore.outcome }}
+          REPLAY: ${{ steps.replay.outcome }}
+          RESTORE: ${{ steps.restore.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r58-evidence"; mkdir -p "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-robust-acquisition-policy-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$R58" preupload "$E"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R58 robust acquisition policy or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R58_PREUPLOAD_PASS":raise ValueError("R58_preupload_failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r58-robust-acquisition-policy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r58-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Re-download ZIP and compare exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r58-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r58.zip" "$F/download.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r58.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final receipt
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r58-final"; mkdir -p "$F"; D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$R58" final "$F"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R58 final ZIP receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R58_ROBUST_SANDBOX_PASS":raise ValueError("R58_final_failure")
+          PY
+

@@ -1,0 +1,21 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archive_sha256": "e60ba275c8a4bca180fc782bec444295c2e4b2609084d0416883d364c497f224",
+  "authority": false,
+  "execution_permission": false,
+  "fresh_boot": "b33f45e8-c63a-445d-b112-5624f944bc76",
+  "fresh_result_sha256": "5a65fb9b3028c3e9be3806637918db4121063d4419538266c25c397c3d3f7d66",
+  "fresh_run": 49419334003,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "old_boot": "1dfb2659-98ed-4a09-aa14-48c2eb0bac2d",
+  "old_result_sha256": "3f9c52742d001c42f437b2f528332fb23ec685945f28717a764815f100c87a43",
+  "old_run": 49371997947,
+  "performance_certified": false,
+  "prior_git_archives": 58,
+  "production_activation": false,
+  "raw_failure_artifacts": 1,
+  "status": "R64_INDEPENDENT_ARCHIVE_AND_FRESH_REPLAY_BOUND"
+}

@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "d3c8e7a91abf47cfe07006024b1a24c58512d37bfd2d90eebc13685edaa8921a",
+  "artifact_id": 16709270956,
+  "obstruction": "R45:preupload",
+  "raw_worker_observations": 0,
+  "run_id": 49192848684,
+  "source_blob": "fd9ef0f461aba8676c8d7cd93b097465bce3c70a",
+  "status": "R45_R1_FAILURE_REAUDITED",
+  "training_rows_added": 0
+}
