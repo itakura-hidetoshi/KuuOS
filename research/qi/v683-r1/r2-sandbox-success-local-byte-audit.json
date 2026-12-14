@@ -1,0 +1,59 @@
+{
+  "schema": "kuuos.qi.v683.r2.sandbox.local-byte-audit.v1",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "run": 49186989819,
+  "job": 151312895037,
+  "runner_id": 1000449573,
+  "head": "828cb555d77aa58e9d8828095478f893ca312244",
+  "completed_at": "2026-12-14T01:09:45Z",
+  "artifact": {
+    "id": 16708145964,
+    "size": 38477831,
+    "sha256": "31cd7d7ee66060aeac9a94d03ac871cabf05349c1c5103d2aef4895ce7b84aec",
+    "crc_members": 426,
+    "all_member_map_digest": "b74308339fdfbe014e0ecd2aecd8813c7c3843671194162d3deb8e298607c711"
+  },
+  "receipt_digest": "2c96771ae8ab6ae37cc68ad0c32ca3c5bae778be7b1e3d150a17837d4c0d5398",
+  "direct_digest": "bd5ce0e68bf297eb73949a40e844419b2f686a8a8f7384337955756c16b36a0f",
+  "mcp_digest": "bab24a6655137829503cbaee911ba26464769cd8fed4f97f308a5f4e3c29f860",
+  "local_audit": {
+    "actual_zip_bytes": true,
+    "old_exact_kernel_fields": 52,
+    "old_raw_direct_log_sha256_matches": 21,
+    "new_raw_direct_rows": 16,
+    "actual_mcp_individual": 68,
+    "mcp_diagnostic_groups": 26,
+    "restored_modules": 75,
+    "restored_module_capsule_sha256_checks": 75,
+    "overwrites": 0,
+    "rebuilds": 0,
+    "historical_local_inputs": 1026,
+    "external_inputs": 121,
+    "mathlib_source_inputs": 361,
+    "mathlib_olean_inputs": 530,
+    "mathlib_blobs": 7,
+    "pins": 3,
+    "historical_input_maps_stable": true,
+    "r1_replayed_members": 133,
+    "related_source_blob_and_sha256_matches": 118,
+    "axiom_set_counts": {
+      "none": 7,
+      "choice_only": 3,
+      "quot_only": 6,
+      "quot_and_propext": 29,
+      "all_standard": 23
+    }
+  },
+  "review": {
+    "unreviewed_declarations": 280,
+    "previous_root_unresolved": 475,
+    "previous_transport_unresolved": 440
+  },
+  "notes": "Largest direct compiler log is 1,923,351,510 bytes uncompressed; local raw SHA-256 audit used streaming, no normalization. Independent CI must reexecute original R2 evaluator and compare exact outputs with separately observed runner. Current packet not yet constructed.",
+  "candidate_generated": false,
+  "independent_ci": false,
+  "proof_authority": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false
+}
