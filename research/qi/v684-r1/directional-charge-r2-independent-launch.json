@@ -1,0 +1,37 @@
+{
+  "schema": "kuuos.qi.v684.r2.independent-launch.v1",
+  "status": "INDEPENDENT_CI_STARTED_NOT_CERTIFIED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "sandbox": {
+    "run": 49234267183,
+    "job": 151465262619,
+    "head": "85eaec6779cd5b334751b1f7d4115342008b2caa",
+    "artifact": 16727459036,
+    "zip_sha256": "d578f3fd0b51b93b43577a58968079b9af942866e23c058cfa96610945c8c963",
+    "member_map_digest": "2259a925fc551134848571b95b328f93d97c55f8b39acd4709b227790c698f0e",
+    "receipt_digest": "a36a9cc104374fae5e2859d35c5190219abffb055fbb617a820d5c18193c3755",
+    "crc_members": 455,
+    "locally_reaudited": true
+  },
+  "independent": {
+    "branch": "validation/qi-v684-directional-charge-current-kernel-independent-r2-20261214",
+    "head": "c82b9998bd55132095056668e743a93043e99a97",
+    "tree": "3517ffb5c2cb9c9d230435bfbe9abfcddff1ee5e",
+    "run": 49240449974,
+    "job": 151485420344,
+    "observed_status": "in_progress",
+    "selected": 76,
+    "old": 68,
+    "added": 8,
+    "required_exact_member_count": 440,
+    "runner_distinctness_pending": true,
+    "exact_historical_R2_worktree_for_R1_audit": true,
+    "unchanged_evaluator": true
+  },
+  "independent_ci": false,
+  "packet_constructed": false,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "proof_authority": false
+}
