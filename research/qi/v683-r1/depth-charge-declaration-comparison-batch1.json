@@ -1,0 +1,792 @@
+{
+  "schema": "kuuos.qi.v683.r2.depth-charge-declaration-comparison-batch1.v1",
+  "status": "PARTIAL_MATHEMATICAL_COMPARISON_NOT_ADMISSION",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+  "sandbox": {
+    "run": 49186989819,
+    "artifact": 16708145964,
+    "sha256": "31cd7d7ee66060aeac9a94d03ac871cabf05349c1c5103d2aef4895ce7b84aec",
+    "receipt_digest": "2c96771ae8ab6ae37cc68ad0c32ca3c5bae778be7b1e3d150a17837d4c0d5398",
+    "source_worklist_member": "declaration-worklist.json",
+    "source_worklist_sha256": "bf2eb6d61429a88079d12e63109f278b8967072bd29a52f0ceefcef54765f930",
+    "source_inventory_sha256": "2fa97b1b454a4fd5f6f6e6f10780483b32e5779aa6dd54ceb0cba1e181cd01f2",
+    "review_subset_key_digest": "ae19b6f51452f1cea6d4341b756f3e26fee2011c29490824c49dd82215bdfb2c",
+    "review_subset_full_worklist_rows_digest": "037d3cb9bbef1c8407c10a77442703100c636e742995fe69d715de95a1e9fde0"
+  },
+  "target": "Classify a : Nat -> Int for signed cast-minus-rotation charge at F54 route context depth. Reuse Q and rho, necessity from actual P92B naturality and nested contexts.",
+  "method": "Source-local statement/definition and relevant proof-clause comparison in downloaded exact full source text. All 20 archived source Git blob hashes were checked against the current canonical Git tree. Each row is keyed by exact source path, blob and lexical declaration line; before any gate use join these keys to actual worklist declaration IDs and verify the two subset digests. This is a partial mathematical comparison, not a new Lean invocation or complete transitive proof audit.",
+  "reviewed_count": 123,
+  "worklist_count": 280,
+  "remaining": 157,
+  "reviewed_files": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4NGeneralSeamObserverDescent.lean",
+      "source_blob": "0df8786b33d2c777aa3b82aa4c232c9fd519f1f5",
+      "assumptions_comparison": "Observer on P92B classes or raw F54 routes at fixed endpoints",
+      "declaration_comparisons": [
+        {
+          "line": 94,
+          "relation": "prerequisite",
+          "conclusion_comparison": "P92B-class observer plus seam invariance implies full structural comparison soundness."
+        },
+        {
+          "line": 114,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Factor iff seam invariance for already-descended P92B observer; not the explicit constraints on a."
+        },
+        {
+          "line": 159,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Uniqueness by GK4E surjection; applicable after existence."
+        },
+        {
+          "line": 180,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Raw two-generator soundness. Reuse if needed, no duplicate induction."
+        },
+        {
+          "line": 199,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Raw factor iff P92B and seam soundness. Instantiate after classification."
+        },
+        {
+          "line": 246,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Boolean rotation-zero grading respects seams, not signed depth weight."
+        },
+        {
+          "line": 279,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Actual leftUnit collapses Option some 2 to some 1; unit leaf count, not context depth."
+        },
+        {
+          "line": 328,
+          "relation": "prerequisite",
+          "conclusion_comparison": "North physical specialization of abstract criterion; no weight classifier."
+        },
+        {
+          "line": 346,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "North Option obstruction uses leftUnit, not naturality of cast routes."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+      "source_blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9",
+      "assumptions_comparison": "Actual dependent F54 routes; uniform weight at every depth",
+      "declaration_comparisons": [
+        {
+          "line": 50,
+          "relation": "prerequisite",
+          "conclusion_comparison": "CastCount counts all casts, contexts preserve it."
+        },
+        {
+          "line": 64,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Q=castCount-rotationCount is constant-weight-one instance."
+        },
+        {
+          "line": 73,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Q additive under route trans; reuse in decomposition."
+        },
+        {
+          "line": 125,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Q additive under genuine horizontal pasting, contexts preserve total Q."
+        },
+        {
+          "line": 142,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Naturality preserves Q; no condition on arbitrary a."
+        },
+        {
+          "line": 180,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Original F55 generator preservation of Q; reuse full GK4W structural soundness."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4XEnhancedObserver.lean",
+      "source_blob": "16e35803716e33991b427b96ebe6d26bb25e2075",
+      "assumptions_comparison": "Fixed GK4W Q and Boolean grade on real quotients",
+      "declaration_comparisons": [
+        {
+          "line": 64,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Explicit Q Quotient.lift using structural soundness."
+        },
+        {
+          "line": 89,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Q commutes with P92B-to-structural map by quotient induction."
+        },
+        {
+          "line": 115,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Q composition additive on structural classes."
+        },
+        {
+          "line": 147,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Fixed Bool × Int pair, no rho/depth index."
+        },
+        {
+          "line": 167,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Commutativity for fixed enhanced pair."
+        },
+        {
+          "line": 216,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Composition Bool.and × Int.add, not a weight classification."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean",
+      "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+      "assumptions_comparison": "Merged root-only Int route observer; contexts return zero",
+      "declaration_comparisons": [
+        {
+          "line": 21,
+          "relation": "prerequisite",
+          "conclusion_comparison": "rho is a0=1, all positive depths zero instance."
+        },
+        {
+          "line": 33,
+          "relation": "prerequisite",
+          "conclusion_comparison": "rho additive under trans."
+        },
+        {
+          "line": 50,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Original comparison preservation; reuse existing full structural preservation."
+        },
+        {
+          "line": 110,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Root observer factor through actual GK4E quotient."
+        },
+        {
+          "line": 128,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Retain left local-rotation versus route-context obstruction."
+        },
+        {
+          "line": 141,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Retain right analogue; no flattening."
+        },
+        {
+          "line": 154,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Embedded left square versus P90 horizontal class separation, rho=-2 vs 0."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92OriginalUnitNaturalityNoGo.lean",
+      "source_blob": "2a339e216891620cda270580ab5be428431f5b9b",
+      "assumptions_comparison": "Old F55, zero-chain unit context words only",
+      "declaration_comparisons": [
+        {
+          "line": 41,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Words record refl chains and L/R contexts, not cast charges."
+        },
+        {
+          "line": 64,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Original F55 preserves unit words; P92B extension distinct."
+        },
+        {
+          "line": 98,
+          "relation": "prerequisite",
+          "conclusion_comparison": "True unit route chain(refl tree); zero weighted contribution."
+        },
+        {
+          "line": 106,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Unit word [[]] differs from zero charge."
+        },
+        {
+          "line": 117,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual left triple context words LL,LR,R locate depths 2,2,1."
+        },
+        {
+          "line": 133,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual right triple words L,RL,RR locate depths 1,2,2."
+        },
+        {
+          "line": 150,
+          "relation": "prerequisite",
+          "conclusion_comparison": "No original F55 unit naturality filler; necessity must use P92B."
+        },
+        {
+          "line": 172,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Old P91 class inequality, not weighted-charge classification."
+        },
+        {
+          "line": 196,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Concrete north old no-filler instance."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P92ExplicitAssocNaturalityPresentation.lean",
+      "source_blob": "c6594a6314b010524dcb955841846dadd24f4ae3",
+      "assumptions_comparison": "Actual P92B Type-valued comparison with unchanged dependent F54 endpoints",
+      "declaration_comparisons": [
+        {
+          "line": 54,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Nine constructors; use actual assocNaturality and leftContext in necessity."
+        },
+        {
+          "line": 173,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Shadow is on comparison witnesses, not endpoint routes; naturality zero chosen."
+        },
+        {
+          "line": 196,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Original wrapper retains shadow."
+        },
+        {
+          "line": 210,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Naturality witness zero shadow does not imply arbitrary route-observer agreement."
+        },
+        {
+          "line": 230,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Witness square/phase parity."
+        },
+        {
+          "line": 262,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Rotation difference equals pentagon charge; explains Q construction but no depth-tail condition."
+        },
+        {
+          "line": 306,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Setoid by Nonempty genuine P92B witness."
+        },
+        {
+          "line": 320,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual P92B quotient, distinguish structural quotient."
+        },
+        {
+          "line": 329,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Class map is Quotient.mk."
+        },
+        {
+          "line": 340,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Class equality iff actual witness existence."
+        },
+        {
+          "line": 357,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Actual cell gives class equality."
+        },
+        {
+          "line": 373,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Naturality class equality uses actual constructor."
+        },
+        {
+          "line": 406,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Old no-filler/new comparison certificate coexist, so do not assert old filler."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4MOptionObserverFactorClassification.lean",
+      "source_blob": "0161122acc46ef402166fbce6d51d2492454e349",
+      "assumptions_comparison": "Postprocessor Option Nat -> B, positive unit-tower labels not route depth",
+      "declaration_comparisons": [
+        {
+          "line": 84,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Canonical Boolean-shadow lift."
+        },
+        {
+          "line": 110,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Positive-some constancy gives factor correctness."
+        },
+        {
+          "line": 129,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Factor iff positive-some labels constant by actual unit-tower collapse; similar form but distinct carrier and witness."
+        },
+        {
+          "line": 163,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Equivalent pairwise positive-label condition."
+        },
+        {
+          "line": 182,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Factor uniqueness via GK4E surjectivity."
+        },
+        {
+          "line": 204,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Canonical uniqueness of this Boolean-shadow factor."
+        },
+        {
+          "line": 219,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "isSome projection descends."
+        },
+        {
+          "line": 230,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Identity Option postprocessor fails descent."
+        },
+        {
+          "line": 248,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "North specialization of Option criterion, not weighted context-depth."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4LStructuralOptionNoDescent.lean",
+      "source_blob": "81689a0743613aa7060756228b90d1e28adfbe9e",
+      "assumptions_comparison": "B-valued P92B observer",
+      "declaration_comparisons": [
+        {
+          "line": 74,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Factor iff constant on fibres of real surjection; not a computed depth constraint."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEFourObserver.lean",
+      "source_blob": "ddf6d46f46f2fa3005596a2594376930333ff3e5",
+      "assumptions_comparison": "Bool grade combined with fixed AD value",
+      "declaration_comparisons": [
+        {
+          "line": 103,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Four-component observer, not a family of depth coefficients."
+        },
+        {
+          "line": 121,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Commutes on actual quotient map."
+        },
+        {
+          "line": 146,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Ordered AD product and Boolean composition, not context-depth shift."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AAThreeComponentObserver.lean",
+      "source_blob": "3c9360d80b6b79b12882102adc3288b5a66a1275",
+      "assumptions_comparison": "Fixed ((Bool × Int) × Nat) observer",
+      "declaration_comparisons": [
+        {
+          "line": 85,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Combines total Q, grade, backward count."
+        },
+        {
+          "line": 105,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Commutative quotient square."
+        },
+        {
+          "line": 139,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Componentwise composition."
+        },
+        {
+          "line": 161,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Equality iff fixed projections equal; no class faithfulness or weight classification."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEComparison.lean",
+      "source_blob": "7691e28c90b773d900008facaa371385f261c59a",
+      "assumptions_comparison": "Raw AD ordered observer",
+      "declaration_comparisons": [
+        {
+          "line": 79,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "First pair projects to Q and backward count; contexts preserve them. No rho or depth family."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4APLinkedObserverResidue.lean",
+      "source_blob": "8a9280bf8efb26af516c3bdebff2877fa3e1a1cd",
+      "assumptions_comparison": "AD/AH linked fixed structural observers",
+      "declaration_comparisons": [
+        {
+          "line": 163,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Raw linkage descends by quotient induction; unrelated to arbitrary a."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4PCompositionalObserverKernel.lean",
+      "source_blob": "08f13bbe7f1e64aeeeeef7fba9c6a09c1336c7c7",
+      "assumptions_comparison": "North Option Nat observer",
+      "declaration_comparisons": [
+        {
+          "line": 287,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Compositional kernel congruence but no structural factor. Do not confuse compositionality with descent."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4GBooleanQuotientGrading.lean",
+      "source_blob": "0fe6f20a6d44e25060e25698d89b5ea5d8ca1ba2",
+      "assumptions_comparison": "Fixed Bool zero-rotation grade",
+      "declaration_comparisons": [
+        {
+          "line": 128,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Uniqueness of Bool factor agreeing with fixed raw grade."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastTowerNonfaithfulness.lean",
+      "source_blob": "f684d87321b9cbe30efe866f621f36432f8efaf6",
+      "assumptions_comparison": "Actual self-boundary cast route tower",
+      "declaration_comparisons": [
+        {
+          "line": 139,
+          "relation": "prerequisite",
+          "conclusion_comparison": "Tower recursively composes castDepths rfl rfl tree; concrete cast probe, not depth classifier."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4CP92UnitCountObstruction.lean",
+      "source_blob": "d9eab1df9a3a48b70e0b5dacf4d419ce4c82554d",
+      "assumptions_comparison": "Total zero-chain unit count",
+      "declaration_comparisons": [
+        {
+          "line": 154,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Naturality preserves total unitCount by additivity, not per-context signed weight."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BGDepthGeneratingPolynomial.lean",
+      "source_blob": "3b7cd003ee0a8d723e65d259eb94ff2d6d2177c9",
+      "assumptions_comparison": "P92B comparison-witness inversion polynomial; symm multiplies X, route contexts preserve",
+      "declaration_comparisons": [
+        {
+          "line": 276,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Eval at 2 recovers inverse-depth weight, not context-depth charge."
+        },
+        {
+          "line": 469,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Two comparison witnesses agree in N,S,W; depth polynomial distinction at next dimension."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BFDoubleInversionWeightObstruction.lean",
+      "source_blob": "2908b97b9f0dd74865c0a765560766f7a81b4134",
+      "assumptions_comparison": "Nat inverse-depth weight of comparison witnesses; symm doubles, contexts preserve",
+      "declaration_comparisons": [
+        {
+          "line": 68,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Counts original comparison wrappers with inverse depth, not F54 casts/rotations."
+        },
+        {
+          "line": 84,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Additive witness trans."
+        },
+        {
+          "line": 93,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Additive comparison horizontal."
+        },
+        {
+          "line": 112,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P93 four-cell preserves inverse-depth weight."
+        },
+        {
+          "line": 154,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P94 unit four-cell preserves weight."
+        },
+        {
+          "line": 202,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Original wrapper weight 1."
+        },
+        {
+          "line": 209,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Symm doubles, not route context shifts."
+        },
+        {
+          "line": 217,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Phi of symm doubles."
+        },
+        {
+          "line": 227,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Local original-to-phi seam forces three comparison scalars=1."
+        },
+        {
+          "line": 241,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Weight≠1 obstructs local four-cell seam."
+        },
+        {
+          "line": 252,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "North double inverse comparison, not contexted cast."
+        },
+        {
+          "line": 306,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Original/signed counts gate on phi."
+        },
+        {
+          "line": 314,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Gate invariant under P77 four-cell."
+        },
+        {
+          "line": 330,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Count/signed gate descends to P77."
+        },
+        {
+          "line": 344,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Inverse-weight-one gate."
+        },
+        {
+          "line": 351,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Weight gate invariant under P77."
+        },
+        {
+          "line": 365,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Combined gate descends to four-classes."
+        },
+        {
+          "line": 446,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Double-inverse P77 word no seam; higher comparison obstruction."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BJNatDepthWeightedSums.lean",
+      "source_blob": "f042ad47eeee877ff5991b00cd1355ac75514b57",
+      "assumptions_comparison": "Nat coefficients of inverse-depth polynomial of P92B comparisons and P77 four-class quotient",
+      "declaration_comparisons": [
+        {
+          "line": 55,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "toNat coefficient, not chosen a(d)."
+        },
+        {
+          "line": 61,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Cast to Int by nonnegativity; unrelated to castDepths."
+        },
+        {
+          "line": 70,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Symm degree-zero coefficient vanishes."
+        },
+        {
+          "line": 77,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Symm shifts inversion degree, not route-context depth."
+        },
+        {
+          "line": 85,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Coefficient additive under comparison trans."
+        },
+        {
+          "line": 99,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Zero beyond polynomial degree."
+        },
+        {
+          "line": 111,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Finite coefficient support."
+        },
+        {
+          "line": 126,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Eval finite weighted sum x^k."
+        },
+        {
+          "line": 143,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "N finite sum at 1."
+        },
+        {
+          "line": 161,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "S alternating sum at -1."
+        },
+        {
+          "line": 174,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "W powers-of-two sum."
+        },
+        {
+          "line": 191,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P93 four-cell preserves coefficient."
+        },
+        {
+          "line": 200,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P94 four-cell preserves coefficient."
+        },
+        {
+          "line": 209,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P77 four-cell preserves phi coefficient."
+        },
+        {
+          "line": 219,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Lift to P77 comparison four-classes, not GK4E route classes."
+        },
+        {
+          "line": 234,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Cast equals Int coefficient on P77."
+        },
+        {
+          "line": 249,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Equals toNat of Int coefficient."
+        },
+        {
+          "line": 263,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Coefficient zero above degree on P77."
+        },
+        {
+          "line": 279,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Polynomial evaluation as descended coefficient sum."
+        },
+        {
+          "line": 303,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "All coefficients equal iff P77 polynomial equal; not admissibility of a."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK5BHUnitPolynomialWeightOne.lean",
+      "source_blob": "ed15836756f047a4f98239b79a214fb9143df5fe",
+      "assumptions_comparison": "Comparison inverse-depth weight W and polynomial P",
+      "declaration_comparisons": [
+        {
+          "line": 76,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "W=0 or 1 forces P=0 or 1 by witness induction."
+        },
+        {
+          "line": 151,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Zero-weight specialization."
+        },
+        {
+          "line": 160,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "One-weight specialization."
+        },
+        {
+          "line": 170,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "P=1 iff W=1."
+        },
+        {
+          "line": 187,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "W=1 forces N=S=1."
+        },
+        {
+          "line": 205,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Three scalar gates iff W=1."
+        },
+        {
+          "line": 221,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Source comparison gates iff phi polynomial one."
+        },
+        {
+          "line": 238,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Equivalence descends to P77 four-class."
+        },
+        {
+          "line": 253,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Local original-to-phi seam implies W=1."
+        },
+        {
+          "line": 264,
+          "relation": "distinct_scope",
+          "conclusion_comparison": "Scalar blind spot with polynomial separation and no P94 cell, not route-depth."
+        }
+      ]
+    }
+  ],
+  "prerequisite_count": 41,
+  "distinct_scope_count": 82,
+  "unresolved_prior": {
+    "root": 475,
+    "transport": 440
+  },
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "novelty_certified": false,
+  "proof_authority": false,
+  "independent_ci": false
+}
