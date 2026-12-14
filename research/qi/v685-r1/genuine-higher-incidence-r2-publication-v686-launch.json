@@ -1,0 +1,66 @@
+{
+  "schema": "kuuos.qi.v686.reobservation-launch.v1",
+  "status": "V685_PUBLISHED_V686_R1_SANDBOX_IN_PROGRESS",
+  "canonical_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "canonical_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "publication": {
+    "run": 49282708465,
+    "job": 151629374224,
+    "artifact": 16749811234,
+    "size": 941255952,
+    "sha256": "c8d36b3787900de8070611eed423759ddf24a6ff0ffc9929dac6aa03ebfb3f0b",
+    "workflow_success_observed": true,
+    "large_archive_local_download": false,
+    "diagnostics_artifact": 16749816261,
+    "diagnostics_sha256": "214b32aef4ea5a3d0864d018487efe4a1d3f3e15492704fa58586e3589ca59c9"
+  },
+  "catalog": {
+    "run": 49282708583,
+    "artifact": 16749057627,
+    "sha256": "c9af843018d515805275d36a7e8f736f09680753686af7c569e816fef92f935e",
+    "digest": "e3f1dcd2124d0090ce8afb13ae7dd184e2a5de02d955d659b4df0fc4d0bbceaa",
+    "lean_files": 2899,
+    "declaration_previews": 35310,
+    "parse_gaps": 0
+  },
+  "predecessor": {
+    "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+    "packet_artifact": 16732770576,
+    "old_kernel_artifact": 16730193577,
+    "exact_raw_member_hash_matches": 440,
+    "old_theorems": 76,
+    "old_source_local_groups": 27,
+    "new_proof_artifact": 16747520097,
+    "new_theorems": 14,
+    "duplicate_names": 0,
+    "planned_total": 90,
+    "local_archive_crc_tested": true,
+    "old_packet_relabelled": false
+  },
+  "sandbox": {
+    "branch": "validation/qi-v686-higher-incidence-current-kernel-r1-20261214",
+    "head": "b46e3d4d000ebc7279cbab6287bbd699a5c11458",
+    "tree": "ad2b04bd22851987a46a013b87322d2a38c6cfff",
+    "run": 49284553446,
+    "job": 151635705555,
+    "status": "in_progress",
+    "observed_stage": "Retrieve exact published catalog and certified parent evidence",
+    "workflow_blob": "4b59a70ac2ba56278bae1700487dae065d72426b",
+    "script_blob": "e1c0f9eeba7e7bd47b1a46733ebe0ef0a394d529",
+    "unchanged_recovery_helper_blob": "c23a3e9184f2800e0e1669f2807abff693d89f7a",
+    "prior_evaluator_adapted": true,
+    "actual_lean_observed": false,
+    "actual_lean_mcp_observed": false,
+    "independent_ci": false
+  },
+  "boundaries": {
+    "canonical_changed_by_this_launch": false,
+    "new_packet_constructed": false,
+    "proof_authority": false,
+    "novelty_certified": false,
+    "global_strict_three_category_constructed": false,
+    "hyperdescent_proved": false,
+    "historical_unobserved_177_retained": true,
+    "historical_search_hold_groups_retained": 3
+  }
+}
