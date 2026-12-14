@@ -1,0 +1,68 @@
+{
+  "schema": "kuuos.qi.v683.r3.governance.local-byte-audit.v1",
+  "status": "GOVERNANCE_GREEN_EXACT_TEST_MERGE_VERIFIED",
+  "pr": 3765,
+  "base": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "head": "788aa8f9393e4985119d0577b5d58894e7bc82f6",
+  "test_merge": "a0e05a37b8d35c1fde75983ff90479c326f4e79e",
+  "tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "source_blob": "41dbcf612229c1667b9a90cd031afc6400363eac",
+  "run": 49221806028,
+  "completed_utc": "2026-12-14T05:49:00Z",
+  "artifacts": [
+    {
+      "id": 16721655390,
+      "bytes": 25000,
+      "sha256": "7049e2992cc79062d39980cf6e87411b3a3da38a41b35ba24fce5877eb5c1571",
+      "members": 2,
+      "member_map_digest": "e3b78ea961adea93edf626b8408557fa700e1b2ca28e9d50d8bbb63309fc79fd"
+    },
+    {
+      "id": 16721576916,
+      "bytes": 70022,
+      "sha256": "a8e87fb78912d8ff385a2b4ebb5e48c317aa4185eae49af3034d502186c1a88a",
+      "members": 3,
+      "member_map_digest": "3cbdbcaf57a21d059dfce11722d6812de5dae70cbfc49a23ae1bc9ec0b3ae8c1"
+    },
+    {
+      "id": 16721096717,
+      "bytes": 919,
+      "sha256": "43c417f3ea764cf09c55025b3e064145dbc75cf709dca74d887f267da1c6f1e4",
+      "members": 2,
+      "member_map_digest": "b26581d4139911619bf93aa3f845987765b575dbbbc27d4f2bac507799b9d515"
+    },
+    {
+      "id": 16720952440,
+      "bytes": 5158,
+      "sha256": "662f8574f142a4d3666bc39b126ac176ab00c85269eee54c2876856e9230bfd5",
+      "members": 1,
+      "member_map_digest": "90556a59c1a1a7e202c8fa77026d28a2318d048aa85b456e153d9ccc9e2e9e42"
+    },
+    {
+      "id": 16720803147,
+      "bytes": 7264,
+      "sha256": "d2c03d4260634abbcefe85f722059b8a9ae7ffa404aa763e095128ad4930fa30",
+      "members": 2
+    }
+  ],
+  "local_audit": {
+    "zip_sha256_verified": 5,
+    "crc_members": 10,
+    "selection_exact_base_head": true,
+    "check_receipts_same_test_merge": 3,
+    "selection_digest_consistent": "5ecb4daa24c14cc090fde0687654e14027ec661082c9d16adc9f4b1824a509c3",
+    "summary_passed": true,
+    "missing_receipts": 0,
+    "failed_checks": 0,
+    "unknown_paths": 0,
+    "lean_warningAsError": true,
+    "lean_sorryAsError": true,
+    "base_overlay_exact": true,
+    "source_only_target": true,
+    "all_required_jobs_passed": 5,
+    "full_audit": false
+  },
+  "independent_run": 49219795467,
+  "formal_merge": false,
+  "canonical_publication": false
+}
