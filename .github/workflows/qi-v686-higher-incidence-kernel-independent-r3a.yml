@@ -1,0 +1,57 @@
+name: Qi v6.86 R3A independent diagnostic permutation comparison audit
+on:
+  push:
+    branches:
+      - validation/qi-v686-higher-incidence-independent-r3a-comparison-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparison_audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire immutable actual Sandbox and independent evaluation evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/qi-v686-r3a-inputs"
+          o="$RUNNER_TEMP/qi-v686-r3a-audit"
+          mkdir "$a" "$o"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$a/main-before.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/2e2c66b6c31128f6a2e9d1270bd50645545c120a" > "$a/main-commit.json"
+          get() {
+            local n="$1" rid="$2" jid="$3" aid="$4"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid" > "$a/$n-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" > "$a/$n-job.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$a/$n-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$a/$n.zip"
+          }
+          get sandbox 49297420724 151680432738 16762845087
+          get independent 49333811204 151809959462 16784587794
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > "$a/audit-jobs.json"
+          python3 -m py_compile scripts/qi_v686_higher_incidence_kernel_independent_r3a.py
+      - name: Audit both actual 90-theorem runs and prove the one reversible byte permutation
+        run: python3 scripts/qi_v686_higher_incidence_kernel_independent_r3a.py "$PWD" "$RUNNER_TEMP/qi-v686-r3a-inputs" "$RUNNER_TEMP/qi-v686-r3a-audit"
+      - name: Reobserve unchanged canonical scope
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$RUNNER_TEMP/qi-v686-r3a-audit/main-after.json"
+          jq -e '.object.sha == "2e2c66b6c31128f6a2e9d1270bd50645545c120a"' "$RUNNER_TEMP/qi-v686-r3a-audit/main-after.json"
+      - name: Preserve both original diagnostic byte streams and comparison receipt or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v686-independent-r3a-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v686-r3a-audit/
+          if-no-files-found: error
+          retention-days: 30
