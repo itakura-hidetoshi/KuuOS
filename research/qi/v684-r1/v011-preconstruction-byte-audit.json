@@ -1,0 +1,51 @@
+{
+  "schema": "kuuos.qi.v684.v011.preconstruction.byte-audit.v1",
+  "status": "LOCAL_RECONSTRUCTION_NOT_CONSTRUCTION_CI",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "archive_provenance": {
+    "sandbox": {
+      "run": 49234267183,
+      "artifact": 16727459036,
+      "size": 38544336,
+      "sha256": "d578f3fd0b51b93b43577a58968079b9af942866e23c058cfa96610945c8c963",
+      "crc_count": 455
+    },
+    "independent": {
+      "run": 49240449974,
+      "artifact": 16730193577,
+      "size": 38587377,
+      "sha256": "01ebf41c391b934c9a624fb9d7e784fbfabc079c1348b67388c014f2dc939e70",
+      "crc_count": 458
+    },
+    "predecessor_mechanism": {
+      "run": 49202529958,
+      "artifact": 16713576513,
+      "size": 300533,
+      "sha256": "f62abc26ddd492c274d59239956f34a39f6fb487550efee444b23e5117195b76",
+      "crc_count": 55
+    },
+    "catalog": {
+      "run": 49222605686,
+      "artifact": 16721730829,
+      "size": 5093821,
+      "sha256": "e6b140be26cb8d9435a13a00ecac4d069225fe39160ed7848bd879cd5e0e541c",
+      "crc_count": 6
+    }
+  },
+  "sandbox_member_map_digest": "2259a925fc551134848571b95b328f93d97c55f8b39acd4709b227790c698f0e",
+  "independent_member_map_digest": "d7f7fcd0b6553afa227a08e7c9525b60f1249a2a3faf043cd01383c6518c602c",
+  "independent_comparison_digest": "9fb26c75cadc027f19055bacbf44d63beaffb833b863b59fdbf6f81406116dac",
+  "exact_member_map_digest": "4c782c56a84eda6ba90b55724e66cffa245a71321ed433e054f55ff36f6098f9",
+  "exact_members": 440,
+  "source_blobs_verified": 116,
+  "previous_packet_digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+  "local_packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "previous_observations": 68,
+  "selected_observations": 76,
+  "construction_ci": false,
+  "packet_gate_independent_ci": false,
+  "mathematical_review_complete": false,
+  "candidate_generated": false,
+  "proof_authority": false
+}
