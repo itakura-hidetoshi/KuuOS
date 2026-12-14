@@ -1,0 +1,18 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "bounded_cases": 0,
+  "exact_cases": 108,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "normalized_base_pricing_recomputed": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "report_sha256": "c32631ae747950fc9932e16796d310f1dd168fc2046d204b2f001c09dce5db33",
+  "status": "R66_COUPLING_SANDBOX_CERTIFICATES_PASS",
+  "transport_dual_checks": 4776
+}
