@@ -1,0 +1,177 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "cases": 108,
+  "collisions": [
+    {
+      "budget": 16,
+      "collisions": [
+        {
+          "entries": [
+            {
+              "index": 5,
+              "source": "R65"
+            },
+            {
+              "index": 8,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_1"
+        },
+        {
+          "entries": [
+            {
+              "index": 6,
+              "source": "R65"
+            },
+            {
+              "index": 9,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_2"
+        },
+        {
+          "entries": [
+            {
+              "index": 7,
+              "source": "R65"
+            },
+            {
+              "index": 10,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_3"
+        }
+      ],
+      "fee": "0",
+      "prior_id": 2
+    },
+    {
+      "budget": 18,
+      "collisions": [
+        {
+          "entries": [
+            {
+              "index": 6,
+              "source": "R65"
+            },
+            {
+              "index": 10,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_1"
+        },
+        {
+          "entries": [
+            {
+              "index": 7,
+              "source": "R65"
+            },
+            {
+              "index": 11,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_2"
+        },
+        {
+          "entries": [
+            {
+              "index": 8,
+              "source": "R65"
+            },
+            {
+              "index": 12,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_3"
+        },
+        {
+          "entries": [
+            {
+              "index": 9,
+              "source": "R65"
+            },
+            {
+              "index": 13,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_4"
+        }
+      ],
+      "fee": "0",
+      "prior_id": 0
+    },
+    {
+      "budget": 18,
+      "collisions": [
+        {
+          "entries": [
+            {
+              "index": 5,
+              "source": "R65"
+            },
+            {
+              "index": 9,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_1"
+        },
+        {
+          "entries": [
+            {
+              "index": 6,
+              "source": "R65"
+            },
+            {
+              "index": 10,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_2"
+        },
+        {
+          "entries": [
+            {
+              "index": 8,
+              "source": "R65"
+            },
+            {
+              "index": 11,
+              "source": "R66"
+            }
+          ],
+          "id": "PRICE_4"
+        }
+      ],
+      "fee": "1/1024",
+      "prior_id": 0
+    }
+  ],
+  "cross_source_collisions": 10,
+  "execution_permission": false,
+  "failed_archive_sha256": "35e2b4136ebf1234066f4bfde7685cd69630f4223fa9aebbd6f384dc63ab36c9",
+  "failed_boot": "2ac762a8-4cca-443a-8a50-72beb1d10772",
+  "failed_head": "ebe65d8eec4d90723db645e10a9f1978ba137865",
+  "failed_receipt_blob": "95eaa1a8e780529837621d2c43ae56b1edd446d7",
+  "failed_run": 49396074027,
+  "failed_runner": "GitHub Actions 1000449768",
+  "frozen_report_sha256": "c32631ae747950fc9932e16796d310f1dd168fc2046d204b2f001c09dce5db33",
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "old_predicate_rejections": 3,
+  "performance_certified": false,
+  "production_activation": false,
+  "same_source_duplicate_refusals": 108,
+  "source_qualified_passes": 108,
+  "status": "R66_R1_COLUMN_IDENTITY_FAILURE_REPRODUCED"
+}

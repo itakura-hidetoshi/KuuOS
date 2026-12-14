@@ -1,0 +1,20 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "bounded_cases": 0,
+  "constructed_nonextendibility_witnesses": 3,
+  "exact_cases": 108,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "joint_dual_checks": 1467,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "normalized_base_pricing_recomputed": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "r65_global_lifts": 12,
+  "report_sha256": "22d182e71646136a171ee8daf0f3db906a0c64867385b763d706437f1547bd2b",
+  "status": "R67_GLOBAL_SANDBOX_CERTIFICATES_PASS"
+}
