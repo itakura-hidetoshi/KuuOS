@@ -1,0 +1,20 @@
+{
+  "active_now": false,
+  "actual_workers": 0,
+  "adoption": false,
+  "authority": false,
+  "certificate_promoted": false,
+  "exact_members": 119,
+  "execution_permission": false,
+  "failure_stage": "FIXED_NATIVE_WORKTREE_NOT_CREATED",
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "old_plan_blob": "209230dae183cc8b431f3f4eae8f2651c1fbf314",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": 49239787687,
+  "status": "R51_R1_PRE_WORKER_FAILURE_RETAINED",
+  "training_rows_added": 0,
+  "zip_sha256": "5ddff85f2f429a0a9f654067522fff415c9a1478bb791e73c33d1f8db655ad6d"
+}
