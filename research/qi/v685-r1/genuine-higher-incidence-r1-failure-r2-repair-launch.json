@@ -1,0 +1,106 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.r1-failure-r2-repair-launch.v1",
+  "status": "R1_ACTUAL_PROOF_FAILURE_REOBSERVED_R2_STARTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "prior_research_head": "b6cf753825fde470b25c91c3e3017b7396e103dd",
+  "prior": {
+    "run": 49266374956,
+    "head": "72e73b529f8b6103c0cd7fb0eaffc15349690c99",
+    "synthesis_job": 151573081729,
+    "sandbox_job": 151573906144,
+    "synthesis_artifact": {
+      "id": 16741230209,
+      "bytes": 405854,
+      "sha256": "08b817862fe667d6c428bc3ce940c8be87be04f6b0ab691059e5144b7e9a8802",
+      "members": 18,
+      "map_digest": "ac052c440f7972ab5aca88ffa094dc80e4b7f9704912df41343344c11aa8ebb1"
+    },
+    "sandbox_artifact": {
+      "id": 16742171781,
+      "bytes": 854445,
+      "sha256": "400750efa1f72cde1d5df1831e624bb973ecea8810586a835f3e773a2511a5ca",
+      "members": 42,
+      "map_digest": "055a60eef55bd3d74cfa966c9cc5721bf09b5e28401a2c33de6d4be03be0bbdc"
+    },
+    "candidate_digest": "ab1370a3edfd3e6edce52c21d33f1bc8872b79404dcff4c0f6c6948942d4c14c",
+    "source_sha256": "bb54ec78a365dfbc5e4ebcbd1727240503604de5c2627473b8957ff40bf206b7",
+    "source_blob": "535cfe8cace316c171465f87cec62db162600743",
+    "patch_sha256": "4835d3a8527c048a06dd667fefe62fdce909f65e66787a150d3f2262971ccc69",
+    "direct_log_sha256": "684b77bc9e42ad1273d71ababf4d41e36f96e75c8eddf91958a936c09fca0112",
+    "mcp_full_sha256": "4d43abc19a75d5e3cc9a772b8acc426cfe5874da5c045e840c0e4701122e0aeb",
+    "direct_errors": 6,
+    "direct_warning_count": 0,
+    "error_tainted_declarations": 21,
+    "individual_mcp_theorems_completed": 0,
+    "all_45_axiom_observations_agree": true,
+    "dependency_recovery": 75,
+    "dependency_state_stable": true,
+    "local_audit": {
+      "actual_zip_crc_members": 60,
+      "actual_member_sha256_recomputed": true,
+      "all_synthesis_members_equal_in_sandbox": 18,
+      "actual_failure_logs_read": true
+    }
+  },
+  "repair": {
+    "kind": "four localized proof clauses, no statement or assumption change",
+    "source_sha256": "1fbd3bb86263a65aab4f295689cc1bebff99867e848851aadd2c2f99321af7cf",
+    "source_blob": "a9dc969008027760b79c7bab875bbd0b72a047c8",
+    "source_bytes": 19421,
+    "declarations": 45,
+    "theorems": 14,
+    "changes": [
+      {
+        "line": 117,
+        "declaration": "selectedV685Id",
+        "diagnostic": "simp made no progress",
+        "repair": "explicit functor.map_id congrArg and category id_comp/comp_id"
+      },
+      {
+        "line": 198,
+        "declaration": "selectedV685Balance",
+        "diagnostic": "simplified expression still contains selectedV677Weight of actual projected steps",
+        "repair": "compose exact selectedV677WeightStep equations using congrArg"
+      },
+      {
+        "line": 272,
+        "declaration": "selectedV685WitnessEquiv",
+        "diagnostic": "rfl after cases X q fails dependent elimination",
+        "repair": "change to actual dependent structure eta before rfl"
+      },
+      {
+        "line": 313,
+        "declaration": "selectedV685Cone",
+        "diagnostic": "three unused binder errors under warningAsError",
+        "repair": "anonymous binders; retain warningAsError"
+      }
+    ],
+    "actual_lean_run": false
+  },
+  "workflow": {
+    "branch": "validation/qi-v685-genuine-higher-incidence-sandbox-r2-20261214",
+    "head": "6a6592921df704090f0abe1ab6e7b5aee4c0d450",
+    "tree": "cf2bb197ac1cef3012558ac1c22b9e95c4df30ec",
+    "run": 49271301883,
+    "observed_jobs": [
+      {
+        "id": 151589966722,
+        "name": "synthesis",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "submission_blob": "49351e81e73d992bb201a9f7f0484f524d01c388",
+    "wrapper_blob": "984cf67d93e6ab850f9221b1e330f0954d6bb536",
+    "unchanged_evaluator_blob": "e25a989c18f3abbaf3b7edde9a5e2a2fb3a88936",
+    "actual_R1_failure_replay_required": true,
+    "prior_candidate_digest_bound": true,
+    "external_model_called": false
+  },
+  "candidate_acceptance_R2_observed": false,
+  "proof_authority": false,
+  "independent_ci": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}
