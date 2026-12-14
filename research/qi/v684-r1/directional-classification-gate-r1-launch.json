@@ -1,0 +1,41 @@
+{
+  "schema": "kuuos.qi.v684.directional-classification.gate-launch.v1",
+  "status": "PROPOSITION_BOUND_REVIEW_CI_STARTED_NOT_ADMITTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "review_head": "261ea76dd1bf9a6a6420d591a4d92084e06dce41",
+  "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+  "review_inventory": {
+    "library": 234,
+    "anchors": 67,
+    "subject_source_hits": 30,
+    "literal_source_hits": 28,
+    "selected_kernel": 28,
+    "unobserved_kernel": 206,
+    "positive_queries": 11,
+    "no_data_query": 5,
+    "previous_root_unresolved": 475,
+    "previous_transport_unresolved": 440
+  },
+  "gate": {
+    "branch": "validation/qi-v684-directional-classification-gate-r1-20261214",
+    "head": "d3524c31dc98c342223ae8706646a4e322d75476",
+    "tree": "5b375b6a780264b5d5926a8b49586262b57a7f00",
+    "run": 49254207320,
+    "observed_status": "in_progress",
+    "mode": "actual assessment preflight, no provider execution",
+    "job_status": [
+      {
+        "id": 151531612176,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "candidate_generated": false,
+  "provider_called": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
