@@ -1,0 +1,124 @@
+{
+  "schema": "kuuos.qi.v685.formal-merge-audit.v1",
+  "status": "MERGED_CANONICAL_PUBLICATION_PENDING",
+  "research_parent": "0add30bf0a98054c1f6fd252fefabdb31eb3c92d",
+  "source": {
+    "path": "formal/KUOS/Architecture/QiC60GenuineHigherIncidenceDescentV6_85.lean",
+    "blob": "a9dc969008027760b79c7bab875bbd0b72a047c8",
+    "sha256": "1fbd3bb86263a65aab4f295689cc1bebff99867e848851aadd2c2f99321af7cf",
+    "bytes": 19421,
+    "added_lines": 491,
+    "deleted_lines": 0
+  },
+  "certification": {
+    "sandbox_run": 49271301883,
+    "independent_run": 49275041574,
+    "independent_receipt": "430bff71ddbff7ca514de225cda4751aaff1c3dbe617494f46771361d651c81c",
+    "declarations": 45,
+    "theorems": 14,
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "distinct_runner": true,
+    "actual_original_archive_crc_members": 186,
+    "exact_stable_replay_members": 13,
+    "exact_synthesis_members": 27,
+    "leaf_sha256": "0166d7088aa36a9087ae10c34f9b3c6d0409f0e8c9908f48854d3ebeadc2a507",
+    "leaf_byte_equal": true
+  },
+  "governance": {
+    "run": 49279447916,
+    "all_jobs_success": 5,
+    "all_jobs_total": 5,
+    "selection_base": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+    "selection_head": "81b43a237ea90297579b0d63e8c05543c1ef1326",
+    "test_merge": "6fb523baba03c7c4fa49bf3bd169cbdab313d9d2",
+    "selection_digest": "1285da16e9829b2e7950caa71098a0ceab2bd7ef981e7f995ba18b1070b0e9cd",
+    "summary_sha256": "23470a1bc2be8ad43e5bbbef5a726e51c2aa2602a6afe0e2d2e4f85b8ae5d6c5",
+    "checks": [
+      "lean-formal",
+      "kuu-independent-foundation",
+      "workflow-integrity"
+    ],
+    "actual_targeted_lean_build": true,
+    "actual_governance_zip_crc_members": 10,
+    "archives": [
+      {
+        "id": 16749185448,
+        "sha256": "b079d778d7778d27e484c8bda627085bd1941828d4a7a16358ed5650a2626ee2",
+        "members": 2
+      },
+      {
+        "id": 16748377707,
+        "sha256": "06153e5620072fdad9ae76933c18a7ecc3b2c83c4474a4f046ed1944a9019034",
+        "members": 1
+      },
+      {
+        "id": 16747922948,
+        "sha256": "4adc4f4bce835e6f9925a3fdf05403f0288e66b94556030b47425896a13c9288",
+        "members": 2
+      },
+      {
+        "id": 16747664196,
+        "sha256": "cf621ae3b546ca03c6cedc271401a8be1ec898c5eba78f691248edf0e8d4bdff",
+        "members": 3
+      },
+      {
+        "id": 16746613002,
+        "sha256": "2a959618e9a2886fbd96725a2c05a05e799817020a8a84ff1fb031619de65733",
+        "members": 2
+      }
+    ]
+  },
+  "merge": {
+    "pr": 3766,
+    "method": "merge",
+    "sha": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+    "tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+    "parents": [
+      "699921d822f298cb7c7b6a7925963d4df2da4d04",
+      "81b43a237ea90297579b0d63e8c05543c1ef1326"
+    ],
+    "test_merge_tree_equal": true,
+    "merged_at_utc": "2026-12-14T12:08:35Z",
+    "protected_pr_1558_unchanged": true
+  },
+  "post_merge_runs": [
+    {
+      "id": 49282708465,
+      "name": "canonical certified Lean project cache",
+      "status": "in_progress"
+    },
+    {
+      "id": 49282708583,
+      "name": "prior-proof library index",
+      "status": "in_progress"
+    },
+    {
+      "id": 49282708511,
+      "name": "Lean Formal Validation",
+      "status": "in_progress"
+    },
+    {
+      "id": 49282708613,
+      "name": "Runtime Full Check",
+      "status": "in_progress"
+    },
+    {
+      "id": 49282708569,
+      "name": "Sharded Full Governance Audit",
+      "status": "queued"
+    }
+  ],
+  "boundaries": {
+    "canonical_cache_published": false,
+    "full_kernel_packet_reobserved": false,
+    "global_strict_three_category_constructed": false,
+    "hyperdescent_proved": false,
+    "old_kernel_packet_76_retained": true,
+    "unobserved_177_retained": true,
+    "search_hold_groups_retained": 3
+  }
+}
