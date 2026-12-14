@@ -1,0 +1,16 @@
+{
+  "added_paths": [
+    "formal/Kuu/F112/PolygonNativeC60RootLocalContextChargeV6_82.lean"
+  ],
+  "adoption": false,
+  "authority": false,
+  "current_main_gate_unchanged": true,
+  "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+  "fixed_native_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+  "new_main": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "new_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "old_main": "393dbaec6e6cf8edbca0b6d3cbf833ebacb45eb8",
+  "old_tree": "fd7a2f7f19b4857f0b241cd2b6847bf0c7d23aa3",
+  "prior_failure_retained": true,
+  "status": "R42_R2_MAIN_SOURCE_ONLY_REBIND"
+}
