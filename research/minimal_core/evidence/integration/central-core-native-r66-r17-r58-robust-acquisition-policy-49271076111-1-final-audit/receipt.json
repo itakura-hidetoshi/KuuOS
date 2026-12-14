@@ -1,0 +1,34 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "artifact_digest": "ef6aa781c029bbfe72ae316ba7b6d9d87186671db1965e301e48f3f21a6e00e7",
+  "artifact_id": "16743310993",
+  "attempt": "1",
+  "authority": false,
+  "evidence_commit": "31a1152e678c72277546f711dec33e75d3b8fa25",
+  "evidence_tree": "cc0c8259054ca45c88f177365565087e485460e2",
+  "execution_permission": false,
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "43f0585c64e52322178821ce6dcaa17b2e5be4d5106bf94f013274c4bfe85701"
+  },
+  "final_gate_tamper_checks_passed": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "obstruction": "[Errno 2] No such file or directory: 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r58-robust-acquisition-policy-49271076111-1/r58-normal.json'",
+  "performance_certified": false,
+  "production_activation": false,
+  "result_sha256": null,
+  "run_id": "49271076111",
+  "runner": "GitHub Actions 1000449695",
+  "status": "R58_ROBUST_SANDBOX_FAILURE",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "failure",
+    "UPLOAD": "success"
+  },
+  "tested_head": "c4cc8d4ca294ef22f77e38b241bc67ed0ff10578"
+}
