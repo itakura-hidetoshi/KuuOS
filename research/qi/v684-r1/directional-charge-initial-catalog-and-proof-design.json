@@ -1,0 +1,183 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.initial-catalog-and-proof-design.v1",
+  "status": "PRELIMINARY_RETRIEVAL_AND_PROOF_DESIGN_NOT_CERTIFIED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "prior_formal_pr": 3765,
+  "catalog": {
+    "run": 49222605686,
+    "artifact": 16721730829,
+    "size": 5093821,
+    "zip_sha256": "e6b140be26cb8d9435a13a00ecac4d069225fe39160ed7848bd879cd5e0e541c",
+    "crc_members": 6,
+    "member_map_digest": "6390169266c0fcf6ee10568a4db729b81bbe86fdae7ab0feb469a42bd40f63da",
+    "digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+    "digest_recomputed": true,
+    "lean_sources": 2898,
+    "named_previews": 35265,
+    "parse_gaps": 0
+  },
+  "preliminary_retrieval": {
+    "method": "Local unbounded lexical membership replay over downloaded verified catalog. NFKC/casefold/alphanumeric normalization and all terms in name, signature preview or path, as in v0.3. These are preliminary hit inventories, not actual current gate receipts or reviewed declarations.",
+    "groups": [
+      {
+        "terms": [
+          "charge",
+          "context",
+          "word"
+        ],
+        "total_hits": 18,
+        "paths": 2,
+        "sorted_hit_ids_digest": "9cc959aa26372a1c011b498658f07e08786ae099d069b0fcfda836998d5cb12d"
+      },
+      {
+        "terms": [
+          "context",
+          "weight"
+        ],
+        "total_hits": 51,
+        "paths": 15,
+        "sorted_hit_ids_digest": "fba927c2b630c075a4f7699660fd3c6fd4f36fafebb7bbd7e8a29636d5636e95"
+      },
+      {
+        "terms": [
+          "charge",
+          "direction"
+        ],
+        "total_hits": 1,
+        "paths": 1,
+        "sorted_hit_ids_digest": "2cd6b3c3235b990fb5fe4f7566c407df005041097f86ce848dec4b70e6322c86"
+      },
+      {
+        "terms": [
+          "context",
+          "support"
+        ],
+        "total_hits": 74,
+        "paths": 15,
+        "sorted_hit_ids_digest": "b0d264bffc4b74978041955589d89f11a7a9051e442a84e26b733f95e00b2846"
+      },
+      {
+        "terms": [
+          "context",
+          "idempotent"
+        ],
+        "total_hits": 3,
+        "paths": 3,
+        "sorted_hit_ids_digest": "0b921ab637efb42df896759da65b343738f088a1a5a41431bb64f3c722305b99"
+      },
+      {
+        "terms": [
+          "commutation",
+          "context"
+        ],
+        "total_hits": 0,
+        "paths": 0,
+        "sorted_hit_ids_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "terms": [
+          "support",
+          "word"
+        ],
+        "total_hits": 29,
+        "paths": 8,
+        "sorted_hit_ids_digest": "d2d88085d00dabe142bda52eaecd192c086125ba523f9e9bfcebd67c7c0ea5ce"
+      },
+      {
+        "terms": [
+          "charge",
+          "context",
+          "depth"
+        ],
+        "total_hits": 24,
+        "paths": 7,
+        "sorted_hit_ids_digest": "5b343bf55d9759c4c7677df912591049562bdafbaa8f9c60c108fd119a316eb6"
+      },
+      {
+        "terms": [
+          "charge",
+          "naturality",
+          "p92"
+        ],
+        "total_hits": 1,
+        "paths": 1,
+        "sorted_hit_ids_digest": "94c23ae8a369be71b318ba41a591d7df7f69e800540073fdf8576761b29723f5"
+      },
+      {
+        "terms": [
+          "context",
+          "left",
+          "observer",
+          "right"
+        ],
+        "total_hits": 17,
+        "paths": 2,
+        "sorted_hit_ids_digest": "ae91ff5adbef6aaf47505da55b3eb97a82eed61408342b8c8e97a9126f21bdd5"
+      },
+      {
+        "terms": [
+          "context",
+          "descent",
+          "word"
+        ],
+        "total_hits": 27,
+        "paths": 8,
+        "sorted_hit_ids_digest": "a51b167a74f5fad3db917229d3fbe59ed50cfa0033c6d7a60d5b8b68fb102a77"
+      },
+      {
+        "terms": [
+          "charge",
+          "context",
+          "local",
+          "root"
+        ],
+        "total_hits": 10,
+        "paths": 1,
+        "sorted_hit_ids_digest": "cf91c037a65b927f7387c21166a5f449872ff4121afb9578bf5cd46325b98eea"
+      }
+    ],
+    "union_declarations": 234,
+    "union_paths": 57,
+    "sorted_union_id_digest": "c842bf72c0971cb0e5ad7e85037fcfab4a9196ab6ade5a01afcbb01bca7f9349",
+    "reviewed": 0,
+    "zero_hit_is_not_novelty": true
+  },
+  "proof_design": {
+    "prior": "research/qi/v682-r1/context-weight-classification-mathematical-derivation.json",
+    "target": "For word-dependent integer weight w : List Bool → Int on unchanged genuine F54 route-level contexts, uniform preservation at empty prefix on actual north zero-depth self-block family iff w factors through occurring-letter support. Generic soundness at all prefixes and quotient descent; four independent coefficients.",
+    "notation": "L/R are route context constructors, not local rotation chain contexts. support is pair of booleans (contains L, contains R). R(p,chain q)=-w(p)*length(q), R(p,cast)=w(p), trans adds, route contexts append L or R.",
+    "necessity": "Reuse NativeV683NorthTree. Define T_s and C_s : Route T_s T_s by recursion on suffix s: base T=t=northHexagonNativeUnit 0 and cast; L::s node(T_s,t) and leftContext C_s t; R::s node(t,T_s) and rightContext t C_s. Prove R(p,C_s)=w(p++s) for all p. Define prefix-uniform P92 soundness P(p), start with .original and use actual left and right contexts to obtain P(p++[L]) and P(p++[R]); use reverse-list induction or a proved snoc induction, no untyped indices. Put C_s in each of three actual P92 assocNaturality inputs and use actual chain(refl t) for other two. Both associators have one cast and one edge at same prefix. This gives w(p++LL++s)=w(p++L++s), w(p++LR++s)=w(p++RL++s), w(p++R++s)=w(p++RR++s).",
+    "normalization_refinement": "Avoid generic sorting machinery: define four support states and rep([],L,R,LR). Induct on suffix s with arbitrary prefix p, rewrite w(p++[head]++tail) via IH at extended prefix; canonical tail rep is one of four lists. For each head and support state (8 cases), reduce head::rep(tail) with contextual idempotence and swap to rep(s). E.g. RLR→LRR→LR. Thus w(p++s)=w(p++rep(s)), and empty prefix yields support factor. Preserve the p/s context in equations.",
+    "sufficiency": "Prefer a function-valued route induction over finite support state: for fixed coefficient map c : Bool×Bool→Int define weighted observer at state (l,r); left context sets l=true, right sets r=true. Show agreement with w(p) where w is support-constant. Then all original F55 and seam cases by additive identities/induction as in certified GK4W. Actual P92 naturality uses state equations updateL(updateL s)=updateL s; updateR(updateR s)=updateR s; updateR(updateL s)=updateL(updateR s); source/target assoc evaluates zero. Reuse GK4N factor criterion. This avoids repeated word concatenation arithmetic in 35 constructor clauses, without changing the grammar.",
+    "independence": "At common balanced physical self-tree B=node(node t t)(node t t), use actual root cast of B, leftContext of cast of node t t with right node, rightContext analog, and leftContext(rightContext t cast(t),node t t). Each uses one cast at exactly [],L,R,LR, with identical source and target B. The four resulting values are the four coefficients, giving uniqueness for this family. No equality or noncomparison inferred from unrelated observer equality.",
+    "depth_compatibility": "For w(p)=a(length p) and positive tail constant, route induction gives equality to merged nativeV683DepthCharge at matching prefix length; all three nonempty coefficients equal. Optional decomposition: total Q, root rho, two new support-only indicators; mixed equals Q-rho-left-right. Do not claim new indicators certified.",
+    "observed_basis": [
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+        "blob": "41dbcf612229c1667b9a90cd031afc6400363eac"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4WCastChargeInvariant.lean",
+        "blob": "ae2fd0f9005465a83d76d1d1105c641870ee48c9"
+      },
+      {
+        "path": "formal/Kuu/F112/PolygonNativeF55P94DK5TypedStructuralSeam.lean",
+        "blob": "029f63ffaa5d871edff0ac8d5fd14e15dfae5fb6"
+      }
+    ]
+  },
+  "obstructions": {
+    "old_kernel_packet_current_scope": false,
+    "requires_new_kernel_reobservation": true,
+    "unreviewed_preliminary_hits": 234,
+    "old_root_unresolved": 475,
+    "old_transport_unresolved": 440,
+    "cache_publication": "in_progress_at_last_observation",
+    "actual_request_review": false
+  },
+  "candidate_generated": false,
+  "new_lean_execution": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
