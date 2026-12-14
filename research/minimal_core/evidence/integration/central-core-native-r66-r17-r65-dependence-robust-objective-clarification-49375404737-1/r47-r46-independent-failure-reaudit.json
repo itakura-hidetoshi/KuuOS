@@ -1,0 +1,16 @@
+{
+  "actual_outer_restore_required": true,
+  "failed_archive_members": 64,
+  "failed_archive_sha256": "ff6d0e9e2444285eb5e5d9bed73317586b856a135f281631d6e491ff3a8e87e9",
+  "failed_ci_conclusion": "failure",
+  "failed_receipt_hashes": 63,
+  "failed_run": 49206727798,
+  "failed_trial_training_rows_added": 0,
+  "historical_failure_unchanged": true,
+  "historical_nested_reconstruction_pass": true,
+  "historical_standalone_inner_receipt_present": false,
+  "old_missing_inner_receipt_reproduced": true,
+  "status": "R46_INDEPENDENT_R1_FAILURE_REAUDITED",
+  "synthetic_receipt_created": false,
+  "tampered_outer_restore_refused": true
+}

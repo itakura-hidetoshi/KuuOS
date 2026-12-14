@@ -1,0 +1,473 @@
+{
+  "active_now": false,
+  "actual_acquisition_cost": "NO_DATA",
+  "actual_dispatch_allowed": false,
+  "actual_future_review_executed": false,
+  "actual_probability_model": "NO_DATA",
+  "actual_review_ready": false,
+  "adoption": false,
+  "analytic_erasure_checks": 72,
+  "authority": false,
+  "boot": "807f01f3-ebfa-4006-ab46-fee1cf0fc321",
+  "current_main_certified": false,
+  "cycle9_executed": false,
+  "dependence_identified": false,
+  "distinct_bellman_weights_checked": 366,
+  "exact_cases_checked": 360,
+  "execution_permission": false,
+  "fresh": {
+    "active_now": false,
+    "actual_acquisition_cost": "NO_DATA",
+    "actual_dispatch_allowed": false,
+    "actual_future_review_executed": false,
+    "actual_probability_model": "NO_DATA",
+    "actual_review_ready": false,
+    "adoption": false,
+    "analytic_erasure_checks": 36,
+    "authority": false,
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "distinct_bellman_weights": 183,
+    "exact_cases": 180,
+    "execution_permission": false,
+    "fee_summary": [
+      {
+        "fee": "0",
+        "query_used": 6,
+        "strict_improvement": 6
+      },
+      {
+        "fee": "1/1024",
+        "query_used": 4,
+        "strict_improvement": 4
+      },
+      {
+        "fee": "1/64",
+        "query_used": 1,
+        "strict_improvement": 1
+      }
+    ],
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "group_cases": 36,
+    "mandatory_cases": 72,
+    "method": "INDEPENDENT_NORMALIZED_POSTERIOR_LOSS_BELLMAN_AND_SIGNAL_DISINTEGRATION_WEAK_DUALITY",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_columns": 12,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "objective_weight_authorized": false,
+    "optional_cases": 108,
+    "performance_certified": false,
+    "positive_improvement_cases": [
+      {
+        "action_probabilities": {
+          "ERASURE": "4487145857836475/17099937194783882",
+          "NOISY": "12612791336947407/17099937194783882",
+          "SKIP": "0"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "0",
+        "improvement": "3677347817654867437164232977047760765435/99089664118471531358383480896050947948544",
+        "prior_id": 0,
+        "value": "153141472730503211468913/4590229438453172186120192"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "4487145857836475/17099937194783882",
+          "NOISY": "12612791336947407/17099937194783882",
+          "SKIP": "0"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "1/1024",
+        "improvement": "3509205736154893663705098560823459414523/99089664118471531358383480896050947948544",
+        "prior_id": 0,
+        "value": "160930486238725378492529/4590229438453172186120192"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "0",
+          "NOISY": "16817055115929876/21304200973766351",
+          "SKIP": "4487145857836475/21304200973766351"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "1/64",
+        "improvement": "311747043335835130191543917277925441731/30863068307743017228243383667148873269248",
+        "prior_id": 0,
+        "value": "86315078347316975136123/1429700725777153617035264"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "529931221529/11661714700825",
+          "NOISY": "11131783479296/11661714700825",
+          "SKIP": "0"
+        },
+        "baseline": "4367839590830933827/16163756371963077984256",
+        "budget": 16,
+        "fee": "0",
+        "improvement": "105117965088236759052597944181643/753988461213902373572456412400844800",
+        "prior_id": 2,
+        "value": "13103518772492801481/100173366510651598438400"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "58416552574135703068/81838437603970125479",
+          "NOISY": "23421885029834422411/81838437603970125479",
+          "SKIP": "0"
+        },
+        "baseline": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "19214400513800807740164911578577909508537527013945789175/4595330841935816132499768801281360149949432438690244722688",
+        "prior_id": 0,
+        "value": "359526632183015131395298546036744915/47176647308521400909425678328635850752"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "58416552574135703068/81838437603970125479",
+          "NOISY": "23421885029834422411/81838437603970125479",
+          "SKIP": "0"
+        },
+        "baseline": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "13442428793405614930895622423674613729921677739194731255/4595330841935816132499768801281360149949432438690244722688",
+        "prior_id": 0,
+        "value": "418782925906827674890653756887376595/47176647308521400909425678328635850752"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "66255719943157/138479889992693",
+          "NOISY": "72224170049536/138479889992693",
+          "SKIP": "0"
+        },
+        "baseline": "246858086341805189/1373957420314200637440",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "60928561249500260300618327247433/761061889679019051361540870168903680",
+        "prior_id": 2,
+        "value": "3702871295127077835/37172912417018382123008"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "8840498483865647/21870357178441373",
+          "NOISY": "13029858694575726/21870357178441373",
+          "SKIP": "0"
+        },
+        "baseline": "13670977690140514259483/524612838638851163422720",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "1109465074076830027130612790893525869067/91787761291421633872514248438700289556480",
+        "prior_id": 3,
+        "value": "41012933070421542778449/2935389651038891665260544"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "8840498483865647/21870357178441373",
+          "NOISY": "13029858694575726/21870357178441373",
+          "SKIP": "0"
+        },
+        "baseline": "13670977690140514259483/524612838638851163422720",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "966425220027984781481409546605417079307/91787761291421633872514248438700289556480",
+        "prior_id": 3,
+        "value": "45587374165329639978577/2935389651038891665260544"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "14208352003803833/57695086027238030",
+          "NOISY": "43486734023434197/57695086027238030",
+          "SKIP": "0"
+        },
+        "baseline": "193752374786011572756291/4825358043957616162373632",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "47634093828705275084307290921752342743441/2227195579666877536041564241052558876999680",
+        "prior_id": 6,
+        "value": "581257124358034718268873/30974813453361738007183360"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "14208352003803833/57695086027238030",
+          "NOISY": "43486734023434197/57695086027238030",
+          "SKIP": "0"
+        },
+        "baseline": "193752374786011572756291/4825358043957616162373632",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "6259961496417959783996938981758252602279/318170797095268219434509177293222696714240",
+        "prior_id": 6,
+        "value": "90615076918394508402607/4424973350480248286740480"
+      }
+    ],
+    "pricing_rounds": 192,
+    "production_activation": false,
+    "query_used_cases": 11,
+    "signal_policy_checks": 2772,
+    "stochastic_independence_certified": false,
+    "strict_net_improvement_cases": 11,
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true
+  },
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "group_cases_checked": 72,
+  "independent_tamper_refusals": true,
+  "input_sha256": "69f044963334c134516bc4ee64359a826d6c22753c51402f2a9c36f68d65cebc",
+  "main_context": {
+    "active_now": false,
+    "added_blob": "a9dc969008027760b79c7bab875bbd0b72a047c8",
+    "added_lines": 491,
+    "added_path": "formal/KUOS/Architecture/QiC60GenuineHigherIncidenceDescentV6_85.lean",
+    "adoption": false,
+    "authority": false,
+    "current_main_certified": false,
+    "execution_permission": false,
+    "existing_files_changed": 0,
+    "existing_files_deleted": 0,
+    "fixed_native_root": "78697db8eae1471c7291e5d3c8d204175c529a73",
+    "fixed_native_root_tree": "f2d111b66287503712e4722eb736583a3f1213d7",
+    "future_only": true,
+    "historical_main": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+    "historical_main_pins_retained": true,
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_main_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+    "observed_main": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+    "old_main_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+    "performance_certified": false,
+    "production_activation": false,
+    "scope": "EXACT_SOURCE_ONLY_ADDITION_FIXED_NATIVE_ROOT_UNCHANGED",
+    "status": "R60_EXACT_MAIN_CONTEXT_TRANSITION"
+  },
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_column_checks": 24,
+  "new_native_workers": 0,
+  "new_observation_clusters": 0,
+  "objective_weight_authorized": false,
+  "performance_certified": false,
+  "pricing_rounds_checked": 384,
+  "prior_git_archives_reaudited": 55,
+  "production_activation": false,
+  "raw_failure_artifacts": 1,
+  "report_sha256": "ed6e4e92778e0f0d3843bde785f0132e0d2ddabf14723fe9ea4a84518fe857de",
+  "run_id": 49375404737,
+  "runner": "GitHub Actions 1000449761",
+  "sandbox": {
+    "active_now": false,
+    "actual_acquisition_cost": "NO_DATA",
+    "actual_dispatch_allowed": false,
+    "actual_future_review_executed": false,
+    "actual_probability_model": "NO_DATA",
+    "actual_review_ready": false,
+    "adoption": false,
+    "analytic_erasure_checks": 36,
+    "authority": false,
+    "cycle9_executed": false,
+    "dependence_identified": false,
+    "distinct_bellman_weights": 183,
+    "exact_cases": 180,
+    "execution_permission": false,
+    "fee_summary": [
+      {
+        "fee": "0",
+        "query_used": 6,
+        "strict_improvement": 6
+      },
+      {
+        "fee": "1/1024",
+        "query_used": 4,
+        "strict_improvement": 4
+      },
+      {
+        "fee": "1/64",
+        "query_used": 1,
+        "strict_improvement": 1
+      }
+    ],
+    "future_only": true,
+    "global_action": "NO_CHANGE",
+    "group_cases": 36,
+    "mandatory_cases": 72,
+    "method": "INDEPENDENT_NORMALIZED_POSTERIOR_LOSS_BELLMAN_AND_SIGNAL_DISINTEGRATION_WEAK_DUALITY",
+    "model_calibrated": false,
+    "native_whole_cycle_executed": false,
+    "new_columns": 12,
+    "new_native_workers": 0,
+    "new_observation_clusters": 0,
+    "objective_weight_authorized": false,
+    "optional_cases": 108,
+    "performance_certified": false,
+    "positive_improvement_cases": [
+      {
+        "action_probabilities": {
+          "ERASURE": "4487145857836475/17099937194783882",
+          "NOISY": "12612791336947407/17099937194783882",
+          "SKIP": "0"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "0",
+        "improvement": "3677347817654867437164232977047760765435/99089664118471531358383480896050947948544",
+        "prior_id": 0,
+        "value": "153141472730503211468913/4590229438453172186120192"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "4487145857836475/17099937194783882",
+          "NOISY": "12612791336947407/17099937194783882",
+          "SKIP": "0"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "1/1024",
+        "improvement": "3509205736154893663705098560823459414523/99089664118471531358383480896050947948544",
+        "prior_id": 0,
+        "value": "160930486238725378492529/4590229438453172186120192"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "0",
+          "NOISY": "16817055115929876/21304200973766351",
+          "SKIP": "4487145857836475/21304200973766351"
+        },
+        "baseline": "51047157576834403822971/724342310367502190772224",
+        "budget": 16,
+        "fee": "1/64",
+        "improvement": "311747043335835130191543917277925441731/30863068307743017228243383667148873269248",
+        "prior_id": 0,
+        "value": "86315078347316975136123/1429700725777153617035264"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "529931221529/11661714700825",
+          "NOISY": "11131783479296/11661714700825",
+          "SKIP": "0"
+        },
+        "baseline": "4367839590830933827/16163756371963077984256",
+        "budget": 16,
+        "fee": "0",
+        "improvement": "105117965088236759052597944181643/753988461213902373572456412400844800",
+        "prior_id": 2,
+        "value": "13103518772492801481/100173366510651598438400"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "58416552574135703068/81838437603970125479",
+          "NOISY": "23421885029834422411/81838437603970125479",
+          "SKIP": "0"
+        },
+        "baseline": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "19214400513800807740164911578577909508537527013945789175/4595330841935816132499768801281360149949432438690244722688",
+        "prior_id": 0,
+        "value": "359526632183015131395298546036744915/47176647308521400909425678328635850752"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "58416552574135703068/81838437603970125479",
+          "NOISY": "23421885029834422411/81838437603970125479",
+          "SKIP": "0"
+        },
+        "baseline": "662705396866252476884991356367217265/56151253328825630109307152780201295872",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "13442428793405614930895622423674613729921677739194731255/4595330841935816132499768801281360149949432438690244722688",
+        "prior_id": 0,
+        "value": "418782925906827674890653756887376595/47176647308521400909425678328635850752"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "66255719943157/138479889992693",
+          "NOISY": "72224170049536/138479889992693",
+          "SKIP": "0"
+        },
+        "baseline": "246858086341805189/1373957420314200637440",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "60928561249500260300618327247433/761061889679019051361540870168903680",
+        "prior_id": 2,
+        "value": "3702871295127077835/37172912417018382123008"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "8840498483865647/21870357178441373",
+          "NOISY": "13029858694575726/21870357178441373",
+          "SKIP": "0"
+        },
+        "baseline": "13670977690140514259483/524612838638851163422720",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "1109465074076830027130612790893525869067/91787761291421633872514248438700289556480",
+        "prior_id": 3,
+        "value": "41012933070421542778449/2935389651038891665260544"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "8840498483865647/21870357178441373",
+          "NOISY": "13029858694575726/21870357178441373",
+          "SKIP": "0"
+        },
+        "baseline": "13670977690140514259483/524612838638851163422720",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "966425220027984781481409546605417079307/91787761291421633872514248438700289556480",
+        "prior_id": 3,
+        "value": "45587374165329639978577/2935389651038891665260544"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "14208352003803833/57695086027238030",
+          "NOISY": "43486734023434197/57695086027238030",
+          "SKIP": "0"
+        },
+        "baseline": "193752374786011572756291/4825358043957616162373632",
+        "budget": 18,
+        "fee": "0",
+        "improvement": "47634093828705275084307290921752342743441/2227195579666877536041564241052558876999680",
+        "prior_id": 6,
+        "value": "581257124358034718268873/30974813453361738007183360"
+      },
+      {
+        "action_probabilities": {
+          "ERASURE": "14208352003803833/57695086027238030",
+          "NOISY": "43486734023434197/57695086027238030",
+          "SKIP": "0"
+        },
+        "baseline": "193752374786011572756291/4825358043957616162373632",
+        "budget": 18,
+        "fee": "1/1024",
+        "improvement": "6259961496417959783996938981758252602279/318170797095268219434509177293222696714240",
+        "prior_id": 6,
+        "value": "90615076918394508402607/4424973350480248286740480"
+      }
+    ],
+    "pricing_rounds": 192,
+    "production_activation": false,
+    "query_used_cases": 11,
+    "signal_policy_checks": 2772,
+    "stochastic_independence_certified": false,
+    "strict_net_improvement_cases": 11,
+    "total_cpu_budget_authorized": false,
+    "unique_runner_clusters": 19,
+    "unrestricted_dependence_bounds_retained": true
+  },
+  "sandbox_boot": "b4ce5ea7-3dad-413e-9a9c-7d87ba140b8c",
+  "sandbox_run": 49297246585,
+  "sandbox_runner": "GitHub Actions 1000449749",
+  "signal_policy_checks": 5544,
+  "status": "R63_INDEPENDENT_ROBUST_OBJECTIVE_CLARIFICATION_PASS",
+  "stochastic_independence_certified": false,
+  "strict_net_improvement_checks": 22,
+  "total_cpu_budget_authorized": false,
+  "unique_runner_clusters": 19,
+  "unrestricted_dependence_bounds_retained": true
+}

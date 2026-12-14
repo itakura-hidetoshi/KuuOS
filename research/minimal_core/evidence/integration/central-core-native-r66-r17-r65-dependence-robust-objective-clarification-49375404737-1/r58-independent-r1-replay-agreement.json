@@ -1,0 +1,13 @@
+{
+  "all_nonidentity_fields_equal": true,
+  "authority": false,
+  "execution_permission": false,
+  "new_boot": "807f01f3-ebfa-4006-ab46-fee1cf0fc321",
+  "new_run": 49375404737,
+  "new_runner": "GitHub Actions 1000449761",
+  "old_boot": "c78f2859-6170-4215-8ac1-1449eebca5e1",
+  "old_run": 49273812568,
+  "old_runner": "GitHub Actions 1000449701",
+  "original_independent_receipt": false,
+  "status": "R58_INDEPENDENT_R1_NUMERICAL_AGREEMENT"
+}
