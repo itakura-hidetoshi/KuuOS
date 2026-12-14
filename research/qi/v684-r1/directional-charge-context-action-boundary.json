@@ -1,0 +1,35 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.context-action-boundary.v1",
+  "status": "MATHEMATICAL_DERIVATION_NOT_LEAN_CERTIFIED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "source_basis": [
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60AQFullPentagonPhysicalNativeGK4PCompositionalObserverKernel.lean",
+      "blob": "08f13bbe7f1e64aeeeeef7fba9c6a09c1336c7c7"
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeC60DepthContextChargeV6_83.lean",
+      "blob": "41dbcf612229c1667b9a90cd031afc6400363eac"
+    }
+  ],
+  "derived_obstruction": {
+    "coefficients": {
+      "empty": 0,
+      "L": 0,
+      "R": 1,
+      "LR": 2
+    },
+    "routes": "t=northHexagonNativeUnit 0; x=node t t. u=root cast x, v=leftContext(cast t,t), both actual self-routes at x. Scalar empty-prefix charges both zero. rightContext(t,u) and rightContext(t,v) are both self-routes at node t x and evaluate to 1 and 2 respectively.",
+    "conclusion": "If the proposed support-weighted readout is constructed, this example disproves a right context action on scalar values alone satisfying the GK4P map_rightContext law for this choice of weights. No actual witness between u and v is asserted. Does not contradict scalar soundness on actual comparisons."
+  },
+  "refinement": {
+    "vector": "Use signed support counts (q_empty,q_L,q_R,q_LR) in Int^4, each a basis-weight observer. trans componentwise add.",
+    "left_action": "(e,l,r,m) -> (0,e+l,0,r+m)",
+    "right_action": "(e,l,r,m) -> (0,0,e+r,l+m)",
+    "laws": "Both endomorphisms idempotent and commute; scalar evaluation is dot product against four coefficients. Actual F54 comparison soundness still requires genuine proof as planned. Vector observation retains sufficient coordinate information for contexts; only conditional potential use of existing GK4P/GK4Q after proofs."
+  },
+  "no_new_lean_execution": true,
+  "candidate_generated": false,
+  "proof_authority": false
+}

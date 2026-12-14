@@ -1,0 +1,46 @@
+{
+  "schema": "kuuos.qi.v684.r1-failure-r2-repair.v1",
+  "status": "R1_RECEIPT_LABEL_FAILURE_R2_STARTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "r1": {
+    "run": 49223546893,
+    "head": "da7252085549d8ad9484686a39eaecb511f0df35",
+    "job": 151430502286,
+    "runner": 1000449631,
+    "finished_utc": "2026-12-14T06:03:49Z",
+    "artifact": 16721358278,
+    "bytes": 8406,
+    "zip_sha256": "83b09c870c463cc586d10f842f39d7b41f3c80c46ec560aeb8b130da8487142b",
+    "crc_members": 15,
+    "member_map_digest": "0d0f1b54d1c1453028a5d361f464931b484f343df58ef2dea8230ab72dcb8522",
+    "failure_member_sha256": "2c799f3266348baae210329b29e829bce1156644e91e5b1e66baa34c21a32228",
+    "obstruction": "RuntimeError('HOLD: v6.83 independent proof')",
+    "lean_reobservation_attempted": false,
+    "cache_and_import_success": true
+  },
+  "cause": {
+    "script_blob": "9d934bc8d653f5b110c68a579c90a496bf757f56",
+    "line": 87,
+    "wrong_expected_status": "QI_V684_R3_INDEPENDENT_GREEN",
+    "actual_historical_status": "QI_V683_R3_INDEPENDENT_GREEN",
+    "historical_receipt_digest": "bf927f9a2484e5082679913aa656da40b4e84afdc8af9b0219de09e4d23dc37c",
+    "receipt_digest_recomputed": true,
+    "all_other_predicates_true_on_downloaded_receipt": true,
+    "old_raw_output_map_count": 411,
+    "old_raw_output_map_digest": "bc1c43af34d85bc4bee94ba9096141428b84ddabff7d30e2cbcb2f5e714f71a4",
+    "old_direct_group_inventory": 26
+  },
+  "r2": {
+    "head": "85eaec6779cd5b334751b1f7d4115342008b2caa",
+    "tree": "222bfe3715074f8226827f38a117c03ce394304a",
+    "branch": "validation/qi-v684-directional-charge-current-kernel-r2-20261214",
+    "run": 49234267183,
+    "observed_status": "in_progress",
+    "repair": "Exact one historical-label predicate substitution. R1 and old proof receipts unchanged; separate pre-audit checks R1 raw failure and equality of all other script bytes.",
+    "expected_observations": 76
+  },
+  "candidate_generated": false,
+  "proof_authority": false,
+  "independent_ci": false
+}
