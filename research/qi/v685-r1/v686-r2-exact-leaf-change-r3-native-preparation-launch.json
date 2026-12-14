@@ -1,0 +1,73 @@
+{
+  "schema": "kuuos.qi.v686.r2-failure-r3-native-leaf-preparation.v1",
+  "status": "R2_EXACT_LEAF_CHANGE_REOBSERVED_R3_NATIVE_PREPARATION_STARTED",
+  "canonical_head": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "canonical_tree": "fa7121b00e960cc65cb8240ebe30a23e985cde9b",
+  "r2": {
+    "run": 49291070124,
+    "job": 151658346164,
+    "runner": 1000449746,
+    "head": "1bdf13521fc55f02f93cb44ce4243e7fcf1f848c",
+    "artifact": 16754219664,
+    "zip_bytes": 62764849,
+    "zip_sha256": "07f49aadfabfaaf9ebd5ab04d30004760dd41a9c8ef7d3481b159b5358e86f50",
+    "crc_members": 445,
+    "member_map_digest": "7ab294d95c0c7d5341949753be8050376e8ffc05ecae38c4489f806837398f89",
+    "actual_zip_crc_and_member_sha256_recomputed": true,
+    "checkpoint_count": 87,
+    "direct_count": 90,
+    "old_mcp_count": 76,
+    "new_diagnostic_type_count": 14,
+    "direct_digest": "efe00c5893e828eef97140aea7683f62788215cb96cf82c2e225571301a2652c",
+    "failure": "HOLD: input stability selected modules at mcp-diagnostics-27; exact differences preserved",
+    "checkpoint_sha256": "d5f7f9b01d6af10c7a47ae05d1c3949bb262735bd7d4e1658194989db95f9cce",
+    "diagnostic_sha256": "94ecbe92f81de32867f88458a376a6ea19ded6403e6fb7f9100b3e50e2daea24",
+    "changed_path": "formal/KUOS/Architecture/QiC60GenuineHigherIncidenceDescentV6_85.lean",
+    "source_sha256": "1fbd3bb86263a65aab4f295689cc1bebff99867e848851aadd2c2f99321af7cf",
+    "source_unchanged": true,
+    "other_selected_inputs_unchanged": 27,
+    "tracked_clean": true,
+    "leaf_before_sha256": "0166d7088aa36a9087ae10c34f9b3c6d0409f0e8c9908f48854d3ebeadc2a507",
+    "leaf_after_sha256": "b155be0ed1acb35def4cdc986f6b1d8e3dd738976aa27039478f52a990b9a6ab",
+    "mechanism_hypothesis": "missing native Lake-managed build artifacts after standalone certified leaf insertion",
+    "mechanism_certified": false,
+    "sandbox_success": false
+  },
+  "r3": {
+    "branch": "validation/qi-v686-higher-incidence-current-kernel-r3-20261214",
+    "head": "7406218bd5438f25445cb099754282b5cb86183f",
+    "tree": "7fae48c55dc56388587cac30ab3be2ab70b34594",
+    "run": 49297420724,
+    "observed_jobs": [
+      {
+        "id": 151680432738,
+        "status": "in_progress",
+        "conclusion": null,
+        "active_steps": [
+          "Retrieve exact published catalog and certified parent evidence"
+        ]
+      }
+    ],
+    "script_blob": "f72f7a85541190d2a02a2895439212d836f81023",
+    "workflow_blob": "e88a17ce6a9f6cff01e4a0650e4225351409bb1f",
+    "requires_r1_r2_full_byte_reassessment": true,
+    "prepare_absent_native_leaf_via_actual_mcp_before_freezing_inputs": true,
+    "standalone_leaf_installation_removed": true,
+    "require_existing_leaf_and_historical_inputs_unchanged": true,
+    "exact_r2_diagnostics_required": true,
+    "original_stability_predicates_retained": true,
+    "require_90_fresh_direct_and_mcp_observations_equal_r1": true,
+    "leaf_byte_equality_to_historical_standalone_not_proof_requirement": true,
+    "actual_new_Lean_observation_complete": false
+  },
+  "boundaries": {
+    "theorem_changes": 0,
+    "assumption_changes": 0,
+    "canonical_changed": false,
+    "predecessor_packet_76_maintained": true,
+    "new_packet_90_certified": false,
+    "independent_ci": false,
+    "proof_authority": false,
+    "hyperdescent_proved": false
+  }
+}
