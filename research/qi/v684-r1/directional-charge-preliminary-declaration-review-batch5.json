@@ -1,0 +1,360 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.preliminary-declaration-review-batch5.v1",
+  "status": "PARTIAL_PRELIMINARY_CATALOG_REVIEW_NOT_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "catalog_digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+  "worklist": {
+    "artifact": 16730193577,
+    "sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+    "order": "actual R2 worklist zero based; SHA256 canonical JSON of full row subsets"
+  },
+  "method": "Read exact fixed-main GitHub MCP source excerpts covering signatures and available proof clauses; independently computed actual ZIP worklist row subset hashes; preliminary scope comparison only, not exhaustive proof body/dependency review or novel theorem admission.",
+  "reviewed_files": [
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77EightObservationSixthAncestorResidualV5_61.lean",
+      "source_blob": "11751ff9e42f8dd7f4b13733d9d0e6e073c3166a",
+      "actual_worklist_row_subset_digest": "0d81abc2606a49bb48a475624e0b486d438f2465bb609da8db14edc7bc2b760b",
+      "assumptions_comparison": "Exact dependent 18D raw witnesses in one 17D endpoint fiber, eight established observables",
+      "comparisons": [
+        {
+          "worklist_index": 12,
+          "line": 57,
+          "declaration": "selectedRawEightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Eight raw equalities define a signature, including trace, reversal, adjacency, top and ancestor counts; no F54 context-support weight."
+        },
+        {
+          "worklist_index": 13,
+          "line": 70,
+          "declaration": "selectedRawEightSignature_toObservation",
+          "relation": "distinct",
+          "conclusion_comparison": "Given all eight raw equalities, product extensionality gives equality of the established quotient observation; not a converse or completeness."
+        },
+        {
+          "worklist_index": 14,
+          "line": 167,
+          "declaration": "selectedEightTowerShift_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "The actual sixth-residual N-to-N pair has identical eight signatures, using typed tower/count bridges."
+        },
+        {
+          "worklist_index": 15,
+          "line": 224,
+          "declaration": "selectedRawEightSignature_rightChain",
+          "relation": "distinct",
+          "conclusion_comparison": "Given same-fiber suffix signature equality and a supplied prefix M, chain preserves the eight equalities; not route-level L/R commutation."
+        },
+        {
+          "worklist_index": 16,
+          "line": 258,
+          "declaration": "selectedEightTowerFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Instantiates the chain theorem with actual sixth-residual suffixes in any supplied fiber."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77ExactNineteenUnitNormalFormV5_48.lean",
+      "source_blob": "03af0dffc5e7ba022c47a4f6941177231cd1e7bc",
+      "actual_worklist_row_subset_digest": "0dc74bc6425d938da48e93e97bc2a0f27e831b803f1ac263d08d2f7aa7b73cfa",
+      "assumptions_comparison": "SelectedLocalNineteen quotient and certified raw normalization in exact original endpoint fiber",
+      "comparisons": [
+        {
+          "worklist_index": 17,
+          "line": 109,
+          "declaration": "selectedNineteenNormal_idempotent",
+          "relation": "distinct",
+          "conclusion_comparison": "Idempotence follows from normalization respecting the genuine comparison to the normal representative, not idempotence of F54 context occurrence labels."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77FullDoubleInfiniteOrderedRunResidualV5_69.lean",
+      "source_blob": "c5a087661ba9c903a2d3eb35ef8adeb9857c12a8",
+      "actual_worklist_row_subset_digest": "9ba8ce82f58c1a7b1da955578cb9ef6ddbe15eb1cf415517c3b6f9f0ca6a06f1",
+      "assumptions_comparison": "Actual typed ordered-run witness pair, full ancestor tower equalities",
+      "comparisons": [
+        {
+          "worklist_index": 18,
+          "line": 358,
+          "declaration": "selectedFullRunOrderWitness_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Tower and trace/count bridges establish equality of eight observations on actual order witnesses; preserve ordered-run residual."
+        },
+        {
+          "worklist_index": 19,
+          "line": 468,
+          "declaration": "selectedFullRunOrderFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Right chain transports the eight signature equalities into a supplied fiber; adjacent separate listDistinct proof is not implied by the signature."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77NineFullTowerConsecutiveTripleResidualV5_66.lean",
+      "source_blob": "62d6c5ee9f82541f102d9d01f25d2b688d36ad75",
+      "actual_worklist_row_subset_digest": "a81f6174a471284cb3433488afcb78f54667d80f9cc67e72fad7a1a554b0bcce",
+      "assumptions_comparison": "Actual 18D consecutive triple witnesses with full ancestor tower equality",
+      "comparisons": [
+        {
+          "worklist_index": 20,
+          "line": 381,
+          "declaration": "selectedConsecutiveTripleWitness_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Five typed count bridges transfer all-tower equality to the eight existing raw signatures; adjacent noComparison is a distinct result."
+        },
+        {
+          "worklist_index": 21,
+          "line": 441,
+          "declaration": "selectedConsecutiveTripleWitnessFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Right chaining preserves eight signatures; triple-count gap is an independently established residual."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77NineFullTowerTripleQuadrupleResidualV5_67.lean",
+      "source_blob": "82bf63c0c75c955e38289363fcce8a4dac6f726f",
+      "actual_worklist_row_subset_digest": "04821bfb94e24801946ea058303153d5101362a8c0e4b473562a05e98b83e100",
+      "assumptions_comparison": "Actual quadruple witnesses and full ancestor tower bridges",
+      "comparisons": [
+        {
+          "worklist_index": 22,
+          "line": 349,
+          "declaration": "selectedQuadrupleWitness_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Eight signatures agree on the new witness pair via the actual tower/count equalities; no claim that this identifies the witness pair."
+        },
+        {
+          "worklist_index": 23,
+          "line": 435,
+          "declaration": "selectedQuadrupleWitnessFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Right chain transports the same signature equality to an inhabited fiber; separate triple equality does not settle quadruple residual."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77NineObservationSeventhAncestorResidualV5_62.lean",
+      "source_blob": "7c0a1d09edc45f17cfe94d3e2ee23b11949d63b9",
+      "actual_worklist_row_subset_digest": "765fc01478635c33c39024d71e1feb755de6f1b4348c957726f5a4d814ae5214",
+      "assumptions_comparison": "Actual third-shift pair; prefix equality through degree six",
+      "comparisons": [
+        {
+          "worklist_index": 24,
+          "line": 130,
+          "declaration": "selectedNineTowerShift_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Eight established signature coordinates agree in the N-to-N shift pair, using original typed pointwise bridges."
+        },
+        {
+          "worklist_index": 25,
+          "line": 197,
+          "declaration": "selectedNineTowerFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Uses right-chain signature compatibility on the actual supplied prefix. The ninth equality and seventh-count gap are separate statements."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77UniformConsecutiveRunTowerObstructionV5_68.lean",
+      "source_blob": "c3ae909fc3d32a3f5aa982add70e85e1893b9978",
+      "actual_worklist_row_subset_digest": "a0305b8a8c66131c07ee145987f82c590d93306fe9856690728fb9ea4f47c62b",
+      "assumptions_comparison": "Natural-parameter family of actual run witnesses",
+      "comparisons": [
+        {
+          "worklist_index": 26,
+          "line": 566,
+          "declaration": "selectedUniformRunWitness_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "For any n the eight raw coordinates agree by full ancestor-tower and adjacency bridges, while next run counts remain separate."
+        },
+        {
+          "worklist_index": 27,
+          "line": 650,
+          "declaration": "selectedUniformRunWitnessFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "For any n and supplied M, equality of the established eight coordinates extends to right chains."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77UniformFiniteAncestorTowerObstructionV5_63.lean",
+      "source_blob": "5363ddaa4429219d451c6ced4cd78e84d25c5eb2",
+      "actual_worklist_row_subset_digest": "f2b3a79537fed92c9095ffb9f6554101819b467c149843228c4da52455d5f0c6",
+      "assumptions_comparison": "Original 18D typed shift and Nat-indexed finite-prefix witness family",
+      "comparisons": [
+        {
+          "worklist_index": 28,
+          "line": 153,
+          "declaration": "selectedAncestorShift_eightSignatureOfPrefix",
+          "relation": "distinct",
+          "conclusion_comparison": "C0..C4 equality and top-flag equality before shift suffice for all eight coordinates afterwards; conditional, not arbitrary context factorization."
+        },
+        {
+          "worklist_index": 29,
+          "line": 211,
+          "declaration": "selectedFiniteTower_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "For every n the finite-tower pair agrees in eight coordinates, from the actual base pair and conditional shift compatibility."
+        },
+        {
+          "worklist_index": 30,
+          "line": 290,
+          "declaration": "selectedFiniteTowerFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Extends same-fiber equality for any n by right chaining into supplied heterogeneous fiber, without assuming all fibers inhabited."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Architecture/QiWuxingGK5CHP77UnitReducedBracketShapeResidualV5_70.lean",
+      "source_blob": "63c1344ff7d28eff71e8d6a5f820a49678956e59",
+      "actual_worklist_row_subset_digest": "e46d4fa19ed2fa9db18d54b54a4b8d064c0d8816811df1f62879d593e4d27402",
+      "assumptions_comparison": "Bracket-shape witness pair, full ancestor tower and original trace/count bridges",
+      "comparisons": [
+        {
+          "worklist_index": 31,
+          "line": 354,
+          "declaration": "selectedBracketShape_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "All eight old raw equalities agree even on bracket-shape witness pair; separate unit-reduced bracket observation detects class distinction."
+        },
+        {
+          "worklist_index": 32,
+          "line": 512,
+          "declaration": "selectedBracketShapeFiber_eightSignature",
+          "relation": "distinct",
+          "conclusion_comparison": "Right chain transports eight equalities to supplied M while the separate bracket-shape obstruction remains."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5ContextFifteenCellCongruence.lean",
+      "source_blob": "159cbfe706c6b7aa649bfe50f79fb1cfe6ef085e",
+      "actual_worklist_row_subset_digest": "e078179ae947332bdc8cc6a2f1c9a6ac4931f1bddcfa2c0bab0be0ae3d97c317",
+      "assumptions_comparison": "Genuine AQ fourteen-cell history and context-indexed exchange quotient",
+      "comparisons": [
+        {
+          "worklist_index": 224,
+          "line": 548,
+          "declaration": "nativeK5AQ_historyNoDescent",
+          "relation": "distinct",
+          "conclusion_comparison": "Nonabelian history cannot factor through AQClasses; actual empty-context unequal history with equal exchanged class. Not the F54 integer directional charge."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5FiniteContextPeifferNaturality.lean",
+      "source_blob": "864134b408f612ef05d2fdead2802e8e3fe726ff",
+      "actual_worklist_row_subset_digest": "bd92868198d35c3b9a94e79a9739044418dc7cd8aac497360469fb156276e8b0",
+      "assumptions_comparison": "Group hom receiver of genuine AQ fourteen-history words, chosen actual contextual exchange",
+      "comparisons": [
+        {
+          "worklist_index": 225,
+          "line": 346,
+          "declaration": "nativeK5ATGroupReceiver_context_noDescent",
+          "relation": "distinct",
+          "conclusion_comparison": "If a receiver separates the two actual contextual histories, a factor through AQClasses contradicts exchange equality via congrArg. Conditional obstruction distinct from F54 classification."
+        }
+      ]
+    },
+    {
+      "path": "formal/Kuu/F112/PolygonNativeF55P94DK5GaugeHolonomyUniversalDescent.lean",
+      "source_blob": "774865c8328d23ccccc3cb282bfefc4eab0c3fdf",
+      "actual_worklist_row_subset_digest": "6fd8996b7b115f21e3b62096c61f4da72524a642ac24965951b5086e2fe2ff78",
+      "assumptions_comparison": "Full noncommutative fourteen-history group, actual typed left/right contextual exchanges",
+      "comparisons": [
+        {
+          "worklist_index": 226,
+          "line": 105,
+          "declaration": "nativeK5ARContextRelators",
+          "relation": "distinct",
+          "conclusion_comparison": "Set of actual contextual word defects indexed by List Bool, not a set of occurring direction labels."
+        },
+        {
+          "worklist_index": 227,
+          "line": 127,
+          "declaration": "nativeK5ARContextDefect_mem",
+          "relation": "distinct",
+          "conclusion_comparison": "Each actual defect belongs to the normal closure of the contextual relator set by subset_normalClosure."
+        },
+        {
+          "worklist_index": 228,
+          "line": 166,
+          "declaration": "nativeK5ARContextDefect_mem_base",
+          "relation": "distinct",
+          "conclusion_comparison": "Induction on the actual ordered word reduces contextual defect membership to the normal closure of the base relator using right conjugation and left whiskering; normality is not raw history equality."
+        }
+      ]
+    },
+    {
+      "path": "formal/KuuOSFormal/HistoricalF36F40BridgeP42.lean",
+      "source_blob": "ad41ebe22553404910bf40e002522adfd4a4ff9d",
+      "actual_worklist_row_subset_digest": "e29ef82d0a10a51bacaecc28aaccbb92ad4fe47d793a399272140f331aba923d",
+      "assumptions_comparison": "Actual F108 finite edge-context family and F109 ninety-edge atlas",
+      "comparisons": [
+        {
+          "worklist_index": 230,
+          "line": 220,
+          "declaration": "historicalF42EveryContext_native_annotation",
+          "relation": "distinct",
+          "conclusion_comparison": "For any supplied F108 context family and index, the annotation retains the actual selected adjacent polygon with canonical native support, by rfl."
+        },
+        {
+          "worklist_index": 231,
+          "line": 232,
+          "declaration": "historicalF42AllNinety_original_native_sources",
+          "relation": "distinct",
+          "conclusion_comparison": "Specializes this typed support theorem to all ninety physical edges; no additional path existence hypotheses or F54 charge classification."
+        }
+      ]
+    },
+    {
+      "path": "formal/KuuOSFormal/HistoricalF36F40BridgeP43.lean",
+      "source_blob": "4d2e4fcd1b31f59d3f1df5196d0ff3f71848f1e4",
+      "actual_worklist_row_subset_digest": "ddecb56a7eec3984a507c54d8e7c002f616dd98d6a6eff0488e0a585c1f26911",
+      "assumptions_comparison": "Actual edge, endpoint side and historical side physical flag",
+      "comparisons": [
+        {
+          "worklist_index": 232,
+          "line": 209,
+          "declaration": "historicalF42Flag_original_source_and_word",
+          "relation": "distinct",
+          "conclusion_comparison": "The original F42 annotation has one selected genuine face support and its complete ordered five/six-edge boundary word, using prior actual source/boundary theorems. Preserve this order."
+        }
+      ]
+    },
+    {
+      "path": "formal/KuuOSFormal/HistoricalF36F40BridgeP51.lean",
+      "source_blob": "4996d12f129418b550e68a154ea83140284694d6",
+      "actual_worklist_row_subset_digest": "f7a41a696f28fde51297dcb36d8c2465809c03323844961e34a46e9087b3e793",
+      "assumptions_comparison": "Actual old hexagon path and hypothesis of exact ordered edge-word equality",
+      "comparisons": [
+        {
+          "worklist_index": 233,
+          "line": 159,
+          "declaration": "p51_original_hexagon_support_of_exact_edge_word",
+          "relation": "distinct",
+          "conclusion_comparison": "Given exact equality with true oriented hexagon edge word, F69 support follows by rewriting and prior all-six-edges support; does not establish the word equality itself."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed": 30,
+  "batch_prerequisites": 0,
+  "batch_distinct_scope": 30,
+  "cumulative_reviewed": 140,
+  "cumulative_prerequisites": 22,
+  "cumulative_distinct_scope": 118,
+  "remaining_preliminary": 94,
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "commutation_context": "HOLD_NO_DATA",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
