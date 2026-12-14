@@ -1,0 +1,419 @@
+{
+  "schema": "kuuos.qi.v684.directional-classification.subject-anchor-comparison.v1",
+  "status": "ANCHOR_SCOPE_COMPARISONS_PREPARED_NOT_GATE_EXECUTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "subject_receipt_digest": "1babbe0223cd929473359f1a489cb3382e9ae8a7bd3c7e393c56e9ee4671b1f9",
+  "anchor_rows_digest": "2fe4ce16c0bc1852d67304fd2fb0bc4883eb42aa1e0551d824fb00527e3ff7e7",
+  "anchor_count": 67,
+  "comparisons": [
+    {
+      "anchor_index": 0,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "Gauge-slot injectivity follows by applying slotIndex and fixed rotation injectivity. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 1,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "Gauge-slot surjectivity uses the inverse fixed rotation, not route-charge surjectivity. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 2,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The generation and control phase rotations are different. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 3,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The explicit inverse of fivefoldSlotEquiv subtracts the gauge. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 4,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "slotNext corresponds to adding one to phase. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 5,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The chosen physical side has two specified consecutive gauge darts. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 6,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "Physical edge joins its prescribed from/to darts, allowing the actual orientation. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 7,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The five categorical natural-isomorphism edges satisfy the given pentagon. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 8,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The five typed-tree direct Phi identities compare the exact categorical edge maps. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 9,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "Five slotNext iterations return to the original slot. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 10,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The last physical side closes from phase p+4 to p. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 11,
+      "relation": "distinct",
+      "assumptions_comparison": "FivePhase and Slot in fixed gauge and vertex; physical edge endpoint types or functors between category families, not dependent F54 raw route observations.",
+      "conclusion_comparison": "The whole Phi return is for actual phase-reindexed typed trees and four equivalence families. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 12,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon five-stage K5 shell at Fin 14 bracketings, not zero-depth north hexagon cast witnesses.",
+      "conclusion_comparison": "The typed vertex is built from the five actual original stages. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 13,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon five-stage K5 shell at Fin 14 bracketings, not zero-depth north hexagon cast witnesses.",
+      "conclusion_comparison": "Every typed vertex retains the same five prescribed physical sectors. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 14,
+      "relation": "distinct",
+      "assumptions_comparison": "NativeK5FifteenFourteenFiber W and selected AQ fifteen-cell comparison of actual fourteen-dimensional histories; do not transfer this relation to F54.",
+      "conclusion_comparison": "The AQ setoid is minimal under the core history/charge compatibility, base exchange and whisker closure hypotheses. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 15,
+      "relation": "distinct",
+      "assumptions_comparison": "NativeK5FifteenFourteenFiber W and selected AQ fifteen-cell comparison of actual fourteen-dimensional histories; do not transfer this relation to F54.",
+      "conclusion_comparison": "True/false AQ quotient whiskering commutes using actual PeifferCell, not a raw word equality. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 16,
+      "relation": "distinct",
+      "assumptions_comparison": "NativeK5FifteenFourteenFiber W and selected AQ fifteen-cell comparison of actual fourteen-dimensional histories; do not transfer this relation to F54.",
+      "conclusion_comparison": "Receiver descent iff core compatibility and all genuine contextual exchange equalities. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 17,
+      "relation": "distinct",
+      "assumptions_comparison": "NativeK5FifteenFourteenFiber W and selected AQ fifteen-cell comparison of actual fourteen-dimensional histories; do not transfer this relation to F54.",
+      "conclusion_comparison": "No finite conservative-core filler exists at the specified actual context/depth. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 18,
+      "relation": "distinct",
+      "assumptions_comparison": "NativeK5FifteenFourteenFiber W and selected AQ fifteen-cell comparison of actual fourteen-dimensional histories; do not transfer this relation to F54.",
+      "conclusion_comparison": "Raw nonabelian history cannot factor through the AQ class, detected already at empty context. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 19,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "Left whiskering cancels in the group word defect. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 20,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "Right whiskering conjugates by the right-frame history. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 21,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "Normal closures of all contextual defects and the base defect agree. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 22,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "All-context membership in a normal subgroup implies minimal kernel inclusion. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 23,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "Gauge history lifts the word class through actual AQ comparison soundness. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 24,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "The group receiver lift computes the supplied hom on a word class under contextual exchange equality. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 25,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual free-group fourteen-history words and AQ normal closure, not signed integer F54 prefix weights.",
+      "conclusion_comparison": "The original word-to-class map is noninjective using the actual distinct exchanged words. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 26,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "The crossed module packages boundary, action, equivariance and Peiffer laws. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 27,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "The action by a boundary element is conjugation inside the kernel. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 28,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "The physical right-frame defect is transported by the inverse frame action. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 29,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "The range of the Peiffer boundary is exactly the kernel of the history-class map. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 30,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "Group-history receiver descent is equivalent to equality on the base exchange. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 31,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual Peiffer normal subgroup and its crossed-module action in the fourteen-history group.",
+      "conclusion_comparison": "A receiver distinguishing the base exchange cannot descend. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 32,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "Context history is ordered left-word times source-history times right-word. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 33,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "The right context append law reverses the product order. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 34,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "The context defect transforms by conjugation by the actual gauge word. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 35,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "The genuine context cell defect transforms by the Peiffer action. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 36,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "A group hom equalizes every actual contextual exchange iff it equalizes the base. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 37,
+      "relation": "distinct",
+      "assumptions_comparison": "Ordered List Bool contexts on original fourteen-history words and actual AQ fifteen-cells.",
+      "conclusion_comparison": "A group receiver separating an actual contextual exchange has no factor through AQClasses. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 38,
+      "relation": "distinct",
+      "assumptions_comparison": "Typed fifteen-cell coherence and supplied Type/group receivers for AQ, not raw F54 route comparisons.",
+      "conclusion_comparison": "Two actual context-composition paths have equal defect in the Peiffer receiver. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 39,
+      "relation": "distinct",
+      "assumptions_comparison": "Typed fifteen-cell coherence and supplied Type/group receivers for AQ, not raw F54 route comparisons.",
+      "conclusion_comparison": "Source/target naturality paths have equal Peiffer defect. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 40,
+      "relation": "distinct",
+      "assumptions_comparison": "Typed fifteen-cell coherence and supplied Type/group receivers for AQ, not raw F54 route comparisons.",
+      "conclusion_comparison": "Under explicit core and whisker-kernel compatibility, Type receiver descent iff base exchange equality. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 41,
+      "relation": "distinct",
+      "assumptions_comparison": "Typed fifteen-cell coherence and supplied Type/group receivers for AQ, not raw F54 route comparisons.",
+      "conclusion_comparison": "Group hom preserves all actual AQ cells iff the base histories agree. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 42,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical north five-phase gauge, incidence curvature and K5 typed normal-closure obstructions.",
+      "conclusion_comparison": "Combines generation/control phase increments, gauge curvature invariance and a nontrivial K5 boundary outside the typed normal closure. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 43,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical north five-phase gauge, incidence curvature and K5 typed normal-closure obstructions.",
+      "conclusion_comparison": "Specializes that combination to the actual five-stage north pentagon. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 44,
+      "relation": "distinct",
+      "assumptions_comparison": "Physical north five-phase gauge, incidence curvature and K5 typed normal-closure obstructions.",
+      "conclusion_comparison": "Retains actual five-sector trace together with the gauge/naturality obstruction. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 45,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "historyWord is the actual original fourteen-cell free-history observer. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 46,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "Two actual pasting orders have equal integer square count. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 47,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "The original square-exchange pasting words differ. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 48,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "The original raw pastings differ by congrArg historyWord. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 49,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "No finite conservative-core filler under the supplied lower history inequality. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 50,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "No finite conservative-core retraction from the actual full witness under that inequality. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 51,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "Actual five-stage pentagonator pastings have unequal free histories. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 52,
+      "relation": "distinct",
+      "assumptions_comparison": "Original dependent fourteen-cell nonabelian pasting and actual pentagonator witnesses.",
+      "conclusion_comparison": "The actual five-stage pentagonator raw pastings differ. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 53,
+      "relation": "distinct",
+      "assumptions_comparison": "Fivefold physical darts and phase-path readouts, not actual F54 word charge.",
+      "conclusion_comparison": "The phase-to-dart map is injective at fixed gauge and vertex. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 54,
+      "relation": "distinct",
+      "assumptions_comparison": "Fivefold physical darts and phase-path readouts, not actual F54 word charge.",
+      "conclusion_comparison": "Both reversed physical sides fail their prescribed forward endpoints. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 55,
+      "relation": "distinct",
+      "assumptions_comparison": "Fivefold physical darts and phase-path readouts, not actual F54 word charge.",
+      "conclusion_comparison": "Any phase-shift-only readout is noninjective on the actual three-generation path fiber. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 56,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon long/short history and selected P92 class, with physical/categorical data.",
+      "conclusion_comparison": "Actual long/short raw histories differ while their P92 classes agree; physical orientation and categorical evidence retained. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 57,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon long/short history and selected P92 class, with physical/categorical data.",
+      "conclusion_comparison": "Rotation count cannot factor through the physical P92 receiver; this does not refute signed cast-minus-rotation. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 58,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon long/short history and selected P92 class, with physical/categorical data.",
+      "conclusion_comparison": "Any supplied interpretation satisfying the actual long/short equations yields a noninjective whole readout. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 59,
+      "relation": "distinct",
+      "assumptions_comparison": "Actual north pentagon long/short history and selected P92 class, with physical/categorical data.",
+      "conclusion_comparison": "No left inverse recovering every raw history under those same interpretation equations. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 60,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "Compensating gauge shift and rephase preserve physical Slot. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 61,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "The same compensation preserves physical Dart. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 62,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "The same compensation preserves the physical side. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 63,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "The actual unit-free context term has the prescribed side endpoints. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 64,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "Under primitive-unit hypotheses joint equality iff the term and actual raw selected18 value agree. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 65,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "The compensated joint equality has the same iff under those explicit hypotheses. This result does not establish directional F54 charge classification."
+    },
+    {
+      "anchor_index": 66,
+      "relation": "distinct",
+      "assumptions_comparison": "Compensated physical gauge and selected18 primitive-unit original joint observation; not general F54 routes.",
+      "conclusion_comparison": "Physical shadow equality on strict and reversed-strict terms does not recover the actual raw bracket and term. This result does not establish directional F54 charge classification."
+    }
+  ],
+  "method": "Read actual archived anchor declaration clauses at recorded source line and recompute all corresponding source Git blob hashes. Record per-anchor scope comparison; a later exact rejoin must recover path/blob/line/declaration from the pinned anchor array and execute the research gate.",
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
