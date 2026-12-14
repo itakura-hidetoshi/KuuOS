@@ -281,3 +281,7 @@
 ### 13.06
 
 T1564 18b18末–18b24途中、末尾の「問」を除外。[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1616-L1622) 1616末–1622途中、根本1617–18、青目1619–1622途中。[GRETIL旧形式](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L412–413、[TEI形式](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L512–513、[月称釈](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2385–2391末（L2387頁標識、偈L2389–90）。旧形式とTEIは独立写本ではない。
+
+### 13.07
+
+T1564 18b24末「問」から18c05途中「偏有所執。」まで。次の「問曰」以降を除外。[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1622-L1633) L1622末–1633途中。根本偈 L1625–26、青目釈 L1627–1633途中。校異0018006 若／若是、0018009 不／無。[GRETIL旧形式](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L414–415、[TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L515–516。[月称釈](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2392–2424末。根本分引L2394・2398、問答L2396、経典引用L2401–08・2412–22、頁標識L2410、L2422の欠落は補わない。L2426以降を除外。旧形式とTEIは独立写本ではない。

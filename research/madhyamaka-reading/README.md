@@ -276,3 +276,4 @@
 - 13.03：[変化・相続・自性を分ける](readings/13-03.md)・[Lean単体検査](verification/13-03-lean-web-01.md)。
 - 13.04–05：[誰の変化か、何が固定されるか](readings/13-04-05.md)・[Lean単体検査](verification/13-04-05-lean-web-01.md)。
 - 13.06：[同じ相・同じ人・変化の経路](readings/13-06.md)・[Lean単体検査](verification/13-06-lean-web-01.md)。
+- 13.07：[乳と酪：相の差、条件、来歴](readings/13-07.md)・[Lean単体検査](verification/13-07-lean-web-01.md)。
