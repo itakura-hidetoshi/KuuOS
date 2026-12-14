@@ -1,0 +1,30 @@
+{
+  "adoption": false,
+  "archive_members": 589,
+  "authority": false,
+  "context_models_checked": 96,
+  "corrected_predicate_true_on_same_evidence": true,
+  "failed_boot": "889b1a8c-4446-4218-98bf-0c39c8ebb70b",
+  "failed_event_digest": "4ed73b086f1185301c9039e2caea73f29ceb7c52860b6f69fd21ca6c7c8e6283",
+  "failed_inner_observation_sha256": "570990f98aaf1933bdda8ba5f12277a7d92fbba15a865a6907e4d65b083e6869",
+  "failed_next_head": "92e7b8debededb2aea636b737f88331e3c46eb93a7269ff32c04d345b502d35a",
+  "failed_observation_sha256": "59b908b6e3249a7cfbcd40a19656ff6257fbd718a369c337d29f6d9e7193a25f",
+  "failed_run": 49202625889,
+  "failed_runner": "GitHub Actions 1000449587",
+  "historical_ci_conclusion": "failure",
+  "historical_final_certificate": false,
+  "historical_final_receipt_unchanged": true,
+  "old_predicate_false": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "raw_independent_replay_pass": true,
+  "receipt_hashes": 588,
+  "refusals": {
+    "altered_result": true,
+    "wrong_tree": true,
+    "wrong_zip": true
+  },
+  "semantic_members_reaudited": 848,
+  "status": "R45_FAILED_FINAL_RECEIPT_REAUDITED",
+  "training_rows_added": 0
+}
