@@ -1,0 +1,60 @@
+{
+  "schema": "kuuos.qi.v682.r4.canonical-publication-audit.v1",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "source_blob": "f0067cccc75a557372d0797242c1e30da01a43d5",
+  "formal_pr": 3764,
+  "publication": {
+    "run": 49181891488,
+    "job": 151296510730,
+    "status": "SUCCESS",
+    "completed_at": "2026-12-14T00:01:22Z",
+    "artifact": 16705155005,
+    "size": 941037731,
+    "api_and_producer_zip_sha256": "7ec2b3768657908ee5ce23f57197f7ab6b2c56b55014ff7ba2296a50803bc572",
+    "scope_digest": "9e4944d93b1edfad9798c19f1b108f70c194f707952addfa4a8e56925a719ef5",
+    "full_local_zip_byte_audit": "NOT_OBSERVED",
+    "internal_tar_and_leaf_membership": "NOT_LOCALLY_OBSERVED"
+  },
+  "diagnostics": {
+    "artifact": 16705115173,
+    "size": 237585,
+    "sha256": "3c8c234e0066dbd7f314afa9d6aa92d8a93fecbfa24a3b05314ac97ccfe37a09",
+    "crc_members": 1,
+    "log_bytes": 4229580,
+    "log_sha256": "b4c8048e0c9cbdac0d0a08eb6dd3544db7e26a5744f0ae0c739e08785c13ced7",
+    "actual_downloaded_byte_audit": true,
+    "build_jobs": 10434,
+    "new_declarations": 10,
+    "axiom_map_digest": "9c234f75167a60902d60ef5898fb5d0e7f0a0dce9e775b75ef34720d2429e8b6",
+    "exact_independent_axiom_equality": true,
+    "lean_error_warning_sorryAx": [
+      0,
+      0,
+      0
+    ],
+    "auxiliary_panic_lines": 22
+  },
+  "lexical_catalog": {
+    "run": 49181891516,
+    "artifact": 16704850869,
+    "size": 5091945,
+    "sha256": "adc130743174f59ad0e1d99a47763babe0c010a607421474fea6f5aba69bdf7c",
+    "crc_members": 6,
+    "actual_downloaded_byte_audit": true,
+    "catalog_digest": "8c961402733b4d1000873098661f1244ea8c6a181736824bb037a459f19523a1",
+    "source_files": 2897,
+    "named_declarations": 35253,
+    "parse_gaps": 0,
+    "prior_v09_source_blob_and_lexical_signature_match": 52,
+    "old_packet_relabelled": false
+  },
+  "protected_pr": {
+    "number": 1558,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "3a09839782ea82661ddbf8e13a0fd08e893079b4"
+  },
+  "next_scope": "v6.83 depth-dependent signed charge. Fresh source-local Lean/MCP reobservation required on new canonical root; no relabel of v0.9, no new candidate yet."
+}
