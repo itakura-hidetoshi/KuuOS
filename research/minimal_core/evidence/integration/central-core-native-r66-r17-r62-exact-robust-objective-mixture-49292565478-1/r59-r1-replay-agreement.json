@@ -1,0 +1,18 @@
+{
+  "authority": false,
+  "execution_permission": false,
+  "identical_files": [
+    "r59-input.json",
+    "r59-normal.json",
+    "r59-optimized.json"
+  ],
+  "old_run": 49276719256,
+  "original_artifact": false,
+  "original_final_certificate": false,
+  "sha256": {
+    "r59-input.json": "3b3a6c63d392eeeb91e600bc6e8bf846f80f85e88b4a076a60f4563408daaf3b",
+    "r59-normal.json": "b6dcb1bf1136eef1209bc63a4c39f4aa233f21425fa1625bc8beb74a9831defa",
+    "r59-optimized.json": "b6dcb1bf1136eef1209bc63a4c39f4aa233f21425fa1625bc8beb74a9831defa"
+  },
+  "status": "R59_R1_FRESH_REPLAY_EXACT"
+}
