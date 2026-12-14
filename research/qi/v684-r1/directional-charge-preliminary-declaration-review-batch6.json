@@ -1,0 +1,899 @@
+{
+  "schema": "kuuos.qi.v684.directional-charge.preliminary-declaration-review-batch6.v1",
+  "status": "PRELIMINARY_WORKLIST_SCOPE_COVERED_NOT_RESEARCH_ADMISSION",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "catalog_digest": "f798189d535423ed753e1fc83af52a63c942130a5180eb112e1ac1d7b448e1b2",
+  "worklist": {
+    "artifact": 16730193577,
+    "sha256": "f9f02d8d60046f2734d51646996b09bbaef4e84dce7bef796ab40a3f0fd089ab",
+    "remaining_row_subset_digest": "8c1b41a2fbb15ed2a0cdc51b4eaf86318c070ce19f6810056c53fa42d9bdd58e",
+    "order": "actual independently archived R2 rows, zero-based; canonical sorted-key JSON subset digests"
+  },
+  "previous_batch_blobs": [
+    "b8657c1df981ee60607e4ba65a3f6685b8b3d313",
+    "65eb246ee3fdcd1e9e4cb6489ca1d753d99fa801",
+    "e0b98077edc13d93846d4c9c3bd3503f328c31e9",
+    "b2eb2fead0ccb90dbfcee01a16aa082759f0d5c5",
+    "b5a7b47074e0cd95da5385bc3121e035cb1b453f"
+  ],
+  "previous_review_index_count": 140,
+  "previous_index_duplicates": 0,
+  "method": "Read actual source declaration statements and selected proof clauses from the independently certified archive obtained via GitHub MCP; recomputed Git blob SHA and per-file exact worklist subset digests from archive. Read preceding five review records via MCP and verified index coverage/non-overlap. These are preliminary scope comparisons; not a full dependency audit, not a per-proposition gate review, not novelty.",
+  "scope_discrimination": "Actual F54 route-level signed direction weights under actual F55/P92B/seam generators differ from physical atlas curvature, F51 charge, generic quiver edge predicates, receipt governance, and finite MemoryOS sensor-closure lattices. Similarities in idempotence, kernel, support or context do not establish the required F54 preservation or completeness.",
+  "reviewed_files": [
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuCrossEdgeOriginalSourceBeckChevalleyV5_286.lean",
+      "source_blob": "9beb8f6dddfd62d69a0611707ac6319353c0c635",
+      "actual_worklist_row_subset_digest": "a8c686730aeb03332f95feffa333bf58e57ff14badfbd8826c1e304ba5aec985",
+      "assumptions_comparison": "Actual distinct-edge overlap and independent odd-face pairs; original F51/F55 evaluation and north atlas curvature.",
+      "comparisons": [
+        {
+          "worklist_index": 33,
+          "line": 334,
+          "declaration": "c60F120CrossEdgeBC_originalObstructions",
+          "relation": "distinct",
+          "conclusion_comparison": "Two phase-one observations, nonzero north charge -5, and two original F55 nonlift obstructions; not a classification of raw F54 route weights."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuCrossEdgePhysicalOverlapF47V5_277.lean",
+      "source_blob": "34053b0349d7f8f9d085f08d9c91965e2d1d72ae",
+      "actual_worklist_row_subset_digest": "6dc12a7587745e5d8ad0c4a18af25e97a73cecf8ee5a0463056571af4c44d712",
+      "assumptions_comparison": "Witnessed distinct-edge overlap, odd-face pairs and physical atlas.",
+      "comparisons": [
+        {
+          "worklist_index": 34,
+          "line": 476,
+          "declaration": "c60F112CrossEdge_withNorthCurvature",
+          "relation": "distinct",
+          "conclusion_comparison": "Combines nonzero north curvature and original F55 nonlift from existing geometric lemmas; not route-context support."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuLocalizedWitnessedTotalSourceEquivalenceV5_289.lean",
+      "source_blob": "a7d4b825fa38c0c11a0628a723ce95fc3071b7c2",
+      "actual_worklist_row_subset_digest": "629096fdf1857e5cc9bac1a0b0a3f8491cc027a740af49d03f6e93b311f18ed6",
+      "assumptions_comparison": "Witnessed overlap path, two original source families and atlas.",
+      "comparisons": [
+        {
+          "worklist_index": 35,
+          "line": 296,
+          "declaration": "c60F123LocalizedTotal_originalCurvedObstruction",
+          "relation": "distinct",
+          "conclusion_comparison": "Reuses F122 nonzero curvature, no vertex gauge and two original nonlift conclusions after localization."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuPhysicalFlagSourceBridgeV5_262.lean",
+      "source_blob": "f889c308acfb9e7dac57af962fd90a34d58bf6b6",
+      "actual_worklist_row_subset_digest": "5a7d648235c4d367842ed6129cbc4b46e7436c9fad76cc3de0ae53d97b163c8c",
+      "assumptions_comparison": "Original F108 family of F51 identity words.",
+      "comparisons": [
+        {
+          "worklist_index": 36,
+          "line": 131,
+          "declaration": "c60F108ChargeCoherence",
+          "relation": "distinct",
+          "conclusion_comparison": "Identity and composition charge coherence by reflexivity for the F51 family; not arbitrary F54 direction weights."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationC60KuuWitnessedGrothendieckSourceEquivalenceV5_288.lean",
+      "source_blob": "f10ba98619d93b986972d3368592c6ff1db443e5",
+      "actual_worklist_row_subset_digest": "e97cc00f1fea57a26c172b96ef4ff9cd7e978d0f8e12ec15546f6a38ad5dc4ea",
+      "assumptions_comparison": "Two actual source families over a witnessed overlap path and atlas.",
+      "comparisons": [
+        {
+          "worklist_index": 37,
+          "line": 233,
+          "declaration": "c60F122WitnessedF47Totals_curvedSourceObstruction",
+          "relation": "distinct",
+          "conclusion_comparison": "Combines existing F47 curvature/gauge obstruction and two pathwise F55 nonlift results."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationDukkhaDescentV0_2.lean",
+      "source_blob": "38dac495478ace39635ff3df24c29f7e98d920f9",
+      "actual_worklist_row_subset_digest": "f7ef374c4592fb7a97b1c9bf9a8ef3cdfab371bb911e2b912a21cf4c2c5044b7",
+      "assumptions_comparison": "Compatible covered locally licensed sections and nonnegative real weights on a finite set.",
+      "comparisons": [
+        {
+          "worklist_index": 38,
+          "line": 153,
+          "declaration": "glued_weighted_rate_nonpositive",
+          "relation": "distinct",
+          "conclusion_comparison": "Weighted sum of glued quadratic rates is nonpositive by termwise multiplication; different target and order relation."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/DependentOriginationQuotientRepresentativeDirectionalClosureV3_30.lean",
+      "source_blob": "2f0895ed967d895fd66bc36d34cb77672c907a07",
+      "actual_worklist_row_subset_digest": "ab688c146e3b892498dd14a16f992c539fab8574faa3943dabb0ab971b5dbb38",
+      "assumptions_comparison": "Generic quiver path and predicate on edges.",
+      "comparisons": [
+        {
+          "worklist_index": 39,
+          "line": 60,
+          "declaration": "PathEdgesSatisfy",
+          "relation": "distinct",
+          "conclusion_comparison": "Inductive nil/cons predicate requiring each edge satisfy P; neither a weight observer nor F54 comparison."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/Emptiness/SuperpositionNonCollapse.lean",
+      "source_blob": "4217022fb1b2438f83cb527663a81815493efe0f",
+      "actual_worklist_row_subset_digest": "34841f487b9b219902bee23b67b77fe46dd00804b2e7dc50f36d4c4c5f80bc41",
+      "assumptions_comparison": "Governance route enum.",
+      "comparisons": [
+        {
+          "worklist_index": 40,
+          "line": 77,
+          "declaration": "allowedNonCollapseRoute",
+          "relation": "distinct",
+          "conclusion_comparison": "Allows hold, review, reobserve and receipt-backed contextual collapse; not a mathematical route quotient."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/ObserveOS/SequentialEpistemicObservabilityEnvelopeV0_7.lean",
+      "source_blob": "50520f0cf26d991cd7281a89926e1659bf5910a4",
+      "actual_worklist_row_subset_digest": "391bdb43e28ee4d948bf627de0020a44d4d6dfe23e074bebcd3bb6e572e52b98",
+      "assumptions_comparison": "Sequential epistemic observability receipt with supported disposition.",
+      "comparisons": [
+        {
+          "worklist_index": 41,
+          "line": 156,
+          "declaration": "supported_records_observability_without_verification",
+          "relation": "distinct",
+          "conclusion_comparison": "Derives explicit coverage/provenance/uncertainty flags while verification remains false and debt open."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/ContextGaugeAtlasV0_13.lean",
+      "source_blob": "1bb192832e8d24323f2defa9522717abddd331c3",
+      "actual_worklist_row_subset_digest": "2eb4a1df0e1d0020b935e813a25f6b4b349c4c1680911bface969727aed0f8f1",
+      "assumptions_comparison": "AtlasSection with positive floor.",
+      "comparisons": [
+        {
+          "worklist_index": 42,
+          "line": 51,
+          "declaration": "atlas_no_total_short",
+          "relation": "distinct",
+          "conclusion_comparison": "Short weight < 1."
+        },
+        {
+          "worklist_index": 43,
+          "line": 58,
+          "declaration": "atlas_no_total_medium",
+          "relation": "distinct",
+          "conclusion_comparison": "Medium weight < 1."
+        },
+        {
+          "worklist_index": 44,
+          "line": 65,
+          "declaration": "atlas_no_total_long",
+          "relation": "distinct",
+          "conclusion_comparison": "Long weight < 1."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/ContextGerbeCoherenceV0_14.lean",
+      "source_blob": "c188689ae3567e259e0773c69f2c671ed5c1b150",
+      "actual_worklist_row_subset_digest": "501471113c92d5290e28d8559c08b508ffe65840af5e4765001ff6a88d03a32d",
+      "assumptions_comparison": "GerbeLiftSection with positive floor.",
+      "comparisons": [
+        {
+          "worklist_index": 45,
+          "line": 138,
+          "declaration": "gerbeLift_no_total_short",
+          "relation": "distinct",
+          "conclusion_comparison": "Lifted short weight < 1."
+        },
+        {
+          "worklist_index": 46,
+          "line": 145,
+          "declaration": "gerbeLift_no_total_medium",
+          "relation": "distinct",
+          "conclusion_comparison": "Lifted medium weight < 1."
+        },
+        {
+          "worklist_index": 47,
+          "line": 152,
+          "declaration": "gerbeLift_no_total_long",
+          "relation": "distinct",
+          "conclusion_comparison": "Lifted long weight < 1."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSChoiceFreeGeneratorAntichainSignaturesV0_94.lean",
+      "source_blob": "4ffe59f1f92e86e990efc3a41c1843de7fafb8a7",
+      "actual_worklist_row_subset_digest": "c10c70f01036b3f77f5cb5b344fa1edfaba15665aee5cab58696cbd7ddb37a15",
+      "assumptions_comparison": "Finite sensor family of group homs; normalized word section kernels; proper closed sensor supports.",
+      "comparisons": [
+        {
+          "worklist_index": 48,
+          "line": 37,
+          "declaration": "mem_proper_context_minimal_generator_signature_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Signature membership iff minimal-generator membership and closure equals context."
+        },
+        {
+          "worklist_index": 49,
+          "line": 51,
+          "declaration": "proper_context_minimal_generator_signature_nonempty",
+          "relation": "distinct",
+          "conclusion_comparison": "Proper closed support has a nonempty minimal-generator signature."
+        },
+        {
+          "worklist_index": 50,
+          "line": 110,
+          "declaration": "proper_context_signature_eq_iff_context_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Under the stated left closure/properness conditions, signature equality iff context equality."
+        },
+        {
+          "worklist_index": 51,
+          "line": 166,
+          "declaration": "proper_closed_context_signature_eq_iff_kernel_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "For the stated closed supports, signature equality iff their finite sensor kernels agree."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSChoiceFreeSignatureHullKernelOrderDualityV0_95.lean",
+      "source_blob": "d404e815c826d256e756078ce6009fe348518efb",
+      "actual_worklist_row_subset_digest": "44f2cf1aa9a47e8bd910f49fa2db61cc545c84f627b3e888a8203f8cff40fcbd",
+      "assumptions_comparison": "Finite sensor closure and proper minimal-generator antichains.",
+      "comparisons": [
+        {
+          "worklist_index": 52,
+          "line": 92,
+          "declaration": "proper_context_signature_closed_hull_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Closed hull of the proper closed context signature recovers that support."
+        },
+        {
+          "worklist_index": 53,
+          "line": 185,
+          "declaration": "closed_context_subset_iff_kernel_reverse",
+          "relation": "distinct",
+          "conclusion_comparison": "Closed-support inclusion is equivalent to reverse subgroup-kernel inclusion."
+        },
+        {
+          "worklist_index": 54,
+          "line": 217,
+          "declaration": "proper_context_signature_hull_le_iff_subset",
+          "relation": "distinct",
+          "conclusion_comparison": "For proper closed supports, signature hull order iff support inclusion."
+        },
+        {
+          "worklist_index": 55,
+          "line": 242,
+          "declaration": "proper_context_signature_hull_le_iff_kernel_reverse",
+          "relation": "distinct",
+          "conclusion_comparison": "Same hull order iff reversed support-kernel order."
+        },
+        {
+          "worklist_index": 56,
+          "line": 331,
+          "declaration": "proper_context_signature_hull_le_antisymm",
+          "relation": "distinct",
+          "conclusion_comparison": "Mutual hull inequalities force equal signatures for the stated proper closed supports."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSClosedSupportRepresentableKernelOrderIsoV0_99.lean",
+      "source_blob": "e7fc3c488f0b9f5ed3ddeb1e4292fe684ded93a8",
+      "actual_worklist_row_subset_digest": "2e8f4ad297836c2693705fe391e5820781bcf436779c49ca311c5c36cc35462b",
+      "assumptions_comparison": "Kernel representability at two specified roots.",
+      "comparisons": [
+        {
+          "worklist_index": 57,
+          "line": 260,
+          "declaration": "representable_kernel_to_support_root_independent",
+          "relation": "distinct",
+          "conclusion_comparison": "Recovered closed support agrees across the two roots, conditional on both representations."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSCounterexampleGuidedRefinementV0_91.lean",
+      "source_blob": "a7c10c780d489d8bf2d8da03fcc30068f054b4f5",
+      "actual_worklist_row_subset_digest": "b100af6fb5137d9c953f654ff05478ad7377ec1488f085a8fb381ff02e58644d",
+      "assumptions_comparison": "Finite families of selected sensor-closed contexts and support truth regions.",
+      "comparisons": [
+        {
+          "worklist_index": 58,
+          "line": 31,
+          "declaration": "mem_refine_closed_contexts_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Refinement membership iff old membership or the inserted canonical closure."
+        },
+        {
+          "worklist_index": 59,
+          "line": 45,
+          "declaration": "refine_closed_contexts_are_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Insertion preserves the closed-context invariant when old contexts are closed."
+        },
+        {
+          "worklist_index": 60,
+          "line": 64,
+          "declaration": "selected_context_consequence_antitone",
+          "relation": "distinct",
+          "conclusion_comparison": "Enlarging the context family makes consequences no stronger."
+        },
+        {
+          "worklist_index": 61,
+          "line": 94,
+          "declaration": "canonical_refinement_preserves_consequence",
+          "relation": "distinct",
+          "conclusion_comparison": "If closure entails the sensor, the refined family preserves the region implication."
+        },
+        {
+          "worklist_index": 62,
+          "line": 115,
+          "declaration": "canonical_refinement_refutes_nonconsequence",
+          "relation": "distinct",
+          "conclusion_comparison": "The inserted premise closure refutes a false sensor consequence."
+        },
+        {
+          "worklist_index": 63,
+          "line": 146,
+          "declaration": "canonical_refinement_exact_for_query",
+          "relation": "distinct",
+          "conclusion_comparison": "With old closed contexts, membership in premise closure iff refined region inclusion."
+        },
+        {
+          "worklist_index": 64,
+          "line": 169,
+          "declaration": "refine_closed_contexts_idempotent",
+          "relation": "distinct",
+          "conclusion_comparison": "Repeated insertion of the same closure is idempotent; not context-word idempotence."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSExactSensorCoreV0_88.lean",
+      "source_blob": "9592794c16b6b86496468abc4c4e4d86973ad77c",
+      "actual_worklist_row_subset_digest": "f0f9347e58e3b823515d0a10d8f64ff324311b113ac767ef75e252d2d9adf875",
+      "assumptions_comparison": "Finite selected group-hom sensors on the normalized word section.",
+      "comparisons": [
+        {
+          "worklist_index": 65,
+          "line": 18,
+          "declaration": "finiteSensorSupportKernel",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines intersection of individual observable kernels."
+        },
+        {
+          "worklist_index": 66,
+          "line": 28,
+          "declaration": "mem_finite_sensor_support_kernel_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Membership means invisible to each selected sensor."
+        },
+        {
+          "worklist_index": 67,
+          "line": 141,
+          "declaration": "sensor_support_irredundant_of_erase_witnesses",
+          "relation": "distinct",
+          "conclusion_comparison": "Given a witness for each erased sensor that the sensor detects, the support is irredundant; no F54 witnesses supplied."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSFiniteBatchContextSaturationV0_92.lean",
+      "source_blob": "e03ddacf12a49d6e301fd7a7c97be92a47a602f2",
+      "actual_worklist_row_subset_digest": "e9b5c93a303896664bd9cce31db1cd808f0cc8dd33e5c14b6bd5310ba14823f1",
+      "assumptions_comparison": "Finite batch of sensor-support premises and proper closed contexts.",
+      "comparisons": [
+        {
+          "worklist_index": 68,
+          "line": 43,
+          "declaration": "mem_canonical_proper_closure_contexts_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Membership iff a supplied premise closes to context and context is proper."
+        },
+        {
+          "worklist_index": 69,
+          "line": 71,
+          "declaration": "canonical_proper_closure_contexts_are_proper_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Every canonical inserted context is proper and closed."
+        },
+        {
+          "worklist_index": 70,
+          "line": 87,
+          "declaration": "batch_refine_contexts_are_proper_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Batch refinement preserves proper closedness of existing family."
+        },
+        {
+          "worklist_index": 71,
+          "line": 118,
+          "declaration": "premise_closure_mem_batch_refinement",
+          "relation": "distinct",
+          "conclusion_comparison": "A supplied premise with proper closure contributes that closure."
+        },
+        {
+          "worklist_index": 72,
+          "line": 136,
+          "declaration": "batch_refinement_exact_for_included_premise",
+          "relation": "distinct",
+          "conclusion_comparison": "For included premise, exact consequence/region inclusion equivalence."
+        },
+        {
+          "worklist_index": 73,
+          "line": 184,
+          "declaration": "batch_refine_closed_contexts_idempotent",
+          "relation": "distinct",
+          "conclusion_comparison": "Repeated identical batch insertion is idempotent."
+        },
+        {
+          "worklist_index": 74,
+          "line": 287,
+          "declaration": "batch_refine_all_supports_eq_proper_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Saturating from every support yields all proper closed supports."
+        },
+        {
+          "worklist_index": 75,
+          "line": 315,
+          "declaration": "saturated_batch_singleton_consequence_complete",
+          "relation": "distinct",
+          "conclusion_comparison": "Saturated family exactly represents single-sensor consequences."
+        },
+        {
+          "worklist_index": 76,
+          "line": 332,
+          "declaration": "saturated_batch_finite_support_consequence_complete",
+          "relation": "distinct",
+          "conclusion_comparison": "Saturated family exactly represents finite target-support consequences."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSFiniteBoundedClosedSupportLatticeV1_00.lean",
+      "source_blob": "974c385b53b513bfe0dd3a710dcf5185b4eff332",
+      "actual_worklist_row_subset_digest": "1ad423116d1914b261bd60fd48a0a81ea5135ca2c6b05eb1f1c6b74e0152af84",
+      "assumptions_comparison": "ClosedSensorSupport and finite lattice family.",
+      "comparisons": [
+        {
+          "worklist_index": 77,
+          "line": 226,
+          "declaration": "le_closed_sensor_support_finite_meet_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Lower-bound universal property of finite meet."
+        },
+        {
+          "worklist_index": 78,
+          "line": 254,
+          "declaration": "closed_sensor_support_finite_join_le_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Upper-bound universal property of finite join."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSFiniteFamilySignatureLatticeV0_97.lean",
+      "source_blob": "e83e6dbd98ec36ef3a97505ff42b1bf8cf965980",
+      "actual_worklist_row_subset_digest": "c8bd08b9dda7fe4dd85aa8b2f52dd0866211095e2069dfebe95797f865a12cd6",
+      "assumptions_comparison": "Finite families of sensor supports or completed signatures.",
+      "comparisons": [
+        {
+          "worklist_index": 79,
+          "line": 133,
+          "declaration": "closed_context_finite_meet_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Finite meet of closed contexts is closed."
+        },
+        {
+          "worklist_index": 80,
+          "line": 163,
+          "declaration": "closed_context_finite_join_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Finite closed join is closed."
+        },
+        {
+          "worklist_index": 81,
+          "line": 190,
+          "declaration": "closed_context_finite_join_universal",
+          "relation": "distinct",
+          "conclusion_comparison": "Join is contained in a closed upper support iff all family members are."
+        },
+        {
+          "worklist_index": 82,
+          "line": 220,
+          "declaration": "closed_context_finite_join_empty",
+          "relation": "distinct",
+          "conclusion_comparison": "Empty family join equals closure of empty support."
+        },
+        {
+          "worklist_index": 83,
+          "line": 233,
+          "declaration": "closed_context_finite_join_singleton",
+          "relation": "distinct",
+          "conclusion_comparison": "Join of a singleton closed context recovers it."
+        },
+        {
+          "worklist_index": 84,
+          "line": 280,
+          "declaration": "decoded_completed_signature_family_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Every decoded completed signature context is closed."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSFullClosedSupportRepresentationV0_90.lean",
+      "source_blob": "3e308f71606943d4dcbf032792b93611ad79d86c",
+      "actual_worklist_row_subset_digest": "16114fefcbdb64286632efc1bfe126fb26649a518b730b1ed9e8dfc9d2afd780",
+      "assumptions_comparison": "Finite sensor supports and truth regions.",
+      "comparisons": [
+        {
+          "worklist_index": 85,
+          "line": 31,
+          "declaration": "sensorTruthRegion",
+          "relation": "distinct",
+          "conclusion_comparison": "Region of selected contexts containing a sensor."
+        },
+        {
+          "worklist_index": 86,
+          "line": 38,
+          "declaration": "supportTruthRegion",
+          "relation": "distinct",
+          "conclusion_comparison": "Region of selected contexts containing a premise support."
+        },
+        {
+          "worklist_index": 87,
+          "line": 44,
+          "declaration": "mem_all_closed_sensor_supports_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "All-closed enumeration membership iff support closedness."
+        },
+        {
+          "worklist_index": 88,
+          "line": 55,
+          "declaration": "mem_sensor_truth_region_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Membership iff selected context and sensor membership."
+        },
+        {
+          "worklist_index": 89,
+          "line": 62,
+          "declaration": "mem_support_truth_region_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Membership iff selected context and premise inclusion."
+        },
+        {
+          "worklist_index": 90,
+          "line": 71,
+          "declaration": "selected_closed_context_truth_region_sound",
+          "relation": "distinct",
+          "conclusion_comparison": "Closure consequence entails selected truth-region inclusion under closedness."
+        },
+        {
+          "worklist_index": 91,
+          "line": 261,
+          "declaration": "closure_nonmembership_has_canonical_closed_separator",
+          "relation": "distinct",
+          "conclusion_comparison": "Nonmembership has a closed separating support containing the premise and excluding the sensor."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSMinimalGeneratorClosureQuotientV0_93.lean",
+      "source_blob": "5c3fa04d2ea279d0997533a95e22a95deecdcb00",
+      "actual_worklist_row_subset_digest": "b8a6b0adb4fdeba5123fd0456c3f93b25cea8edb71c1b7bc085cca05dec0eeb7",
+      "assumptions_comparison": "Proper closed finite supports and minimal closure generators.",
+      "comparisons": [
+        {
+          "worklist_index": 92,
+          "line": 162,
+          "declaration": "exists_minimal_generator_for_proper_closed_context",
+          "relation": "distinct",
+          "conclusion_comparison": "A proper closed context has a contained minimal generator closing to it."
+        },
+        {
+          "worklist_index": 93,
+          "line": 186,
+          "declaration": "canonical_minimal_generator_contexts_eq_proper_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Canonical contexts of minimal generators enumerate all proper closed supports."
+        },
+        {
+          "worklist_index": 94,
+          "line": 214,
+          "declaration": "minimal_generator_batch_saturation_eq_proper_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Batch from minimal generators yields all proper closed supports."
+        },
+        {
+          "worklist_index": 95,
+          "line": 229,
+          "declaration": "minimal_generator_and_all_support_saturation_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Minimal and all-support saturations agree."
+        },
+        {
+          "worklist_index": 96,
+          "line": 244,
+          "declaration": "minimal_generator_saturated_singleton_consequence_complete",
+          "relation": "distinct",
+          "conclusion_comparison": "Single-sensor consequence exact for minimal-generator saturation."
+        },
+        {
+          "worklist_index": 97,
+          "line": 266,
+          "declaration": "minimal_generator_saturated_finite_support_consequence_complete",
+          "relation": "distinct",
+          "conclusion_comparison": "Finite-target consequence exact for minimal-generator saturation."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSObserverRelativeNonMarkovTemporalRecordV0_40.lean",
+      "source_blob": "77a2e62422ddeba7bc0e0bd4ae0c409d1a47503f",
+      "actual_worklist_row_subset_digest": "d0b4266319fe711c8a471cb1b7aae24ad3b269402ce79b086816bd074728d",
+      "assumptions_comparison": "Integer present and lists of weights/effects.",
+      "comparisons": [
+        {
+          "worklist_index": 98,
+          "line": 13,
+          "declaration": "transitionContext",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines present plus weighted memory; no F54 structural comparison."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSPointedSignatureLatticeV0_96.lean",
+      "source_blob": "c8ce1c486ce4bd3882c01ac130e4616bc7608bd9",
+      "actual_worklist_row_subset_digest": "329fae9e1adbc835f00e633cf121d4fd49ec2e882c21d8c6f76814275f1d98f5",
+      "assumptions_comparison": "Completed signature encoding/decoding of finite sensor-closed supports.",
+      "comparisons": [
+        {
+          "worklist_index": 99,
+          "line": 121,
+          "declaration": "completed_closed_context_signature_eq_empty_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "For a closed support, completed signature empty iff universal support."
+        },
+        {
+          "worklist_index": 100,
+          "line": 161,
+          "declaration": "completed_signature_closed_hull_encode_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Decoding encoded closed support recovers it."
+        },
+        {
+          "worklist_index": 101,
+          "line": 200,
+          "declaration": "completed_signature_hull_le_iff_subset",
+          "relation": "distinct",
+          "conclusion_comparison": "Hull order of two encoded closed supports iff inclusion."
+        },
+        {
+          "worklist_index": 102,
+          "line": 220,
+          "declaration": "closed_context_meet_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Meet of two closed contexts is closed."
+        },
+        {
+          "worklist_index": 103,
+          "line": 249,
+          "declaration": "closed_context_join_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Closed join is closed."
+        },
+        {
+          "worklist_index": 104,
+          "line": 275,
+          "declaration": "closed_context_join_universal",
+          "relation": "distinct",
+          "conclusion_comparison": "Join inclusion in a closed upper context iff each input included."
+        },
+        {
+          "worklist_index": 105,
+          "line": 303,
+          "declaration": "completed_signature_meet_decode_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Decoding meet of encoded closed supports gives their closed meet."
+        },
+        {
+          "worklist_index": 106,
+          "line": 328,
+          "declaration": "completed_signature_join_decode_eq",
+          "relation": "distinct",
+          "conclusion_comparison": "Decoding join of encoded closed supports gives their closed join."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSProperClosedContextRepresentationV0_91.lean",
+      "source_blob": "42e5ac10ba86b3a3c7567ccf73faa1cd2b86761b",
+      "actual_worklist_row_subset_digest": "c24f48e48db08ce5710d449cc1b0c7cde829eee266955289d024f4eb7475083e",
+      "assumptions_comparison": "Proper closed support enumeration and truth-region semantics.",
+      "comparisons": [
+        {
+          "worklist_index": 107,
+          "line": 22,
+          "declaration": "properClosedSensorSupports",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines finite family of proper closed supports."
+        },
+        {
+          "worklist_index": 108,
+          "line": 32,
+          "declaration": "mem_proper_closed_sensor_supports_iff",
+          "relation": "distinct",
+          "conclusion_comparison": "Membership iff closed and not universal."
+        },
+        {
+          "worklist_index": 109,
+          "line": 45,
+          "declaration": "univ_sensor_support_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Universal support is closed."
+        },
+        {
+          "worklist_index": 110,
+          "line": 57,
+          "declaration": "proper_closed_sensor_supports_subset_all",
+          "relation": "distinct",
+          "conclusion_comparison": "Proper closed family is a subset of all closed supports."
+        },
+        {
+          "worklist_index": 111,
+          "line": 70,
+          "declaration": "proper_closed_contexts_are_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Each proper closed member is closed."
+        },
+        {
+          "worklist_index": 112,
+          "line": 84,
+          "declaration": "proper_closed_context_truth_region_sound",
+          "relation": "distinct",
+          "conclusion_comparison": "Closure membership implies proper-family region inclusion."
+        },
+        {
+          "worklist_index": 113,
+          "line": 101,
+          "declaration": "mem_sensor_support_closure_iff_proper_truth_region_subset",
+          "relation": "distinct",
+          "conclusion_comparison": "Exact single-sensor consequence iff proper-family truth-region inclusion."
+        },
+        {
+          "worklist_index": 114,
+          "line": 137,
+          "declaration": "support_subset_closure_iff_proper_truth_region_subset",
+          "relation": "distinct",
+          "conclusion_comparison": "Exact finite target-support consequence iff proper-family inclusion."
+        },
+        {
+          "worklist_index": 115,
+          "line": 181,
+          "declaration": "proper_and_full_single_sensor_consequence_equiv",
+          "relation": "distinct",
+          "conclusion_comparison": "Proper and full families agree on single-sensor consequence."
+        },
+        {
+          "worklist_index": 116,
+          "line": 208,
+          "declaration": "proper_and_full_support_consequence_equiv",
+          "relation": "distinct",
+          "conclusion_comparison": "Proper and full families agree on finite-target consequence."
+        }
+      ]
+    },
+    {
+      "path": "formal/KUOS/OpenHorizon/MemoryOSSensorKernelPolarityV0_98.lean",
+      "source_blob": "c043f7c78857d72fb5428d4b181004713347bf33",
+      "actual_worklist_row_subset_digest": "eae3a4deda23ae52151461405e796a8d7ea10cb29860f4ad6141a0be4c8ec6e0",
+      "assumptions_comparison": "Subgroups of GlobalNormalizedWordSection, finite hom-sensors and closed supports.",
+      "comparisons": [
+        {
+          "worklist_index": 117,
+          "line": 28,
+          "declaration": "kernelDominatedSensorSupport",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines support of sensors dominated by the given kernel."
+        },
+        {
+          "worklist_index": 118,
+          "line": 75,
+          "declaration": "kernel_le_support_kernel_iff_subset_dominated_support",
+          "relation": "distinct",
+          "conclusion_comparison": "Kernel inclusion in support kernel iff support inclusion in dominated support."
+        },
+        {
+          "worklist_index": 119,
+          "line": 185,
+          "declaration": "kernel_dominated_sensor_support_closed",
+          "relation": "distinct",
+          "conclusion_comparison": "Dominated support of a kernel is closed."
+        },
+        {
+          "worklist_index": 120,
+          "line": 235,
+          "declaration": "sensor_kernel_representable_iff_exists_closed_support",
+          "relation": "distinct",
+          "conclusion_comparison": "Representability iff some closed support has the given kernel."
+        },
+        {
+          "worklist_index": 121,
+          "line": 273,
+          "declaration": "finiteSupportKernelInf",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines subgroup infimum of finite support kernels."
+        },
+        {
+          "worklist_index": 122,
+          "line": 283,
+          "declaration": "finiteSupportKernelSup",
+          "relation": "distinct",
+          "conclusion_comparison": "Defines subgroup supremum of finite support kernels."
+        },
+        {
+          "worklist_index": 123,
+          "line": 317,
+          "declaration": "finite_join_support_kernel_eq_inf",
+          "relation": "distinct",
+          "conclusion_comparison": "Closed finite join corresponds to kernel infimum."
+        },
+        {
+          "worklist_index": 124,
+          "line": 347,
+          "declaration": "kernel_dominated_support_finite_sup_eq_meet",
+          "relation": "distinct",
+          "conclusion_comparison": "For closed inputs, dominated support of kernel supremum equals closed meet."
+        },
+        {
+          "worklist_index": 125,
+          "line": 390,
+          "declaration": "finite_meet_support_kernel_eq_envelope_sup",
+          "relation": "distinct",
+          "conclusion_comparison": "For closed inputs, meet kernel equals representable envelope of supremum."
+        },
+        {
+          "worklist_index": 126,
+          "line": 440,
+          "declaration": "kernel_dominated_sensor_support_root_independent",
+          "relation": "distinct",
+          "conclusion_comparison": "Dominated support is equal across two atlas roots."
+        }
+      ]
+    }
+  ],
+  "batch_reviewed": 94,
+  "batch_prerequisites": 0,
+  "batch_distinct_scope": 94,
+  "cumulative_reviewed": 234,
+  "cumulative_prerequisites": 22,
+  "cumulative_distinct_scope": 212,
+  "remaining_preliminary": 0,
+  "commutation_context": "HOLD_NO_DATA",
+  "previous_root_unresolved": 475,
+  "previous_transport_unresolved": 440,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "candidate_generated": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
