@@ -278,3 +278,4 @@
 - 13.06：[同じ相・同じ人・変化の経路](readings/13-06.md)・[Lean単体検査](verification/13-06-lean-web-01.md)。
 - 13.07：[乳と酪：相の差、条件、来歴](readings/13-07.md)・[Lean単体検査](verification/13-07-lean-web-01.md)。
 - 13.08：[対を離れた空を残さない](readings/13-08.md)・[Lean単体検査](verification/13-08-lean-web-01.md)。
+- 13.09：[対治を新たな執着にしない](readings/13-09.md)・[Lean単体検査](verification/13-09-lean-web-01.md)。観行品章末。

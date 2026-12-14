@@ -289,3 +289,7 @@ T1564 18b24末「問」から18c05途中「偏有所執。」まで。次の「�
 ### 13.08
 
 T1564 18c05途中「問曰：破是、破異」から18c11途中「無相待故何有空法？」まで。直後の「問曰」を除外。[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1633-L1639) L1633途中–1639途中、根本1635–36、青目1637–1639途中。[GRETIL旧形式](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L416–417、[TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L518–519、[月称釈](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2426–2430末（根本2428–29、Pp_108は2430内部）、L2431以降除外。旧形式とTEIは独立写本ではない。
+
+### 13.09
+
+T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。」まで。18c28以降の次品を除外。[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1639-L1655) L1639途中–1655末、根本1644–45、青目1646–55。[GRETIL旧形式](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L418–419、[TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L521–522、[月称釈](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2431–2441末。根本2432–33、注釈2434、経典引用2435と2440、Pp_109は2440内、章末2441、L2443以降除外。旧形式とTEIは独立写本ではない。
