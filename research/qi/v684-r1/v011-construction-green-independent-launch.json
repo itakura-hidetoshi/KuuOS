@@ -1,0 +1,51 @@
+{
+  "schema": "kuuos.qi.v684.v011.construction-green-independent-launch.v1",
+  "status": "CONSTRUCTION_GREEN_INDEPENDENT_RUNNING",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "construction": {
+    "head": "fcff7997ac5972f4875f2016edca8e314b5055df",
+    "tree": "ebc332da6521ffd902ac82609395260f58afec9a",
+    "run": 49245824365,
+    "job": 151503357487,
+    "artifact": 16732310257,
+    "size": 286956,
+    "zip_sha256": "8f8272296245254db54f363ba50743346fe7e9288fa79858d19bc24c5a1be3e2",
+    "crc_members": 44,
+    "member_map_digest": "4d5f1a628a630566697fbd9a9d46e080a9426e183d8e90b633478b2e98dd7aca",
+    "receipt_digest": "9cc62e3128fbadd11e0f0ffb29fb4d7fe4adb738309cb686624bbaa1a4753454",
+    "packet_digest": "ccb29026fa5f1f9a500f2582050e0a06a2e8b7eed0dc17ed4c2d4fc5891e9b0d",
+    "all_ci_steps_success": true,
+    "local_zip_audit": true
+  },
+  "independent": {
+    "branch": "validation/qi-v684-kernel-packet-v011-independent-r1-20261214",
+    "head": "d7e3092e0b02e2b256c603ff3ab701c01629503d",
+    "tree": "a3b57012a61cda439dfd7b865cbbdaacf727fb29",
+    "run": 49247472995,
+    "job": 151508893766,
+    "observed_status": "in_progress",
+    "original_construction_acquired": true,
+    "four_pinned_archives_acquired": true,
+    "exact_replay_count_required": 31,
+    "exact_replay_map_digest": "adbb7202c41beed70e3dcaa496d71d81318bb8451f0d940dd5b946f146eba3c3",
+    "api_identities_required": 13,
+    "source_repair_performed": false,
+    "packet_gate_independent_ci": false
+  },
+  "review": {
+    "reviewed": 140,
+    "total": 234,
+    "prerequisite": 22,
+    "distinct": 118,
+    "unreviewed": 94,
+    "batch5_commit": "c323a55d31d7621297129cdef836cb3aed525702",
+    "commutation_context": "HOLD_NO_DATA"
+  },
+  "external_model_called": false,
+  "candidate_generated": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false
+}
