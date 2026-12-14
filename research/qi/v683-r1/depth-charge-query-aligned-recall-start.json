@@ -1,0 +1,48 @@
+{
+  "kind": "query-aligned-recall-diagnostic-start-observation",
+  "canonical_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "canonical_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "packet_independent_run": 49202529958,
+  "packet_digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+  "source_review": {
+    "worklist": 280,
+    "prerequisites": 44,
+    "distinct_scope": 236,
+    "batch5_commit": "3a6397d62b3c250de8dd9801225b4896a20324aa",
+    "subject_anchors": 67,
+    "subject_review_commit": "3b1a72e036723785bd831c4edc8068087cacdf28",
+    "kernel_matches": 13,
+    "kernel_unobserved": 267
+  },
+  "diagnostic": {
+    "branch": "validation/qi-v683-depth-charge-aligned-recall-r1-20261214",
+    "head": "9b58d48890c7bd7afdd9b00323a7cc17ef2f648d",
+    "run_id": 49205123974,
+    "job_id": 151371502015,
+    "runner_id": 1000449591,
+    "observed_status": "in_progress",
+    "archive_acquisition": "success",
+    "catalog_and_aligned_recalls": "in_progress",
+    "purpose": "Fresh query-aligned recalls preserving original six search term groups, hits and unknowns; no editing old receipts."
+  },
+  "remaining": {
+    "literal_source_file_hits": 27,
+    "subject_v01_source_file_hits": 30,
+    "kernel_observation_review": 13,
+    "request_binding": "pending",
+    "earlier_root_worklist_unreviewed": 475,
+    "earlier_context_transport_worklist_unreviewed": 440
+  },
+  "limitations": [
+    "Individual live MCP refetch of all 28 batch5 source files was not completed due to tool call limit; archive source blob and catalog checks completed.",
+    "Earlier batch1 standalone key digest serialization not reconstructed; exact full-row subset comparison completed."
+  ],
+  "authority": {
+    "research_admission": false,
+    "provider_call": false,
+    "new_lean_candidate": false,
+    "new_lean_verification": false,
+    "main_modified": false,
+    "protected_pr_1558": "open draft unmerged"
+  }
+}
