@@ -1,0 +1,64 @@
+name: Qi v6.83 exact query-aligned research recall diagnostic R1
+on:
+  push:
+    branches:
+      - validation/qi-v683-depth-charge-aligned-recall-r1-20261214
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d6ce707c07ccf580c707a6ee61e4d4de82386a1d
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Acquire certified packet and original worklist archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/qi-v683-aligned-recall"
+          mkdir "$d"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$d/main-ref.json"
+          get() {
+            local label="$1" run="$2" aid="$3"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$d/$label-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/qi-v683-aligned-$label.zip"
+          }
+          get packet 49202529958 16713576513
+          get reobserve 49190762834 16708264774
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49202529958/attempts/1/jobs" > "$d/packet-jobs.json"
+      - name: Rebuild actual current catalog and reproduce six query-aligned recalls
+        run: |
+          set -euo pipefail
+          python3 -m py_compile proposal/scripts/qi_v683_depth_charge_aligned_recall_r1.py
+          python3 proposal/scripts/qi_v683_depth_charge_aligned_recall_r1.py canonical proposal
+      - name: Reobserve live main before publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/qi-v683-aligned-recall"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/heads/main" > "$d/main-ref-after.json"
+          jq -e '.object.sha == "d6ce707c07ccf580c707a6ee61e4d4de82386a1d"' "$d/main-ref-after.json"
+      - name: Preserve exact recall and explicit unknowns or HOLD
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v683-aligned-recall-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v683-aligned-recall/
+          if-no-files-found: error
+          retention-days: 30
