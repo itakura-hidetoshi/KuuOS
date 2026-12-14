@@ -1,0 +1,70 @@
+{
+  "schema": "kuuos.qi.v683.v010.independent.r2.local-byte-audit.v1",
+  "status": "CONSTRUCTION_MECHANISM_INDEPENDENT_GREEN_LOCAL_BYTE_AUDITED",
+  "source_head": "d6ce707c07ccf580c707a6ee61e4d4de82386a1d",
+  "source_tree": "45d894f3884a0d18a457765c053859018ec0a15f",
+  "construction": {
+    "head": "452ea931ec0110a4fdd34b6536d601db084d7b37",
+    "run": 49195851992,
+    "job": 151341501625,
+    "runner": 1000449582,
+    "artifact": 16710038545,
+    "receipt": "8d0e012a58847580e3d766759baea8d4682d8d07505d579ca95052b91904be1d"
+  },
+  "independent": {
+    "head": "62dd39b4ec8e60188ddd44cf0e9aaf5a1ec42cc3",
+    "run": 49202529958,
+    "job": 151363176823,
+    "runner": 1000449586,
+    "artifact": 16713576513,
+    "completed_utc": "2026-12-14T03:06:05Z",
+    "receipt": "59e09569e1d6f9a7fb26c58b38bab2578f5282a331126d55777d9fd66482d04f",
+    "receipt_recomputed": true
+  },
+  "artifact": {
+    "size": 300533,
+    "zip_sha256": "f62abc26ddd492c274d59239956f34a39f6fb487550efee444b23e5117195b76",
+    "crc_members": 55,
+    "all_member_map_digest": "065d8feddb1e073cf1789dd0ae08e602299d8353491384d72f476ccf0edb8d15",
+    "byte_identical_output_count": 32,
+    "exact_output_map_digest": "4c840bd99fae73c97e2a900e49581ffaaca89424ff68ffad152fd37ee3f41bdf",
+    "api_identity_count": 12,
+    "api_identity_digest": "b95685f5e6212549893d5604081ab65bece9ae8cd087f7b11f9d6d104d67a1ee"
+  },
+  "local_check": {
+    "runner_ids_distinct": true,
+    "receipt_differences_exactly": [
+      "receipt_digest",
+      "status"
+    ],
+    "repaired_receipt_digest": "c23fbf1f27052ed06039bf1e5392c88451e466ed3812b9346468f663952e62ef",
+    "old_status": "QI_V683_CURRENT_KERNEL_PACKET_V09_R1_GREEN",
+    "new_status": "QI_V683_CURRENT_KERNEL_PACKET_V010_R2_GREEN",
+    "packet_digest": "eb3374fb8c1f924a5964151e1050ac6e2d7484f079a7c9cd13eeb7779092bac7",
+    "packet_digest_recomputed": true,
+    "selected_count": 68,
+    "old_count": 52,
+    "new_count": 16
+  },
+  "comparison": {
+    "reviewed": 174,
+    "total": 280,
+    "prerequisite": 44,
+    "distinct_scope": 130,
+    "unreviewed": 106,
+    "previous_root_unresolved": 475,
+    "previous_transport_unresolved": 440
+  },
+  "scope": {
+    "packet_gate_independent_ci": true,
+    "mathematical_review_complete": false,
+    "research_admission_granted": false,
+    "candidate_generated": false,
+    "proof_authority": false,
+    "novelty_certified": false,
+    "execution_authority": false,
+    "merge_authority": false,
+    "external_model_called": false
+  },
+  "note": "Local checks recomputed ZIP SHA-256 and CRC, exact old/new 32 member equality, 12 API stable identities, old and repaired receipt digests and exact changed field set, independent receipt digest, and 68-row packet digest. No new mathematical proof or runtime admission inferred."
+}
