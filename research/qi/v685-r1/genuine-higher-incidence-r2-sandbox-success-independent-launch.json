@@ -1,0 +1,106 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.r2-sandbox-success-independent-launch.v1",
+  "status": "R2_SANDBOX_GREEN_INDEPENDENT_CI_STARTED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "prior_research_head": "c12b63a394f1e6fbf813bebd32e672be1c763d59",
+  "sandbox": {
+    "run": 49271301883,
+    "head": "6a6592921df704090f0abe1ab6e7b5aee4c0d450",
+    "synthesis_job": 151589966722,
+    "sandbox_job": 151591076870,
+    "synthesis_artifact": {
+      "id": 16742183815,
+      "bytes": 426952,
+      "sha256": "76d4fc1a8537cf7f3550199aff2818ed01f38ec67e00b71f0f75c53f544e199a",
+      "members": 27,
+      "map_digest": "aaf505e9e39fbed3838e90819a7be2b9e96ed0a755e82ccaaec0c239e5ff81f3"
+    },
+    "sandbox_artifact": {
+      "id": 16744207590,
+      "bytes": 1171595,
+      "sha256": "d80ebc4e785167e6874a692740f77fda5d56d84c3fc54206e1831ed89240803e",
+      "members": 68,
+      "map_digest": "b5a0e04eeb0ad63a39de48af6ac4c142e613ee10800e47944591454eda991508"
+    },
+    "candidate_digest": "9cd947bc553a0caa68c189b55ccf8bd8249e7db0ee989888947655efc295d1ad",
+    "source_sha256": "1fbd3bb86263a65aab4f295689cc1bebff99867e848851aadd2c2f99321af7cf",
+    "source_blob": "a9dc969008027760b79c7bab875bbd0b72a047c8",
+    "source_bytes": 19421,
+    "patch_sha256": "006fad44b7fcc2a84342fe383cff99948c6eed36b1e947b7c9e57455b6e2a5c1",
+    "candidate_receipt_digest": "d427ff0261af5df3c2b52d0eb8d94eb821dbcdcc0e32ce9af45badb07de5b642",
+    "synthesis_receipt_digest": "97fdfff9428567774ee28cc66544c25a1a5b33587927fddfa50ea97b72d4b5a1",
+    "request_digest": "4750ccd02466cb751a9bbff61ad13202e94d8f93cc8dc274f6e331d539e00d0a",
+    "direct_log_sha256": "c3fa3257feaf88f03dd59b41fad2f322e12ff9d6d89a3ccae17b638d9890c1b9",
+    "mcp_full_sha256": "d17f098f536106581af33e382888d7348c5ca807cc802901c112669a1a452c5a",
+    "leaf_sha256": "0166d7088aa36a9087ae10c34f9b3c6d0409f0e8c9908f48854d3ebeadc2a507",
+    "leaf_bytes": 887392,
+    "all_axiom_declarations": 45,
+    "individual_theorems": 14,
+    "axiom_digest": "c6c37e7e03122c4729805d85ab46c2a1a7b6a3f9e9f8fb753145a678e888acdd",
+    "axiom_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "sorryAx": 0,
+    "actual_crc_members": 95,
+    "exact_synthesis_outputs_in_sandbox": 27,
+    "all_sealed_candidate_receipts_verified": true,
+    "dependency_state_stable": true,
+    "recovered_absent_modules": 75,
+    "direct_seconds": 7.485014283999931,
+    "mcp_seconds": 647.4611287150001,
+    "proof_repairs": 4,
+    "statement_changes": 0,
+    "artifact_saved_utc": "2026-12-14T11:18:55Z"
+  },
+  "mathematical_scope": {
+    "actual_named_results": [
+      "selectedV685Category",
+      "selectedV685IsLimit",
+      "selectedV685SelfGlobalObstruction"
+    ],
+    "fixed_receiver_scope": true,
+    "face_support_incidence_limit": true,
+    "no_Hom_either_direction_for_constructed_objects": true,
+    "unconditional_heterogeneous_witness_inhabitation": false,
+    "global_strict_three_category_constructed": false,
+    "hyperdescent_proved": false
+  },
+  "independent": {
+    "branch": "validation/qi-v685-genuine-higher-incidence-independent-r2-20261214",
+    "head": "1d6a210078e62070533595c1334e47775743c415",
+    "tree": "3809de94e0a555380e1cbbedf2aed428b316ad2e",
+    "run": 49275041574,
+    "observed_jobs": [
+      {
+        "id": 151602886484,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "script_blob": "ce3065e6f01b9c64834f2de3aea7921a72b39bc6",
+    "workflow_blob": "948ebd6f199adb298195fd72e772487674e5b0d7",
+    "requirements": [
+      "actual distinct runner",
+      "95 original ZIP members",
+      "27 exact synthesis outputs",
+      "R1 exact failed evidence replay",
+      "same candidate and exact recovery inputs",
+      "actual direct Lean and MCP on 45 declarations and 14 individual theorems",
+      "preserve original higher obstruction"
+    ],
+    "candidate_regeneration": false,
+    "success_observed": false
+  },
+  "canonical_changed": false,
+  "independent_ci": false,
+  "proof_authority": false,
+  "merge_authority": false,
+  "novelty_certified": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}
