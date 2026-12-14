@@ -1,0 +1,22 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archive_sha256": "40b78e7780bc194d1ddae2cff1d24e8762da59bfb237a3467b12dc1a98f6964a",
+  "authority": false,
+  "certificate_promoted": false,
+  "corrected_digest_contract_checks": 4,
+  "corrected_parent_digest": "5c6addaada300191001d010c187a3b844594ffda8231de0e2a3d3db72a5a0a47",
+  "exact_members": 179,
+  "exception_message": "'str' object has no attribute 'hexdigest'",
+  "exception_type": "AttributeError",
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_observation_clusters": 0,
+  "old_source_blob": "2cc0c06741cba6b4becd91cab84775bf723a15e9",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": 49259758128,
+  "status": "R55_R1_DIGEST_CONTRACT_FAILURE_REPRODUCED"
+}
