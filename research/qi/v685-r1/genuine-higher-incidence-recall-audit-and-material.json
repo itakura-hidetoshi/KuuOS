@@ -1,0 +1,58 @@
+{
+  "schema": "kuuos.qi.v685.higher-incidence.recall-audit-and-material.v1",
+  "status": "RECALL_GREEN_TYPED_PROOF_MATERIAL_RETAINED_NOT_CERTIFIED",
+  "source_head": "699921d822f298cb7c7b6a7925963d4df2da4d04",
+  "source_tree": "0f5fb44102f6ed4df85e562731b8658907be680a",
+  "recall": {
+    "run": 49258095650,
+    "job": 151544813470,
+    "head": "67fb3c821ea67efc2e6f2115fdcdf0f5e7acae3f",
+    "artifact": 16736906822,
+    "zip_size": 583861,
+    "zip_sha256": "9e623ec276f48b22d4dc7a3a8422910542078dde9068b6404f75a35cb8c16e51",
+    "members": 135,
+    "member_map_digest": "f9d1683853ab658ba8eb6782f2a68342090e3066aeb335ce6255d19fb46e096f",
+    "receipt_digest": "3b6e51a5a0e3a0205ffae9648ecbc1fd3482368ef26a0a5cac5b576a91b43ce7",
+    "worklist_sha256": "20f745f9f7f9cabd646b90e05efa2fce196ccb5d057ead6dc94a451fb7a5408e",
+    "declarations": 193,
+    "kernel_observed": 16,
+    "kernel_unobserved": 177,
+    "source_inventory": 89,
+    "subject_anchors": 67,
+    "subject_legacy_hits": 30,
+    "literal_hits": 35,
+    "no_data_queries": [
+      2,
+      7,
+      8
+    ],
+    "truncated_queries": [],
+    "zip_crc_checked": true,
+    "source_sha256_and_git_blob_checked": 89,
+    "receipt_digest_recomputed": true
+  },
+  "material": {
+    "path": "research/qi/v685-r1/genuine-higher-incidence-assistant-material.lean.txt",
+    "head": "a1ab6e98d1fe832d831c9af9a7132d2a3e6f6cc8",
+    "blob": "92acf7579fda0fcf8dcbe118e71f74ce763d23c1",
+    "line_count": 393,
+    "top_level_declarations": 40,
+    "axiom_audit_requests": 12,
+    "actual_lean_run": false,
+    "formal_candidate_submitted": false
+  },
+  "proof_scope": {
+    "category": "At fixed F,G,A,B,q, objects keep all v6.71 raw four-cell components and actual Type-valued five-cell squares. Arrows use actual v6.75 quotient morphisms satisfying the original square boundary equation. Identity and composition use functor laws and category associativity.",
+    "incidence_limit": "Recover all 360 flags by dependent currying and build a Cat-valued diagram on the existing 182 physical incidence sites. Ordinary strict limit using supporting faces, not a claim of weak source-graph descent.",
+    "cycle_obstruction": "For any supplied local witness W and actual g, thicken each square sigma into sigma · symm(sigma) · sigma. Original v6.76 weight is 2w+1. v6.77 weight balance on any proposed compatible morphism implies a strict weight increase or decrease on the source/target edge. Reverse g using the same actual SharedSite with swapped endpoints and preserved common site, so opposite inequalities contradict. In either direction no compatible morphism exists. This needs the actual Lean proofs; no new observation or replacement relation is introduced.",
+    "boundary": "No unconditional inhabitance of arbitrary fixed witness fibres; no geometric six-cell, strict global 3/n-category or hyperdescent established. Do not collapse any of the old no-go results or infer invertibility of symm. Full proposition-specific comparison and actual CodeAI research gate remain pending."
+  },
+  "candidate_generated": false,
+  "provider_called": false,
+  "mathematical_review_complete": false,
+  "research_admission_granted": false,
+  "proof_authority": false,
+  "novelty_certified": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}
