@@ -1,0 +1,350 @@
+{
+  "R30_reference": {
+    "normal-1": {
+      "candidate_counts": {
+        "calls": 2280,
+        "image_hits": 2274,
+        "key_bytes": 342958020,
+        "original_rechecks": 18,
+        "peak_bytes": 1924823,
+        "peak_entries": 48,
+        "root_hits": 2238,
+        "root_misses": 42
+      },
+      "origins": [
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+          "read_product",
+          200,
+          540,
+          47297880,
+          534
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+          "read_product",
+          161,
+          720,
+          47913840,
+          712
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+          "read_product",
+          149,
+          360,
+          5100720,
+          354
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+          "read_product",
+          183,
+          180,
+          728760,
+          174
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+          "read_product",
+          187,
+          240,
+          1274100,
+          232
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+          "read_product",
+          229,
+          240,
+          2349240,
+          232
+        ]
+      ],
+      "semantic_members": 106,
+      "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc"
+    },
+    "normal-2": {
+      "candidate_counts": {
+        "calls": 2280,
+        "image_hits": 2274,
+        "key_bytes": 342958020,
+        "original_rechecks": 18,
+        "peak_bytes": 1924823,
+        "peak_entries": 48,
+        "root_hits": 2238,
+        "root_misses": 42
+      },
+      "origins": [
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+          "read_product",
+          200,
+          540,
+          47297880,
+          534
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+          "read_product",
+          161,
+          720,
+          47913840,
+          712
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+          "read_product",
+          149,
+          360,
+          5100720,
+          354
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+          "read_product",
+          183,
+          180,
+          728760,
+          174
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+          "read_product",
+          187,
+          240,
+          1274100,
+          232
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+          "read_product",
+          229,
+          240,
+          2349240,
+          232
+        ]
+      ],
+      "semantic_members": 106,
+      "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc"
+    },
+    "optimized-1": {
+      "candidate_counts": {
+        "calls": 2280,
+        "image_hits": 2274,
+        "key_bytes": 342958020,
+        "original_rechecks": 18,
+        "peak_bytes": 1924823,
+        "peak_entries": 48,
+        "root_hits": 2238,
+        "root_misses": 42
+      },
+      "origins": [
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+          "read_product",
+          200,
+          540,
+          47297880,
+          534
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+          "read_product",
+          161,
+          720,
+          47913840,
+          712
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+          "read_product",
+          149,
+          360,
+          5100720,
+          354
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+          "read_product",
+          183,
+          180,
+          728760,
+          174
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+          "read_product",
+          187,
+          240,
+          1274100,
+          232
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+          "read_product",
+          229,
+          240,
+          2349240,
+          232
+        ]
+      ],
+      "semantic_members": 106,
+      "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc"
+    },
+    "optimized-2": {
+      "candidate_counts": {
+        "calls": 2280,
+        "image_hits": 2274,
+        "key_bytes": 342958020,
+        "original_rechecks": 18,
+        "peak_bytes": 1924823,
+        "peak_entries": 48,
+        "root_hits": 2238,
+        "root_misses": 42
+      },
+      "origins": [
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r11.py",
+          "read_product",
+          200,
+          540,
+          47297880,
+          534
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r12.py",
+          "read_product",
+          161,
+          720,
+          47913840,
+          712
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r13.py",
+          "read_product",
+          149,
+          360,
+          5100720,
+          354
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r14.py",
+          "read_product",
+          183,
+          180,
+          728760,
+          174
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r15.py",
+          "read_product",
+          187,
+          240,
+          1274100,
+          232
+        ],
+        [
+          "runtime/kuuos_minimal_core_reassembly_v9_r21_r16.py",
+          "read_product",
+          229,
+          240,
+          2349240,
+          232
+        ]
+      ],
+      "semantic_members": 106,
+      "semantic_sha256": "6f9e74b6ed446a7a5d8c49a6383a349d1e3ca8bd8bde237293e254d930c592cc"
+    }
+  },
+  "R39_NOT_ADOPTED": true,
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_identity": {
+    "boot": "dd8a5935-442a-4023-9d2a-f67bb1d1e41e",
+    "runner": "GitHub Actions 1000449651",
+    "sandbox_boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+    "sandbox_runner": "GitHub Actions 1000449510"
+  },
+  "current_main_certified": false,
+  "current_reads_skipped": false,
+  "execution_permission": false,
+  "future_only": true,
+  "history": [
+    {
+      "boot": "7509d4ab-0134-450b-ac61-bde8bf6f9b7e",
+      "cycle": 0,
+      "eligible_from": 1,
+      "evidence_sha256": "4ce5b43f29531e9f4f781ea57f614a3bacd292388e7e865a2e203ad4c269225a",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 79589553,
+          "candidate_cpu_usec": 75019413,
+          "pass_margin": true
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 79428005,
+          "candidate_cpu_usec": 75400268,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 81461595,
+          "candidate_cpu_usec": 76658894,
+          "pass_margin": true
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 82239964,
+          "candidate_cpu_usec": 77095147,
+          "pass_margin": true
+        }
+      },
+      "profile": "R39_WIDE",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R39_SANDBOX"
+    },
+    {
+      "boot": "5c063708-8bad-4934-88df-76780ed5c992",
+      "cycle": 0,
+      "eligible_from": 1,
+      "evidence_sha256": "6011cfa18889d8d2a20b93e69547b923dc50c50f82b1d5924e643a7fbe095475",
+      "pairs": {
+        "normal-1": {
+          "baseline_cpu_usec": 73152757,
+          "candidate_cpu_usec": 69607953,
+          "pass_margin": false
+        },
+        "normal-2": {
+          "baseline_cpu_usec": 73678807,
+          "candidate_cpu_usec": 68982593,
+          "pass_margin": true
+        },
+        "optimized-1": {
+          "baseline_cpu_usec": 74829448,
+          "candidate_cpu_usec": 71850880,
+          "pass_margin": false
+        },
+        "optimized-2": {
+          "baseline_cpu_usec": 75005676,
+          "candidate_cpu_usec": 70114002,
+          "pass_margin": true
+        }
+      },
+      "profile": "R39_WIDE",
+      "resource_checks_passed": true,
+      "semantic_exact": true,
+      "source": "R39_INDEPENDENT_FAILURE"
+    }
+  ],
+  "independent_failure_retained": true,
+  "independent_runner_certified": false,
+  "native_whole_cycle_executed": false,
+  "optimization_selected": null,
+  "peak_bytes": 1622391,
+  "peak_entries": 2,
+  "performance_certified": false,
+  "production_activation": false,
+  "qualification_results_cached": false,
+  "status": "PASS"
+}
