@@ -1,0 +1,35 @@
+{
+  "schema": "kuuos.qi.v687.r2.repair.v1",
+  "base": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "previous": "de00260718cdda4485600a4c67eb443bae4585cd",
+  "r1": {
+    "run": 49392515042,
+    "job": 152020249345,
+    "runner": 1000449766,
+    "artifact": 16813195872,
+    "zip_bytes": 63362929,
+    "zip_sha256": "f0be2e1dde0f27f5e013fed8aabb4f2044767c1b9519240b8b59e7b2e32dae07",
+    "member_count": 517,
+    "member_map_digest": "7faa41ed9ae8d73b73794ab4450a3fbaf6f00a5f6933a4be3f61e19ff987a079",
+    "direct_log_sha256": "0f58848c1bfca4d8d594f9ce0348791493df93c5ab68fd2a9627848342c741e4",
+    "source_sha256": "32f0c9de59c86e9c6536140e51ab17778a9fcf3360bde426a390c5ca2b764f62",
+    "errors": 1,
+    "error_tainted_declaration": "selectedV687Compose",
+    "parent_90_reobservation": "success",
+    "candidate_evaluation": "failure"
+  },
+  "repair": {
+    "kind": "explicit dependent product-arrow types in map_comp",
+    "proof_clauses": 1,
+    "statement_changes": 0,
+    "assumption_changes": 0,
+    "quotient_relation_changes": 0,
+    "old_source_preserved": true
+  },
+  "sandbox_green": false,
+  "proof_authority": false,
+  "independent_ci": false,
+  "unconditional_paste_compatibility_proved": false,
+  "global_strict_three_category_constructed": false,
+  "hyperdescent_proved": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "kuuos.qi.v687.r2a.trigger-repair.v1",
+  "r1_parent": "de00260718cdda4485600a4c67eb443bae4585cd",
+  "r2_preserved_commit": "581038c5f81b973091f20add64c2ff8aa9ba09be",
+  "r2_preserved_tree": "c6b477ceab3d8c428e5a83939efb44acd6c1a199",
+  "r2_workflow_blob": "2359d3a9a3fc5c02584933fce2471402dfb1c71c",
+  "obstruction": "duplicated validation/ in push branch trigger; no workflow run observed",
+  "changes": "new workflow filename, exact branch trigger, unique workflow/artifact names; no mathematical source or evaluator changes",
+  "preserved_candidate_blob": "963c3b0f87959d087d86fd41c9d4af5d24eb9340",
+  "preserved_evaluator_blob": "dc398a3fde599430a3c98bd77b8853ee06d5581d",
+  "preserved_failure_audit_blob": "89c9dc1ae9b39c00040687bec2e6d463202747f6",
+  "reason_for_r1_parent": "unchanged R1 failure reassessment explicitly verifies HEAD^ against R1; R2 tree retained exactly plus new files",
+  "sandbox_green": false,
+  "independent_ci": false,
+  "proof_authority": false
+}
