@@ -1,0 +1,117 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "boot": "4cb93839-abcc-4860-bb88-832ff0a61f8c",
+  "cycle8_executed": false,
+  "exact_posterior_martingale": true,
+  "execution_permission": false,
+  "execution_policy_changed": false,
+  "fresh": {
+    "cpu_rate_tolerance": 2e-15,
+    "exact_posterior_martingale": true,
+    "identical_models_zero_information": true,
+    "independent_joint_entropy_identity": true,
+    "information_checks": 240,
+    "information_tolerance": 2e-12,
+    "invalid_probability_and_prior_refused": true,
+    "options_digest": "3e93661af706bd15adb884f3ce7b3c8867ad1d2f8d441f7540bfd44cd66b88d9",
+    "posterior_outcomes_checked": 720,
+    "prior_weight_scope": "CONDITIONAL_SENSITIVITY_ONLY",
+    "protocol_digest": "48bf02bf5090c7f284c9711c3b5bc51752e253121535f21214e1fe9910bb85c2",
+    "robust_metric_winners": {
+      "worst_family_information_nats": {
+        "gap": 0.012847324110187,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_family_information_per_cpu_second": {
+        "gap": 2.9580826726e-05,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_model_information_nats": {
+        "gap": 0.013099539198881,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_pair_information_nats": {
+        "gap": 0.012676060162714,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      }
+    },
+    "scenario_digest": "f6247f2816d71b9aa7a7e993ecc9ac7d4b8a02250c8049da0873d90f8bee872f",
+    "scenarios_checked": 48,
+    "selected_mode": "normal",
+    "selected_profile": "COMPACT_TRIAL",
+    "target_forecast_digest": "24ef2f049c10689d026ff7732b4ed3e8099447dd5922434ef56e7d9cee1187fa"
+  },
+  "future_only": true,
+  "global_action": "NO_CHANGE",
+  "independent_refusal_checks": true,
+  "information_checks": 480,
+  "input_sha256": "7733a76d33d4cce3457221c701216cb85ad6696151bae74d422e2fd36a509310",
+  "model_calibrated": false,
+  "model_weights_updated": false,
+  "native_whole_cycle_executed": false,
+  "new_native_worker_trials": 0,
+  "performance_certified": false,
+  "posterior_outcomes_checked": 1440,
+  "prior_archives_reaudited": 26,
+  "prior_r49_hold_retained": true,
+  "production_activation": false,
+  "prospective_outcomes_observed": 0,
+  "report_sha256": "4dfe3de3391b8267dd6c3e3c9fb31c641ce0497d6808db9078bae004ab37d533",
+  "robust_preference_agreement": true,
+  "run_id": "49250407670",
+  "runner": "GitHub Actions 1000449662",
+  "sandbox": {
+    "cpu_rate_tolerance": 2e-15,
+    "exact_posterior_martingale": true,
+    "identical_models_zero_information": true,
+    "independent_joint_entropy_identity": true,
+    "information_checks": 240,
+    "information_tolerance": 2e-12,
+    "invalid_probability_and_prior_refused": true,
+    "options_digest": "3e93661af706bd15adb884f3ce7b3c8867ad1d2f8d441f7540bfd44cd66b88d9",
+    "posterior_outcomes_checked": 720,
+    "prior_weight_scope": "CONDITIONAL_SENSITIVITY_ONLY",
+    "protocol_digest": "48bf02bf5090c7f284c9711c3b5bc51752e253121535f21214e1fe9910bb85c2",
+    "robust_metric_winners": {
+      "worst_family_information_nats": {
+        "gap": 0.012847324110187,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_family_information_per_cpu_second": {
+        "gap": 2.9580826726e-05,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_model_information_nats": {
+        "gap": 0.013099539198881,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      },
+      "worst_pair_information_nats": {
+        "gap": 0.012676060162714,
+        "mode": "normal",
+        "profile": "COMPACT_TRIAL"
+      }
+    },
+    "scenario_digest": "f6247f2816d71b9aa7a7e993ecc9ac7d4b8a02250c8049da0873d90f8bee872f",
+    "scenarios_checked": 48,
+    "selected_mode": "normal",
+    "selected_profile": "COMPACT_TRIAL",
+    "target_forecast_digest": "24ef2f049c10689d026ff7732b4ed3e8099447dd5922434ef56e7d9cee1187fa"
+  },
+  "sandbox_boot": "780844a1-b298-4f96-980d-66b231ecd103",
+  "sandbox_run": 49236489576,
+  "sandbox_runner": "GitHub Actions 1000449644",
+  "scenarios_checked": 96,
+  "selected_mode": "normal",
+  "selected_profile": "COMPACT_TRIAL",
+  "status": "R50_INDEPENDENT_EPISTEMIC_PASS",
+  "target_forecasts": 16
+}
