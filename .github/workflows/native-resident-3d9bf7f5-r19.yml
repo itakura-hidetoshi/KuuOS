@@ -1,0 +1,49 @@
+name: Native resident R19 bounded runtime daemon
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-resident-3d9bf7f5-r19.yml']
+permissions:
+  contents: read
+jobs:
+  daemon:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3d9bf7f580027a0ada149907b4fde6b597dd673f
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Observe bounded daemon process and successor states
+        run: |
+          set -euo pipefail
+          git rev-parse 'HEAD^{tree}'
+          test "$(git rev-parse HEAD)" = 3d9bf7f580027a0ada149907b4fde6b597dd673f
+          test "$(git rev-parse HEAD^)" = 73d248878d2725b9167dca280f2706ed2c154dfe
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean')"
+          timeout -k 5s 120s python3 -I -B - <<'PY'
+          import sys,time,os,json,hashlib
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root))
+          from runtime import kuuos_runtime_daemon_v0_1 as d
+          inputs=root/'examples/qi_process_tensor_v0_1'
+          out=Path(os.environ['RUNNER_TEMP'])/'daemon'
+          start=time.monotonic()
+          pid=os.getpid()
+          result=d.run_runtime_daemon(raw_state_path=inputs/'raw_state_process_history.json',evidence_path=inputs/'evidence.json',daemon_dir=out,max_ticks=12,max_steps_per_tick=1,sleep_seconds=3)
+          log=json.loads(Path(result.tick_log_path).read_bytes())
+          assert pid==os.getpid() and len(log)==result.ticks_run and 1<=len(log)<=12
+          for i,e in enumerate(log):
+              assert i==e['tick_index'] and all(e[k] is False for k in d.NON_AUTHORITY_FLAGS)
+              if i:assert e['input_state_bundle_path']==log[i-1]['state_bundle_path'] and e['started_raw_state_path']==log[i-1]['next_raw_state_path']
+          print('DAEMON',pid,len(log),result.stop_reason,result.active_inference_selected_policy,time.monotonic()-start)
+          assert result.stop_reason in d.STOP_REASONS or len(log)==12
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daemon-observation
+          path: ${{ runner.temp }}/daemon/daemon_*.json
+          if-no-files-found: error
