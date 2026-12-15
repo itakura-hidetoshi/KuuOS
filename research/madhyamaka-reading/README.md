@@ -283,3 +283,4 @@
 - 14.02：[無合の類推と反映条件](readings/14-02.md)・[Lean単体検査](verification/14-02-lean-web-01.md)。
 - 14.03：[異相と合の必要条件](readings/14-03.md)・[Lean単体検査](verification/14-03-lean-web-01.md)。
 - 14.04：[無異相の射程と二項関係](readings/14-04.md)・[Lean単体検査](verification/14-04-lean-web-01.md)。
+- 14.05：[他としての規定と、成立を支える条件](readings/14-05.md)・[Lean単体検査](verification/14-05-lean-web-01.md)。
