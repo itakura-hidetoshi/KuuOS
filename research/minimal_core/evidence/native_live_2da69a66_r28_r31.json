@@ -1,0 +1,481 @@
+{
+  "schema": "kuuos-native-live-observation-r31",
+  "date_jst": "2026-12-16",
+  "main": "2da69a66b6ba5082432a3c6edfd27b054c7585ea",
+  "tree": "f19039f7af6128df75958d91e58d4873cfc4a1f0",
+  "previous_main": "6b86b527e10d91f2b76416fda2893e2adc751933",
+  "previous_receipt_blob": "f51c916af11a10a7d216c4ae1350441564d6db56",
+  "decision": "PASS_PAIRED_R65_OBSERVED_FILE_SET_ONLY",
+  "full_live_dependency_closure_certified": false,
+  "execution_permission": false,
+  "production_activation": false,
+  "limits": {
+    "whole_cycle_cpu_us": 180000000,
+    "service_cpu_us": 10000000,
+    "supervisor_cpu_us": 5000000,
+    "wall_ns": 240000000000,
+    "poll_ms": 20
+  },
+  "history": [
+    {
+      "run": 49663331306,
+      "stage": "R28",
+      "head": "64ada12ce6fd5e24366c3b297bf780fca0d39210",
+      "outcome": "FAILURE",
+      "cause": "Prior SHA corrupted by prefix substitution during workflow generation"
+    },
+    {
+      "run": 49663364530,
+      "stage": "R28A",
+      "outcome": "SUCCESS",
+      "artifacts": [
+        {
+          "id": 16938280696,
+          "name": "boot-normal",
+          "sha256": "d40ce3ee87002decef314b2dca5dc1874b4baca4bb2a17879f360abe8cc127ba",
+          "size": 1612,
+          "head": "b17649e2e38c3e0de9557f7ff8b38491cefe0f73",
+          "run": 49663364530
+        },
+        {
+          "id": 16937951467,
+          "name": "boot-optimized",
+          "sha256": "111ef3f420ce396f19af3bd66ae7a65c0105e45479e3579bc980f9f61e4ebc02",
+          "size": 1612,
+          "head": "b17649e2e38c3e0de9557f7ff8b38491cefe0f73",
+          "run": 49663364530
+        }
+      ],
+      "report_sha256": "b887ac5b5e7599c4f5ed4ac3b00788cb34fb935ac6c115b5072b740c00e9408f",
+      "scope": "Offline cold boot and restart, distinct boot IDs and identical report bytes"
+    },
+    {
+      "stage": "R29",
+      "run": 49663693151,
+      "driver_blob": "7477d4ad23f11f74a3e671963411c8045759245e",
+      "head": "4e573896b281e911aae1bf7b9cff5226256d5987",
+      "change": "Worker-local JSON decoding with exact byte keys, typed replay, fresh copies and bounded serialization",
+      "outcome": "SUCCESS",
+      "jobs": [
+        [
+          152973984790,
+          "service (independent)",
+          "success"
+        ],
+        [
+          152973987740,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          152978713176,
+          "compare",
+          "success"
+        ]
+      ],
+      "all_artifacts": [
+        {
+          "id": 16938930682,
+          "name": "cycle-sandbox",
+          "sha256": "d5a6d31e5e77d9201688a7b4011f34aa23123052182015cd055ab2d51ae7f60f",
+          "size": 250518,
+          "head": "4e573896b281e911aae1bf7b9cff5226256d5987",
+          "run": 49663693151
+        },
+        {
+          "id": 16938149331,
+          "name": "cycle-independent",
+          "sha256": "9dac7913f8858779f04efbe4e9af4bed94d26aa1dea5254a399c15cfd6df2856",
+          "size": 251371,
+          "head": "4e573896b281e911aae1bf7b9cff5226256d5987",
+          "run": 49663693151
+        },
+        {
+          "id": 16936534854,
+          "name": "cycle-independent",
+          "sha256": "e7773a7241f50e09f1cbca8483f7e34afddbf69f1c6b10cc81e9a9552f8d81d6",
+          "size": 129868,
+          "head": "4e573896b281e911aae1bf7b9cff5226256d5987",
+          "run": 49663693151
+        }
+      ],
+      "earlier_failure": {
+        "artifact": 16936534854,
+        "job": 152968921946,
+        "reason": "CPU_BUDGET",
+        "cpu_us": 180038808,
+        "drained": true,
+        "cpu_model": "AMD EPYC 9V74"
+      },
+      "paired_checks": [
+        {
+          "artifact": 16938930682,
+          "name": "cycle-sandbox",
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "boot_sha256": "b480a36d4d3fbdec1dae2a4d01d68a95fb2d08680bc76dd47e01ad21ee48642c",
+          "status": "PASS",
+          "pid": 8227,
+          "duration_ns": 300380382528,
+          "external_monitor_cpu_ns": 7929310698,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 130613892,
+              "wall_ns": 138756859113,
+              "service_cpu_us": 2845599,
+              "supervisor_cpu_us": 3702391,
+              "host_files": 272,
+              "host_map_digest": "1ff473dc7e2498b4c97e7fa8b79b07872c3065cc14117449d7679105d8d53124",
+              "pyc_delta_vs_first": 0,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 14
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 134270201,
+              "wall_ns": 141239223511,
+              "service_cpu_us": 3007125,
+              "supervisor_cpu_us": 3982810,
+              "host_files": 403,
+              "host_map_digest": "f0b572ae67dc2c769359d581c14af7c72b6bbc711bccd1f53e8c989516f06841",
+              "pyc_delta_vs_first": 0,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 15
+            }
+          ]
+        },
+        {
+          "artifact": 16938149331,
+          "name": "cycle-independent",
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "boot_sha256": "63e768295f4196aac5a10f8050d9bdda7b7c1c14328b8919c9ceac6fd0b00676",
+          "status": "PASS",
+          "pid": 8305,
+          "duration_ns": 306732925539,
+          "external_monitor_cpu_ns": 8092790430,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 133060120,
+              "wall_ns": 140637416735,
+              "service_cpu_us": 2871953,
+              "supervisor_cpu_us": 4049930,
+              "host_files": 272,
+              "host_map_digest": "02ac8f3ef26ca165e009d0d401509e78fd00f952fc46ba9473a3dfda14c51d0c",
+              "pyc_delta_vs_first": 78,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 15
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 137579283,
+              "wall_ns": 143754034867,
+              "service_cpu_us": 3029624,
+              "supervisor_cpu_us": 4467515,
+              "host_files": 403,
+              "host_map_digest": "b2e87b2a8a66077e6e1d9e654811e1ff7d360fabb584264725010e4efe5e19c8",
+              "pyc_delta_vs_first": 52,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "R30",
+      "run": 49664996205,
+      "driver_blob": "8157b1eb0003da46f82ad8e777bd49ce0817f75f",
+      "head": "267e92cf77ed911d21f29ba9a6392773d239e265",
+      "change": "Additional 19 ms SIGPROF sampling; diagnostic variant",
+      "outcome": "SUCCESS",
+      "jobs": [
+        [
+          152973535444,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          152973536093,
+          "service (independent)",
+          "success"
+        ],
+        [
+          152978260162,
+          "compare",
+          "success"
+        ]
+      ],
+      "all_artifacts": [
+        {
+          "id": 16939256372,
+          "name": "cycle-sandbox",
+          "sha256": "5aec2a1642f915c06c3803f2c1a21e777d58562cecfb228f899485fd5ea3fcd6",
+          "size": 402447,
+          "head": "267e92cf77ed911d21f29ba9a6392773d239e265",
+          "run": 49664996205
+        },
+        {
+          "id": 16938064567,
+          "name": "cycle-independent",
+          "sha256": "d3fee85b60bcd1b52b4a299d18517dde291b14ee9a1221991a32c0eec4a824b3",
+          "size": 441574,
+          "head": "267e92cf77ed911d21f29ba9a6392773d239e265",
+          "run": 49664996205
+        }
+      ],
+      "earlier_failure": null,
+      "paired_checks": [
+        {
+          "artifact": 16939256372,
+          "name": "cycle-sandbox",
+          "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+          "boot_sha256": "b61cb04902cad7e84d65385a248a2b5c25ffa9f6b0303548d4d0bb94247df0bb",
+          "status": "PASS",
+          "pid": 8684,
+          "duration_ns": 253746066311,
+          "external_monitor_cpu_ns": 6761779344,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 107964805,
+              "wall_ns": 113569855677,
+              "service_cpu_us": 2304113,
+              "supervisor_cpu_us": 3315099,
+              "host_files": 272,
+              "host_map_digest": "eae67efa568e95018e2bb1a4c4e66c5bbb385f0344c9f0555ed0d04449db6f64",
+              "pyc_delta_vs_first": 0,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 12
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 115104553,
+              "wall_ns": 118888654359,
+              "service_cpu_us": 2473071,
+              "supervisor_cpu_us": 4018670,
+              "host_files": 403,
+              "host_map_digest": "f10bb9be5e4264f34254587f8d6d720ccabd022eedd7a1a7c97ba6ba0b874f40",
+              "pyc_delta_vs_first": 0,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 12
+            }
+          ]
+        },
+        {
+          "artifact": 16938064567,
+          "name": "cycle-independent",
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "boot_sha256": "47422ced752d0b88db744179e2b845073bb8e5af8597ba0009040ceaee232353",
+          "status": "PASS",
+          "pid": 8250,
+          "duration_ns": 306674616561,
+          "external_monitor_cpu_ns": 8048380024,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 133280835,
+              "wall_ns": 140964010870,
+              "service_cpu_us": 2854913,
+              "supervisor_cpu_us": 3924505,
+              "host_files": 272,
+              "host_map_digest": "5746f1b4822b9bd4bcb063c51a549635c053b1d0aa7f1a055c9922c32c2648a7",
+              "pyc_delta_vs_first": 78,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 15
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 137211979,
+              "wall_ns": 143369067679,
+              "service_cpu_us": 3021239,
+              "supervisor_cpu_us": 4304882,
+              "host_files": 403,
+              "host_map_digest": "50e9e057ba66f1740931bba9e1db701da55262f2437deeb84fdff8c9b8771d00",
+              "pyc_delta_vs_first": 52,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "R31",
+      "run": 49666614679,
+      "driver_blob": "9b0c06c2e14407262fd42c7fa8f1f31d6b039af9",
+      "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+      "change": "Source-only private CPython stdlib, additional pinned historical codecs and byte comparison of observed platform files",
+      "outcome": "SUCCESS",
+      "jobs": [
+        [
+          152984446322,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          152984448501,
+          "service (independent)",
+          "success"
+        ],
+        [
+          152988853851,
+          "compare",
+          "success"
+        ]
+      ],
+      "all_artifacts": [
+        {
+          "id": 16941022045,
+          "name": "cycle-sandbox",
+          "sha256": "e2194d0cac83802627af076f6d364de26a7a8c9a6e644f9cea858bd9e607176b",
+          "size": 237257,
+          "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+          "run": 49666614679
+        },
+        {
+          "id": 16940551165,
+          "name": "cycle-independent",
+          "sha256": "2a19624367ab6df72873fa2f96ef568e47de9d699b4863060d925e27105a0b8e",
+          "size": 236755,
+          "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+          "run": 49666614679
+        },
+        {
+          "id": 16940090998,
+          "name": "cycle-sandbox",
+          "sha256": "0a224db35fc0be7a0e3ab41a4819dfe2ee71479f5890890f50d10cff4d01f050",
+          "size": 109085,
+          "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+          "run": 49666614679
+        }
+      ],
+      "earlier_failure": {
+        "artifact": 16940090998,
+        "job": 152979263002,
+        "reason": "R62_unchanged_budget",
+        "r62_supervisor_us": 5189643,
+        "drained": true,
+        "cpu_model": "AMD EPYC 7763"
+      },
+      "paired_checks": [
+        {
+          "artifact": 16941022045,
+          "name": "cycle-sandbox",
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "boot_sha256": "6e8dae2cc6c32b0291c459eff4da35dd82533fb6d052583b8ab25a5617752e7e",
+          "status": "PASS",
+          "pid": 8232,
+          "duration_ns": 291488625685,
+          "external_monitor_cpu_ns": 8393683577,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 128990140,
+              "wall_ns": 135746982111,
+              "service_cpu_us": 3045869,
+              "supervisor_cpu_us": 4130765,
+              "host_files": 210,
+              "host_map_digest": "2b95d24e4f5952050398467366a946382c58cf72effbfc351740b4290efae3e7",
+              "pyc_delta_vs_first": 0,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 14
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 128592198,
+              "wall_ns": 135071895600,
+              "service_cpu_us": 2996318,
+              "supervisor_cpu_us": 4109666,
+              "host_files": 210,
+              "host_map_digest": "2b95d24e4f5952050398467366a946382c58cf72effbfc351740b4290efae3e7",
+              "pyc_delta_vs_first": 0,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 14
+            }
+          ]
+        },
+        {
+          "artifact": 16940551165,
+          "name": "cycle-independent",
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "boot_sha256": "558e1a7e3574dda630bdf0c6707ab45d0d4b2481f8e6bd2e69a69b1fd85ec646",
+          "status": "PASS",
+          "pid": 8269,
+          "duration_ns": 290285088203,
+          "external_monitor_cpu_ns": 8217063281,
+          "cycles": [
+            {
+              "mode": "normal",
+              "cpu_us": 127555313,
+              "wall_ns": 133993468571,
+              "service_cpu_us": 3032886,
+              "supervisor_cpu_us": 3910883,
+              "host_files": 210,
+              "host_map_digest": "2b95d24e4f5952050398467366a946382c58cf72effbfc351740b4290efae3e7",
+              "pyc_delta_vs_first": 0,
+              "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 14
+            },
+            {
+              "mode": "optimized",
+              "cpu_us": 127593063,
+              "wall_ns": 134250750114,
+              "service_cpu_us": 3000069,
+              "supervisor_cpu_us": 3876124,
+              "host_files": 210,
+              "host_map_digest": "2b95d24e4f5952050398467366a946382c58cf72effbfc351740b4290efae3e7",
+              "pyc_delta_vs_first": 0,
+              "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+              "process_traces": 22,
+              "unparsed": 0,
+              "unclassified": 0,
+              "heartbeats": 14
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "R65 harness on ubuntu-24.04 x86_64 CPython 3.12.10. Historical 16 archives, 17416 fixture records. 3 nested failures, stale refusal, fresh completion, post-observation, resource arithmetic and clean drain checked.",
+    "GitHub artifact SHA256, CRC, boot separation, repeated file maps, trace classification and cycle accounting rechecked. R29 and R30 differing platform digests confined to pyc files (78 normal, 52 optimized). R31 no pyc inputs, 210 platform and fixed files identical across four cycles.",
+    "2012 worktree files opened per successful cycle, 160 Git sources and 1852 fixtures, 2011 shared across modes; each mode reads its own R38 clock record. Exact R23 input digests retained.",
+    "Successful traced open/openat/openat2 and exec calls within process tree. No unclassified paths or unparsed open rows in successful R31 cycles. Dynamic resources including temporary paths, kernel, runtime state, system configuration and Git metadata classified, not all contents authenticated. File digests are post-observation checks. No coverage assertion for unexecuted branches.",
+    "The separate tracer and external inventory collector are outside the R65 per-cycle CPU accounting. Both successful R31 machines identify as Intel Xeon 6975P-C. No cross-CPU guarantee or proof of speedup. CI resident process stopped."
+  ],
+  "local": "AutoPorting R2 26 tests passed. Candidate codec mutation, changed input, invalid JSON and restoration checks under normal and -O."
+}
