@@ -1,0 +1,35 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "artifact_digest": "b4183bbe1c2ab058634fa9c3e3305697ffab009356cca86f818399bdc8e5b793",
+  "artifact_id": "16832263862",
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "evidence_commit": "c2538953cb8d662a9813603f1c2f3e28f93c15df",
+  "evidence_tree": "43f2a959aff7004622a0e7ead506a0ee7e0dc037",
+  "execution_permission": false,
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "6d7eef4001e1d7b5c9341a8effd480ccc6d16aff143dad8287d6ef8edf9ecfb1"
+  },
+  "final_gate_tamper_checks_passed": false,
+  "future_only": true,
+  "independent_result_sha256": null,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "0d37466316fed2011f6afbc3bf9f61625ad2d746",
+  "obstruction": "[Errno 2] No such file or directory: 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r69-minimal-coupling-repair-independent-49439991364-1/r69-repair-independent-result.json'",
+  "performance_certified": false,
+  "production_activation": false,
+  "run_id": "49439991364",
+  "runner": "GitHub Actions 1000449837",
+  "status": "R69_REPAIR_INDEPENDENT_FAILURE",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "failure",
+    "UPLOAD": "success"
+  },
+  "tested_head": "cd370e90d3c62cf2a102337d9a9993886c983c65"
+}
