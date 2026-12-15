@@ -1,0 +1,41 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "distinct": 93,
+  "distinct_distances": {
+    "0": 69,
+    "1/2": 6,
+    "1/4": 18
+  },
+  "dual_inequalities": 7998,
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "occurrence_distances": {
+    "R66": {
+      "0": 1334,
+      "1/2": 7,
+      "1/4": 26
+    },
+    "R67": {
+      "0": 1365
+    },
+    "R67_CONSTRUCTED_OBSTRUCTION": {
+      "1/2": 3
+    }
+  },
+  "occurrences": 2735,
+  "performance_certified": false,
+  "pivot_range": [
+    0,
+    71
+  ],
+  "primal_equalities": 2976,
+  "production_activation": false,
+  "report_sha256": "9333baa6834b4c8278c7b3d768056876b7c3fd92bae264bc48f2034104960023",
+  "status": "R69_REPAIR_CERTIFICATES_PASS",
+  "tamper_rejected": 210,
+  "unresolved": 0
+}
