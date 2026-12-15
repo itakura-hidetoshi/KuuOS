@@ -1,0 +1,20 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "case_files": 24,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "hypotheses": 94,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "pair_marginal_checks": 27636,
+  "performance_certified": false,
+  "policy_cases": 1296,
+  "positive_history_certificates": 10788,
+  "production_activation": false,
+  "result_sha256": "e0c7a4f614ebccea645d1df4c4c2607d3ce5a5a872369baa08b01fe64f1b0456",
+  "status": "R71_INDEPENDENT_AUDIT_PASS",
+  "zero_history_cells": 117084
+}
