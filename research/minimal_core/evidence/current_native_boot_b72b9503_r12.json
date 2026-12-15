@@ -1,0 +1,648 @@
+{
+  "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+  "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427",
+  "scope": "R65 bounded service, unchanged 180 CPU seconds per cycle. Current-root research driver blob 56738a60814255d4c8a2c0ab6c268d23db7e0c96.",
+  "prior_evidence_blob": "0f6d1dbbc18627d673d70065fc8eba8a0444366f",
+  "metrics_columns": [
+    "cpu_usec",
+    "wall_ns",
+    "samples",
+    "service_cpu_usec",
+    "supervisor_cpu_usec"
+  ],
+  "paired_runs": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+  ],
+  "paired_successes": 0,
+  "completed_jobs": 4,
+  "cpu_budget_refusals": 8,
+  "eligibility": "HOLD",
+  "full_live_closure_certified": false,
+  "production_activation": false,
+  "execution_permission": false,
+  "observed": "R11 independent stopped after crash history, before fresh operation receipt. Host and Python vary. No causal inference. R12 verifies records only.",
+  "audit_only": {
+    "id": 16883589337,
+    "name": "native-audit-only",
+    "sha256": "3d73d2e9eebba09ab43decd8b6400eef5ac426e52df6079579e72a67b933c727",
+    "size": 3200,
+    "head": "440b1db333c80aa18b913f4a3bf6bcbdb1125ee7",
+    "run": 49552652205
+  },
+  "summary12_sha256": "761d44e94458c0cc4dced048b9915adaeb0a26323a2098516dcec340498014ae",
+  "records": [
+    {
+      "id": 16881807528,
+      "name": "cycle-sandbox",
+      "sha256": "66835ce09aaf0543d28886b72c2b02cbfff844bac5bd7694ba5022b50dac9672",
+      "size": 78941,
+      "head": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+      "run": 49544550613,
+      "files": 40,
+      "boot": "f405d477ec2728c5e359902e85d672296cd08e919e7fa84b08801fc4bd4ecfaf",
+      "metrics": {
+        "normal": [
+          134870427,
+          134037355205,
+          511,
+          1937099,
+          3144033
+        ],
+        "optimized": [
+          138022456,
+          135843010639,
+          518,
+          2272183,
+          3130248
+        ]
+      },
+      "projection": {
+        "actual_stale_request_refusals": 2,
+        "actual_new_completed_operations": 2,
+        "old_completion_receipts": 0,
+        "actual_nested_fault_refusals": 3,
+        "actual_whole_cycle_budget_passes": 2,
+        "normal_optimized_semantics_exact": true
+      },
+      "result": {
+        "boot_hash": "f405d477ec2728c5e359902e85d672296cd08e919e7fa84b08801fc4bd4ecfaf",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "b6c9188576557ef502e76e40a42024d3edc4134d8482be26acd6f92ecc968b1c",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427"
+      },
+      "status": "PASS",
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450121",
+        "runner_selection_by_performance": false
+      }
+    },
+    {
+      "id": 16880879879,
+      "name": "cycle-independent",
+      "sha256": "930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f",
+      "size": 49425,
+      "head": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+      "run": 49544550613,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180030375,
+          "elapsed_ns": 175528151111,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450122",
+        "runner_selection_by_performance": false
+      },
+      "boot": "997dbdc0100de586fe31c20f3cdcf7fa3231e13ae56fa7d8abc97ec075e46018"
+    },
+    {
+      "id": 16882187848,
+      "name": "cycle-independent",
+      "sha256": "fea87eb972fb5ac121cc8f4801c4bcb2632bbb710d6850883bd1e76b70412afb",
+      "size": 49631,
+      "head": "18d1fd657796b6bf79b0afe14a2d22ac4a2a787c",
+      "run": 49545734755,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180033194,
+          "elapsed_ns": 176029440101,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450127",
+        "runner_selection_by_performance": false
+      },
+      "boot": "f72a742b3975c3a4c90cabf72a6a20d94f22b0caed5673935f4e81656c79b793"
+    },
+    {
+      "id": 16881618702,
+      "name": "cycle-sandbox",
+      "sha256": "312b6eb84b1bc1f4a91d99c27771d1322702c6329b446a9df6118670960829da",
+      "size": 49644,
+      "head": "18d1fd657796b6bf79b0afe14a2d22ac4a2a787c",
+      "run": 49545734755,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180033802,
+          "elapsed_ns": 176339685012,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450128",
+        "runner_selection_by_performance": false
+      },
+      "boot": "d370830865d57502edb3dca8cd49a8ce4abb9779cedf3525272032588a0c64c1"
+    },
+    {
+      "id": 16882748483,
+      "name": "cycle-sandbox",
+      "sha256": "4b54da277026c03e4bd11d9edb57a86a4ff41a40e93518a075b9b855f1a2546f",
+      "size": 49594,
+      "head": "c99f1cc1374b72656c5a85c6c6639f908a839ced",
+      "run": 49546953977,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180026598,
+          "elapsed_ns": 175185185656,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": null,
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "aarch64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450130",
+        "runner_selection_by_performance": false
+      },
+      "boot": "ff1fedb79578109cb1ce5422efbd87fe54493edf6a5380f24ceab86f400ecead"
+    },
+    {
+      "id": 16882124074,
+      "name": "cycle-independent",
+      "sha256": "14d21ac3f78cec57b406359793a0343a3030f98be122f367d5958723b867bf78",
+      "size": 49561,
+      "head": "c99f1cc1374b72656c5a85c6c6639f908a839ced",
+      "run": 49546953977,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180038926,
+          "elapsed_ns": 174587657425,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": null,
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "aarch64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450129",
+        "runner_selection_by_performance": false
+      },
+      "boot": "5064bd3452bd3f276bc322181adf4830215a26023a15879762c680785e6aaa81"
+    },
+    {
+      "id": 16885475730,
+      "name": "cycle-independent",
+      "sha256": "81fd6bf297b3a1c9c7e9ac659fd546a8cbbe299119a1b0f6ea054a83640783e3",
+      "size": 92838,
+      "head": "a4ebdc5794ad6577849f9b6d39081fa643833d03",
+      "run": 49548853301,
+      "files": 40,
+      "boot": "ef54c578e78e0f240f2df9366eed273ab59e1a7dcf0c1dc009fdede257ce7fd8",
+      "metrics": {
+        "normal": [
+          170385986,
+          170445515060,
+          649,
+          3082418,
+          3322738
+        ],
+        "optimized": [
+          173916200,
+          171791976204,
+          654,
+          3317428,
+          3760574
+        ]
+      },
+      "projection": {
+        "actual_stale_request_refusals": 2,
+        "actual_new_completed_operations": 2,
+        "old_completion_receipts": 0,
+        "actual_nested_fault_refusals": 3,
+        "actual_whole_cycle_budget_passes": 2,
+        "normal_optimized_semantics_exact": true
+      },
+      "result": {
+        "boot_hash": "ef54c578e78e0f240f2df9366eed273ab59e1a7dcf0c1dc009fdede257ce7fd8",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "a4ebdc5794ad6577849f9b6d39081fa643833d03",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "8e43fb67684ade1a23f5a2507c830d811f16b38fbb09326e7db8516ffff9dd9d",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427"
+      },
+      "status": "PASS",
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1018-aws",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.14.3",
+        "runner": "GitHub Actions 1000450133",
+        "runner_selection_by_performance": false
+      }
+    },
+    {
+      "id": 16884745719,
+      "name": "cycle-sandbox",
+      "sha256": "9fcb541281adc4685a4083d9fc1d2878a9a39abd4c841f7685f37552e70d69f6",
+      "size": 49660,
+      "head": "a4ebdc5794ad6577849f9b6d39081fa643833d03",
+      "run": 49548853301,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180039621,
+          "elapsed_ns": 174413755593,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.14.3",
+        "runner": "GitHub Actions 1000450134",
+        "runner_selection_by_performance": false
+      },
+      "boot": "4786a6e455470998340caa47a4a9068871cb338a3f18eacedffec0f0c9654c5c"
+    },
+    {
+      "id": 16885656763,
+      "name": "cycle-sandbox",
+      "sha256": "51e6cdeb32e189a6eed82f9c57812cef7534cc229ce0f0a69869c248170b2f37",
+      "size": 93953,
+      "head": "28300cb88beb9a7f0f71715f5593163f9e70a43b",
+      "run": 49550019642,
+      "files": 41,
+      "boot": "658f57dfb917cafdb87f57cfc54478e270584f49c31700b60bccf7d49c3d3c35",
+      "metrics": {
+        "normal": [
+          173635576,
+          173914185672,
+          662,
+          2418414,
+          3477166
+        ],
+        "optimized": [
+          174405768,
+          174352651814,
+          665,
+          2839694,
+          3349359
+        ]
+      },
+      "projection": {
+        "actual_stale_request_refusals": 2,
+        "actual_new_completed_operations": 2,
+        "old_completion_receipts": 0,
+        "actual_nested_fault_refusals": 3,
+        "actual_whole_cycle_budget_passes": 2,
+        "normal_optimized_semantics_exact": true
+      },
+      "result": {
+        "boot_hash": "658f57dfb917cafdb87f57cfc54478e270584f49c31700b60bccf7d49c3d3c35",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "28300cb88beb9a7f0f71715f5593163f9e70a43b",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "6f00cefc8459b8097c2f49177fef2d25598c4e38b5c53b875c05f5cc9fc11aca",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427"
+      },
+      "status": "PASS",
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1018-aws",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450136",
+        "runner_selection_by_performance": false
+      }
+    },
+    {
+      "id": 16884666448,
+      "name": "cycle-independent",
+      "sha256": "1abddd32941006094085d3c7aa2b674e4989279de8d383d3f7b901b5028c52ae",
+      "size": 49059,
+      "head": "28300cb88beb9a7f0f71715f5593163f9e70a43b",
+      "run": 49550019642,
+      "files": 27,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180045670,
+          "elapsed_ns": 171454247657,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.3",
+        "runner": "GitHub Actions 1000450135",
+        "runner_selection_by_performance": false
+      },
+      "boot": "a3506078bbaa40303fdec2844653e137eaa283e6cab8ab44243064fce9e892e9"
+    },
+    {
+      "id": 16885612898,
+      "name": "cycle-sandbox",
+      "sha256": "0caeb404790d91869084ad8e7712dc52df74d422c2a09173bb3d974f3e8a936d",
+      "size": 91251,
+      "head": "4ea1260b60407f0160eb034a74624fcd5ddbb163",
+      "run": 49551068935,
+      "files": 41,
+      "boot": "9cd9468f7a0f34fa29fbe5212a78c30af270fb33ae8eb40cf99bfad2b8de45f7",
+      "metrics": {
+        "normal": [
+          165629494,
+          165852479044,
+          631,
+          2764264,
+          3542464
+        ],
+        "optimized": [
+          168595355,
+          168218658832,
+          640,
+          2936493,
+          3594115
+        ]
+      },
+      "projection": {
+        "actual_stale_request_refusals": 2,
+        "actual_new_completed_operations": 2,
+        "old_completion_receipts": 0,
+        "actual_nested_fault_refusals": 3,
+        "actual_whole_cycle_budget_passes": 2,
+        "normal_optimized_semantics_exact": true
+      },
+      "result": {
+        "boot_hash": "9cd9468f7a0f34fa29fbe5212a78c30af270fb33ae8eb40cf99bfad2b8de45f7",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "4ea1260b60407f0160eb034a74624fcd5ddbb163",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "10b36edad0116a00cd8d0cc2a8b675c1ae0d48abc6791045ae2cd58dbc9ecd54",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427"
+      },
+      "status": "PASS",
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1018-aws",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.10",
+        "runner": "GitHub Actions 1000450138",
+        "runner_selection_by_performance": false
+      },
+      "stage_files": {
+        "normal": {
+          "crash/r62-normal.json": true,
+          "fresh/r57-service-normal/meter.json": true,
+          "fresh/r53-normal/r60-execution-use.json": true,
+          "crash/r65-r6-history-normal.json": true,
+          "fresh/r65-r6-history-normal.json": true
+        },
+        "optimized": {
+          "crash/r62-optimized.json": true,
+          "fresh/r57-service-optimized/meter.json": true,
+          "fresh/r53-optimized/r60-execution-use.json": true,
+          "crash/r65-r6-history-optimized.json": true,
+          "fresh/r65-r6-history-optimized.json": true
+        }
+      }
+    },
+    {
+      "id": 16885212681,
+      "name": "cycle-independent",
+      "sha256": "ce17566f6d63ca0184bd55e7853c18b941358e2fde3d39bc36e2ae899e81f4dd",
+      "size": 49241,
+      "head": "4ea1260b60407f0160eb034a74624fcd5ddbb163",
+      "run": 49551068935,
+      "files": 27,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180035570,
+          "elapsed_ns": 172029665305,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "authority": false,
+        "cpu_affinity_count": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "current_native_execution_eligibility": "HOLD",
+        "diagnostic_only": true,
+        "execution_permission": false,
+        "kernel": "7.0.0-1020-azure",
+        "machine": "x86_64",
+        "production_activation": false,
+        "python": "3.12.10",
+        "runner": "GitHub Actions 1000450137",
+        "runner_selection_by_performance": false
+      },
+      "boot": "6968ec8eed6c14ddb8421231948142c1b7842bac1294303c5bbdbe06a74e9f2c",
+      "stage_files": {
+        "normal": {
+          "crash/r62-normal.json": true,
+          "fresh/r57-service-normal/meter.json": false,
+          "fresh/r53-normal/r60-execution-use.json": false,
+          "crash/r65-r6-history-normal.json": true,
+          "fresh/r65-r6-history-normal.json": false
+        },
+        "optimized": {
+          "crash/r62-optimized.json": false,
+          "fresh/r57-service-optimized/meter.json": false,
+          "fresh/r53-optimized/r60-execution-use.json": false,
+          "crash/r65-r6-history-optimized.json": false,
+          "fresh/r65-r6-history-optimized.json": false
+        }
+      }
+    }
+  ]
+}
