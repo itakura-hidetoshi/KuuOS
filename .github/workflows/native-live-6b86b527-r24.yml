@@ -1,13 +1,12 @@
-name: Native live process dependencies R24 6b86b527 CPython 3.12.10 service
-on:
-  push:
-    branches: ['research/native-boot-14dd0771-20261215-r1']
-    paths: ['.github/workflows/native-live-6b86b527-r24.yml']
+name: Native live process dependencies R24 (superseded by R25) 6b86b527 CPython 3.12.10 service
+# Failed generation retained in 76b6dd3fcf01c48ac148c73c9e59de402ab64afe. R25 is the active qualification.
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
 jobs:
   service:
+    if: false
     strategy:
       fail-fast: false
       matrix:
@@ -38,7 +37,7 @@ jobs:
           if ! test -x /usr/bin/strace; then sudo -n apt-get install -y --no-install-recommends strace; fi
           /usr/bin/strace -V
           python3 --version
-          test "$(git rev-parse HEAD^)" = '7aba585dab044262df8bff515a2fefef19ee9ed1'
+          test "$(git rev-parse HEAD^)" = '76b6dd3fcf01c48ac148c73c9e59de402ab64afe'
           test "$(git hash-object research/minimal_core/integration/current_native_cycle_6b86b527_r23.py)" = 'e570658a5963190c2e71b5ba1164c3c67f8e2b3b'
           cp research/minimal_core/integration/current_native_cycle_6b86b527_r23.py "$RUNNER_TEMP/driver.py"
           test "$(git hash-object research/minimal_core/evidence/current_native_boot_b72b9503_r8.json)" = 0f6d1dbbc18627d673d70065fc8eba8a0444366f
@@ -220,176 +219,7 @@ jobs:
                           categories['exec']+=1
                           continue
                       if not line.startswith(('open(','openat(','openat2(')):continue
-                      m=re.search(r' = \d+<(/.*)>
-              subprocess.run([sys.executable,'-I','-B',driver,*args],check=True)
-          try:
-              for mode in ['normal','optimized']:
-                  assert identity()==pid and os.geteuid()!=0
-                  call('boundary',mode+'-before')
-                  errors=[]
-                  fd,dirs,seen=monitor()
-                  row=dict(mode=mode,beats=[],watch_count=len(dirs),errors=errors)
-                  result['cycles'].append(row)
-                  trace=T.parent/('trace-'+mode)
-                  trace.mkdir(mode=0o700)
-                  args=['sudo','-n','env','-i','PATH=/usr/bin:/bin','LANG=C.UTF-8','/usr/bin/strace','-ff','--seccomp-bpf','-z','-y','-s','512','-e','trace=open,openat,openat2,execve,execveat','-o',trace/'open',sys.executable,'-I','-B',driver,'outer',F,T,D,mode,str(os.getuid()),str(os.getgid()),os.environ['HOME'],result['head']]
-                  with (D/'reexecution/replay'/(mode+'.log')).open('xb') as log:
-                      with subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT) as p:
-                          while p.poll() is None:
-                              row['beats'].append([time.monotonic_ns()-begin,*identity(),p.pid])
-                              until=time.monotonic()+10
-                              while p.poll() is None and time.monotonic()<until:
-                                  if select.select([fd],[],[],0.2)[0]:drain(fd,dirs,seen)
-                  drain(fd,dirs,seen)
-                  os.close(fd)
-                  subprocess.run(['sudo','-n','chown','-R',f'{os.getuid()}:{os.getgid()}',D],check=True)
-                  assert not errors,errors[:3]
-                  row['opened']=attest(seen)
-                  print('OPENED',mode,len(row['opened']),flush=True)
-                  data=(D/f'r65-cycle-{mode}.json').read_bytes()
-                  c=json.loads(data)
-                  subprocess.run(['sudo','-n','chown','-R',f'{os.getuid()}:{os.getgid()}',trace],check=True)
-                  tracecheck(trace,row,c)
-                  row.update(sha256=hashlib.sha256(data).hexdigest(),cpu=c['total_cpu_usec'],drained=c['drained'])
-                  assert p.returncode==0 and c['exit_code']==0 and c['drained'] is True and c['boot']==boot and row['cpu']<=180000000 and c['refusal'] is None
-                  assert len(row['beats'])>=2 and all(b[1:3]==pid for b in row['beats'])
-                  call('boundary',mode+'-after')
-                  if mode=='normal':time.sleep(5)
-              call('finish',os.environ['GITHUB_WORKSPACE'])
-              result['stopped']=True
-          finally:
-              result.update(duration_ns=time.monotonic_ns()-begin,supervisor_cpu_ns=time.process_time_ns())
-              with (T.parent/'resident.json').open('x') as f:json.dump(result,f,sort_keys=True)
-              print('RESIDENT',pid,result['duration_ns'],result['stopped'])
-          SUP
-          python3 -I -B - "$D" <<'PY'
-          from pathlib import Path
-          import json,sys
-          d=Path(sys.argv[1])
-          for mode in ('normal','optimized'):
-              for tag,sub,keys in [('old',f'crash/r62-{mode}.json',['old_service_cpu_usec','new_service_cpu_usec','total_cpu_usec']),('fresh',f'fresh/r57-service-{mode}/meter.json',['service_cpu_usec','total_cpu_usec'])]:
-                  row=json.loads((d/'reexecution/replay'/sub).read_bytes())
-                  with (d/f'{tag}-{mode}.json').open('x') as fp:json.dump({k:row[k] for k in keys},fp)
-          PY
-      - name: Retain scoped evidence and failures
-        if: always()
-        run: |
-          mkdir -p "$RUNNER_TEMP/results"
-          if test -f "$RUNNER_TEMP/resident.json"; then cp "$RUNNER_TEMP/resident.json" "$RUNNER_TEMP/results/"; fi
-          cd "$RUNNER_TEMP/r64-evidence"
-          sudo -n /usr/bin/python3 -I -B - <<'PY' > "$RUNNER_TEMP/results/stage.json"
-          import json,pathlib
-          base=pathlib.Path('reexecution/replay')
-          print(json.dumps({mode:{n:(base/n).is_file() for n in [
-              'crash/r62-'+mode+'.json','fresh/r57-service-'+mode+'/meter.json',
-              'fresh/r53-'+mode+'/r60-execution-use.json',
-              'crash/r65-r6-history-'+mode+'.json','fresh/r65-r6-history-'+mode+'.json'
-          ]} for mode in ('normal','optimized')}))
-          PY
-          sudo -n find reexecution -name 'reuse-*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
-          sudo -n find . -maxdepth 1 -type f -name '*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
-          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/results"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: cycle-${{ matrix.role }}
-          path: ${{ runner.temp }}/results
-          if-no-files-found: error
-  compare:
-    needs: service
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v4
-      - name: Compare current source and both distinct service boots
-        run: |
-          python3 -I -B - <<'PY'
-          import json,os,pathlib
-          a,b=[json.loads(pathlib.Path('cycle-'+k+'/current.json').read_bytes()) for k in ['sandbox','independent']]
-          assert a.pop('boot_hash') != b.pop('boot_hash')
-          for x in (a,b):
-              x.pop('raw_result_sha256')
-              assert x['harness']==os.environ['GITHUB_SHA'] and x['main']=='6b86b527e10d91f2b76416fda2893e2adc751933'
-          assert a==b
-          print(a)
-          PY
-      - name: Recompute CPU wall supervisor service and sample identities
-        run: |
-          python3 -I -B - '6b86b527e10d91f2b76416fda2893e2adc751933' '7ec9b50682862e8e56ac3bbef425301c1e592e7c' "$GITHUB_SHA" <<'PY'
-          """Independent arithmetic checks of scoped KuuOS service evidence on a third runner."""
-          from pathlib import Path
-          import hashlib,json,sys
-          def sha(b):return hashlib.sha256(b).hexdigest()
-          def check(v,why):
-              if not v: raise ValueError(why)
-          def audit(root,main,tree,head,detail):
-              def read(n):return json.loads((root/(n+'.json')).read_bytes())
-              def pin(n):return sha((root/(n+'.json')).read_bytes())
-              c=read('current')
-              r=read('r65-r6-result')
-              check(c['main']==main==r['fixed_execution_main'] and c['tree']==tree==r['fixed_execution_tree'] and c['harness']==head,'source')
-              check(c['raw_result_sha256']==pin('r65-r6-result') and r['R2_oracle_result_sha256']==pin('result') and r['archive_preflight_sha256']==pin('r65-r6-archive-preflight'),'receipt')
-              check(c['fixtures']==17416 and c['historical_artifacts']==16 and r['whole_cycle_budget_certified'] is True,'scope')
-              p=dict(actual_stale_request_refusals=2,actual_new_completed_operations=2,old_completion_receipts=0,actual_nested_fault_refusals=3,actual_whole_cycle_budget_passes=2,normal_optimized_semantics_exact=True)
-              check(c['projection']==p and all(r[k]==v and type(r[k]) is type(v) for k,v in p.items()),'projection')
-              results={}
-              for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal',None),('optimized',None)]:
-                  z=read('r65-cycle-'+mode)
-                  i=read('r65-inner-'+mode)
-                  check(i['pid']==z['inner_pid'] and z['mode']==mode and z['boot']==i['boot'] and sha(z['boot'].encode())==c['boot_hash'],'boot')
-                  check(z['drained'] is True and z['refusal']==reason,'termination')
-                  for item in (r,z,i):
-                      check(all(item[k] is False for k in ('authority','production_activation','execution_permission')),'authority')
-                  elapsed=z['end_ns']-z['start_ns']
-                  use=z['cpu_after']['usage_usec']-z['cpu_before']['usage_usec']
-                  cpu=use+z['monitor_cpu_usec']
-                  check(use==z['cgroup_cpu']['usage_usec'] and cpu==z['total_cpu_usec'] and elapsed==z['elapsed_ns'],'arithmetic')
-                  if reason:
-                      check(z['exit_code']!=0 and z['kill_issued'] is (mode!='nonzero'),'fault')
-                      if mode=='cpu':check(cpu>400000,'cpu fault')
-                      if mode=='wall':check(elapsed>1000000000,'wall fault')
-                      continue
-                  s=r['mode_stats'][mode]
-                  t=read('r65-inner-terminal-'+mode)
-                  check(t['pid']==i['pid'] and t['boot']==i['boot'] and z['start_ns']<=i['started_ns']<=t['finished_ns']<=z['end_ns'],'interval')
-                  check(z['exit_code']==0 and z['kill_issued'] is False and not z['remaining_child_groups'],'exit')
-                  check(cpu==s['cycle_cpu_usec']<=180000000 and elapsed==s['cycle_elapsed_ns']<=240000000000,'resource')
-                  check(0<t['supervisor_cpu_usec']+z['monitor_cpu_usec']==s['combined_supervisor_cpu_usec']<=5000000,'supervisor')
-                  samples=z['samples']
-                  check(len(samples)==s['sample_count']>2,'samples')
-                  check(all(x['cgroup_cpu']['usage_usec']+x['monitor_cpu_usec']==x['total_cpu_usec']<=cpu for x in samples),'sample sum')
-                  check(all(a['sample_ns']<b['sample_ns'] and a['total_cpu_usec']<=b['total_cpu_usec'] for a,b in zip(samples,samples[1:])),'monotone')
-                  if detail:
-                      old,new=read('old-'+mode),read('fresh-'+mode)
-                      check(old['old_service_cpu_usec']+old['new_service_cpu_usec']+new['service_cpu_usec']==s['combined_service_cpu_usec']<=10000000,'service')
-                      check(old['total_cpu_usec']+new['total_cpu_usec']==s['individual_cpu_sum_usec']<=use,'subtotal')
-                  results[mode]=[cpu,elapsed,len(samples),s['combined_service_cpu_usec'],s['combined_supervisor_cpu_usec']]
-              return dict(boot=c['boot_hash'],metrics=results,projection=p)
-          if __name__=='__main__':
-              main,tree,head=sys.argv[1:]
-              reports=[audit(Path('cycle-'+role),main,tree,head,True) for role in ('independent','sandbox')]
-              check(reports[0]['boot']!=reports[1]['boot'],'boot collision')
-              openings={}
-              for role in ('sandbox','independent'):
-                  base=Path('cycle-'+role)
-                  rec=json.loads((base/'resident.json').read_bytes())
-                  check(rec['stopped'] is True and rec['head']==head and rec['main']==main and rec['production'] is False,'supervisor')
-                  check([x['mode'] for x in rec['cycles']]==['normal','optimized'],'cycles')
-                  last=-1
-                  for row in rec['cycles']:
-                      b=(base/('r65-cycle-'+row['mode']+'.json')).read_bytes()
-                      check(sha(b)==row['sha256'] and json.loads(b)['boot']==rec['boot'] and row['drained'] is True,'binding')
-                      check(row['watch_count']>0 and row['errors']==[] and row['opened'],'coverage')
-                      check(row['opened']==openings.setdefault(row['mode'],row['opened']),'dependency delta')
-                      tr=row['trace']
-                      check(tr['unparsed']==0 and tr['pinned_open_count']==len(row['opened']) and len(tr['by_process'])>1,'process trace')
-                      print('OPEN_CHECK',role,row['mode'],len(row['opened']))
-                      for beat in row['beats']:
-                          check(beat[1:3]==rec['identity'] and last<beat[0]<rec['duration_ns'],'heartbeat')
-                          last=beat[0]
-                  print('RESIDENT_VERIFIED',role,rec['duration_ns'])
-              print('RESOURCE_AUDIT',json.dumps(reports,sort_keys=True))
-          PY
-,line.strip())
+                      m=re.search(r' = \d+<(/.*)>$',line.strip())
                       if not m:
                           missing+=1
                           continue
@@ -430,7 +260,9 @@ jobs:
                   fd,dirs,seen=monitor()
                   row=dict(mode=mode,beats=[],watch_count=len(dirs),errors=errors)
                   result['cycles'].append(row)
-                  args=['sudo','-n','env','-i','PATH=/usr/bin:/bin','LANG=C.UTF-8',sys.executable,'-I','-B',driver,'outer',F,T,D,mode,str(os.getuid()),str(os.getgid()),os.environ['HOME'],result['head']]
+                  trace=T.parent/('trace-'+mode)
+                  trace.mkdir(mode=0o700)
+                  args=['sudo','-n','env','-i','PATH=/usr/bin:/bin','LANG=C.UTF-8','/usr/bin/strace','-ff','--seccomp-bpf','-z','-y','-s','512','-e','trace=open,openat,openat2,execve,execveat','-o',trace/'open',sys.executable,'-I','-B',driver,'outer',F,T,D,mode,str(os.getuid()),str(os.getgid()),os.environ['HOME'],result['head']]
                   with (D/'reexecution/replay'/(mode+'.log')).open('xb') as log:
                       with subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT) as p:
                           while p.poll() is None:
@@ -446,6 +278,8 @@ jobs:
                   print('OPENED',mode,len(row['opened']),flush=True)
                   data=(D/f'r65-cycle-{mode}.json').read_bytes()
                   c=json.loads(data)
+                  subprocess.run(['sudo','-n','chown','-R',f'{os.getuid()}:{os.getgid()}',trace],check=True)
+                  tracecheck(trace,row,c)
                   row.update(sha256=hashlib.sha256(data).hexdigest(),cpu=c['total_cpu_usec'],drained=c['drained'])
                   assert p.returncode==0 and c['exit_code']==0 and c['drained'] is True and c['boot']==boot and row['cpu']<=180000000 and c['refusal'] is None
                   assert len(row['beats'])>=2 and all(b[1:3]==pid for b in row['beats'])
