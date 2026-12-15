@@ -1,0 +1,532 @@
+{
+  "abstract_response_laws_only": true,
+  "active_now": false,
+  "actual_acquisition_cost": "NO_DATA",
+  "actual_dispatch_allowed": false,
+  "actual_probability_model": "NO_DATA",
+  "adoption": false,
+  "authority": false,
+  "case_index": [
+    {
+      "index": 0,
+      "scenario_id": "201c9b7902112336991f5bee8951e207f7e3431809c6c5fc9fdb3b4db13e41c5",
+      "sha256": "e1b87f27a6e748dd51eaab4fc19b6ba7e41705e48f9915cdf5e14175ce17ec4e"
+    },
+    {
+      "index": 1,
+      "scenario_id": "29e4f97e8181600159e11df5095394671b0ecad926d10c2fc0a53840db223ba5",
+      "sha256": "85ccebc4dd07175706a72322dbf807fd031474840c3a73cc2ed3212ad068571e"
+    },
+    {
+      "index": 2,
+      "scenario_id": "34075ea2d1fe0cf7fac6ab2d5abe612bfde565d4528f271c31a9e12aa8b9951d",
+      "sha256": "1f30225f4100addd41d97f38065932d15c275a46e5aa8556648caf250cb9d684"
+    },
+    {
+      "index": 3,
+      "scenario_id": "377d8be4ed2258f33a510e134eb6c78b8135c9e28f4f3e4cd2bc5fcb6753e577",
+      "sha256": "928c67a9561256f53813deff447bbed91b7d30732e2c12b4cebc09b94d565936"
+    },
+    {
+      "index": 4,
+      "scenario_id": "3782994e0b8e2a3b7211a0035d505a3bd8933bfcf8c987b84cd9e9ba33ff04a8",
+      "sha256": "f1c04d3e2581bc450dad25377af0dafdcace78fa4e5063d9310fefd2f8693e22"
+    },
+    {
+      "index": 5,
+      "scenario_id": "450a2cf00ce3a203a955f153fc7afe16960a1ccf19b76bb2da73f1b2b9f6b234",
+      "sha256": "95cfc073ed435f1fd5a687766816d89c51b02e5de32239d887ec7c5a88eb9679"
+    },
+    {
+      "index": 6,
+      "scenario_id": "49f7b4ff5abda1e4da5e8ebafa119b654de6b7f4597d741cc88e1cb09f544665",
+      "sha256": "94861a5d638ad1f517f5d448b4af89802f4d5ac92d587a8ff9f4526aa98f2115"
+    },
+    {
+      "index": 7,
+      "scenario_id": "4d62ad4eab7ebe89e2a25e8a2e122f68ff88d13e6913660b082018bf0a38640f",
+      "sha256": "9076fe2b91f2a8361d7f64412d43bd41e6a943a27d0b357bdb4ed0efb64acf11"
+    },
+    {
+      "index": 8,
+      "scenario_id": "54739adb28124cd4008e8406b3b082fb94e85ed58b8cd37a8e94310631407eeb",
+      "sha256": "4ff937171b4b1677873a25ca57cfd2b2a800850aa79461e05b99eaa709a5c08d"
+    },
+    {
+      "index": 9,
+      "scenario_id": "5669883894576e54b99dd5425148d8ed103264edf7e083ca90a1be6872c31e17",
+      "sha256": "56d4f12e5a889086f8b95786d356844562f468c699226ecb11beefea5547fec1"
+    },
+    {
+      "index": 10,
+      "scenario_id": "59ada79a355c9cad8c495e2c83a904bccf7017039a928ecb2918b5167bcd62cb",
+      "sha256": "723e69fb47cfeb609710a6365c0885eb8a7df4125ffc483c0a287e36aa6b9a47"
+    },
+    {
+      "index": 11,
+      "scenario_id": "672ccc02c583213ee93bb32e9f28c49160b60c9cadd68c84e768c59f65a276a6",
+      "sha256": "41f8d48dac449d4eb8e9e183f7d08798c6073a6c8888370d1b0e2e9cc553e12f"
+    },
+    {
+      "index": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "sha256": "ce5751a5753d960808d4d91a17971d6b7a4e6be207c950b9c0e5d307b9be6aae"
+    },
+    {
+      "index": 13,
+      "scenario_id": "94940c87fb7cf26b2e936024af023dac75a0730e1ca8b27160de19f6df7b39a2",
+      "sha256": "683c81f0ab5d58e81a24cd3e801b0255619a0f9f148d5498a34682756e025a20"
+    },
+    {
+      "index": 14,
+      "scenario_id": "94fdc2bfd97355c82a344ac8f58e25c3be8332f0f688311c75788bb6858065e2",
+      "sha256": "7b3d63e96bc4709920be0bb90cea276cbdcac1eb672f5f99b041f75d3f9af0cf"
+    },
+    {
+      "index": 15,
+      "scenario_id": "95c10b8cfd0fb1fe8b904315d447847ac2a6d22db17a15fb50f0c7757d19a813",
+      "sha256": "a2ba774787dad20c9115d5431a2154255c92aaba1589388c7532ae2a80586917"
+    },
+    {
+      "index": 16,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "sha256": "f477bf3a851b2c99cf3071790b7a12ba1ea977a746905c1eee6683c3179fb403"
+    },
+    {
+      "index": 17,
+      "scenario_id": "b08d4e623f3a33108dc3f4e06a0225b8a7055c0c2759a25d0f0237e021ef1340",
+      "sha256": "030486230b5f8e98bd987d822075f5153ba2a580c979e283a6807775dfb52a2b"
+    },
+    {
+      "index": 18,
+      "scenario_id": "bba15d27ae1fababb59d866c4b7b98c045758fb27b3ebfc2cdd10fb6ac930e85",
+      "sha256": "4f59b40f10963a68c3b1364c861a81b1a46eeffa7462f696bfc25aa5e88bd55c"
+    },
+    {
+      "index": 19,
+      "scenario_id": "c41b3ed3bc6f8291e115cc37731ba822c2d9ec3f9c61fcd7386caff9e89021f2",
+      "sha256": "76c296d18eda207735e3903235de4c454a62ef2b30524f1cae9aaf38a220a5a5"
+    },
+    {
+      "index": 20,
+      "scenario_id": "c9a4e6b9a1503e4a7152cd77bbe5e3343aeb69b260c3de28890e646f3635b0ea",
+      "sha256": "f862787a6fcea2f038af1f76bb02e27554ce429afb55feead7a27dcfdebbd83e"
+    },
+    {
+      "index": 21,
+      "scenario_id": "ce381455946c824efeaa84f51a766b6c3caed98a46a13cf680ab23e10ebd70d7",
+      "sha256": "ef28c2c9a87595cd737bdb7c2f08081ee5797f5069cf0974e5a1f09fd66ba25a"
+    },
+    {
+      "index": 22,
+      "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8",
+      "sha256": "4300bfa1172f8ae09ddbd50754f95cadc007cd89c3da86945496e9d72d1a25f2"
+    },
+    {
+      "index": 23,
+      "scenario_id": "d4d971560889fc851a7a4d2004e36441dbf73dbec9023663bcd79a6cf398cb49",
+      "sha256": "619212449592f7cfdf56ea31e52fc779ecce1e5f78a174b5dc77e00fb369c281"
+    }
+  ],
+  "complete_optimal_face_enumerated": false,
+  "distinct_edges_only": true,
+  "execution_permission": false,
+  "future_only": true,
+  "joint_law_for_original_obstruction": false,
+  "model_calibrated": false,
+  "model_uncertainty_robust_policy_certified": false,
+  "models_known_within_each_policy": true,
+  "native_whole_cycle_executed": false,
+  "observation_horizon": 2,
+  "observation_models": [
+    "FRESH_PRODUCT",
+    "SHARED_QUANTILE"
+  ],
+  "obstructed_occurrence_provenance": [
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 12,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 16,
+      "scenario_id": "94fdc2bfd97355c82a344ac8f58e25c3be8332f0f688311c75788bb6858065e2",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 12,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 14,
+      "scenario_id": "94940c87fb7cf26b2e936024af023dac75a0730e1ca8b27160de19f6df7b39a2",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 17,
+      "scenario_id": "94fdc2bfd97355c82a344ac8f58e25c3be8332f0f688311c75788bb6858065e2",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 12,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 13,
+      "scenario_id": "34075ea2d1fe0cf7fac6ab2d5abe612bfde565d4528f271c31a9e12aa8b9951d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 15,
+      "scenario_id": "450a2cf00ce3a203a955f153fc7afe16960a1ccf19b76bb2da73f1b2b9f6b234",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 17,
+      "scenario_id": "c41b3ed3bc6f8291e115cc37731ba822c2d9ec3f9c61fcd7386caff9e89021f2",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 18,
+      "scenario_id": "bba15d27ae1fababb59d866c4b7b98c045758fb27b3ebfc2cdd10fb6ac930e85",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 19,
+      "scenario_id": "ce381455946c824efeaa84f51a766b6c3caed98a46a13cf680ab23e10ebd70d7",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 20,
+      "scenario_id": "672ccc02c583213ee93bb32e9f28c49160b60c9cadd68c84e768c59f65a276a6",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 21,
+      "scenario_id": "49f7b4ff5abda1e4da5e8ebafa119b654de6b7f4597d741cc88e1cb09f544665",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 23,
+      "scenario_id": "5669883894576e54b99dd5425148d8ed103264edf7e083ca90a1be6872c31e17",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 16,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 24,
+      "scenario_id": "95c10b8cfd0fb1fe8b904315d447847ac2a6d22db17a15fb50f0c7757d19a813",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 12,
+      "scenario_id": "59ada79a355c9cad8c495e2c83a904bccf7017039a928ecb2918b5167bcd62cb",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 13,
+      "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 15,
+      "scenario_id": "3782994e0b8e2a3b7211a0035d505a3bd8933bfcf8c987b84cd9e9ba33ff04a8",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 17,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 18,
+      "scenario_id": "54739adb28124cd4008e8406b3b082fb94e85ed58b8cd37a8e94310631407eeb",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 21,
+      "scenario_id": "b08d4e623f3a33108dc3f4e06a0225b8a7055c0c2759a25d0f0237e021ef1340",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 12,
+      "scenario_id": "d4d971560889fc851a7a4d2004e36441dbf73dbec9023663bcd79a6cf398cb49",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 13,
+      "scenario_id": "29e4f97e8181600159e11df5095394671b0ecad926d10c2fc0a53840db223ba5",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 15,
+      "scenario_id": "59ada79a355c9cad8c495e2c83a904bccf7017039a928ecb2918b5167bcd62cb",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 0,
+      "row": 16,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 13,
+      "scenario_id": "4d62ad4eab7ebe89e2a25e8a2e122f68ff88d13e6913660b082018bf0a38640f",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 15,
+      "scenario_id": "450a2cf00ce3a203a955f153fc7afe16960a1ccf19b76bb2da73f1b2b9f6b234",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 17,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 2,
+      "row": 18,
+      "scenario_id": "34075ea2d1fe0cf7fac6ab2d5abe612bfde565d4528f271c31a9e12aa8b9951d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 3,
+      "row": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 3,
+      "row": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "0",
+      "origin": "R66",
+      "prior_id": 6,
+      "row": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "budget": 18,
+      "fee": "1/1024",
+      "origin": "R66",
+      "prior_id": 6,
+      "row": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "index": 0,
+      "origin": "R67_CONSTRUCTED_OBSTRUCTION",
+      "scenario_id": "201c9b7902112336991f5bee8951e207f7e3431809c6c5fc9fdb3b4db13e41c5",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "index": 1,
+      "origin": "R67_CONSTRUCTED_OBSTRUCTION",
+      "scenario_id": "c9a4e6b9a1503e4a7152cd77bbe5e3343aeb69b260c3de28890e646f3635b0ea",
+      "state": "CERTIFIED_OBSTRUCTION"
+    },
+    {
+      "index": 2,
+      "origin": "R67_CONSTRUCTED_OBSTRUCTION",
+      "scenario_id": "377d8be4ed2258f33a510e134eb6c78b8135c9e28f4f3e4cd2bc5fcb6753e577",
+      "state": "CERTIFIED_OBSTRUCTION"
+    }
+  ],
+  "original_evidence_preserved": true,
+  "parent_independent_result_sha256": "28bd6ed0b9b55cfaa200f6a837fccd97e253d097b4cf91b49d69f1f08a7d5c72",
+  "parent_report_sha256": "edea521fd17132f17ce7fbd95ffdc3559440ee4923d926c0a8ffa0185578d049",
+  "performance_certified": false,
+  "production_activation": false,
+  "repair_applied": false,
+  "status": "R71_SEQUENTIAL_OBSTRUCTION_BAYES_RESEARCH",
+  "summary": {
+    "cases": 24,
+    "cross_model": {
+      "conditions": 648,
+      "different_optimal_value": 344,
+      "different_root_minimizers": 223,
+      "different_strict_two_step_gain": 69
+    },
+    "hypotheses": 94,
+    "models": {
+      "FRESH_PRODUCT": {
+        "STOP_ONLY": 262,
+        "STRICT_OBSERVE": 332,
+        "TIE_STOP_OBSERVE": 54,
+        "policy_cases": 648,
+        "positive_histories": 7800,
+        "strict_adaptive_cases": 21,
+        "strict_adaptive_vs_fixed": 140,
+        "strict_by_fee": {
+          "0": 198,
+          "1/16": 12,
+          "1/64": 122
+        },
+        "strict_two_step_cases": 21,
+        "strict_two_vs_one": 306,
+        "two_vs_one_by_fee": {
+          "0": 189,
+          "1/16": 4,
+          "1/64": 113
+        },
+        "zero_histories": 56136
+      },
+      "SHARED_QUANTILE": {
+        "STOP_ONLY": 240,
+        "STRICT_OBSERVE": 386,
+        "TIE_STOP_OBSERVE": 22,
+        "policy_cases": 648,
+        "positive_histories": 2988,
+        "strict_adaptive_cases": 21,
+        "strict_adaptive_vs_fixed": 265,
+        "strict_by_fee": {
+          "0": 207,
+          "1/16": 25,
+          "1/64": 154
+        },
+        "strict_two_step_cases": 24,
+        "strict_two_vs_one": 365,
+        "two_vs_one_by_fee": {
+          "0": 195,
+          "1/16": 24,
+          "1/64": 146
+        },
+        "zero_histories": 60948
+      }
+    },
+    "obstructed_occurrences": 36,
+    "occurrences": 2735,
+    "pair_marginal_checks": 27636,
+    "policy_cases": 1296,
+    "positive_history_certificates": 10788,
+    "zero_history_cells": 117084
+  },
+  "terminal_decisions": "HYPOTHETICAL_REVIEW_LABELS_ONLY"
+}

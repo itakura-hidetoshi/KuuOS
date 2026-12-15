@@ -1,0 +1,76 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "case_bytes_equal": true,
+  "case_files_checked": 24,
+  "cases": 24,
+  "cross_model": {
+    "conditions": 648,
+    "different_optimal_value": 344,
+    "different_root_minimizers": 223,
+    "different_strict_two_step_gain": 69
+  },
+  "execution_permission": false,
+  "future_only": true,
+  "hypotheses": 94,
+  "mixture_tamper_rejected": 1,
+  "model_calibrated": false,
+  "models": {
+    "FRESH_PRODUCT": {
+      "STOP_ONLY": 262,
+      "STRICT_OBSERVE": 332,
+      "TIE_STOP_OBSERVE": 54,
+      "policy_cases": 648,
+      "positive_histories": 7800,
+      "strict_adaptive_cases": 21,
+      "strict_adaptive_vs_fixed": 140,
+      "strict_by_fee": {
+        "0": 198,
+        "1/16": 12,
+        "1/64": 122
+      },
+      "strict_two_step_cases": 21,
+      "strict_two_vs_one": 306,
+      "two_vs_one_by_fee": {
+        "0": 189,
+        "1/16": 4,
+        "1/64": 113
+      },
+      "zero_histories": 56136
+    },
+    "SHARED_QUANTILE": {
+      "STOP_ONLY": 240,
+      "STRICT_OBSERVE": 386,
+      "TIE_STOP_OBSERVE": 22,
+      "policy_cases": 648,
+      "positive_histories": 2988,
+      "strict_adaptive_cases": 21,
+      "strict_adaptive_vs_fixed": 265,
+      "strict_by_fee": {
+        "0": 207,
+        "1/16": 25,
+        "1/64": 154
+      },
+      "strict_two_step_cases": 24,
+      "strict_two_vs_one": 365,
+      "two_vs_one_by_fee": {
+        "0": 195,
+        "1/16": 24,
+        "1/64": 146
+      },
+      "zero_histories": 60948
+    }
+  },
+  "native_whole_cycle_executed": false,
+  "obstructed_occurrences": 36,
+  "occurrences": 2735,
+  "pair_marginal_checks": 27636,
+  "performance_certified": false,
+  "policy_cases": 1296,
+  "positive_history_certificates": 10788,
+  "production_activation": false,
+  "report_sha256": "5d9e40c160fa5600e6fa6851f090aa09b9d98f357fdbc902b95a9c2d9c629651",
+  "status": "R71_SEQUENTIAL_CERTIFICATES_PASS",
+  "zero_history_cells": 117084
+}

@@ -1,0 +1,69 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "candidate_origin": "DIRECT_AUTHORSHIP_RUNTIME_EXPERIMENT",
+  "execution_permission": false,
+  "failed_r1_members": 29,
+  "failed_r1_sha256": "b4183bbe1c2ab058634fa9c3e3305697ffab009356cca86f818399bdc8e5b793",
+  "fresh_certificate_audit": {
+    "atomic_dual_inequalities": 3348,
+    "distinct": 93,
+    "distinct_distances": {
+      "0": 69,
+      "1/2": 6,
+      "1/4": 18
+    },
+    "dual_inequalities": 7998,
+    "full_pair_cells": 4557,
+    "minimum_distance_certified": 93,
+    "occurrence_distances": {
+      "R66": {
+        "0": 1334,
+        "1/2": 7,
+        "1/4": 26
+      },
+      "R67": {
+        "0": 1365
+      },
+      "R67_CONSTRUCTED_OBSTRUCTION": {
+        "1/2": 3
+      }
+    },
+    "occurrences": 2735,
+    "original_certificates_preserved": 93,
+    "original_separator_atom_checks": 864,
+    "pivot_range": [
+      0,
+      71
+    ],
+    "positive_witness_changed_edge_counts": {
+      "1": 24
+    },
+    "primal_equalities": 2976,
+    "residual_dual_inequalities": 4650,
+    "tamper_rejected": 210,
+    "unresolved": 0
+  },
+  "future_only": true,
+  "independent_r2_members": 37,
+  "independent_r2_sha256": "0817b2b121d59658eb6059c1a63eb18009c0fcf9335d2f4e20330edc53ec919d",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "new_general_theorem_claim": false,
+  "parent_result_sha256": "758091415d8701312002fe2cbc8be7a03f13d8aa9a96b8f511525e80df341f81",
+  "performance_certified": false,
+  "production_activation": false,
+  "report_sha256": "9333baa6834b4c8278c7b3d768056876b7c3fd92bae264bc48f2034104960023",
+  "review_scope": "R56_OBLIGATIONS_R57_POSTERIOR_R60_DECISION_VALUE_R69_CERTIFICATES",
+  "reviewed_main": "0d37466316fed2011f6afbc3bf9f61625ad2d746",
+  "reviewed_runtime_sources": {
+    "runtime/kuuos_native_active_self_organization_evidence_acquisition_v0_18.py": "1af059595e41267c51722ab8f457e93cc1d0bdc2",
+    "runtime/kuuos_native_active_self_organization_minimal_coupling_repair_v0_30.py": "8d6fe5cad475b09729b7441e1ab49fbc9d6d1963",
+    "runtime/kuuos_native_active_self_organization_obstruction_exploration_v0_17.py": "603a80667179362c547417ed7a64e78b8ddfee2f",
+    "runtime/kuuos_native_active_self_organization_prospective_value_v0_21.py": "f971d5de9a3cc870e4580cd2b100c4317b611fae"
+  },
+  "sandbox_members": 22,
+  "sandbox_sha256": "ab4d993b09c85d37264175d5e916daf610f70274a974fdc8561243586c627b70",
+  "status": "R69_R2_FIXED_INDEPENDENT_AND_FRESH_CERTIFICATE_AUDIT_BOUND"
+}
