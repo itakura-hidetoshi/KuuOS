@@ -1,0 +1,163 @@
+name: Native b72b9503 bounded boot R12 audit only
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-evidence-b72b9503-r12.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Fetch all six paired trials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fetch_evidence() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"
+          }
+          fetch_evidence 16881807528 r5a0.zip
+          fetch_evidence 16880879879 r5a1.zip
+          fetch_evidence 16882187848 r6a0.zip
+          fetch_evidence 16881618702 r6a1.zip
+          fetch_evidence 16882748483 r7a0.zip
+          fetch_evidence 16882124074 r7a1.zip
+          fetch_evidence 16885475730 r9a0.zip
+          fetch_evidence 16884745719 r9a1.zip
+          fetch_evidence 16885656763 r10a0.zip
+          fetch_evidence 16884666448 r10a1.zip
+          fetch_evidence 16885612898 r11a0.zip
+          fetch_evidence 16885212681 r11a1.zip
+      - name: Validate resource records and preserve all failures
+        run: |
+          python3 -I -B - <<'PY'
+          """Independent arithmetic checks of scoped KuuOS service evidence on a third runner."""
+          from pathlib import Path
+          import hashlib,json,sys
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def check(v,why):
+              if not v: raise ValueError(why)
+          def audit(root,main,tree,head,detail):
+              def read(n):return json.loads((root/(n+'.json')).read_bytes())
+              def pin(n):return sha((root/(n+'.json')).read_bytes())
+              c=read('current')
+              r=read('r65-r6-result')
+              check(c['main']==main==r['fixed_execution_main'] and c['tree']==tree==r['fixed_execution_tree'] and c['harness']==head,'source')
+              check(c['raw_result_sha256']==pin('r65-r6-result') and r['R2_oracle_result_sha256']==pin('result') and r['archive_preflight_sha256']==pin('r65-r6-archive-preflight'),'receipt')
+              check(c['fixtures']==17416 and c['historical_artifacts']==16 and r['whole_cycle_budget_certified'] is True,'scope')
+              p=dict(actual_stale_request_refusals=2,actual_new_completed_operations=2,old_completion_receipts=0,actual_nested_fault_refusals=3,actual_whole_cycle_budget_passes=2,normal_optimized_semantics_exact=True)
+              check(c['projection']==p and all(r[k]==v and type(r[k]) is type(v) for k,v in p.items()),'projection')
+              results={}
+              for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal',None),('optimized',None)]:
+                  z=read('r65-cycle-'+mode)
+                  i=read('r65-inner-'+mode)
+                  check(i['pid']==z['inner_pid'] and z['mode']==mode and z['boot']==i['boot'] and sha(z['boot'].encode())==c['boot_hash'],'boot')
+                  check(z['drained'] is True and z['refusal']==reason,'termination')
+                  for item in (r,z,i):
+                      check(all(item[k] is False for k in ('authority','production_activation','execution_permission')),'authority')
+                  elapsed=z['end_ns']-z['start_ns']
+                  use=z['cpu_after']['usage_usec']-z['cpu_before']['usage_usec']
+                  cpu=use+z['monitor_cpu_usec']
+                  check(use==z['cgroup_cpu']['usage_usec'] and cpu==z['total_cpu_usec'] and elapsed==z['elapsed_ns'],'arithmetic')
+                  if reason:
+                      check(z['exit_code']!=0 and z['kill_issued'] is (mode!='nonzero'),'fault')
+                      if mode=='cpu':check(cpu>400000,'cpu fault')
+                      if mode=='wall':check(elapsed>1000000000,'wall fault')
+                      continue
+                  s=r['mode_stats'][mode]
+                  t=read('r65-inner-terminal-'+mode)
+                  check(t['pid']==i['pid'] and t['boot']==i['boot'] and z['start_ns']<=i['started_ns']<=t['finished_ns']<=z['end_ns'],'interval')
+                  check(z['exit_code']==0 and z['kill_issued'] is False and not z['remaining_child_groups'],'exit')
+                  check(cpu==s['cycle_cpu_usec']<=180000000 and elapsed==s['cycle_elapsed_ns']<=240000000000,'resource')
+                  check(0<t['supervisor_cpu_usec']+z['monitor_cpu_usec']==s['combined_supervisor_cpu_usec']<=5000000,'supervisor')
+                  samples=z['samples']
+                  check(len(samples)==s['sample_count']>2,'samples')
+                  check(all(x['cgroup_cpu']['usage_usec']+x['monitor_cpu_usec']==x['total_cpu_usec']<=cpu for x in samples),'sample sum')
+                  check(all(a['sample_ns']<b['sample_ns'] and a['total_cpu_usec']<=b['total_cpu_usec'] for a,b in zip(samples,samples[1:])),'monotone')
+                  if detail:
+                      old,new=read('old-'+mode),read('fresh-'+mode)
+                      check(old['old_service_cpu_usec']+old['new_service_cpu_usec']+new['service_cpu_usec']==s['combined_service_cpu_usec']<=10000000,'service')
+                      check(old['total_cpu_usec']+new['total_cpu_usec']==s['individual_cpu_sum_usec']<=use,'subtotal')
+                  results[mode]=[cpu,elapsed,len(samples),s['combined_service_cpu_usec'],s['combined_supervisor_cpu_usec']]
+              return dict(boot=c['boot_hash'],metrics=results,projection=p)
+          import tempfile,zipfile,json
+          def verify(name,rows):
+           results=[]
+           for i,m in enumerate(rows):
+            p=Path(f'{name}{i}.zip')
+            check(sha(p.read_bytes())==m['sha256'] and p.stat().st_size==m['size'],'ZIP')
+            with zipfile.ZipFile(p) as z,tempfile.TemporaryDirectory() as tmp:
+             root=Path(tmp)
+             check(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),'CRC')
+             for n in z.namelist():
+              check(Path(n).name==n,'name')
+              (root/n).write_bytes(z.read(n))
+             m['files']=len(z.namelist())
+             if name=='r4a':
+              a=json.loads(z.read('report.json'));prior=json.loads(Path('local.json').read_bytes())
+              check(z.read('main').decode().strip()==a['source']=='b72b95038a97f2769fe0214f7b9d63581b7313f4' and z.read('tree').decode().strip()=='e0c1675b5c98f92458b93646f82b5d6c6a882427' and z.read('harness').decode().strip()==m['head'],'pin')
+              check([k for k in a if prior[k]!=a[k]]==['source'],'R4 delta')
+              m.update(boot=z.read('boot-id').decode().strip(),report=sha(z.read('report.json')))
+             elif 'current.json' in z.namelist():
+              m.update(audit(root,'b72b95038a97f2769fe0214f7b9d63581b7313f4','e0c1675b5c98f92458b93646f82b5d6c6a882427',m['head'],True))
+              m['result']=json.loads(z.read('current.json'))
+              m['status']='PASS'
+             else:
+              m['status']='FAILURE'
+              m['cycles']=[]
+              for mode in ['normal','optimized']:
+               if f'r65-cycle-{mode}.json' in z.namelist():
+                a=json.loads(z.read(f'r65-cycle-{mode}.json'))
+                m['cycles'].append({k:a[k] for k in ['mode','total_cpu_usec','elapsed_ns','refusal','drained','kill_issued']})
+             results.append(m)
+             print(m['name'],m.get('status'),m.get('metrics',m.get('cycles')))
+           return results
+          Path('r5a.json').write_text('[{"id":16881807528,"name":"cycle-sandbox","sha256":"66835ce09aaf0543d28886b72c2b02cbfff844bac5bd7694ba5022b50dac9672","size":78941,"head":"c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3","run":49544550613},{"id":16880879879,"name":"cycle-independent","sha256":"930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f","size":49425,"head":"c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3","run":49544550613}]')
+          Path('r6a.json').write_text('[{"id":16882187848,"name":"cycle-independent","sha256":"fea87eb972fb5ac121cc8f4801c4bcb2632bbb710d6850883bd1e76b70412afb","size":49631,"head":"18d1fd657796b6bf79b0afe14a2d22ac4a2a787c","run":49545734755},{"id":16881618702,"name":"cycle-sandbox","sha256":"312b6eb84b1bc1f4a91d99c27771d1322702c6329b446a9df6118670960829da","size":49644,"head":"18d1fd657796b6bf79b0afe14a2d22ac4a2a787c","run":49545734755}]')
+          Path('r7a.json').write_text('[{"id":16882748483,"name":"cycle-sandbox","sha256":"4b54da277026c03e4bd11d9edb57a86a4ff41a40e93518a075b9b855f1a2546f","size":49594,"head":"c99f1cc1374b72656c5a85c6c6639f908a839ced","run":49546953977},{"id":16882124074,"name":"cycle-independent","sha256":"14d21ac3f78cec57b406359793a0343a3030f98be122f367d5958723b867bf78","size":49561,"head":"c99f1cc1374b72656c5a85c6c6639f908a839ced","run":49546953977}]')
+          Path('r9a.json').write_text('[{"id":16885475730,"name":"cycle-independent","sha256":"81fd6bf297b3a1c9c7e9ac659fd546a8cbbe299119a1b0f6ea054a83640783e3","size":92838,"head":"a4ebdc5794ad6577849f9b6d39081fa643833d03","run":49548853301},{"id":16884745719,"name":"cycle-sandbox","sha256":"9fcb541281adc4685a4083d9fc1d2878a9a39abd4c841f7685f37552e70d69f6","size":49660,"head":"a4ebdc5794ad6577849f9b6d39081fa643833d03","run":49548853301}]')
+          Path('r10a.json').write_text('[{"id":16885656763,"name":"cycle-sandbox","sha256":"51e6cdeb32e189a6eed82f9c57812cef7534cc229ce0f0a69869c248170b2f37","size":93953,"head":"28300cb88beb9a7f0f71715f5593163f9e70a43b","run":49550019642},{"id":16884666448,"name":"cycle-independent","sha256":"1abddd32941006094085d3c7aa2b674e4989279de8d383d3f7b901b5028c52ae","size":49059,"head":"28300cb88beb9a7f0f71715f5593163f9e70a43b","run":49550019642}]')
+          Path('r11a.json').write_text('[{"id":16885612898,"name":"cycle-sandbox","sha256":"0caeb404790d91869084ad8e7712dc52df74d422c2a09173bb3d974f3e8a936d","size":91251,"head":"4ea1260b60407f0160eb034a74624fcd5ddbb163","run":49551068935},{"id":16885212681,"name":"cycle-independent","sha256":"ce17566f6d63ca0184bd55e7853c18b941358e2fde3d39bc36e2ae899e81f4dd","size":49241,"head":"4ea1260b60407f0160eb034a74624fcd5ddbb163","run":49551068935}]')
+          rows=[]
+          boots=set()
+          projections=[]
+          for tag in ['r5a','r6a','r7a','r9a','r10a','r11a']:
+           if not Path(tag+'.json').exists(): continue
+           ms=verify(tag,json.loads(Path(tag+'.json').read_text()))
+           check(len(ms)==2 and {m['name'] for m in ms}=={'cycle-sandbox','cycle-independent'},'roles')
+           for i,m in enumerate(ms):
+            with zipfile.ZipFile(f'{tag}{i}.zip') as z:
+             host=json.loads(z.read('r65-r3-runner-observation.json'))
+             b=sha(host.pop('boot').encode())
+             check(b not in boots and b==m.get('boot',b),'boot')
+             boots.add(b);m.update(host=host,boot=b)
+             if tag=='r10a':check(z.read('root-fs.txt').startswith(b'tmpfs'),'fs')
+             if tag=='r11a':m['stage_files']=json.loads(z.read('stage.json'))
+             if m['status']=='PASS':
+              r=m['result'].copy()
+              for k in ('boot_hash','harness','raw_result_sha256'): del r[k]
+              projections.append(r)
+             else:
+              c=m['cycles'][-1]
+              a=json.loads(z.read('r65-cycle-'+c['mode']+'.json'))
+              check(sha(a['boot'].encode())==b and a['drained'] is True and a['kill_issued'] is True and a['refusal']=='CPU_BUDGET' and a['exit_code']!=0,'termination')
+              check(all(v['populated']==0 for v in a['remaining_child_groups'].values()),'remaining')
+              check(a['cpu_after']['usage_usec']-a['cpu_before']['usage_usec']+a['monitor_cpu_usec']==a['total_cpu_usec']>180000000,'limit')
+             rows.append(m)
+          check(all(r==projections[0] for r in projections),'projection')
+          print('boots',len(boots),'pass',len(projections))
+          Path('summary12.json').write_text(json.dumps(rows))
+          
+          check(len(boots)==12 and len(projections)==4,'cohort')
+          check(len(set(m['host']['runner'] for m in rows))==12,'runner')
+          check(all(rows[i]['head']==rows[i+1]['head'] and not all(m['status']=='PASS' for m in rows[i:i+2]) for i in range(0,12,2)),'paired scope')
+          print('AUDIT_ONLY HOLD_NO_PAIRED_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-audit-only
+          path: summary12.json
+          if-no-files-found: error
