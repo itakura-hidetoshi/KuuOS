@@ -302,3 +302,4 @@
 - 16.02：[五種の探索と論証移送](readings/16-02.md)・[Lean単体検査](verification/16-02-lean-web-01.md)。
 - 16.03：[前を離れることと次を取ること](readings/16-03.md)・[Lean単体検査](verification/16-03-lean-web-01.md)。
 - 16.04：[苦の停止と担い手の消滅](readings/16-04.md)・[Lean単体検査](verification/16-04-lean-web-01.md)。
+- 16.05：[縛解の帰属と条件付き変化](readings/16-05.md)・[Lean単体検査](verification/16-05-lean-web-01.md)。
