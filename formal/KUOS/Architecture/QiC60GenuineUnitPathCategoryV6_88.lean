@@ -4,7 +4,9 @@ import Mathlib.CategoryTheory.Discrete.Basic
 import Mathlib.CategoryTheory.Products.Basic
 
 /-!
-Qi v6.88 R4 — path-indexed genuine higher Hom completion.
+Qi v6.88 R5 — path-indexed genuine higher Hom completion.
+R5 corrects R4 doc-comment/option placement and elaborates the product
+morphism pair before applying congrArg to the sigma constructor.
 R4 repairs the elaboration of the fixed R1–R3 statements using pinned Mathlib
 product morphisms, explicitly indexed sigma morphisms and fully faithful inclusion.
 Reuse Mathlib typed paths, products and coproduct categories. A path shape
@@ -49,8 +51,8 @@ abbrev SelectedV688Space (H : V → V → Cat.{0,0}) (A B : V) :=
 variable (H : V → V → Cat.{0,0})
 variable {A B C D : V}
 
-/-- Genuine functorial concatenation of the fixed-shape product categories. -/
 set_option backward.isDefEq.respectTransparency false in
+/-- Genuine functorial concatenation of the fixed-shape product categories. -/
 def selectedV688Join (p : Quiver.Path A B) :
     {C : V} → (q : Quiver.Path B C) →
     (selectedV688Fibre H p × selectedV688Fibre H q) ⥤
@@ -69,9 +71,9 @@ def selectedV688Join (p : Quiver.Path A B) :
           let g₀ : (Y.1, Y.2.1) ⟶ (Z.1, Z.2.1) := (g.1, g.2.1)
           exact _root_.Prod.ext (J.map_comp f₀ g₀) rfl }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Assembly over all typed shapes. A sigma morphism exists only within
 its fixed shape, so actual component maps can be concatenated directly. -/
-set_option backward.isDefEq.respectTransparency false in
 def selectedV688Compose (A B C : V) :
     (SelectedV688Space H A B × SelectedV688Space H B C) ⥤
       SelectedV688Space H A C where
@@ -112,8 +114,15 @@ def selectedV688Compose (A B C : V) :
         | mk f' =>
           cases g' with
           | mk g' =>
-            exact congrArg (fun k => CategoryTheory.Sigma.SigmaHom.mk k)
-              ((selectedV688Join H p q).map_comp (f,g) (f',g'))
+            let J := selectedV688Join H p q
+            have h := J.map_comp
+              (CategoryTheory.Prod.mkHom
+                (C := (selectedV688Fibre H p : Type))
+                (D := (selectedV688Fibre H q : Type)) f g)
+              (CategoryTheory.Prod.mkHom
+                (C := (selectedV688Fibre H p : Type))
+                (D := (selectedV688Fibre H q : Type)) f' g')
+            exact congrArg (fun k => CategoryTheory.Sigma.SigmaHom.mk k) h
 
 def selectedV688Unit (A : V) : SelectedV688Space H A A :=
   ⟨.nil, ⟨PUnit.unit⟩⟩
@@ -164,15 +173,15 @@ theorem selectedV688ShapeHom {X Y : SelectedV688Space H A B} (f : X ⟶ Y) :
   cases f
   rfl
 
-/-- The singleton shape does not collapse the original category. -/
 set_option backward.isDefEq.respectTransparency false in
+/-- The singleton shape does not collapse the original category. -/
 def selectedV688Single (e : A ⟶ B) : H A B ⥤ SelectedV688Space H A B :=
   CategoryTheory.Prod.sectR (⟨PUnit.unit⟩ : Discrete PUnit) (H A B) ⋙
     CategoryTheory.Sigma.incl (C := fun p : Quiver.Path A B =>
       (selectedV688Fibre H p : Type)) e.toPath
 
-/-- Exact recovery of every original Hom, not only its nonemptiness. -/
 set_option backward.isDefEq.respectTransparency false in
+/-- Exact recovery of every original Hom, not only its nonemptiness. -/
 def selectedV688SingleHomEquiv (e : A ⟶ B) (X Y : H A B) :
     (X ⟶ Y) ≃ ((selectedV688Single H e).obj X ⟶
       (selectedV688Single H e).obj Y) := by
