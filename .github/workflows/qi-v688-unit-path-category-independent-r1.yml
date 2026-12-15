@@ -1,0 +1,527 @@
+name: Qi v6.88 R5 genuine unit path category distinct-runner independent R1
+on:
+  push:
+    branches:
+      - validation/qi-v688-unit-path-category-independent-r1-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 0d37466316fed2011f6afbc3bf9f61625ad2d746
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 090c23839fe9c7bf0fba0001af4cd59c68401fe1
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate and parent evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 0d37466316fed2011f6afbc3bf9f61625ad2d746
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          test "$(cat "$out/proposal.txt")" = 090c23839fe9c7bf0fba0001af4cd59c68401fe1
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean | tee "$out/candidate-blob.txt"
+          git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean | tee "$out/parent-blob.txt"
+          test "$(cat "$out/parent-blob.txt")" = 963c3b0f87959d087d86fd41c9d4af5d24eb9340
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49408496556" > "$out/parent-independent-run.json"
+          jq -e '.id == 49408496556 and .status == "completed" and .conclusion == "success"' "$out/parent-independent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832527476" > "$out/catalog-metadata.json"
+          jq -e '.id == 16832527476 and .workflow_run.head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .expired == false' "$out/catalog-metadata.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean" "$out/candidate.lean"
+          sha256sum "$out/candidate.lean" > "$out/candidate.sha256"
+          test "$(cat "$out/candidate-blob.txt")" = 5840afc8d3f7d72fee6dbe044cdc57b047cb60f9
+          git -C proposal show 5b275a9cab098ed40dba4cd5c47cea20ff5907f1:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean > "$out/r4-candidate.lean"
+          test "$(git -C proposal rev-parse 5b275a9cab098ed40dba4cd5c47cea20ff5907f1:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean)" = 3dc22f643f1cefa08eac3f152de2c248f4b7b800
+          git -C proposal show b330949db8fb6efc7f31fc24ec11520de0802d47:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean > "$out/historical-candidate.lean"
+          test "$(git -C proposal rev-parse b330949db8fb6efc7f31fc24ec11520de0802d47:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean)" = 89fe9d82d747ac1bd1818d185ef37e578c73de54
+          echo "05d00e8dfa8050c7d9ed4b5f62b0965f534a992e6d5294b14a78b3882403df76  $out/historical-candidate.lean" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439983608" > "$out/r1-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439983608/attempts/1/jobs" > "$out/r1-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832867740" > "$out/r1-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832867740/zip" > "$out/r1-failure.zip"
+          jq -e '.id == 49439983608 and .head_sha == "5f59c70fdb11440871c40ddaaaf253a2ceeec090" and .status == "completed" and .conclusion == "failure"' "$out/r1-run.json"
+          jq -e '.id == 16832867740 and .workflow_run.id == 49439983608 and .workflow_run.head_sha == "5f59c70fdb11440871c40ddaaaf253a2ceeec090" and .size_in_bytes == 10401 and .digest == "sha256:d80e24617ba6555863c45a38a9994e959b476ae4a2fa8a3b9fd914a643aa3850" and .expired == false' "$out/r1-artifact.json"
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          b = (out/"r1-failure.zip").read_bytes()
+          assert len(b)==10401
+          assert hashlib.sha256(b).hexdigest()=="d80e24617ba6555863c45a38a9994e959b476ae4a2fa8a3b9fd914a643aa3850"
+          with zipfile.ZipFile(out/"r1-failure.zip") as z:
+              assert len(z.infolist())==15 and z.testzip() is None
+              assert z.read("candidate.lean")== (out/"historical-candidate.lean").read_bytes()
+              assert z.read("candidate-blob.txt").decode().strip()=="89fe9d82d747ac1bd1818d185ef37e578c73de54"
+              assert z.read("base.txt").decode().strip()=="0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              assert "QiC60GenuineHigherHomPastingV6_87.olean" in z.read("import.log").decode()
+              assert "does not exist" in z.read("import.log").decode()
+              members={n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()}
+          (out/"r1-failure-reassessment.json").write_text(json.dumps({"historical_source_unchanged":True,"r1_candidate_lean_not_reached":True,"r1_member_sha256":members,"r1_failure":"missing_parent_olean"},sort_keys=True,indent=2))
+          PY
+      - name: Reassess exact R2 launch failure and preserve historical candidate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49443868603" > "$out/r2-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49443868603/attempts/1/jobs" > "$out/r2-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16834409914" > "$out/r2-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16834409914/zip" > "$out/r2-failure.zip"
+          jq -e '.id == 49443868603 and .head_sha == "625ddafa8865040a97feff6c14c04eef09d107ea" and .status == "completed" and .conclusion == "failure"' "$out/r2-run.json"
+          jq -e '.id == 16834409914 and .workflow_run.id == 49443868603 and .workflow_run.head_sha == "625ddafa8865040a97feff6c14c04eef09d107ea" and .size_in_bytes == 133104 and .digest == "sha256:633b0e27c5d38e8530fc5da5b1c90ab74d53e6c522eb9c6ea461fef49aba606d" and .expired == false' "$out/r2-artifact.json"
+          jq -e '.jobs[] | select(.id == 152199852178) | (.conclusion == "failure") and (any(.steps[]; .name == "Verify pins, materialize missing parent target, and check actual import" and .conclusion == "success")) and (any(.steps[]; .name == "Evaluate genuine path categories in actual Lean" and .conclusion == "failure")) and (any(.steps[]; .name == "Preserve actual success or failure evidence" and .conclusion == "success"))' "$out/r2-jobs.json"
+          python3 - <<'PY'
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          src = (out/"historical-candidate.lean").read_bytes()
+          assert sha(src) == "05d00e8dfa8050c7d9ed4b5f62b0965f534a992e6d5294b14a78b3882403df76"
+          assert not re.search(rb"\b(?:sorry|admit|native_decide|axiom)\b", src)
+          b = (out/"r2-failure.zip").read_bytes()
+          assert len(b) == 133104
+          assert sha(b) == "633b0e27c5d38e8530fc5da5b1c90ab74d53e6c522eb9c6ea461fef49aba606d"
+          with zipfile.ZipFile(out/"r2-failure.zip") as z:
+              assert len(z.infolist()) == 25 and z.testzip() is None
+              assert z.read("candidate.lean") == src
+              assert z.read("candidate-blob.txt").decode().strip() == "89fe9d82d747ac1bd1818d185ef37e578c73de54"
+              assert z.read("base.txt").decode().strip() == "0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              assert z.read("r1-failure.zip") == (out/"r1-failure.zip").read_bytes()
+              assert z.read("import.log") == b""
+              log = z.read("direct-lean.log")
+              assert sha(log) == "0563fb48120464758d7af96e87f8e471b9c00a75677fb1b5c8dcafcfb7c4b918"
+              assert b"invalid -D parameter" in log and b"unknown configuration option 'sorryAsError'" in log
+              members = {n:sha(z.read(n)) for n in z.namelist()}
+          (out/"r2-failure-reassessment.json").write_text(json.dumps({
+              "r2_run":49443868603,"r2_artifact":16834409914,
+              "r2_failure":"unregistered_direct_lean_sorryAsError_option",
+              "r2_candidate_mathematical_evaluation_not_reached":True,
+              "r2_parent_import_success":True,"r1_nested_zip_exact":True,
+              "historical_candidate_source_unchanged":True,"historical_candidate_sha256":sha(src),
+              "r2_member_sha256":members,"source_forbidden_token_scan_passed":True,
+              "r5_direct_warning_as_error":True,"r5_axiom_audit_required":True
+          },sort_keys=True,indent=2))
+          PY
+      - name: Reassess R3 mathematical diagnostics and bind current repair
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49446812329" > "$out/r3-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49446812329/attempts/1/jobs" > "$out/r3-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836198977" > "$out/r3-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836198977/zip" > "$out/r3-failure.zip"
+          jq -e '.id == 49446812329 and .head_sha == "b330949db8fb6efc7f31fc24ec11520de0802d47" and .status == "completed" and .conclusion == "failure"' "$out/r3-run.json"
+          jq -e '.id == 16836198977 and .workflow_run.id == 49446812329 and .workflow_run.head_sha == "b330949db8fb6efc7f31fc24ec11520de0802d47" and .size_in_bytes == 270854 and .digest == "sha256:76610ed00d9f3720d29fbeb8bf104496ba499031d95be502580dbd35ec052714" and .expired == false' "$out/r3-artifact.json"
+          jq -e '.jobs[] | select(.id == 152209976758) | (.conclusion == "failure") and (any(.steps[]; .name == "Reassess exact R2 launch failure and preserve unchanged candidate" and .conclusion == "success")) and (any(.steps[]; .name == "Evaluate genuine path categories in actual Lean" and .conclusion == "failure")) and (any(.steps[]; .name == "Preserve actual success or failure evidence" and .conclusion == "success"))' "$out/r3-jobs.json"
+          python3 - <<'PY'
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          old = (out/"historical-candidate.lean").read_bytes()
+          new = (out/"candidate.lean").read_bytes()
+          assert old != new
+          assert not re.search(rb"\b(?:sorry|admit|native_decide|axiom)\b", new)
+          names = lambda b: re.findall(rb"(?m)^#print axioms (\w+)$", b)
+          assert names(old) == names(new) and len(names(new)) == 20
+          b = (out/"r3-failure.zip").read_bytes()
+          assert len(b) == 270854 and sha(b) == "76610ed00d9f3720d29fbeb8bf104496ba499031d95be502580dbd35ec052714"
+          with zipfile.ZipFile(out/"r3-failure.zip") as z:
+              assert len(z.infolist()) == 30 and z.testzip() is None
+              assert z.read("candidate.lean") == old
+              assert z.read("candidate-blob.txt").decode().strip() == "89fe9d82d747ac1bd1818d185ef37e578c73de54"
+              assert z.read("base.txt").decode().strip() == "0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              assert z.read("r1-failure.zip") == (out/"r1-failure.zip").read_bytes()
+              assert z.read("r2-failure.zip") == (out/"r2-failure.zip").read_bytes()
+              log = z.read("direct-lean.log")
+              errors = re.findall(rb"(?m)^.*QiC60GenuineUnitPathCategoryV6_88\.lean:(\d+):\d+: error(?:\([^\n]*?\))?:", log)
+              assert errors == [b"65",b"76",b"89",b"122",b"142",b"148",b"155",b"158",b"176"], errors
+              assert b"sorryAx" in log and b"unknown configuration option 'sorryAsError'" not in log
+              members = {n:sha(z.read(n)) for n in z.namelist()}
+          (out/"r3-failure-reassessment.json").write_text(json.dumps({
+              "r3_run":49446812329,"r3_artifact":16836198977,
+              "r3_failure":"actual_lean_elaboration_diagnostics",
+              "r3_error_lines":[int(e) for e in errors],"r3_member_sha256":members,
+              "r1_r2_nested_zip_exact":True,"historical_candidate_sha256":sha(old),
+              "repaired_candidate_sha256":sha(new),"same_audited_names":True,
+              "source_forbidden_token_scan_passed":True,"proof_repair_unverified":True
+          },sort_keys=True,indent=2))
+          PY
+      - name: Reassess R4 diagnostics and bind R5 localized repair
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49453840734" > "$out/r4-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49453840734/attempts/1/jobs" > "$out/r4-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16839734304" > "$out/r4-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16839734304/zip" > "$out/r4-failure.zip"
+          jq -e '.id == 49453840734 and .head_sha == "5b275a9cab098ed40dba4cd5c47cea20ff5907f1" and .status == "completed" and .conclusion == "failure"' "$out/r4-run.json"
+          jq -e '.id == 16839734304 and .workflow_run.id == 49453840734 and .workflow_run.head_sha == "5b275a9cab098ed40dba4cd5c47cea20ff5907f1" and .size_in_bytes == 548201 and .digest == "sha256:edc681c61c4cdab2f4a563d4e25fc0f893acbe59ce9a7ce27dc62b99a8deaa4c" and .expired == false' "$out/r4-artifact.json"
+          jq -e '.jobs[] | select(.id == 152233735864) | (.conclusion == "failure") and (any(.steps[]; .name == "Reassess R3 mathematical diagnostics and bind R4 repair" and .conclusion == "success")) and (any(.steps[]; .name == "Evaluate genuine path categories in actual Lean" and .conclusion == "failure")) and (any(.steps[]; .name == "Preserve actual success or failure evidence" and .conclusion == "success"))' "$out/r4-jobs.json"
+          python3 - <<'PY'
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          old = (out/"r4-candidate.lean").read_bytes()
+          new = (out/"candidate.lean").read_bytes()
+          assert old != new
+          assert not re.search(rb"\b(?:sorry|admit|native_decide|axiom)\b", new)
+          names = lambda b: re.findall(rb"(?m)^#print axioms (\w+)$", b)
+          assert names(old) == names(new) and len(names(new)) == 20
+          b = (out/"r4-failure.zip").read_bytes()
+          assert len(b) == 548201 and sha(b) == "edc681c61c4cdab2f4a563d4e25fc0f893acbe59ce9a7ce27dc62b99a8deaa4c"
+          with zipfile.ZipFile(out/"r4-failure.zip") as z:
+              assert len(z.infolist()) == 36 and z.testzip() is None
+              assert z.read("candidate.lean") == old
+              assert z.read("candidate-blob.txt").decode().strip() == "3dc22f643f1cefa08eac3f152de2c248f4b7b800"
+              assert z.read("base.txt").decode().strip() == "0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              for rev in (1,2,3):
+                  n = f"r{rev}-failure.zip"
+                  assert z.read(n) == (out/n).read_bytes()
+              log = z.read("direct-lean.log")
+              errors = re.findall(rb"(?m)^.*QiC60GenuineUnitPathCategoryV6_88\.lean:(\d+):\d+: error(?:\([^\n]*?\))?:", log)
+              assert errors == [b"52",b"73",b"116",b"167",b"174"], errors
+              assert log.count(b"unexpected token 'set_option'") == 4
+              assert b"Application type mismatch" in log and b"sorryAx" in log
+              members = {n:sha(z.read(n)) for n in z.namelist()}
+          (out/"r4-failure-reassessment.json").write_text(json.dumps({
+              "r4_run":49453840734,"r4_artifact":16839734304,
+              "r4_failure":"doc_comment_option_placement_and_product_map_elaboration",
+              "r4_error_lines":[int(e) for e in errors],"r4_member_sha256":members,
+              "r1_r2_r3_nested_zip_exact":True,"r4_candidate_sha256":sha(old),
+              "r5_candidate_sha256":sha(new),"same_audited_names":True,
+              "source_forbidden_token_scan_passed":True,"proof_repair_unverified":True
+          },sort_keys=True,indent=2))
+          PY
+      - name: Audit fixed successful R5 archive and parent independent evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          mkdir -p "$out/original"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49460548202" > "$out/original/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49460548202/attempts/1/jobs" > "$out/original/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16841829998" > "$out/original/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16841829998/zip" > "$out/original/r5.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/independent-jobs-start.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16818448870" > "$out/parent-independent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16818448870/zip" > "$RUNNER_TEMP/qi-v688-parent-independent.zip"
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          o = out/"original"
+          read = lambda p: json.loads(p.read_bytes())
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          r = read(o/"run.json")
+          assert r["id"] == 49460548202 and r["head_sha"] == "090c23839fe9c7bf0fba0001af4cd59c68401fe1" and r["run_attempt"] == 1 and r["status"] == "completed" and r["conclusion"] == "success"
+          jobs = read(o/"jobs.json")["jobs"]
+          assert len(jobs) == 1
+          j = jobs[0]
+          assert j["id"] == 152256231145 and j["runner_id"] == 1000449851 and j["conclusion"] == "success" and all(s["conclusion"] == "success" for s in j["steps"])
+          current = read(out/"independent-jobs-start.json")["jobs"]
+          assert len(current) == 1
+          c = current[0]
+          assert c["id"] != j["id"] and c["runner_id"] > 0 and c["runner_id"] != j["runner_id"]
+          assert c["run_id"] == int(os.environ["GITHUB_RUN_ID"]) and c["head_sha"] == os.environ["GITHUB_SHA"]
+          a = read(o/"artifact.json")
+          b = (o/"r5.zip").read_bytes()
+          assert a["id"] == 16841829998 and a["workflow_run"]["id"] == 49460548202 and a["workflow_run"]["head_sha"] == r["head_sha"] and not a["expired"]
+          assert a["size_in_bytes"] == len(b) == 2875325 and a["digest"] == "sha256:3434a74f3e0e9b4ca592c60833359752862f23e13c0d12f49994089e508b9a24" and sha(b) == a["digest"][7:]
+          with zipfile.ZipFile(o/"r5.zip") as z:
+              assert len(z.infolist()) == 45 and len(set(z.namelist())) == 45 and z.testzip() is None
+              assert z.read("candidate.lean") == (out/"candidate.lean").read_bytes()
+              assert z.read("candidate-blob.txt").decode().strip() == "5840afc8d3f7d72fee6dbe044cdc57b047cb60f9"
+              assert z.read("proposal.txt").decode().strip() == r["head_sha"]
+              assert z.read("base.txt").decode().strip() == "0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              assert z.read("parent-blob.txt").decode().strip() == "963c3b0f87959d087d86fd41c9d4af5d24eb9340"
+              rec = json.loads(z.read("direct-receipt.json"))
+              assert rec["status"] == "DIRECT_LEAN_AND_AXIOM_AUDIT_GREEN" and rec["declarations"] == 20 and rec["source_sha256"] == sha(z.read("candidate.lean")) and rec["source_blob"] == "5840afc8d3f7d72fee6dbe044cdc57b047cb60f9"
+              assert rec["axioms"] == json.loads(z.read("direct-axioms.json")) and len(rec["axioms"]) == 20
+              assert all(set(v) <= {"Classical.choice","Quot.sound","propext"} for v in rec["axioms"].values())
+              assert all(rec[f"r{k}_failure_reassessed"] is True for k in range(1,5))
+              for k in range(1,5):
+                  n = f"r{k}-failure.zip"
+                  assert z.read(n) == (out/n).read_bytes()
+              members = {n:sha(z.read(n)) for n in z.namelist()}
+          pa = read(out/"parent-independent-artifact.json")
+          p = Path(os.environ["RUNNER_TEMP"])/"qi-v688-parent-independent.zip"
+          assert pa["id"] == 16818448870 and pa["workflow_run"]["id"] == 49408496556 and pa["workflow_run"]["head_sha"] == "644dc3ea4b06e2b6ed48f2ec19f123879fa5f9e8" and not pa["expired"]
+          assert pa["size_in_bytes"] == p.stat().st_size == 63524917
+          with p.open("rb") as f: parent_sha = hashlib.file_digest(f,"sha256").hexdigest()
+          assert pa["digest"] == "sha256:87e9945dba6842ce2d5e5d82cb18ec2c07e11bda7a51c45caa7fb1ba97a1fc49" and parent_sha == pa["digest"][7:]
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None and len(set(z.namelist())) == len(z.namelist())
+              parent_members = {n:sha(z.read(n)) for n in z.namelist()}
+          (out/"original-audit.json").write_text(json.dumps({
+              "sandbox_run":r["id"],"sandbox_job":j["id"],"sandbox_runner":j["runner_id"],
+              "independent_job":c["id"],"independent_runner":c["runner_id"],"distinct_runner":True,
+              "sandbox_zip_sha256":sha(b),"sandbox_member_sha256":members,
+              "parent_zip_sha256":parent_sha,"parent_member_sha256":parent_members,
+              "historical_zip_exact":True,"candidate_sha256":rec["source_sha256"]
+          },sort_keys=True,indent=2))
+          PY
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-0d37466316fed2011f6afbc3bf9f61625ad2d746
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439014107" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16831874163" > "$out/cache-artifact.json"
+          jq -e '.id == 49439014107 and .head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 16831874163 and .size_in_bytes == 941256000 and .digest == "sha256:378b4e8cca68b53b3cf814bbe2f137c9e95f0f8236c466829c6fbccd560ca8c8" and .workflow_run.id == 49439014107 and .workflow_run.head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=0d37466316fed2011f6afbc3bf9f61625ad2d746 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 0d37466316fed2011f6afbc3bf9f61625ad2d746 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 16831874163
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v688"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60GenuineHigherHomPastingV6_87' > "$out/ImportProbe.lean"
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60GenuineHigherHomPastingV6_87.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60GenuineHigherHomPastingV6_87 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean)" = 963c3b0f87959d087d86fd41c9d4af5d24eb9340
+          git diff --exit-code
+      - name: Evaluate genuine path categories in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          target="formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re, json, hashlib, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:)", raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$", src)
+          assert len(names) == 20 and len(set(names)) == 20
+          axes = {}
+          for name in names:
+              qualified = "KUOS.Architecture.QiC60SharedEdgeV688." + name
+              m = re.findall(r"'" + re.escape(qualified) + r"' depends on axioms: \[([^\]]*)\]", raw)
+              no = re.findall(r"'" + re.escape(qualified) + r"' does not depend on any axioms", raw)
+              assert len(m)+len(no) == 1, name
+              a = [] if no else [s.strip() for s in m[0].split(",") if s.strip()]
+              assert set(a) <= {"Classical.choice","Quot.sound","propext"}, (name,a)
+              axes[name] = sorted(a)
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          receipt = {"status":"DIRECT_LEAN_AND_AXIOM_AUDIT_GREEN",
+                     "base":"0d37466316fed2011f6afbc3bf9f61625ad2d746",
+                     "source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),
+                     "source_blob":(out/"candidate-blob.txt").read_text().strip(),
+                     "proposal_head":(out/"proposal.txt").read_text().strip(),
+                     "declarations":len(names), "axioms":axes,
+                     "r1_failure_reassessed":True, "r2_failure_reassessed":True, "r3_failure_reassessed":True, "r4_failure_reassessed":True, "candidate_source_repaired":True,
+                     "parent_materialization_mode":(out/"parent-materialization-mode.txt").read_text().strip(),
+                     "independent_ci":False,"actual_mcp_evaluation":False,
+                     "provider_forwarded":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2))
+          PY
+          git diff --exit-code
+      - name: Reevaluate all eight actual theorems through pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v688-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v688-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v688-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/qi-v688-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys, subprocess
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          target = root/"formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean"
+          parent = root/"formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean"
+          olean = root/".lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean"
+          helper = "scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip() == "1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p): return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f: json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r = raw["result"]
+              assert r["isError"] is False
+              x = r["structuredContent"]
+              if set(x) == {"result"}: x = x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"] == "text"] == [x]
+              return x
+          def axes(xs): return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,parent,olean,root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes() == (out/"candidate.lean").read_bytes()
+          before = inputs()
+          save("mcp-inputs-before.json",before)
+          expected = read(out/"direct-axioms.json")
+          names = re.findall(r"(?m)^theorem (selectedV688\w+)",target.read_text())
+          assert names == ["selectedV688RightUnitObj","selectedV688LeftUnitObj","selectedV688AssocObj","selectedV688ShapeHom","selectedV688SingleNonempty","selectedV688UnitNotSingleton","selectedV688GlobalNoLeftUnit","selectedV688GlobalNoRightUnit"]
+          c = MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked = {}
+          try:
+              init = c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"Qi-v688-independent","version":"1"}})
+              save("mcp-init.json",init)
+              assert init["result"]["serverInfo"]["version"] == "0.30.0"
+              c.notify("notifications/initialized")
+              available = c.request("tools/list")
+              save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"} <= set(tool_map(available))
+              rel = str(target.relative_to(root))
+              raw = call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw)
+              d = structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"] == [] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw = call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.QiC60SharedEdgeV688."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw)
+                  v = structured(raw)
+                  assert axes(v["axioms"]) == expected[n] and v["warnings"] == [], (n,v)
+                  checked[n] = axes(v["axioms"])
+          finally: c.close()
+          assert inputs() == before
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Compare independently recomputed proof evidence and bind actual distinct runner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$out/independent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/independent-jobs.json"
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          read = lambda p: json.loads(p.read_bytes())
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          audit = read(out/"original-audit.json")
+          run = read(out/"independent-run.json")
+          jobs = read(out/"independent-jobs.json")["jobs"]
+          assert len(jobs) == 1
+          j = jobs[0]
+          assert run["id"] == int(os.environ["GITHUB_RUN_ID"]) and run["head_sha"] == os.environ["GITHUB_SHA"]
+          assert j["id"] == audit["independent_job"] and j["runner_id"] == audit["independent_runner"] and j["runner_id"] != audit["sandbox_runner"] and j["head_sha"] == run["head_sha"]
+          compared = {}
+          with zipfile.ZipFile(out/"original"/"r5.zip") as z:
+              fixed = ["candidate.lean","candidate-blob.txt","base.txt","proposal.txt","parent-blob.txt","direct-axioms.json","direct-lean.log","locked-dependencies.json","historical-candidate.lean","r4-candidate.lean"]
+              for k in range(1,5): fixed += [f"r{k}-failure.zip",f"r{k}-failure-reassessment.json"]
+              for n in fixed:
+                  old = z.read(n)
+                  new = (out/n).read_bytes()
+                  assert old == new, n
+                  compared[n] = sha(new)
+              old = json.loads(z.read("direct-receipt.json"))
+              new = read(out/"direct-receipt.json")
+              # Availability of a cached parent may differ; proof scope and axioms may not.
+              for k in old:
+                  if k != "parent_materialization_mode": assert old[k] == new[k], k
+              assert set(old) == set(new)
+          mcp = read(out/"mcp-axioms.json")
+          assert len(mcp) == 8 and all(v == new["axioms"][n] for n,v in mcp.items())
+          assert read(out/"mcp-inputs-before.json") == read(out/"mcp-inputs-after.json")
+          receipt = {"status":"QI_V688_R5_DISTINCT_RUNNER_INDEPENDENT_GREEN","canonical_base":new["base"],"candidate_head":new["proposal_head"],
+                     "candidate_blob":new["source_blob"],"candidate_sha256":new["source_sha256"],
+                     "sandbox_run":audit["sandbox_run"],"sandbox_runner":audit["sandbox_runner"],"sandbox_zip_sha256":audit["sandbox_zip_sha256"],
+                     "independent_run":run["id"],"independent_head":run["head_sha"],"independent_job":j["id"],"independent_runner":j["runner_id"],
+                     "all_declarations":20,"axioms":new["axioms"],"individual_theorems":8,"mcp_axioms":mcp,
+                     "exact_compared_members":compared,"distinct_runner":True,"actual_mcp_evaluation":True,
+                     "r1_r4_reassessed":True,"parent_zip_sha256":audit["parent_zip_sha256"],
+                     "no_errors_warnings":True,"global_strict_three_category_constructed":False,"hyperdescent_proved":False,"canonical_publication":False}
+          receipt["receipt_digest"] = sha(json.dumps(receipt,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+          print(receipt["status"],receipt["receipt_digest"])
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v688-r5-independent-r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v688/
+          if-no-files-found: error
+          retention-days: 30
