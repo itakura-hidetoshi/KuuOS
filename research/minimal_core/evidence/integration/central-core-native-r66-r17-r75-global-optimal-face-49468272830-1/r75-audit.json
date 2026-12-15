@@ -1,0 +1,50 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "report_sha256": "8c5e575c70c6e439f0561480e2feb9669c72fcc8bf682596ccbf88ab25b23bf3",
+  "status": "R75_GLOBAL_FACE_AND_SECONDARY_PROJECTION_PASS",
+  "summary": {
+    "candidate_exposure_strictly_above_global": 221,
+    "cases": 24,
+    "conditions": 648,
+    "global_value_preserved": 648,
+    "local_faces": 3567,
+    "maximum_gain_case": {
+      "fee": "0",
+      "gain": "53/3584",
+      "global_value": "181/448",
+      "minimum_exposure": "1475/3584",
+      "original_prior": "1/2",
+      "parent_exposure": "191/448",
+      "penalty": "1/2",
+      "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8"
+    },
+    "maximum_secondary_gain": "53/3584",
+    "multiple_optimal_roots": 257,
+    "no_change_conditions": 614,
+    "nondegenerate_local_faces": 1084,
+    "parent_exposure_strictly_above_global": 232,
+    "projected_vertices": 2659,
+    "secondary_certificates": 648,
+    "selected_root_distribution_changes": 34,
+    "selected_same_root_reorganization": 0,
+    "selftest": {
+      "endpoint_cases": 2,
+      "interior_crossing": true,
+      "status": "R75_EXACT_PROJECTED_FACE_SELFTEST_PASS"
+    },
+    "strict_secondary_gain_conditions": 34,
+    "tamper_rejected": 648,
+    "two_root_candidates": 15,
+    "two_vertex_certificates": 49
+  }
+}

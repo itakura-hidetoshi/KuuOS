@@ -1,0 +1,19 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "curl_exit": 0,
+      "http_status": "200"
+    }
+  ],
+  "delays_seconds": [
+    2,
+    4,
+    8,
+    16,
+    30
+  ],
+  "max_attempts": 6,
+  "retry_only_http_404": true,
+  "success": true
+}
