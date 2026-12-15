@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: kuuos-lean-formal-${{ github.ref }}
@@ -41,6 +42,9 @@ jobs:
       KUUOS_LEAN_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'KuuOSFormal' }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - name: Check build entrypoint syntax
         run: bash -n scripts/build_lean4.sh
       - name: Set up pinned Lean and Lake
@@ -73,6 +77,43 @@ jobs:
           restore-keys: |
             kuuos-f112-base-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
+      - name: Restore certified project for main or rebuild without project cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-validation"
+          mkdir -p "$out"
+          date +%s > "$out/start"
+          tip=$(git rev-parse HEAD)
+          test "$tip" = "$GITHUB_SHA"
+          echo "$tip" > "$out/head"
+          git rev-parse 'HEAD^{tree}' > "$out/tree"
+          python3 scripts/check_public_proof_roots.py | tee "$out/before.json"
+          test ! -L .lake
+          test ! -L .lake/build
+          # Never use unverified project outputs from the prefix workspace.
+          rm -rf -- .lake/build
+          if timeout 360 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$tip" > "$out/exact.log" 2>&1 &&
+             grep -q '^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED ' "$out/exact.log" &&
+             test -s .lake/build/lib/lean/KuuOSFormal.olean; then
+            mode=exact
+          else
+            rm -rf -- .lake/build
+            if parent=$(git rev-parse --verify HEAD^1) &&
+               timeout 360 python3 scripts/ci_verified_additive_lineage_overlay_v1.py --root "$PWD" --anchor "$parent" --tip "$tip" --max-hops 1 --report "$out/parent.json" > "$out/parent.log" 2>&1 &&
+               jq -e --arg tip "$tip" --arg parent "$parent" --arg tree "$(cat "$out/tree")" '.status=="VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED" and .tip==$tip and .anchor==$parent and .tip_tree==$tree and .strict_lean_still_required==true and .proof_authority==false and .ci_authority==false' "$out/parent.json" &&
+               test -s .lake/build/lib/lean/KuuOSFormal.olean; then
+              mode=additive
+            else
+              rm -rf -- .lake/build
+              mode=cold
+            fi
+          fi
+          echo "$mode" | tee "$out/mode"
+          date +%s > "$out/restored"
       # GitHub's prefix cache is not proof that the pinned checkout and its
       # compiled Mathlib artifacts both exist. Verify the actual filesystem
       # before skipping dependency initialization; warm paths do no refresh.
@@ -96,6 +137,7 @@ jobs:
           MATCHED_LAKE_KEY: ${{ steps.lake-workspace.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
+          if [[ -d "$RUNNER_TEMP/main-validation" ]]; then date +%s > "$RUNNER_TEMP/main-validation/build-start"; fi
           echo "Restored Lake workspace: ${MATCHED_LAKE_KEY:-cold-cache}"
           bash scripts/build_lean4.sh --no-update --no-cache --target "$KUUOS_LEAN_TARGET" \
             2>&1 | tee lean-formal-validation.log
@@ -112,6 +154,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          date +%s > "$RUNNER_TEMP/main-validation/frontier-start"
           mapfile -t frontier_targets < <(
             python3 - <<'PY'
           import pathlib
@@ -145,6 +188,39 @@ jobs:
             bash scripts/build_lean4.sh --no-update --no-cache --target "$target" \
               2>&1 | tee -a lean-frontier-cache-warm.log
           done
+
+      - name: Verify complete public root outputs and record frontier duration
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-validation"
+          date +%s > "$out/frontier-end"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          python3 scripts/check_public_proof_roots.py | tee "$out/after.json"
+          cmp "$out/before.json" "$out/after.json"
+          jq -e '.ok and .published_roots==107' "$out/after.json"
+          python3 - <<'PY'
+          import json, os, tomllib
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "main-validation"
+          cfg = tomllib.loads(Path("lakefile.toml").read_text())
+          roots = [r for lib in cfg["lean_lib"] for r in lib.get("roots", [])]
+          if len(roots) != 107 or len(set(roots)) != 107:
+              raise SystemExit("Unexpected public root set")
+          for root in roots:
+              p = Path(".lake/build/lib/lean", *root.split(".")).with_suffix(".olean")
+              if not p.is_file() or not p.stat().st_size:
+                  raise SystemExit("Missing root: " + root)
+          def read(name):
+              return (out / name).read_text().strip()
+          times = [int(read(n)) for n in ("start","restored","build-start","frontier-start","frontier-end")]
+          result = dict(head=read("head"), tree=read("tree"), mode=read("mode"), roots=roots,
+                        seconds=dict(zip(["restore_and_checks","dependencies","strict","frontier"],
+                                         [b-a for a,b in zip(times,times[1:])])))
+          print(json.dumps(result["seconds"]))
+          (out/"measurement.json").write_text(json.dumps(result,sort_keys=True))
+          PY
 
       # P24 (or the latest subsequently merged P-stage) is not a public
       # aggregate import yet. Compile this real theorem spine on the
@@ -200,6 +276,14 @@ jobs:
           path: .lake/build
           key: ${{ steps.f112-parent-build.outputs.cache-primary-key }}
 
+      - name: Upload main verification measurements
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: main-validation-measurements-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/main-validation/
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload formal validation log
         if: always()
         uses: actions/upload-artifact@v4
