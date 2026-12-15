@@ -1,0 +1,121 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152362789660,
+      "run_id": 49492633342,
+      "workflow_name": "Central Core Native R66 R17 R83 expected net computation Sandbox",
+      "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+      "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49492633342",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSaEoBc8AAAAjeYerHA",
+      "head_sha": "975bfc2c8bd3c668197be12b9934f1b050fb2424",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/152362789660",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49492633342/job/152362789660",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:57:04Z",
+      "started_at": "2026-12-15T07:57:06Z",
+      "completed_at": "2026-12-15T08:00:30Z",
+      "name": "replay",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:57:07Z",
+          "completed_at": "2026-12-15T07:57:08Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:57:08Z",
+          "completed_at": "2026-12-15T07:57:31Z"
+        },
+        {
+          "name": "Bind R83 candidate and fixed parent and failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:57:31Z",
+          "completed_at": "2026-12-15T07:58:17Z"
+        },
+        {
+          "name": "Causal finite Bellman net computation and query evaluation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:58:17Z",
+          "completed_at": "2026-12-15T07:59:14Z"
+        },
+        {
+          "name": "Restore in separate optimized process and compare exact bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:59:14Z",
+          "completed_at": "2026-12-15T08:00:11Z"
+        },
+        {
+          "name": "Persist R83 evidence or obstruction append-only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T08:00:11Z",
+          "completed_at": "2026-12-15T08:00:16Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T08:00:16Z",
+          "completed_at": "2026-12-15T08:00:19Z"
+        },
+        {
+          "name": "Re-download ZIP and compare exact Git bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T08:00:19Z",
+          "completed_at": "2026-12-15T08:00:25Z"
+        },
+        {
+          "name": "Persist final receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T08:00:25Z",
+          "completed_at": "2026-12-15T08:00:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T08:00:27Z",
+          "completed_at": "2026-12-15T08:00:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T08:00:28Z",
+          "completed_at": "2026-12-15T08:00:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/152362789660",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000449919,
+      "runner_name": "GitHub Actions 1000449919",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
