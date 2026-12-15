@@ -1,0 +1,34 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "artifact_digest": "ab4d993b09c85d37264175d5e916daf610f70274a974fdc8561243586c627b70",
+  "artifact_id": "16832612615",
+  "attempt": "1",
+  "authority": false,
+  "current_main_certified": false,
+  "evidence_commit": "ea0baf7a358d83cab94a2ff0b64742cae359cfac",
+  "evidence_tree": "8c0632a433b8b43116978ea7bb6b63059da62072",
+  "execution_permission": false,
+  "files": {
+    "download.json": "a3e9419ad0e3b87b58420c779c5406e2b190722c525ad4e0b5b68a32105dcd9a",
+    "final-zip-audit.json": "ccec155e52f461db80848d095a67648cbc82bfe9d7b61dd4d580524a2f5de606"
+  },
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "observed_main": "0d37466316fed2011f6afbc3bf9f61625ad2d746",
+  "obstruction": null,
+  "performance_certified": false,
+  "production_activation": false,
+  "result_sha256": "9333baa6834b4c8278c7b3d768056876b7c3fd92bae264bc48f2034104960023",
+  "run_id": "49439341108",
+  "runner": "GitHub Actions 1000449834",
+  "status": "R69_REPAIR_SANDBOX_PASS",
+  "steps": {
+    "FINALZIP": "success",
+    "PERSIST": "success",
+    "UPLOAD": "success"
+  },
+  "tested_head": "736fb1e706eaa0f63cf4ced218e57dcb670fd8e9"
+}
