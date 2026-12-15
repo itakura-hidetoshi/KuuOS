@@ -1,0 +1,408 @@
+name: Qi v6.93 R1 separate paste compatibility
+on:
+  push:
+    branches:
+      - validation/qi-v693-separate-paste-r1-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 73d248878d2725b9167dca280f2706ed2c154dfe
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 73d248878d2725b9167dca280f2706ed2c154dfe
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9
+          test "$(git -C canonical rev-parse HEAD^{tree})" = 18bc3737a20a27dd772a32cc971849eeac2c11f7
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean)" = 843ce62250cac9dc51d6c09ce84069dfb95addc0
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16887338825" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="73d248878d2725b9167dca280f2706ed2c154dfe" and .digest=="sha256:1e7f5c7c1646a1661385ad512be625eb1b2a0c08935ef49126470fded4a42259" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean" "$out/candidate.lean"
+          test "$(git hash-object "$out/candidate.lean")" = b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9
+          cp "canonical/formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49548128182" > "$out/parent-run.json"
+          jq -e '.head_sha=="ee9d80a4b7a28483c303c2c510d8aee6d0b1250c" and .conclusion=="success"' "$out/parent-run.json"
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-73d248878d2725b9167dca280f2706ed2c154dfe
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49557671704" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16887159919" > "$out/cache-artifact.json"
+          jq -e '.id == 49557671704 and .head_sha == "73d248878d2725b9167dca280f2706ed2c154dfe" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 16887159919 and .size_in_bytes == 941255680 and .digest == "sha256:a9eee6ef1b127b6c34fa1da72809c727beb6eec4f8071b98fe8d0996f5525e52" and .workflow_run.id == 49557671704 and .workflow_run.head_sha == "73d248878d2725b9167dca280f2706ed2c154dfe" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=73d248878d2725b9167dca280f2706ed2c154dfe python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 73d248878d2725b9167dca280f2706ed2c154dfe 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 16887159919
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v693"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60GenuineHigherCompositionComparisonV6_92' > "$out/ImportProbe.lean"
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60GenuineHigherCompositionComparisonV6_92.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60GenuineHigherCompositionComparisonV6_92 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean)" = 843ce62250cac9dc51d6c09ce84069dfb95addc0
+          git diff --exit-code
+      - name: Evaluate separate square compatibility in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          target="formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v693"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 8
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV693."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V693_R1_DIRECT_LEAN_GREEN","base":"73d248878d2725b9167dca280f2706ed2c154dfe","candidate_blob":"b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":8,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"separate_compatibility_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v693-r1-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v693/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 73d248878d2725b9167dca280f2706ed2c154dfe
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 73d248878d2725b9167dca280f2706ed2c154dfe
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9
+          test "$(git -C canonical rev-parse HEAD^{tree})" = 18bc3737a20a27dd772a32cc971849eeac2c11f7
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean)" = 843ce62250cac9dc51d6c09ce84069dfb95addc0
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16887338825" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="73d248878d2725b9167dca280f2706ed2c154dfe" and .digest=="sha256:1e7f5c7c1646a1661385ad512be625eb1b2a0c08935ef49126470fded4a42259" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean" "$out/candidate.lean"
+          test "$(git hash-object "$out/candidate.lean")" = b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9
+          cp "canonical/formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49548128182" > "$out/parent-run.json"
+          jq -e '.head_sha=="ee9d80a4b7a28483c303c2c510d8aee6d0b1250c" and .conclusion=="success"' "$out/parent-run.json"
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-73d248878d2725b9167dca280f2706ed2c154dfe
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49557671704" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16887159919" > "$out/cache-artifact.json"
+          jq -e '.id == 49557671704 and .head_sha == "73d248878d2725b9167dca280f2706ed2c154dfe" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 16887159919 and .size_in_bytes == 941255680 and .digest == "sha256:a9eee6ef1b127b6c34fa1da72809c727beb6eec4f8071b98fe8d0996f5525e52" and .workflow_run.id == 49557671704 and .workflow_run.head_sha == "73d248878d2725b9167dca280f2706ed2c154dfe" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=73d248878d2725b9167dca280f2706ed2c154dfe python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 73d248878d2725b9167dca280f2706ed2c154dfe 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 16887159919
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v693"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60GenuineHigherCompositionComparisonV6_92' > "$out/ImportProbe.lean"
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60GenuineHigherCompositionComparisonV6_92.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60GenuineHigherCompositionComparisonV6_92 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean)" = 843ce62250cac9dc51d6c09ce84069dfb95addc0
+          git diff --exit-code
+      - name: Evaluate separate square compatibility in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          target="formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v693"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 8
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV693."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V693_R1_DIRECT_LEAN_GREEN","base":"73d248878d2725b9167dca280f2706ed2c154dfe","candidate_blob":"b20ffc3d8c1476ca923afbdbe5b9a4579cfe39a9","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":8,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"separate_compatibility_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          git diff --exit-code
+      - name: Verify six actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v693-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v693-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v693-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/qi-v693-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v693"
+          target=root/"formal/KUOS/Architecture/QiC60SeparatePasteCompatibilityV6_93.lean"
+          parent=root/"formal/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.lean"
+          olean=root/".lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherCompositionComparisonV6_92.olean"
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,parent,olean,root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=re.findall(r"(?m)^theorem (selectedV693\w+)",target.read_text())
+          assert names==["selectedV693Factor","selectedV693Component","selectedV693Joint","selectedV693Local","selectedV693Global","selectedV693Failure"]
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"Qi-v693-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.QiC60SharedEdgeV693."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          assert inputs()==before
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v693"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v693"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==6 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="QI_V693_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v693-r1-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v693/
+          if-no-files-found: error
+          retention-days: 30
