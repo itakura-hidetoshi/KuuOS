@@ -80,7 +80,7 @@ When preparing a new mathematical research candidate, use the v0.4
 in the kernel-memory/research-gate modules before the existing v0.3/v0.2/v0.1
 gates. Review matching actual historical Lean type and direct proof-reference
 observations, bind the exact observation digest and comparison, and include
-the read-only context from `kernel_context_text` in the provider request.
+the context from `kernel_context_text` unchanged in the provider request.
 Keep all unobserved hits explicit; do not claim their kernel certification.
 A changed source/dependency scope requires re-observation. Existing review,
 provider, direct Lean, real Lean MCP, independent CI, and authority boundaries
@@ -105,3 +105,12 @@ gates. Direct references are not the transitive dependency closure.
 Neither a match nor a miss certifies novelty or authority. See
 `docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md`. The deterministic provider replay is a synthetic
 scope/review fixture only, not an external model call or proof.
+
+## GitHub MCP writes for Central Core Native
+
+User-directed development, including 「進めて」 and 「続けて」, permits GitHub
+MCP writes within the authorized research scope. Commit candidates to
+the research branch, run Sandbox and separate-runner checks, and append
+results and obstructions. Honor an explicit request for an audit only.
+Preserve immutable evidence, use fast-forward updates, and keep main
+integration subject to the applicable verification and Governance gates.
