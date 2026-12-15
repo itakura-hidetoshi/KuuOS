@@ -1,0 +1,256 @@
+{
+  "audit": "Four distinct boot hashes, four archive SHA256, size, CRC and member uniqueness checks. R1 reports equal local bytes. R3 current result, resource result, historical archive preflight and cycle measurements checked.",
+  "limits": [
+    "Offline fixture cold boot and live scoped read/crash/reentry only",
+    "Same harness on distinct runners, shared implementation",
+    "Historical main_relation and observed_new_main_relation belong to parent checks only",
+    "No production activation, unrestricted execution permission or persistent host installation"
+  ],
+  "local_replay": {
+    "cases": [
+      {
+        "case": "matched",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "1e83c80a8183734c3bd00842825a67d60cf6fbdaee048a99328c9b39dc6bad24",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "divergent",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "c0d927c4435acf2ca0dee1a8285b2a9474ca0311a2b6b2f516410f0609d9426f",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "inconclusive",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "3de11a9417ec88f2caf11693d8f8ff52ae91f5953a17d55d6a10a21a488a6887",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "conflicted",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "ce9859575be8e072405cf38a1424f591690d2a1b27864197e0a960c50039ae80",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      }
+    ],
+    "cycles": [
+      "SELF_ORGANIZATION_ADOPTED",
+      "SELF_ORGANIZATION_NO_CHANGE",
+      "SELF_ORGANIZATION_ROLLED_BACK"
+    ],
+    "extra": 107,
+    "full_live_closure": false,
+    "imports": 151,
+    "manifest_sources": 185,
+    "policies": [
+      "CONTINUE_WITH_COMPACT_MONITOR",
+      "QUARANTINE_WITH_RETURN_PATH"
+    ],
+    "production": false,
+    "scope": "offline synthetic Native cold start and restart only",
+    "source": "14dd07719ec61e30b3207f0438999bfd8fa624d8",
+    "source_digest": "07048209f849b4e93abfe4926463b36d0cf5eee780a1d0b1f4749a98a5fa821a"
+  },
+  "main": "14dd07719ec61e30b3207f0438999bfd8fa624d8",
+  "prior_failure": {
+    "reason": "multiprocessing spawn re-entered the worker and exceeded wall budget",
+    "repair": "R3 guarded main dispatch, no budget change",
+    "run": 49539399062
+  },
+  "receipts": [
+    {
+      "crc_members": 36,
+      "current": {
+        "boot_hash": "5b972e30c83469f9ac2a963ab4f375b72c51b8a780fa84aca5243989932abb06",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "b5de36550092a5fdc4c9c19ea0776f6952a08ee4",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "14dd07719ec61e30b3207f0438999bfd8fa624d8",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "2044e1875ca38ae6bf602a0bb44b860456c3eb7d3f9237a11cf46459ca8f5c0d",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "3289e3996da066fa05aaa5f7b63e90a79b117730"
+      },
+      "head": "b5de36550092a5fdc4c9c19ea0776f6952a08ee4",
+      "id": 16880886119,
+      "metrics": {
+        "normal": {
+          "combined_service_cpu_usec": 2438926,
+          "combined_supervisor_cpu_usec": 3562370,
+          "cycle_cpu_usec": 174860622,
+          "cycle_elapsed_ns": 175687117630
+        },
+        "optimized": {
+          "combined_service_cpu_usec": 2855174,
+          "combined_supervisor_cpu_usec": 3591180,
+          "cycle_cpu_usec": 176814454,
+          "cycle_elapsed_ns": 176801841106
+        }
+      },
+      "name": "cycle-independent",
+      "run": 49540557010,
+      "sha256": "52bc49302891fa26459084627e6dab89a48b4997073930ab7ab89f23ef385963",
+      "size": 93695
+    },
+    {
+      "crc_members": 36,
+      "current": {
+        "boot_hash": "a54a367f917125e61e4274dbc8d28f09e9cb5c4fa77b1fb2e6d30bfb622075f0",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "b5de36550092a5fdc4c9c19ea0776f6952a08ee4",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "14dd07719ec61e30b3207f0438999bfd8fa624d8",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "067f3a2ae1d896d3f686c73dd24cc4dd8295f8731162e80d6cd6ac5238cb348b",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "3289e3996da066fa05aaa5f7b63e90a79b117730"
+      },
+      "head": "b5de36550092a5fdc4c9c19ea0776f6952a08ee4",
+      "id": 16880741121,
+      "metrics": {
+        "normal": {
+          "combined_service_cpu_usec": 2437345,
+          "combined_supervisor_cpu_usec": 3394731,
+          "cycle_cpu_usec": 173352291,
+          "cycle_elapsed_ns": 174308033067
+        },
+        "optimized": {
+          "combined_service_cpu_usec": 2826372,
+          "combined_supervisor_cpu_usec": 3546924,
+          "cycle_cpu_usec": 176298314,
+          "cycle_elapsed_ns": 175879539484
+        }
+      },
+      "name": "cycle-sandbox",
+      "run": 49540557010,
+      "sha256": "f5f37bf48135a7282a964f6580ba6083dd3d33528dc8f774a30ddf83560bcfe4",
+      "size": 93321
+    },
+    {
+      "crc_members": 5,
+      "head": "80f8b5496dd9807c0ca949c9f5f5d2ca2704ac50",
+      "id": 16879880749,
+      "name": "boot-optimized",
+      "report_sha256": "29a04d469d045601aa7fc886b7eb209a17835141b35007ebf4dbf01e3f03f34f",
+      "run": 49538737508,
+      "sha256": "15518e270cf4d705e074ab32b5f31da8f78e7721e5523bcd294ae5b1054d64a2",
+      "size": 1471
+    },
+    {
+      "crc_members": 5,
+      "head": "80f8b5496dd9807c0ca949c9f5f5d2ca2704ac50",
+      "id": 16879835832,
+      "name": "boot-normal",
+      "report_sha256": "29a04d469d045601aa7fc886b7eb209a17835141b35007ebf4dbf01e3f03f34f",
+      "run": 49538737508,
+      "sha256": "4f8a6ecf938e2427de6965ffef1992539dad916309e74403fc774b1e0b57d626",
+      "size": 1471
+    }
+  ],
+  "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+  "tree": "3289e3996da066fa05aaa5f7b63e90a79b117730"
+}
