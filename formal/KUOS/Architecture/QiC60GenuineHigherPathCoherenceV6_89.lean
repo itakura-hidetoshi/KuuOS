@@ -2,7 +2,8 @@ import KUOS.Architecture.QiC60GenuineUnitPathCategoryV6_88
 import Mathlib.CategoryTheory.EqToHom
 
 /-!
-Qi v6.89 R1 — actual horizontal path maps, interchange and unit coherence.
+Qi v6.89 R2 — actual horizontal path maps, interchange and unit coherence.
+R2 uses the pinned explicit discrete Hom subsingleton instance in the nil case.
 Retain v6.88's exact sigma/product Hom types and original composition functor.
 The object laws are reused, not reconstructed. Heterogeneous equalities are
 converted to exact categorical transport via the existing Mathlib theorems.
@@ -148,7 +149,9 @@ theorem selectedV689LeftFibreMap (p : Quiver.Path A B)
         Subsingleton.elim (α := Discrete PUnit) _ _
       subst y
       have hf : f = 𝟙 (⟨PUnit.unit⟩ : Discrete PUnit) :=
-        Subsingleton.elim _ _
+        @Subsingleton.elim _
+          (Discrete.instSubsingletonDiscreteHom
+            (⟨PUnit.unit⟩ : Discrete PUnit) (⟨PUnit.unit⟩ : Discrete PUnit)) _ _
       subst f
       rfl
   | cons p e ih =>
