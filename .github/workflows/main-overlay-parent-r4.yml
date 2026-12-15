@@ -1,0 +1,260 @@
+name: Main cache qualification main-overlay-parent-r4
+on:
+  push:
+    branches: [validation/main-overlay-parent-r4]
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kuuos-lean-formal-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KUUOS_LEAN_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'KuuOSFormal' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: e6030110e0e0df48a6e774256c605d713c5c85d9
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check build entrypoint syntax
+        run: bash -n scripts/build_lean4.sh
+      - name: Set up pinned Lean and Lake
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Restore Lake workspace cache
+        id: lake-workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      # The large Mathlib/package workspace is shared from main. F112
+      # publishes ONLY its own small .lake/build overlay after validation,
+      # rather than a duplicate multi-GB .lake archive on every P-stage.
+      - name: Restore prior verified F112 parent project build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change'
+        id: f112-parent-build
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake/build
+          key: kuuos-f112-base-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            kuuos-f112-base-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+
+      - name: Restore certified project for main or rebuild without project cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/validation/main-overlay-parent-r4'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-validation"
+          mkdir -p "$out"
+          date +%s > "$out/start"
+          tip=$(git rev-parse HEAD)
+          export GITHUB_SHA=e6030110e0e0df48a6e774256c605d713c5c85d9
+          test "$tip" = "$GITHUB_SHA"
+          echo "$tip" > "$out/head"
+          git rev-parse 'HEAD^{tree}' > "$out/tree"
+          python3 scripts/check_public_proof_roots.py | tee "$out/before.json"
+          test ! -L .lake
+          test ! -L .lake/build
+          # Never use unverified project outputs from the prefix workspace.
+          rm -rf -- .lake/build
+          if GH_TOKEN= timeout 360 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$tip" > "$out/exact.log" 2>&1 &&
+             grep -q '^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED ' "$out/exact.log" &&
+             test -s .lake/build/lib/lean/KuuOSFormal.olean; then
+            mode=exact
+          else
+            rm -rf -- .lake/build
+            if parent=$(git rev-parse --verify HEAD^1) &&
+               timeout 360 python3 scripts/ci_verified_additive_lineage_overlay_v1.py --root "$PWD" --anchor "$parent" --tip "$tip" --max-hops 1 --report "$out/parent.json" > "$out/parent.log" 2>&1 &&
+               jq -e --arg tip "$tip" --arg parent "$parent" --arg tree "$(cat "$out/tree")" '.status=="VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED" and .tip==$tip and .anchor==$parent and .tip_tree==$tree and .strict_lean_still_required==true and .proof_authority==false and .ci_authority==false' "$out/parent.json" &&
+               test -s .lake/build/lib/lean/KuuOSFormal.olean; then
+              mode=additive
+            else
+              rm -rf -- .lake/build
+              mode=cold
+            fi
+          fi
+          test "$mode" = additive
+          echo "$mode" | tee "$out/mode"
+          date +%s > "$out/restored"
+      # GitHub's prefix cache is not proof that the pinned checkout and its
+      # compiled Mathlib artifacts both exist. Verify the actual filesystem
+      # before skipping dependency initialization; warm paths do no refresh.
+      - name: Resolve pinned Lake dependencies only when missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then
+            echo "Cold cache: restore pinned Mathlib checkout"
+            lake update
+          fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+            echo "Cold cache: fetch pinned Mathlib oleans"
+            lake exe cache get
+          fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+
+      - name: Compile pinned Lean 4 target without rewriting dependencies
+        shell: bash
+        env:
+          MATCHED_LAKE_KEY: ${{ steps.lake-workspace.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          if [[ -d "$RUNNER_TEMP/main-validation" ]]; then date +%s > "$RUNNER_TEMP/main-validation/build-start"; fi
+          echo "Restored Lake workspace: ${MATCHED_LAKE_KEY:-cold-cache}"
+          bash scripts/build_lean4.sh --no-update --no-cache --target "$KUUOS_LEAN_TARGET" \
+            2>&1 | tee lean-formal-validation.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+      # KuuOSFormal does not import every theorem-bearing DO frontier.
+      # On trusted main only, compile the newest committed DO version chain
+      # with exactly the same strict Lean options as PR validation. The
+      # verified cache save then publishes these .olean artifacts for NEW
+      # pull requests, not only later commits of an existing pull request.
+      # No cached result is treated as proof: Lake still hashes every input
+      # and rebuilds any changed modules on each PR's exact HEAD.
+      - name: Warm current dependent-origination theorem spine for PR caches
+        if: github.event_name == 'push' && github.ref == 'refs/heads/validation/main-overlay-parent-r4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          date +%s > "$RUNNER_TEMP/main-validation/frontier-start"
+          mapfile -t frontier_targets < <(
+            python3 - <<'PY'
+          import pathlib
+          import re
+
+          root = pathlib.Path("formal/KUOS")
+          candidates = []
+          for path in root.glob("DependentOrigination*V5_*.lean"):
+              match = re.search(r"V5_(\d+)\.lean$", path.name)
+              if match:
+                  candidates.append((int(match.group(1)), f"KUOS.{path.stem}"))
+
+          if not candidates:
+              raise SystemExit("No versioned DO theorem frontier found; refusing cold baseline")
+          max_version = max(version for version, _ in candidates)
+          for version, target in sorted(candidates, key=lambda item: item[1]):
+              if version == max_version:
+                  print(target)
+          PY
+          )
+          if (( ${#frontier_targets[@]} == 0 )); then
+            echo "ERROR: no canonical DO theorem cache targets selected" >&2
+            exit 1
+          fi
+          printf 'Warm canonical theorem modules: %s\n' "${frontier_targets[*]}"
+          # The strict build entrypoint quarantines ONLY the known 4.30
+          # auxiliary LibrarySuggestions export-index panic. Kernel errors,
+          # sorry, warnings, and other panics still fail closed.
+          : > lean-frontier-cache-warm.log
+          for target in "${frontier_targets[@]}"; do
+            bash scripts/build_lean4.sh --no-update --no-cache --target "$target" \
+              2>&1 | tee -a lean-frontier-cache-warm.log
+          done
+
+      - name: Verify complete public root outputs and record frontier duration
+        if: github.event_name == 'push' && github.ref == 'refs/heads/validation/main-overlay-parent-r4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-validation"
+          date +%s > "$out/frontier-end"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          python3 scripts/check_public_proof_roots.py | tee "$out/after.json"
+          cmp "$out/before.json" "$out/after.json"
+          jq -e '.ok and .published_roots==107' "$out/after.json"
+          python3 - <<'PY'
+          import json, os, tomllib
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "main-validation"
+          cfg = tomllib.loads(Path("lakefile.toml").read_text())
+          roots = [r for lib in cfg["lean_lib"] for r in lib.get("roots", [])]
+          if len(roots) != 107 or len(set(roots)) != 107:
+              raise SystemExit("Unexpected public root set")
+          for root in roots:
+              p = Path(".lake/build/lib/lean", *root.split(".")).with_suffix(".olean")
+              if not p.is_file() or not p.stat().st_size:
+                  raise SystemExit("Missing root: " + root)
+          def read(name):
+              return (out / name).read_text().strip()
+          times = [int(read(n)) for n in ("start","restored","build-start","frontier-start","frontier-end")]
+          result = dict(head=read("head"), tree=read("tree"), mode=read("mode"), roots=roots,
+                        seconds=dict(zip(["restore_and_checks","dependencies","strict","frontier"],
+                                         [b-a for a,b in zip(times,times[1:])])))
+          print(json.dumps(result["seconds"]))
+          (out/"measurement.json").write_text(json.dumps(result,sort_keys=True))
+          PY
+
+      # P24 (or the latest subsequently merged P-stage) is not a public
+      # aggregate import yet. Compile this real theorem spine on the
+      # F112 parent PUSH so sibling child PRs can read its validated oleans.
+      # Never create branch-shared caches from unverified pull_request runs.
+      - name: Warm latest F112 historical bridge for child PRs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t f112_targets < <(
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("formal/KuuOSFormal")
+          candidates = []
+          for path in root.glob("HistoricalF36F40BridgeP*.lean"):
+              match = re.fullmatch(r"HistoricalF36F40BridgeP([0-9]+)\.lean", path.name)
+              if match:
+                  candidates.append((int(match.group(1)), path.stem))
+          if not candidates:
+              raise SystemExit("Missing canonical F112 historical bridge spine")
+          _, latest = max(candidates)
+          print(f"KuuOSFormal.{latest}")
+          PY
+          )
+          if (( ${#f112_targets[@]} != 1 )); then
+            echo "Expected exactly one canonical F112 bridge target" >&2
+            exit 1
+          fi
+          printf 'Warm F112 parent source: %s\n' "${f112_targets[0]}"
+          bash scripts/build_lean4.sh --no-update --no-cache \
+            --target "${f112_targets[0]}" 2>&1 | tee lean-f112-bridge-cache-warm.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+
+      - name: Upload main verification measurements
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/validation/main-overlay-parent-r4'
+        uses: actions/upload-artifact@v4
+        with:
+          name: main-validation-measurements-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/main-validation/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload formal validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuuos-lean-formal-validation-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            lean-formal-validation.log
+            lean-frontier-cache-warm.log
+            lean-f112-bridge-cache-warm.log
+          if-no-files-found: warn
+          retention-days: 14
