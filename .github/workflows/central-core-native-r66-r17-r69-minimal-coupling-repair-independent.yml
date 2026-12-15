@@ -1,0 +1,194 @@
+name: Central Core Native R66 R17 R69 exact minimum coupling repair Independent
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: ['.github/workflows/central-core-native-r66-r17-r69-minimal-coupling-repair-independent.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PARENT: 1ae0f642df943a06f1990db24107f6c94a09e4d6
+      PARENT_TREE: 94d690cfbc8e6568047e524b24beecce02186b38
+      OLD_MAIN: 2e2c66b6c31128f6a2e9d1270bd50645545c120a
+      MAIN: 0d37466316fed2011f6afbc3bf9f61625ad2d746
+      CORE: runtime/kuuos_native_active_self_organization_minimal_coupling_repair_v0_30.py
+      SCRIPT: research/minimal_core/integration/r66_r17_r69_minimal_coupling_repair.py
+      ORACLE: research/minimal_core/integration/r66_r17_r68_complete_coupling_descent_independent.py
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      R40: research/minimal_core/integration/r66_r17_r40_native_active_self_organization.py
+      WF: .github/workflows/central-core-native-r66-r17-r69-minimal-coupling-repair.yml
+      INDEPENDENT_WF: .github/workflows/central-core-native-r66-r17-r69-minimal-coupling-repair-independent.yml
+      R69_ORACLE: research/minimal_core/integration/r66_r17_r69_minimal_coupling_repair_independent.py
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind append-only candidate, reviewed main transition and both fixed R68 ZIPs
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r69-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          test "$(git rev-parse HEAD^^{tree})" = "$PARENT_TREE"
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$R69_ORACLE" "$INDEPENDENT_WF" | sort)"
+          test "$(git hash-object "$WF")" = 'c520ad529b2f1b8ac369317b94189227c26e2915'
+          test "$(git hash-object "$R69_ORACLE")" = '870abc1ecf733d8053d36406a085938071b55bfc'
+          test "$(git hash-object "$CORE")" = '8d6fe5cad475b09729b7441e1ab49fbc9d6d1963'
+          test "$(git hash-object "$SCRIPT")" = 'adf9eab43ff9eefde04564a95b94b763993b429a'
+          test "$(git hash-object "$ORACLE")" = '20fc893acf1b6c6e3f9f9ea1f9baf51dc1ac538e'
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object "$R40")" = '15c04abf5406c5be9e3d84df1ab24f1fd871d2a6'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read()) for p in sys.argv[1:]]' "$CORE" "$SCRIPT" "$ORACLE"
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$R69_ORACLE"
+          cp "$CORE" "$SCRIPT" "$WF" "$R69_ORACLE" "$INDEPENDENT_WF" "$E/"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$MAIN"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$MAIN"
+          git merge-base --is-ancestor "$OLD_MAIN" "$MAIN"
+          test "$(git diff --name-only "$OLD_MAIN" "$MAIN" | sort)" = "$(printf '%s\n' AGENTS.md 'formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean' | sort)"
+          test "$(git rev-parse "$MAIN:formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean")" = '963c3b0f87959d087d86fd41c9d4af5d24eb9340'
+          git diff --name-status "$OLD_MAIN" "$MAIN" > "$E/main-transition.tsv"
+          git diff "$OLD_MAIN" "$MAIN" -- AGENTS.md 'formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean' > "$E/main-policy-transition.patch"
+          for run in 49419334003 49426257408; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$run" -o "$E/$run-run.json"
+          done
+          python3 -I -B "$REPAIR" download 16822852942 "$RUNNER_TEMP/r68-sandbox.zip" "$E/download-sandbox.json"
+          python3 -I -B "$REPAIR" download 16827657362 "$RUNNER_TEMP/r68-independent.zip" "$E/download-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r68-sandbox.zip" '6da15bb43d84e4bd6901dc9ab370e178239fcad9' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r68-complete-coupling-descent-49419334003-1' 'ebf9434ede878e74eaad45521e1a3f31b6a8cded' '24f8aff3977024409c1d813c16b283efe1b71dfcd8e12038bcd2f7fd781feb65' "$E/sandbox-zip-audit.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r68-independent.zip" '526e7e2325a7279ef54019721b5ec71d5f34dfaa' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r68-complete-coupling-descent-independent-49426257408-1' 'fd42b044e1b159422e7268215170d5f5d3d852b1' 'fab5977a8a531630dd2bab6369147f416237f0aa159d0186b85d6ab2926c82a7' "$E/independent-zip-audit.json"
+          python3 -I -B "$SCRIPT" bind "$RUNNER_TEMP/r68-sandbox.zip" "$RUNNER_TEMP/r68-independent.zip" "$E"
+      - name: Solve exact minimum repair with fixed unary marginals and primal dual witnesses
+        id: solve
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r69-evidence"
+          python3 -I -B "$SCRIPT" replay "$E" "$E/r69-repair-normal.json"
+      - name: Restore in separate optimized process and compare exact bytes
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r69-evidence"
+          python3 -I -B -O "$SCRIPT" replay "$E" "$E/r69-repair-optimized.json"
+          cmp "$E/r69-repair-normal.json" "$E/r69-repair-optimized.json"
+      - name: Check full primal dual certificates, preserved obstructions and tamper rejection
+        id: audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B "$SCRIPT" audit "$RUNNER_TEMP/r69-evidence"
+      - name: Reaudit R69 Sandbox and compare exact independent primal dual derivation and hosted runner identity
+        id: r69_independent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r69-evidence"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49439341108" -o "$E/49439341108-run.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49439341108/jobs" -o "$E/49439341108-jobs.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" -o "$E/current-jobs.json"
+          python3 -I -B "$REPAIR" download 16832612615 "$RUNNER_TEMP/r69-frozen-sandbox.zip" "$E/download-r69-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r69-frozen-sandbox.zip" 'ea0baf7a358d83cab94a2ff0b64742cae359cfac' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r69-minimal-coupling-repair-49439341108-1' '8c0632a433b8b43116978ea7bb6b63059da62072' 'ab4d993b09c85d37264175d5e916daf610f70274a974fdc8561243586c627b70' "$E/r69-sandbox-zip-audit.json"
+          python3 -I -B "$R69_ORACLE" compare "$RUNNER_TEMP/r69-frozen-sandbox.zip" "$E"
+      - name: Persist successor or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          SOLVE: ${{ steps.solve.outcome }}
+          RESTORE: ${{ steps.restore.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          R69_INDEPENDENT: ${{ steps.r69_independent.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r69-evidence"; mkdir -p "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r69-minimal-coupling-repair-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$R69_ORACLE" preupload "$E"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R69 independent minimum coupling repair or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R69_REPAIR_INDEPENDENT_PREUPLOAD_PASS":raise ValueError("R69_preupload_failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r69-minimal-coupling-repair-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r69-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Re-download ZIP and compare exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r69-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r69-independent.zip" "$F/download.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r69-independent.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final receipt
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r69-final"; mkdir -p "$F"; D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$R69_ORACLE" final "$F"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R69 independent final ZIP receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R69_REPAIR_INDEPENDENT_PASS":raise ValueError("R69_final_failure")
+          PY
