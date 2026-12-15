@@ -1,0 +1,212 @@
+name: Central Core Native R66 R17 R78 R2 resource aware adaptive memory Sandbox
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: ['.github/workflows/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-r2.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PARENT: 80822bc4502314b44f1664cc4969dd7aa0ce5b24
+      PARENT_TREE: ed6bfbc626399fb42d482489256cfc74d906f252
+      MAIN: e6030110e0e0df48a6e774256c605d713c5c85d9
+      HISTORICAL_MAIN: 0d37466316fed2011f6afbc3bf9f61625ad2d746
+      CORE: runtime/kuuos_native_active_self_organization_resource_aware_adaptive_memory_v0_39_r2.py
+      SCRIPT: research/minimal_core/integration/r66_r17_r78_resource_aware_adaptive_memory_r2.py
+      WF: .github/workflows/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-r2.yml
+      REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+      R40: research/minimal_core/integration/r66_r17_r40_native_active_self_organization.py
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind R78 R2 candidate, fixed parents and R1 failure evidence
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r78-r2-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          test "$(git rev-parse HEAD^^{tree})" = "$PARENT_TREE"
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$CORE" "$SCRIPT" "$WF" | sort)"
+          test "$(git hash-object "$REPAIR")" = '9251dfa096490106009a2af5a971305943bc7e70'
+          test "$(git hash-object "$R40")" = '15c04abf5406c5be9e3d84df1ab24f1fd871d2a6'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r72_dependence_robust_obstruction_bayes_independent.py)" = 'c1391941d37b0770c1f441b1abc4e27a4c649d05'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_adaptive_optimal_face_v0_37.py)" = '8380f883a7233a756146822fb9e70689c3e8f9fc'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r76_adaptive_optimal_face_independent.py)" = '9e9b276599fe6d20dd9e39f935948371c5991b7a'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r76-adaptive-optimal-face-independent.yml)" = '886a0dda3e4712eb89b5f9d2d0296db0d872cdb9'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r76_adaptive_optimal_face.py)" = 'be9d8d6d20c9db716640c3c31cd2d5bb7bad76c9'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r76-adaptive-optimal-face.yml)" = '708c15638c108aeec32efe0bcd2cf08d82f53c07'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_adaptive_optimal_face_memory_v0_38.py)" = 'adbd33bf9c81de3786d214d0d4bf71f0b8a2e718'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r77_adaptive_optimal_face_memory_independent.py)" = 'ac3332e2e6290b0d0cb025627ad487538519e7d7'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r77-adaptive-optimal-face-memory-independent.yml)" = '4e45fd814a76608e72ec78ebc7129750a7979684'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r77_adaptive_optimal_face_memory.py)" = '3d6935f20e82840558cc556df8bb4d2fc88d5ff0'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r77-adaptive-optimal-face-memory.yml)" = '0cb716bfde31c86ed6894028db3160afa1b5b2be'
+          python3 -I -B -c 'import ast,sys; [ast.parse(open(p).read()) for p in sys.argv[1:]]' "$CORE" "$SCRIPT"
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_resource_aware_adaptive_memory_v0_39.py)" = 'fdb3b8b008d639824db3ebb86175f5d7917744f8'
+          test "$(git hash-object research/minimal_core/integration/r66_r17_r78_resource_aware_adaptive_memory.py)" = '4d901f330feb07688dc9dd04ce303dcd9c198b7c'
+          test "$(git hash-object .github/workflows/central-core-native-r66-r17-r78-resource-aware-adaptive-memory.yml)" = '9659e56515567fd531711490c10f35e48b8f405e'
+          cp "$CORE" "$SCRIPT" "$WF" runtime/kuuos_native_active_self_organization_resource_aware_adaptive_memory_v0_39.py research/minimal_core/integration/r66_r17_r78_resource_aware_adaptive_memory.py .github/workflows/central-core-native-r66-r17-r78-resource-aware-adaptive-memory.yml research/minimal_core/integration/r66_r17_r77_adaptive_optimal_face_memory_independent.py .github/workflows/central-core-native-r66-r17-r77-adaptive-optimal-face-memory-independent.yml research/minimal_core/integration/r66_r17_r77_adaptive_optimal_face_memory.py .github/workflows/central-core-native-r66-r17-r77-adaptive-optimal-face-memory.yml research/minimal_core/integration/r66_r17_r76_adaptive_optimal_face_independent.py .github/workflows/central-core-native-r66-r17-r76-adaptive-optimal-face-independent.yml "$E/"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$MAIN"
+          git merge-base --is-ancestor "$HISTORICAL_MAIN" "$MAIN"
+          git diff --name-status "$HISTORICAL_MAIN" "$MAIN" > "$E/main-diff.txt"
+          for run in 49468272830 49468813352 49469823742 49470533665 49471153797 49471605154 "$GITHUB_RUN_ID"; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" -o "$E/$run-jobs.json"
+          done
+          python3 - "$E" <<'PY'
+          import json,sys,os
+          from pathlib import Path
+          p=Path(sys.argv[1]);current=int(os.environ["GITHUB_RUN_ID"])
+          jobs=lambda n:json.loads((p/f"{n}-jobs.json").read_bytes())["jobs"]
+          now=jobs(current)
+          if len(now)!=1 or not now[0]["runner_id"]:raise ValueError("runner identity")
+          for run,jid,rid in [(49468272830,152281966878,1000449867),(49468813352,152283755578,1000449871),(49469823742,152287074225,1000449887),(49470533665,152289454904,1000449889),(49471153797,152291585005,1000449890),(49471605154,152293076537,1000449891)]:
+              j=jobs(run)
+              if len(j)!=1 or j[0]["id"]!=jid or j[0]["runner_id"]!=rid or j[0]["conclusion"]!="success" or now[0]["runner_id"]==rid:raise ValueError("historical runner binding")
+          PY
+          python3 -I -B "$REPAIR" download 16835191993 "$RUNNER_TEMP/r71-sandbox.zip" "$E/download-r71-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r71-sandbox.zip" '01183c1a7cb0ca55305a37479dc9d35e86137bd5' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r71-sequential-obstruction-bayes-49444168843-1' '661af30e1a08a8f3368f14b903279ad09ef551d0' 'a4e0e10d0e46d7dd7d313305321b8f286e4499d0024945fdc977fce9abb43e96' "$E/audit-r71-sandbox.json"
+          python3 -I -B "$REPAIR" download 16835447756 "$RUNNER_TEMP/r71-independent.zip" "$E/download-r71-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r71-independent.zip" 'ce519d28c4299849eee50fef525a9a4d42a66547' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r71-sequential-obstruction-bayes-independent-49445279653-1' '74400bbdd76bd3af32843de41885573f1acf3ee2' '0686255d46834801515ad4b4837bcdeac753fe7da825a601b1b353601812de2f' "$E/audit-r71-independent.json"
+          python3 -I -B "$REPAIR" download 16844969019 "$RUNNER_TEMP/r75-sandbox.zip" "$E/download-r75-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r75-sandbox.zip" '24dd6d5a837d1215b34b8de0974d7c1a657b37a2' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r75-global-optimal-face-49468272830-1' '4f47479e4ef25964f27ab2a2ee5c3b82dad0ccaf' '794519d66ab2d64e7ecdfe7070d04f09b8a4614d6e0d4ba3cc23dad60c202265' "$E/audit-r75-sandbox.json"
+          python3 -I -B "$REPAIR" download 16845806695 "$RUNNER_TEMP/r75-independent.zip" "$E/download-r75-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r75-independent.zip" 'a4f660ce472711dc3f3116479cdf67cdb76d54db' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r75-global-optimal-face-independent-49468813352-1' '36d948cda2742ebd19c766aecc35d644cfa7ea09' '8a7b45258c4852bc8db4435077677d9eb31752de0455c02401bdb26a94443646' "$E/audit-r75-independent.json"
+          python3 -I -B "$REPAIR" download 16846582620 "$RUNNER_TEMP/r76-frozen-sandbox.zip" "$E/download-r76-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r76-frozen-sandbox.zip" 'f6bae0808bf0be346dce0f90fa3525de456a6cd6' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r76-adaptive-optimal-face-49469823742-1' 'bdca24a586561454573ef42f31c6f845da7105ab' '8f2dce2501426b17524d80c21131e95adbc9f78180a3ff25526f8ece3a43f23d' "$E/audit-r76-sandbox.json"
+          python3 -I -B "$REPAIR" download 16847421061 "$RUNNER_TEMP/r76-frozen-independent.zip" "$E/download-r76-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r76-frozen-independent.zip" '302533b7e09bb9db60d22ddeff97bfdf712a6fe0' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r76-adaptive-optimal-face-independent-49470533665-1' '5ac4787893718fdc78e8c8a4ea9e63602b95e20d' 'ef8e039b5a6bd257cc1bd942639a7a3ce521266330d05d91dc912794aaaf9d3a' "$E/audit-r76-independent.json"
+          python3 -I -B "$REPAIR" download 16846747410 "$RUNNER_TEMP/r77-frozen-sandbox.zip" "$E/download-r77-sandbox.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r77-frozen-sandbox.zip" 'e9c6b648a6ac9b2527b3b64b5060232b3cb95be6' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r77-adaptive-optimal-face-memory-49471153797-1' '5c7484cd9e2de49bcda7cc6faf86f2819f8ed420' 'a798af8665cefe6165df8db0ea47d42b8e6f04da690f42395012da69ba1b57ac' "$E/audit-r77-sandbox.json"
+          python3 -I -B "$REPAIR" download 16847611961 "$RUNNER_TEMP/r77-frozen-independent.zip" "$E/download-r77-independent.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r77-frozen-independent.zip" 'aa90ea7c83d05ead8fffabcecd042ced31dd0683' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r77-adaptive-optimal-face-memory-independent-49471605154-1' 'ee7aa28e25bf1eee1e08c8ef881b37e7b0b16773' '3b1b42c26891b4d0e84122b306db1b706b7b8ceada2a404e2bbf70dc827694c5' "$E/audit-r77-independent.json"
+          python3 -I -B "$REPAIR" download 16847677290 "$RUNNER_TEMP/r78-r1-failed.zip" "$E/download-r78-r1-failure.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r78-r1-failed.zip" '00977175a573ccedf1c0cf0698e9ca51c2859d98' 'research/minimal_core/evidence/integration/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-49472125770-1' 'cf54f6458e5414aabad3b532ff7c00b333c6ab3b' '6ac29794cd243ff132d6960043d586872c726026f8b76484a62d97c954fbc9be' "$E/audit-r78-r1-failure.json"
+          test "$(git hash-object research/minimal_core/evidence/integration/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-49472125770-1/receipt.json)" = '5ac312d4c687bf6ca5b92a6bf40097eebd548e63'
+          test "$(git hash-object research/minimal_core/evidence/integration/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-49472125770-1-final-audit/receipt.json)" = 'f0bc88b7ad4cc358b2c507a47c5ae1df03f00c1f'
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/49472125770/jobs" -o "$E/49472125770-jobs.json"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/152294809729/logs" -o "$RUNNER_TEMP/r78-r1.log"
+          python3 - "$E" "$RUNNER_TEMP/r78-r1.log" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);log=Path(sys.argv[2]).read_bytes()
+          jobs=json.loads((p/"49472125770-jobs.json").read_bytes())["jobs"]
+          if len(jobs)!=1 or jobs[0]["id"]!=152294809729 or jobs[0]["runner_id"]!=1000449892 or jobs[0]["conclusion"]!="failure":raise ValueError("R1 failure identity")
+          if not any(x["name"]=="Causal cost-aware search and certified fallback in six cost regimes" and x["conclusion"]=="failure" for x in jobs[0]["steps"]):raise ValueError("R1 failure step")
+          marker=b"KeyError: 'probes'"
+          if marker not in log:raise ValueError("R1 diagnostic not reproduced in log")
+          (p/"r78-r1-diagnostic.json").write_text(json.dumps(dict(job_id=152294809729,log_sha256=hashlib.sha256(log).hexdigest(),diagnostic=marker.decode(),failure_archive_sha256="6ac29794cd243ff132d6960043d586872c726026f8b76484a62d97c954fbc9be"),sort_keys=True)+"\n")
+          PY
+      - name: Zero-probe regression and full causal cost-aware evaluation
+        id: solve
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r78-r2-evidence"
+          python3 -I -B "$SCRIPT" solve "$E/r78-normal.json" "$RUNNER_TEMP/r71-sandbox.zip" "$RUNNER_TEMP/r71-independent.zip" "$RUNNER_TEMP/r75-sandbox.zip" "$RUNNER_TEMP/r75-independent.zip" "$RUNNER_TEMP/r76-frozen-sandbox.zip" "$RUNNER_TEMP/r76-frozen-independent.zip" "$RUNNER_TEMP/r77-frozen-sandbox.zip" "$RUNNER_TEMP/r77-frozen-independent.zip"
+      - name: Restore in separate optimized process and compare exact bytes
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r78-r2-evidence"
+          python3 -I -B -O "$SCRIPT" solve "$E/r78-optimized.json" "$RUNNER_TEMP/r71-sandbox.zip" "$RUNNER_TEMP/r71-independent.zip" "$RUNNER_TEMP/r75-sandbox.zip" "$RUNNER_TEMP/r75-independent.zip" "$RUNNER_TEMP/r76-frozen-sandbox.zip" "$RUNNER_TEMP/r76-frozen-independent.zip" "$RUNNER_TEMP/r77-frozen-sandbox.zip" "$RUNNER_TEMP/r77-frozen-independent.zip"
+          cmp "$E/r78-normal.json" "$E/r78-optimized.json"
+      - name: Persist R78 R2 candidate evidence or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          SOLVE: ${{ steps.solve.outcome }}
+          RESTORE: ${{ steps.restore.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r78-r2-evidence"; mkdir -p "$E"
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r78-resource-aware-adaptive-memory-r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$SCRIPT" preupload "$E"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R78 R2 resource aware memory evidence or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R78_R2_SANDBOX_PREUPLOAD_PASS":raise ValueError("R78 preupload failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r78-resource-aware-adaptive-memory-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r78-r2-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Re-download ZIP and compare exact Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r78-r2-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r78-r2-output.zip" "$F/download.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r78-r2-output.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final receipt
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r78-r2-final"; mkdir -p "$F"; D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 -I -B "$SCRIPT" final "$F"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R78 R2 final ZIP receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R78_R2_SANDBOX_PASS":raise ValueError("R78 final failure")
+          PY
