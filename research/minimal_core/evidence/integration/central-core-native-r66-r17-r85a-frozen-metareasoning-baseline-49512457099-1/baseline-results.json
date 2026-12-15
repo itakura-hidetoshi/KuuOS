@@ -1,0 +1,2040 @@
+{
+  "actual_full_runtime_measured": false,
+  "adoption": false,
+  "authority": false,
+  "cpu_count": 4,
+  "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+  "independent_runner_certified": false,
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "real_cost_calibration": "NO_DATA",
+  "replicates": [
+    {
+      "block": 0,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1152,
+          "misses": 2784
+        },
+        "saving": {
+          "hits": 4656,
+          "misses": 3696
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 19275522,
+        "wall_ns": 19272807
+      },
+      "mode": "cold",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21468,
+      "subprocess_wall_ns": 55853881,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 0,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 2688,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1536,
+          "misses": 0
+        },
+        "saving": {
+          "hits": 0,
+          "misses": 0
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 397725,
+        "wall_ns": 396827
+      },
+      "mode": "warm",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21428,
+      "subprocess_wall_ns": 59035413,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 19975706,
+        "wall_ns": 19973160
+      }
+    },
+    {
+      "block": 0,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 128245729,
+        "wall_ns": 128243346
+      },
+      "mode": "uncached",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 20172,
+      "subprocess_wall_ns": 163086723,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 0,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 16512,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "hits": 0,
+          "misses": 3840
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 89707890,
+        "wall_ns": 89710338
+      },
+      "mode": "cold",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24088,
+      "subprocess_wall_ns": 132725671,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 0,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 3840,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 3840,
+          "misses": 0
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 766961,
+        "wall_ns": 765721
+      },
+      "mode": "warm",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24100,
+      "subprocess_wall_ns": 132104434,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 90282640,
+        "wall_ns": 90286642
+      }
+    },
+    {
+      "block": 0,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 407761686,
+        "wall_ns": 407795680
+      },
+      "mode": "uncached",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 21016,
+      "subprocess_wall_ns": 444597347,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 0,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 8724,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "hits": 19210,
+          "misses": 2008
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 307698948,
+        "wall_ns": 307703378
+      },
+      "mode": "cold",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45464,
+      "subprocess_wall_ns": 380869906,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 0,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 40428,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 21218,
+          "misses": 0
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 190575593,
+        "wall_ns": 190587569
+      },
+      "mode": "warm",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45508,
+      "subprocess_wall_ns": 566963542,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": {
+        "cpu_ns": 299205833,
+        "wall_ns": 299213179
+      }
+    },
+    {
+      "block": 0,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 1920069250,
+        "wall_ns": 1920158376
+      },
+      "mode": "uncached",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 39888,
+      "subprocess_wall_ns": 1986464967,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 2688,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1536,
+          "misses": 0
+        },
+        "saving": {
+          "hits": 0,
+          "misses": 0
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 317874,
+        "wall_ns": 317139
+      },
+      "mode": "warm",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21600,
+      "subprocess_wall_ns": 56870146,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 19250583,
+        "wall_ns": 19248406
+      }
+    },
+    {
+      "block": 1,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 123074463,
+        "wall_ns": 123072826
+      },
+      "mode": "uncached",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 20024,
+      "subprocess_wall_ns": 157170518,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 16512,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "hits": 0,
+          "misses": 3840
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 91805481,
+        "wall_ns": 91807437
+      },
+      "mode": "cold",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24120,
+      "subprocess_wall_ns": 134309922,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 3840,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 3840,
+          "misses": 0
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 911101,
+        "wall_ns": 909815
+      },
+      "mode": "warm",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24256,
+      "subprocess_wall_ns": 133107919,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 89144658,
+        "wall_ns": 89149415
+      }
+    },
+    {
+      "block": 1,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 406533810,
+        "wall_ns": 406574212
+      },
+      "mode": "uncached",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 21060,
+      "subprocess_wall_ns": 445855978,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 8724,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "hits": 19210,
+          "misses": 2008
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 307313430,
+        "wall_ns": 307313145
+      },
+      "mode": "cold",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45452,
+      "subprocess_wall_ns": 379053900,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 40428,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 21218,
+          "misses": 0
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 187857966,
+        "wall_ns": 187860686
+      },
+      "mode": "warm",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45476,
+      "subprocess_wall_ns": 567908453,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": {
+        "cpu_ns": 302469647,
+        "wall_ns": 302477121
+      }
+    },
+    {
+      "block": 1,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 1915242376,
+        "wall_ns": 1915328393
+      },
+      "mode": "uncached",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 39896,
+      "subprocess_wall_ns": 1982376509,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 1,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1152,
+          "misses": 2784
+        },
+        "saving": {
+          "hits": 4656,
+          "misses": 3696
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 19058800,
+        "wall_ns": 19056259
+      },
+      "mode": "cold",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21444,
+      "subprocess_wall_ns": 57505596,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 123226887,
+        "wall_ns": 123225219
+      },
+      "mode": "uncached",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 20200,
+      "subprocess_wall_ns": 157317156,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 16512,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "hits": 0,
+          "misses": 3840
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 96809464,
+        "wall_ns": 96807559
+      },
+      "mode": "cold",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24132,
+      "subprocess_wall_ns": 139612735,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 3840,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 3840,
+          "misses": 0
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 685349,
+        "wall_ns": 683671
+      },
+      "mode": "warm",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24088,
+      "subprocess_wall_ns": 134453862,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 91129721,
+        "wall_ns": 91131109
+      }
+    },
+    {
+      "block": 2,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 396917840,
+        "wall_ns": 396930503
+      },
+      "mode": "uncached",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 20888,
+      "subprocess_wall_ns": 433774634,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 8724,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "hits": 19210,
+          "misses": 2008
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 300616001,
+        "wall_ns": 300620694
+      },
+      "mode": "cold",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45460,
+      "subprocess_wall_ns": 373268786,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 40428,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 21218,
+          "misses": 0
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 187492662,
+        "wall_ns": 187498677
+      },
+      "mode": "warm",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45308,
+      "subprocess_wall_ns": 557380544,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": {
+        "cpu_ns": 295485980,
+        "wall_ns": 295498848
+      }
+    },
+    {
+      "block": 2,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 1903072525,
+        "wall_ns": 1903133682
+      },
+      "mode": "uncached",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 39876,
+      "subprocess_wall_ns": 1969668973,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1152,
+          "misses": 2784
+        },
+        "saving": {
+          "hits": 4656,
+          "misses": 3696
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 19184922,
+        "wall_ns": 19182479
+      },
+      "mode": "cold",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21608,
+      "subprocess_wall_ns": 56660753,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 2,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 2688,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1536,
+          "misses": 0
+        },
+        "saving": {
+          "hits": 0,
+          "misses": 0
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 295666,
+        "wall_ns": 294635
+      },
+      "mode": "warm",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21572,
+      "subprocess_wall_ns": 55626309,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 19093920,
+        "wall_ns": 19091698
+      }
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 16512,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "hits": 0,
+          "misses": 3840
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 89745901,
+        "wall_ns": 89767036
+      },
+      "mode": "cold",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24092,
+      "subprocess_wall_ns": 132866272,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 3840,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 3840,
+          "misses": 0
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 684515,
+        "wall_ns": 683002
+      },
+      "mode": "warm",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24208,
+      "subprocess_wall_ns": 130820427,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 89024392,
+        "wall_ns": 89022423
+      }
+    },
+    {
+      "block": 3,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 395319583,
+        "wall_ns": 395326673
+      },
+      "mode": "uncached",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 20932,
+      "subprocess_wall_ns": 431602283,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 8724,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "hits": 19210,
+          "misses": 2008
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 302065794,
+        "wall_ns": 302074518
+      },
+      "mode": "cold",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45416,
+      "subprocess_wall_ns": 377056301,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 40428,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 21218,
+          "misses": 0
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 187332030,
+        "wall_ns": 187335432
+      },
+      "mode": "warm",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45464,
+      "subprocess_wall_ns": 564485592,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": {
+        "cpu_ns": 300062246,
+        "wall_ns": 300074043
+      }
+    },
+    {
+      "block": 3,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 1899284114,
+        "wall_ns": 1899335611
+      },
+      "mode": "uncached",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 40060,
+      "subprocess_wall_ns": 1968494669,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1152,
+          "misses": 2784
+        },
+        "saving": {
+          "hits": 4656,
+          "misses": 3696
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 19140282,
+        "wall_ns": 19138086
+      },
+      "mode": "cold",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21432,
+      "subprocess_wall_ns": 56606720,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 3,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 2688,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1536,
+          "misses": 0
+        },
+        "saving": {
+          "hits": 0,
+          "misses": 0
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 298194,
+        "wall_ns": 297444
+      },
+      "mode": "warm",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21464,
+      "subprocess_wall_ns": 56260118,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 19284109,
+        "wall_ns": 19281726
+      }
+    },
+    {
+      "block": 3,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 122374944,
+        "wall_ns": 122380988
+      },
+      "mode": "uncached",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 20032,
+      "subprocess_wall_ns": 155997053,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 3840,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 3840,
+          "misses": 0
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 902883,
+        "wall_ns": 901677
+      },
+      "mode": "warm",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24156,
+      "subprocess_wall_ns": 132427358,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 89875240,
+        "wall_ns": 89873283
+      }
+    },
+    {
+      "block": 4,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 399527974,
+        "wall_ns": 399612821
+      },
+      "mode": "uncached",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 20884,
+      "subprocess_wall_ns": 436155694,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 8724,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "hits": 19210,
+          "misses": 2008
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 301842086,
+        "wall_ns": 301856519
+      },
+      "mode": "cold",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45252,
+      "subprocess_wall_ns": 375056161,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 40428,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 11829,
+          "hits": 8724,
+          "maxsize": 262144,
+          "misses": 11829
+        },
+        "gain_interval": {
+          "currsize": 2008,
+          "hits": 19210,
+          "maxsize": 262144,
+          "misses": 2008
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 0,
+          "misses": 0
+        },
+        "gain_interval": {
+          "hits": 21218,
+          "misses": 0
+        }
+      },
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 185711018,
+        "wall_ns": 185705479
+      },
+      "mode": "warm",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 45452,
+      "subprocess_wall_ns": 557257114,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": {
+        "cpu_ns": 295771526,
+        "wall_ns": 295819918
+      }
+    },
+    {
+      "block": 4,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1152,
+      "metrics": {
+        "cpu_ns": 1917933411,
+        "wall_ns": 1918062819
+      },
+      "mode": "uncached",
+      "output_sha256": "5d9e6ad751e8ef58d49e7399cee17f2d52864c35da946e0e296732d554ff769d",
+      "peak_rss_kib": 39860,
+      "subprocess_wall_ns": 1984265516,
+      "task": "R84_RANK",
+      "terminal_sha256": null,
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1152,
+          "misses": 2784
+        },
+        "saving": {
+          "hits": 4656,
+          "misses": 3696
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 19384127,
+        "wall_ns": 19381800
+      },
+      "mode": "cold",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21416,
+      "subprocess_wall_ns": 56803848,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "options": {
+          "currsize": 2784,
+          "hits": 2688,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 2784,
+          "hits": 1152,
+          "maxsize": 262144,
+          "misses": 2784
+        },
+        "saving": {
+          "currsize": 3696,
+          "hits": 4656,
+          "maxsize": 262144,
+          "misses": 3696
+        }
+      },
+      "cache_delta": {
+        "options": {
+          "hits": 1536,
+          "misses": 0
+        },
+        "saving": {
+          "hits": 0,
+          "misses": 0
+        }
+      },
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 287503,
+        "wall_ns": 286518
+      },
+      "mode": "warm",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 21480,
+      "subprocess_wall_ns": 55239923,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": {
+        "cpu_ns": 19082095,
+        "wall_ns": 19079788
+      }
+    },
+    {
+      "block": 4,
+      "cache_after": null,
+      "cache_before": null,
+      "cache_delta": null,
+      "count": 1536,
+      "metrics": {
+        "cpu_ns": 121306505,
+        "wall_ns": 121309433
+      },
+      "mode": "uncached",
+      "output_sha256": "662b2610948ea7b47782af62ee2afd9fbd05440470656e6daa29ca3eb83cc6ed",
+      "peak_rss_kib": 19996,
+      "subprocess_wall_ns": 154674505,
+      "task": "R83_OPTIONS",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    },
+    {
+      "block": 4,
+      "cache_after": {
+        "bounds": {
+          "currsize": 8040,
+          "hits": 16512,
+          "maxsize": 262144,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "currsize": 3840,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 3840
+        }
+      },
+      "cache_before": {
+        "bounds": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "gain_interval": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "cache_delta": {
+        "bounds": {
+          "hits": 16512,
+          "misses": 8040
+        },
+        "gain_interval": {
+          "hits": 0,
+          "misses": 3840
+        }
+      },
+      "count": 3840,
+      "metrics": {
+        "cpu_ns": 89102854,
+        "wall_ns": 89105068
+      },
+      "mode": "cold",
+      "output_sha256": "435443668c272a903ae00a0dd866bf8c34a7024321a7473cfa345fc9a247fe18",
+      "peak_rss_kib": 24264,
+      "subprocess_wall_ns": 130294266,
+      "task": "R84_INTERVAL",
+      "terminal_sha256": "11e72929c6c1f169d81d025ec0e1419f21f40eb10adc3bdfcabc9668f1999d20",
+      "warmup": null
+    }
+  ],
+  "run_id": "49512457099",
+  "same_task_exact_hashes": true,
+  "scope": "FROZEN_PURE_RECURRENCES_AND_SYNTHETIC_R84_RANK_ONLY",
+  "source_pins": {
+    "R83": [
+      "runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "7091103e5cb95830f8b63680c5f578bfdbdfecac",
+      [
+        "saving",
+        "options"
+      ]
+    ],
+    "R84": [
+      "runtime/kuuos_native_active_self_organization_marginal_computation_v0_45.py",
+      "f404dda85411cc00616f878340194419f15ddf4a",
+      [
+        "bounds",
+        "gain_interval"
+      ]
+    ]
+  },
+  "status": "R85A_BASELINE_MEASUREMENT_COMPLETE",
+  "summary": {
+    "R83_OPTIONS": {
+      "cold": {
+        "cpu_max_ns": 19384127,
+        "cpu_median_ns": 19184922,
+        "cpu_min_ns": 19058800,
+        "n": 5,
+        "peak_rss_median_kib": 21444,
+        "subprocess_wall_median_ns": 56660753,
+        "wall_median_ns": 19182479,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 128245729,
+        "cpu_median_ns": 123074463,
+        "cpu_min_ns": 121306505,
+        "n": 5,
+        "peak_rss_median_kib": 20032,
+        "subprocess_wall_median_ns": 157170518,
+        "wall_median_ns": 123072826,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 397725,
+        "cpu_median_ns": 298194,
+        "cpu_min_ns": 287503,
+        "n": 5,
+        "peak_rss_median_kib": 21480,
+        "subprocess_wall_median_ns": 56260118,
+        "wall_median_ns": 297444,
+        "warmup_cpu_median_ns": 19250583
+      }
+    },
+    "R84_INTERVAL": {
+      "cold": {
+        "cpu_max_ns": 96809464,
+        "cpu_median_ns": 89745901,
+        "cpu_min_ns": 89102854,
+        "n": 5,
+        "peak_rss_median_kib": 24120,
+        "subprocess_wall_median_ns": 132866272,
+        "wall_median_ns": 89767036,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 407761686,
+        "cpu_median_ns": 399527974,
+        "cpu_min_ns": 395319583,
+        "n": 5,
+        "peak_rss_median_kib": 20932,
+        "subprocess_wall_median_ns": 436155694,
+        "wall_median_ns": 399612821,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 911101,
+        "cpu_median_ns": 766961,
+        "cpu_min_ns": 684515,
+        "n": 5,
+        "peak_rss_median_kib": 24156,
+        "subprocess_wall_median_ns": 132427358,
+        "wall_median_ns": 765721,
+        "warmup_cpu_median_ns": 89875240
+      }
+    },
+    "R84_RANK": {
+      "cold": {
+        "cpu_max_ns": 307698948,
+        "cpu_median_ns": 302065794,
+        "cpu_min_ns": 300616001,
+        "n": 5,
+        "peak_rss_median_kib": 45452,
+        "subprocess_wall_median_ns": 377056301,
+        "wall_median_ns": 302074518,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 1920069250,
+        "cpu_median_ns": 1915242376,
+        "cpu_min_ns": 1899284114,
+        "n": 5,
+        "peak_rss_median_kib": 39888,
+        "subprocess_wall_median_ns": 1982376509,
+        "wall_median_ns": 1915328393,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 190575593,
+        "cpu_median_ns": 187492662,
+        "cpu_min_ns": 185711018,
+        "n": 5,
+        "peak_rss_median_kib": 45464,
+        "subprocess_wall_median_ns": 564485592,
+        "wall_median_ns": 187498677,
+        "warmup_cpu_median_ns": 299205833
+      }
+    }
+  },
+  "terminal_exact_R83_R84": true,
+  "tested_head": "5c8dcb4fc243931b071446f4e963be6681490ac6"
+}

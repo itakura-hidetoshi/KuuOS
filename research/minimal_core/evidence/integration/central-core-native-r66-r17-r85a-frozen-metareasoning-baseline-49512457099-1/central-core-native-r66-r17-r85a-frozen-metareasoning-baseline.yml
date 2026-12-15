@@ -1,0 +1,106 @@
+name: Central Core Native R85A frozen metareasoning baseline
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: ['.github/workflows/central-core-native-r66-r17-r85a-frozen-metareasoning-baseline.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: central-core-native-r66-r17-r33-historical-signed-json-demand
+  cancel-in-progress: false
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+      PARENT: f5f8380e5e4a57a5e54e44f93f4a5323ab665e8a
+      MAIN: e6030110e0e0df48a6e774256c605d713c5c85d9
+      SCRIPT: research/minimal_core/integration/r66_r17_r85a_frozen_metareasoning_baseline.py
+      DESIGN: research/minimal_core/design/R85A_LITERATURE_GROUNDED_METAREASONING_AND_REUSE_20261215.md
+      WF: .github/workflows/central-core-native-r66-r17-r85a-frozen-metareasoning-baseline.yml
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind reviewed design and frozen R83 R84 baseline
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85a-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          test "$(git rev-parse HEAD^^{tree})" = '269e4d21c6d7de8f4ebee6903466fef2ecdbab8e'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SCRIPT" "$DESIGN" "$WF" | sort)"
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py)" = '7091103e5cb95830f8b63680c5f578bfdbdfecac'
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_marginal_computation_v0_45.py)" = 'f404dda85411cc00616f878340194419f15ddf4a'
+          test "$(git hash-object research/minimal_core/evidence/integration/central-core-native-r66-r17-r84-adaptive-marginal-computation-independent-49509135290-1-final-audit/receipt.json)" = '4137698ff02ae0b33997f388110e377fdc35bc40'
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$MAIN"
+          python3 -I -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$SCRIPT"
+          cp "$SCRIPT" "$DESIGN" "$WF" "$E/"
+          git rev-parse HEAD > "$E/tested-head.txt"
+          python3 --version > "$E/python-version.txt"
+      - name: Measure existing cache and uncached diagnostic in fresh subprocesses
+        id: measure
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85a-evidence"
+          python3 -I -B "$SCRIPT" suite "$E/baseline-results.json" 2>&1 | tee "$E/raw-measurements.log"
+      - name: Persist diagnostic evidence or failure append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          MEASURE: ${{ steps.measure.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85a-evidence"; mkdir -p "$E"
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);steps={k:os.environ[k] for k in ("BIND","MEASURE")}
+          result=p/"baseline-results.json"
+          ok=all(v=="success" for v in steps.values()) and result.exists()
+          if ok:
+              x=json.loads(result.read_bytes())
+              ok=(x["status"]=="R85A_BASELINE_MEASUREMENT_COMPLETE" and x["tested_head"]==os.environ["GITHUB_SHA"]
+                  and x["run_id"]==os.environ["GITHUB_RUN_ID"] and x["same_task_exact_hashes"] and x["terminal_exact_R83_R84"]
+                  and len(x["replicates"])==45 and not x["actual_full_runtime_measured"] and not x["authority"] and not x["adoption"])
+          files={q.relative_to(p).as_posix():hashlib.sha256(q.read_bytes()).hexdigest() for q in p.rglob("*") if q.is_file()}
+          receipt=dict(status="R85A_BASELINE_MEASUREMENT_PASS" if ok else "R85A_BASELINE_MEASUREMENT_FAILURE",
+              steps=steps,tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+              runner=os.environ["RUNNER_NAME"],files=files,independent_runner_certified=False,actual_full_runtime_measured=False,
+              authority=False,adoption=False,performance_certified=False,real_cost_calibration="NO_DATA")
+          with (p/"receipt.json").open("x") as f:json.dump(receipt,f,sort_keys=True);f.write("\n")
+          PY
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r85a-frozen-metareasoning-baseline-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R85A diagnostic baseline or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R85A_BASELINE_MEASUREMENT_PASS":raise ValueError("baseline measurement failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r85a-frozen-metareasoning-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r85a-evidence
+          include-hidden-files: true
+          if-no-files-found: error
