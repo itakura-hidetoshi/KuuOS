@@ -1,0 +1,22 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "original_error": "KeyError: model_calibrated",
+  "performance_certified": false,
+  "production_activation": false,
+  "r1_job": 152186660385,
+  "r1_members": 29,
+  "r1_run": 49439991364,
+  "r1_runner_id": 1000449837,
+  "r1_zip_sha256": "b4183bbe1c2ab058634fa9c3e3305697ffab009356cca86f818399bdc8e5b793",
+  "report_sha256": "9333baa6834b4c8278c7b3d768056876b7c3fd92bae264bc48f2034104960023",
+  "research_model_calibrated": false,
+  "status": "R69_R1_TYPED_RECEIPT_FAILURE_REPRODUCED",
+  "typed_schema_tamper_rejected": 3,
+  "zip_calibration": "NOT_APPLICABLE"
+}

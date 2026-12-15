@@ -1,0 +1,71 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archived_fresh_inputs_equal": true,
+  "authority": false,
+  "boot": "78984e1d-7275-4f38-9a61-5199773c5f81",
+  "boot_comparison": "NO_DATA",
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_derivation": {
+    "atomic_dual_inequalities": 3348,
+    "distinct": 93,
+    "distinct_distances": {
+      "0": 69,
+      "1/2": 6,
+      "1/4": 18
+    },
+    "dual_inequalities": 7998,
+    "full_pair_cells": 4557,
+    "minimum_distance_certified": 93,
+    "occurrence_distances": {
+      "R66": {
+        "0": 1334,
+        "1/2": 7,
+        "1/4": 26
+      },
+      "R67": {
+        "0": 1365
+      },
+      "R67_CONSTRUCTED_OBSTRUCTION": {
+        "1/2": 3
+      }
+    },
+    "occurrences": 2735,
+    "original_certificates_preserved": 93,
+    "original_separator_atom_checks": 864,
+    "pivot_range": [
+      0,
+      71
+    ],
+    "positive_witness_changed_edge_counts": {
+      "1": 24
+    },
+    "primal_equalities": 2976,
+    "residual_dual_inequalities": 4650,
+    "tamper_rejected": 210,
+    "unresolved": 0
+  },
+  "job_id": 152188262201,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "parent_archives_freshly_reaudited": 2,
+  "performance_certified": false,
+  "production_activation": false,
+  "r1_failure_archive_reaudited": true,
+  "r1_regression_sha256": "88120409782e7def7bb8f5284ab0f3ccf6ecf695e707bbd8788d44e5ca3157c8",
+  "report_sha256": "9333baa6834b4c8278c7b3d768056876b7c3fd92bae264bc48f2034104960023",
+  "run_id": 49440458470,
+  "runner": "GitHub Actions 1000449838",
+  "runner_id": 1000449838,
+  "runner_identity_basis": "GITHUB_HOSTED_RUN_JOB_RUNNER_IDS",
+  "sandbox_boot": "NO_DATA",
+  "sandbox_job": 152184429290,
+  "sandbox_members": 22,
+  "sandbox_run": 49439341108,
+  "sandbox_runner": "GitHub Actions 1000449834",
+  "sandbox_runner_id": 1000449834,
+  "sandbox_zip_sha256": "ab4d993b09c85d37264175d5e916daf610f70274a974fdc8561243586c627b70",
+  "status": "R69_REPAIR_INDEPENDENT_DERIVATION_PASS"
+}

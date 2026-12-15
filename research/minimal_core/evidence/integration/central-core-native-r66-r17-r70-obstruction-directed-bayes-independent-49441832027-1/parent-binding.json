@@ -1,0 +1,68 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "execution_permission": false,
+  "fresh_certificate_audit": {
+    "coordinate_ranks": {
+      "0": 16,
+      "1": 16,
+      "2": 16
+    },
+    "distinct_states": {
+      "CERTIFIED_LIFT": 69,
+      "CERTIFIED_OBSTRUCTION": 24
+    },
+    "full_atom_separator_checks": 864,
+    "full_pair_cell_checks": 3381,
+    "local_unary_checks": 2604,
+    "new_obstruction_distinct": 6,
+    "new_obstruction_occurrences": 7,
+    "occurrence_checks": 2735,
+    "occurrence_counts": {
+      "R66": {
+        "CERTIFIED_LIFT": 1334,
+        "CERTIFIED_OBSTRUCTION": 33,
+        "HOLD": 0
+      },
+      "R67": {
+        "CERTIFIED_LIFT": 1365,
+        "CERTIFIED_OBSTRUCTION": 0,
+        "HOLD": 0
+      },
+      "R67_CONSTRUCTED_OBSTRUCTION": {
+        "CERTIFIED_LIFT": 0,
+        "CERTIFIED_OBSTRUCTION": 3,
+        "HOLD": 0
+      }
+    },
+    "old_cycle_obstructions": 26,
+    "parent_joint_checks": 1365,
+    "pivot_range": [
+      13,
+      65
+    ],
+    "r66_distinct_states": {
+      "CERTIFIED_LIFT": 34,
+      "CERTIFIED_OBSTRUCTION": 21
+    },
+    "tamper_rejected": 93
+  },
+  "future_only": true,
+  "independent_members": 423,
+  "independent_sha256": "fab5977a8a531630dd2bab6369147f416237f0aa159d0186b85d6ab2926c82a7",
+  "main_transition": "AGENTS_MD_AND_UNRELATED_ADDITIVE_QI_V687_LEAN",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "newly_reaudited_archives": 2,
+  "old_main": "2e2c66b6c31128f6a2e9d1270bd50645545c120a",
+  "parent_result_sha256": "33e9adb6bd3d563c0ef4cc56a944a4fb6915a5a410ed2cc98140beec626e9e31",
+  "performance_certified": false,
+  "previous_archive_audits_retained": 67,
+  "production_activation": false,
+  "report_sha256": "e61c4613ac1393e1fd4bf1f243587cb541ec358b02e61ef71759a529d8d87ad2",
+  "reviewed_main": "0d37466316fed2011f6afbc3bf9f61625ad2d746",
+  "sandbox_members": 417,
+  "sandbox_sha256": "24f8aff3977024409c1d813c16b283efe1b71dfcd8e12038bcd2f7fd781feb65",
+  "status": "R68_FIXED_INDEPENDENT_AND_FRESH_CERTIFICATE_AUDIT_BOUND"
+}
