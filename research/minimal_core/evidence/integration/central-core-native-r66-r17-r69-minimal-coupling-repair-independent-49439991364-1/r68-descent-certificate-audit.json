@@ -1,0 +1,42 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "all_occurrences_bound": true,
+  "authority": false,
+  "distinct_states": {
+    "CERTIFIED_LIFT": 69,
+    "CERTIFIED_OBSTRUCTION": 24,
+    "HOLD": 0
+  },
+  "execution_permission": false,
+  "full_atom_separator_checks": 864,
+  "full_pair_cell_checks": 3381,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "occurrence_counts": {
+    "R66": {
+      "CERTIFIED_LIFT": 1334,
+      "CERTIFIED_OBSTRUCTION": 33,
+      "HOLD": 0
+    },
+    "R67": {
+      "CERTIFIED_LIFT": 1365,
+      "CERTIFIED_OBSTRUCTION": 0,
+      "HOLD": 0
+    },
+    "R67_CONSTRUCTED_OBSTRUCTION": {
+      "CERTIFIED_LIFT": 0,
+      "CERTIFIED_OBSTRUCTION": 3,
+      "HOLD": 0
+    }
+  },
+  "performance_certified": false,
+  "production_activation": false,
+  "r66_cycle_obstruction_occurrences": 26,
+  "r66_new_obstruction_occurrences": 7,
+  "report_sha256": "e61c4613ac1393e1fd4bf1f243587cb541ec358b02e61ef71759a529d8d87ad2",
+  "status": "R68_DESCENT_SANDBOX_CERTIFICATES_PASS",
+  "unresolved_distinct": 0
+}
