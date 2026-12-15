@@ -296,3 +296,4 @@
 - 15.07：[有無の両端と、範囲を持つ観測](readings/15-07.md)・[Lean単体検査](verification/15-07-lean-web-01.md)。
 - 15.08：[観測差がどの不変主張を反証するか](readings/15-08.md)・[Lean単体検査](verification/15-08-lean-web-01.md)。
 - 15.09：[状態差と変化の担い手](readings/15-09.md)・[Lean単体検査](verification/15-09-lean-web-01.md)。
+- 15.10：[常断と相続の条件](readings/15-10.md)・[Lean単体検査](verification/15-10-lean-web-01.md)。
