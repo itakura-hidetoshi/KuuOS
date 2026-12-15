@@ -1,0 +1,12 @@
+# R85E — Full historical qualification of exact interval retention
+2026-12-15 JST. Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+
+Research parent 692ffed4d41111d3ca70575c5f8ad5324acde0e2. Observed main ebe217e1144eb2e93abe5e42072f61c80a16f278.
+R85D run 49519039453 certified the synthetic trial. No change to the candidate, R84 runtime, R85B1 harness or recorded evidence. Only the R84 module path and its expected blob are switched for the candidate in a fresh process. The original harness labels both results R84 and R85B1_WORKER_PASS. Parent paths, filenames and receipts distinguish each arm.
+
+Each of two separately provisioned runners replays all 24 scenarios × 12 orders × 6 ratios × 4 charges × 2 modes, 13824 histories of 27 events. Run original then candidate on Sandbox and reverse on independent. No warm-up. Each runner operates independently from its checkout of the same SHA. Require different boot IDs and runner names. Third job rechecks results and recomputes the decision from saved observations. Original B1 evidence blob 2b908bd472a86071d69509576bce7cbb6faac6a0. Require B1 per-journal checks, aggregate counts, authority boundary, cost and work, scenario hashes, and cache counters before and after every scenario. Persist failures, results and final ZIP check.
+
+Preregistered decision for this experiment: total runtime-call CPU at most 95% of paired original AND strictly faster on at least 20 of 24 scenarios AND peak process RSS at most 110% on EACH runner. Use the 5/6 fraction as a breadth check across correlated scenarios, not independent repetitions. One full pair per machine. No confidence interval claimed. Report all scenarios, wall and CPU separately. The primary clock includes synthetic callbacks and journal creation. Initialization, preparation and comparison are separate. A semantic or evidence failure blocks qualification. A timing miss after valid replay is NO_CHANGE. Positive criteria apply to this frozen offline model only. No Native whole-cycle certification, external evidence acquisition, deployment, adoption or main change.
+
+## R2
+Retain R1 run 49520386928 as failed. Both replays and ZIP check succeeded but main changed via #3771 (Lean workflow only). R2 uses the same measurement script blob and thresholds, freshly runs both orders, verifies R1 saved file hashes and compares R1 semantic records. Prior timing cannot substitute for R2. Main equality at finalization remains required.
