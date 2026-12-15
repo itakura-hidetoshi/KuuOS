@@ -291,3 +291,4 @@
 - 15.02：[無作と不待他](readings/15-02.md)・[Lean単体検査](verification/15-02-lean-web-01.md)。
 - 15.03：[他性は根拠を作らない](readings/15-03.md)・[Lean単体検査](verification/15-03-lean-web-01.md)。
 - 15.04：[二つの候補を退けるだけで全体を否定できるか](readings/15-04.md)・[Lean単体検査](verification/15-04-lean-web-01.md)。
+- 15.05：[現在の不在と喪失を分ける](readings/15-05.md)・[Lean単体検査](verification/15-05-lean-web-01.md)。
