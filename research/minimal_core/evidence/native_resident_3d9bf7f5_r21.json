@@ -1,0 +1,198 @@
+{
+  "scope": "CI-only bounded residence; separate canonical daemon and research supervisor. No persistent host service.",
+  "main": "3d9bf7f580027a0ada149907b4fde6b597dd673f",
+  "tree": "bd7b61806eb086b3d5705e74a70038f26d47ea34",
+  "R19": {
+    "run": 49618344684,
+    "pid": 2183,
+    "ticks": 12,
+    "duration_seconds": 33.390194687,
+    "stop": "MAX_TICKS_REACHED",
+    "synthetic": true,
+    "archives": [
+      {
+        "id": 16915374129,
+        "name": "daemon-observation",
+        "sha256": "7530f838537d9c64ab40333c44f54f7a85597ebcf99e85ba27106322ed67c313",
+        "size": 19729,
+        "head": "d3f6f705477a67092be7d752abcce3a395c258aa",
+        "run": 49618344684
+      }
+    ]
+  },
+  "R20": {
+    "run": 49618638937,
+    "driver": "d8c389bd38b06af02400e04dcd9000302839e202",
+    "conclusion": "failure",
+    "sandbox": "supervisor resource limit exceeded",
+    "independent": "success"
+  },
+  "R21": {
+    "run": 49620511345,
+    "driver": "04cd85a04542a93a1381f77701e02128d501873c",
+    "conclusion": "failure",
+    "sandbox": "success",
+    "independent": "optimized CPU_BUDGET; killed and drained"
+  },
+  "trials": [
+    {
+      "id": 16918700603,
+      "name": "cycle-sandbox",
+      "sha256": "a7a6793f849dfda0411e77c927795b9765d731bf20378cf0e26aca9116966188",
+      "size": 83802,
+      "head": "b8af6944de22bec84bde405594d87c1386ec9af1",
+      "run": 49618638937,
+      "observation": {
+        "cycles": [
+          {
+            "cpu": 162539677,
+            "drained": true,
+            "mode": "normal",
+            "sha256": "aaf324d5b5d6112292cddce8c19e6dd1e90253c7fa40cf5ef8f2e7e70f2fae54",
+            "supervisor_us": 5826127,
+            "beat_count": 16
+          },
+          {
+            "cpu": 164432164,
+            "drained": true,
+            "mode": "optimized",
+            "sha256": "ce0d145f2e2bcdbc4d655f59ad4401153f0b363c490186ff2be6899abc1bd674",
+            "supervisor_us": 6086069,
+            "beat_count": 16
+          }
+        ],
+        "duration_ns": 336918680029,
+        "head": "b8af6944de22bec84bde405594d87c1386ec9af1",
+        "identity": [
+          8204,
+          14889
+        ],
+        "main": "3d9bf7f580027a0ada149907b4fde6b597dd673f",
+        "production": false,
+        "stopped": false,
+        "supervisor_cpu_ns": 350108129,
+        "boot_digest": "ded1f5f6537fff955ae9b6dc7806fc8d470e93f10f33a0f545a54a56ef92f8c1"
+      }
+    },
+    {
+      "id": 16916338749,
+      "name": "cycle-independent",
+      "sha256": "68c68734508fd3c4fcc8bc85892305c634886382741b1e793e0155886252e737",
+      "size": 80460,
+      "head": "b8af6944de22bec84bde405594d87c1386ec9af1",
+      "run": 49618638937,
+      "observation": {
+        "cycles": [
+          {
+            "cpu": 131868432,
+            "drained": true,
+            "mode": "normal",
+            "sha256": "324e06463c8d43cf64e00c84173cc26fc26762659ff25f61d6309a300d50ac8d",
+            "supervisor_us": 3151522,
+            "beat_count": 14
+          },
+          {
+            "cpu": 132681784,
+            "drained": true,
+            "mode": "optimized",
+            "sha256": "10cf6bb6585db2e7d26e2f91ba3c88f439902b80b9fa49b8f0e09f94ae0fe05d",
+            "supervisor_us": 3008399,
+            "beat_count": 14
+          }
+        ],
+        "duration_ns": 283185606418,
+        "head": "b8af6944de22bec84bde405594d87c1386ec9af1",
+        "identity": [
+          8226,
+          15298
+        ],
+        "main": "3d9bf7f580027a0ada149907b4fde6b597dd673f",
+        "production": false,
+        "stopped": true,
+        "supervisor_cpu_ns": 261161928,
+        "boot_digest": "ec0faa547959a034df058556acf3ef0b456ff34bd122d0d9557707c0bf045de9"
+      }
+    },
+    {
+      "id": 16919695052,
+      "name": "cycle-sandbox",
+      "sha256": "6d9b620753437dec23ef72a1e692279f6d75e88bd1d0865861d3079ec6b8bb27",
+      "size": 89394,
+      "head": "3e0cebb311ac389e9f165f4aef1224d0de782935",
+      "run": 49620511345,
+      "observation": {
+        "cycles": [
+          {
+            "cpu": 157066004,
+            "drained": true,
+            "mode": "normal",
+            "sha256": "950515c27da77576790f1bbad2e0a248873f416e6ec7f39ab37cbb8a43477272",
+            "supervisor_us": 4759429,
+            "beat_count": 16
+          },
+          {
+            "cpu": 159253471,
+            "drained": true,
+            "mode": "optimized",
+            "sha256": "fb394563707bbe76007bbf7d973d7b7b41f1f971ef8f719c90d3e193781d0b87",
+            "supervisor_us": 4926526,
+            "beat_count": 16
+          }
+        ],
+        "duration_ns": 326028240535,
+        "head": "3e0cebb311ac389e9f165f4aef1224d0de782935",
+        "identity": [
+          8213,
+          14479
+        ],
+        "main": "3d9bf7f580027a0ada149907b4fde6b597dd673f",
+        "production": false,
+        "stopped": true,
+        "supervisor_cpu_ns": 314633335,
+        "boot_digest": "19b831be466b1dacc13c2a6896e0ab1170b6f46b693aaced8938a27df3d60575"
+      }
+    },
+    {
+      "id": 16919336116,
+      "name": "cycle-independent",
+      "sha256": "08623e7ec78663e9d88ae90c98e7b3a7c4cfb5298cac3d00884f6b62e1007366",
+      "size": 88632,
+      "head": "3e0cebb311ac389e9f165f4aef1224d0de782935",
+      "run": 49620511345,
+      "observation": {
+        "cycles": [
+          {
+            "cpu": 179208534,
+            "drained": true,
+            "mode": "normal",
+            "sha256": "8a9744c3c73339832a10aad40c516f761de39dc36c1a5cf6f9f50a760f26a338",
+            "supervisor_us": 4568245,
+            "beat_count": 18
+          },
+          {
+            "cpu": 180038979,
+            "drained": true,
+            "mode": "optimized",
+            "sha256": "041f7668acd2f0da0b7767741bd8e0fc7ba8ae744395da4700b05814d362e0ad",
+            "beat_count": 18
+          }
+        ],
+        "duration_ns": 358593239979,
+        "head": "3e0cebb311ac389e9f165f4aef1224d0de782935",
+        "identity": [
+          8471,
+          64410
+        ],
+        "main": "3d9bf7f580027a0ada149907b4fde6b597dd673f",
+        "production": false,
+        "stopped": false,
+        "supervisor_cpu_ns": 376506065,
+        "boot_digest": "fbce4ec144dff660792472a2292b0d00aa0d06828c7ac3871fa01bc90511aa87"
+      }
+    }
+  ],
+  "units": "cpu and supervisor_us in microseconds. External launcher CPU is separately recorded in supervisor_cpu_ns.",
+  "paired_certification": "HOLD",
+  "production_activation": false,
+  "execution_permission": false
+}
