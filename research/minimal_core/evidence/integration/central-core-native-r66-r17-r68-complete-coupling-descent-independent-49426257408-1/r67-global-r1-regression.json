@@ -1,0 +1,22 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archive_members": 400,
+  "authority": false,
+  "execution_permission": false,
+  "failed_archive_sha256": "79cc0ecbeee05d6c17449efbcb131ef71c00ce1e5db4821ee4f1afc1445c4a3d",
+  "failed_boot": "cd3056f2-0023-4071-97e6-dcd7c6292053",
+  "failed_head": "509b611bc72cd97fdb14dec6ce564b5760aa460d",
+  "failed_receipt_blob": "bf7c925a37018c16ec530d8a040bcd0972a6732c",
+  "failed_run": 49408579542,
+  "failed_runner": "GitHub Actions 1000449776",
+  "frozen_report_sha256": "22d182e71646136a171ee8daf0f3db906a0c64867385b763d706437f1547bd2b",
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "old_predicate_bound": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "source_blob": "0d5ad55c9022b6f0600278c8814c965d715b0d4d",
+  "status": "R67_R1_FAILED_ARCHIVE_BOUND"
+}

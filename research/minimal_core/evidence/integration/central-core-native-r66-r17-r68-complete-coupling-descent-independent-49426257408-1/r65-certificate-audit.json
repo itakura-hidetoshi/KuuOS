@@ -1,0 +1,16 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "exact_cases": 108,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "normalized_base_pricing_recomputed": true,
+  "performance_certified": false,
+  "production_activation": false,
+  "report_sha256": "88adb8f8f2d1b0453e16099609d00be14d8589adab3f24f4625160bb43c62bf3",
+  "status": "R65_SANDBOX_CERTIFICATES_PASS"
+}

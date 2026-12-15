@@ -1,0 +1,19 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archive_sha256": "d10c9c7dccf911a49efb04726c8a23d51ab441c01738fd855f6d227be97da441",
+  "authority": false,
+  "execution_permission": false,
+  "fresh_result_sha256": "56fa234a3aae3a59e9167b97640285645ca3f70d63a97a089b43ad3594f8388c",
+  "fresh_run": 49426257408,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "old_result_sha256": "84077c4679ceef8bd2b6f835a6715224bb6b5a59421470b61171fae18a2b2fab",
+  "old_run": 49401653727,
+  "performance_certified": false,
+  "prior_git_archives": 63,
+  "production_activation": false,
+  "raw_failure_artifacts": 1,
+  "status": "R66_R2_INDEPENDENT_ARCHIVE_AND_FRESH_REPLAY_BOUND"
+}

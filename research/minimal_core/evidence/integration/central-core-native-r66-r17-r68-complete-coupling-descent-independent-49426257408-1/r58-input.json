@@ -1,0 +1,15 @@
+{
+  "checkpoint_digest": "57f2a52bfadca6433daa5ff3c29669d17d2373270abb9815543918fb1b662bf8",
+  "memory_head": "795dd7a4e7ba51add415a45ba5cc7a24784a2895cfcaf7e3c45fb76ad66d339a",
+  "parent_final_receipt_blobs": [
+    "a2cb807f36ce8859c154105fc2f663645323a874",
+    "9390ded5e52fca34d3c229a13e124e23f31e22c7"
+  ],
+  "parent_graph_report_sha256": "1f379e39ddfbee3ebff0af2ea9182744753b1579b820a62baa49180e89a9cb37",
+  "parent_independent_result_sha256": "80281a3b68daa82513b595a632a681ee944fe1d39920e2a3985fc4a41f8aa409",
+  "parent_input_sha256": "85e74dcef03219ddf91f2cb1acdd0ad0589e3ccc96a929faeaf6248ce27db84f",
+  "parent_report_digest": "faf9ac005abd53185b6deefcd7fc9054a4a8cd4546a9dfa29a80cf6f8dff4ce1",
+  "parent_report_sha256": "0dc22a12a62eaedc534fc05137c304421e845447804a655a93883b6b7326e7ab",
+  "prior_archive_count": 43,
+  "schema": "r58-robust-acquisition-input-v1"
+}
