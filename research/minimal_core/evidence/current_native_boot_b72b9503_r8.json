@@ -1,0 +1,414 @@
+{
+  "scope": "KuuOS Central Core Native R4-R8 research only",
+  "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+  "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427",
+  "prior_service": {
+    "main": "14dd07719ec61e30b3207f0438999bfd8fa624d8",
+    "run": 49540557010,
+    "applies_to_current": false
+  },
+  "offline_cold_start_and_restart": "PASS_R4",
+  "offline_report": {
+    "cases": [
+      {
+        "case": "matched",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "1e83c80a8183734c3bd00842825a67d60cf6fbdaee048a99328c9b39dc6bad24",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "divergent",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "c0d927c4435acf2ca0dee1a8285b2a9474ca0311a2b6b2f516410f0609d9426f",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "inconclusive",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "3de11a9417ec88f2caf11693d8f8ff52ae91f5953a17d55d6a10a21a488a6887",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      },
+      {
+        "case": "conflicted",
+        "edges": [
+          "DecisionOS->DecisionOSPlural",
+          "DecisionOSPlural->DecisionOSWa",
+          "DecisionOSWa->PlanOS",
+          "PlanOS->ActOS",
+          "ActOS->ObserveOS",
+          "ObserveOS->VerifyOS",
+          "VerifyOS->LearnOS"
+        ],
+        "events": {
+          "ActOS": 6,
+          "DecisionOS": 9,
+          "DecisionOSPlural": 8,
+          "DecisionOSWa": 6,
+          "LearnOS": 5,
+          "ObserveOS": 6,
+          "PlanOS": 7,
+          "VerifyOS": 5
+        },
+        "memory_roots": 24,
+        "restart": "ce9859575be8e072405cf38a1424f591690d2a1b27864197e0a960c50039ae80",
+        "status": "SCOPED_R17_NATIVE_CYCLE_CHECKED"
+      }
+    ],
+    "cycles": [
+      "SELF_ORGANIZATION_ADOPTED",
+      "SELF_ORGANIZATION_NO_CHANGE",
+      "SELF_ORGANIZATION_ROLLED_BACK"
+    ],
+    "extra": 107,
+    "full_live_closure": false,
+    "imports": 151,
+    "manifest_sources": 185,
+    "policies": [
+      "CONTINUE_WITH_COMPACT_MONITOR",
+      "QUARANTINE_WITH_RETURN_PATH"
+    ],
+    "production": false,
+    "scope": "offline synthetic Native cold start and restart only",
+    "source": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+    "source_digest": "07048209f849b4e93abfe4926463b36d0cf5eee780a1d0b1f4749a98a5fa821a"
+  },
+  "service_driver_blob": "56738a60814255d4c8a2c0ab6c268d23db7e0c96",
+  "service_workflows": {
+    "R5": "failure",
+    "R6": "failure",
+    "R7": "failure"
+  },
+  "service_jobs": {
+    "pass": 1,
+    "cpu_budget_refusal": 5
+  },
+  "independent_service_certification": "HOLD",
+  "limits": {
+    "cycle_cpu_usec": 180000000,
+    "cycle_wall_ns": 240000000000,
+    "service_cpu_usec": 10000000,
+    "supervisor_cpu_usec": 5000000
+  },
+  "metrics_columns": [
+    "cpu_usec",
+    "wall_ns",
+    "samples",
+    "service_cpu_usec",
+    "supervisor_cpu_usec"
+  ],
+  "archive_checks": [
+    {
+      "id": 16880903576,
+      "name": "boot-normal",
+      "sha256": "ae75b9bca1d86d905a3e26994cae7a3414d876af85ac7b760291d1243206e693",
+      "size": 1612,
+      "head": "a6f34b16663b74028bb89e313666e7b4d77920ee",
+      "run": 49544278703,
+      "files": 6,
+      "boot": "336d6cc9ee4833940756e726656acf392df36f88adcb723d662d2a18f912ee53",
+      "report": "9a0e6dd4ddf206118a416c269f95f975bc1cd4ec3f4ffa32daf500867875e9c8"
+    },
+    {
+      "id": 16880689321,
+      "name": "boot-optimized",
+      "sha256": "12a4e6474ff5aaca90b82c768ecc011163b3732e435fd303837994f07c8387e0",
+      "size": 1612,
+      "head": "a6f34b16663b74028bb89e313666e7b4d77920ee",
+      "run": 49544278703,
+      "files": 6,
+      "boot": "2ae890b8f199b8c246ab1d8bc0d5b6aafe47156da187422fdc8b0973a665445b",
+      "report": "9a0e6dd4ddf206118a416c269f95f975bc1cd4ec3f4ffa32daf500867875e9c8"
+    },
+    {
+      "id": 16881807528,
+      "name": "cycle-sandbox",
+      "sha256": "66835ce09aaf0543d28886b72c2b02cbfff844bac5bd7694ba5022b50dac9672",
+      "size": 78941,
+      "head": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+      "run": 49544550613,
+      "files": 40,
+      "boot": "f405d477ec2728c5e359902e85d672296cd08e919e7fa84b08801fc4bd4ecfaf",
+      "metrics": {
+        "normal": [
+          134870427,
+          134037355205,
+          511,
+          1937099,
+          3144033
+        ],
+        "optimized": [
+          138022456,
+          135843010639,
+          518,
+          2272183,
+          3130248
+        ]
+      },
+      "projection": {
+        "actual_stale_request_refusals": 2,
+        "actual_new_completed_operations": 2,
+        "old_completion_receipts": 0,
+        "actual_nested_fault_refusals": 3,
+        "actual_whole_cycle_budget_passes": 2,
+        "normal_optimized_semantics_exact": true
+      },
+      "result": {
+        "boot_hash": "f405d477ec2728c5e359902e85d672296cd08e919e7fa84b08801fc4bd4ecfaf",
+        "execution_permission": false,
+        "fixtures": 17416,
+        "harness": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+        "historical_artifacts": 16,
+        "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+        "historical_relation_fields_only": [
+          "main_relation",
+          "observed_new_main_relation"
+        ],
+        "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+        "production_activation": false,
+        "projection": {
+          "actual_nested_fault_refusals": 3,
+          "actual_new_completed_operations": 2,
+          "actual_stale_request_refusals": 2,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true,
+          "old_completion_receipts": 0
+        },
+        "raw_result_sha256": "b6c9188576557ef502e76e40a42024d3edc4134d8482be26acd6f92ecc968b1c",
+        "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+        "tree": "e0c1675b5c98f92458b93646f82b5d6c6a882427"
+      },
+      "status": "PASS",
+      "host": {
+        "runner": "GitHub Actions 1000450121",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "machine": "x86_64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": []
+    },
+    {
+      "id": 16880879879,
+      "name": "cycle-independent",
+      "sha256": "930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f",
+      "size": 49425,
+      "head": "c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3",
+      "run": 49544550613,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180030375,
+          "elapsed_ns": 175528151111,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "runner": "GitHub Actions 1000450122",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "machine": "x86_64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": [
+        0
+      ]
+    },
+    {
+      "id": 16882187848,
+      "name": "cycle-independent",
+      "sha256": "fea87eb972fb5ac121cc8f4801c4bcb2632bbb710d6850883bd1e76b70412afb",
+      "size": 49631,
+      "head": "18d1fd657796b6bf79b0afe14a2d22ac4a2a787c",
+      "run": 49545734755,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180033194,
+          "elapsed_ns": 176029440101,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "runner": "GitHub Actions 1000450127",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "machine": "x86_64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": [
+        0
+      ]
+    },
+    {
+      "id": 16881618702,
+      "name": "cycle-sandbox",
+      "sha256": "312b6eb84b1bc1f4a91d99c27771d1322702c6329b446a9df6118670960829da",
+      "size": 49644,
+      "head": "18d1fd657796b6bf79b0afe14a2d22ac4a2a787c",
+      "run": 49545734755,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180033802,
+          "elapsed_ns": 176339685012,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "runner": "GitHub Actions 1000450128",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "machine": "x86_64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": [
+        0
+      ]
+    },
+    {
+      "id": 16882748483,
+      "name": "cycle-sandbox",
+      "sha256": "4b54da277026c03e4bd11d9edb57a86a4ff41a40e93518a075b9b855f1a2546f",
+      "size": 49594,
+      "head": "c99f1cc1374b72656c5a85c6c6639f908a839ced",
+      "run": 49546953977,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180026598,
+          "elapsed_ns": 175185185656,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "runner": "GitHub Actions 1000450130",
+        "cpu_model": null,
+        "machine": "aarch64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": [
+        0
+      ]
+    },
+    {
+      "id": 16882124074,
+      "name": "cycle-independent",
+      "sha256": "14d21ac3f78cec57b406359793a0343a3030f98be122f367d5958723b867bf78",
+      "size": 49561,
+      "head": "c99f1cc1374b72656c5a85c6c6639f908a839ced",
+      "run": 49546953977,
+      "files": 26,
+      "status": "FAILURE",
+      "cycles": [
+        {
+          "mode": "normal",
+          "total_cpu_usec": 180038926,
+          "elapsed_ns": 174587657425,
+          "refusal": "CPU_BUDGET",
+          "drained": true,
+          "kill_issued": true
+        }
+      ],
+      "host": {
+        "runner": "GitHub Actions 1000450129",
+        "cpu_model": null,
+        "machine": "aarch64",
+        "python": "3.12.3",
+        "kernel": "7.0.0-1020-azure"
+      },
+      "normal_child_populations": [
+        0
+      ]
+    }
+  ],
+  "audit_only": {
+    "head": "5eb6642dbf1ad944b69ae25acd4eb92800b56a53",
+    "run": 49548260178,
+    "job": 152555230705,
+    "conclusion": "success",
+    "log_marker": "2026-12-15T13:13:23.8172007Z AUDIT_ONLY SERVICE_HOLD",
+    "scope": "ZIP SHA256/CRC, two pinned restart reports, one successful service trace, five CPU budget terminations. No new service execution in R8."
+  },
+  "local_auditor_mutation_tests": {
+    "source": "historical R3",
+    "rejections": 32
+  },
+  "diagnostic": "First local audit of refused trials erroneously required absence of child directories. Checked drained and populated=0 for retained child groups. Limits unchanged. CPU model effects not established.",
+  "production_activation": false,
+  "execution_permission": false,
+  "full_live_closure": false
+}
