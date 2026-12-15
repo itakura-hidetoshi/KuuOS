@@ -1,0 +1,248 @@
+name: Native b72b9503 bounded boot R16 CPython 3.12.10 service
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-cycle-b72b9503-r16.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  service:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Verify isolated interpreter
+        run: |
+          set -eu
+          python3 -I -B -c 'import sys; assert sys.version_info[:3]==(3,12,10);print(sys.version)'
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$(command -v python3)" -I -B -c 'import sys,hashlib;assert sys.version_info[:3]==(3,12,10);print(sys.version)'
+      - name: Bind exact merged canonical source and historical verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          uname -m
+          python3 --version
+          test "$(git rev-parse HEAD^)" = '212315f8447fe16c782532c05fd4e2ddb35721c6'
+          test "$(git hash-object research/minimal_core/integration/current_native_cycle_b72b9503_r16.py)" = '63f100d4ce9f2fce1ac12bc065084c770b5cea82'
+          cp research/minimal_core/integration/current_native_cycle_b72b9503_r16.py "$RUNNER_TEMP/driver.py"
+          test "$(git hash-object research/minimal_core/evidence/current_native_boot_b72b9503_r8.json)" = 0f6d1dbbc18627d673d70065fc8eba8a0444366f
+          echo "R5 independent CPU_BUDGET 180030375 usec. This is a separate replication, same limits."
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16880879879/zip" -o "$RUNNER_TEMP/prior.zip"
+          python3 -I -B - "$RUNNER_TEMP/prior.zip" <<'PY'
+          import sys,json,zipfile,hashlib,pathlib
+          p=pathlib.Path(sys.argv[1])
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              c=json.loads(z.read('r65-cycle-normal.json'))
+              assert c['refusal']=='CPU_BUDGET' and c['total_cpu_usec']==180030375 and c['drained'] and c['kill_issued']
+          PY
+          git worktree add --detach "$RUNNER_TEMP/current-root" 'b72b95038a97f2769fe0214f7b9d63581b7313f4'
+          git checkout --detach '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          test "$(git rev-parse HEAD^)" = '9821e525c9b4d382d4ed1ee0b6fd9c56e5b151bc'
+          test "$(git rev-parse HEAD^^{tree})" = '3555f8fd061eb104849d3b514c347f779718b5e3'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' '.github/workflows/central-core-native-r21-r65-r6-bounded-whole-cycle-native.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'b72b95038a97f2769fe0214f7b9d63581b7313f4'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '546d6cc832838db839c3ef01889830eed5ae16c3'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '071957504b510c9e92544f9b7f08d1f2c5f2b318'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git worktree add --detach "$RUNNER_TEMP/r64-formal" '0f914aa760d57a98f42b0aaa0788d4da939f6ba2'
+          git worktree add --detach "$RUNNER_TEMP/r64-old-main" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r64-history" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r64-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63-fixed" '3f9b5f656eb838cc17f09e5a498a2c393de010d3'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63i-fixed" '8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea'
+          git worktree add --detach "$RUNNER_TEMP/r64-fixed" 'b0853bd367fc6470fc3efcd86a62c12a23473302'
+          git worktree add --detach "$RUNNER_TEMP/r65-r2-fixed" 'c3b62c8234866c3c432b006294d568510e51b0a6'
+          git worktree add --detach "$RUNNER_TEMP/r65-r3-fixed" '72510e08f936b67c8c8a66571576b1913bc17223'
+          git worktree add --detach "$RUNNER_TEMP/r65-r4-fixed" '01e14f85fdc5338a898bd59dab5029a30454dab1'
+          git worktree add --detach "$RUNNER_TEMP/r65-r5-fixed" '07024ea410303a8a959da3eb54755350cf51afad'
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D/reexecution/replay/crash" "$D/reexecution/replay/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          p=Path('research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py')
+          for o in (0,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          PY
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r61.zip
+          download 16568392191 r60r6.zip
+          download 16574097618 r62r1.zip
+          download 16575116970 r62r2.zip
+          download 16574134762 r62i.zip
+          download 16575659997 r63r1.zip
+          download 16578037870 r63r2.zip
+          download 16582106580 r63i.zip
+          download 16582930714 formalr1.zip
+          download 16584062674 formalr2.zip
+          download 16588835208 r64-independent.zip
+          download 16589066167 r65-r1-failure.zip
+          download 16590565811 r65-r2-failure.zip
+          download 16590263679 r65-r3-failure.zip
+          download 16596267595 r65-r4-failure.zip
+          download 16596553774 r65-r5-failure.zip
+      - name: Revalidate formal execution archive and restore canonical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-history" "$D/reexecution/replay/crash"
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' stage "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r5-fixed" "$RUNNER_TEMP/r65-r4-fixed" "$RUNNER_TEMP/r65-r3-fixed" "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r65-r2-failure.zip" "$RUNNER_TEMP/r65-r3-failure.zip" "$RUNNER_TEMP/r65-r4-failure.zip" "$RUNNER_TEMP/r65-r5-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r65-r2-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" stage "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r64-independent.zip" "$RUNNER_TEMP/r65-r1-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py" stage "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-formal" "$RUNNER_TEMP/r64-r63i-fixed" "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-r62-fixed" "$RUNNER_TEMP/r64-old-main" "$RUNNER_TEMP/r64-history" "$RUNNER_TEMP/r64-review" "$RUNNER_TEMP/r64-canonical" "$D/reexecution" "$RUNNER_TEMP/r61.zip" "$RUNNER_TEMP/r60r6.zip" "$RUNNER_TEMP/r62r1.zip" "$RUNNER_TEMP/r62r2.zip" "$RUNNER_TEMP/r62i.zip" "$RUNNER_TEMP/r63r1.zip" "$RUNNER_TEMP/r63r2.zip" "$RUNNER_TEMP/r63i.zip" "$RUNNER_TEMP/formalr1.zip" "$RUNNER_TEMP/formalr2.zip"
+      - name: Bind verified fixtures to current main and check original plus current trees
+        run: python3 -I -B "$RUNNER_TEMP/driver.py" bind
+      - name: Exact historical constructor read-through preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' archive-preflight "$RUNNER_TEMP/current-root" "$RUNNER_TEMP/r64-evidence"
+      - name: Real nested fault tests before live cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in cpu wall nonzero; do
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$R/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" outer "$F" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/r65-fault-$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          done
+          "$PY" -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' fault-preflight "$R" "$D"
+      - name: Metered exact historical key reuse and unchanged cycle verification
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in normal optimized; do
+            "$PY" -I -B "$RUNNER_TEMP/driver.py" boundary "$mode-before"
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$RUNNER_TEMP/driver.py" outer "$F" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/reexecution/replay/$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+            "$PY" -I -B "$RUNNER_TEMP/driver.py" boundary "$mode-after"
+          done
+          "$PY" -I -B "$RUNNER_TEMP/driver.py" finish "$GITHUB_WORKSPACE"
+          python3 -I -B - "$D" <<'PY'
+          from pathlib import Path
+          import json,sys
+          d=Path(sys.argv[1])
+          for mode in ('normal','optimized'):
+              for tag,sub,keys in [('old',f'crash/r62-{mode}.json',['old_service_cpu_usec','new_service_cpu_usec','total_cpu_usec']),('fresh',f'fresh/r57-service-{mode}/meter.json',['service_cpu_usec','total_cpu_usec'])]:
+                  row=json.loads((d/'reexecution/replay'/sub).read_bytes())
+                  with (d/f'{tag}-{mode}.json').open('x') as fp:json.dump({k:row[k] for k in keys},fp)
+          PY
+      - name: Retain scoped evidence and failures
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          cd "$RUNNER_TEMP/r64-evidence"
+          sudo -n /usr/bin/python3 -I -B - <<'PY' > "$RUNNER_TEMP/results/stage.json"
+          import json,pathlib
+          base=pathlib.Path('reexecution/replay')
+          print(json.dumps({mode:{n:(base/n).is_file() for n in [
+              'crash/r62-'+mode+'.json','fresh/r57-service-'+mode+'/meter.json',
+              'fresh/r53-'+mode+'/r60-execution-use.json',
+              'crash/r65-r6-history-'+mode+'.json','fresh/r65-r6-history-'+mode+'.json'
+          ]} for mode in ('normal','optimized')}))
+          PY
+          sudo -n find reexecution -name 'reuse-*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
+          sudo -n find . -maxdepth 1 -type f -name '*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
+          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cycle-${{ matrix.role }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+  compare:
+    needs: service
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Compare current source and both distinct service boots
+        run: |
+          python3 -I -B - <<'PY'
+          import json,os,pathlib
+          a,b=[json.loads(pathlib.Path('cycle-'+k+'/current.json').read_bytes()) for k in ['sandbox','independent']]
+          assert a.pop('boot_hash') != b.pop('boot_hash')
+          for x in (a,b):
+              x.pop('raw_result_sha256')
+              assert x['harness']==os.environ['GITHUB_SHA'] and x['main']=='b72b95038a97f2769fe0214f7b9d63581b7313f4'
+          assert a==b
+          print(a)
+          PY
+      - name: Recompute CPU wall supervisor service and sample identities
+        run: |
+          python3 -I -B - 'b72b95038a97f2769fe0214f7b9d63581b7313f4' 'e0c1675b5c98f92458b93646f82b5d6c6a882427' "$GITHUB_SHA" <<'PY'
+          """Independent arithmetic checks of scoped KuuOS service evidence on a third runner."""
+          from pathlib import Path
+          import hashlib,json,sys
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def check(v,why):
+              if not v: raise ValueError(why)
+          def audit(root,main,tree,head,detail):
+              def read(n):return json.loads((root/(n+'.json')).read_bytes())
+              def pin(n):return sha((root/(n+'.json')).read_bytes())
+              c=read('current')
+              r=read('r65-r6-result')
+              check(c['main']==main==r['fixed_execution_main'] and c['tree']==tree==r['fixed_execution_tree'] and c['harness']==head,'source')
+              check(c['raw_result_sha256']==pin('r65-r6-result') and r['R2_oracle_result_sha256']==pin('result') and r['archive_preflight_sha256']==pin('r65-r6-archive-preflight'),'receipt')
+              check(c['fixtures']==17416 and c['historical_artifacts']==16 and r['whole_cycle_budget_certified'] is True,'scope')
+              p=dict(actual_stale_request_refusals=2,actual_new_completed_operations=2,old_completion_receipts=0,actual_nested_fault_refusals=3,actual_whole_cycle_budget_passes=2,normal_optimized_semantics_exact=True)
+              check(c['projection']==p and all(r[k]==v and type(r[k]) is type(v) for k,v in p.items()),'projection')
+              results={}
+              for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal',None),('optimized',None)]:
+                  z=read('r65-cycle-'+mode)
+                  i=read('r65-inner-'+mode)
+                  check(i['pid']==z['inner_pid'] and z['mode']==mode and z['boot']==i['boot'] and sha(z['boot'].encode())==c['boot_hash'],'boot')
+                  check(z['drained'] is True and z['refusal']==reason,'termination')
+                  for item in (r,z,i):
+                      check(all(item[k] is False for k in ('authority','production_activation','execution_permission')),'authority')
+                  elapsed=z['end_ns']-z['start_ns']
+                  use=z['cpu_after']['usage_usec']-z['cpu_before']['usage_usec']
+                  cpu=use+z['monitor_cpu_usec']
+                  check(use==z['cgroup_cpu']['usage_usec'] and cpu==z['total_cpu_usec'] and elapsed==z['elapsed_ns'],'arithmetic')
+                  if reason:
+                      check(z['exit_code']!=0 and z['kill_issued'] is (mode!='nonzero'),'fault')
+                      if mode=='cpu':check(cpu>400000,'cpu fault')
+                      if mode=='wall':check(elapsed>1000000000,'wall fault')
+                      continue
+                  s=r['mode_stats'][mode]
+                  t=read('r65-inner-terminal-'+mode)
+                  check(t['pid']==i['pid'] and t['boot']==i['boot'] and z['start_ns']<=i['started_ns']<=t['finished_ns']<=z['end_ns'],'interval')
+                  check(z['exit_code']==0 and z['kill_issued'] is False and not z['remaining_child_groups'],'exit')
+                  check(cpu==s['cycle_cpu_usec']<=180000000 and elapsed==s['cycle_elapsed_ns']<=240000000000,'resource')
+                  check(0<t['supervisor_cpu_usec']+z['monitor_cpu_usec']==s['combined_supervisor_cpu_usec']<=5000000,'supervisor')
+                  samples=z['samples']
+                  check(len(samples)==s['sample_count']>2,'samples')
+                  check(all(x['cgroup_cpu']['usage_usec']+x['monitor_cpu_usec']==x['total_cpu_usec']<=cpu for x in samples),'sample sum')
+                  check(all(a['sample_ns']<b['sample_ns'] and a['total_cpu_usec']<=b['total_cpu_usec'] for a,b in zip(samples,samples[1:])),'monotone')
+                  if detail:
+                      old,new=read('old-'+mode),read('fresh-'+mode)
+                      check(old['old_service_cpu_usec']+old['new_service_cpu_usec']+new['service_cpu_usec']==s['combined_service_cpu_usec']<=10000000,'service')
+                      check(old['total_cpu_usec']+new['total_cpu_usec']==s['individual_cpu_sum_usec']<=use,'subtotal')
+                  results[mode]=[cpu,elapsed,len(samples),s['combined_service_cpu_usec'],s['combined_supervisor_cpu_usec']]
+              return dict(boot=c['boot_hash'],metrics=results,projection=p)
+          if __name__=='__main__':
+              main,tree,head=sys.argv[1:]
+              reports=[audit(Path('cycle-'+role),main,tree,head,True) for role in ('independent','sandbox')]
+              check(reports[0]['boot']!=reports[1]['boot'],'boot collision')
+              print('RESOURCE_AUDIT',json.dumps(reports,sort_keys=True))
+          PY
