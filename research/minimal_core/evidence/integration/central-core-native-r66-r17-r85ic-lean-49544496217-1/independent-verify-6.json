@@ -1,0 +1,1 @@
+{"id": 10, "jsonrpc": "2.0", "result": {"content": [{"text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}", "type": "text"}], "isError": false, "structuredContent": {"axioms": ["propext", "Quot.sound"], "warnings": []}}}

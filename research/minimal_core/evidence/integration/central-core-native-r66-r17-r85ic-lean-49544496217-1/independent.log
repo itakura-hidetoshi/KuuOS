@@ -1,0 +1,32 @@
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+
+info: trial: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/3] Built Identification (403ms)
+Build completed successfully (3 jobs).
+
+'R85IC.channel_total' does not depend on any axioms
+'R85IC.flip' does not depend on any axioms
+'R85IC.null_same' does not depend on any axioms
+'R85IC.probe_equivalent' does not depend on any axioms
+'R85IC.outcome_partition' depends on axioms: [propext, Quot.sound]
+'R85IC.posterior_mass' does not depend on any axioms
+'R85IC.preserve_direction' depends on axioms: [propext, Quot.sound]
+'R85IC.fair_before_feedback' depends on axioms: [propext, Quot.sound]
+'R85IC.single_stop' depends on axioms: [propext, Quot.sound]
+'R85IC.agreement_counts' does not depend on any axioms
+'R85IC.paired_update' does not depend on any axioms
+'R85IC.transfer' does not depend on any axioms
+'R85IC.increasing_gain' does not depend on any axioms
+'R85IC.Law' does not depend on any axioms
+'R85IC.q' does not depend on any axioms
+'R85IC.weight' does not depend on any axioms
+'R85IC.mass' does not depend on any axioms
+'R85IC.Belief' does not depend on any axioms
+'R85IC.update' does not depend on any axioms
+'R85IC.mix' does not depend on any axioms
+'R85IC.pair' does not depend on any axioms
+'R85IC.uniform' does not depend on any axioms
+'R85IC.two' does not depend on any axioms
+'R85IC.best' does not depend on any axioms
+
