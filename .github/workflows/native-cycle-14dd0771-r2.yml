@@ -1,0 +1,148 @@
+name: Native 14dd0771 bounded boot R2 service
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-cycle-14dd0771-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  service:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact merged canonical source and historical verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '91dc679f373ae8343bf6f66fea7a8f3edf7d8690'
+          test "$(git hash-object research/minimal_core/integration/current_native_cycle_14dd0771_r2.py)" = '80d9eba22afc053d910b7a9d96e3415d0ec4fdfb'
+          cp research/minimal_core/integration/current_native_cycle_14dd0771_r2.py "$RUNNER_TEMP/driver.py"
+          git worktree add --detach "$RUNNER_TEMP/current-root" '14dd07719ec61e30b3207f0438999bfd8fa624d8'
+          git checkout --detach '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          test "$(git rev-parse HEAD^)" = '9821e525c9b4d382d4ed1ee0b6fd9c56e5b151bc'
+          test "$(git rev-parse HEAD^^{tree})" = '3555f8fd061eb104849d3b514c347f779718b5e3'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' '.github/workflows/central-core-native-r21-r65-r6-bounded-whole-cycle-native.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = '14dd07719ec61e30b3207f0438999bfd8fa624d8'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '546d6cc832838db839c3ef01889830eed5ae16c3'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '071957504b510c9e92544f9b7f08d1f2c5f2b318'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git worktree add --detach "$RUNNER_TEMP/r64-formal" '0f914aa760d57a98f42b0aaa0788d4da939f6ba2'
+          git worktree add --detach "$RUNNER_TEMP/r64-old-main" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r64-history" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r64-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63-fixed" '3f9b5f656eb838cc17f09e5a498a2c393de010d3'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63i-fixed" '8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea'
+          git worktree add --detach "$RUNNER_TEMP/r64-fixed" 'b0853bd367fc6470fc3efcd86a62c12a23473302'
+          git worktree add --detach "$RUNNER_TEMP/r65-r2-fixed" 'c3b62c8234866c3c432b006294d568510e51b0a6'
+          git worktree add --detach "$RUNNER_TEMP/r65-r3-fixed" '72510e08f936b67c8c8a66571576b1913bc17223'
+          git worktree add --detach "$RUNNER_TEMP/r65-r4-fixed" '01e14f85fdc5338a898bd59dab5029a30454dab1'
+          git worktree add --detach "$RUNNER_TEMP/r65-r5-fixed" '07024ea410303a8a959da3eb54755350cf51afad'
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D/reexecution/replay/crash" "$D/reexecution/replay/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          p=Path('research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py')
+          for o in (0,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          PY
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r61.zip
+          download 16568392191 r60r6.zip
+          download 16574097618 r62r1.zip
+          download 16575116970 r62r2.zip
+          download 16574134762 r62i.zip
+          download 16575659997 r63r1.zip
+          download 16578037870 r63r2.zip
+          download 16582106580 r63i.zip
+          download 16582930714 formalr1.zip
+          download 16584062674 formalr2.zip
+          download 16588835208 r64-independent.zip
+          download 16589066167 r65-r1-failure.zip
+          download 16590565811 r65-r2-failure.zip
+          download 16590263679 r65-r3-failure.zip
+          download 16596267595 r65-r4-failure.zip
+          download 16596553774 r65-r5-failure.zip
+      - name: Revalidate formal execution archive and restore canonical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-history" "$D/reexecution/replay/crash"
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' stage "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r5-fixed" "$RUNNER_TEMP/r65-r4-fixed" "$RUNNER_TEMP/r65-r3-fixed" "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r65-r2-failure.zip" "$RUNNER_TEMP/r65-r3-failure.zip" "$RUNNER_TEMP/r65-r4-failure.zip" "$RUNNER_TEMP/r65-r5-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r65-r2-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" stage "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r64-independent.zip" "$RUNNER_TEMP/r65-r1-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py" stage "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-formal" "$RUNNER_TEMP/r64-r63i-fixed" "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-r62-fixed" "$RUNNER_TEMP/r64-old-main" "$RUNNER_TEMP/r64-history" "$RUNNER_TEMP/r64-review" "$RUNNER_TEMP/r64-canonical" "$D/reexecution" "$RUNNER_TEMP/r61.zip" "$RUNNER_TEMP/r60r6.zip" "$RUNNER_TEMP/r62r1.zip" "$RUNNER_TEMP/r62r2.zip" "$RUNNER_TEMP/r62i.zip" "$RUNNER_TEMP/r63r1.zip" "$RUNNER_TEMP/r63r2.zip" "$RUNNER_TEMP/r63i.zip" "$RUNNER_TEMP/formalr1.zip" "$RUNNER_TEMP/formalr2.zip"
+      - name: Bind verified fixtures to current main and check original plus current trees
+        run: python3 -I -B "$RUNNER_TEMP/driver.py" bind
+      - name: Exact historical constructor read-through preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' archive-preflight "$RUNNER_TEMP/current-root" "$RUNNER_TEMP/r64-evidence"
+      - name: Real nested fault tests before live cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in cpu wall nonzero; do
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$R/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" outer "$F" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/r65-fault-$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          done
+          "$PY" -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' fault-preflight "$R" "$D"
+      - name: Metered exact historical key reuse and unchanged cycle verification
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in normal optimized; do
+            "$PY" -I -B "$RUNNER_TEMP/driver.py" boundary "$mode-before"
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$RUNNER_TEMP/driver.py" outer "$F" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/reexecution/replay/$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+            "$PY" -I -B "$RUNNER_TEMP/driver.py" boundary "$mode-after"
+          done
+          "$PY" -I -B "$RUNNER_TEMP/driver.py" finish "$GITHUB_WORKSPACE"
+      - name: Retain scoped evidence and failures
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          cd "$RUNNER_TEMP/r64-evidence"
+          sudo -n find . -maxdepth 1 -type f -name '*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
+          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cycle-${{ matrix.role }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+  compare:
+    needs: service
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Compare current source and both distinct service boots
+        run: |
+          python3 -I -B - <<'PY'
+          import json,os,pathlib
+          a,b=[json.loads(pathlib.Path('cycle-'+k+'/current.json').read_bytes()) for k in ['sandbox','independent']]
+          assert a.pop('boot_hash') != b.pop('boot_hash')
+          for x in (a,b):
+              x.pop('raw_result_sha256')
+              assert x['harness']==os.environ['GITHUB_SHA'] and x['main']=='14dd07719ec61e30b3207f0438999bfd8fa624d8'
+          assert a==b
+          print(a)
+          PY
