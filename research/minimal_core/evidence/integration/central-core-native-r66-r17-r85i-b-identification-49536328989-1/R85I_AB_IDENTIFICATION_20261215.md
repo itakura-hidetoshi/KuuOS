@@ -1,0 +1,36 @@
+# Central Core Native R85I-A/B • Adaptive generative model selection
+2026-12-15 JST • Copyright Hidetoshi Itakura / 板倉英俊 • Apache-2.0
+
+Research parent f90b0014c25bb2c924c6997a999468f2a4567ea1, observed main 14dd07719ec61e30b3207f0438999bfd8fa624d8. No main qualification.
+R85H 49526907817 tested 138edd721f5291c107427f7341f3d45d7aa7010d against ebe217e1144eb2e93abe5e42072f61c80a16f278. Preserve NO_CHANGE. First-three hits 8→6, Brier 1/4→1159/3840, setup plus probes 57.315/59.904 ms vs 14.691520 ms. Synthetic matched/null/reversed hits 911/788/695 vs 816. These motivate hypotheses only.
+
+## Literature review and limits of transfer
+- [Hoeting et al., BMA](https://www.stat.colostate.edu/~jah/papers/statsci.pdf). Mix conditional predictions with posterior masses. Requires coherent marginal likelihoods on the same observations. No protection against an omitted law.
+- [Ross et al., Bayes-adaptive POMDP](https://www.cs.cmu.edu/~sross1/publications/Ross-NIPS07-BAPOMDP.pdf). Augment hidden state with model uncertainty. Here enumerate a finite joint belief, with no claim that actual Native histories are Markov.
+- [Chaloner & Verdinelli](https://doi.org/10.1214/ss/1177009939). Design by prior expected utility. Model information is a separate diagnostic unless explicitly priced.
+- [Da Costa et al.](https://pubmed.ncbi.nlm.nih.gov/33343039/). Couple inference, planning and learning. Distinguish within-episode latent inference from slower model learning. No general Bellman/expected-free-energy identity.
+- [Friston & Penny](https://www.sciencedirect.com/science/article/pii/S1053811911003417). Reduction needs a compatible full model and prior restriction. Retain signed channels explicitly. No pruning by weight or assumed free-energy shortcut.
+- [Kleijn & van der Vaart](https://doi.org/10.1214/009053606000000029). Even concentration under misspecification can favor a proxy. No asymptotic guarantee for selected, dependent traces. Test out-of-family drift.
+- [Berger](https://www2.stat.duke.edu/~berger/papers/overview.html). Vary priors and costs. Evaluate worst fixed law per complete policy, avoiding silent switch to an adversary changing law at every node.
+- [Hay et al.](https://arxiv.org/abs/1207.5879). Charge computation and allow stopping. Include planning and cache setup even if no probe is taken.
+- [Golovin & Krause](https://ed.aaai.org/Papers/JAIR/Vol42/JAIR4212.pdf). Greedy guarantees require appropriate diminishing returns and monotonicity. For utility of guessing M, a target alone gives zero gain, after X=1 its expected gain is 1/12. Thus adaptive diminishing returns fails here.
+- [Adams & MacKay](https://arxiv.org/abs/0710.3742). Compare a run-length posterior with fixed hazard at episode boundaries and fresh segment priors. Hazard and segment independence need validation. No retrospective reset using hidden change times.
+
+## Identification before intervention
+Match the R85H synthetic channel, not an asserted law for archived evidence.
+Within an episode M ∈ {+1,0,−1} is shared, independent of iid fair signs H_i for three axes. Initially uniform M. Conditional independent signed probes X and noisy scored outcomes Y on i have
+P(X=x|m,h)=(2+xmh)/4, P(Y=y|m,h)=(2+yh)/4.
+For an ordered transcript, sum the product of these factors over h with weight 1/2 per axis, then multiply across axes conditional on m. Do not multiply marginal episode posteriors. For each new event multiply the joint mass once and normalize by positive total. Across independent fresh episodes carry only the M marginal when stationarity is assumed.
+
+With probes only, h↦−h on all axes bijects + and − summands. A predictable sampling/stopping policy common to all worlds supplies identical factors at each fixed prefix. Thus even adaptive probe transcripts preserve prior directional odds. Under equal directional weights every next target remains marginally fair before feedback. Unequal weights can tilt predictions without identifying direction. Asymmetric known P(H=+)=3/4 breaks symmetry (first probe 5/8 vs 3/8), an assumption requiring external calibration. Informative missingness or privileged stopping invalidates cancellation.
+
+Repeated probes on one axis separate null in distribution (agreement 5/8 vs 1/2). On distinct fresh axes they cannot. A same-axis (X,Y) pair agrees with probabilities 5/8,1/2,3/8 respectively. One agreement gives posterior (5,4,3)/12, not certainty. Across independent paired episodes the three laws are distinct. No guaranteed consistency from repeatedly measuring one fixed latent sign pair. A balanced probe or target count cancels local direction evidence. Opposite evidence on another axis can cancel globally.
+A target on a different axis alone cannot orient a probe. But after two positive probes on distinct axes and a positive outcome on the first, the second target has probability 25/48. Thus pre-feedback fairness alone does not justify stopping over multiple decisions.
+
+## Causal and resource contract for later stages
+State holds joint mass, immutable parent and event IDs, availability time, pending scored targets, obligations, remaining CPU ns and probe cap. Reject duplicate physical evidence including aliases, future labels and stale root. Bind prediction before reveal. NO_DATA is neutral only under ignorable censoring, otherwise HOLD pending a missingness model. No observational evidence licenses writes. Record before/after distributions, costs, rejected proposals and replay hashes. Roll back via a new child pointing to a verified snapshot, retaining adverse data.
+
+Stop probing means execute remaining scored choices with causal feedback. At horizon zero return terminal utility. Compare stop to each feasible expected continuation less λ times charged ns. Decrement integer budget by reserved ns, reconcile with metered CPU and halt on overrun. λ in hits/ns is a sensitivity parameter. Tie → stop. Only for one terminal hit with symmetric weights, no feedback and positive cost do probes strictly lose by fairness. Track I(M;data) and conditional I(H;data|M) separately without adding them to hits. Freeze structural promotion under observational equivalence. Continue inference with the mixture.
+
+## Gates
+B requires exact rational enumeration through five probes and two targets per single axis, independent count formula, joint-axis checks, cancellation, asymmetric and causal negative controls. Fail closed. C next formalizes finite mass normalization, swap symmetry and bounded stopping. D runtime only after C. E must freeze seed commitment, samples, λ grid and thresholds before generating fresh worlds. Compare no probe, balanced, frozen H, mixture, adaptive, robust and known-law reference under equal caps and separate matched-count replays (retrospective only). Include sparse, switched, null, inverted, variable-cost and omitted channels. Old eight regression only. Require positive paired net improvement over no probes in every preregistered stratum with simultaneous lower bounds above zero, no Brier/log loss or hit regression and no CPU violations including cold setup. Otherwise NO_CHANGE. Report regret, overconfidence, unused probes, stops, RSS, replay and rollback. F requires reversible Native integration and separate authority. No runtime or production change here.

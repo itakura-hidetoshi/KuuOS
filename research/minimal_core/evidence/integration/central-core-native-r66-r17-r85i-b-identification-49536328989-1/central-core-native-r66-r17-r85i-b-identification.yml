@@ -1,0 +1,235 @@
+name: Central Core Native R85IB finite model identification
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: ['.github/workflows/central-core-native-r66-r17-r85i-b-identification.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  BRANCH: research/minimal-core-v9-r17-native-cycle-20261208
+  PARENT: f90b0014c25bb2c924c6997a999468f2a4567ea1
+  MAIN: 14dd07719ec61e30b3207f0438999bfd8fa624d8
+  CAND: research/minimal_core/integration/r85d_candidate.py
+  SCRIPT: research/minimal_core/integration/r85i_b_identification.py
+  DESIGN: research/minimal_core/design/R85I_AB_IDENTIFICATION_20261215.md
+  WF: .github/workflows/central-core-native-r66-r17-r85i-b-identification.yml
+  REPAIR: research/minimal_core/integration/r66_r17_r33_artifact_reaudit_r2.py
+  R40: research/minimal_core/integration/r66_r17_r40_native_active_self_organization.py
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    env:
+      ARM: sandbox
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify inputs and evaluate paired trials
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85ib-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SCRIPT" "$DESIGN" "$WF" | sort)"
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git hash-object "$SCRIPT")" = c4b9facd7a005c5d172f1f4d799def433e1474a0
+          test "$(git hash-object "$CAND")" = 422102830ddded920d45dd13baca79b0af1c28e3
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_marginal_computation_v0_45.py)" = f404dda85411cc00616f878340194419f15ddf4a
+          cat /proc/sys/kernel/random/boot_id > "$E/$ARM.boot"
+          printf '%s\n' "$GITHUB_SHA" "$RUNNER_NAME" "$(git hash-object "$SCRIPT")" > "$E/$ARM.identity"
+          python3 --version > "$E/$ARM.version"
+          if [ "$ARM" = independent ]; then flags=(-O); else flags=(); fi
+          python3 -I -B "${flags[@]}" "$SCRIPT" "$ARM" "$E" 2>&1 | tee "$E/$ARM.log"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: trial-sandbox
+          path: ${{ runner.temp }}/r85ib-evidence
+          if-no-files-found: error
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    env:
+      ARM: independent
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify inputs and evaluate paired trials
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85ib-evidence"; mkdir -p "$E"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$SCRIPT" "$DESIGN" "$WF" | sort)"
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git hash-object "$SCRIPT")" = c4b9facd7a005c5d172f1f4d799def433e1474a0
+          test "$(git hash-object "$CAND")" = 422102830ddded920d45dd13baca79b0af1c28e3
+          test "$(git hash-object runtime/kuuos_native_active_self_organization_marginal_computation_v0_45.py)" = f404dda85411cc00616f878340194419f15ddf4a
+          cat /proc/sys/kernel/random/boot_id > "$E/$ARM.boot"
+          printf '%s\n' "$GITHUB_SHA" "$RUNNER_NAME" "$(git hash-object "$SCRIPT")" > "$E/$ARM.identity"
+          python3 --version > "$E/$ARM.version"
+          if [ "$ARM" = independent ]; then flags=(-O); else flags=(); fi
+          python3 -I -B "${flags[@]}" "$SCRIPT" "$ARM" "$E" 2>&1 | tee "$E/$ARM.log"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: trial-independent
+          path: ${{ runner.temp }}/r85ib-evidence
+          if-no-files-found: error
+  evidence:
+    needs: [sandbox, independent]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        id: bind
+        with:
+          pattern: trial-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/r85ib-evidence
+      - name: Compare source, runner, interpreter and trace hashes
+        id: measure
+        env:
+          SB: ${{ needs.sandbox.result }}
+          IND: ${{ needs.independent.result }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85ib-evidence"
+          test "$SB" = success && test "$IND" = success || exit 1
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          for arm in sandbox independent; do
+            test "$(head -1 "$E/$arm.identity")" = "$GITHUB_SHA"
+            test "$(tail -1 "$E/$arm.identity")" = "$(git hash-object "$SCRIPT")"
+            test -s "$E/$arm.boot"
+          done
+          test "$(cat "$E/sandbox.boot")" != "$(cat "$E/independent.boot")"
+          test "$(sed -n 2p "$E/sandbox.identity")" != "$(sed -n 2p "$E/independent.identity")"
+          for ext in json version; do cmp "$E/sandbox.$ext" "$E/independent.$ext"; done
+          python3 -I -B "$SCRIPT" audit "$E"
+          cp "$SCRIPT" "$DESIGN" "$WF" "$CAND" "$E/"
+      - name: Persist diagnostic evidence or obstruction append-only
+        id: persist
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIND: ${{ steps.bind.outcome }}
+          REPLICATE: ${{ needs.sandbox.result }}
+          MEASURE: ${{ steps.measure.outcome }}
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/r85ib-evidence"; mkdir -p "$E"
+          python3 - "$E" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);steps={k:os.environ[k] for k in ("BIND","REPLICATE","MEASURE")}
+          ok=all(v=="success" for v in steps.values())
+          files={q.relative_to(p).as_posix():hashlib.sha256(q.read_bytes()).hexdigest() for q in p.rglob("*") if q.is_file()}
+          receipt=dict(status="R85IB_DIAGNOSTIC_PASS" if ok else "R85IB_DIAGNOSTIC_FAILURE",steps=steps,tested_head=os.environ["GITHUB_SHA"],
+              run_id=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],runner=os.environ["RUNNER_NAME"],files=files,
+              production_activation=False,authority=False,adoption=False,performance_certified=False,independent_runner_certified=False,actual_full_runtime_measured=False,real_cost_calibration="NO_DATA" if ok else "NO_DATA")
+          with (p/"receipt.json").open("x") as f:json.dump(receipt,f,sort_keys=True);f.write("\n")
+          PY
+          D="research/minimal_core/evidence/integration/central-core-native-r66-r17-r85i-b-identification-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$E"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: retain R85IB trial or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "directory=$D" >> "$GITHUB_OUTPUT"
+          echo "tree=$(git rev-parse "HEAD:$D")" >> "$GITHUB_OUTPUT"
+          python3 - "$E/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R85IB_DIAGNOSTIC_PASS":raise ValueError("diagnostic failure")
+          PY
+      - uses: actions/upload-artifact@v6
+        id: artifact
+        if: always()
+        with:
+          name: central-core-native-r66-r17-r85i-b-identification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r85ib-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Re-download and compare diagnostic ZIP with stored Git bytes
+        id: finalzip
+        if: always() && steps.artifact.outcome == 'success' && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r85ib-final"; mkdir -p "$F"
+          python3 -I -B "$REPAIR" download "$ARTIFACT" "$RUNNER_TEMP/r85ib-output.zip" "$F/download.json"
+          python3 -I -B "$R40" final "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r85ib-output.zip" "$COMMIT" "$DIRECTORY" "$TREE" "$DIGEST" "$F/final-zip-audit.json"
+      - name: Persist final diagnostic receipt
+        if: always() && steps.persist.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERSIST: ${{ steps.persist.outcome }}
+          UPLOAD: ${{ steps.artifact.outcome }}
+          FINALZIP: ${{ steps.finalzip.outcome }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-id }}
+          DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          COMMIT: ${{ steps.persist.outputs.commit }}
+          DIRECTORY: ${{ steps.persist.outputs.directory }}
+          TREE: ${{ steps.persist.outputs.tree }}
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/r85ib-final"; mkdir -p "$F"
+          D="$DIRECTORY-final-audit"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"; echo "::add-mask::$AUTH"
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$COMMIT"
+          OBSERVED_MAIN="$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)"; export OBSERVED_MAIN
+          python3 - "$F" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          f=Path(sys.argv[1]);d=Path(os.environ["DIRECTORY"]);p=json.loads((d/"receipt.json").read_bytes())
+          st={k:os.environ[k] for k in ("PERSIST","UPLOAD","FINALZIP")};h=os.environ["DIGEST"].removeprefix("sha256:")
+          ok=p["status"]=="R85IB_DIAGNOSTIC_PASS" and all(v=="success" for v in st.values()) and os.environ["OBSERVED_MAIN"]==os.environ["MAIN"]
+          if ok:
+              a=json.loads((f/"final-zip-audit.json").read_bytes())
+              ok=(a["status"]=="R37_UPLOADED_ZIP_PASS" and a["crc_pass"] and a["all_git_zip_bytes_equal"] and a["reconstructed_subtree_equal"]
+                  and a["git_commit"]==os.environ["COMMIT"] and a["git_subtree"]==os.environ["TREE"] and a["zip_sha256"]==h and a["exact_member_count"]==len(p["files"])+1)
+          files={q.relative_to(f).as_posix():hashlib.sha256(q.read_bytes()).hexdigest() for q in f.rglob("*") if q.is_file()}
+          z=dict(status="R85IB_TRIAL_PASS" if ok else "R85IB_TRIAL_FAILURE",steps=st,artifact_id=os.environ["ARTIFACT"],artifact_digest=h,
+              evidence_commit=os.environ["COMMIT"],evidence_tree=os.environ["TREE"],files=files,tested_head=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+              observed_main=os.environ["OBSERVED_MAIN"],runner=os.environ["RUNNER_NAME"],production_activation=False,authority=False,adoption=False,performance_certified=False,
+              bounded_decision=json.loads((d/"qualification.json").read_bytes())["decision"] if ok else "HOLD",independent_runner_certified=ok,actual_full_runtime_measured=False,real_cost_calibration="NO_DATA" if ok else "NO_DATA")
+          with (f/"receipt.json").open("x") as g:json.dump(z,g,sort_keys=True);g.write("\n")
+          PY
+          test ! -e "$D"; mkdir -p "$D"; cp -r "$F"/. "$D"/
+          git add -- "$D"
+          test "$(git diff --cached --name-status | cut -f1 | sort -u)" = A
+          git commit -m 'research: retain R85IB final ZIP receipt or obstruction'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          python3 - "$F/receipt.json" <<'PY'
+          import json,sys
+          if json.load(open(sys.argv[1]))["status"]!="R85IB_TRIAL_PASS":raise ValueError("final diagnostic failure")
+          PY
