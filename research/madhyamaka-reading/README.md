@@ -286,3 +286,4 @@
 - 14.05：[他としての規定と、成立を支える条件](readings/14-05.md)・[Lean単体検査](verification/14-05-lean-web-01.md)。
 - 14.06：[定異の反駁と、世間での区別](readings/14-06.md)・[Lean単体検査](verification/14-06-lean-web-01.md)。
 - 14.07：[既判定と最初の根拠、同と異の射程](readings/14-07.md)・[Lean単体検査](verification/14-07-lean-web-01.md)。
+- 14.08：[合の成立と、合に依る役割](readings/14-08.md)・[Lean単体検査](verification/14-08-lean-web-01.md)。観合品章末。
