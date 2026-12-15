@@ -1,0 +1,6 @@
+sandbox.lean:39:4: error: No goals to be solved
+'R85B2.step_exact' does not depend on any axioms
+'R85B2.schedule_exact' depends on axioms: [sorryAx]
+'R85B2.incomplete_key_obstruction' does not depend on any axioms
+'R85B2.best_spec' depends on axioms: [propext, Quot.sound]
+'R85B2.optimal' depends on axioms: [propext, Quot.sound]
