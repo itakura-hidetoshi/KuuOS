@@ -282,3 +282,4 @@
 - 14.01：[二者共存と三者共存](readings/14-01.md)・[Lean単体検査](verification/14-01-lean-web-01.md)。
 - 14.02：[無合の類推と反映条件](readings/14-02.md)・[Lean単体検査](verification/14-02-lean-web-01.md)。
 - 14.03：[異相と合の必要条件](readings/14-03.md)・[Lean単体検査](verification/14-03-lean-web-01.md)。
+- 14.04：[無異相の射程と二項関係](readings/14-04.md)・[Lean単体検査](verification/14-04-lean-web-01.md)。
