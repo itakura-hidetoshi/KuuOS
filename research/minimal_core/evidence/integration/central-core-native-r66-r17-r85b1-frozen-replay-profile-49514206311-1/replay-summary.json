@@ -1,0 +1,527 @@
+{
+  "actual_full_runtime_measured": false,
+  "adoption": false,
+  "all_historical_journal_hashes_matched": true,
+  "authority": false,
+  "external_observation": false,
+  "full_events": 746496,
+  "full_histories": 27648,
+  "performance_certified": false,
+  "profile_workers": 2,
+  "real_cost_calibration": "NO_DATA",
+  "repeated_subset_workers": 10,
+  "run_id": "49514206311",
+  "status": "R85B1_FROZEN_OFFLINE_REPLAY_PASS",
+  "subset_matches_full": true,
+  "summary": {
+    "R83": {
+      "full": {
+        "block": 0,
+        "events": 373248,
+        "file": "r83-full-0.json",
+        "histories": 13824,
+        "history_sha256": "17a3a9ac7daed6549f01f9692a61ed0355dda7c5f6c0b00d77be0d0ee4d78185",
+        "kind": "full",
+        "peak_rss_kib": 141028,
+        "phase_totals": {
+          "comparison_hash": {
+            "cpu_ns": 3882834896,
+            "wall_ns": 3885465361
+          },
+          "preparation": {
+            "cpu_ns": 695963789,
+            "wall_ns": 696090059
+          },
+          "runtime": {
+            "cpu_ns": 41998191025,
+            "wall_ns": 42007998187
+          }
+        },
+        "runtime": "R83",
+        "sha256": "0e2a0eb7f2c9d9e0ea842601e959cb3239f0e010242550842ea7a8e010c13518",
+        "subprocess_wall_ns": 47128943509,
+        "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+      },
+      "profile": {
+        "block": 0,
+        "events": 31104,
+        "file": "r83-profile-0.json",
+        "histories": 1152,
+        "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+        "kind": "profile",
+        "peak_rss_kib": 106488,
+        "phase_totals": {
+          "comparison_hash": {
+            "cpu_ns": 344932472,
+            "wall_ns": 345148097
+          },
+          "preparation": {
+            "cpu_ns": 707708306,
+            "wall_ns": 707817111
+          },
+          "runtime": {
+            "cpu_ns": 14597061318,
+            "wall_ns": 14598561047
+          }
+        },
+        "runtime": "R83",
+        "sha256": "802060161eef49b9ad53d8fba2860de6d607817f2ddc6883482e117a07a4303d",
+        "subprocess_wall_ns": 15929093155,
+        "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+      },
+      "subset_cpu_median_ns": 4079128219,
+      "subset_cpu_ns": [
+        4079128219,
+        4129129368,
+        4117423434,
+        4070192835,
+        4065868118
+      ]
+    },
+    "R84": {
+      "full": {
+        "block": 0,
+        "events": 373248,
+        "file": "r84-full-0.json",
+        "histories": 13824,
+        "history_sha256": "ab1936ac1c28edae3e8df95533937bf2c0f5b9f1f5656f3e0a29611e417a2163",
+        "kind": "full",
+        "peak_rss_kib": 176028,
+        "phase_totals": {
+          "comparison_hash": {
+            "cpu_ns": 15363421725,
+            "wall_ns": 15373303541
+          },
+          "preparation": {
+            "cpu_ns": 588023037,
+            "wall_ns": 588060982
+          },
+          "runtime": {
+            "cpu_ns": 125516288017,
+            "wall_ns": 125538723843
+          }
+        },
+        "runtime": "R84",
+        "sha256": "1428a1386c0fc4bc2a239528b2c2ed5f2d5bbbadac54b8a9c1fa7e4214a8cb79",
+        "subprocess_wall_ns": 142549007159,
+        "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+      },
+      "profile": {
+        "block": 0,
+        "events": 31104,
+        "file": "r84-profile-0.json",
+        "histories": 1152,
+        "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+        "kind": "profile",
+        "peak_rss_kib": 117452,
+        "phase_totals": {
+          "comparison_hash": {
+            "cpu_ns": 1312320530,
+            "wall_ns": 1313052023
+          },
+          "preparation": {
+            "cpu_ns": 794494556,
+            "wall_ns": 794603482
+          },
+          "runtime": {
+            "cpu_ns": 39751685433,
+            "wall_ns": 39754815379
+          }
+        },
+        "runtime": "R84",
+        "sha256": "191865154fecd464f808b450fee59b871f2e5abac51520331bf7aa4ae9253714",
+        "subprocess_wall_ns": 42264936030,
+        "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+      },
+      "subset_cpu_median_ns": 11452658574,
+      "subset_cpu_ns": [
+        11529135906,
+        11452658574,
+        11514549851,
+        11414465221,
+        11414453223
+      ]
+    }
+  },
+  "tested_head": "e2d70ff65f95477238a139cfa839e594bd828972",
+  "workers": [
+    {
+      "block": 0,
+      "events": 373248,
+      "file": "r84-full-0.json",
+      "histories": 13824,
+      "history_sha256": "ab1936ac1c28edae3e8df95533937bf2c0f5b9f1f5656f3e0a29611e417a2163",
+      "kind": "full",
+      "peak_rss_kib": 176028,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 15363421725,
+          "wall_ns": 15373303541
+        },
+        "preparation": {
+          "cpu_ns": 588023037,
+          "wall_ns": 588060982
+        },
+        "runtime": {
+          "cpu_ns": 125516288017,
+          "wall_ns": 125538723843
+        }
+      },
+      "runtime": "R84",
+      "sha256": "1428a1386c0fc4bc2a239528b2c2ed5f2d5bbbadac54b8a9c1fa7e4214a8cb79",
+      "subprocess_wall_ns": 142549007159,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 0,
+      "events": 373248,
+      "file": "r83-full-0.json",
+      "histories": 13824,
+      "history_sha256": "17a3a9ac7daed6549f01f9692a61ed0355dda7c5f6c0b00d77be0d0ee4d78185",
+      "kind": "full",
+      "peak_rss_kib": 141028,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 3882834896,
+          "wall_ns": 3885465361
+        },
+        "preparation": {
+          "cpu_ns": 695963789,
+          "wall_ns": 696090059
+        },
+        "runtime": {
+          "cpu_ns": 41998191025,
+          "wall_ns": 42007998187
+        }
+      },
+      "runtime": "R83",
+      "sha256": "0e2a0eb7f2c9d9e0ea842601e959cb3239f0e010242550842ea7a8e010c13518",
+      "subprocess_wall_ns": 47128943509,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 0,
+      "events": 31104,
+      "file": "r83-subset-0.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "subset",
+      "peak_rss_kib": 106484,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 317930838,
+          "wall_ns": 318128527
+        },
+        "preparation": {
+          "cpu_ns": 627693157,
+          "wall_ns": 627735152
+        },
+        "runtime": {
+          "cpu_ns": 4079128219,
+          "wall_ns": 4079935105
+        }
+      },
+      "runtime": "R83",
+      "sha256": "54dc7ed6093fda6ed2b29ffdf9e1307f54f8a41cd01843490a82946b9f714dcd",
+      "subprocess_wall_ns": 5298025852,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 0,
+      "events": 31104,
+      "file": "r84-subset-0.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "subset",
+      "peak_rss_kib": 117424,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1261309911,
+          "wall_ns": 1262072882
+        },
+        "preparation": {
+          "cpu_ns": 816186005,
+          "wall_ns": 816238926
+        },
+        "runtime": {
+          "cpu_ns": 11529135906,
+          "wall_ns": 11530913847
+        }
+      },
+      "runtime": "R84",
+      "sha256": "d1af6c96a50b3d151b05f25eb210f96ccb388fe8994152a5f79ec446fb222f4f",
+      "subprocess_wall_ns": 14011703453,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 1,
+      "events": 31104,
+      "file": "r83-subset-1.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "subset",
+      "peak_rss_kib": 106472,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 319808725,
+          "wall_ns": 320018845
+        },
+        "preparation": {
+          "cpu_ns": 633598879,
+          "wall_ns": 633668416
+        },
+        "runtime": {
+          "cpu_ns": 4129129368,
+          "wall_ns": 4129885919
+        }
+      },
+      "runtime": "R83",
+      "sha256": "97810a1b2f3e43c71dbbe7df52d4471d9c055f508b7e3acbe7c2688cac0e2c8c",
+      "subprocess_wall_ns": 5356040725,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 1,
+      "events": 31104,
+      "file": "r84-subset-1.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "subset",
+      "peak_rss_kib": 117360,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1256668992,
+          "wall_ns": 1257404822
+        },
+        "preparation": {
+          "cpu_ns": 813824274,
+          "wall_ns": 813881512
+        },
+        "runtime": {
+          "cpu_ns": 11452658574,
+          "wall_ns": 11454344526
+        }
+      },
+      "runtime": "R84",
+      "sha256": "4b4736e15cf9dc797cca6e88a906321ee82ac9a52ae0af9b179198a5bb357bb1",
+      "subprocess_wall_ns": 13917700266,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 2,
+      "events": 31104,
+      "file": "r84-subset-2.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "subset",
+      "peak_rss_kib": 117464,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1259893548,
+          "wall_ns": 1260712943
+        },
+        "preparation": {
+          "cpu_ns": 825177571,
+          "wall_ns": 825320045
+        },
+        "runtime": {
+          "cpu_ns": 11514549851,
+          "wall_ns": 11516356738
+        }
+      },
+      "runtime": "R84",
+      "sha256": "6eefcde82b7aa1479d655694715e01f12ee625ec826dbcb5e1d784dce680dc0c",
+      "subprocess_wall_ns": 14012886513,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 2,
+      "events": 31104,
+      "file": "r83-subset-2.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "subset",
+      "peak_rss_kib": 106492,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 319976569,
+          "wall_ns": 320197405
+        },
+        "preparation": {
+          "cpu_ns": 637220673,
+          "wall_ns": 637282557
+        },
+        "runtime": {
+          "cpu_ns": 4117423434,
+          "wall_ns": 4118266475
+        }
+      },
+      "runtime": "R83",
+      "sha256": "f17531c3d6b2d871437cc316a0ed144b828a1ff8259735f733cd17ed0657b539",
+      "subprocess_wall_ns": 5349813081,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 3,
+      "events": 31104,
+      "file": "r84-subset-3.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "subset",
+      "peak_rss_kib": 117572,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1253237665,
+          "wall_ns": 1254018175
+        },
+        "preparation": {
+          "cpu_ns": 807316157,
+          "wall_ns": 807378982
+        },
+        "runtime": {
+          "cpu_ns": 11414465221,
+          "wall_ns": 11416008523
+        }
+      },
+      "runtime": "R84",
+      "sha256": "9ebc65b52dfae6aee546391d202add6233599b8a9ef2d47edd36991e5e1cdd6b",
+      "subprocess_wall_ns": 13872397204,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 3,
+      "events": 31104,
+      "file": "r83-subset-3.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "subset",
+      "peak_rss_kib": 106408,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 318151674,
+          "wall_ns": 318368953
+        },
+        "preparation": {
+          "cpu_ns": 616421716,
+          "wall_ns": 616461306
+        },
+        "runtime": {
+          "cpu_ns": 4070192835,
+          "wall_ns": 4070951770
+        }
+      },
+      "runtime": "R83",
+      "sha256": "45fb9eeb9fd8c275ecbef3e6bbb49684b1a190015e9a7dad681680725c0d1f1e",
+      "subprocess_wall_ns": 5269002293,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 4,
+      "events": 31104,
+      "file": "r83-subset-4.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "subset",
+      "peak_rss_kib": 106456,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 317967261,
+          "wall_ns": 318178341
+        },
+        "preparation": {
+          "cpu_ns": 613207812,
+          "wall_ns": 613256624
+        },
+        "runtime": {
+          "cpu_ns": 4065868118,
+          "wall_ns": 4066557900
+        }
+      },
+      "runtime": "R83",
+      "sha256": "4b08538e7cf7c545e2f20949d6d9574671cb2bf2f951fc64d6d6d23a18d2b04a",
+      "subprocess_wall_ns": 5257579375,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    },
+    {
+      "block": 4,
+      "events": 31104,
+      "file": "r84-subset-4.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "subset",
+      "peak_rss_kib": 117524,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1261242510,
+          "wall_ns": 1262032844
+        },
+        "preparation": {
+          "cpu_ns": 814454045,
+          "wall_ns": 814526050
+        },
+        "runtime": {
+          "cpu_ns": 11414453223,
+          "wall_ns": 11416005096
+        }
+      },
+      "runtime": "R84",
+      "sha256": "414668845ce1bd5fdd598e053f959d4e9632c15ab4d4ac4ef966040a126b6043",
+      "subprocess_wall_ns": 13865297157,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 0,
+      "events": 31104,
+      "file": "r84-profile-0.json",
+      "histories": 1152,
+      "history_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc",
+      "kind": "profile",
+      "peak_rss_kib": 117452,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 1312320530,
+          "wall_ns": 1313052023
+        },
+        "preparation": {
+          "cpu_ns": 794494556,
+          "wall_ns": 794603482
+        },
+        "runtime": {
+          "cpu_ns": 39751685433,
+          "wall_ns": 39754815379
+        }
+      },
+      "runtime": "R84",
+      "sha256": "191865154fecd464f808b450fee59b871f2e5abac51520331bf7aa4ae9253714",
+      "subprocess_wall_ns": 42264936030,
+      "subset_sha256": "aaebc0d49561d649815fa1c675c36d3553f08305c2a62113ae97c322e3056cbc"
+    },
+    {
+      "block": 0,
+      "events": 31104,
+      "file": "r83-profile-0.json",
+      "histories": 1152,
+      "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+      "kind": "profile",
+      "peak_rss_kib": 106488,
+      "phase_totals": {
+        "comparison_hash": {
+          "cpu_ns": 344932472,
+          "wall_ns": 345148097
+        },
+        "preparation": {
+          "cpu_ns": 707708306,
+          "wall_ns": 707817111
+        },
+        "runtime": {
+          "cpu_ns": 14597061318,
+          "wall_ns": 14598561047
+        }
+      },
+      "runtime": "R83",
+      "sha256": "802060161eef49b9ad53d8fba2860de6d607817f2ddc6883482e117a07a4303d",
+      "subprocess_wall_ns": 15929093155,
+      "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+    }
+  ]
+}

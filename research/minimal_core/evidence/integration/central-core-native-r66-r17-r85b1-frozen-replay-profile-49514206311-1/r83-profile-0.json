@@ -1,0 +1,2925 @@
+{
+  "adoption": false,
+  "authority": false,
+  "environment": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "events": 31104,
+  "external_observation": false,
+  "final_cache": {
+    "options": {
+      "currsize": 58598,
+      "hits": 221343,
+      "maxsize": 262144,
+      "misses": 58598
+    },
+    "saving": {
+      "currsize": 82205,
+      "hits": 93589,
+      "maxsize": 262144,
+      "misses": 82205
+    }
+  },
+  "full_aggregate_matched": false,
+  "full_native_cycle_executed": false,
+  "histories": 1152,
+  "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac",
+  "initial_cache": {
+    "options": {
+      "currsize": 0,
+      "hits": 0,
+      "maxsize": 262144,
+      "misses": 0
+    },
+    "saving": {
+      "currsize": 0,
+      "hits": 0,
+      "maxsize": 262144,
+      "misses": 0
+    }
+  },
+  "initialization": {
+    "cpu_ns": 82163375,
+    "wall_ns": 82180110
+  },
+  "kind": "profile",
+  "mode_costs": {
+    "NET_MYOPIC:16:0": "4043",
+    "NET_MYOPIC:16:1/10": "23244/5",
+    "NET_MYOPIC:16:1/1000": "506096/125",
+    "NET_MYOPIC:16:1/400": "202871/50",
+    "NET_MYOPIC:1:0": "648",
+    "NET_MYOPIC:1:1/10": "648",
+    "NET_MYOPIC:1:1/1000": "648",
+    "NET_MYOPIC:1:1/400": "648",
+    "NET_MYOPIC:2:0": "1296",
+    "NET_MYOPIC:2:1/10": "1404",
+    "NET_MYOPIC:2:1/1000": "163053/125",
+    "NET_MYOPIC:2:1/400": "65853/50",
+    "NET_MYOPIC:32:0": "6620",
+    "NET_MYOPIC:32:1/10": "35984/5",
+    "NET_MYOPIC:32:1/1000": "828221/125",
+    "NET_MYOPIC:32:1/400": "331721/50",
+    "NET_MYOPIC:4:0": "2029",
+    "NET_MYOPIC:4:1/10": "13312/5",
+    "NET_MYOPIC:4:1/1000": "1017449/500",
+    "NET_MYOPIC:4:1/400": "408749/200",
+    "NET_MYOPIC:8:0": "2813",
+    "NET_MYOPIC:8:1/10": "34971/10",
+    "NET_MYOPIC:8:1/1000": "2818943/1000",
+    "NET_MYOPIC:8:1/400": "1131143/400",
+    "NET_PREDICTIVE:16:0": "4044",
+    "NET_PREDICTIVE:16:1/10": "12837/2",
+    "NET_PREDICTIVE:16:1/1000": "4065177/1000",
+    "NET_PREDICTIVE:16:1/400": "1638777/400",
+    "NET_PREDICTIVE:1:0": "648",
+    "NET_PREDICTIVE:1:1/10": "648",
+    "NET_PREDICTIVE:1:1/1000": "648",
+    "NET_PREDICTIVE:1:1/400": "648",
+    "NET_PREDICTIVE:2:0": "1311",
+    "NET_PREDICTIVE:2:1/10": "1728",
+    "NET_PREDICTIVE:2:1/1000": "333203/250",
+    "NET_PREDICTIVE:2:1/400": "548689/400",
+    "NET_PREDICTIVE:32:0": "6620",
+    "NET_PREDICTIVE:32:1/10": "87377/10",
+    "NET_PREDICTIVE:32:1/1000": "6641177/1000",
+    "NET_PREDICTIVE:32:1/400": "2669177/400",
+    "NET_PREDICTIVE:4:0": "2063",
+    "NET_PREDICTIVE:4:1/10": "23172/5",
+    "NET_PREDICTIVE:4:1/1000": "417537/200",
+    "NET_PREDICTIVE:4:1/400": "846413/400",
+    "NET_PREDICTIVE:8:0": "2752",
+    "NET_PREDICTIVE:8:1/10": "52579/10",
+    "NET_PREDICTIVE:8:1/1000": "554449/200",
+    "NET_PREDICTIVE:8:1/400": "1121349/400"
+  },
+  "mode_counts": {
+    "NET_MYOPIC:16:0": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 1,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1467,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1345
+    },
+    "NET_MYOPIC:16:1/10": {
+      "acquired": 163,
+      "bound_stops": 0,
+      "cost_stops": 3,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1460,
+      "ranking_rounds": 1463,
+      "reused": 485,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1374
+    },
+    "NET_MYOPIC:16:1/1000": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 1,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1467,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1345
+    },
+    "NET_MYOPIC:16:1/400": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 1,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1467,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1345
+    },
+    "NET_MYOPIC:1:0": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:1:1/10": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:1:1/1000": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:1:1/400": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:2:0": {
+      "acquired": 648,
+      "bound_stops": 0,
+      "cost_stops": 624,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 624,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:2:1/10": {
+      "acquired": 648,
+      "bound_stops": 408,
+      "cost_stops": 216,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 216,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 432,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:2:1/1000": {
+      "acquired": 648,
+      "bound_stops": 0,
+      "cost_stops": 624,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 624,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:2:1/400": {
+      "acquired": 648,
+      "bound_stops": 0,
+      "cost_stops": 624,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 624,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 8424
+    },
+    "NET_MYOPIC:32:0": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_MYOPIC:32:1/10": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_MYOPIC:32:1/1000": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_MYOPIC:32:1/400": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_MYOPIC:4:0": {
+      "acquired": 278,
+      "bound_stops": 0,
+      "cost_stops": 182,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 73,
+      "obstructed_target": 145,
+      "probes": 917,
+      "ranking_rounds": 1099,
+      "reused": 370,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 3022
+    },
+    "NET_MYOPIC:4:1/10": {
+      "acquired": 350,
+      "bound_stops": 0,
+      "cost_stops": 256,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 53,
+      "obstructed_target": 145,
+      "probes": 709,
+      "ranking_rounds": 965,
+      "reused": 298,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 3657
+    },
+    "NET_MYOPIC:4:1/1000": {
+      "acquired": 278,
+      "bound_stops": 0,
+      "cost_stops": 182,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 73,
+      "obstructed_target": 145,
+      "probes": 917,
+      "ranking_rounds": 1099,
+      "reused": 370,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 3022
+    },
+    "NET_MYOPIC:4:1/400": {
+      "acquired": 278,
+      "bound_stops": 0,
+      "cost_stops": 182,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 73,
+      "obstructed_target": 145,
+      "probes": 917,
+      "ranking_rounds": 1099,
+      "reused": 370,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 3022
+    },
+    "NET_MYOPIC:8:0": {
+      "acquired": 176,
+      "bound_stops": 0,
+      "cost_stops": 29,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1405,
+      "ranking_rounds": 1434,
+      "reused": 472,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1508
+    },
+    "NET_MYOPIC:8:1/10": {
+      "acquired": 205,
+      "bound_stops": 0,
+      "cost_stops": 64,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 81,
+      "obstructed_target": 145,
+      "probes": 1281,
+      "ranking_rounds": 1345,
+      "reused": 443,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1864
+    },
+    "NET_MYOPIC:8:1/1000": {
+      "acquired": 176,
+      "bound_stops": 0,
+      "cost_stops": 29,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1405,
+      "ranking_rounds": 1434,
+      "reused": 472,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1508
+    },
+    "NET_MYOPIC:8:1/400": {
+      "acquired": 176,
+      "bound_stops": 0,
+      "cost_stops": 29,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1405,
+      "ranking_rounds": 1434,
+      "reused": 472,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1508
+    },
+    "NET_PREDICTIVE:16:0": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 1,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:16:1/10": {
+      "acquired": 186,
+      "bound_stops": 0,
+      "cost_stops": 32,
+      "events": 648,
+      "nonmyopic_hits": 9,
+      "nonmyopic_probes": 36,
+      "obstructed_reuse": 84,
+      "obstructed_target": 145,
+      "probes": 1370,
+      "ranking_rounds": 1402,
+      "reused": 462,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1634
+    },
+    "NET_PREDICTIVE:16:1/1000": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 1,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:16:1/400": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 1,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:1:0": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_PREDICTIVE:1:1/10": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_PREDICTIVE:1:1/1000": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_PREDICTIVE:1:1/400": {
+      "acquired": 648,
+      "bound_stops": 624,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 0,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 648,
+      "unsearched_retained": 8424
+    },
+    "NET_PREDICTIVE:2:0": {
+      "acquired": 387,
+      "bound_stops": 0,
+      "cost_stops": 334,
+      "events": 648,
+      "nonmyopic_hits": 63,
+      "nonmyopic_probes": 200,
+      "obstructed_reuse": 46,
+      "obstructed_target": 145,
+      "probes": 537,
+      "ranking_rounds": 871,
+      "reused": 261,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 4576
+    },
+    "NET_PREDICTIVE:2:1/10": {
+      "acquired": 648,
+      "bound_stops": 408,
+      "cost_stops": 216,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 0,
+      "obstructed_target": 145,
+      "probes": 0,
+      "ranking_rounds": 216,
+      "reused": 0,
+      "undefined_probes": 0,
+      "unranked_direct": 432,
+      "unsearched_retained": 8424
+    },
+    "NET_PREDICTIVE:2:1/1000": {
+      "acquired": 387,
+      "bound_stops": 0,
+      "cost_stops": 334,
+      "events": 648,
+      "nonmyopic_hits": 64,
+      "nonmyopic_probes": 200,
+      "obstructed_reuse": 46,
+      "obstructed_target": 145,
+      "probes": 536,
+      "ranking_rounds": 870,
+      "reused": 261,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 4577
+    },
+    "NET_PREDICTIVE:2:1/400": {
+      "acquired": 400,
+      "bound_stops": 0,
+      "cost_stops": 347,
+      "events": 648,
+      "nonmyopic_hits": 62,
+      "nonmyopic_probes": 196,
+      "obstructed_reuse": 39,
+      "obstructed_target": 145,
+      "probes": 515,
+      "ranking_rounds": 862,
+      "reused": 248,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 4661
+    },
+    "NET_PREDICTIVE:32:0": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:32:1/10": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 2,
+      "nonmyopic_probes": 2,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:32:1/1000": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:32:1/400": {
+      "acquired": 161,
+      "bound_stops": 0,
+      "cost_stops": 0,
+      "events": 648,
+      "nonmyopic_hits": 0,
+      "nonmyopic_probes": 0,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1468,
+      "ranking_rounds": 1468,
+      "reused": 487,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1344
+    },
+    "NET_PREDICTIVE:4:0": {
+      "acquired": 219,
+      "bound_stops": 0,
+      "cost_stops": 104,
+      "events": 648,
+      "nonmyopic_hits": 37,
+      "nonmyopic_probes": 119,
+      "obstructed_reuse": 79,
+      "obstructed_target": 145,
+      "probes": 1187,
+      "ranking_rounds": 1291,
+      "reused": 429,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 2091
+    },
+    "NET_PREDICTIVE:4:1/10": {
+      "acquired": 521,
+      "bound_stops": 0,
+      "cost_stops": 456,
+      "events": 648,
+      "nonmyopic_hits": 5,
+      "nonmyopic_probes": 43,
+      "obstructed_reuse": 17,
+      "obstructed_target": 145,
+      "probes": 258,
+      "ranking_rounds": 714,
+      "reused": 127,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 6037
+    },
+    "NET_PREDICTIVE:4:1/1000": {
+      "acquired": 223,
+      "bound_stops": 0,
+      "cost_stops": 108,
+      "events": 648,
+      "nonmyopic_hits": 35,
+      "nonmyopic_probes": 110,
+      "obstructed_reuse": 79,
+      "obstructed_target": 145,
+      "probes": 1174,
+      "ranking_rounds": 1282,
+      "reused": 425,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 2123
+    },
+    "NET_PREDICTIVE:4:1/400": {
+      "acquired": 223,
+      "bound_stops": 0,
+      "cost_stops": 108,
+      "events": 648,
+      "nonmyopic_hits": 35,
+      "nonmyopic_probes": 108,
+      "obstructed_reuse": 79,
+      "obstructed_target": 145,
+      "probes": 1170,
+      "ranking_rounds": 1278,
+      "reused": 425,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 2127
+    },
+    "NET_PREDICTIVE:8:0": {
+      "acquired": 164,
+      "bound_stops": 0,
+      "cost_stops": 14,
+      "events": 648,
+      "nonmyopic_hits": 8,
+      "nonmyopic_probes": 27,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1440,
+      "ranking_rounds": 1454,
+      "reused": 484,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1391
+    },
+    "NET_PREDICTIVE:8:1/10": {
+      "acquired": 306,
+      "bound_stops": 0,
+      "cost_stops": 177,
+      "events": 648,
+      "nonmyopic_hits": 9,
+      "nonmyopic_probes": 48,
+      "obstructed_reuse": 60,
+      "obstructed_target": 145,
+      "probes": 917,
+      "ranking_rounds": 1094,
+      "reused": 342,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 3013
+    },
+    "NET_PREDICTIVE:8:1/1000": {
+      "acquired": 164,
+      "bound_stops": 0,
+      "cost_stops": 14,
+      "events": 648,
+      "nonmyopic_hits": 8,
+      "nonmyopic_probes": 27,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1439,
+      "ranking_rounds": 1453,
+      "reused": 484,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1392
+    },
+    "NET_PREDICTIVE:8:1/400": {
+      "acquired": 164,
+      "bound_stops": 0,
+      "cost_stops": 14,
+      "events": 648,
+      "nonmyopic_hits": 7,
+      "nonmyopic_probes": 27,
+      "obstructed_reuse": 87,
+      "obstructed_target": 145,
+      "probes": 1438,
+      "ranking_rounds": 1452,
+      "reused": 484,
+      "undefined_probes": 0,
+      "unranked_direct": 24,
+      "unsearched_retained": 1408
+    }
+  },
+  "mode_timings": {
+    "NET_MYOPIC:16:0": {
+      "cpu_ns": 332523312,
+      "wall_ns": 332557554
+    },
+    "NET_MYOPIC:16:1/10": {
+      "cpu_ns": 349144950,
+      "wall_ns": 349177590
+    },
+    "NET_MYOPIC:16:1/1000": {
+      "cpu_ns": 355474808,
+      "wall_ns": 355535329
+    },
+    "NET_MYOPIC:16:1/400": {
+      "cpu_ns": 354084482,
+      "wall_ns": 354119304
+    },
+    "NET_MYOPIC:1:0": {
+      "cpu_ns": 75231282,
+      "wall_ns": 75239843
+    },
+    "NET_MYOPIC:1:1/10": {
+      "cpu_ns": 73913196,
+      "wall_ns": 73919817
+    },
+    "NET_MYOPIC:1:1/1000": {
+      "cpu_ns": 74473023,
+      "wall_ns": 74484238
+    },
+    "NET_MYOPIC:1:1/400": {
+      "cpu_ns": 73777565,
+      "wall_ns": 73784131
+    },
+    "NET_MYOPIC:2:0": {
+      "cpu_ns": 222595035,
+      "wall_ns": 222637585
+    },
+    "NET_MYOPIC:2:1/10": {
+      "cpu_ns": 98027683,
+      "wall_ns": 98041837
+    },
+    "NET_MYOPIC:2:1/1000": {
+      "cpu_ns": 232414407,
+      "wall_ns": 232430105
+    },
+    "NET_MYOPIC:2:1/400": {
+      "cpu_ns": 231348959,
+      "wall_ns": 231370473
+    },
+    "NET_MYOPIC:32:0": {
+      "cpu_ns": 332333651,
+      "wall_ns": 332380312
+    },
+    "NET_MYOPIC:32:1/10": {
+      "cpu_ns": 350656030,
+      "wall_ns": 350688584
+    },
+    "NET_MYOPIC:32:1/1000": {
+      "cpu_ns": 355899105,
+      "wall_ns": 355928375
+    },
+    "NET_MYOPIC:32:1/400": {
+      "cpu_ns": 355195986,
+      "wall_ns": 355212659
+    },
+    "NET_MYOPIC:4:0": {
+      "cpu_ns": 275654084,
+      "wall_ns": 275690038
+    },
+    "NET_MYOPIC:4:1/10": {
+      "cpu_ns": 262473623,
+      "wall_ns": 262502479
+    },
+    "NET_MYOPIC:4:1/1000": {
+      "cpu_ns": 355702607,
+      "wall_ns": 355736780
+    },
+    "NET_MYOPIC:4:1/400": {
+      "cpu_ns": 293123647,
+      "wall_ns": 293167777
+    },
+    "NET_MYOPIC:8:0": {
+      "cpu_ns": 359981859,
+      "wall_ns": 360018007
+    },
+    "NET_MYOPIC:8:1/10": {
+      "cpu_ns": 329309874,
+      "wall_ns": 329339995
+    },
+    "NET_MYOPIC:8:1/1000": {
+      "cpu_ns": 349291596,
+      "wall_ns": 349308147
+    },
+    "NET_MYOPIC:8:1/400": {
+      "cpu_ns": 348590001,
+      "wall_ns": 348625260
+    },
+    "NET_PREDICTIVE:16:0": {
+      "cpu_ns": 350108999,
+      "wall_ns": 350146262
+    },
+    "NET_PREDICTIVE:16:1/10": {
+      "cpu_ns": 468116334,
+      "wall_ns": 468171666
+    },
+    "NET_PREDICTIVE:16:1/1000": {
+      "cpu_ns": 473177320,
+      "wall_ns": 473228734
+    },
+    "NET_PREDICTIVE:16:1/400": {
+      "cpu_ns": 465480911,
+      "wall_ns": 465526305
+    },
+    "NET_PREDICTIVE:1:0": {
+      "cpu_ns": 73922584,
+      "wall_ns": 73931938
+    },
+    "NET_PREDICTIVE:1:1/10": {
+      "cpu_ns": 73747247,
+      "wall_ns": 73777885
+    },
+    "NET_PREDICTIVE:1:1/1000": {
+      "cpu_ns": 74903945,
+      "wall_ns": 74911760
+    },
+    "NET_PREDICTIVE:1:1/400": {
+      "cpu_ns": 73966261,
+      "wall_ns": 73991578
+    },
+    "NET_PREDICTIVE:2:0": {
+      "cpu_ns": 261842853,
+      "wall_ns": 261861944
+    },
+    "NET_PREDICTIVE:2:1/10": {
+      "cpu_ns": 104030296,
+      "wall_ns": 104039128
+    },
+    "NET_PREDICTIVE:2:1/1000": {
+      "cpu_ns": 345374644,
+      "wall_ns": 345406629
+    },
+    "NET_PREDICTIVE:2:1/400": {
+      "cpu_ns": 340449246,
+      "wall_ns": 340491292
+    },
+    "NET_PREDICTIVE:32:0": {
+      "cpu_ns": 350864663,
+      "wall_ns": 350914006
+    },
+    "NET_PREDICTIVE:32:1/10": {
+      "cpu_ns": 513679206,
+      "wall_ns": 513731733
+    },
+    "NET_PREDICTIVE:32:1/1000": {
+      "cpu_ns": 473231112,
+      "wall_ns": 473266855
+    },
+    "NET_PREDICTIVE:32:1/400": {
+      "cpu_ns": 467415549,
+      "wall_ns": 467441058
+    },
+    "NET_PREDICTIVE:4:0": {
+      "cpu_ns": 323368284,
+      "wall_ns": 323404859
+    },
+    "NET_PREDICTIVE:4:1/10": {
+      "cpu_ns": 302350133,
+      "wall_ns": 302365941
+    },
+    "NET_PREDICTIVE:4:1/1000": {
+      "cpu_ns": 437046604,
+      "wall_ns": 437082548
+    },
+    "NET_PREDICTIVE:4:1/400": {
+      "cpu_ns": 429365398,
+      "wall_ns": 429407146
+    },
+    "NET_PREDICTIVE:8:0": {
+      "cpu_ns": 346639490,
+      "wall_ns": 346668576
+    },
+    "NET_PREDICTIVE:8:1/10": {
+      "cpu_ns": 405238258,
+      "wall_ns": 405266965
+    },
+    "NET_PREDICTIVE:8:1/1000": {
+      "cpu_ns": 465889338,
+      "wall_ns": 465936402
+    },
+    "NET_PREDICTIVE:8:1/400": {
+      "cpu_ns": 535631878,
+      "wall_ns": 535693618
+    }
+  },
+  "mode_work_proxy": {
+    "NET_MYOPIC:16:0": 5768,
+    "NET_MYOPIC:16:1/10": 5808,
+    "NET_MYOPIC:16:1/1000": 5768,
+    "NET_MYOPIC:16:1/400": 5768,
+    "NET_MYOPIC:1:0": 0,
+    "NET_MYOPIC:1:1/10": 0,
+    "NET_MYOPIC:1:1/1000": 0,
+    "NET_MYOPIC:1:1/400": 0,
+    "NET_MYOPIC:2:0": 8424,
+    "NET_MYOPIC:2:1/10": 1080,
+    "NET_MYOPIC:2:1/1000": 8424,
+    "NET_MYOPIC:2:1/400": 8424,
+    "NET_MYOPIC:32:0": 5768,
+    "NET_MYOPIC:32:1/10": 5768,
+    "NET_MYOPIC:32:1/1000": 5768,
+    "NET_MYOPIC:32:1/400": 5768,
+    "NET_MYOPIC:4:0": 5898,
+    "NET_MYOPIC:4:1/10": 5534,
+    "NET_MYOPIC:4:1/1000": 5898,
+    "NET_MYOPIC:4:1/400": 5898,
+    "NET_MYOPIC:8:0": 5943,
+    "NET_MYOPIC:8:1/10": 5761,
+    "NET_MYOPIC:8:1/1000": 5943,
+    "NET_MYOPIC:8:1/400": 5943,
+    "NET_PREDICTIVE:16:0": 21177,
+    "NET_PREDICTIVE:16:1/10": 20725,
+    "NET_PREDICTIVE:16:1/1000": 21177,
+    "NET_PREDICTIVE:16:1/400": 21177,
+    "NET_PREDICTIVE:1:0": 0,
+    "NET_PREDICTIVE:1:1/10": 0,
+    "NET_PREDICTIVE:1:1/1000": 0,
+    "NET_PREDICTIVE:1:1/400": 0,
+    "NET_PREDICTIVE:2:0": 22868,
+    "NET_PREDICTIVE:2:1/10": 4320,
+    "NET_PREDICTIVE:2:1/1000": 22812,
+    "NET_PREDICTIVE:2:1/400": 22689,
+    "NET_PREDICTIVE:32:0": 21177,
+    "NET_PREDICTIVE:32:1/10": 21177,
+    "NET_PREDICTIVE:32:1/1000": 21177,
+    "NET_PREDICTIVE:32:1/400": 21177,
+    "NET_PREDICTIVE:4:0": 21785,
+    "NET_PREDICTIVE:4:1/10": 22924,
+    "NET_PREDICTIVE:4:1/1000": 21685,
+    "NET_PREDICTIVE:4:1/400": 21613,
+    "NET_PREDICTIVE:8:0": 21261,
+    "NET_PREDICTIVE:8:1/10": 18929,
+    "NET_PREDICTIVE:8:1/1000": 21245,
+    "NET_PREDICTIVE:8:1/400": 21349
+  },
+  "peak_rss_kib": 106488,
+  "phase_totals": {
+    "comparison_hash": {
+      "cpu_ns": 344932472,
+      "wall_ns": 345148097
+    },
+    "preparation": {
+      "cpu_ns": 707708306,
+      "wall_ns": 707817111
+    },
+    "runtime": {
+      "cpu_ns": 14597061318,
+      "wall_ns": 14598561047
+    }
+  },
+  "profile_file_sha256": "1aa8aca3f8a0536cb6a735b81d1e0b5ac63847bf2de913a028ca080fc5db9c9d",
+  "profile_functions": [
+    {
+      "calls": 2844503,
+      "cumulative_seconds": 3.163481383,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__eq__",
+      "line": 910,
+      "primitive_calls": 2844503,
+      "self_seconds": 1.303018759
+    },
+    {
+      "calls": 6625171,
+      "cumulative_seconds": 2.635070064,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "primitive_calls": 6625171,
+      "self_seconds": 1.231531331
+    },
+    {
+      "calls": 898354,
+      "cumulative_seconds": 2.291434701,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__new__",
+      "line": 186,
+      "primitive_calls": 898354,
+      "self_seconds": 1.229439369
+    },
+    {
+      "calls": 1152,
+      "cumulative_seconds": 14.510639393000002,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "run",
+      "line": 34,
+      "primitive_calls": 1152,
+      "self_seconds": 1.186870655
+    },
+    {
+      "calls": 4408353,
+      "cumulative_seconds": 1.403538733,
+      "file": "<frozen abc>",
+      "function": "__instancecheck__",
+      "line": 117,
+      "primitive_calls": 4408353,
+      "self_seconds": 0.809054519
+    },
+    {
+      "calls": 1419391,
+      "cumulative_seconds": 0.794052355,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_from_coprime_ints",
+      "line": 317,
+      "primitive_calls": 1419391,
+      "self_seconds": 0.6257754280000001
+    },
+    {
+      "calls": 1305582,
+      "cumulative_seconds": 2.68208805,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "forward",
+      "line": 613,
+      "primitive_calls": 1305582,
+      "self_seconds": 0.621884243
+    },
+    {
+      "calls": 4408353,
+      "cumulative_seconds": 0.5944842140000001,
+      "file": "~",
+      "function": "<built-in method _abc._abc_instancecheck>",
+      "line": 0,
+      "primitive_calls": 4408353,
+      "self_seconds": 0.5944685150000001
+    },
+    {
+      "calls": 928475,
+      "cumulative_seconds": 1.274169523,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_sub",
+      "line": 726,
+      "primitive_calls": 928475,
+      "self_seconds": 0.5604904350000001
+    },
+    {
+      "calls": 758080,
+      "cumulative_seconds": 1.090644122,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_richcmp",
+      "line": 931,
+      "primitive_calls": 758080,
+      "self_seconds": 0.49702794200000006
+    },
+    {
+      "calls": 232874,
+      "cumulative_seconds": 5.419463947000001,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "score",
+      "line": 29,
+      "primitive_calls": 232874,
+      "self_seconds": 0.494191988
+    },
+    {
+      "calls": 852166,
+      "cumulative_seconds": 1.275924403,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<genexpr>",
+      "line": 16,
+      "primitive_calls": 852166,
+      "self_seconds": 0.33488821100000005
+    },
+    {
+      "calls": 2594788,
+      "cumulative_seconds": 0.30509424500000004,
+      "file": "~",
+      "function": "<built-in method math.gcd>",
+      "line": 0,
+      "primitive_calls": 2594788,
+      "self_seconds": 0.30509424500000004
+    },
+    {
+      "calls": 57948,
+      "cumulative_seconds": 2.65942858,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r78_resource_aware_adaptive_memory_r2_independent.py",
+      "function": "classify",
+      "line": 49,
+      "primitive_calls": 57948,
+      "self_seconds": 0.297078862
+    },
+    {
+      "calls": 58598,
+      "cumulative_seconds": 1.914610877,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "options",
+      "line": 22,
+      "primitive_calls": 12851,
+      "self_seconds": 0.283171047
+    },
+    {
+      "calls": 2317745,
+      "cumulative_seconds": 0.281850465,
+      "file": "~",
+      "function": "<built-in method __new__ of type object at 0xa44b40>",
+      "line": 0,
+      "primitive_calls": 2317745,
+      "self_seconds": 0.281850465
+    },
+    {
+      "calls": 455042,
+      "cumulative_seconds": 0.264902434,
+      "file": "~",
+      "function": "<method 'match' of 're.Pattern' objects>",
+      "line": 0,
+      "primitive_calls": 455042,
+      "self_seconds": 0.264902434
+    },
+    {
+      "calls": 1308809,
+      "cumulative_seconds": 0.262388022,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__hash__",
+      "line": 906,
+      "primitive_calls": 1308809,
+      "self_seconds": 0.261905272
+    },
+    {
+      "calls": 3335369,
+      "cumulative_seconds": 0.246177001,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "numerator",
+      "line": 397,
+      "primitive_calls": 3335369,
+      "self_seconds": 0.246177001
+    },
+    {
+      "calls": 1461912,
+      "cumulative_seconds": 0.24387436,
+      "file": "~",
+      "function": "<method 'group' of 're.Match' objects>",
+      "line": 0,
+      "primitive_calls": 1461912,
+      "self_seconds": 0.24387436
+    },
+    {
+      "calls": 922406,
+      "cumulative_seconds": 0.23739954100000002,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__str__",
+      "line": 410,
+      "primitive_calls": 922406,
+      "self_seconds": 0.23739954100000002
+    },
+    {
+      "calls": 275820,
+      "cumulative_seconds": 1.6799856780000002,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "group",
+      "line": 16,
+      "primitive_calls": 275820,
+      "self_seconds": 0.229021825
+    },
+    {
+      "calls": 377250,
+      "cumulative_seconds": 1.5317031700000001,
+      "file": "~",
+      "function": "<built-in method builtins.sum>",
+      "line": 0,
+      "primitive_calls": 371436,
+      "self_seconds": 0.22777343500000002
+    },
+    {
+      "calls": 169368,
+      "cumulative_seconds": 1.317971607,
+      "file": "~",
+      "function": "<built-in method builtins.max>",
+      "line": 0,
+      "primitive_calls": 169368,
+      "self_seconds": 0.21714919900000001
+    },
+    {
+      "calls": 57948,
+      "cumulative_seconds": 3.3369520340000003,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r85b1_frozen_replay_profile.py",
+      "function": "probe",
+      "line": 124,
+      "primitive_calls": 57948,
+      "self_seconds": 0.198645967
+    },
+    {
+      "calls": 262109,
+      "cumulative_seconds": 0.373495318,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_mul",
+      "line": 742,
+      "primitive_calls": 262109,
+      "self_seconds": 0.197836955
+    },
+    {
+      "calls": 2524484,
+      "cumulative_seconds": 0.176737052,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "denominator",
+      "line": 401,
+      "primitive_calls": 2524484,
+      "self_seconds": 0.176737052
+    },
+    {
+      "calls": 169507,
+      "cumulative_seconds": 0.301937665,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "keys",
+      "line": 15,
+      "primitive_calls": 169507,
+      "self_seconds": 0.16854017000000002
+    },
+    {
+      "calls": 228807,
+      "cumulative_seconds": 0.288862583,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_add",
+      "line": 710,
+      "primitive_calls": 228807,
+      "self_seconds": 0.154312374
+    },
+    {
+      "calls": 31104,
+      "cumulative_seconds": 1.5882143260000001,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r85b1_frozen_replay_profile.py",
+      "function": "acquire",
+      "line": 125,
+      "primitive_calls": 31104,
+      "self_seconds": 0.12208585100000001
+    },
+    {
+      "calls": 33408,
+      "cumulative_seconds": 0.171987271,
+      "file": "/usr/lib/python3.12/collections/__init__.py",
+      "function": "update",
+      "line": 669,
+      "primitive_calls": 33408,
+      "self_seconds": 0.110079783
+    },
+    {
+      "calls": 358761,
+      "cumulative_seconds": 0.630748677,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__gt__",
+      "line": 957,
+      "primitive_calls": 358761,
+      "self_seconds": 0.097526873
+    },
+    {
+      "calls": 113809,
+      "cumulative_seconds": 0.43107002200000005,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "reverse",
+      "line": 627,
+      "primitive_calls": 113809,
+      "self_seconds": 0.086288924
+    },
+    {
+      "calls": 711276,
+      "cumulative_seconds": 0.070084087,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 711276,
+      "self_seconds": 0.070084087
+    },
+    {
+      "calls": 82205,
+      "cumulative_seconds": 1.5153890680000002,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "saving",
+      "line": 17,
+      "primitive_calls": 22960,
+      "self_seconds": 0.06415309500000001
+    },
+    {
+      "calls": 193507,
+      "cumulative_seconds": 0.320597208,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__le__",
+      "line": 961,
+      "primitive_calls": 193507,
+      "self_seconds": 0.056664142
+    },
+    {
+      "calls": 205812,
+      "cumulative_seconds": 0.347762469,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "__ge__",
+      "line": 965,
+      "primitive_calls": 205812,
+      "self_seconds": 0.054273217000000006
+    },
+    {
+      "calls": 449485,
+      "cumulative_seconds": 0.044428001,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "ck",
+      "line": 13,
+      "primitive_calls": 449485,
+      "self_seconds": 0.044428001
+    },
+    {
+      "calls": 362710,
+      "cumulative_seconds": 0.043588689,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "primitive_calls": 362710,
+      "self_seconds": 0.043588689
+    },
+    {
+      "calls": 358761,
+      "cumulative_seconds": 0.040287441,
+      "file": "~",
+      "function": "<built-in method _operator.gt>",
+      "line": 0,
+      "primitive_calls": 358761,
+      "self_seconds": 0.040287441
+    },
+    {
+      "calls": 42946,
+      "cumulative_seconds": 0.218353383,
+      "file": "~",
+      "function": "<method 'remove' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 42946,
+      "self_seconds": 0.038292137000000004
+    },
+    {
+      "calls": 232874,
+      "cumulative_seconds": 0.025264361000000003,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<lambda>",
+      "line": 54,
+      "primitive_calls": 232874,
+      "self_seconds": 0.025264361000000003
+    },
+    {
+      "calls": 205812,
+      "cumulative_seconds": 0.02388805,
+      "file": "~",
+      "function": "<built-in method _operator.ge>",
+      "line": 0,
+      "primitive_calls": 205812,
+      "self_seconds": 0.02388805
+    },
+    {
+      "calls": 1152,
+      "cumulative_seconds": 0.02377185,
+      "file": "~",
+      "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+      "line": 0,
+      "primitive_calls": 1152,
+      "self_seconds": 0.02377185
+    },
+    {
+      "calls": 138403,
+      "cumulative_seconds": 0.023400838,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 138403,
+      "self_seconds": 0.023400838
+    },
+    {
+      "calls": 193507,
+      "cumulative_seconds": 0.02312074,
+      "file": "~",
+      "function": "<built-in method _operator.le>",
+      "line": 0,
+      "primitive_calls": 193507,
+      "self_seconds": 0.02312074
+    },
+    {
+      "calls": 204010,
+      "cumulative_seconds": 0.020994168,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r78_resource_aware_adaptive_memory_r2_independent.py",
+      "function": "ck",
+      "line": 22,
+      "primitive_calls": 204010,
+      "self_seconds": 0.020994168
+    },
+    {
+      "calls": 16102,
+      "cumulative_seconds": 0.153541704,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r77_adaptive_optimal_face_memory_independent.py",
+      "function": "k",
+      "line": 28,
+      "primitive_calls": 16102,
+      "self_seconds": 0.020124474
+    },
+    {
+      "calls": 31104,
+      "cumulative_seconds": 0.012630405,
+      "file": "~",
+      "function": "<built-in method builtins.min>",
+      "line": 0,
+      "primitive_calls": 31104,
+      "self_seconds": 0.012630405
+    },
+    {
+      "calls": 79355,
+      "cumulative_seconds": 0.011595433,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<genexpr>",
+      "line": 76,
+      "primitive_calls": 79355,
+      "self_seconds": 0.011595433
+    },
+    {
+      "calls": 74050,
+      "cumulative_seconds": 0.011005062000000001,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<genexpr>",
+      "line": 72,
+      "primitive_calls": 74050,
+      "self_seconds": 0.011005062000000001
+    },
+    {
+      "calls": 32256,
+      "cumulative_seconds": 0.006650513,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 32256,
+      "self_seconds": 0.006650513
+    },
+    {
+      "calls": 31104,
+      "cumulative_seconds": 0.006560065,
+      "file": "~",
+      "function": "<method 'copy' of 'list' objects>",
+      "line": 0,
+      "primitive_calls": 31104,
+      "self_seconds": 0.006560065
+    },
+    {
+      "calls": 2304,
+      "cumulative_seconds": 0.008386883000000001,
+      "file": "/usr/lib/python3.12/collections/__init__.py",
+      "function": "__init__",
+      "line": 595,
+      "primitive_calls": 2304,
+      "self_seconds": 0.0038882770000000003
+    },
+    {
+      "calls": 32250,
+      "cumulative_seconds": 0.003886341,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<genexpr>",
+      "line": 74,
+      "primitive_calls": 32250,
+      "self_seconds": 0.003886341
+    },
+    {
+      "calls": 31104,
+      "cumulative_seconds": 0.0030254820000000003,
+      "file": "/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r66_r17_r85b1_frozen_replay_profile.py",
+      "function": "need",
+      "line": 36,
+      "primitive_calls": 31104,
+      "self_seconds": 0.0030254820000000003
+    },
+    {
+      "calls": 2304,
+      "cumulative_seconds": 0.00199204,
+      "file": "~",
+      "function": "<built-in method fromkeys>",
+      "line": 0,
+      "primitive_calls": 2304,
+      "self_seconds": 0.00199204
+    },
+    {
+      "calls": 6966,
+      "cumulative_seconds": 0.0023735360000000003,
+      "file": "/home/runner/work/KuuOS/KuuOS/runtime/kuuos_native_active_self_organization_expected_net_computation_v0_44.py",
+      "function": "<genexpr>",
+      "line": 81,
+      "primitive_calls": 6966,
+      "self_seconds": 0.001518496
+    },
+    {
+      "calls": 1152,
+      "cumulative_seconds": 0.0015123220000000002,
+      "file": "~",
+      "function": "<built-in method builtins.sorted>",
+      "line": 0,
+      "primitive_calls": 1152,
+      "self_seconds": 0.0015123220000000002
+    },
+    {
+      "calls": 2304,
+      "cumulative_seconds": 0.000654837,
+      "file": "~",
+      "function": "<function Counter.update at 0x7fd15bd94180>",
+      "line": 0,
+      "primitive_calls": 2304,
+      "self_seconds": 0.000654837
+    },
+    {
+      "calls": 2304,
+      "cumulative_seconds": 0.000565201,
+      "file": "~",
+      "function": "<method 'values' of 'dict' objects>",
+      "line": 0,
+      "primitive_calls": 2304,
+      "self_seconds": 0.000565201
+    },
+    {
+      "calls": 153,
+      "cumulative_seconds": 0.000231916,
+      "file": "~",
+      "function": "<built-in method builtins.pow>",
+      "line": 0,
+      "primitive_calls": 153,
+      "self_seconds": 0.000231916
+    },
+    {
+      "calls": 153,
+      "cumulative_seconds": 0.00048275000000000005,
+      "file": "/usr/lib/python3.12/fractions.py",
+      "function": "_hash_algorithm",
+      "line": 24,
+      "primitive_calls": 153,
+      "self_seconds": 0.00018578500000000002
+    },
+    {
+      "calls": 306,
+      "cumulative_seconds": 4.4717000000000006e-05,
+      "file": "~",
+      "function": "<built-in method builtins.hash>",
+      "line": 0,
+      "primitive_calls": 306,
+      "self_seconds": 4.4717000000000006e-05
+    },
+    {
+      "calls": 153,
+      "cumulative_seconds": 2.0332e-05,
+      "file": "~",
+      "function": "<built-in method builtins.abs>",
+      "line": 0,
+      "primitive_calls": 153,
+      "self_seconds": 2.0332e-05
+    },
+    {
+      "calls": 5,
+      "cumulative_seconds": 1.4218e-05,
+      "file": "~",
+      "function": "<built-in method _abc._abc_subclasscheck>",
+      "line": 0,
+      "primitive_calls": 3,
+      "self_seconds": 1.2382000000000001e-05
+    },
+    {
+      "calls": 5,
+      "cumulative_seconds": 1.5699e-05,
+      "file": "<frozen abc>",
+      "function": "__subclasscheck__",
+      "line": 121,
+      "primitive_calls": 3,
+      "self_seconds": 2.368e-06
+    },
+    {
+      "calls": 2,
+      "cumulative_seconds": 9.49e-07,
+      "file": "<frozen _collections_abc>",
+      "function": "__subclasshook__",
+      "line": 435,
+      "primitive_calls": 2,
+      "self_seconds": 9.49e-07
+    }
+  ],
+  "profiled": true,
+  "runtime": "R83",
+  "scenarios": [
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 13989,
+          "hits": 10221,
+          "maxsize": 262144,
+          "misses": 13989
+        },
+        "saving": {
+          "currsize": 21332,
+          "hits": 20635,
+          "maxsize": 262144,
+          "misses": 21332
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        },
+        "saving": {
+          "currsize": 0,
+          "hits": 0,
+          "maxsize": 262144,
+          "misses": 0
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15326591,
+        "wall_ns": 15335873
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "ae0fa254dfba9ae1f0edd67806c70c1832e489c4ce19df03ac1c2a4e41fa432d",
+      "index": 0,
+      "peak_rss_kib": 74200,
+      "preparation": {
+        "cpu_ns": 31930305,
+        "wall_ns": 31932034
+      },
+      "runtime": {
+        "cpu_ns": 1040790254,
+        "wall_ns": 1040933372
+      },
+      "scenario_id": "201c9b7902112336991f5bee8951e207f7e3431809c6c5fc9fdb3b4db13e41c5",
+      "work_proxy": 28723
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 16986,
+          "hits": 16678,
+          "maxsize": 262144,
+          "misses": 16986
+        },
+        "saving": {
+          "currsize": 25500,
+          "hits": 25458,
+          "maxsize": 262144,
+          "misses": 25500
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 13989,
+          "hits": 10221,
+          "maxsize": 262144,
+          "misses": 13989
+        },
+        "saving": {
+          "currsize": 21332,
+          "hits": 20635,
+          "maxsize": 262144,
+          "misses": 21332
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 12602012,
+        "wall_ns": 12609182
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "218c6523babeccc9e7213ea466163aa398d774a6cc7dd26c898df4c98ec06232",
+      "index": 1,
+      "peak_rss_kib": 77272,
+      "preparation": {
+        "cpu_ns": 23453228,
+        "wall_ns": 23454188
+      },
+      "runtime": {
+        "cpu_ns": 522481478,
+        "wall_ns": 522528915
+      },
+      "scenario_id": "29e4f97e8181600159e11df5095394671b0ecad926d10c2fc0a53840db223ba5",
+      "work_proxy": 16057
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 29701,
+          "hits": 34520,
+          "maxsize": 262144,
+          "misses": 29701
+        },
+        "saving": {
+          "currsize": 44258,
+          "hits": 44845,
+          "maxsize": 262144,
+          "misses": 44258
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 16986,
+          "hits": 16678,
+          "maxsize": 262144,
+          "misses": 16986
+        },
+        "saving": {
+          "currsize": 25500,
+          "hits": 25458,
+          "maxsize": 262144,
+          "misses": 25500
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 17080134,
+        "wall_ns": 17088556
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "cc961268a2b3255566c2996dcea84e444bf21554c199af6a79151f69765fe1ff",
+      "index": 2,
+      "peak_rss_kib": 85976,
+      "preparation": {
+        "cpu_ns": 28007479,
+        "wall_ns": 28008806
+      },
+      "runtime": {
+        "cpu_ns": 1233722781,
+        "wall_ns": 1233836860
+      },
+      "scenario_id": "34075ea2d1fe0cf7fac6ab2d5abe612bfde565d4528f271c31a9e12aa8b9951d",
+      "work_proxy": 46836
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 30601,
+          "hits": 40955,
+          "maxsize": 262144,
+          "misses": 30601
+        },
+        "saving": {
+          "currsize": 45409,
+          "hits": 46394,
+          "maxsize": 262144,
+          "misses": 45409
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 29701,
+          "hits": 34520,
+          "maxsize": 262144,
+          "misses": 29701
+        },
+        "saving": {
+          "currsize": 44258,
+          "hits": 44845,
+          "maxsize": 262144,
+          "misses": 44258
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 11975682,
+        "wall_ns": 11979950
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "81bde30af885c0fbaa0906179da82f986a009001fd6ef36b10cda5595228daf3",
+      "index": 3,
+      "peak_rss_kib": 88280,
+      "preparation": {
+        "cpu_ns": 22039474,
+        "wall_ns": 22056542
+      },
+      "runtime": {
+        "cpu_ns": 441684349,
+        "wall_ns": 441721913
+      },
+      "scenario_id": "377d8be4ed2258f33a510e134eb6c78b8135c9e28f4f3e4cd2bc5fcb6753e577",
+      "work_proxy": 15461
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 34083,
+          "hits": 55743,
+          "maxsize": 262144,
+          "misses": 34083
+        },
+        "saving": {
+          "currsize": 50124,
+          "hits": 52125,
+          "maxsize": 262144,
+          "misses": 50124
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 30601,
+          "hits": 40955,
+          "maxsize": 262144,
+          "misses": 30601
+        },
+        "saving": {
+          "currsize": 45409,
+          "hits": 46394,
+          "maxsize": 262144,
+          "misses": 45409
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 16076789,
+        "wall_ns": 16086473
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "a4cd4df8c4c12e28040bf60ec9e29f4a5e53d54ffad60bf477711da9083b0f38",
+      "index": 4,
+      "peak_rss_kib": 88440,
+      "preparation": {
+        "cpu_ns": 26651948,
+        "wall_ns": 26652900
+      },
+      "runtime": {
+        "cpu_ns": 789365642,
+        "wall_ns": 789428998
+      },
+      "scenario_id": "3782994e0b8e2a3b7211a0035d505a3bd8933bfcf8c987b84cd9e9ba33ff04a8",
+      "work_proxy": 36074
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 36046,
+          "hits": 58690,
+          "maxsize": 262144,
+          "misses": 36046
+        },
+        "saving": {
+          "currsize": 52749,
+          "hits": 55389,
+          "maxsize": 262144,
+          "misses": 52749
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 34083,
+          "hits": 55743,
+          "maxsize": 262144,
+          "misses": 34083
+        },
+        "saving": {
+          "currsize": 50124,
+          "hits": 52125,
+          "maxsize": 262144,
+          "misses": 50124
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 11754090,
+        "wall_ns": 11760176
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "516b52be3c66b59a543c4126b71c2171fd53bdefd200e875badf5aad9da1abf5",
+      "index": 5,
+      "peak_rss_kib": 90360,
+      "preparation": {
+        "cpu_ns": 21316401,
+        "wall_ns": 21317275
+      },
+      "runtime": {
+        "cpu_ns": 391832109,
+        "wall_ns": 391870693
+      },
+      "scenario_id": "450a2cf00ce3a203a955f153fc7afe16960a1ccf19b76bb2da73f1b2b9f6b234",
+      "work_proxy": 6586
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 37744,
+          "hits": 70845,
+          "maxsize": 262144,
+          "misses": 37744
+        },
+        "saving": {
+          "currsize": 54896,
+          "hits": 58336,
+          "maxsize": 262144,
+          "misses": 54896
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 36046,
+          "hits": 58690,
+          "maxsize": 262144,
+          "misses": 36046
+        },
+        "saving": {
+          "currsize": 52749,
+          "hits": 55389,
+          "maxsize": 262144,
+          "misses": 52749
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15260261,
+        "wall_ns": 15269013
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "5105809476cfe0476a1b4bf7f29fe4c86cd8d31ea19b41e5bd53f0f54e83366c",
+      "index": 6,
+      "peak_rss_kib": 91384,
+      "preparation": {
+        "cpu_ns": 76705194,
+        "wall_ns": 76718865
+      },
+      "runtime": {
+        "cpu_ns": 659832905,
+        "wall_ns": 659922499
+      },
+      "scenario_id": "49f7b4ff5abda1e4da5e8ebafa119b654de6b7f4597d741cc88e1cb09f544665",
+      "work_proxy": 29999
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 38159,
+          "hits": 74145,
+          "maxsize": 262144,
+          "misses": 38159
+        },
+        "saving": {
+          "currsize": 55527,
+          "hits": 58950,
+          "maxsize": 262144,
+          "misses": 55527
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 37744,
+          "hits": 70845,
+          "maxsize": 262144,
+          "misses": 37744
+        },
+        "saving": {
+          "currsize": 54896,
+          "hits": 58336,
+          "maxsize": 262144,
+          "misses": 54896
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 11650011,
+        "wall_ns": 11656389
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "e42fa8f19990ec5101501f13a9debd3aee4e1fe11c4f3cd338dbb3a685feb881",
+      "index": 7,
+      "peak_rss_kib": 92536,
+      "preparation": {
+        "cpu_ns": 21659065,
+        "wall_ns": 21660193
+      },
+      "runtime": {
+        "cpu_ns": 338574589,
+        "wall_ns": 338612024
+      },
+      "scenario_id": "4d62ad4eab7ebe89e2a25e8a2e122f68ff88d13e6913660b082018bf0a38640f",
+      "work_proxy": 6332
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 40008,
+          "hits": 83032,
+          "maxsize": 262144,
+          "misses": 40008
+        },
+        "saving": {
+          "currsize": 58123,
+          "hits": 61901,
+          "maxsize": 262144,
+          "misses": 58123
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 38159,
+          "hits": 74145,
+          "maxsize": 262144,
+          "misses": 38159
+        },
+        "saving": {
+          "currsize": 55527,
+          "hits": 58950,
+          "maxsize": 262144,
+          "misses": 55527
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14259910,
+        "wall_ns": 14268407
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "e53ab714cc760d2ca8bf0b4704985089efa63cc6092eebf6396be50b83b41af5",
+      "index": 8,
+      "peak_rss_kib": 93432,
+      "preparation": {
+        "cpu_ns": 22903118,
+        "wall_ns": 22915289
+      },
+      "runtime": {
+        "cpu_ns": 578481760,
+        "wall_ns": 578531850
+      },
+      "scenario_id": "54739adb28124cd4008e8406b3b082fb94e85ed58b8cd37a8e94310631407eeb",
+      "work_proxy": 20763
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 41140,
+          "hits": 88705,
+          "maxsize": 262144,
+          "misses": 41140
+        },
+        "saving": {
+          "currsize": 59628,
+          "hits": 63792,
+          "maxsize": 262144,
+          "misses": 59628
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 40008,
+          "hits": 83032,
+          "maxsize": 262144,
+          "misses": 40008
+        },
+        "saving": {
+          "currsize": 58123,
+          "hits": 61901,
+          "maxsize": 262144,
+          "misses": 58123
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 13403166,
+        "wall_ns": 13408937
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "7b3e3728204b39cd298882d778082c1ff6f9d3fa24c273b1c80890cb5ebef07f",
+      "index": 9,
+      "peak_rss_kib": 93560,
+      "preparation": {
+        "cpu_ns": 21911529,
+        "wall_ns": 21912445
+      },
+      "runtime": {
+        "cpu_ns": 464564476,
+        "wall_ns": 464608056
+      },
+      "scenario_id": "5669883894576e54b99dd5425148d8ed103264edf7e083ca90a1be6872c31e17",
+      "work_proxy": 12849
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 42475,
+          "hits": 97112,
+          "maxsize": 262144,
+          "misses": 42475
+        },
+        "saving": {
+          "currsize": 61435,
+          "hits": 65990,
+          "maxsize": 262144,
+          "misses": 61435
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 41140,
+          "hits": 88705,
+          "maxsize": 262144,
+          "misses": 41140
+        },
+        "saving": {
+          "currsize": 59628,
+          "hits": 63792,
+          "maxsize": 262144,
+          "misses": 59628
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14238440,
+        "wall_ns": 14245360
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "012d2bc6a5094e4d237549ee6c4ec3c22357106291cd16852ba094de774ad87f",
+      "index": 10,
+      "peak_rss_kib": 94456,
+      "preparation": {
+        "cpu_ns": 22361838,
+        "wall_ns": 22362994
+      },
+      "runtime": {
+        "cpu_ns": 588029992,
+        "wall_ns": 588098472
+      },
+      "scenario_id": "59ada79a355c9cad8c495e2c83a904bccf7017039a928ecb2918b5167bcd62cb",
+      "work_proxy": 20158
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 43453,
+          "hits": 101268,
+          "maxsize": 262144,
+          "misses": 43453
+        },
+        "saving": {
+          "currsize": 62723,
+          "hits": 67636,
+          "maxsize": 262144,
+          "misses": 62723
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 42475,
+          "hits": 97112,
+          "maxsize": 262144,
+          "misses": 42475
+        },
+        "saving": {
+          "currsize": 61435,
+          "hits": 65990,
+          "maxsize": 262144,
+          "misses": 61435
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 12601215,
+        "wall_ns": 12624477
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "6f03a4bdbce85794a557f2886bc9e54afb26c47b0cf4487ce85aea39ccf5baa6",
+      "index": 11,
+      "peak_rss_kib": 94712,
+      "preparation": {
+        "cpu_ns": 20802154,
+        "wall_ns": 20803111
+      },
+      "runtime": {
+        "cpu_ns": 405027108,
+        "wall_ns": 405056529
+      },
+      "scenario_id": "672ccc02c583213ee93bb32e9f28c49160b60c9cadd68c84e768c59f65a276a6",
+      "work_proxy": 8928
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 46271,
+          "hits": 112302,
+          "maxsize": 262144,
+          "misses": 46271
+        },
+        "saving": {
+          "currsize": 66566,
+          "hits": 72247,
+          "maxsize": 262144,
+          "misses": 66566
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 43453,
+          "hits": 101268,
+          "maxsize": 262144,
+          "misses": 43453
+        },
+        "saving": {
+          "currsize": 62723,
+          "hits": 67636,
+          "maxsize": 262144,
+          "misses": 62723
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14069627,
+        "wall_ns": 14077202
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "5dc6d551be64593406461521c1b56b661cead4c2b72235f02a6c571ef5220f5c",
+      "index": 12,
+      "peak_rss_kib": 96376,
+      "preparation": {
+        "cpu_ns": 24557172,
+        "wall_ns": 24558219
+      },
+      "runtime": {
+        "cpu_ns": 645900516,
+        "wall_ns": 645940227
+      },
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "work_proxy": 27695
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 48319,
+          "hits": 124877,
+          "maxsize": 262144,
+          "misses": 48319
+        },
+        "saving": {
+          "currsize": 69385,
+          "hits": 75572,
+          "maxsize": 262144,
+          "misses": 69385
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 46271,
+          "hits": 112302,
+          "maxsize": 262144,
+          "misses": 46271
+        },
+        "saving": {
+          "currsize": 66566,
+          "hits": 72247,
+          "maxsize": 262144,
+          "misses": 66566
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 16341325,
+        "wall_ns": 16353586
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "9f47e4dda06dc4c4ebe366ad7571485af52055e6cf49504d17066195aeee5e5c",
+      "index": 13,
+      "peak_rss_kib": 99448,
+      "preparation": {
+        "cpu_ns": 29613366,
+        "wall_ns": 29620718
+      },
+      "runtime": {
+        "cpu_ns": 699467054,
+        "wall_ns": 699573975
+      },
+      "scenario_id": "94940c87fb7cf26b2e936024af023dac75a0730e1ca8b27160de19f6df7b39a2",
+      "work_proxy": 28298
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 50072,
+          "hits": 138712,
+          "maxsize": 262144,
+          "misses": 50072
+        },
+        "saving": {
+          "currsize": 71767,
+          "hits": 78449,
+          "maxsize": 262144,
+          "misses": 71767
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 48319,
+          "hits": 124877,
+          "maxsize": 262144,
+          "misses": 48319
+        },
+        "saving": {
+          "currsize": 69385,
+          "hits": 75572,
+          "maxsize": 262144,
+          "misses": 69385
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15846544,
+        "wall_ns": 15855790
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "cee8aaf834c72b51d80a307c0132fed6406044ad4f09c1b4ffc24c0f85356327",
+      "index": 14,
+      "peak_rss_kib": 101368,
+      "preparation": {
+        "cpu_ns": 27143200,
+        "wall_ns": 27144174
+      },
+      "runtime": {
+        "cpu_ns": 764492867,
+        "wall_ns": 764570189
+      },
+      "scenario_id": "94fdc2bfd97355c82a344ac8f58e25c3be8332f0f688311c75788bb6858065e2",
+      "work_proxy": 33868
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 51306,
+          "hits": 149123,
+          "maxsize": 262144,
+          "misses": 51306
+        },
+        "saving": {
+          "currsize": 73294,
+          "hits": 80624,
+          "maxsize": 262144,
+          "misses": 73294
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 50072,
+          "hits": 138712,
+          "maxsize": 262144,
+          "misses": 50072
+        },
+        "saving": {
+          "currsize": 71767,
+          "hits": 78449,
+          "maxsize": 262144,
+          "misses": 71767
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14806160,
+        "wall_ns": 14813825
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "ee2490ab314541fcd2a11c6e22d3e4367e17fab6020baaa1e4c3ce571c9c4357",
+      "index": 15,
+      "peak_rss_kib": 102392,
+      "preparation": {
+        "cpu_ns": 26438634,
+        "wall_ns": 26439662
+      },
+      "runtime": {
+        "cpu_ns": 600913781,
+        "wall_ns": 600963372
+      },
+      "scenario_id": "95c10b8cfd0fb1fe8b904315d447847ac2a6d22db17a15fb50f0c7757d19a813",
+      "work_proxy": 24154
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 51983,
+          "hits": 155693,
+          "maxsize": 262144,
+          "misses": 51983
+        },
+        "saving": {
+          "currsize": 74130,
+          "hits": 81819,
+          "maxsize": 262144,
+          "misses": 74130
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 51306,
+          "hits": 149123,
+          "maxsize": 262144,
+          "misses": 51306
+        },
+        "saving": {
+          "currsize": 73294,
+          "hits": 80624,
+          "maxsize": 262144,
+          "misses": 73294
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14014402,
+        "wall_ns": 14021663
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "42f580a6a48bacc445e89ac229d56b52c2a71b4cc7e298516b34c829ed06f127",
+      "index": 16,
+      "peak_rss_kib": 102520,
+      "preparation": {
+        "cpu_ns": 21899022,
+        "wall_ns": 21899984
+      },
+      "runtime": {
+        "cpu_ns": 480095652,
+        "wall_ns": 480157966
+      },
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "work_proxy": 15249
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 52963,
+          "hits": 164151,
+          "maxsize": 262144,
+          "misses": 52963
+        },
+        "saving": {
+          "currsize": 75427,
+          "hits": 83462,
+          "maxsize": 262144,
+          "misses": 75427
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 51983,
+          "hits": 155693,
+          "maxsize": 262144,
+          "misses": 51983
+        },
+        "saving": {
+          "currsize": 74130,
+          "hits": 81819,
+          "maxsize": 262144,
+          "misses": 74130
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14008839,
+        "wall_ns": 14015539
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "bea09c725abe1ab4c657821962af9f8e29ffbaafd6719098233f345bffe166a0",
+      "index": 17,
+      "peak_rss_kib": 102520,
+      "preparation": {
+        "cpu_ns": 22917154,
+        "wall_ns": 22918243
+      },
+      "runtime": {
+        "cpu_ns": 532465716,
+        "wall_ns": 532507103
+      },
+      "scenario_id": "b08d4e623f3a33108dc3f4e06a0225b8a7055c0c2759a25d0f0237e021ef1340",
+      "work_proxy": 20160
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 52963,
+          "hits": 176786,
+          "maxsize": 262144,
+          "misses": 52963
+        },
+        "saving": {
+          "currsize": 75427,
+          "hits": 83462,
+          "maxsize": 262144,
+          "misses": 75427
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 52963,
+          "hits": 164151,
+          "maxsize": 262144,
+          "misses": 52963
+        },
+        "saving": {
+          "currsize": 75427,
+          "hits": 83462,
+          "maxsize": 262144,
+          "misses": 75427
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15144771,
+        "wall_ns": 15154393
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "ad15a23fad4b1519aca00ed3692e2a79b2d9b1e97ccc5cbda6e921567c4c4b9d",
+      "index": 18,
+      "peak_rss_kib": 103416,
+      "preparation": {
+        "cpu_ns": 26386849,
+        "wall_ns": 26404059
+      },
+      "runtime": {
+        "cpu_ns": 600238205,
+        "wall_ns": 600277384
+      },
+      "scenario_id": "bba15d27ae1fababb59d866c4b7b98c045758fb27b3ebfc2cdd10fb6ac930e85",
+      "work_proxy": 29999
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 53772,
+          "hits": 183316,
+          "maxsize": 262144,
+          "misses": 53772
+        },
+        "saving": {
+          "currsize": 76375,
+          "hits": 84941,
+          "maxsize": 262144,
+          "misses": 76375
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 52963,
+          "hits": 176786,
+          "maxsize": 262144,
+          "misses": 52963
+        },
+        "saving": {
+          "currsize": 75427,
+          "hits": 83462,
+          "maxsize": 262144,
+          "misses": 75427
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 13390201,
+        "wall_ns": 13396986
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "d9c168036e5a902311c27a9adbe775ee1226876cc6f2f1e53ba2047dd6e99b42",
+      "index": 19,
+      "peak_rss_kib": 103544,
+      "preparation": {
+        "cpu_ns": 81252870,
+        "wall_ns": 81259735
+      },
+      "runtime": {
+        "cpu_ns": 467575154,
+        "wall_ns": 467657494
+      },
+      "scenario_id": "c41b3ed3bc6f8291e115cc37731ba822c2d9ec3f9c61fcd7386caff9e89021f2",
+      "work_proxy": 14770
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 55456,
+          "hits": 195413,
+          "maxsize": 262144,
+          "misses": 55456
+        },
+        "saving": {
+          "currsize": 78468,
+          "hits": 87900,
+          "maxsize": 262144,
+          "misses": 78468
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 53772,
+          "hits": 183316,
+          "maxsize": 262144,
+          "misses": 53772
+        },
+        "saving": {
+          "currsize": 76375,
+          "hits": 84941,
+          "maxsize": 262144,
+          "misses": 76375
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 16213108,
+        "wall_ns": 16223388
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "77d4f4b9542fb00b5e1b7acbc9ba1fbf7acefd6b5fe23e4366f684c784918569",
+      "index": 20,
+      "peak_rss_kib": 103544,
+      "preparation": {
+        "cpu_ns": 26098971,
+        "wall_ns": 26105747
+      },
+      "runtime": {
+        "cpu_ns": 681031590,
+        "wall_ns": 681106669
+      },
+      "scenario_id": "c9a4e6b9a1503e4a7152cd77bbe5e3343aeb69b260c3de28890e646f3635b0ea",
+      "work_proxy": 29367
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 56302,
+          "hits": 204495,
+          "maxsize": 262144,
+          "misses": 56302
+        },
+        "saving": {
+          "currsize": 79391,
+          "hits": 89515,
+          "maxsize": 262144,
+          "misses": 79391
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 55456,
+          "hits": 195413,
+          "maxsize": 262144,
+          "misses": 55456
+        },
+        "saving": {
+          "currsize": 78468,
+          "hits": 87900,
+          "maxsize": 262144,
+          "misses": 78468
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15236564,
+        "wall_ns": 15250331
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "d7e52890c2139b33a5d8779ba1d616b89cffd14355edb810732c5958c78ef3e4",
+      "index": 21,
+      "peak_rss_kib": 105976,
+      "preparation": {
+        "cpu_ns": 28396774,
+        "wall_ns": 28397812
+      },
+      "runtime": {
+        "cpu_ns": 566343648,
+        "wall_ns": 566383846
+      },
+      "scenario_id": "ce381455946c824efeaa84f51a766b6c3caed98a46a13cf680ab23e10ebd70d7",
+      "work_proxy": 20005
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 56957,
+          "hits": 211507,
+          "maxsize": 262144,
+          "misses": 56957
+        },
+        "saving": {
+          "currsize": 80156,
+          "hits": 90715,
+          "maxsize": 262144,
+          "misses": 80156
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 56302,
+          "hits": 204495,
+          "maxsize": 262144,
+          "misses": 56302
+        },
+        "saving": {
+          "currsize": 79391,
+          "hits": 89515,
+          "maxsize": 262144,
+          "misses": 79391
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 14335148,
+        "wall_ns": 14342137
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "0a8341455d3f3750e5640203ae4b3228eb8b63d9e4e41e5993d98bdb792706e9",
+      "index": 22,
+      "peak_rss_kib": 106488,
+      "preparation": {
+        "cpu_ns": 24644960,
+        "wall_ns": 24655547
+      },
+      "runtime": {
+        "cpu_ns": 496734973,
+        "wall_ns": 496806516
+      },
+      "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8",
+      "work_proxy": 16296
+    },
+    {
+      "cache_after": {
+        "options": {
+          "currsize": 58598,
+          "hits": 221343,
+          "maxsize": 262144,
+          "misses": 58598
+        },
+        "saving": {
+          "currsize": 82205,
+          "hits": 93589,
+          "maxsize": 262144,
+          "misses": 82205
+        }
+      },
+      "cache_before": {
+        "options": {
+          "currsize": 56957,
+          "hits": 211507,
+          "maxsize": 262144,
+          "misses": 56957
+        },
+        "saving": {
+          "currsize": 80156,
+          "hits": 90715,
+          "maxsize": 262144,
+          "misses": 80156
+        }
+      },
+      "comparison_hash": {
+        "cpu_ns": 15297482,
+        "wall_ns": 15310464
+      },
+      "events": 1296,
+      "histories": 48,
+      "history_sha256": "9861a3dbb32b119e899de08354f6b6204cc06de79465217d3edb9add43cc581f",
+      "index": 23,
+      "peak_rss_kib": 106488,
+      "preparation": {
+        "cpu_ns": 28617601,
+        "wall_ns": 28618569
+      },
+      "runtime": {
+        "cpu_ns": 607414719,
+        "wall_ns": 607466125
+      },
+      "scenario_id": "d4d971560889fc851a7a4d2004e36441dbf73dbec9023663bcd79a6cf398cb49",
+      "work_proxy": 23171
+    }
+  ],
+  "status": "R85B1_WORKER_PASS",
+  "subset_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac"
+}

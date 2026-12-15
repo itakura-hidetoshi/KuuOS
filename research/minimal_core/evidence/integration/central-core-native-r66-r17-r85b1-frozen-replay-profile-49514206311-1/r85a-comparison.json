@@ -1,0 +1,217 @@
+{
+  "adoption": false,
+  "authority": false,
+  "matched": 45,
+  "new_environment": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "new_run_id": "49514206311",
+  "new_summary": {
+    "R83_OPTIONS": {
+      "cold": {
+        "cpu_max_ns": 19538972,
+        "cpu_median_ns": 19382115,
+        "cpu_min_ns": 19289934,
+        "n": 5,
+        "peak_rss_median_kib": 21480,
+        "subprocess_wall_median_ns": 58202353,
+        "wall_median_ns": 19378845,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 124397550,
+        "cpu_median_ns": 122636681,
+        "cpu_min_ns": 122052044,
+        "n": 5,
+        "peak_rss_median_kib": 20032,
+        "subprocess_wall_median_ns": 159367132,
+        "wall_median_ns": 122676278,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 383018,
+        "cpu_median_ns": 352193,
+        "cpu_min_ns": 296370,
+        "n": 5,
+        "peak_rss_median_kib": 21436,
+        "subprocess_wall_median_ns": 57555940,
+        "wall_median_ns": 351286,
+        "warmup_cpu_median_ns": 19329140
+      }
+    },
+    "R84_INTERVAL": {
+      "cold": {
+        "cpu_max_ns": 90641970,
+        "cpu_median_ns": 90289715,
+        "cpu_min_ns": 89749793,
+        "n": 5,
+        "peak_rss_median_kib": 24272,
+        "subprocess_wall_median_ns": 135560829,
+        "wall_median_ns": 90296580,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 413969444,
+        "cpu_median_ns": 399420166,
+        "cpu_min_ns": 396295108,
+        "n": 5,
+        "peak_rss_median_kib": 20940,
+        "subprocess_wall_median_ns": 440261720,
+        "wall_median_ns": 399518667,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 1073940,
+        "cpu_median_ns": 854796,
+        "cpu_min_ns": 725573,
+        "n": 5,
+        "peak_rss_median_kib": 24160,
+        "subprocess_wall_median_ns": 136396696,
+        "wall_median_ns": 853457,
+        "warmup_cpu_median_ns": 90551824
+      }
+    },
+    "R84_RANK": {
+      "cold": {
+        "cpu_max_ns": 314509193,
+        "cpu_median_ns": 307165473,
+        "cpu_min_ns": 303215936,
+        "n": 5,
+        "peak_rss_median_kib": 45448,
+        "subprocess_wall_median_ns": 387077394,
+        "wall_median_ns": 307242835,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 1943704524,
+        "cpu_median_ns": 1920532185,
+        "cpu_min_ns": 1899984460,
+        "n": 5,
+        "peak_rss_median_kib": 39884,
+        "subprocess_wall_median_ns": 1989112286,
+        "wall_median_ns": 1920593532,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 197483391,
+        "cpu_median_ns": 190080211,
+        "cpu_min_ns": 189381995,
+        "n": 5,
+        "peak_rss_median_kib": 45464,
+        "subprocess_wall_median_ns": 580753026,
+        "wall_median_ns": 190078799,
+        "warmup_cpu_median_ns": 305731686
+      }
+    }
+  },
+  "old_environment": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "old_run_id": "49512457099",
+  "old_summary": {
+    "R83_OPTIONS": {
+      "cold": {
+        "cpu_max_ns": 19384127,
+        "cpu_median_ns": 19184922,
+        "cpu_min_ns": 19058800,
+        "n": 5,
+        "peak_rss_median_kib": 21444,
+        "subprocess_wall_median_ns": 56660753,
+        "wall_median_ns": 19182479,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 128245729,
+        "cpu_median_ns": 123074463,
+        "cpu_min_ns": 121306505,
+        "n": 5,
+        "peak_rss_median_kib": 20032,
+        "subprocess_wall_median_ns": 157170518,
+        "wall_median_ns": 123072826,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 397725,
+        "cpu_median_ns": 298194,
+        "cpu_min_ns": 287503,
+        "n": 5,
+        "peak_rss_median_kib": 21480,
+        "subprocess_wall_median_ns": 56260118,
+        "wall_median_ns": 297444,
+        "warmup_cpu_median_ns": 19250583
+      }
+    },
+    "R84_INTERVAL": {
+      "cold": {
+        "cpu_max_ns": 96809464,
+        "cpu_median_ns": 89745901,
+        "cpu_min_ns": 89102854,
+        "n": 5,
+        "peak_rss_median_kib": 24120,
+        "subprocess_wall_median_ns": 132866272,
+        "wall_median_ns": 89767036,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 407761686,
+        "cpu_median_ns": 399527974,
+        "cpu_min_ns": 395319583,
+        "n": 5,
+        "peak_rss_median_kib": 20932,
+        "subprocess_wall_median_ns": 436155694,
+        "wall_median_ns": 399612821,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 911101,
+        "cpu_median_ns": 766961,
+        "cpu_min_ns": 684515,
+        "n": 5,
+        "peak_rss_median_kib": 24156,
+        "subprocess_wall_median_ns": 132427358,
+        "wall_median_ns": 765721,
+        "warmup_cpu_median_ns": 89875240
+      }
+    },
+    "R84_RANK": {
+      "cold": {
+        "cpu_max_ns": 307698948,
+        "cpu_median_ns": 302065794,
+        "cpu_min_ns": 300616001,
+        "n": 5,
+        "peak_rss_median_kib": 45452,
+        "subprocess_wall_median_ns": 377056301,
+        "wall_median_ns": 302074518,
+        "warmup_cpu_median_ns": null
+      },
+      "uncached": {
+        "cpu_max_ns": 1920069250,
+        "cpu_median_ns": 1915242376,
+        "cpu_min_ns": 1899284114,
+        "n": 5,
+        "peak_rss_median_kib": 39888,
+        "subprocess_wall_median_ns": 1982376509,
+        "wall_median_ns": 1915328393,
+        "warmup_cpu_median_ns": null
+      },
+      "warm": {
+        "cpu_max_ns": 190575593,
+        "cpu_median_ns": 187492662,
+        "cpu_min_ns": 185711018,
+        "n": 5,
+        "peak_rss_median_kib": 45464,
+        "subprocess_wall_median_ns": 564485592,
+        "wall_median_ns": 187498677,
+        "warmup_cpu_median_ns": 299205833
+      }
+    }
+  },
+  "status": "R85A_REPLICATION_SEMANTIC_MATCH",
+  "timing_equality_required": false
+}

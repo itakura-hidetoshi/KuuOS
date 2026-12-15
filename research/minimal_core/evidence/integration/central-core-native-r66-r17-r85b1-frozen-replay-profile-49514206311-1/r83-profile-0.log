@@ -1,0 +1,2 @@
+{"events": 31104, "histories": 1152, "history_sha256": "1b8c54dda13736ec552f154c66a38b6a94b64841b7792d20789bab5bfc1305ac", "kind": "profile", "phase_totals": {"comparison_hash": {"cpu_ns": 344932472, "wall_ns": 345148097}, "preparation": {"cpu_ns": 707708306, "wall_ns": 707817111}, "runtime": {"cpu_ns": 14597061318, "wall_ns": 14598561047}}, "runtime": "R83"}
+
