@@ -288,3 +288,4 @@
 - 14.07：[既判定と最初の根拠、同と異の射程](readings/14-07.md)・[Lean単体検査](verification/14-07-lean-web-01.md)。
 - 14.08：[合の成立と、合に依る役割](readings/14-08.md)・[Lean単体検査](verification/14-08-lean-web-01.md)。観合品章末。
 - 15.01：[条件が性を作ることと、作用が現れること](readings/15-01.md)・[Lean単体検査](verification/15-01-lean-web-01.md)。観有無品の冒頭。
+- 15.02：[無作と不待他](readings/15-02.md)・[Lean単体検査](verification/15-02-lean-web-01.md)。
