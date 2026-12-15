@@ -1,0 +1,42 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "counts": {
+    "cases": 24,
+    "conditions": 648,
+    "global_risk_preserved": 648,
+    "lp_segments": 1380,
+    "no_change_conditions": 648,
+    "patch_candidates": 1580,
+    "positive_dual_obstructions": 200,
+    "positive_secondary_gain_conditions": 0,
+    "secondary_certificates": 648,
+    "selected_individually_full_blocked": 0,
+    "selected_only_by_coordination": 0,
+    "selected_patches": 0,
+    "selected_strict_local_patches": 0,
+    "strict_full_patch_allowed": 0,
+    "strict_full_patch_blocked": 238,
+    "strict_joint_gain_conditions": 0,
+    "strict_local_patches": 238,
+    "tamper_rejected": 648
+  },
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_tangent_counts": {
+    "fresh_tangent_certificates": 648,
+    "interior_conditions": 49,
+    "nonzero_fresh_multiplier": 38,
+    "positive_tangent_on_dual_face": 38,
+    "strict_on_dual_face_patches": 38,
+    "strict_positive_dual_patches": 200
+  },
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "result_sha256": "d52ca4ffa3821f377ae5909b43168a15fe83f91ac24097cdd017d7cef0d0c03a",
+  "status": "R74_INDEPENDENT_AUDIT_PASS"
+}
