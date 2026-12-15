@@ -1,154 +1,92 @@
-# KuuOS: independent foundation and retained public mathematics
+# KuuOS — agent research and development rules
 
-The user's 2026-10-17 correction supersedes the blanket exclusion of old public roots in the 2026-10-16 migration design. Removing Gray as the basis of Kuu does NOT retire any other previously proved theorem.
+Owner: Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+Current policy: 2026-12-15. This replaces cumulative procedural obligations;
+historical sources, proofs, failures and receipts retain their original status.
 
-- There is **one canonical public formal entry**, `formal/KuuOSFormal.lean`. `formal/Kuu/` is part of that same theorem library. `formal/KuuOSStrict.lean` remains an INTERNAL import aggregate for source/CI compatibility, not another theorem authority or public Lake root. Check real transitive dependencies, never require GrayGrade, GradedThreeCell, Gray/F51/F77 evaluation or phase-reconstruction to define Kuu.
-- **Mathlib is welcome and encouraged** throughout existing and new Lean4 proofs, including `import Mathlib` and targeted `import Mathlib.CategoryTheory.Quotient` (and other named submodules). Favor focused imports for incremental build speed when convenient, but never prohibit the umbrella import or interpret it as a Gray dependency. Reuse mathlib category theory, bicategories, (∞-)category/simplicial tools, localization, homotopy, algebra and topology whenever mathematically appropriate.
-- `formal/KuuOSFormal.lean` is the PUBLIC aggregate: all existing proven modules plus the new Kuu modules. `lakefile.toml` retains the 107 previous public roots, without publishing KuuOSStrict or Kuu as additional standalone roots. `lake build` and `lake build KuuOSFormal` are the same canonical build. Targeted compilation of an internal module is merely a build optimization.
-- `formal/KUOS/` and the retained public roots are live source and established mathematics, with their original stated assumptions. The KUOS namespace is NOT a Gray-dependency test. Check actual dependencies when changing the core.
-- `legacy/v5.291` is an immutable reproducibility copy, not a demotion of the matching live proofs. Do not require the user to re-prove or revalidate existing results because of our build-wiring mistakes.
-- Use `python3 scripts/check_public_proof_roots.py` and existing regressions to check OUR wiring changes. They do not reset proof acceptance. A focused dependency scan is an engineering check inside the same unified theorem library, never a distinct mathematical authority.
-- All ordinary retained consumers use the current repository package. Explicit `--legacy` remains only for intentionally reproducing a recorded snapshot. Preserve unrelated runtime permissions and evidence bindings.
-- Do not infer old/new source-type equality from a restored import, and do not equate all raw proof histories. Scope every actual mathematical claim to its statement.
-- Preserve Lean v4.30.0-rc2, the committed mathlib manifest, original theorem bodies and names, copyright and licenses. No sorry/admit/new axioms in new proofs. PR #1558 stays validation-only; #2339 remains separate.
+## 1. Fixed mathematical foundation
 
-Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+- One canonical public formal entry: `formal/KuuOSFormal.lean`, including
+  `formal/Kuu/`, live `formal/KUOS/` and all 107 retained public Lake roots.
+  `formal/KuuOSStrict.lean` is an internal import aggregate, not a new authority
+  or standalone public root. `lake build` and `lake build KuuOSFormal` are the
+  same canonical build; targeted module builds have only their actual scope.
+- Kuu is independent of GrayGrade, GradedThreeCell, Gray/F51/F77 evaluation and
+  phase reconstruction. Check actual transitive dependencies, not namespaces.
+  Removing Gray as a foundation does not retire previously proved mathematics.
+  Mathlib is encouraged, including umbrella imports and category-theoretic tools.
+- Preserve strict Kuu, same-root, Lean v4.30.0-rc2, the committed mathlib manifest,
+  original theorem names, statements and accepted proof history. No weakened
+  assumptions, new axioms, sorry, admit, native_decide, or invented identifications
+  of genuine higher witnesses. Preserve noninvertibility and filling obstructions.
+  Any necessary proof repair must be explicit, versioned and reverified.
+- `legacy/v5.291` is immutable reproducibility history, not a demotion of live
+  theorems. Use the current package normally; `--legacy` only for explicit replay.
+  Check wiring changes with `python3 scripts/check_public_proof_roots.py` and
+  applicable regressions; wiring mistakes do not invalidate prior proofs.
+- Protect PR #1558 (validation-only); keep #2339 separate. Preserve copyright,
+  unrelated permissions and immutable evidence.
 
-## Mandatory research prior-proof recall (2026-11-24, additive)
+## 2. Research: recall, reuse, explore
 
-Before suggesting or generating any new mathematical research candidate, use
-GitHub MCP to reobserve canonical main, recall prior workbench/MemoryOS records,
-and search existing Lean sources across **all** relevant families (including
-KUOS/Architecture, Kuu/F112, GK5, and previous proof/obstruction stages). Read
-the actual signatures, assumptions, definitions, imports and proof history.
-Do not treat a new name, a finite carrier adapter or a successful CI as
-mathematical novelty. Existing proofs are to be reused, not reproved.
+- Before new mathematical candidates, reobserve canonical main with GitHub MCP.
+  Search the current whole-library catalog and relevant Lean sources by concept
+  across KUOS/Architecture, Kuu/F112, GK5 and other applicable families. Recall
+  current-scope kernel observations and repair history, including obstructions.
+  Compare relevant types, assumptions, conclusions and proof references; reuse
+  established proofs. Record remaining obligations, typed bridges and search
+  limits. A search hit or miss does not certify novelty.
+- Perform one relevant, scope-bound review, not sequential approvals for every
+  historical recall version or review of irrelevant lexical matches. MCP-only
+  review must identify actual source/blob/signature evidence, not pretend to
+  have executed local scanners. Incomplete recall limits novelty claims; it
+  does not forbid labeled exploration or verification of existing candidates.
+- Direct authorship and CodeAI are both valid candidate sources. Directly
+  authored candidates do not require live provider use, provider admission or
+  a separate CodeAI research-approval receipt. When actually using CodeAI
+  provider synthesis, use its applicable research-specific runtime and real
+  request-bound checks. Record the true origin; no fabricated provider success.
+- Keep existing recall implementations and certified memory packets unchanged.
+  Use combined current-scope recall where available; implementation references:
+  `docs/KUUOS_CODEAI_PRIOR_PROOF_LIBRARY_INDEX_v0_3.md` and
+  `docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md`.
 
-Use the versioned prior-proof recall gate documented in
-`docs/KUUOS_CODEAI_PRIOR_PROOF_RECALL_GATE_v0_1.md` before provider/candidate
-generation. On a materialized exact canonical source, record its retrieval
-receipt and review for each proposed proposition; in MCP-only sessions, collect
-the corresponding exact source/blob/signature comparisons via MCP and record
-them, without claiming the local scanner ran. Search misses, stale evidence,
-unresolved comparisons or missing history must not be promoted to novelty.
-Retain the separate statuses REUSE_EXISTING, necessary typed bridge (not a
-new mathematical result), reviewed unproved delta, and HOLD/NO_DATA. Only a
-documented residual obligation or necessary bridge may proceed to CodeAI
-candidate generation; then direct Lean, real Lean MCP and independent CI
-remain distinct. Do not modify historical theorem bodies or proof pins.
+## 3. Verify once per applicable evidence scope
 
-Use the research-specific `build_research_structured_edit_synthesis` entry in
-`runtime/kuuos_codeai_research_structured_edit_synthesis_v0_1.py` for new
-mathematical provider proposals, not the ungated generic software synthesis
-entry. It consumes the fresh reviewed recall receipt and verifies the prior
-source texts in the actual provider context before calling the original
-CodeAI kernel. Do not use an old research replay to bypass this gate.
+| Change | Required evidence before integration |
+| --- | --- |
+| New theorem or changed proof | Actual pinned Lean Sandbox, declaration/axiom audit, distinct-runner independent verification |
+| Reuse of certified proof | Exact source, pins, relevant dependency and verification scope match; no redundant proof rerun |
+| Runtime, validator, workflow, pin or root change | Actual impacted checks, including independent verification when the qualification or proof scope requires it |
+| Documentation-only change | Applicable PR Governance checks; no new mathematical Sandbox or independent proof run solely for documentation |
 
-## Subject-first prior-proof recall v0.2 (additive)
+- Treat errors and warnings as failures for new/changed Lean proofs. Use real
+  Lean MCP for claimed kernel/type observations. Bind evidence to exact source,
+  pins, relevant dependencies and actual execution; audit the allowed axiom set.
+  Preserve successful and failed evidence append-only. Explain diagnostic-only
+  differences without hiding failures or changing historical receipts.
+- Revalidate only when the evidence scope changes or applicability is unknown.
+  Unrelated commits alone do not invalidate exact scope-bound evidence.
+  A changed PR test-merge tree still needs applicable integration checks;
+  never attribute old CI to a new SHA without proven applicability.
+- Run the repository's required impact-selected PR Governance checks.
+  No skipping required checks, misclassifying changes, or weakening validators
+  to obtain GREEN. Governance checks integration, not mathematical authority.
+  Distinguish exploratory, checked, independently certified, merged and
+  canonically published states. HOLD/NO_DATA is not failure or success.
 
-For C60/Qi/GK5/F112 mathematical research, start from the research subject,
-not from remembered declaration names. Use the source-anchored catalog
-`memoryos/research_prior_proof_subject_index_v0_2.json` and
-`runtime/kuuos_codeai_prior_proof_subject_gate_v0_2.py` (or the equivalent
-exact-source GitHub MCP procedure). Compare each retrieved declaration,
-including existing negative/obstruction results, before proposing a new
-result. The subject gate adds to, not replaces, v0.1 and ordinary repair
-memory. An unknown topic is NO_DATA, not mathematical novelty. A stale
-anchor requires source re-observation, not automatic re-proving.
-See `docs/KUUOS_CODEAI_PRIOR_PROOF_SUBJECT_RECALL_v0_2.md`.
+## 4. Integrate and act within authorization
 
-## Whole-library prior-proof recall v0.3 (additive)
-
-Before new mathematical research, supplement the curated subject catalog with
-exact-tree-bound repository-wide recall described in
-`docs/KUUOS_CODEAI_PRIOR_PROOF_LIBRARY_INDEX_v0_3.md`.
-The automatic lexical catalog must be tied to the current GitHub-observed
-source tree; search by research concepts, not only remembered declaration
-names. Review all retrieved declarations and preserve parser gaps. New
-mathematical provider proposals use `build_library_research_synthesis` in
-`runtime/kuuos_codeai_prior_proof_library_index_v0_3.py` in addition to the
-existing v0.1/v0.2 gates. An MCP-only session must conduct equivalent broad
-source retrieval and comparison without claiming this scanner executed.
-Neither lexical previews nor module-import candidates replace actual Lean
-elaboration, proof history or mathematical comparison. Search miss or
-truncation is NO_DATA/HOLD; no automatic novelty or authority.
-
-## Selected historical kernel memory review v0.4 (additive)
-
-When preparing a new mathematical research candidate, use the v0.4
-`recall_kernel_memory` entry and `build_kernel_memory_research_synthesis`
-in the kernel-memory/research-gate modules before the existing v0.3/v0.2/v0.1
-gates. Review matching actual historical Lean type and direct proof-reference
-observations, bind the exact observation digest and comparison, and include
-the read-only context from `kernel_context_text` in the provider request.
-Keep all unobserved hits explicit; do not claim their kernel certification.
-A changed source/dependency scope requires re-observation. Existing review,
-provider, direct Lean, real Lean MCP, independent CI, and authority boundaries
-remain unchanged. No mathematical novelty follows from a memory hit or miss.
-An MCP-only session can reproduce these exact-source comparisons without
-claiming it executed the runtime.
-
-## Combined historical kernel memory review v0.5 (additive)
-
-For new mathematical research, use the v0.5 `recall_kernel_memory`
-and `build_kernel_memory_research_synthesis` entry points in
-`runtime/kuuos_codeai_prior_proof_kernel_memory_v0_5.py` and
-`runtime/kuuos_codeai_prior_proof_kernel_research_gate_v0_5.py`.
-The combined lookup preserves the separately certified v0.4 and v0.5
-packets without rewriting either; the v0.3/v0.2/v0.1 gates remain.
-Review the exact elaborated types, assumptions, conclusions, reported
-axioms and direct proof references of every match, and acknowledge all
-unobserved hits. Scope drift, stale or truncated recall, incomplete
-comparison and duplicate NEW requests must hold. Reviewable residual
-obligations may proceed only through existing CodeAI and verification
-gates. Direct references are not the transitive dependency closure.
-Neither a match nor a miss certifies novelty or authority. See
-`docs/CodeAI/PRIOR_PROOF_KERNEL_MEMORY_v0_5.md`. The deterministic provider replay is a synthetic
-scope/review fixture only, not an external model call or proof.
-
-## User-authorized GitHub write operations (2026-12-13, additive)
-
-GitHub MCP write operations are permitted for user-directed KuuOS research,
-development, repairs, evidence publication and CI execution, including creating
-commits on research branches, opening pull requests, and performing authorized
-merges after the applicable verification and governance requirements are met.
-A request to continue an active development task authorizes the ordinary
-write operations within its established scope; do not impose a blanket
-read-only restriction on such tasks. Read-only audits, explicitly restricted
-requests, and operations outside the user's authorization remain read-only.
-Preserve append-only evidence, fixed source pins, existing certification gates,
-protected PR #1558, and unrelated repository contents. Write permission is not
-proof, execution qualification, or permission to bypass governance.
-
-GitHubへの書き込みをして良い。ユーザーが指示した研究・開発・修復の範囲で、
-GitHub MCPによる候補保存、コミット、CI起動、証拠追記、正式PR作成を許可する。
-認証・Governanceを満たした正式統合も、ユーザーの指示の範囲で許可する。
-
-## Observation scope is not a development-wide write prohibition (2026-12-13)
-
-The repository owner's 2026-12-13 instruction explicitly distinguishes
-read-only observation from authorized development.
-
-- **Development scope:** when the owner asks to proceed or continue active
-  KuuOS development or research (including 「進めて」「続けて」), GitHub
-  writes are permitted for ordinary operations in the established scope:
-  append-only candidate and evidence commits, isolated research branches,
-  Sandbox and separate-runner independent CI, repairs, formal PRs, and
-  formal merge commits after the applicable verification and governance gates.
-- A historical handoff sentence such as "this observation was read-only" or
-  "no new commits or CI were started in this turn" records the past action;
-  it is NOT a standing prohibition on subsequent authorized development.
-  Do not propagate an observation-specific read-only restriction to an entire
-  development workflow, or demand another confirmation solely because the
-  preceding observation was read-only.
-- A currently explicit read-only request, protected PR #1558, immutable
-  historical packets, fixed proof pins, unrelated branches, and the limits
-  of the actual connector permissions remain binding. No force push,
-  overwrite of immutable evidence, relaxation of proof conditions, or bypass
-  of CodeAI, Sandbox, independent CI, or governance is authorized by this
-  clarification. Observation does not confer proof or merge authority.
-
-研究・開発の継続指示（「進めて」「続けて」）
-がある場合、確立済みの作業範囲内ではGitHubへの書き込み、候補保存、CI起動、
-修復、正式PR提出および認証・Governance成立後の正式統合を行ってよい。
-現行の明示的な制約、保護対象、追記専用証拠、既存の認証規律は保持する。
+- User-directed research/development (including 「進めて」「続けて」) permits
+  GitHub MCP writes in its established scope: isolated branches, candidate
+  commits, Sandbox, independent CI, evidence, PRs and authorized merges.
+  Explicit read-only audits remain read-only; a historical read-only handoff
+  does not restrict later authorized development.
+- Merge only after applicable verification and Governance pass, with reviewed
+  exact HEAD and current base/test-merge scope. Use merge commits, never squash
+  or rebase. Verify canonical publication when applicable. Do not repeat an
+  unrelated research approval or fabricate a historical gate success.
+- No force push, overwrite of immutable evidence, or bypass of authorization
+  or actual connector permissions. Proof, research preference, integration
+  permission and runtime/medical/institutional/deployment authority are
+  distinct. See `GOVERNANCE.md`.
