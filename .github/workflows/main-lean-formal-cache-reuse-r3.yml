@@ -1,0 +1,285 @@
+name: Main Lean Formal Validation — verified cache reuse experiment R3
+on:
+  push:
+    branches:
+      - validation/main-lean-formal-cache-reuse-r3-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    name: Strict full-root replay (${{ matrix.mode }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [exact-current, additive-parent]
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      FIXED_BASE: e6030110e0e0df48a6e774256c605d713c5c85d9
+      FIXED_TREE: 47bf6d91071ca73c7bcac55f4b3d3d352da572e0
+      FIXED_PARENT: 0d37466316fed2011f6afbc3bf9f61625ad2d746
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: e6030110e0e0df48a6e774256c605d713c5c85d9
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact baseline, old cancelled run and both successful cache publishers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$FIXED_BASE"
+          test "$(git rev-parse HEAD^{tree})" = "$FIXED_TREE"
+          test "$(git rev-parse HEAD^1)" = "$FIXED_PARENT"
+          test "$(git rev-parse HEAD:.github/workflows/lean-formal-validation.yml)" = a03129f503682a91da0ea1f4e3dbd90f9603ac10
+          test "$(git rev-parse HEAD:scripts/ci_verified_lean_project_cache_v1.py)" = c24aa71855ae15ed2f7a72a1fbd31d50f49f05be
+          test "$(git rev-parse HEAD:scripts/ci_verified_additive_lineage_overlay_v1.py)" = 5866d69b8629f8a8a9932a19ccc88e43b49d40e3
+          test "$(git rev-parse HEAD:scripts/build_lean4.sh)" = 1c486a631000c9e7fb542cfb8aee0af2ed961395
+          test "$(git rev-parse HEAD:lakefile.toml)" = 947bac41f9535a7ba2ef03a93081cdfbc1b946f7
+          git diff --exit-code
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49469060177" > "$out/old-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49469060177/attempts/1/jobs" > "$out/old-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49469060144" > "$out/current-publisher-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439014107" > "$out/parent-publisher-run.json"
+          jq -e --arg base "$FIXED_BASE" '.id == 49469060177 and .head_sha == $base and .status == "completed" and .conclusion == "cancelled"' "$out/old-run.json"
+          jq -e --arg base "$FIXED_BASE" '.id == 49469060144 and .head_sha == $base and .status == "completed" and .conclusion == "success"' "$out/current-publisher-run.json"
+          jq -e --arg base "$FIXED_PARENT" '.id == 49439014107 and .head_sha == $base and .status == "completed" and .conclusion == "success"' "$out/parent-publisher-run.json"
+          python3 scripts/check_public_proof_roots.py | tee "$out/public-roots-before.json"
+          jq -e '.ok == true and .published_roots == 107 and .missing_roots == [] and .errors == []' "$out/public-roots-before.json"
+          date +%s > "$out/start-epoch.txt"
+      - name: Reassess both R1 failure artifacts and actual launch diagnostic
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49504100110" > "$out/r1-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49504100110/attempts/1/jobs" > "$out/r1-jobs.json"
+          for mode in exact-current additive-parent; do
+            if [[ "$mode" == exact-current ]]; then
+              aid=16860837597
+              jid=152401686053
+            else
+              aid=16860729229
+              jid=152401685614
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$out/r1-$mode-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$out/r1-$mode.zip"
+            gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$jid/logs" > "$out/r1-$mode-job.log"
+          done
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"main-lean-reuse"
+          read=lambda p:json.loads(p.read_bytes())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          r=read(out/"r1-run.json")
+          assert r["id"]==49504100110 and r["head_sha"]=="1fb43743776e9f84d85cb8e6a6a1c3611b37d1dc" and r["status"]=="completed" and r["conclusion"]=="failure" and r["run_attempt"]==1
+          jobs=read(out/"r1-jobs.json")["jobs"]
+          assert len(jobs)==2
+          specs={
+            "exact-current":(152401686053,16860837597,7780,"5a0ae89611e039ceb60a771fe1cca83a60979997d776d14adb75c854d6c26d75",10,"Restore verified exact project overlay",16845617617),
+            "additive-parent":(152401685614,16860729229,8853,"6c0ede1361477756534c3854b3d3f3803535dbc76e630800d18019887236d9b6",11,"Restore verified additive first-parent overlay",16831874163)}
+          records={}
+          for mode,(jid,aid,size,digest,count,restore_step,parent_artifact) in specs.items():
+              j,= [j for j in jobs if j["id"]==jid]
+              assert j["name"]=="Strict full-root replay ("+mode+")" and j["conclusion"]=="failure"
+              steps={s["name"]:s["conclusion"] for s in j["steps"]}
+              assert steps[restore_step]=="success" and steps["Resolve exact pinned dependencies without weakening validation"]=="failure"
+              assert steps["Execute same full strict KuuOSFormal build, never skip it"]=="skipped" and steps["Preserve measured evidence or actual failure"]=="success"
+              p=out/("r1-"+mode+".zip"); b=p.read_bytes(); a=read(out/("r1-"+mode+"-artifact.json"))
+              assert a["id"]==aid and a["workflow_run"]["id"]==49504100110 and a["workflow_run"]["head_sha"]==r["head_sha"] and not a["expired"]
+              assert len(b)==a["size_in_bytes"]==size and a["digest"]=="sha256:"+digest and sha(b)==digest
+              log=(out/("r1-"+mode+"-job.log")).read_bytes()
+              assert b"lake: command not found" in log and b"Process completed with exit code 127" in log and b"Selected verified Lean 4.30.0-rc2" in log
+              with zipfile.ZipFile(p) as z:
+                  assert len(z.infolist())==count and len(set(z.namelist()))==count and z.testzip() is None
+                  assert b"KUUOS_VERIFIED_LEAN_PROJECT_RESTORED" in z.read("restore.log")
+                  assert str(parent_artifact).encode() in z.read("restore.log")
+                  assert "measurement.json" not in z.namelist() and "strict.log" not in z.namelist()
+                  elapsed=int(z.read("restore-end.txt"))-int(z.read("restore-start.txt"))
+                  assert elapsed>=0
+                  root=json.loads(z.read("public-roots-before.json"))
+                  assert root["ok"] and root["published_roots"]==107
+                  records[mode]={"job":jid,"artifact":aid,"zip_sha256":digest,"restore_seconds":elapsed,"member_sha256":{n:sha(z.read(n)) for n in z.namelist()},"job_log_sha256":sha(log),"failure":"lake_not_on_current_step_path","full_build_reached":False}
+          (out/"r1-reassessment.json").write_text(json.dumps(records,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Reassess R2 log acquisition failure evidence
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49505441080" > "$out/r2-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49505441080/attempts/1/jobs" > "$out/r2-jobs.json"
+          for mode in exact-current additive-parent; do
+            if [[ "$mode" == exact-current ]]; then
+              aid=16861957375
+              jid=152406287374
+            else
+              aid=16860364237
+              jid=152406286731
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$out/r2-$mode-artifact.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$out/r2-$mode.zip"
+            gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$jid/logs" > "$out/r2-$mode-job.log"
+          done
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"main-lean-reuse"
+          read=lambda p:json.loads(p.read_bytes())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          r=read(out/"r2-run.json")
+          assert r["id"]==49505441080 and r["head_sha"]=="3516369100f0dd87e8a96d342bcf9d94fffbdb87" and r["status"]=="completed" and r["conclusion"]=="failure" and r["run_attempt"]==1
+          jobs=read(out/"r2-jobs.json")["jobs"]
+          assert len(jobs)==2
+          specs={
+            "exact-current":(152406287374,16861957375,"90a33a50c550b3b7ac43600ac4b769d93424566d93bc5d2bddeb5d61d3f8de7a"),
+            "additive-parent":(152406286731,16860364237,"9cf31e4cb237fa17aba54d351a188bf190bdb04d22cc4c1daa49ce30c4ecf8be")}
+          records={}
+          for mode,(jid,aid,digest) in specs.items():
+              j,=[j for j in jobs if j["id"]==jid]
+              assert j["name"]=="Strict full-root replay ("+mode+")" and j["conclusion"]=="failure"
+              steps={s["name"]:s["conclusion"] for s in j["steps"]}
+              assert steps["Reassess both R1 failure artifacts and actual launch diagnostic"]=="failure"
+              assert steps["Install exact pinned Lean in a separate step"]=="skipped" and steps["Execute same full strict KuuOSFormal build, never skip it"]=="skipped"
+              assert steps["Preserve measured evidence or actual failure"]=="success"
+              p=out/("r2-"+mode+".zip");b=p.read_bytes();a=read(out/("r2-"+mode+"-artifact.json"))
+              assert a["id"]==aid and a["workflow_run"]["id"]==r["id"] and a["workflow_run"]["head_sha"]==r["head_sha"] and not a["expired"]
+              assert len(b)==a["size_in_bytes"]==17635 and a["digest"]=="sha256:"+digest and sha(b)==digest
+              log=(out/("r2-"+mode+"-job.log")).read_bytes()
+              assert b"the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway" in log and b"Process completed with exit code 1" in log
+              with zipfile.ZipFile(p) as z:
+                  assert len(z.infolist())==11 and len(set(z.namelist()))==11 and z.testzip() is None
+                  assert z.read("r1-exact-current.zip")== (out/"r1-exact-current.zip").read_bytes()
+                  assert "measurement.json" not in z.namelist() and "strict.log" not in z.namelist()
+                  records[mode]={"job":jid,"artifact":aid,"zip_sha256":digest,"member_sha256":{n:sha(z.read(n)) for n in z.namelist()},"job_log_sha256":sha(log),"failure":"gh_rejected_terminal_escape_sequences","full_build_reached":False}
+          (out/"r2-reassessment.json").write_text(json.dumps(records,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Restore ordinary dependency cache
+        uses: actions/cache/restore@v5
+        id: dependencies
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-e6030110e0e0df48a6e774256c605d713c5c85d9
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Restore verified exact project overlay
+        if: matrix.mode == 'exact-current'
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          date +%s > "$out/restore-start.txt"
+          GITHUB_SHA="$FIXED_BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$FIXED_BASE" 2>&1 | tee "$out/restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/restore.log" | grep -F '"artifact_id": 16845617617' | grep -F '"artifact_digest": "221aa449980ffeb2dcc63817ec77f93b2b0e5492c7036dde9592b9ca42633b4a"'
+          date +%s > "$out/restore-end.txt"
+      - name: Restore verified additive first-parent overlay
+        if: matrix.mode == 'additive-parent'
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          date +%s > "$out/restore-start.txt"
+          python3 scripts/ci_verified_additive_lineage_overlay_v1.py --root "$PWD" --anchor "$FIXED_PARENT" --tip "$FIXED_BASE" --max-hops 1 --report "$out/additive-receipt.json" 2>&1 | tee "$out/restore.log"
+          jq -e --arg tip "$FIXED_BASE" --arg anchor "$FIXED_PARENT" --arg tree "$FIXED_TREE" '.status == "VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED" and .anchor == $anchor and .tip == $tip and .tip_tree == $tree and .strict_lean_still_required == true and .proof_authority == false and .ci_authority == false and .evidence.artifact_id == 16831874163 and .evidence.artifact_digest == "378b4e8cca68b53b3cf814bbe2f137c9e95f0f8236c466829c6fbccd560ca8c8" and .chain[0].new_lean_paths == ["formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean"]' "$out/additive-receipt.json"
+          date +%s > "$out/restore-end.txt"
+      - name: Install exact pinned Lean in a separate step
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          date +%s > "$out/dependencies-start.txt"
+          test "$(git rev-parse HEAD:scripts/bootstrap_pinned_lean_ci.sh)" = 434dae14bd0be17f16c0e61f7dd3c97db0cf0d4e
+          bash scripts/bootstrap_pinned_lean_ci.sh 2>&1 | tee "$out/bootstrap.log"
+      - name: Resolve exact pinned dependencies without weakening validation
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          command -v lake | tee "$out/lake-path.log"
+          command -v lean | tee "$out/lean-path.log"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          python3 - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_bytes())
+          seen={}
+          for p in m["packages"]:
+              if p.get("type")=="git":
+                  h=subprocess.check_output(["git","-C",str(Path(m["packagesDir"])/p["name"]),"rev-parse","HEAD"],text=True).strip()
+                  assert h==p["rev"],p["name"]
+                  seen[p["name"]]=h
+          assert seen["mathlib"]=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"main-lean-reuse"/"locked-dependencies.json").write_text(json.dumps(seen,sort_keys=True))
+          PY
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          date +%s > "$out/dependencies-end.txt"
+      - name: Execute same full strict KuuOSFormal build, never skip it
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          date +%s > "$out/build-start.txt"
+          bash scripts/build_lean4.sh --no-update --no-cache --target KuuOSFormal 2>&1 | tee "$out/strict.log"
+          date +%s > "$out/build-end.txt"
+          grep -E 'Build completed successfully' "$out/strict.log"
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Recheck all registered roots and report measured validation scope
+        working-directory: canonical
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/main-lean-reuse"
+          python3 scripts/check_public_proof_roots.py | tee "$out/public-roots-after.json"
+          python3 - <<'PY'
+          import json,os,re,subprocess,time,tomllib
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"main-lean-reuse"
+          before=json.loads((out/"public-roots-before.json").read_bytes())
+          after=json.loads((out/"public-roots-after.json").read_bytes())
+          assert before==after and after["ok"] and after["published_roots"]==107
+          cfg=tomllib.loads(Path("lakefile.toml").read_text())
+          roots=[r for lib in cfg["lean_lib"] for r in lib.get("roots",[])]
+          assert len(roots)==len(set(roots))==107 and cfg["defaultTargets"]==["KuuOSFormal"]
+          for r in roots:
+              p=Path(".lake/build/lib/lean")/Path(*r.split(".")).with_suffix(".olean")
+              assert p.is_file() and p.stat().st_size>0,r
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["FIXED_BASE"]
+          assert subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip()==os.environ["FIXED_TREE"]
+          log=(out/"strict.log").read_text(errors="strict")
+          assert "strict:    true" in log
+          assert re.search(r"Build completed successfully",log)
+          assert not re.search(r"(?m)^(?:error:|warning:)",log)
+          epoch=lambda n:int((out/(n+".txt")).read_text())
+          receipt={"status":"STRICT_FULL_ROOT_CACHE_REPLAY_GREEN","mode":os.environ["MODE"],"base":os.environ["FIXED_BASE"],"tree":os.environ["FIXED_TREE"],"root_count":107,"root_artifacts_present":107,"actual_full_strict_build":True,"restore_seconds":epoch("restore-end")-epoch("restore-start"),"dependencies_seconds":epoch("dependencies-end")-epoch("dependencies-start"),"strict_build_seconds":epoch("build-end")-epoch("build-start"),"total_measured_seconds":int(time.time())-epoch("start-epoch"),"baseline_cancelled":True,"baseline_wall_seconds":7219,"r1_failed_trials_reassessed":True,"r2_failed_trials_reassessed":True,"historical_frontier_warm_tested":False,"production_workflow_changed":False,"proof_authority_from_cache":False,"independent_new_proof_verification_replaced":False}
+          (out/"measurement.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+          print(json.dumps(receipt,sort_keys=True))
+          PY
+      - name: Preserve measured evidence or actual failure
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: main-lean-cache-reuse-r3-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/main-lean-reuse/
+          if-no-files-found: error
+          retention-days: 30
