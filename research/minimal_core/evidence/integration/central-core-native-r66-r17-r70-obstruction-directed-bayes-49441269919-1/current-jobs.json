@@ -1,0 +1,121 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152191016995,
+      "run_id": 49441269919,
+      "workflow_name": "Central Core Native R66 R17 R70 obstruction directed Bayes Sandbox",
+      "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+      "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49441269919",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSaEoBc8AAAAjb0qgIw",
+      "head_sha": "a46584bd122a9b7834b86b9834c6f002f9124c03",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/152191016995",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49441269919/job/152191016995",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-15T01:47:32Z",
+      "started_at": "2026-12-15T01:47:35Z",
+      "completed_at": null,
+      "name": "replay",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T01:47:36Z",
+          "completed_at": "2026-12-15T01:47:38Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T01:47:38Z",
+          "completed_at": "2026-12-15T01:47:59Z"
+        },
+        {
+          "name": "Bind append-only candidate, fixed main, and all three R69 archives",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 3,
+          "started_at": "2026-12-15T01:47:59Z",
+          "completed_at": null
+        },
+        {
+          "name": "Evaluate exact posterior mixtures and obstruction directed observation decision values",
+          "status": "pending",
+          "conclusion": null,
+          "number": 4,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Restore in separate optimized process and compare exact bytes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 5,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Reconstruct all posterior certificates, exact risk decisions and integer preflight counts",
+          "status": "pending",
+          "conclusion": null,
+          "number": 6,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Persist successor or obstruction append-only",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Re-download ZIP and compare exact Git bytes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Persist final receipt",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/152191016995",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000449840,
+      "runner_name": "GitHub Actions 1000449840",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
