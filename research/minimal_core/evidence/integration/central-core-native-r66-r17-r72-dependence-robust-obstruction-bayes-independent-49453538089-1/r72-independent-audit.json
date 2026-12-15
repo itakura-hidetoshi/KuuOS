@@ -1,0 +1,33 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "counts": {
+    "adaptive_interior_dual": 49,
+    "adaptive_two_policy_certificates": 46,
+    "cases": 24,
+    "certificates_verified": 1296,
+    "conditions": 648,
+    "equal_prior_model_information_value": 258,
+    "equal_prior_strict_adaptive_vs_fixed": 237,
+    "equal_prior_strict_two_vs_one": 341,
+    "fixed_two_policy_certificates": 23,
+    "one_model_zero_histories": 4812,
+    "robust_above_equal_prior": 303,
+    "robust_above_known_worst": 49,
+    "robust_strict_adaptive_vs_fixed": 146,
+    "robust_strict_two_vs_one": 300,
+    "tamper_rejected": 648,
+    "union_positive_histories": 7800,
+    "zero_both_histories": 56136
+  },
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "result_sha256": "0d23098ee4c386f052b2ecf1f06b8d11c5d4e8d33f69bcfd37972ca904fe73eb",
+  "status": "R72_INDEPENDENT_AUDIT_PASS"
+}
