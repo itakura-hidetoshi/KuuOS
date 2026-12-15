@@ -70,6 +70,7 @@ jobs:
           tip=$(git rev-parse HEAD)
           export GITHUB_SHA=e6030110e0e0df48a6e774256c605d713c5c85d9
           test "$tip" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = 47bf6d91071ca73c7bcac55f4b3d3d352da572e0
           echo "$tip" > "$out/head"
           git rev-parse 'HEAD^{tree}' > "$out/tree"
           python3 scripts/check_public_proof_roots.py | tee "$out/before.json"
