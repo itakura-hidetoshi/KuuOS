@@ -1,0 +1,27 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archive_members": [
+    73,
+    31,
+    66,
+    24,
+    80,
+    38
+  ],
+  "authority": false,
+  "candidate_origin": "DIRECT_AUTHORSHIP_RUNTIME_EXPERIMENT",
+  "cases": 24,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "parent": "e9fbb8bf10f05858e791c8028b471bd2f1093e00",
+  "performance_certified": false,
+  "production_activation": false,
+  "r73_independent_sha256": "aa6bb06c1f0e591b3aa0fb98d8bde5050ef1bc953f90f098582ff626d177f21f",
+  "r73_manifest_sha256": "ad67249d57aa866665abb55a41bfeed133248790c7fff8042b7269c5159cb578",
+  "status": "R74_FIXED_R71_R72_R73_ARCHIVES_BOUND"
+}

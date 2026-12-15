@@ -1,0 +1,3964 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "priors": [
+    {
+      "conditions": [
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "39/128",
+                "537/1792"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "39/128",
+            "537/1792"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "9/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "39/128",
+            "537/1792"
+          ],
+          "parent_value": "39/128",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "39/128",
+                "537/1792"
+              ],
+              "local_minimax_risk": [
+                "411/7168",
+                "159/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "411/7168",
+                "159/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "39/128",
+                "537/1792"
+              ],
+              "local_minimax_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "3/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "627/2048",
+                "4275/14336"
+              ],
+              "local_minimax_risk": [
+                "171/14336",
+                "171/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "75/7168",
+                "3/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "3/14336",
+                "-3/1792"
+              ],
+              "dual_increment": "3/14336",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/14336",
+                "0"
+              ],
+              "full_patch_risk": [
+                "4371/14336",
+                "267/896"
+              ],
+              "local_minimax_risk": [
+                "3249/14336",
+                "849/3584"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1623/7168",
+                "855/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "43/128",
+                "593/1792"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "43/128",
+            "593/1792"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "9/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "43/128",
+            "593/1792"
+          ],
+          "parent_value": "43/128",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "43/128",
+                "593/1792"
+              ],
+              "local_minimax_risk": [
+                "433/7168",
+                "85/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "433/7168",
+                "85/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "43/128",
+                "593/1792"
+              ],
+              "local_minimax_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "3/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "691/2048",
+                "4723/14336"
+              ],
+              "local_minimax_risk": [
+                "183/14336",
+                "183/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "81/7168",
+                "51/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "3/14336",
+                "-3/1792"
+              ],
+              "dual_increment": "3/14336",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/14336",
+                "0"
+              ],
+              "full_patch_risk": [
+                "4819/14336",
+                "295/896"
+              ],
+              "local_minimax_risk": [
+                "3405/14336",
+                "111/448"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "243/1024",
+                "447/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "3/8",
+                "3/8"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "3/8",
+            "3/8"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "3/8",
+            "3/8"
+          ],
+          "parent_value": "3/8",
+          "patches": [],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "37/59",
+              "risk": [
+                "781/2048",
+                "2783/7168"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "22/59",
+              "risk": [
+                "11027/28672",
+                "5347/14336"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "40447/105728",
+            "40447/105728"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "146/31",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "3431/422912",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "1457/845824",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "146/177",
+          "parent_risk": [
+            "40447/105728",
+            "40447/105728"
+          ],
+          "parent_value": "40447/105728",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "-3/14336",
+                "3/1024"
+              ],
+              "dual_increment": "9/26432",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "0",
+                "3/1024"
+              ],
+              "full_patch_risk": [
+                "323399/845824",
+                "163027/422912"
+              ],
+              "local_minimax_risk": [
+                "509/7168",
+                "491/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1021/14336",
+                "235/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "40447/105728",
+                "40447/105728"
+              ],
+              "local_minimax_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "115/120832",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "324815/845824",
+                "322337/845824"
+              ],
+              "local_minimax_risk": [
+                "171/14336",
+                "171/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "75/7168",
+                "3/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1457/845824",
+                "-3431/422912"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1457/845824",
+                "0"
+              ],
+              "full_patch_risk": [
+                "325033/845824",
+                "158357/422912"
+              ],
+              "local_minimax_risk": [
+                "123547/422912",
+                "123547/422912"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "35091/120832",
+                "63489/211456"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1/4",
+              "risk": [
+                "2949/7168",
+                "3039/7168"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "3/4",
+              "risk": [
+                "1485/3584",
+                "105/256"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "11859/28672",
+            "11859/28672"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "33/7",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "99/28672",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "3/4096",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "33/40",
+          "parent_risk": [
+            "11859/28672",
+            "11859/28672"
+          ],
+          "parent_value": "11859/28672",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11859/28672",
+                "11859/28672"
+              ],
+              "local_minimax_risk": [
+                "131/1792",
+                "131/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "131/1792",
+                "131/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11859/28672",
+                "11859/28672"
+              ],
+              "local_minimax_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "39/40960",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11901/28672",
+                "11817/28672"
+              ],
+              "local_minimax_risk": [
+                "183/14336",
+                "183/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "81/7168",
+                "51/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "3/4096",
+                "-99/28672"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/4096",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1485/3584",
+                "105/256"
+              ],
+              "local_minimax_risk": [
+                "543/1792",
+                "543/1792"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "8667/28672",
+                "8787/28672"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "29/64",
+                "29/64"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "29/64",
+            "29/64"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "29/64",
+            "29/64"
+          ],
+          "parent_value": "29/64",
+          "patches": [],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "37/59",
+              "risk": [
+                "781/2048",
+                "2783/7168"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "22/59",
+              "risk": [
+                "11027/28672",
+                "5347/14336"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "40447/105728",
+            "40447/105728"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "146/31",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "3431/422912",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "1457/845824",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "146/177",
+          "parent_risk": [
+            "40447/105728",
+            "40447/105728"
+          ],
+          "parent_value": "40447/105728",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "-3/14336",
+                "3/1024"
+              ],
+              "dual_increment": "9/26432",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "0",
+                "3/1024"
+              ],
+              "full_patch_risk": [
+                "323399/845824",
+                "163027/422912"
+              ],
+              "local_minimax_risk": [
+                "509/7168",
+                "491/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1021/14336",
+                "235/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "40447/105728",
+                "40447/105728"
+              ],
+              "local_minimax_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "75/7168",
+                "3/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "115/120832",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "324815/845824",
+                "322337/845824"
+              ],
+              "local_minimax_risk": [
+                "171/14336",
+                "171/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "75/7168",
+                "3/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1457/845824",
+                "-3431/422912"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1457/845824",
+                "0"
+              ],
+              "full_patch_risk": [
+                "325033/845824",
+                "158357/422912"
+              ],
+              "local_minimax_risk": [
+                "123547/422912",
+                "123547/422912"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "35091/120832",
+                "63489/211456"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1/4",
+              "risk": [
+                "2949/7168",
+                "3039/7168"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "3/4",
+              "risk": [
+                "1485/3584",
+                "105/256"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "11859/28672",
+            "11859/28672"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "33/7",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "99/28672",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "3/4096",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "33/40",
+          "parent_risk": [
+            "11859/28672",
+            "11859/28672"
+          ],
+          "parent_value": "11859/28672",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11859/28672",
+                "11859/28672"
+              ],
+              "local_minimax_risk": [
+                "131/1792",
+                "131/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "131/1792",
+                "131/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11859/28672",
+                "11859/28672"
+              ],
+              "local_minimax_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "81/7168",
+                "15/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "3/2048",
+                "-3/2048"
+              ],
+              "dual_increment": "39/40960",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "11901/28672",
+                "11817/28672"
+              ],
+              "local_minimax_risk": [
+                "183/14336",
+                "183/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "81/7168",
+                "51/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "3/4096",
+                "-99/28672"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "3/4096",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1485/3584",
+                "105/256"
+              ],
+              "local_minimax_risk": [
+                "543/1792",
+                "543/1792"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "8667/28672",
+                "8787/28672"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "29/64",
+                "29/64"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "29/64",
+            "29/64"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "29/64",
+            "29/64"
+          ],
+          "parent_value": "29/64",
+          "patches": [],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        }
+      ],
+      "original_prior": "1/4"
+    },
+    {
+      "conditions": [
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "13/64",
+                "179/896"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "13/64",
+            "179/896"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "3/896",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "13/64",
+            "179/896"
+          ],
+          "parent_value": "13/64",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "13/64",
+                "179/896"
+              ],
+              "local_minimax_risk": [
+                "137/3584",
+                "53/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "137/3584",
+                "53/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "13/64",
+                "179/896"
+              ],
+              "local_minimax_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "1/1024",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "209/1024",
+                "1425/7168"
+              ],
+              "local_minimax_risk": [
+                "57/7168",
+                "57/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/3584",
+                "1/112"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1/7168",
+                "-1/896"
+              ],
+              "dual_increment": "1/7168",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/7168",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1457/7168",
+                "89/448"
+              ],
+              "local_minimax_risk": [
+                "1083/7168",
+                "283/1792"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "541/3584",
+                "285/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "15/64",
+                "207/896"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "15/64",
+            "207/896"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "3/896",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "15/64",
+            "207/896"
+          ],
+          "parent_value": "15/64",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "15/64",
+                "207/896"
+              ],
+              "local_minimax_risk": [
+                "149/3584",
+                "59/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "149/3584",
+                "59/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "15/64",
+                "207/896"
+              ],
+              "local_minimax_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "1/1024",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "241/1024",
+                "1649/7168"
+              ],
+              "local_minimax_risk": [
+                "61/7168",
+                "61/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "27/3584",
+                "17/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1/7168",
+                "-1/896"
+              ],
+              "dual_increment": "1/7168",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/7168",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1681/7168",
+                "103/448"
+              ],
+              "local_minimax_risk": [
+                "1163/7168",
+                "303/1792"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "83/512",
+                "305/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "1/4",
+                "1/4"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "1/4",
+            "1/4"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "1/4",
+            "1/4"
+          ],
+          "parent_value": "1/4",
+          "patches": [],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "181/448",
+                "361/896"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "181/448",
+            "361/896"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "1/896",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "181/448",
+            "361/896"
+          ],
+          "parent_value": "181/448",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "181/448",
+                "361/896"
+              ],
+              "local_minimax_risk": [
+                "303/3584",
+                "59/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "303/3584",
+                "59/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "181/448",
+                "361/896"
+              ],
+              "local_minimax_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "1/1024",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "2903/7168",
+                "2881/7168"
+              ],
+              "local_minimax_risk": [
+                "57/7168",
+                "57/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/3584",
+                "1/112"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "5/896",
+                "-5/448"
+              ],
+              "dual_increment": "5/896",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "5/896",
+                "0"
+              ],
+              "full_patch_risk": [
+                "367/896",
+                "351/896"
+              ],
+              "local_minimax_risk": [
+                "1115/3584",
+                "141/448"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1095/3584",
+                "73/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "195/448",
+                "389/896"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "195/448",
+            "389/896"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "1/896",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "195/448",
+            "389/896"
+          ],
+          "parent_value": "195/448",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "195/448",
+                "389/896"
+              ],
+              "local_minimax_risk": [
+                "45/512",
+                "31/448"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "45/512",
+                "31/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "195/448",
+                "389/896"
+              ],
+              "local_minimax_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "1/1024",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "3127/7168",
+                "3105/7168"
+              ],
+              "local_minimax_risk": [
+                "61/7168",
+                "61/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "27/3584",
+                "17/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "5/896",
+                "-5/448"
+              ],
+              "dual_increment": "5/896",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "5/896",
+                "0"
+              ],
+              "full_patch_risk": [
+                "395/896",
+                "379/896"
+              ],
+              "local_minimax_risk": [
+                "165/512",
+                "73/224"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1135/3584",
+                "151/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "15/32",
+                "15/32"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "15/32",
+            "15/32"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "15/32",
+            "15/32"
+          ],
+          "parent_value": "15/32",
+          "patches": [],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "37/59",
+              "risk": [
+                "431/1024",
+                "1525/3584"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "22/59",
+              "risk": [
+                "6065/14336",
+                "2977/7168"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "22293/52864",
+            "22293/52864"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "146/31",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "3431/634368",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "1457/1268736",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "146/177",
+          "parent_risk": [
+            "22293/52864",
+            "22293/52864"
+          ],
+          "parent_value": "22293/52864",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "-1/7168",
+                "1/512"
+              ],
+              "dual_increment": "3/13216",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "0",
+                "1/512"
+              ],
+              "full_patch_risk": [
+                "178285/422912",
+                "89585/211456"
+              ],
+              "local_minimax_risk": [
+                "319/3584",
+                "313/3584"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "639/7168",
+                "153/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "22293/52864",
+                "22293/52864"
+              ],
+              "local_minimax_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/3584",
+                "1/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "115/181248",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "178757/422912",
+                "177931/422912"
+              ],
+              "local_minimax_risk": [
+                "57/7168",
+                "57/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/3584",
+                "1/112"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1457/1268736",
+                "-3431/634368"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1457/1268736",
+                "0"
+              ],
+              "full_patch_risk": [
+                "536489/1268736",
+                "264085/634368"
+              ],
+              "local_minimax_risk": [
+                "202843/634368",
+                "202843/634368"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "19249/60416",
+                "34379/105728"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "803/1792",
+                "57/128"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "803/1792",
+            "57/128"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "5/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "803/1792",
+            "57/128"
+          ],
+          "parent_value": "803/1792",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "803/1792",
+                "57/128"
+              ],
+              "local_minimax_risk": [
+                "81/896",
+                "81/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "81/896",
+                "81/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "803/1792",
+                "57/128"
+              ],
+              "local_minimax_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "27/3584",
+                "5/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/1024",
+                "-1/1024"
+              ],
+              "dual_increment": "1/1024",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/1024",
+                "0"
+              ],
+              "full_patch_risk": [
+                "3219/7168",
+                "455/1024"
+              ],
+              "local_minimax_risk": [
+                "61/7168",
+                "61/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "27/3584",
+                "17/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "803/1792",
+                "57/128"
+              ],
+              "local_minimax_risk": [
+                "293/896",
+                "293/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "293/896",
+                "293/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "15/32",
+                "15/32"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "15/32",
+            "15/32"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "15/32",
+            "15/32"
+          ],
+          "parent_value": "15/32",
+          "patches": [],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        }
+      ],
+      "original_prior": "1/2"
+    },
+    {
+      "conditions": [
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "13/128",
+                "179/1792"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "13/128",
+            "179/1792"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "3/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "13/128",
+            "179/1792"
+          ],
+          "parent_value": "13/128",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "13/128",
+                "179/1792"
+              ],
+              "local_minimax_risk": [
+                "137/7168",
+                "53/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "137/7168",
+                "53/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "13/128",
+                "179/1792"
+              ],
+              "local_minimax_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/2048",
+                "-1/2048"
+              ],
+              "dual_increment": "1/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "209/2048",
+                "1425/14336"
+              ],
+              "local_minimax_risk": [
+                "57/14336",
+                "57/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/7168",
+                "1/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1/14336",
+                "-1/1792"
+              ],
+              "dual_increment": "1/14336",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/14336",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1457/14336",
+                "89/896"
+              ],
+              "local_minimax_risk": [
+                "1083/14336",
+                "283/3584"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "541/7168",
+                "285/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "1/8",
+                "1/8"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "1/8",
+            "1/8"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 1,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "1/8",
+            "1/8"
+          ],
+          "parent_value": "1/8",
+          "patches": [],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "1/8",
+                "1/8"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "1/8",
+            "1/8"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "1/8",
+            "1/8"
+          ],
+          "parent_value": "1/8",
+          "patches": [],
+          "penalty": "0",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "293/896",
+                "585/1792"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "293/896",
+            "585/1792"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "1/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "293/896",
+            "585/1792"
+          ],
+          "parent_value": "293/896",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "293/896",
+                "585/1792"
+              ],
+              "local_minimax_risk": [
+                "527/7168",
+                "115/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "527/7168",
+                "115/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "293/896",
+                "585/1792"
+              ],
+              "local_minimax_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/2048",
+                "-1/2048"
+              ],
+              "dual_increment": "1/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "4695/14336",
+                "4673/14336"
+              ],
+              "local_minimax_risk": [
+                "57/14336",
+                "57/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/7168",
+                "1/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1/14336",
+                "-1/1792"
+              ],
+              "dual_increment": "1/14336",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/14336",
+                "0"
+              ],
+              "full_patch_risk": [
+                "4689/14336",
+                "73/224"
+              ],
+              "local_minimax_risk": [
+                "505/2048",
+                "459/1792"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1767/7168",
+                "115/448"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "321/896",
+                "641/1792"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "321/896",
+            "641/1792"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "1/1792",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "321/896",
+            "641/1792"
+          ],
+          "parent_value": "321/896",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "321/896",
+                "641/1792"
+              ],
+              "local_minimax_risk": [
+                "79/1024",
+                "243/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "79/1024",
+                "243/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "321/896",
+                "641/1792"
+              ],
+              "local_minimax_risk": [
+                "27/7168",
+                "5/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "27/7168",
+                "5/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/2048",
+                "-1/2048"
+              ],
+              "dual_increment": "1/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "5143/14336",
+                "5121/14336"
+              ],
+              "local_minimax_risk": [
+                "61/14336",
+                "61/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "27/7168",
+                "17/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1/14336",
+                "-1/1792"
+              ],
+              "dual_increment": "1/14336",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/14336",
+                "0"
+              ],
+              "full_patch_risk": [
+                "5137/14336",
+                "5/14"
+              ],
+              "local_minimax_risk": [
+                "3699/14336",
+                "137/512"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1849/7168",
+                "961/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "3/8",
+                "3/8"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "3/8",
+            "3/8"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "3/8",
+            "3/8"
+          ],
+          "parent_value": "3/8",
+          "patches": [],
+          "penalty": "1/2",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "37/59",
+              "risk": [
+                "943/2048",
+                "3317/7168"
+              ],
+              "root": 0
+            },
+            {
+              "original_component_weight": "22/59",
+              "risk": [
+                "13233/28672",
+                "6561/14336"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "48725/105728",
+            "48725/105728"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "EQUALITY",
+            "eligible": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "146/31",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "3431/1268736",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "1457/2537472",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "0",
+          "no_change_selected": true,
+          "parent_dual_prior": "146/177",
+          "parent_risk": [
+            "48725/105728",
+            "48725/105728"
+          ],
+          "parent_value": "48725/105728",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "-1/14336",
+                "1/1024"
+              ],
+              "dual_increment": "3/26432",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "0",
+                "1/1024"
+              ],
+              "full_patch_risk": [
+                "389741/845824",
+                "195313/422912"
+              ],
+              "local_minimax_risk": [
+                "767/7168",
+                "761/7168"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "1535/14336",
+                "377/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "48725/105728",
+                "48725/105728"
+              ],
+              "local_minimax_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "25/7168",
+                "1/896"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/2048",
+                "-1/2048"
+              ],
+              "dual_increment": "115/362496",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "390213/845824",
+                "389387/845824"
+              ],
+              "local_minimax_risk": [
+                "57/14336",
+                "57/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "25/7168",
+                "1/224"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "1457/2537472",
+                "-3431/1268736"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1457/2537472",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1170857/2537472",
+                "581269/1268736"
+              ],
+              "local_minimax_risk": [
+                "440731/1268736",
+                "440731/1268736"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "41905/120832",
+                "74027/211456"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "1727/3584",
+                "123/256"
+              ],
+              "root": 0
+            }
+          ],
+          "candidate_risk": [
+            "1727/3584",
+            "123/256"
+          ],
+          "certificate": {
+            "alphas": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "axis": 1,
+            "budget": "5/3584",
+            "constraint": "UPPER_BOUND",
+            "eligible": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "multiplier": "0",
+            "segments": [
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 0,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 1,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              },
+              {
+                "gain_slope": "0",
+                "length": "1",
+                "patch": 3,
+                "risk_slope": "0",
+                "segment": 0,
+                "used": "0"
+              }
+            ],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/64",
+          "no_change_selected": true,
+          "parent_dual_prior": "1",
+          "parent_risk": [
+            "1727/3584",
+            "123/256"
+          ],
+          "parent_value": "1727/3584",
+          "patches": [
+            {
+              "cell": 5,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1727/3584",
+                "123/256"
+              ],
+              "local_minimax_risk": [
+                "193/1792",
+                "193/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "193/1792",
+                "193/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 7,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1727/3584",
+                "123/256"
+              ],
+              "local_minimax_risk": [
+                "27/7168",
+                "5/3584"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "27/7168",
+                "5/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            },
+            {
+              "cell": 13,
+              "delta": [
+                "1/2048",
+                "-1/2048"
+              ],
+              "dual_increment": "1/2048",
+              "edge": 0,
+              "full_patch_admissible": false,
+              "full_patch_excess": [
+                "1/2048",
+                "0"
+              ],
+              "full_patch_risk": [
+                "6915/14336",
+                "983/2048"
+              ],
+              "local_minimax_risk": [
+                "61/14336",
+                "61/14336"
+              ],
+              "max_single_alpha": "0",
+              "old_risk": [
+                "27/7168",
+                "17/3584"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": true
+            },
+            {
+              "cell": 15,
+              "delta": [
+                "0",
+                "0"
+              ],
+              "dual_increment": "0",
+              "edge": 0,
+              "full_patch_admissible": true,
+              "full_patch_excess": [
+                "0",
+                "0"
+              ],
+              "full_patch_risk": [
+                "1727/3584",
+                "123/256"
+              ],
+              "local_minimax_risk": [
+                "629/1792",
+                "629/1792"
+              ],
+              "max_single_alpha": "1",
+              "old_risk": [
+                "629/1792",
+                "629/1792"
+              ],
+              "root_weight": "1",
+              "selected_alpha": "0",
+              "selected_conditionally_not_authorized": true,
+              "selected_gain": "0",
+              "single_gain": "0",
+              "strict_local_gain": false
+            }
+          ],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        },
+        {
+          "best_single_gain": "0",
+          "candidate_replay_components": [
+            {
+              "original_component_weight": "1",
+              "risk": [
+                "31/64",
+                "31/64"
+              ],
+              "root": -1
+            }
+          ],
+          "candidate_risk": [
+            "31/64",
+            "31/64"
+          ],
+          "certificate": {
+            "alphas": [],
+            "axis": 0,
+            "budget": "0",
+            "constraint": "UPPER_BOUND",
+            "eligible": [],
+            "multiplier": "0",
+            "segments": [],
+            "value": "0"
+          },
+          "execution_permission": false,
+          "fee": "1/16",
+          "no_change_selected": true,
+          "parent_dual_prior": "0",
+          "parent_risk": [
+            "31/64",
+            "31/64"
+          ],
+          "parent_value": "31/64",
+          "patches": [],
+          "penalty": "1",
+          "secondary_gain": "0",
+          "strict_joint_gain": false,
+          "structure_update_applied": false,
+          "tamper_rejected": true
+        }
+      ],
+      "original_prior": "3/4"
+    }
+  ],
+  "production_activation": false,
+  "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8"
+}
