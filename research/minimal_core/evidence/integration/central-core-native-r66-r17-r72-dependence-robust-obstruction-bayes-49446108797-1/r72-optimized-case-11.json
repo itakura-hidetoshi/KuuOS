@@ -1,0 +1,1890 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "conditions": [
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "121/2048",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1"
+      ],
+      "equal_prior_value": "121/2048",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "3/64"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "255/4096",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1"
+      ],
+      "equal_prior_value": "255/4096",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "7/128"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1/2",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1/2",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1/2",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP",
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "1/4",
+      "penalty": "1",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "3/32",
+              "3/32"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/32",
+          "3/32"
+        ],
+        "value": "3/32"
+      },
+      "equal_prior_fixed": "3/32",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "3/32",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "3/32",
+              "3/32"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/32",
+          "3/32"
+        ],
+        "value": "3/32"
+      },
+      "known_values": [
+        "3/32",
+        "3/32"
+      ],
+      "one_value": "3/32",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "0",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "7/64",
+              "7/64"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "7/64",
+          "7/64"
+        ],
+        "value": "7/64"
+      },
+      "equal_prior_fixed": "7/64",
+      "equal_prior_root_minimizers": [
+        "EDGE_0"
+      ],
+      "equal_prior_value": "7/64",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "7/64",
+              "7/64"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "7/64",
+          "7/64"
+        ],
+        "value": "7/64"
+      },
+      "known_values": [
+        "7/64",
+        "7/64"
+      ],
+      "one_value": "7/64",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "0",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "0",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "249/2048",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1"
+      ],
+      "equal_prior_value": "249/2048",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "1",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "7/64"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1/2",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1/2",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1/2",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP",
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "equal_prior_fixed": "1/8",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/8",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "1/8",
+              "1/8"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/8",
+          "1/8"
+        ],
+        "value": "1/8"
+      },
+      "known_values": [
+        "1/8",
+        "1/8"
+      ],
+      "one_value": "1/8",
+      "oracle_calls": 12,
+      "original_prior": "1/2",
+      "penalty": "1",
+      "stop_value": "1/8",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "3/64",
+              "3/64"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/64",
+          "3/64"
+        ],
+        "value": "3/64"
+      },
+      "equal_prior_fixed": "3/64",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "3/64",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "3/64",
+              "3/64"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/64",
+          "3/64"
+        ],
+        "value": "3/64"
+      },
+      "known_values": [
+        "3/64",
+        "3/64"
+      ],
+      "one_value": "3/64",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP",
+        "EDGE_0"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "equal_prior_fixed": "1/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "1/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "1/16",
+              "1/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "1/16",
+          "1/16"
+        ],
+        "value": "1/16"
+      },
+      "known_values": [
+        "1/16",
+        "1/16"
+      ],
+      "one_value": "1/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "0",
+      "stop_value": "1/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "21/128",
+              "21/128"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "21/128",
+          "21/128"
+        ],
+        "value": "21/128"
+      },
+      "equal_prior_fixed": "21/128",
+      "equal_prior_root_minimizers": [
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "21/128",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "21/128",
+              "21/128"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "21/128",
+          "21/128"
+        ],
+        "value": "21/128"
+      },
+      "known_values": [
+        "21/128",
+        "21/128"
+      ],
+      "one_value": "21/128",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1/2",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "23/128",
+              "23/128"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "23/128",
+          "23/128"
+        ],
+        "value": "23/128"
+      },
+      "equal_prior_fixed": "23/128",
+      "equal_prior_root_minimizers": [
+        "EDGE_0"
+      ],
+      "equal_prior_value": "23/128",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "branches": [
+                [
+                  5,
+                  -1,
+                  0
+                ],
+                [
+                  7,
+                  -1,
+                  1
+                ],
+                [
+                  13,
+                  -1,
+                  1
+                ],
+                [
+                  15,
+                  -1,
+                  0
+                ]
+              ],
+              "edge": 0
+            },
+            "risk": [
+              "23/128",
+              "23/128"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "23/128",
+          "23/128"
+        ],
+        "value": "23/128"
+      },
+      "known_values": [
+        "23/128",
+        "23/128"
+      ],
+      "one_value": "23/128",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1/2",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "equal_prior_fixed": "3/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "3/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 0
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "known_values": [
+        "3/16",
+        "3/16"
+      ],
+      "one_value": "3/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1/2",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "equal_prior_fixed": "3/16",
+      "equal_prior_root_minimizers": [
+        "STOP",
+        "EDGE_0",
+        "EDGE_1",
+        "EDGE_2",
+        "EDGE_3"
+      ],
+      "equal_prior_value": "3/16",
+      "fee": "0",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "known_values": [
+        "3/16",
+        "3/16"
+      ],
+      "one_value": "3/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "equal_prior_fixed": "3/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "3/16",
+      "fee": "1/64",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "known_values": [
+        "3/16",
+        "3/16"
+      ],
+      "one_value": "3/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    },
+    {
+      "adaptive": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "equal_prior_fixed": "3/16",
+      "equal_prior_root_minimizers": [
+        "STOP"
+      ],
+      "equal_prior_value": "3/16",
+      "fee": "1/16",
+      "fixed": {
+        "components": [
+          {
+            "policy": {
+              "edge": -1,
+              "label": 1
+            },
+            "risk": [
+              "3/16",
+              "3/16"
+            ],
+            "weight": "1"
+          }
+        ],
+        "q": "0",
+        "risk": [
+          "3/16",
+          "3/16"
+        ],
+        "value": "3/16"
+      },
+      "known_values": [
+        "3/16",
+        "3/16"
+      ],
+      "one_value": "3/16",
+      "oracle_calls": 12,
+      "original_prior": "3/4",
+      "penalty": "1",
+      "stop_value": "3/16",
+      "tamper_rejected": true
+    }
+  ],
+  "coverage": [
+    {
+      "one_model_zero_histories": 51,
+      "original_prior": "1/4",
+      "union_positive_histories": 84,
+      "zero_both_histories": 804
+    },
+    {
+      "one_model_zero_histories": 51,
+      "original_prior": "1/2",
+      "union_positive_histories": 84,
+      "zero_both_histories": 804
+    },
+    {
+      "one_model_zero_histories": 51,
+      "original_prior": "3/4",
+      "union_positive_histories": 84,
+      "zero_both_histories": 804
+    }
+  ],
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "scenario_id": "672ccc02c583213ee93bb32e9f28c49160b60c9cadd68c84e768c59f65a276a6"
+}

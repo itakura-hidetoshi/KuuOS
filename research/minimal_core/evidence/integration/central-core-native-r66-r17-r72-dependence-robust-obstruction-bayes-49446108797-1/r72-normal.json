@@ -1,0 +1,188 @@
+{
+  "active_now": false,
+  "actual_acquisition_cost": "NO_DATA",
+  "actual_probability_model": "NO_DATA",
+  "adoption": false,
+  "adversary": "FIXED_MODEL_SELECTED_BEFORE_OBSERVATIONS_AND_PRIVATE_RANDOMIZATION",
+  "ambiguity_scope": "CONVEX_HULL_OF_TWO_CERTIFIED_SYNTHETIC_RESPONSE_LAWS_ONLY",
+  "authority": false,
+  "case_index": [
+    {
+      "index": 0,
+      "scenario_id": "201c9b7902112336991f5bee8951e207f7e3431809c6c5fc9fdb3b4db13e41c5",
+      "sha256": "6284bd57cb8cb9f8544653901195232d16249eb726a717b7c660780557102222"
+    },
+    {
+      "index": 1,
+      "scenario_id": "29e4f97e8181600159e11df5095394671b0ecad926d10c2fc0a53840db223ba5",
+      "sha256": "cd3d0be1c57b01e87e72867982e6f046ea6fc44c44328bf5c110f8d578498701"
+    },
+    {
+      "index": 2,
+      "scenario_id": "34075ea2d1fe0cf7fac6ab2d5abe612bfde565d4528f271c31a9e12aa8b9951d",
+      "sha256": "d9bffb0c9ca0282192887094926bb194641566f0b5d860a070e7c9944d083334"
+    },
+    {
+      "index": 3,
+      "scenario_id": "377d8be4ed2258f33a510e134eb6c78b8135c9e28f4f3e4cd2bc5fcb6753e577",
+      "sha256": "2bf2c4e8f7f63b8cc18cd3aeff0080988c3b65f48c48fa456fef853dd6a46eca"
+    },
+    {
+      "index": 4,
+      "scenario_id": "3782994e0b8e2a3b7211a0035d505a3bd8933bfcf8c987b84cd9e9ba33ff04a8",
+      "sha256": "2932b3dbc38e14da59a1ca506b41283c5fb1be7d2dbd29560f294fde52ab409b"
+    },
+    {
+      "index": 5,
+      "scenario_id": "450a2cf00ce3a203a955f153fc7afe16960a1ccf19b76bb2da73f1b2b9f6b234",
+      "sha256": "ccd785e2e99fd156831801e6e829c118a0db5387283f22e3ae712abc55f07331"
+    },
+    {
+      "index": 6,
+      "scenario_id": "49f7b4ff5abda1e4da5e8ebafa119b654de6b7f4597d741cc88e1cb09f544665",
+      "sha256": "dd734b68f0baf34ca81ee4dc59e89d13de138cbf6c83396e46f4b804ee62e3d3"
+    },
+    {
+      "index": 7,
+      "scenario_id": "4d62ad4eab7ebe89e2a25e8a2e122f68ff88d13e6913660b082018bf0a38640f",
+      "sha256": "3db6a88252ce7d9461fe6b8483ae20a845126e24b8988a004d0773b97f91d944"
+    },
+    {
+      "index": 8,
+      "scenario_id": "54739adb28124cd4008e8406b3b082fb94e85ed58b8cd37a8e94310631407eeb",
+      "sha256": "7efad543db6d0592601fd287c73d420bfec7f18384b0896fd366abbac807bcb0"
+    },
+    {
+      "index": 9,
+      "scenario_id": "5669883894576e54b99dd5425148d8ed103264edf7e083ca90a1be6872c31e17",
+      "sha256": "27dce8f56c9512710154ef1d10c8edca575bf88d1a40d93353a50cba83777670"
+    },
+    {
+      "index": 10,
+      "scenario_id": "59ada79a355c9cad8c495e2c83a904bccf7017039a928ecb2918b5167bcd62cb",
+      "sha256": "fa899b490d7f19ab1d2237e1bb2dfbd14b0d06ebe034c67edd78ad2eb220e49e"
+    },
+    {
+      "index": 11,
+      "scenario_id": "672ccc02c583213ee93bb32e9f28c49160b60c9cadd68c84e768c59f65a276a6",
+      "sha256": "c2fe918da18aeacc49c62d0731434be83a195f18c26dd1473c9f8fd13f0f2dd4"
+    },
+    {
+      "index": 12,
+      "scenario_id": "68d12799b81491618798d6fbb305511b3626352a6a8c1c6110275c76f65f626d",
+      "sha256": "664885bc97e43a64542bdb0cc5afb48d366899eb4bde7bcec72b777477d648da"
+    },
+    {
+      "index": 13,
+      "scenario_id": "94940c87fb7cf26b2e936024af023dac75a0730e1ca8b27160de19f6df7b39a2",
+      "sha256": "ddddb679a621f094db1a061878a90c5a8bbeb3d8de851e7f424e230edd9677cf"
+    },
+    {
+      "index": 14,
+      "scenario_id": "94fdc2bfd97355c82a344ac8f58e25c3be8332f0f688311c75788bb6858065e2",
+      "sha256": "3867a8a840bbaa37261045d5dbe1ea937ec59c1da3da3a859422c1718e873a2c"
+    },
+    {
+      "index": 15,
+      "scenario_id": "95c10b8cfd0fb1fe8b904315d447847ac2a6d22db17a15fb50f0c7757d19a813",
+      "sha256": "b963c2333764e6c4e853102dc22fa11954555bc23f347f1adfc1824af1fd753b"
+    },
+    {
+      "index": 16,
+      "scenario_id": "9da711bf620a2a8da8d79f95c1081bac32c6faecc3d533f91695ee3398305697",
+      "sha256": "29985a8d276a91df3013f92e34dc57007df73a997cd4be304e0322ade460fdd2"
+    },
+    {
+      "index": 17,
+      "scenario_id": "b08d4e623f3a33108dc3f4e06a0225b8a7055c0c2759a25d0f0237e021ef1340",
+      "sha256": "8743f6892c3e32346212aecee40d48d2805103d7e25c77099d7f7d6e5659ef36"
+    },
+    {
+      "index": 18,
+      "scenario_id": "bba15d27ae1fababb59d866c4b7b98c045758fb27b3ebfc2cdd10fb6ac930e85",
+      "sha256": "a3bcef99901c6130a4c3e2e7f76743f1d7f3772014d6a5179795f22a45efe912"
+    },
+    {
+      "index": 19,
+      "scenario_id": "c41b3ed3bc6f8291e115cc37731ba822c2d9ec3f9c61fcd7386caff9e89021f2",
+      "sha256": "177d6f989b791cee8bd3dff807d7f00d1fa5a27541c4f4472b368986b8c0a3a1"
+    },
+    {
+      "index": 20,
+      "scenario_id": "c9a4e6b9a1503e4a7152cd77bbe5e3343aeb69b260c3de28890e646f3635b0ea",
+      "sha256": "4fd267a2c34eea5ea4a77862b976314bcfa787d1a40f8660a529d70ffef091af"
+    },
+    {
+      "index": 21,
+      "scenario_id": "ce381455946c824efeaa84f51a766b6c3caed98a46a13cf680ab23e10ebd70d7",
+      "sha256": "338690dad5ef9b197dc84e4d3a41349534469934b2cfa83c957e42813d727631"
+    },
+    {
+      "index": 22,
+      "scenario_id": "d3f811e885bda9f1ac76cab31f818791f87cb0cd09d49dfe30b3164ba1f506e8",
+      "sha256": "f56845d41730261b2e60a55388523f54a905f90b495e371afc50ff7333f1e8f3"
+    },
+    {
+      "index": 23,
+      "scenario_id": "d4d971560889fc851a7a4d2004e36441dbf73dbec9023663bcd79a6cf398cb49",
+      "sha256": "ba2b4cd0bed846401fe7dc6a422e20021597c680753ad70ed799a605e557efdc"
+    }
+  ],
+  "common_model_blind_terminal_decisions": true,
+  "complete_optimal_face_enumerated": false,
+  "current_main_certified": false,
+  "distinct_edges_only": true,
+  "execution_permission": false,
+  "future_only": true,
+  "hidden_model_fixed_across_horizon": true,
+  "independent_runner_certified": false,
+  "joint_law_for_original_obstruction": false,
+  "model_calibrated": false,
+  "model_prior_independent_of_hypothesis": true,
+  "model_set": [
+    "FRESH_PRODUCT",
+    "SHARED_QUANTILE"
+  ],
+  "native_whole_cycle_executed": false,
+  "observation_horizon": 2,
+  "parent_independent_sha256": "e0c7a4f614ebccea645d1df4c4c2607d3ce5a5a872369baa08b01fe64f1b0456",
+  "parent_manifest_sha256": "5d9e40c160fa5600e6fa6851f090aa09b9d98f357fdbc902b95a9c2d9c629651",
+  "parent_r70_sha256": "edea521fd17132f17ce7fbd95ffdc3559440ee4923d926c0a8ffa0185578d049",
+  "performance_certified": false,
+  "production_activation": false,
+  "randomization": "PRIVATE_EX_ANTE_OVER_COMMON_DETERMINISTIC_TREES",
+  "real_action_allowed": false,
+  "robust_deterministic_optimality_claim": false,
+  "status": "R72_DEPENDENCE_ROBUST_SEQUENTIAL_RESEARCH",
+  "summary": {
+    "adaptive_interior_dual": 49,
+    "adaptive_two_policy_certificates": 46,
+    "cases": 24,
+    "certificates_verified": 1296,
+    "conditions": 648,
+    "equal_prior_model_information_value": 258,
+    "equal_prior_strict_adaptive_vs_fixed": 237,
+    "equal_prior_strict_two_vs_one": 341,
+    "fixed_two_policy_certificates": 23,
+    "maximum_gap_case": {
+      "equal_prior_value": "115/512",
+      "fee": "0",
+      "gap": "21/512",
+      "original_prior": "1/4",
+      "penalty": "1",
+      "robust_value": "17/64",
+      "scenario_id": "201c9b7902112336991f5bee8951e207f7e3431809c6c5fc9fdb3b4db13e41c5"
+    },
+    "maximum_robust_equal_prior_gap": "21/512",
+    "one_model_zero_histories": 4812,
+    "oracle_calls": 8090,
+    "robust_above_equal_prior": 303,
+    "robust_above_known_worst": 49,
+    "robust_strict_adaptive_vs_fixed": 146,
+    "robust_strict_two_vs_one": 300,
+    "tamper_rejected": 648,
+    "union_positive_histories": 7800,
+    "zero_both_histories": 56136
+  },
+  "zero_history_domain": "UNION_SUPPORT_POLICY; COMPLEMENT_NO_DATA"
+}
