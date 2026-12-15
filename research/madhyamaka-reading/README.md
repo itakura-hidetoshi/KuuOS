@@ -299,3 +299,4 @@
 - 15.10：[常断と相続の条件](readings/15-10.md)・[Lean単体検査](verification/15-10-lean-web-01.md)。
 - 15.11：[誤認の訂正と対象の消滅](readings/15-11.md)・[Lean単体検査](verification/15-11-lean-web-01.md)。観有無品章末。
 - 16.01：[相続と往来の担い手](readings/16-01.md)・[Lean単体検査](verification/16-01-lean-web-01.md)。観縛解品の冒頭。
+- 16.02：[五種の探索と論証移送](readings/16-02.md)・[Lean単体検査](verification/16-02-lean-web-01.md)。
