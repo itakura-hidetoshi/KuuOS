@@ -1,0 +1,352 @@
+{
+  "schema": "KuuOS Central Core Native bounded research R32-R34",
+  "main": "2da69a66b6ba5082432a3c6edfd27b054c7585ea",
+  "tree": "f19039f7af6128df75958d91e58d4873cfc4a1f0",
+  "previous_receipt_blob": "26c05cecd4ea5cf5cea083ed259ed62651014360",
+  "main_manifest_blob": "5b353dedea054d75cd20815ee9439622e2da4b1f",
+  "full_live_dependency_closure_certified": false,
+  "execution_permission": false,
+  "production_activation": false,
+  "decision": "HOLD_FULL_CLOSURE",
+  "bounded_result": "R34 PAIRED PASS AFTER RETRY, fixed profile only",
+  "limits_us": {
+    "cycle": 180000000,
+    "wall": 240000000,
+    "supervisor": 5000000,
+    "service": 10000000
+  },
+  "r32": {
+    "run": 49670423149,
+    "archives": [
+      {
+        "id": 16942495656,
+        "name": "cycle-sandbox",
+        "sha256": "5f14c9fcf48ba6209067c3a6c210a02ec884d75170afd8e1dea7cad45c939771",
+        "size": 244451,
+        "head": "094484a9f2a19cb27a983df923ae1181ec1868d6",
+        "run": 49670423149
+      },
+      {
+        "id": 16940219824,
+        "name": "cycle-sandbox",
+        "sha256": "ed0273fdb93ddbf0ca94f4d20b6a3846104fa5628696ea036fc8f699d654a96b",
+        "size": 253081,
+        "head": "094484a9f2a19cb27a983df923ae1181ec1868d6",
+        "run": 49670423149
+      },
+      {
+        "id": 16940039069,
+        "name": "cycle-independent",
+        "sha256": "8b559821f148d94c8809fbfeaf24292c8a6e10d002467c8f262fe45cf99ffc80",
+        "size": 233624,
+        "head": "094484a9f2a19cb27a983df923ae1181ec1868d6",
+        "run": 49670423149
+      }
+    ],
+    "failed_sandbox_jobs": [
+      152992735594,
+      152998268310
+    ],
+    "supervisor_us_by_attempt": [
+      [
+        6139420,
+        6149775
+      ],
+      [
+        6377781,
+        6354303
+      ]
+    ],
+    "independent_job": 152992736146,
+    "comparison": "skipped"
+  },
+  "r33": {
+    "driver": "8fda24cb692a33319a999d69a9b633c689dee1bd",
+    "run": 49673769989,
+    "archives": [
+      {
+        "id": 16943795554,
+        "name": "cycle-sandbox",
+        "sha256": "ff71172241d3a58ae36b0fa4c9627e23295544483e951329bef627b5f56bc064",
+        "size": 251426,
+        "head": "77ff443e63e930c503e5b5fa917ee36f6baf8611",
+        "run": 49673769989
+      },
+      {
+        "id": 16941883677,
+        "name": "cycle-independent",
+        "sha256": "3edc9c6b1dab4ad12a86fc4f9c67518cc51bcd744f68afb63473c8be2db92ada",
+        "size": 242745,
+        "head": "77ff443e63e930c503e5b5fa917ee36f6baf8611",
+        "run": 49673769989
+      }
+    ],
+    "comparison_job": 153009582880,
+    "comparison": "FAILURE, /etc/gitconfig mismatch; /etc/ld.so.cache, /etc/passwd and mount runtime profile also differ",
+    "local_pidfd_tests": "900 fresh comparisons, 3 exits and descriptor cleanup in each of normal and optimized"
+  },
+  "r34": {
+    "run": 49675416129,
+    "harness": "5f47d8995baeb8e74ef54bab8e262b10037ccd2f",
+    "archives": [
+      {
+        "id": 16945560082,
+        "name": "cycle-independent",
+        "sha256": "eeb207a3067f00f0684a21e0665c385c67965a027643f0cd1a36bda178a498e6",
+        "size": 252433,
+        "head": "5f47d8995baeb8e74ef54bab8e262b10037ccd2f",
+        "run": 49675416129
+      },
+      {
+        "id": 16944071964,
+        "name": "cycle-sandbox",
+        "sha256": "d59f2fbde4788d26b4433547258e838a03d3b01c360c47e1e2a732b4ceaa5e26",
+        "size": 236923,
+        "head": "5f47d8995baeb8e74ef54bab8e262b10037ccd2f",
+        "run": 49675416129
+      },
+      {
+        "id": 16942379217,
+        "name": "cycle-independent",
+        "sha256": "54d08e99dc9b69de893012ddec98595b60d6e04936227789d095bc550b3dfd89",
+        "size": 248547,
+        "head": "5f47d8995baeb8e74ef54bab8e262b10037ccd2f",
+        "run": 49675416129
+      }
+    ],
+    "initial_independent_failure": {
+      "job": 153010382065,
+      "artifact": 16942379217,
+      "supervisor_us": [
+        5731946,
+        5665178
+      ]
+    },
+    "sandbox_original": 153010382456,
+    "jobs": [
+      [
+        153015939806,
+        "service (independent)",
+        "success"
+      ],
+      [
+        153015943177,
+        "service (sandbox)",
+        "success"
+      ],
+      [
+        153020862955,
+        "compare",
+        "success"
+      ]
+    ],
+    "profile": {
+      "$REPO/.git/config": "6a4c301e8cdf3886c0aa010e3b032ae47f48982dce1184f0180b62354dd6a773",
+      "$REPO/.git/worktrees/r65-r2-fixed/HEAD": "eda262462e12a0baae205af07446b3756ee4bb7ae904cd4c6958d975ab938b5f",
+      "$REPO/.git/worktrees/r65-r2-fixed/commondir": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47",
+      "$TEMP/current-root/.git": "751fd5fb823bed2ffddd9a78cbb9d9b6e85b566d81c02a721de782075f528c70",
+      "/etc/gitconfig": "3a75c2f2a2c532ce0f66c163c48cdca7a1c426c052286b40039b880aedfb50a3",
+      "/etc/ld.so.cache": "e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b",
+      "/etc/locale.alias": "c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b",
+      "/etc/nsswitch.conf": "b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57",
+      "/etc/passwd": "b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff",
+      "/etc/ssl/openssl.cnf": "529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"
+    },
+    "checker": "776b0d65e8843f3733c1816bc32e75315475322c",
+    "reference": {
+      "id": 16941022045,
+      "name": "cycle-sandbox",
+      "sha256": "e2194d0cac83802627af076f6d364de26a7a8c9a6e644f9cea858bd9e607176b",
+      "size": 237257,
+      "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+      "run": 49666614679
+    },
+    "audit": "sha256 size CRC unique names, distinct runner and boot, cycle accounting vs compare log, 4 x 9 negative mutations rejected locally",
+    "observed_per_cycle": {
+      "current": 2012,
+      "source": 160,
+      "fixture": 1852,
+      "host_fixed": 210,
+      "config_git": 10,
+      "virtual_path_classes": 18,
+      "temporary_opens": 101918,
+      "ipc": "AF_UNIX only in traced successful socket operations",
+      "unclassified": 0
+    },
+    "scope": "R65 adapted research cycle. Fresh private tmpfs. Successful open/exec and selected socket syscalls in traced tree, before/after configuration hashes, sampled kernel accounting. No exhaustive byte lineage for transient writes, IPC payloads, inherited descriptors, kernel timing/randomness or unseen branches. No assertion of stable resource margins across runs."
+  },
+  "local_cycle_audit": {
+    "33": [
+      {
+        "artifact": 16943795554,
+        "name": "cycle-sandbox",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "boot_sha256": "2b04c4339a7b69b1952369b56c68803f6cfaf369dd4c854d6ca16214b6b85669",
+        "status": "PASS",
+        "pid": 8225,
+        "duration_ns": 338450771458,
+        "external_monitor_cpu_ns": 11369915649,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 150720228,
+            "wall_ns": 155796055905,
+            "service_cpu_us": 3469179,
+            "supervisor_cpu_us": 4303677,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 16
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 150603934,
+            "wall_ns": 155561199890,
+            "service_cpu_us": 3433310,
+            "supervisor_cpu_us": 4291478,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 16
+          }
+        ]
+      },
+      {
+        "artifact": 16941883677,
+        "name": "cycle-independent",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "boot_sha256": "cf598fc7cc8030008c2f1c94a0bee7b4a48a288fe6e0941c7d893c11ed43b083",
+        "status": "PASS",
+        "pid": 8241,
+        "duration_ns": 290551044201,
+        "external_monitor_cpu_ns": 8495832399,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 126660826,
+            "wall_ns": 133951344945,
+            "service_cpu_us": 3016176,
+            "supervisor_cpu_us": 3062423,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 14
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 126956362,
+            "wall_ns": 134702027910,
+            "service_cpu_us": 2993621,
+            "supervisor_cpu_us": 3039108,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 14
+          }
+        ]
+      }
+    ],
+    "34": [
+      {
+        "artifact": 16945560082,
+        "name": "cycle-independent",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "boot_sha256": "6de38647dd5db9b06f3905dfd10be7ae30e4bd266e0ea982e1d2eb6ada1d26de",
+        "status": "PASS",
+        "pid": 8234,
+        "duration_ns": 340717834441,
+        "external_monitor_cpu_ns": 11427591376,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 155517083,
+            "wall_ns": 159284312398,
+            "service_cpu_us": 3442334,
+            "supervisor_cpu_us": 4936177,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 16
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 153386960,
+            "wall_ns": 157186719784,
+            "service_cpu_us": 3411631,
+            "supervisor_cpu_us": 4787772,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 16
+          }
+        ]
+      },
+      {
+        "artifact": 16944071964,
+        "name": "cycle-sandbox",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "boot_sha256": "4f65584ad8935656f2cd6257ad278e2a3d2673ee249e8d913c8bf8eaa7513bba",
+        "status": "PASS",
+        "pid": 8218,
+        "duration_ns": 259905558544,
+        "external_monitor_cpu_ns": 7521181378,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 111323477,
+            "wall_ns": 116598870866,
+            "service_cpu_us": 2552557,
+            "supervisor_cpu_us": 2789235,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 12
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 115960289,
+            "wall_ns": 120763240336,
+            "service_cpu_us": 2663115,
+            "supervisor_cpu_us": 3332151,
+            "host_files": 210,
+            "host_map_digest": "6d5f933771c2016a15dfae87ea6deeeb2c03b628539bc8e59f4789e3fea683d0",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 13
+          }
+        ]
+      }
+    ]
+  }
+}
