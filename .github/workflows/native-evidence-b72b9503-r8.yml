@@ -1,0 +1,111 @@
+name: Native b72b9503 bounded boot R8 evidence audit only
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-evidence-b72b9503-r8.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve immutable evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16880903576 16880689321 16881807528 16880879879 16882187848 16881618702 16882748483 16882124074; do
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$id.zip"
+          done
+      - name: Check offline restarts and confirm five CPU refusals, service remains HOLD
+        run: |
+          python3 -I -B - <<'PY'
+          """Independent arithmetic checks of scoped KuuOS service evidence on a third runner."""
+          from pathlib import Path
+          import hashlib,json,sys
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def check(v,why):
+              if not v: raise ValueError(why)
+          def audit(root,main,tree,head,detail):
+              def read(n):return json.loads((root/(n+'.json')).read_bytes())
+              def pin(n):return sha((root/(n+'.json')).read_bytes())
+              c=read('current')
+              r=read('r65-r6-result')
+              check(c['main']==main==r['fixed_execution_main'] and c['tree']==tree==r['fixed_execution_tree'] and c['harness']==head,'source')
+              check(c['raw_result_sha256']==pin('r65-r6-result') and r['R2_oracle_result_sha256']==pin('result') and r['archive_preflight_sha256']==pin('r65-r6-archive-preflight'),'receipt')
+              check(c['fixtures']==17416 and c['historical_artifacts']==16 and r['whole_cycle_budget_certified'] is True,'scope')
+              p=dict(actual_stale_request_refusals=2,actual_new_completed_operations=2,old_completion_receipts=0,actual_nested_fault_refusals=3,actual_whole_cycle_budget_passes=2,normal_optimized_semantics_exact=True)
+              check(c['projection']==p and all(r[k]==v and type(r[k]) is type(v) for k,v in p.items()),'projection')
+              results={}
+              for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal',None),('optimized',None)]:
+                  z=read('r65-cycle-'+mode)
+                  i=read('r65-inner-'+mode)
+                  check(i['pid']==z['inner_pid'] and z['mode']==mode and z['boot']==i['boot'] and sha(z['boot'].encode())==c['boot_hash'],'boot')
+                  check(z['drained'] is True and z['refusal']==reason,'termination')
+                  for item in (r,z,i):
+                      check(all(item[k] is False for k in ('authority','production_activation','execution_permission')),'authority')
+                  elapsed=z['end_ns']-z['start_ns']
+                  use=z['cpu_after']['usage_usec']-z['cpu_before']['usage_usec']
+                  cpu=use+z['monitor_cpu_usec']
+                  check(use==z['cgroup_cpu']['usage_usec'] and cpu==z['total_cpu_usec'] and elapsed==z['elapsed_ns'],'arithmetic')
+                  if reason:
+                      check(z['exit_code']!=0 and z['kill_issued'] is (mode!='nonzero'),'fault')
+                      if mode=='cpu':check(cpu>400000,'cpu fault')
+                      if mode=='wall':check(elapsed>1000000000,'wall fault')
+                      continue
+                  s=r['mode_stats'][mode]
+                  t=read('r65-inner-terminal-'+mode)
+                  check(t['pid']==i['pid'] and t['boot']==i['boot'] and z['start_ns']<=i['started_ns']<=t['finished_ns']<=z['end_ns'],'interval')
+                  check(z['exit_code']==0 and z['kill_issued'] is False and not z['remaining_child_groups'],'exit')
+                  check(cpu==s['cycle_cpu_usec']<=180000000 and elapsed==s['cycle_elapsed_ns']<=240000000000,'resource')
+                  check(0<t['supervisor_cpu_usec']+z['monitor_cpu_usec']==s['combined_supervisor_cpu_usec']<=5000000,'supervisor')
+                  samples=z['samples']
+                  check(len(samples)==s['sample_count']>2,'samples')
+                  check(all(x['cgroup_cpu']['usage_usec']+x['monitor_cpu_usec']==x['total_cpu_usec']<=cpu for x in samples),'sample sum')
+                  check(all(a['sample_ns']<b['sample_ns'] and a['total_cpu_usec']<=b['total_cpu_usec'] for a,b in zip(samples,samples[1:])),'monotone')
+                  if detail:
+                      old,new=read('old-'+mode),read('fresh-'+mode)
+                      check(old['old_service_cpu_usec']+old['new_service_cpu_usec']+new['service_cpu_usec']==s['combined_service_cpu_usec']<=10000000,'service')
+                      check(old['total_cpu_usec']+new['total_cpu_usec']==s['individual_cpu_sum_usec']<=use,'subtotal')
+                  results[mode]=[cpu,elapsed,len(samples),s['combined_service_cpu_usec'],s['combined_supervisor_cpu_usec']]
+              return dict(boot=c['boot_hash'],metrics=results,projection=p)
+          
+          import zipfile,tempfile
+          main='b72b95038a97f2769fe0214f7b9d63581b7313f4'
+          tree='e0c1675b5c98f92458b93646f82b5d6c6a882427'
+          boots=set()
+          for m in [{"id":16880903576,"name":"boot-normal","sha256":"ae75b9bca1d86d905a3e26994cae7a3414d876af85ac7b760291d1243206e693","size":1612,"head":"a6f34b16663b74028bb89e313666e7b4d77920ee","run":49544278703},{"id":16880689321,"name":"boot-optimized","sha256":"12a4e6474ff5aaca90b82c768ecc011163b3732e435fd303837994f07c8387e0","size":1612,"head":"a6f34b16663b74028bb89e313666e7b4d77920ee","run":49544278703},{"id":16881807528,"name":"cycle-sandbox","sha256":"66835ce09aaf0543d28886b72c2b02cbfff844bac5bd7694ba5022b50dac9672","size":78941,"head":"c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3","run":49544550613},{"id":16880879879,"name":"cycle-independent","sha256":"930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f","size":49425,"head":"c793fa6361dfa9500d3a5a4100d7ec1d36fb7bb3","run":49544550613},{"id":16882187848,"name":"cycle-independent","sha256":"fea87eb972fb5ac121cc8f4801c4bcb2632bbb710d6850883bd1e76b70412afb","size":49631,"head":"18d1fd657796b6bf79b0afe14a2d22ac4a2a787c","run":49545734755},{"id":16881618702,"name":"cycle-sandbox","sha256":"312b6eb84b1bc1f4a91d99c27771d1322702c6329b446a9df6118670960829da","size":49644,"head":"18d1fd657796b6bf79b0afe14a2d22ac4a2a787c","run":49545734755},{"id":16882748483,"name":"cycle-sandbox","sha256":"4b54da277026c03e4bd11d9edb57a86a4ff41a40e93518a075b9b855f1a2546f","size":49594,"head":"c99f1cc1374b72656c5a85c6c6639f908a839ced","run":49546953977},{"id":16882124074,"name":"cycle-independent","sha256":"14d21ac3f78cec57b406359793a0343a3030f98be122f367d5958723b867bf78","size":49561,"head":"c99f1cc1374b72656c5a85c6c6639f908a839ced","run":49546953977}]:
+              p=Path(str(m['id'])+'.zip')
+              check(sha(p.read_bytes())==m['sha256'] and p.stat().st_size==m['size'],'archive')
+              with zipfile.ZipFile(p) as z,tempfile.TemporaryDirectory() as tmp:
+                  check(z.testzip() is None and len(set(z.namelist()))==len(z.namelist()),'CRC')
+                  for n in z.namelist():
+                      check(Path(n).name==n,'member')
+                      (Path(tmp)/n).write_bytes(z.read(n))
+                  if m['name'].startswith('boot-'):
+                      check(sha(z.read('report.json'))=='9a0e6dd4ddf206118a416c269f95f975bc1cd4ec3f4ffa32daf500867875e9c8','report')
+                      for k,v in [('main',main),('tree',tree),('harness',m['head'])]:
+                          check(z.read(k).decode().strip()==v,'binding')
+                      boots.add(z.read('boot-id').decode().strip())
+                      print(m['id'],'OFFLINE_RESTART_PASS')
+                  elif m['id']==16881807528:
+                      a=audit(Path(tmp),main,tree,m['head'],True)
+                      boots.add(a['boot'])
+                      print(m['id'],'SINGLE_SANDBOX_PASS',a['metrics'])
+                  else:
+                      check('current.json' not in z.namelist(),'unexpected success')
+                      r=json.loads(z.read('r65-r3-runner-observation.json'))
+                      boots.add(sha(r['boot'].encode()))
+                      for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal','CPU_BUDGET')]:
+                          a=json.loads(z.read('r65-cycle-'+mode+'.json'))
+                          check(a['mode']==mode and a['boot']==r['boot'] and a['refusal']==reason and a['drained'] is True and a['exit_code']!=0 and all(x['populated']==0 for x in a['remaining_child_groups'].values()),'refusal')
+                          check(a['kill_issued'] is (mode!='nonzero'),'kill')
+                          cpu=a['cpu_after']['usage_usec']-a['cpu_before']['usage_usec']+a['monitor_cpu_usec']
+                          check(cpu==a['total_cpu_usec'] and a['end_ns']-a['start_ns']==a['elapsed_ns'],'sum')
+                      check(cpu>180000000,'limit')
+                      print(m['id'],'FAILURE_CONFIRMED',cpu)
+          check(len(boots)==8,'boot collision')
+          print('AUDIT_ONLY SERVICE_HOLD')
+          PY
