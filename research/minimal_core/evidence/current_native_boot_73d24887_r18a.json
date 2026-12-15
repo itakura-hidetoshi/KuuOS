@@ -1,0 +1,981 @@
+{
+  "scope": "KuuOS Central Core Native R65 bounded research boot with invocation-local pure computation reuse",
+  "main": "73d248878d2725b9167dca280f2706ed2c154dfe",
+  "tree": "18bc3737a20a27dd772a32cc971849eeac2c11f7",
+  "authority": false,
+  "production_activation": false,
+  "execution_permission": false,
+  "full_live_dependency_closure_certified": false,
+  "canonical_native_eligibility": "HOLD",
+  "branch": "research/native-boot-14dd0771-20261215-r1",
+  "history": {
+    "prior": "96aa58ef38a8fac78ed9e8072488d5a81f7ccb11",
+    "R13": {
+      "profiles": [
+        {
+          "id": 16885408716,
+          "name": "cycle-diagnostic",
+          "sha256": "6cf8cd416721a63510ba66fadefd0407a5a534e039fde6560b4dcce60e9a4195",
+          "size": 136119,
+          "head": "b2d63e58bd962084cc8c9614cde65a6d093840d9",
+          "run": 49553135339
+        }
+      ],
+      "note": "CPU_BUDGET. Truncated old worker stacks only."
+    },
+    "R14": {
+      "trials": [
+        {
+          "id": 16887640933,
+          "name": "cycle-independent",
+          "sha256": "8fda269a08a34133ed40eb7efd081a4b099748ca38a88c040de4cfe8eef6d15c",
+          "size": 49419,
+          "head": "a8e8fe33c101b20ea1f32d934972efa1aed6b18a",
+          "run": 49554480700,
+          "files": 27,
+          "status": "FAILURE",
+          "cycles": [
+            {
+              "mode": "normal",
+              "total_cpu_usec": 180039971,
+              "elapsed_ns": 173365750173,
+              "refusal": "CPU_BUDGET",
+              "drained": true,
+              "kill_issued": true
+            }
+          ],
+          "host": {
+            "authority": false,
+            "cpu_affinity_count": 4,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "current_native_execution_eligibility": "HOLD",
+            "diagnostic_only": true,
+            "execution_permission": false,
+            "kernel": "7.0.0-1020-azure",
+            "machine": "x86_64",
+            "production_activation": false,
+            "python": "3.12.10",
+            "runner": "GitHub Actions 1000450149",
+            "runner_selection_by_performance": false
+          },
+          "boot": "e4bd79684093e0c84afce5b080860477bbde7528295d359870054f023a1490d5",
+          "stages": {
+            "normal": {
+              "crash/r62-normal.json": true,
+              "fresh/r57-service-normal/meter.json": false,
+              "fresh/r53-normal/r60-execution-use.json": false,
+              "crash/r65-r6-history-normal.json": true,
+              "fresh/r65-r6-history-normal.json": false
+            },
+            "optimized": {
+              "crash/r62-optimized.json": false,
+              "fresh/r57-service-optimized/meter.json": false,
+              "fresh/r53-optimized/r60-execution-use.json": false,
+              "crash/r65-r6-history-optimized.json": false,
+              "fresh/r65-r6-history-optimized.json": false
+            }
+          },
+          "reuse": {}
+        },
+        {
+          "id": 16886421494,
+          "name": "cycle-sandbox",
+          "sha256": "81ca5c5238c5b4de5e6e2c528aba99d45658ade520327dbbe0a2414c2bed6a54",
+          "size": 48995,
+          "head": "a8e8fe33c101b20ea1f32d934972efa1aed6b18a",
+          "run": 49554480700,
+          "files": 27,
+          "status": "FAILURE",
+          "cycles": [
+            {
+              "mode": "normal",
+              "total_cpu_usec": 180034830,
+              "elapsed_ns": 170918161163,
+              "refusal": "CPU_BUDGET",
+              "drained": true,
+              "kill_issued": true
+            }
+          ],
+          "host": {
+            "authority": false,
+            "cpu_affinity_count": 4,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "current_native_execution_eligibility": "HOLD",
+            "diagnostic_only": true,
+            "execution_permission": false,
+            "kernel": "7.0.0-1020-azure",
+            "machine": "x86_64",
+            "production_activation": false,
+            "python": "3.12.10",
+            "runner": "GitHub Actions 1000450150",
+            "runner_selection_by_performance": false
+          },
+          "boot": "adad95add327622415af505706fb78be115cce493a5398941e0c5abec66f8b3e",
+          "stages": {
+            "normal": {
+              "crash/r62-normal.json": true,
+              "fresh/r57-service-normal/meter.json": false,
+              "fresh/r53-normal/r60-execution-use.json": false,
+              "crash/r65-r6-history-normal.json": true,
+              "fresh/r65-r6-history-normal.json": false
+            },
+            "optimized": {
+              "crash/r62-optimized.json": false,
+              "fresh/r57-service-optimized/meter.json": false,
+              "fresh/r53-optimized/r60-execution-use.json": false,
+              "crash/r65-r6-history-optimized.json": false,
+              "fresh/r65-r6-history-optimized.json": false
+            }
+          },
+          "reuse": {}
+        }
+      ],
+      "note": "CPU_BUDGET. Old refusal interrupted new telemetry. No reuse count inferred."
+    },
+    "R15": {
+      "profiles": [
+        {
+          "id": 16886762181,
+          "name": "cycle-diagnostic",
+          "sha256": "e3673ff4a79f5ec9e2a1588696951c6f497a1dd74f641d463cad550d14778bc6",
+          "size": 49121,
+          "head": "629c1f5b12f041058b34b22be33bbe2885937f34",
+          "run": 49555606331
+        }
+      ],
+      "note": "Diagnostic normal cycle only. Finally blocks retain measurements on old rejection."
+    },
+    "R16": {
+      "main": "b72b95038a97f2769fe0214f7b9d63581b7313f4",
+      "run": 49556647148,
+      "paired": "SUCCESS",
+      "archives": [
+        {
+          "id": 16887264300,
+          "name": "cycle-independent",
+          "sha256": "14a85182d381c41008fa40f330c5db306a6fc18f03498478c1218bcd798d996b",
+          "size": 73877,
+          "head": "13c762b661f4649bbc688ad916176b14284594a1",
+          "run": 49556647148
+        },
+        {
+          "id": 16886273388,
+          "name": "cycle-sandbox",
+          "sha256": "62f360d494592dd69bba332513d3dcbb77106d02543b3ae703ec4a054c198db3",
+          "size": 74837,
+          "head": "13c762b661f4649bbc688ad916176b14284594a1",
+          "run": 49556647148
+        }
+      ],
+      "driver_blob": "63f100d4ce9f2fce1ac12bc065084c770b5cea82"
+    },
+    "R17": {
+      "run": 49558064910,
+      "cold_boot_restart": "SUCCESS",
+      "archives": [
+        {
+          "id": 16886668786,
+          "name": "boot-optimized",
+          "sha256": "73d59dcec19c157f1a8414fa5f5cf627c6112e8431f7a9647056a220fe569ea3",
+          "size": 1609,
+          "head": "6950ba20b48bca9ff6dc7c17345f73ebe7a665d2",
+          "run": 49558064910
+        },
+        {
+          "id": 16886008933,
+          "name": "boot-normal",
+          "sha256": "ac036fff435d3bdc19864f77f15247bb99d7912d69b2ffe3d00c9ef45ad097b4",
+          "size": 1609,
+          "head": "6950ba20b48bca9ff6dc7c17345f73ebe7a665d2",
+          "run": 49558064910
+        }
+      ],
+      "report_sha256": "25e016356e353be03028ad427dffb48d8435039e700717ed8f6fce6d4bdc8ece",
+      "delta": "only source field changed vs R4"
+    },
+    "R18": "2c62d869aaeab64c92c03d7dd784036ae09e3ca1 had obsolete workflow paths. No qualification claimed."
+  },
+  "R18A": {
+    "driver_blob": "ed0ce10733d523a4250cf972d5838916776d5e77",
+    "driver_path": "research/minimal_core/integration/current_native_cycle_73d24887_r18.py",
+    "workflow_head": "bd8d36860e848384ea56ad7c2e8b87280991517b",
+    "run": 49558396361,
+    "jobs": [
+      {
+        "id": 152591082816,
+        "name": "service (independent)",
+        "conclusion": "success"
+      },
+      {
+        "id": 152591083283,
+        "name": "service (sandbox)",
+        "conclusion": "success"
+      },
+      {
+        "id": 152596593664,
+        "name": "compare",
+        "conclusion": "success"
+      }
+    ],
+    "status": "PAIRED_BOUNDED_SERVICE_PASS",
+    "metrics_columns": [
+      "cpu_usec",
+      "wall_ns",
+      "samples",
+      "service_cpu_usec",
+      "supervisor_cpu_usec"
+    ],
+    "limits": {
+      "cpu_usec": 180000000,
+      "wall_ns": 240000000000,
+      "service_cpu_usec": 10000000,
+      "supervisor_cpu_usec": 5000000
+    },
+    "local_zip_sha_crc_resource_recheck": true,
+    "local_negative_rejections": [
+      [
+        0,
+        "normal",
+        "cpu_after",
+        "arithmetic"
+      ],
+      [
+        0,
+        "normal",
+        "monitor",
+        "arithmetic"
+      ],
+      [
+        0,
+        "normal",
+        "end",
+        "arithmetic"
+      ],
+      [
+        0,
+        "normal",
+        "sample",
+        "sample sum"
+      ],
+      [
+        0,
+        "normal",
+        "flag",
+        "authority"
+      ],
+      [
+        0,
+        "normal",
+        "drain",
+        "termination"
+      ],
+      [
+        0,
+        "normal",
+        "pid",
+        "boot"
+      ],
+      [
+        0,
+        "normal",
+        "boot",
+        "boot"
+      ],
+      [
+        0,
+        "optimized",
+        "cpu_after",
+        "arithmetic"
+      ],
+      [
+        0,
+        "optimized",
+        "monitor",
+        "arithmetic"
+      ],
+      [
+        0,
+        "optimized",
+        "end",
+        "arithmetic"
+      ],
+      [
+        0,
+        "optimized",
+        "sample",
+        "sample sum"
+      ],
+      [
+        0,
+        "optimized",
+        "flag",
+        "authority"
+      ],
+      [
+        0,
+        "optimized",
+        "drain",
+        "termination"
+      ],
+      [
+        0,
+        "optimized",
+        "pid",
+        "boot"
+      ],
+      [
+        0,
+        "optimized",
+        "boot",
+        "boot"
+      ],
+      [
+        1,
+        "normal",
+        "cpu_after",
+        "arithmetic"
+      ],
+      [
+        1,
+        "normal",
+        "monitor",
+        "arithmetic"
+      ],
+      [
+        1,
+        "normal",
+        "end",
+        "arithmetic"
+      ],
+      [
+        1,
+        "normal",
+        "sample",
+        "sample sum"
+      ],
+      [
+        1,
+        "normal",
+        "flag",
+        "authority"
+      ],
+      [
+        1,
+        "normal",
+        "drain",
+        "termination"
+      ],
+      [
+        1,
+        "normal",
+        "pid",
+        "boot"
+      ],
+      [
+        1,
+        "normal",
+        "boot",
+        "boot"
+      ],
+      [
+        1,
+        "optimized",
+        "cpu_after",
+        "arithmetic"
+      ],
+      [
+        1,
+        "optimized",
+        "monitor",
+        "arithmetic"
+      ],
+      [
+        1,
+        "optimized",
+        "end",
+        "arithmetic"
+      ],
+      [
+        1,
+        "optimized",
+        "sample",
+        "sample sum"
+      ],
+      [
+        1,
+        "optimized",
+        "flag",
+        "authority"
+      ],
+      [
+        1,
+        "optimized",
+        "drain",
+        "termination"
+      ],
+      [
+        1,
+        "optimized",
+        "pid",
+        "boot"
+      ],
+      [
+        1,
+        "optimized",
+        "boot",
+        "boot"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16888456290,
+        "name": "cycle-sandbox",
+        "sha256": "292fa34f4e8ddaf053bb59223182e372d52debcf77456680b45b8d2799348a63",
+        "size": 79714,
+        "head": "bd8d36860e848384ea56ad7c2e8b87280991517b",
+        "run": 49558396361,
+        "files": 45,
+        "boot": "80a44e4cd6c5c0377685f925f60b72b02fc7dbc3b544cbc36d504bacef16cd19",
+        "metrics": {
+          "normal": [
+            132074785,
+            132366097264,
+            504,
+            2796927,
+            3165790
+          ],
+          "optimized": [
+            133890184,
+            133081878123,
+            507,
+            2952212,
+            3197780
+          ]
+        },
+        "projection": {
+          "actual_stale_request_refusals": 2,
+          "actual_new_completed_operations": 2,
+          "old_completion_receipts": 0,
+          "actual_nested_fault_refusals": 3,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true
+        },
+        "result": {
+          "boot_hash": "80a44e4cd6c5c0377685f925f60b72b02fc7dbc3b544cbc36d504bacef16cd19",
+          "execution_permission": false,
+          "fixtures": 17416,
+          "harness": "bd8d36860e848384ea56ad7c2e8b87280991517b",
+          "historical_artifacts": 16,
+          "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+          "historical_relation_fields_only": [
+            "main_relation",
+            "observed_new_main_relation"
+          ],
+          "main": "73d248878d2725b9167dca280f2706ed2c154dfe",
+          "production_activation": false,
+          "projection": {
+            "actual_nested_fault_refusals": 3,
+            "actual_new_completed_operations": 2,
+            "actual_stale_request_refusals": 2,
+            "actual_whole_cycle_budget_passes": 2,
+            "normal_optimized_semantics_exact": true,
+            "old_completion_receipts": 0
+          },
+          "raw_result_sha256": "aa98821f039b21355ed8f320fb44f733ff4eae25eef5c153a8977421a57a4bf0",
+          "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+          "tree": "18bc3737a20a27dd772a32cc971849eeac2c11f7"
+        },
+        "status": "PASS",
+        "host": {
+          "authority": false,
+          "cpu_affinity_count": 4,
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "current_native_execution_eligibility": "HOLD",
+          "diagnostic_only": true,
+          "execution_permission": false,
+          "kernel": "7.0.0-1018-aws",
+          "machine": "x86_64",
+          "production_activation": false,
+          "python": "3.12.10",
+          "runner": "GitHub Actions 1000450175",
+          "runner_selection_by_performance": false
+        },
+        "stages": {
+          "normal": {
+            "crash/r62-normal.json": true,
+            "fresh/r57-service-normal/meter.json": true,
+            "fresh/r53-normal/r60-execution-use.json": true,
+            "crash/r65-r6-history-normal.json": true,
+            "fresh/r65-r6-history-normal.json": true
+          },
+          "optimized": {
+            "crash/r62-optimized.json": true,
+            "fresh/r57-service-optimized/meter.json": true,
+            "fresh/r53-optimized/r60-execution-use.json": true,
+            "crash/r65-r6-history-optimized.json": true,
+            "fresh/r65-r6-history-optimized.json": true
+          }
+        },
+        "reuse": {
+          "reuse-fresh-normal.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 90258,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 175375,
+                "checked": 293,
+                "entries": 8,
+                "hits": 37386,
+                "misses": 8
+              },
+              {
+                "bytes": 19260,
+                "checked": 354,
+                "entries": 1,
+                "hits": 45259,
+                "misses": 1
+              },
+              {
+                "bytes": 205636,
+                "checked": 1248,
+                "entries": 36,
+                "hits": 159713,
+                "misses": 36
+              }
+            ],
+            "pid": 8380,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-fresh-optimized.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 90258,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 175375,
+                "checked": 293,
+                "entries": 8,
+                "hits": 37386,
+                "misses": 8
+              },
+              {
+                "bytes": 19260,
+                "checked": 354,
+                "entries": 1,
+                "hits": 45259,
+                "misses": 1
+              },
+              {
+                "bytes": 205636,
+                "checked": 1248,
+                "entries": 36,
+                "hits": 159713,
+                "misses": 36
+              }
+            ],
+            "pid": 8718,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-old-normal.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 89216,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 131483,
+                "checked": 288,
+                "entries": 6,
+                "hits": 36754,
+                "misses": 6
+              },
+              {
+                "bytes": 19260,
+                "checked": 349,
+                "entries": 1,
+                "hits": 44609,
+                "misses": 1
+              },
+              {
+                "bytes": 161744,
+                "checked": 1227,
+                "entries": 34,
+                "hits": 156986,
+                "misses": 34
+              }
+            ],
+            "pid": 8358,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-old-optimized.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 89216,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 131483,
+                "checked": 288,
+                "entries": 6,
+                "hits": 36754,
+                "misses": 6
+              },
+              {
+                "bytes": 19260,
+                "checked": 349,
+                "entries": 1,
+                "hits": 44609,
+                "misses": 1
+              },
+              {
+                "bytes": 161744,
+                "checked": 1227,
+                "entries": 34,
+                "hits": 156986,
+                "misses": 34
+              }
+            ],
+            "pid": 8625,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          }
+        }
+      },
+      {
+        "id": 16888093936,
+        "name": "cycle-independent",
+        "sha256": "a9524353cf03c824e048e1c54cb51b90f5522ebed608e0ed43f507e79cc18291",
+        "size": 86601,
+        "head": "bd8d36860e848384ea56ad7c2e8b87280991517b",
+        "run": 49558396361,
+        "files": 45,
+        "boot": "67e747763d8567dcdd85a9646cbcd58a3b2bd4b72772c4985b7c516e0f8d0458",
+        "metrics": {
+          "normal": [
+            151259344,
+            149485065737,
+            570,
+            3209646,
+            3050776
+          ],
+          "optimized": [
+            154208340,
+            150597784020,
+            574,
+            3410040,
+            3266469
+          ]
+        },
+        "projection": {
+          "actual_stale_request_refusals": 2,
+          "actual_new_completed_operations": 2,
+          "old_completion_receipts": 0,
+          "actual_nested_fault_refusals": 3,
+          "actual_whole_cycle_budget_passes": 2,
+          "normal_optimized_semantics_exact": true
+        },
+        "result": {
+          "boot_hash": "67e747763d8567dcdd85a9646cbcd58a3b2bd4b72772c4985b7c516e0f8d0458",
+          "execution_permission": false,
+          "fixtures": 17416,
+          "harness": "bd8d36860e848384ea56ad7c2e8b87280991517b",
+          "historical_artifacts": 16,
+          "historical_parent": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+          "historical_relation_fields_only": [
+            "main_relation",
+            "observed_new_main_relation"
+          ],
+          "main": "73d248878d2725b9167dca280f2706ed2c154dfe",
+          "production_activation": false,
+          "projection": {
+            "actual_nested_fault_refusals": 3,
+            "actual_new_completed_operations": 2,
+            "actual_stale_request_refusals": 2,
+            "actual_whole_cycle_budget_passes": 2,
+            "normal_optimized_semantics_exact": true,
+            "old_completion_receipts": 0
+          },
+          "raw_result_sha256": "d7794beb6cca44c4aacf2ecede8ab0a0862cefa1a91afe5c0bb685d988f32ee3",
+          "status": "CURRENT_ROOT_BOUNDED_NATIVE_PASS",
+          "tree": "18bc3737a20a27dd772a32cc971849eeac2c11f7"
+        },
+        "status": "PASS",
+        "host": {
+          "authority": false,
+          "cpu_affinity_count": 4,
+          "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "current_native_execution_eligibility": "HOLD",
+          "diagnostic_only": true,
+          "execution_permission": false,
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "production_activation": false,
+          "python": "3.12.10",
+          "runner": "GitHub Actions 1000450174",
+          "runner_selection_by_performance": false
+        },
+        "stages": {
+          "normal": {
+            "crash/r62-normal.json": true,
+            "fresh/r57-service-normal/meter.json": true,
+            "fresh/r53-normal/r60-execution-use.json": true,
+            "crash/r65-r6-history-normal.json": true,
+            "fresh/r65-r6-history-normal.json": true
+          },
+          "optimized": {
+            "crash/r62-optimized.json": true,
+            "fresh/r57-service-optimized/meter.json": true,
+            "fresh/r53-optimized/r60-execution-use.json": true,
+            "crash/r65-r6-history-optimized.json": true,
+            "fresh/r65-r6-history-optimized.json": true
+          }
+        },
+        "reuse": {
+          "reuse-fresh-normal.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 90258,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 175375,
+                "checked": 293,
+                "entries": 8,
+                "hits": 37386,
+                "misses": 8
+              },
+              {
+                "bytes": 19260,
+                "checked": 354,
+                "entries": 1,
+                "hits": 45259,
+                "misses": 1
+              },
+              {
+                "bytes": 205636,
+                "checked": 1248,
+                "entries": 36,
+                "hits": 159713,
+                "misses": 36
+              }
+            ],
+            "pid": 8362,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-fresh-optimized.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 90258,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 175375,
+                "checked": 293,
+                "entries": 8,
+                "hits": 37386,
+                "misses": 8
+              },
+              {
+                "bytes": 19260,
+                "checked": 354,
+                "entries": 1,
+                "hits": 45259,
+                "misses": 1
+              },
+              {
+                "bytes": 205636,
+                "checked": 1248,
+                "entries": 36,
+                "hits": 159713,
+                "misses": 36
+              }
+            ],
+            "pid": 8725,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-old-optimized.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 89216,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 131483,
+                "checked": 288,
+                "entries": 6,
+                "hits": 36754,
+                "misses": 6
+              },
+              {
+                "bytes": 19260,
+                "checked": 349,
+                "entries": 1,
+                "hits": 44609,
+                "misses": 1
+              },
+              {
+                "bytes": 161744,
+                "checked": 1227,
+                "entries": 34,
+                "hits": 156986,
+                "misses": 34
+              }
+            ],
+            "pid": 8694,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          },
+          "reuse-old-normal.json": {
+            "digests": {
+              "bypasses": 0,
+              "changed_bytes_recomputed": true,
+              "entries": 66,
+              "hits": 89216,
+              "key_bytes": 2190774,
+              "misses": 66,
+              "original_recomputed": true
+            },
+            "driver": "ed0ce10733d523a4250cf972d5838916776d5e77",
+            "encoders": [
+              {
+                "bytes": 131483,
+                "checked": 288,
+                "entries": 6,
+                "hits": 36754,
+                "misses": 6
+              },
+              {
+                "bytes": 19260,
+                "checked": 349,
+                "entries": 1,
+                "hits": 44609,
+                "misses": 1
+              },
+              {
+                "bytes": 161744,
+                "checked": 1227,
+                "entries": 34,
+                "hits": 156986,
+                "misses": 34
+              }
+            ],
+            "pid": 8318,
+            "products": {
+              "bytes": 2222606,
+              "entries": 12,
+              "full_replay": true,
+              "hits": 648,
+              "misses": 12,
+              "periodic": 6,
+              "refused": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Scoped current-root harness with historical dependencies. Canonical source unchanged.",
+    "No universal timing guarantee, no controlled speedup estimate.",
+    "Separate synthetic restart tests and bounded service trials. No persistent daemon or production activation."
+  ]
+}
