@@ -4,7 +4,9 @@ import Mathlib.CategoryTheory.Discrete.Basic
 import Mathlib.CategoryTheory.Products.Basic
 
 /-!
-Qi v6.88 R1 — path-indexed genuine higher Hom completion.
+Qi v6.88 R4 — path-indexed genuine higher Hom completion.
+R4 repairs the elaboration of the fixed R1–R3 statements using pinned Mathlib
+product morphisms, explicitly indexed sigma morphisms and fully faithful inclusion.
 Reuse Mathlib typed paths, products and coproduct categories. A path shape
 records its receiver endpoints; each factor retains the actual v6.85
 higher Hom category, not its object set or a numerical shadow.
@@ -48,6 +50,7 @@ variable (H : V → V → Cat.{0,0})
 variable {A B C D : V}
 
 /-- Genuine functorial concatenation of the fixed-shape product categories. -/
+set_option backward.isDefEq.respectTransparency false in
 def selectedV688Join (p : Quiver.Path A B) :
     {C : V} → (q : Quiver.Path B C) →
     (selectedV688Fibre H p × selectedV688Fibre H q) ⥤
@@ -62,17 +65,24 @@ def selectedV688Join (p : Quiver.Path A B) :
           exact _root_.Prod.ext (J.map_id (X.1, X.2.1)) rfl
         map_comp := by
           intro X Y Z f g
-          exact _root_.Prod.ext (J.map_comp (f.1, f.2.1) (g.1, g.2.1)) rfl }
+          let f₀ : (X.1, X.2.1) ⟶ (Y.1, Y.2.1) := (f.1, f.2.1)
+          let g₀ : (Y.1, Y.2.1) ⟶ (Z.1, Z.2.1) := (g.1, g.2.1)
+          exact _root_.Prod.ext (J.map_comp f₀ g₀) rfl }
 
 /-- Assembly over all typed shapes. A sigma morphism exists only within
 its fixed shape, so actual component maps can be concatenated directly. -/
+set_option backward.isDefEq.respectTransparency false in
 def selectedV688Compose (A B C : V) :
     (SelectedV688Space H A B × SelectedV688Space H B C) ⥤
       SelectedV688Space H A C where
   obj X := ⟨X.1.1.comp X.2.1,
     (selectedV688Join H X.1.1 X.2.1).obj (X.1.2, X.2.2)⟩
   map := by
-    rintro ⟨⟨p,x⟩,⟨q,y⟩⟩ ⟨⟨_,_⟩,⟨_,_⟩⟩ ⟨f,g⟩
+    rintro ⟨⟨p,x⟩,⟨q,y⟩⟩ ⟨⟨p',x'⟩,⟨q',y'⟩⟩ ⟨f,g⟩
+    change Sigma.SigmaHom (C := fun r : Quiver.Path A B =>
+      (selectedV688Fibre H r : Type)) ⟨p,x⟩ ⟨p',x'⟩ at f
+    change Sigma.SigmaHom (C := fun r : Quiver.Path B C =>
+      (selectedV688Fibre H r : Type)) ⟨q,y⟩ ⟨q',y'⟩ at g
     cases f with
     | mk f =>
       cases g with
@@ -84,8 +94,16 @@ def selectedV688Compose (A B C : V) :
     exact congrArg (fun f => CategoryTheory.Sigma.SigmaHom.mk f)
       ((selectedV688Join H p q).map_id (x,y))
   map_comp := by
-    rintro ⟨⟨p,x⟩,⟨q,y⟩⟩ ⟨⟨_,_⟩,⟨_,_⟩⟩ ⟨⟨_,_⟩,⟨_,_⟩⟩
+    rintro ⟨⟨p,x⟩,⟨q,y⟩⟩ ⟨⟨p',x'⟩,⟨q',y'⟩⟩ ⟨⟨p'',x''⟩,⟨q'',y''⟩⟩
       ⟨f,g⟩ ⟨f',g'⟩
+    change Sigma.SigmaHom (C := fun r : Quiver.Path A B =>
+      (selectedV688Fibre H r : Type)) ⟨p,x⟩ ⟨p',x'⟩ at f
+    change Sigma.SigmaHom (C := fun r : Quiver.Path B C =>
+      (selectedV688Fibre H r : Type)) ⟨q,y⟩ ⟨q',y'⟩ at g
+    change Sigma.SigmaHom (C := fun r : Quiver.Path A B =>
+      (selectedV688Fibre H r : Type)) ⟨p',x'⟩ ⟨p'',x''⟩ at f'
+    change Sigma.SigmaHom (C := fun r : Quiver.Path B C =>
+      (selectedV688Fibre H r : Type)) ⟨q',y'⟩ ⟨q'',y''⟩ at g'
     cases f with
     | mk f =>
       cases g with
@@ -110,6 +128,7 @@ theorem selectedV688RightUnitObj (X : SelectedV688Space H A B) :
   cases X
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem selectedV688LeftUnitObj (X : SelectedV688Space H A B) :
     (selectedV688Compose H A A B).obj (selectedV688Unit H A, X) = X := by
   rcases X with ⟨p,x⟩
@@ -119,7 +138,7 @@ theorem selectedV688LeftUnitObj (X : SelectedV688Space H A B) :
       exact congrArg
         (fun z : selectedV688Fibre H (Quiver.Path.nil : Quiver.Path A A) =>
           (⟨Quiver.Path.nil,z⟩ : SelectedV688Space H A A))
-        (Subsingleton.elim _ _)
+        (Subsingleton.elim (α := Discrete PUnit) _ _)
   | cons p e ih =>
       rcases x with ⟨x,y⟩
       exact congrArg (fun T => selectedV688Snoc H e T y) (ih x)
@@ -135,30 +154,42 @@ theorem selectedV688AssocObj (X : SelectedV688Space H A B)
       rcases z with ⟨z,w⟩
       exact congrArg (fun T => selectedV688Snoc H e T w) (ih z)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem selectedV688ShapeHom {X Y : SelectedV688Space H A B} (f : X ⟶ Y) :
     X.1 = Y.1 := by
   rcases X with ⟨p,x⟩
   rcases Y with ⟨q,y⟩
+  change Sigma.SigmaHom (C := fun r : Quiver.Path A B =>
+    (selectedV688Fibre H r : Type)) ⟨p,x⟩ ⟨q,y⟩ at f
   cases f
   rfl
 
 /-- The singleton shape does not collapse the original category. -/
+set_option backward.isDefEq.respectTransparency false in
 def selectedV688Single (e : A ⟶ B) : H A B ⥤ SelectedV688Space H A B :=
   CategoryTheory.Prod.sectR (⟨PUnit.unit⟩ : Discrete PUnit) (H A B) ⋙
-    CategoryTheory.Sigma.incl e.toPath
+    CategoryTheory.Sigma.incl (C := fun p : Quiver.Path A B =>
+      (selectedV688Fibre H p : Type)) e.toPath
 
 /-- Exact recovery of every original Hom, not only its nonemptiness. -/
+set_option backward.isDefEq.respectTransparency false in
 def selectedV688SingleHomEquiv (e : A ⟶ B) (X Y : H A B) :
     (X ⟶ Y) ≃ ((selectedV688Single H e).obj X ⟶
-      (selectedV688Single H e).obj Y) where
-  toFun := (selectedV688Single H e).map
-  invFun := fun ⟨f⟩ => f.2
-  left_inv _ := rfl
-  right_inv := by
-    rintro ⟨⟨f,g⟩⟩
-    have hf : f = 𝟙 _ := Subsingleton.elim _ _
-    subst f
-    rfl
+      (selectedV688Single H e).obj Y) := by
+  let F := CategoryTheory.Prod.sectR (⟨PUnit.unit⟩ : Discrete PUnit) (H A B)
+  let G := CategoryTheory.Sigma.incl (C := fun p : Quiver.Path A B =>
+    (selectedV688Fibre H p : Type)) e.toPath
+  let hF : F.FullyFaithful :=
+    { preimage := fun f => f.2
+      map_preimage := by
+        intro U W f
+        change ((𝟙 (⟨PUnit.unit⟩ : Discrete PUnit)), f.2) = f
+        exact _root_.Prod.ext (Subsingleton.elim _ _) rfl
+      preimage_map := by
+        intro U W f
+        rfl }
+  let hG := Functor.FullyFaithful.ofFullyFaithful G
+  exact (hF.comp hG).homEquiv
 
 theorem selectedV688SingleNonempty (e : A ⟶ B) (X Y : H A B) :
     Nonempty ((selectedV688Single H e).obj X ⟶
@@ -169,6 +200,7 @@ theorem selectedV688SingleNonempty (e : A ⟶ B) (X Y : H A B) :
   · rintro ⟨f⟩
     exact ⟨(selectedV688SingleHomEquiv H e X Y) f⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem selectedV688UnitNotSingleton (e : A ⟶ A) (X : H A A) :
     ¬ Nonempty (selectedV688Unit H A ⟶ (selectedV688Single H e).obj X) := by
   rintro ⟨f⟩
