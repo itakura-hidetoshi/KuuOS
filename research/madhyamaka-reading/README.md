@@ -301,3 +301,4 @@
 - 16.01：[相続と往来の担い手](readings/16-01.md)・[Lean単体検査](verification/16-01-lean-web-01.md)。観縛解品の冒頭。
 - 16.02：[五種の探索と論証移送](readings/16-02.md)・[Lean単体検査](verification/16-02-lean-web-01.md)。
 - 16.03：[前を離れることと次を取ること](readings/16-03.md)・[Lean単体検査](verification/16-03-lean-web-01.md)。
+- 16.04：[苦の停止と担い手の消滅](readings/16-04.md)・[Lean単体検査](verification/16-04-lean-web-01.md)。
