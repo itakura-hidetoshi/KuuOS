@@ -1,0 +1,1 @@
+{"role": "independent", "ratios": [0.8561731551056286, 0.8373851273152363, 0.8283235032052916, 0.8473701948531362, 0.829701290148507, 0.8511685799337722], "median_ratio": 0.8423776610841862, "peak_rss_kib": {"original": 33584, "candidate": 33676}, "criterion_met": true, "adoption": false, "authority": false}

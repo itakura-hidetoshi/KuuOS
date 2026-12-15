@@ -1,0 +1,10 @@
+# R85D — Exact interval retention, preregistration
+2026-12-15 JST. Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+
+After R85B2 R4 and R85C, select only the local pure interval retention hypothesis. R85B1 R84 profile rank cumulative 30.951 of 39.752 s on the profiled subset, gain_interval full cache 7126321 hits / 66302 misses. Local rank pilot matched R85A output and observed 42436 parsing calls. These diagnostics motivate testing. They do not measure savings. Do not expand LRU or change policy.
+
+Fixed R84 original f404dda85411cc00616f878340194419f15ddf4a. Candidate stores the two immutable Fraction values per source directly while preserving both journal strings. Same step, horizon, charge, posterior, nested checks, tie order and trace. Valid for the runtime's stable, unique tuple pool. No cross-call state. The generic Lean result does not prove Python refinement.
+
+Holdout relative to R85A/B1: synthetic orders of lengths 11,17,23 using strides 5,7,11 mod 27 and offset 4. Ratios 3,7,13 and costs 1/333,1/37,1/9, both modes. Frozen deterministic probe with 19 residues includes missing evidence. No pre-run on these inputs. Each worker runs 54 histories, 918 events. Clock runtime including callbacks and trace creation, excluding hash serialization. Six alternating pairs in fresh processes, reverse starting order on second runner. No cherry-picking. Compare every normalized output digest and cache counters across every worker and both machines. Recheck R85C against local bytes.
+
+Thresholds chosen before testing by the investigator: on EACH runner median paired candidate/original process CPU ratio at most 0.95, faster in at least five of six pairs, maximum process RSS at most 110% of baseline. Record wall and all observations. A negative timing verdict is a completed experiment and NO_CHANGE. No automatic adoption, whole-cycle performance claim, production writes or generalization outside this grid. Preserve earlier failures. Full historical candidate replay and operational calibration remain outside this trial.
