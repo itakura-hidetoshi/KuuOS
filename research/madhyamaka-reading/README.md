@@ -294,3 +294,4 @@
 - 15.05：[現在の不在と喪失を分ける](readings/15-05.md)・[Lean単体検査](verification/15-05-lean-web-01.md)。
 - 15.06：[見解の切替と、それを支える根拠](readings/15-06.md)・[Lean単体検査](verification/15-06-lean-web-01.md)。
 - 15.07：[有無の両端と、範囲を持つ観測](readings/15-07.md)・[Lean単体検査](verification/15-07-lean-web-01.md)。
+- 15.08：[観測差がどの不変主張を反証するか](readings/15-08.md)・[Lean単体検査](verification/15-08-lean-web-01.md)。
