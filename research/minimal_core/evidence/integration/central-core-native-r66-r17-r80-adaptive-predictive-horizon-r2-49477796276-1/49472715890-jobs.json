@@ -1,0 +1,121 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152296804810,
+      "run_id": 49472715890,
+      "workflow_name": "Central Core Native R66 R17 R78 R2 resource aware adaptive memory Sandbox",
+      "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+      "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49472715890",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSaEoBc8AAAAjdZjRyg",
+      "head_sha": "6c58ae610f7ede64eb7df55f12177cb1e6c979ae",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/152296804810",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49472715890/job/152296804810",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T05:39:16Z",
+      "started_at": "2026-12-15T05:39:18Z",
+      "completed_at": "2026-12-15T05:40:40Z",
+      "name": "replay",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T05:39:19Z",
+          "completed_at": "2026-12-15T05:39:20Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T05:39:20Z",
+          "completed_at": "2026-12-15T05:39:50Z"
+        },
+        {
+          "name": "Bind R78 R2 candidate, fixed parents and R1 failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T05:39:50Z",
+          "completed_at": "2026-12-15T05:40:05Z"
+        },
+        {
+          "name": "Zero-probe regression and full causal cost-aware evaluation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T05:40:05Z",
+          "completed_at": "2026-12-15T05:40:16Z"
+        },
+        {
+          "name": "Restore in separate optimized process and compare exact bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T05:40:16Z",
+          "completed_at": "2026-12-15T05:40:27Z"
+        },
+        {
+          "name": "Persist R78 R2 candidate evidence or obstruction append-only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T05:40:27Z",
+          "completed_at": "2026-12-15T05:40:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T05:40:33Z",
+          "completed_at": "2026-12-15T05:40:34Z"
+        },
+        {
+          "name": "Re-download ZIP and compare exact Git bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T05:40:34Z",
+          "completed_at": "2026-12-15T05:40:36Z"
+        },
+        {
+          "name": "Persist final receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T05:40:36Z",
+          "completed_at": "2026-12-15T05:40:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T05:40:38Z",
+          "completed_at": "2026-12-15T05:40:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T05:40:38Z",
+          "completed_at": "2026-12-15T05:40:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/152296804810",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000449894,
+      "runner_name": "GitHub Actions 1000449894",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

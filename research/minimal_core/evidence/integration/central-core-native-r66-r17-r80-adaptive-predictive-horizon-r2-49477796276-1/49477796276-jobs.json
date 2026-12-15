@@ -1,0 +1,113 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152313536612,
+      "run_id": 49477796276,
+      "workflow_name": "Central Core Native R66 R17 R80 R2 adaptive predictive horizon Sandbox",
+      "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+      "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49477796276",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSaEoBc8AAAAjdpggZA",
+      "head_sha": "fbb6d55665a14aa27d0b4e8572f49a30e8397459",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/152313536612",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49477796276/job/152313536612",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-15T06:16:04Z",
+      "started_at": "2026-12-15T06:16:06Z",
+      "completed_at": null,
+      "name": "replay",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:16:07Z",
+          "completed_at": "2026-12-15T06:16:09Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:16:09Z",
+          "completed_at": "2026-12-15T06:16:32Z"
+        },
+        {
+          "name": "Bind R80 R2 candidate, fixed parents and R80 R1 failure evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 3,
+          "started_at": "2026-12-15T06:16:32Z",
+          "completed_at": null
+        },
+        {
+          "name": "Archive interface regression and full causal adaptive horizon evaluation",
+          "status": "pending",
+          "conclusion": null,
+          "number": 4,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Restore in separate optimized process and compare exact bytes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 5,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Persist R80 R2 candidate evidence or obstruction append-only",
+          "status": "pending",
+          "conclusion": null,
+          "number": 6,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Re-download ZIP and compare exact Git bytes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Persist final receipt",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/152313536612",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000449904,
+      "runner_name": "GitHub Actions 1000449904",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
