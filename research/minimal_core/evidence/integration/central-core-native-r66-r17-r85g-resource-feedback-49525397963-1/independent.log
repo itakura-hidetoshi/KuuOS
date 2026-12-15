@@ -1,0 +1,7 @@
+0 ('explore', 'candidate', 'original') [1373051000, 1259861000, 1351303000]
+1 ('explore', 'original', 'candidate') [1368291000, 1235019000, 1259175000]
+2 ('candidate', 'explore', 'original') [1362175000, 1271593000, 1248422000]
+3 ('candidate', 'original', 'explore') [1385416000, 1252700000, 1266777000]
+4 ('original', 'explore', 'candidate') [1384350000, 1278223000, 1275930000]
+5 ('original', 'candidate', 'explore') [1407295000, 1256528000, 1261397000]
+{"median_cpu_ns": {"original": 1378700500.0, "candidate": 1258194500.0, "explore": 1264087000.0}, "median_ratio": 0.9183727229337585, "over": 0, "wins": 6, "measured_extra_median_ns": 642155.5, "net_saving_ok": true}
