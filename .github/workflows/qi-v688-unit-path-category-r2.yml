@@ -1,0 +1,187 @@
+name: Qi v6.88 R2 genuine unit path category Sandbox
+on:
+  push:
+    branches:
+      - validation/qi-v688-unit-path-category-r2-20261215
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 0d37466316fed2011f6afbc3bf9f61625ad2d746
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate and parent evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 0d37466316fed2011f6afbc3bf9f61625ad2d746
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean | tee "$out/candidate-blob.txt"
+          git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean | tee "$out/parent-blob.txt"
+          test "$(cat "$out/parent-blob.txt")" = 963c3b0f87959d087d86fd41c9d4af5d24eb9340
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49408496556" > "$out/parent-independent-run.json"
+          jq -e '.id == 49408496556 and .status == "completed" and .conclusion == "success"' "$out/parent-independent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832527476" > "$out/catalog-metadata.json"
+          jq -e '.id == 16832527476 and .workflow_run.head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .expired == false' "$out/catalog-metadata.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean" "$out/candidate.lean"
+          sha256sum "$out/candidate.lean" > "$out/candidate.sha256"
+          test "$(cat "$out/candidate-blob.txt")" = 89fe9d82d747ac1bd1818d185ef37e578c73de54
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439983608" > "$out/r1-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439983608/attempts/1/jobs" > "$out/r1-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832867740" > "$out/r1-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832867740/zip" > "$out/r1-failure.zip"
+          jq -e '.id == 49439983608 and .head_sha == "5f59c70fdb11440871c40ddaaaf253a2ceeec090" and .status == "completed" and .conclusion == "failure"' "$out/r1-run.json"
+          jq -e '.id == 16832867740 and .workflow_run.id == 49439983608 and .workflow_run.head_sha == "5f59c70fdb11440871c40ddaaaf253a2ceeec090" and .size_in_bytes == 10401 and .digest == "sha256:d80e24617ba6555863c45a38a9994e959b476ae4a2fa8a3b9fd914a643aa3850" and .expired == false' "$out/r1-artifact.json"
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          b = (out/"r1-failure.zip").read_bytes()
+          assert len(b)==10401
+          assert hashlib.sha256(b).hexdigest()=="d80e24617ba6555863c45a38a9994e959b476ae4a2fa8a3b9fd914a643aa3850"
+          with zipfile.ZipFile(out/"r1-failure.zip") as z:
+              assert len(z.infolist())==15 and z.testzip() is None
+              assert z.read("candidate.lean")== (out/"candidate.lean").read_bytes()
+              assert z.read("candidate-blob.txt").decode().strip()=="89fe9d82d747ac1bd1818d185ef37e578c73de54"
+              assert z.read("base.txt").decode().strip()=="0d37466316fed2011f6afbc3bf9f61625ad2d746"
+              assert "QiC60GenuineHigherHomPastingV6_87.olean" in z.read("import.log").decode()
+              assert "does not exist" in z.read("import.log").decode()
+              members={n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()}
+          (out/"r1-failure-reassessment.json").write_text(json.dumps({"source_unchanged":True,"r1_candidate_lean_not_reached":True,"r1_member_sha256":members,"r1_failure":"missing_parent_olean"},sort_keys=True,indent=2))
+          PY
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-0d37466316fed2011f6afbc3bf9f61625ad2d746
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49439014107" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16831874163" > "$out/cache-artifact.json"
+          jq -e '.id == 49439014107 and .head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 16831874163 and .size_in_bytes == 941256000 and .digest == "sha256:378b4e8cca68b53b3cf814bbe2f137c9e95f0f8236c466829c6fbccd560ca8c8" and .workflow_run.id == 49439014107 and .workflow_run.head_sha == "0d37466316fed2011f6afbc3bf9f61625ad2d746" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=0d37466316fed2011f6afbc3bf9f61625ad2d746 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 0d37466316fed2011f6afbc3bf9f61625ad2d746 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 16831874163
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v688"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60GenuineHigherHomPastingV6_87' > "$out/ImportProbe.lean"
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60GenuineHigherHomPastingV6_87.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60GenuineHigherHomPastingV6_87 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60GenuineHigherHomPastingV6_87.lean)" = 963c3b0f87959d087d86fd41c9d4af5d24eb9340
+          git diff --exit-code
+      - name: Evaluate genuine path categories in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v688"
+          target="formal/KUOS/Architecture/QiC60GenuineUnitPathCategoryV6_88.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -DsorryAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re, json, hashlib, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v688"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:)", raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$", src)
+          assert len(names) == 20 and len(set(names)) == 20
+          axes = {}
+          for name in names:
+              qualified = "KUOS.Architecture.QiC60SharedEdgeV688." + name
+              m = re.findall(r"'" + re.escape(qualified) + r"' depends on axioms: \[([^\]]*)\]", raw)
+              no = re.findall(r"'" + re.escape(qualified) + r"' does not depend on any axioms", raw)
+              assert len(m)+len(no) == 1, name
+              a = [] if no else [s.strip() for s in m[0].split(",") if s.strip()]
+              assert set(a) <= {"Classical.choice","Quot.sound","propext"}, (name,a)
+              axes[name] = sorted(a)
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          receipt = {"status":"DIRECT_LEAN_AND_AXIOM_AUDIT_GREEN",
+                     "base":"0d37466316fed2011f6afbc3bf9f61625ad2d746",
+                     "source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),
+                     "source_blob":(out/"candidate-blob.txt").read_text().strip(),
+                     "proposal_head":(out/"proposal.txt").read_text().strip(),
+                     "declarations":len(names), "axioms":axes,
+                     "r1_failure_reassessed":True, "candidate_source_unchanged":True,
+                     "parent_materialization_mode":(out/"parent-materialization-mode.txt").read_text().strip(),
+                     "independent_ci":False,"actual_mcp_evaluation":False,
+                     "provider_forwarded":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2))
+          PY
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v688-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v688/
+          if-no-files-found: error
+          retention-days: 30
