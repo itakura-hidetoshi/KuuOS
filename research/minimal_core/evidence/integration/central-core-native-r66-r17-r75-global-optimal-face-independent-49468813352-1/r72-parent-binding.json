@@ -1,0 +1,35 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "archives": [
+    {
+      "id": "16835191993",
+      "members": 73,
+      "sha256": "a4e0e10d0e46d7dd7d313305321b8f286e4499d0024945fdc977fce9abb43e96"
+    },
+    {
+      "id": "16835447756",
+      "members": 31,
+      "sha256": "0686255d46834801515ad4b4837bcdeac753fe7da825a601b1b353601812de2f"
+    }
+  ],
+  "authority": false,
+  "candidate_origin": "DIRECT_AUTHORSHIP_RUNTIME_EXPERIMENT",
+  "cases": 24,
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_runner_certified": false,
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "obstructed_occurrences": 36,
+  "original_occurrences": 2735,
+  "parent": "b983b7c2b0eeee22223eeea3d954215c8e4d56d3",
+  "parent_independent_sha256": "e0c7a4f614ebccea645d1df4c4c2607d3ce5a5a872369baa08b01fe64f1b0456",
+  "parent_manifest_sha256": "5d9e40c160fa5600e6fa6851f090aa09b9d98f357fdbc902b95a9c2d9c629651",
+  "parent_r70_sha256": "edea521fd17132f17ce7fbd95ffdc3559440ee4923d926c0a8ffa0185578d049",
+  "performance_certified": false,
+  "prior_related_runtime": "R65 finite dependence robust objective clarification v0.26; R72 specializes to two-model sequential obstruction geometry and implicit policy separation",
+  "production_activation": false,
+  "status": "R71_FIXED_INDEPENDENT_AND_BOTH_ARCHIVES_BOUND"
+}

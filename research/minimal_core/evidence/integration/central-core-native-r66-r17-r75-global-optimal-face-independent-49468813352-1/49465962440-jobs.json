@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152274343768,
+      "run_id": 49465962440,
+      "workflow_name": "Central Core Native R66 R17 R74 globally coherent self organization Sandbox",
+      "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+      "run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/49465962440",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOSaEoBc8AAAAjdEIXWA",
+      "head_sha": "9337c2e704cc8e7e0f50bc2d72e0e3dfb1f77ad3",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/jobs/152274343768",
+      "html_url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/49465962440/job/152274343768",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T04:48:39Z",
+      "started_at": "2026-12-15T04:48:40Z",
+      "completed_at": "2026-12-15T04:49:43Z",
+      "name": "replay",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T04:48:41Z",
+          "completed_at": "2026-12-15T04:48:41Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T04:48:41Z",
+          "completed_at": "2026-12-15T04:49:05Z"
+        },
+        {
+          "name": "Bind append-only R72 candidate and both fixed R71 archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T04:49:05Z",
+          "completed_at": "2026-12-15T04:49:16Z"
+        },
+        {
+          "name": "Evaluate coherent local patch mixtures and exact secondary LP certificates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T04:49:16Z",
+          "completed_at": "2026-12-15T04:49:25Z"
+        },
+        {
+          "name": "Restore in separate optimized process and compare exact bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T04:49:25Z",
+          "completed_at": "2026-12-15T04:49:35Z"
+        },
+        {
+          "name": "Audit global risk, secondary LP certificate coverage and case bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T04:49:35Z",
+          "completed_at": "2026-12-15T04:49:35Z"
+        },
+        {
+          "name": "Persist successor or obstruction append-only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T04:49:35Z",
+          "completed_at": "2026-12-15T04:49:37Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T04:49:37Z",
+          "completed_at": "2026-12-15T04:49:38Z"
+        },
+        {
+          "name": "Re-download ZIP and compare exact Git bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T04:49:38Z",
+          "completed_at": "2026-12-15T04:49:39Z"
+        },
+        {
+          "name": "Persist final receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T04:49:39Z",
+          "completed_at": "2026-12-15T04:49:41Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-15T04:49:41Z",
+          "completed_at": "2026-12-15T04:49:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T04:49:41Z",
+          "completed_at": "2026-12-15T04:49:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/check-runs/152274343768",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000449861,
+      "runner_name": "GitHub Actions 1000449861",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

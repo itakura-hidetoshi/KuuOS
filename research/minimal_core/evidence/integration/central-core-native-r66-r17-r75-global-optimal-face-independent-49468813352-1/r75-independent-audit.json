@@ -1,0 +1,39 @@
+{
+  "active_now": false,
+  "adoption": false,
+  "authority": false,
+  "counts": {
+    "candidate_exposure_strictly_above_global": 221,
+    "cases": 24,
+    "conditions": 648,
+    "global_value_preserved": 648,
+    "local_faces": 3567,
+    "multiple_optimal_roots": 257,
+    "no_change_conditions": 614,
+    "nondegenerate_local_faces": 1084,
+    "parent_exposure_strictly_above_global": 232,
+    "projected_vertices": 2659,
+    "secondary_certificates": 648,
+    "selected_root_distribution_changes": 34,
+    "selected_same_root_reorganization": 0,
+    "strict_secondary_gain_conditions": 34,
+    "tamper_rejected": 648,
+    "two_root_candidates": 15,
+    "two_vertex_certificates": 49
+  },
+  "current_main_certified": false,
+  "execution_permission": false,
+  "future_only": true,
+  "independent_support_counts": {
+    "rectangular_lower_bound_attained": 503,
+    "separable_support_certificates": 648,
+    "strict_optimal_face_rectangular_gap": 145
+  },
+  "maximum_optimal_face_rectangular_gap": "3/128",
+  "model_calibrated": false,
+  "native_whole_cycle_executed": false,
+  "performance_certified": false,
+  "production_activation": false,
+  "result_sha256": "d6921e81929fb6ada281ff438cf67d21df483292a8036805d4aeca925ed0ae3d",
+  "status": "R75_INDEPENDENT_AUDIT_PASS"
+}
