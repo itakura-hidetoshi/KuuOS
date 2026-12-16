@@ -1,0 +1,517 @@
+{
+  "stage": "R51Q",
+  "date_jst": "2026-12-17",
+  "prior": "436fe2691338ffde4aa7d84b0ea08ce74dd2b328",
+  "main_tested": "b999f5ac604b0d6789c19e047d57604cbcb88818",
+  "tree": "ee0df468abe1bb10d7e5b3488812cf4f6b9cc78e",
+  "main_reobserved": "b999f5ac604b0d6789c19e047d57604cbcb88818",
+  "delta_from": "4c6a2057af44f95d98b35bcdff69a172f743c6ca",
+  "added": [
+    "formal/KUOS/Architecture/QiC60PathShapeDescentV7_07.lean",
+    "458bfc66bcdfe3b9d61ddc25c5f2323be9478fc5"
+  ],
+  "limits": {
+    "cpu_s": 180,
+    "wall_s": 240,
+    "supervisor_cpu_s": 5,
+    "poll_ms": 20
+  },
+  "prior_replay": {
+    "archives": 6,
+    "matching_reports": 20
+  },
+  "runs": [
+    {
+      "stage": "root",
+      "id": 49905456716,
+      "sha": "480823821d3a330a76f8d68cc239032f15093be6",
+      "jobs": [
+        [
+          153803889714,
+          "root",
+          "success"
+        ]
+      ],
+      "archives": [
+        [
+          17048332423,
+          "r51q-root",
+          "sha256:377e13ee28461f92207e42a1695a2e5a809a8d7a159e369640ac9c532ba270a8",
+          "480823821d3a330a76f8d68cc239032f15093be6",
+          171
+        ]
+      ]
+    },
+    {
+      "stage": "live",
+      "id": 49905991340,
+      "sha": "eb7bf886d217032db8697efa9901e0aa2705a48b",
+      "jobs": [
+        [
+          153805798749,
+          "Eligible runner 2",
+          "failure"
+        ],
+        [
+          153805799428,
+          "Eligible runner 1",
+          "failure"
+        ],
+        [
+          153810127276,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "archives": [
+        [
+          17050525487,
+          "cycle-sandbox",
+          "sha256:02727c510f3c2dcb8d43222e69e6ebe9fc44285a9deeff79f311d5d75de763ee",
+          "eb7bf886d217032db8697efa9901e0aa2705a48b",
+          730571
+        ],
+        [
+          17050097291,
+          "cycle-independent",
+          "sha256:d429e04743a069a5faeaafbeece55fc647d33744e5ad9d4a80cf2aa7edb7d10a",
+          "eb7bf886d217032db8697efa9901e0aa2705a48b",
+          793140
+        ]
+      ]
+    },
+    {
+      "stage": "audit",
+      "id": 49907474673,
+      "sha": "6b469bd3668a74c5d9086e5fa2516984a8469293",
+      "jobs": [
+        [
+          153811166388,
+          "audit",
+          "success"
+        ]
+      ],
+      "archives": [
+        [
+          17049769408,
+          "r51q-replay",
+          "sha256:b5acc6e4bf7542710d5cb856a8ff0ec916ba646578d0beceafc68158122a4726",
+          "6b469bd3668a74c5d9086e5fa2516984a8469293",
+          15424
+        ]
+      ]
+    },
+    {
+      "stage": "ns",
+      "id": 49907937846,
+      "sha": "46a41f6bd155e19053e06bd89885ad607cd43739",
+      "jobs": [
+        [
+          153812818448,
+          "audit",
+          "success"
+        ]
+      ],
+      "archives": [
+        [
+          17048134947,
+          "r51q-namespace",
+          "sha256:f5f15680198ae93eb64faa6a36a6565153bb0e4107a51006ef896ba1ef2f59d2",
+          "46a41f6bd155e19053e06bd89885ad607cd43739",
+          1052
+        ]
+      ]
+    }
+  ],
+  "report_sha256": {
+    "Origin": "ee2dae99a141368e946db9124d50d3868fbb5ed472a5adc71e6abbe635ad9f94",
+    "Collector": "5ef36aabd7a0f56c04d483a193c8d2fd342843e994f27af98fec2ef47307fa30",
+    "Join": "f8446c24897dc76a67b7cdaece93ac74225b89148b445f2e77bf1887e4287e88",
+    "Residual": "ef2f2dba89e1d9ce4c9fc3467715e15cd76ed5ccd73c887e7432c8f5ac0b622a",
+    "Gates": "eb66afc96d8bdf2b49b9f353906a72d386933f16944e44b6ca90670e05472dc4",
+    "Cost": "9aec8aa0e5676616145e20ffcd521fb9b7248fd7f7efe0604921af9a93ca31a5",
+    "Bind": "340804101712685d8f16fd31d017bffa006c3e070c6b6ee5669c946795828bc9",
+    "Life": "55ba7dd76cea594ba40210e136483bc0b7eea7b6950881416cf8b9d745aa35e2",
+    "Profile": "1163e606b52357a9d65c91ab29362dec6275bcd29405b4f415d6ef0503203e35",
+    "Children": "dbe81e0b51d5526dd85dd3eec80f313b144f5f87d70da62675efadb667de2d12",
+    "Prior": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75"
+  },
+  "additional_sha256": {
+    "mount.json": "0cd082cfc58c50e55db757fdfad09d555b9460183cbc67c3bad8f402566cc812",
+    "bench.json": "c7398ce1ae0c202d65574e0aaa4c3bd0e877164832e85f33f97b1f7a7ae119b9",
+    "build.json": "d8c46fcb71ca0150962c7dc1379895f7581881c07d8a82c3bca44042834967ce"
+  },
+  "namespace_sha256": {
+    "control.json": "b4949a60a90779a7ab262d424148a451c1744daa2a0f9443bfc61c227f3aa94d",
+    "optimized.json": "c9964ce78033189292d6a772d5a9bda271f17a4cd239b7dc14d3159745b35845",
+    "join.json": "c9964ce78033189292d6a772d5a9bda271f17a4cd239b7dc14d3159745b35845",
+    "boot": "c22572a4ea58d539515f00aaeb524100b021a67d7c3fb7395e3dd7d2108e1f80"
+  },
+  "diagnostic": "SUCCESS",
+  "live": "FAILURE",
+  "profile": "A",
+  "comparison": "SKIPPED",
+  "optimized_live": "NOT_RUN",
+  "full_closure": "HOLD",
+  "production": false,
+  "sandbox": "CPU_BUDGET and foreign mount refusal",
+  "independent": "cycle completed excluding collector, foreign mount refusal, after profile NO_DATA",
+  "origin": {
+    "17050097291.zip": {
+      "boot": "f307caa7-8d88-4c7c-a075-670f2f9ecfcd",
+      "profile": "A",
+      "rows": [
+        {
+          "closure": "HOLD",
+          "creator_matches_first_event_tid": "NO_DATA",
+          "foreign": [
+            {
+              "creator": "NO_DATA",
+              "held": 420,
+              "in_trace": true,
+              "inode": 2,
+              "mask": 8,
+              "parent": 8578,
+              "previous": "NO_DATA",
+              "sequence": 1,
+              "task_ns": 4026532314,
+              "tick": 59300,
+              "tid": 8580
+            }
+          ],
+          "inner_tid_match": true,
+          "inner_us": 2855997,
+          "launcher": 8567,
+          "mode": "normal",
+          "monitor_us": 1130575,
+          "mount": 254,
+          "namespace": 4026532313,
+          "no_data": 0,
+          "notifications": 1,
+          "observations": 1,
+          "other_namespace_at_lookup": 1,
+          "read_samples": 1,
+          "rejected": 4,
+          "same_namespace_at_lookup": 0,
+          "sampled_batch_other_ns": 173452,
+          "sampled_read_ns": 5566,
+          "shell": 8566,
+          "trace_parent_edges": 1
+        }
+      ]
+    },
+    "17050525487.zip": {
+      "boot": "34b27642-fbe5-4843-9e90-c3a2d0b10616",
+      "profile": "A",
+      "rows": [
+        {
+          "closure": "HOLD",
+          "creator_matches_first_event_tid": "NO_DATA",
+          "foreign": [
+            {
+              "creator": "NO_DATA",
+              "held": 411,
+              "in_trace": true,
+              "inode": 2,
+              "mask": 8,
+              "parent": 8787,
+              "previous": "NO_DATA",
+              "sequence": 1,
+              "task_ns": 4026532268,
+              "tick": 52646,
+              "tid": 8789
+            }
+          ],
+          "inner_tid_match": true,
+          "inner_us": "NO_DATA",
+          "launcher": 8776,
+          "mode": "normal",
+          "monitor_us": 1336873,
+          "mount": 279,
+          "namespace": 4026532266,
+          "no_data": 0,
+          "notifications": 1,
+          "observations": 1,
+          "other_namespace_at_lookup": 1,
+          "read_samples": 1,
+          "rejected": 4,
+          "same_namespace_at_lookup": 0,
+          "sampled_batch_other_ns": 232634,
+          "sampled_read_ns": 11251,
+          "shell": 8775,
+          "trace_parent_edges": 1
+        }
+      ]
+    }
+  },
+  "collector": {
+    "17050097291.zip": {
+      "boot": "f307caa7-8d88-4c7c-a075-670f2f9ecfcd",
+      "profile": "A",
+      "rows": [
+        {
+          "binding": "NO_DATA",
+          "closure": "HOLD",
+          "content_calls": 0,
+          "content_ns": 0,
+          "emit_ns": 0,
+          "events": 1,
+          "mode": "normal",
+          "path": {
+            "after": 0,
+            "errno": 0,
+            "length": 23,
+            "links": 0,
+            "mask": 8,
+            "phase": 1,
+            "retry_length": 23,
+            "retry_tmp_prefix": 1,
+            "same_bytes": 1,
+            "same_inode": 1,
+            "same_mount": 0
+          },
+          "reads": 1,
+          "rejected": 3,
+          "sampled_batch_ns": 179018,
+          "sampled_poll_ns": 15412,
+          "sampled_wakes": 1,
+          "status": -119,
+          "total_ns": "NO_DATA",
+          "wakes": 1
+        }
+      ]
+    },
+    "17050525487.zip": {
+      "boot": "34b27642-fbe5-4843-9e90-c3a2d0b10616",
+      "profile": "A",
+      "rows": [
+        {
+          "binding": "NO_DATA",
+          "closure": "HOLD",
+          "content_calls": 0,
+          "content_ns": 0,
+          "emit_ns": 0,
+          "events": 1,
+          "mode": "normal",
+          "path": {
+            "after": 0,
+            "errno": 0,
+            "length": 23,
+            "links": 0,
+            "mask": 8,
+            "phase": 1,
+            "retry_length": 23,
+            "retry_tmp_prefix": 1,
+            "same_bytes": 1,
+            "same_inode": 1,
+            "same_mount": 0
+          },
+          "reads": 1,
+          "rejected": 3,
+          "sampled_batch_ns": 243885,
+          "sampled_poll_ns": 18143,
+          "sampled_wakes": 1,
+          "status": -119,
+          "total_ns": "NO_DATA",
+          "wakes": 1
+        }
+      ]
+    }
+  },
+  "resource": {
+    "closure": "HOLD",
+    "grave": "HOLD",
+    "profile_match": true,
+    "runners": {
+      "17050097291.zip": {
+        "boot": "f307caa7-8d88-4c7c-a075-670f2f9ecfcd",
+        "median_ns": {
+          "control-diff": {
+            "M": 7676.0,
+            "Q": 6519.0
+          },
+          "control-diff-O": {
+            "M": 7721.5,
+            "Q": 6366.5
+          }
+        },
+        "native": "ba2677458d700d696471e69ef0cbdeb2dae5b96447043215380682506951c637",
+        "profile": "A",
+        "rows": [
+          {
+            "collector_ns": "NO_DATA",
+            "cycle_excluding_collector_us": 168854316,
+            "cycle_ns": "NO_DATA",
+            "mode": "normal",
+            "refusal": null,
+            "supervisor_ns": "NO_DATA",
+            "wall_ns": 178836830853
+          }
+        ]
+      },
+      "17050525487.zip": {
+        "boot": "34b27642-fbe5-4843-9e90-c3a2d0b10616",
+        "median_ns": {
+          "control-diff": {
+            "M": 14358.5,
+            "Q": 12747.5
+          },
+          "control-diff-O": {
+            "M": 14292.5,
+            "Q": 12630.5
+          }
+        },
+        "native": "ba2677458d700d696471e69ef0cbdeb2dae5b96447043215380682506951c637",
+        "profile": "A",
+        "rows": [
+          {
+            "collector_ns": "NO_DATA",
+            "cycle_excluding_collector_us": 180047163,
+            "cycle_ns": "NO_DATA",
+            "mode": "normal",
+            "refusal": "CPU_BUDGET",
+            "supervisor_ns": "NO_DATA",
+            "wall_ns": 188088753386
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "cycles": {
+      "17050097291.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "collector": "FAILURE",
+            "excess_us": 0,
+            "mode": "normal",
+            "refusal": null
+          }
+        ],
+        "stopped": false
+      },
+      "17050525487.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "collector": "FAILURE",
+            "excess_us": 47163,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "join": [
+    {
+      "boot": "34b27642-fbe5-4843-9e90-c3a2d0b10616",
+      "closure": "HOLD",
+      "event_mid": 411,
+      "foreign_mount_creator": "NO_DATA",
+      "inner": 8789,
+      "inner_ns": 4026532268,
+      "inner_tmp_mid": "NO_DATA",
+      "outer_mid": 279,
+      "outer_ns": 4026532266,
+      "parent": 8787
+    },
+    {
+      "boot": "f307caa7-8d88-4c7c-a075-670f2f9ecfcd",
+      "closure": "HOLD",
+      "event_mid": 420,
+      "foreign_mount_creator": "NO_DATA",
+      "inner": 8580,
+      "inner_ns": 4026532314,
+      "inner_tmp_mid": "NO_DATA",
+      "outer_mid": 254,
+      "outer_ns": 4026532313,
+      "parent": 8578
+    }
+  ],
+  "mount_control": {
+    "accepted": 2,
+    "distinct_mount": true,
+    "live_origin": "NO_DATA",
+    "rejected": 2,
+    "same_inode": true,
+    "warm_alias_new_rejected": true,
+    "warm_alias_old_accepted": true
+  },
+  "namespace_control": {
+    "same": [
+      4026532750,
+      244,
+      244,
+      244
+    ],
+    "nested": [
+      4026532751,
+      244,
+      349,
+      349
+    ],
+    "same_inode": true,
+    "live_equivalence": "HOLD"
+  },
+  "namespace_control_columns": [
+    "namespace",
+    "inherited_fd_mount",
+    "reopened_fd_mount",
+    "tmp_mount"
+  ],
+  "lifecycle": {
+    "stage": "FADE",
+    "supersede": "HOLD",
+    "grave": "HOLD",
+    "codec_synthetic": {
+      "order": "PQQPQPPQ",
+      "cpu_ns": [
+        19916792,
+        18978056,
+        19024230,
+        19258757,
+        18606974,
+        19211396,
+        19259696,
+        18720884
+      ],
+      "audit": [
+        {
+          "hits": 1530,
+          "misses": 6,
+          "checked": 12,
+          "entries": 6,
+          "bytes": 175224
+        },
+        {
+          "entries": 6,
+          "hits": 1530,
+          "bytes": 175212,
+          "periodic": 12,
+          "replayed": true
+        }
+      ],
+      "authority": "FADE"
+    },
+    "live_savings": "NO_DATA"
+  },
+  "source": {
+    "r2_commit": "c3b62c8234866c3c432b006294d568510e51b0a6",
+    "r2_blob": "cf7641f9a12b6aa7e7a417dff5f99b018c0f5717",
+    "operation": "fork then unshare --mount --cgroup --net --propagation private before inner"
+  },
+  "scope": [
+    "Observed notification TID matches inner PID and creator edge matches outer observer on both boots. Namespace at lookup matches both R65 mount receipts.",
+    "No direct event-time lifetime proof. Inner tmp mount ID, creator of the foreign mount and mount disposal remain NO_DATA. Different clocks not joined.",
+    "One delivered event per collector. No representative delivery benchmark. Sampled read is nested within sampled batch. Incomplete supervisor CPU.",
+    "Local first fixture exposed missing identity record on rejection. Restored bind-before-reject before live. Local P replay assumptions on retry prefix and after profile failed. Q audit requires foreign mount evidence and marks missing post-profile NO_DATA.",
+    "Controlled repeated access via an alias under /tmp was accepted by P and rejected by Q. No retrospective grant or revocation beyond tested case."
+  ],
+  "next": "R51R: bind per-namespace tmp mount creation and lifetime before first event. Test a collector aligned with the inner namespace while preserving outer coverage and strict foreign rejection. Reassess delivery and CPU under full coverage."
+}
