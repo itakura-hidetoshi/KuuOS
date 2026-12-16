@@ -1,0 +1,17 @@
+# 17.16 Lean Web 単体検査
+- 2026-12-17 JST、Lean Web の Latest Mathlib with Lean v4.37.0、合成模型のみ。
+- ファイル: [Ch17V16.lean](../lean/Ch17V16.lean)。エディタからコピーした本文が投入本文と一致。3,797 UTF-8 bytes。
+- SHA-256: `f90b1e1ac6df7fe27dd4ccbed5a527ab1af5f08250d326b4bc1aaa4d81844b4c`
+- Git blob: `48556f29980fdba4583164c614a80beebd5e077b`
+- All Messages: 情報10、警告・エラー表示なし。下記の各 #print axioms は does not depend on any axioms。
+  - `Ch17V16.unperformed_cause_requires_causal_witness`
+  - `Ch17V16.attributed_observation_not_cause`
+  - `Ch17V16.performed_other_cause_without_prior`
+  - `Ch17V16.removal_blocks_mediated`
+  - `Ch17V16.no_prior_without_other_bridge`
+  - `Ch17V16.independent_prior_survives`
+  - `Ch17V16.unperformed_alone_not_attribution`
+  - `Ch17V16.hypothesis_not_removal`
+  - `Ch17V16.other_origin_without_prior`
+  - `Ch17V16.routes_not_identical`
+- CLI終了コード、固定リポジトリ環境でのビルド、別runner CI はこの単体検査の対象外。原典・哲学への証明権限は持たない。

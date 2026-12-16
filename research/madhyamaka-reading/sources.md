@@ -409,3 +409,9 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 [固定CBETA 根本偈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1974-L1975) L1974–1975（22b24–25）。[共有青目釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1988-L1989) は L1988途中の「見諦所不斷」から L1989末まで。L1976–1984、L1988冒頭「曇中廣說。」、L1990以降を除外。
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L508–509／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L642–643。
 [月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2923–2930末（L2925前半、L2926散文、L2928接続、L2930後半）。L2932頁標識・L2933以降を除外。
+
+## 17.16 — 断・移行の仮定と破業
+
+[固定CBETA 根本偈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1976-L1977) L1976–1977（22b26–27）。[共有青目釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1990-L1991) L1990「若見諦所斷」から L1991途中「是事阿毘曇中廣說。」まで。L1978–1989 と L1991「復次不失法者」以降は除外。
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L510–511／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L644–645。
+[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2933–2937末（導入L2933、偈L2935–2936、釈L2937）。L2932 は頁標のみ。L2939以降は除外。
