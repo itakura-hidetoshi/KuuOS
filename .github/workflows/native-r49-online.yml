@@ -1,0 +1,79 @@
+name: Native R49 online observation fixture
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r49-online.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: canonical
+          ref: 822a15228b8fb6923aa01009ea72b4b68e381abb
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+      - name: Pin sources and replay exact R48B artifacts
+        working-directory: proposal/research/minimal_core/r49/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r49"; mkdir "$out"
+          sha256sum /proc/sys/kernel/random/boot_id | cut -d ' ' -f1 > "$out/boot"
+          git rev-parse HEAD | tee "$out/head" | grep -Fx "$GITHUB_SHA"
+          git -C "$GITHUB_WORKSPACE/canonical" rev-parse HEAD | tee "$out/main" | grep -Fx 822a15228b8fb6923aa01009ea72b4b68e381abb
+          cat > "$out/pins" <<'PINS'
+          f7037198e56656ee08b612e19998ef2717959f19923e1af9d6717ac9f1d55042  R49Audit.py
+          5d8e81fd1db58ea83ca78e99d3ddf46cb00f23a57064697701a86d97f8e99d30  R49Online.py
+          PINS
+          sha256sum -c "$out/pins"
+          cp *.py "$out/"
+          for id in 16973701232 16973266658; do
+            curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$id.zip"
+          done
+          /usr/bin/time -f "replay %U %S %e %M" -o "$out/cost" python3 -I -B R49Audit.py > "$out/replay.json"
+          python3 -I -B -O R49Audit.py > "$out/opt.json"
+          cmp "$out/replay.json" "$out/opt.json"
+          python3 -I -B R49Online.py
+          cp outcomes.json timings.json "$out/"
+          python3 -I -B -O R49Online.py
+          cmp outcomes.json "$out/outcomes.json"
+          cp timings.json "$out/optimized.json"
+          echo FIXTURE_ONLY_NATIVE_HOLD > "$out/scope"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r49-${{ matrix.role }}
+          path: ${{ runner.temp }}/r49
+          if-no-files-found: error
+  compare:
+    needs: audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          test "$(cat r49-sandbox/boot)" != "$(cat r49-independent/boot)"
+          for name in head main pins replay.json opt.json outcomes.json scope; do
+            cmp "r49-sandbox/$name" "r49-independent/$name"
+          done
+          test "$(cat r49-sandbox/head)" = "$GITHUB_SHA"
+          jq -e 'length == 4' r49-sandbox/outcomes.json
+          for role in sandbox independent; do
+            for f in timings optimized; do
+              jq -e '(.pairs|length)==80' "r49-$role/$f.json"
+              jq 'del(.pairs)' "r49-$role/$f.json"
+            done
+          done
