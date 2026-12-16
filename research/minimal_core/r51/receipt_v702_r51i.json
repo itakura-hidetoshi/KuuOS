@@ -1,0 +1,577 @@
+{
+  "stage": "R51I",
+  "main": "17a5c477b5875279f765ec75b4cc42fe840cce36",
+  "prior": "414771db6373a04ca77d7cd911b630b5ce5d70ce",
+  "live": "FAILURE",
+  "sandbox_execution": "SUCCESS",
+  "independent_execution": "SUCCESS",
+  "compare": "FAILURE collector-inclusive CPU",
+  "diagnostic_replay": "SUCCESS",
+  "full_closure": "HOLD",
+  "production": false,
+  "first_attempt": {
+    "independent": 153326374570,
+    "refused": "profile mismatch /etc/gitconfig",
+    "sandbox": 153326375411,
+    "rerun": "independent only, same head and pins"
+  },
+  "runs": [
+    {
+      "id": 49769932692,
+      "head": "a3603fb04323a576d8a2bc1e58f4d260f7c480ac",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153325867161,
+          "probe",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16983793946,
+          "role-control",
+          1087,
+          "sha256:2bfe3806711f35351a3d7d2a75485ce596082a25ea7e45ee9aa9374575690810"
+        ]
+      ]
+    },
+    {
+      "id": 49770094108,
+      "head": "ce004d45f28e25c8e81c5e93ca9783c31d3932bc",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153332718241,
+          "service (independent)",
+          "success"
+        ],
+        [
+          153332721330,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          153336916278,
+          "compare",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        [
+          16987015927,
+          "cycle-independent",
+          1612616,
+          "sha256:f29dbc5a449f6e6e0e3957bb66e4602a7b3b1a01a0b6818d7b74c91d5c20e326"
+        ],
+        [
+          16985242944,
+          "cycle-sandbox",
+          1656467,
+          "sha256:9f0142303e0a8d38dbbb65cc2414d4cc1da8b7d9382d1ae5569823504329cacc"
+        ],
+        [
+          16985166620,
+          "cycle-independent",
+          152,
+          "sha256:f908369c86b11388a10a2d387b0488c2354e9bd3fe953698e489f9479a166bfc"
+        ]
+      ]
+    },
+    {
+      "id": 49773452260,
+      "head": "ceb37cf2bdf02ec3ce53626b4d636cdf1e9816b3",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153337826330,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16985103892,
+          "r51i-replay",
+          20482,
+          "sha256:16683c2ffefea4837cdb198fcef6251ee5d509ba3d1b1a8417b4cfff4b6e0df6"
+        ]
+      ]
+    }
+  ],
+  "prior_cpu_archives": [
+    [
+      16982607627,
+      "cycle-sandbox",
+      1626079,
+      "sha256:a83245368cdea82d7e12412869ee9c0c7689c4067baeb85864bc7d2db0ec8925"
+    ],
+    [
+      16982308604,
+      "cycle-independent",
+      676149,
+      "sha256:898f0072fcf52ee6ad99872f84d2de88fb1652831aed19c9cb4359369fbd4f01"
+    ]
+  ],
+  "sha256_each_mode": {
+    "join": "c705a240d456be904b2633e1c0373eff42683201fbf244ebb208c5f0488c1c6d",
+    "gates": "acbb14b3df8c61cef88c76b2fb914aaa1239f43eb3b5b62afb12171191959894",
+    "bind": "555215e254341f9afac3dbca71ec9997431c00bafa9e9acabf00c21bf99572bb",
+    "children": "51c2a5900d71141f30ac8991bc0f55b7b7ce08b76b0dd65739a71603d89cdece",
+    "cost": "e47b70af4ced3451002766afba741e63dbe616bef7abb49d28b159affecb530f",
+    "access": "497382cfb4d1b0a5ee8e41bf06b49022ac4f131e82bd8ecaf4d6498023d224ab",
+    "sample": "baae7044446a42c4ba0917ebe00032b0551ce5e4c1a469a6a8c601b015c6a404"
+  },
+  "local_matches": 14,
+  "role_windows": {
+    "16985242944.zip": {
+      "full_closure": "HOLD",
+      "stopped": true,
+      "windows": [
+        {
+          "descriptor_crosscheck": true,
+          "kind": "old",
+          "mode": "normal",
+          "parent": 8398,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 12,
+              "pid": 8399,
+              "relative_to_receipt_us": 35544,
+              "sample_count": 3733,
+              "start_ticks": 19212,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": -9,
+              "hz": 100,
+              "last_own_ticks": 3476,
+              "pid": 8400,
+              "relative_to_receipt_us": -418589,
+              "sample_count": 3710,
+              "start_ticks": 19212,
+              "waited_us": 34776003
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "fresh",
+          "mode": "normal",
+          "parent": 8426,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 13,
+              "pid": 8428,
+              "relative_to_receipt_us": 20929,
+              "sample_count": 3909,
+              "start_ticks": 27185,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 3488,
+              "pid": 8429,
+              "relative_to_receipt_us": -2438998,
+              "sample_count": 3787,
+              "start_ticks": 27185,
+              "waited_us": 37943142
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "old",
+          "mode": "optimized",
+          "parent": 8710,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 13,
+              "pid": 8711,
+              "relative_to_receipt_us": 31126,
+              "sample_count": 3710,
+              "start_ticks": 36766,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": -9,
+              "hz": 100,
+              "last_own_ticks": 3472,
+              "pid": 8712,
+              "relative_to_receipt_us": -393178,
+              "sample_count": 3689,
+              "start_ticks": 36766,
+              "waited_us": 34736797
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "fresh",
+          "mode": "optimized",
+          "parent": 8727,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 13,
+              "pid": 8728,
+              "relative_to_receipt_us": 20699,
+              "sample_count": 3907,
+              "start_ticks": 44688,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 3487,
+              "pid": 8729,
+              "relative_to_receipt_us": -2433510,
+              "sample_count": 3786,
+              "start_ticks": 44688,
+              "waited_us": 37940292
+            }
+          }
+        }
+      ]
+    },
+    "16987015927.zip": {
+      "full_closure": "HOLD",
+      "stopped": true,
+      "windows": [
+        {
+          "descriptor_crosscheck": true,
+          "kind": "old",
+          "mode": "normal",
+          "parent": 8352,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 10,
+              "pid": 8353,
+              "relative_to_receipt_us": 23190,
+              "sample_count": 2523,
+              "start_ticks": 13868,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": -9,
+              "hz": 100,
+              "last_own_ticks": 2358,
+              "pid": 8354,
+              "relative_to_receipt_us": -281671,
+              "sample_count": 2508,
+              "start_ticks": 13868,
+              "waited_us": 23594888
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "fresh",
+          "mode": "normal",
+          "parent": 8368,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 9,
+              "pid": 8369,
+              "relative_to_receipt_us": 15682,
+              "sample_count": 2676,
+              "start_ticks": 19235,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 2369,
+              "pid": 8370,
+              "relative_to_receipt_us": -2256850,
+              "sample_count": 2563,
+              "start_ticks": 19235,
+              "waited_us": 25872252
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "old",
+          "mode": "optimized",
+          "parent": 8621,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 8,
+              "pid": 8622,
+              "relative_to_receipt_us": 24757,
+              "sample_count": 2517,
+              "start_ticks": 25977,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": -9,
+              "hz": 100,
+              "last_own_ticks": 2356,
+              "pid": 8623,
+              "relative_to_receipt_us": -286704,
+              "sample_count": 2502,
+              "start_ticks": 25977,
+              "waited_us": 23577939
+            }
+          }
+        },
+        {
+          "descriptor_crosscheck": true,
+          "kind": "fresh",
+          "mode": "optimized",
+          "parent": 8662,
+          "rejected": 12,
+          "roles": {
+            "resource_tracker": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 9,
+              "pid": 8663,
+              "relative_to_receipt_us": 17021,
+              "sample_count": 2681,
+              "start_ticks": 31335,
+              "waited_us": null
+            },
+            "spawn_main": {
+              "exit": 0,
+              "hz": 100,
+              "last_own_ticks": 2365,
+              "pid": 8664,
+              "relative_to_receipt_us": -2254173,
+              "sample_count": 2568,
+              "start_ticks": 31335,
+              "waited_us": 25806882
+            }
+          }
+        }
+      ]
+    }
+  },
+  "gates": {
+    "cycles": {
+      "16985242944.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 154468854950,
+            "mode": "normal",
+            "supervisor_excess_ns": 927680950,
+            "supervisor_inclusive_ns": 5927680950
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 154161745371,
+            "mode": "optimized",
+            "supervisor_excess_ns": 909849371,
+            "supervisor_inclusive_ns": 5909849371
+          }
+        ],
+        "stopped": true
+      },
+      "16987015927.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 102044302658,
+            "mode": "normal",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 3250815658
+          },
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 101892447016,
+            "mode": "optimized",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 3288521016
+          }
+        ],
+        "stopped": true
+      }
+    },
+    "role_negatives": 8
+  },
+  "binding": {
+    "16985242944.zip": {
+      "cycles": [
+        {
+          "bound": 250,
+          "collector_ns": 1680997950,
+          "counts": [
+            132052,
+            132057,
+            132072
+          ],
+          "cycle_us": 152787857,
+          "deleted": 0,
+          "emit_ns": 76106642,
+          "exit": 0,
+          "extended_ns": 5927680950,
+          "file_names": 231,
+          "generations": 29,
+          "journal_ns": 1229391,
+          "linked": 233,
+          "mode": "normal",
+          "paths": 304,
+          "refusal": null,
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 29,
+          "stable": 250,
+          "supervisor_us": 4246683,
+          "trace_events": 102322,
+          "unstable": 74
+        },
+        {
+          "bound": 250,
+          "collector_ns": 1668210371,
+          "counts": [
+            132041,
+            132043,
+            132061
+          ],
+          "cycle_us": 152493535,
+          "deleted": 0,
+          "emit_ns": 76751361,
+          "exit": 0,
+          "extended_ns": 5909849371,
+          "file_names": 231,
+          "generations": 29,
+          "journal_ns": 1220609,
+          "linked": 233,
+          "mode": "optimized",
+          "paths": 304,
+          "refusal": null,
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 29,
+          "stable": 250,
+          "supervisor_us": 4241639,
+          "trace_events": 102322,
+          "unstable": 75
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": true
+    },
+    "16987015927.zip": {
+      "cycles": [
+        {
+          "bound": 250,
+          "collector_ns": 1216105658,
+          "counts": [
+            132025,
+            132033,
+            132056
+          ],
+          "cycle_us": 100828197,
+          "deleted": 0,
+          "emit_ns": 61957323,
+          "exit": 0,
+          "extended_ns": 3250815658,
+          "file_names": 231,
+          "generations": 29,
+          "journal_ns": 943366,
+          "linked": 228,
+          "mode": "normal",
+          "paths": 304,
+          "refusal": null,
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 29,
+          "stable": 250,
+          "supervisor_us": 2034710,
+          "trace_events": 102322,
+          "unstable": 38
+        },
+        {
+          "bound": 250,
+          "collector_ns": 1214210016,
+          "counts": [
+            132032,
+            132035,
+            132061
+          ],
+          "cycle_us": 100678237,
+          "deleted": 0,
+          "emit_ns": 62314795,
+          "exit": 0,
+          "extended_ns": 3288521016,
+          "file_names": 231,
+          "generations": 29,
+          "journal_ns": 936626,
+          "linked": 224,
+          "mode": "optimized",
+          "paths": 304,
+          "refusal": null,
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 29,
+          "stable": 250,
+          "supervisor_us": 2074311,
+          "trace_events": 102322,
+          "unstable": 25
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": true
+    }
+  },
+  "wait_deltas_us": {
+    "16985242944.zip": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "16987015927.zip": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "local_tracker_exit_minus_parent_exit_us": {
+    "16985242944.zip": [
+      -25532,
+      -17819,
+      -20850,
+      -18362
+    ],
+    "16987015927.zip": [
+      -17836,
+      -15138,
+      -18223,
+      -15273
+    ]
+  },
+  "limits": [
+    "Evidence applies only to these R51I windows, not retrospectively to R51H. Bootstrap roles inferred from matched execve command structure, matched against direct child edges, sampled start ticks and terminal records. Retained hashes and role labels, not raw argument vectors.",
+    "Tracker codes 0 after receipt creation began, before parent terminal lines by local trace timestamps. Wall timestamp order is conditional. Parent reaping of trackers and final tracker CPU remain unverified. Spawned worker exit -9 in old, 0 in fresh. No evidence that changing exit handling reduces CPU.",
+    "No claim of read-time content equivalence, all modification history, unexecuted paths, clock or entropy closure. All limits unchanged."
+  ],
+  "next": "Observe post-window parent wait events and isolate supervisor CPU overhead. Preserve current role evidence, all 20 ms polling and both 5 s and 180 s ceilings."
+}
