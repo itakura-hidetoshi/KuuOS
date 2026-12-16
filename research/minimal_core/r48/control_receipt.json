@@ -1,0 +1,144 @@
+{
+  "scope": "R48B v7.00 bounded control only. No whole live dependency certification.",
+  "root": "822a15228b8fb6923aa01009ea72b4b68e381abb",
+  "tree": "22f611ff474c71fcef024ce098f4b762af3044bd",
+  "head": "0042ba619a2c3d371b8dd835d3aed098b3ff40d0",
+  "run": 49740487235,
+  "original_success_jobs": [
+    153235660155,
+    153230999998
+  ],
+  "final_jobs": [
+    [
+      153235660155,
+      "service (sandbox)",
+      "success"
+    ],
+    [
+      153235662930,
+      "service (independent)",
+      "success"
+    ],
+    [
+      153239579552,
+      "compare",
+      "success"
+    ]
+  ],
+  "pair_audit": {
+    "head": "51d98ed293f22b3a3a84055d8c939722c2384b32",
+    "run": 49744250206,
+    "job": 153239976688,
+    "status": "success",
+    "negative_controls": 132
+  },
+  "artifacts": [
+    [
+      16973701232,
+      "cycle-sandbox",
+      1324971,
+      "sha256:5989a49d3d86a0b8f25ebd77da0e6435905ba95d3a0609ba38b9f92ec660d09f"
+    ],
+    [
+      16973266658,
+      "cycle-independent",
+      1326534,
+      "sha256:2a04d354c4ff4c7d361341874ecbd1fe60e9f353c1f1ea15287fcf8d4b1ed3c4"
+    ],
+    [
+      16972496741,
+      "cycle-sandbox",
+      152,
+      "sha256:b8ed8920239f2913d5a38d1f23d875f952948f1c01641c2e21b40ed2694b439a"
+    ],
+    [
+      16972233884,
+      "cycle-sandbox",
+      152,
+      "sha256:27eb4a9db511e44032758de78f49e2550c517554e071e62d0d9724fb67d6c05e"
+    ],
+    [
+      16972183803,
+      "cycle-sandbox",
+      648180,
+      "sha256:71a94f0d07f1bf7891b3f598845ca59901114aba36833f06923ee24b5db06714"
+    ],
+    [
+      16971744561,
+      "cycle-sandbox",
+      152,
+      "sha256:df133298eacc9ea9fb755395396264c8d37de379db66379a01052b3385d258cd"
+    ],
+    [
+      16971054581,
+      "cycle-independent",
+      152,
+      "sha256:efa6e2d4bbfdc5b73d4fd237d3229a2b3d8275cf87363a4b478506a0f1f82414"
+    ]
+  ],
+  "history": "Initial Sandbox 16972183803 CPU_BUDGET 180029325 us, killed and drained. Configuration refusals retained. These results do not imply stable CPU bounds.",
+  "cycles": [
+    {
+      "artifact": "16973701232.zip",
+      "mode": "normal",
+      "cpu_us": 136135294,
+      "supervisor_us": 4027766,
+      "slots": 13,
+      "foreign_opens": 55,
+      "counts": [
+        21,
+        34
+      ],
+      "read_status": "HOLD",
+      "lineage_sha256": "35ecc7977831648365d5ca2453001eaff302b2a7f902b70dea050f3d4419dae5"
+    },
+    {
+      "artifact": "16973701232.zip",
+      "mode": "optimized",
+      "cpu_us": 131551335,
+      "supervisor_us": 3496459,
+      "slots": 13,
+      "foreign_opens": 55,
+      "counts": [
+        21,
+        34
+      ],
+      "read_status": "HOLD",
+      "lineage_sha256": "96e3ffe6018b197203eeb845ed5889e38ece7b9a2d9244b1b031dc8c191c5d72"
+    },
+    {
+      "artifact": "16973266658.zip",
+      "mode": "normal",
+      "cpu_us": 146730529,
+      "supervisor_us": 3350370,
+      "slots": 13,
+      "foreign_opens": 55,
+      "counts": [
+        21,
+        34
+      ],
+      "read_status": "HOLD",
+      "lineage_sha256": "c2a044ead6c78e8a6f214f586c993c162cbc4fd096f098bc50d23846581fae81"
+    },
+    {
+      "artifact": "16973266658.zip",
+      "mode": "optimized",
+      "cpu_us": 145455702,
+      "supervisor_us": 3228579,
+      "slots": 13,
+      "foreign_opens": 55,
+      "counts": [
+        21,
+        34
+      ],
+      "read_status": "HOLD",
+      "lineage_sha256": "ab7db94eeb96c45af10e202481a67371e8a9e09c7a9c4a5736bfb051688d958a"
+    }
+  ],
+  "checks": "Both role archives matched SHA256 and ZIP CRC. R31 reference plus R48B host and IPC checks, 19 boundary and 14 namespace mutations per cycle. Separate local recomputation of each ordered foreign open event and counts, no PID alignment across runs.",
+  "read_content": "HOLD",
+  "full_live_dependency_closure": "HOLD",
+  "production": false,
+  "prior_root": "ed5567ae9f4c3a20feb13e1f3262a9612581534e",
+  "prior_scope": "R48 Kuu.Strict bridge and failed read probe stay pinned to prior root. No transfer of read results to control."
+}
