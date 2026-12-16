@@ -1,0 +1,161 @@
+{
+  "status": "FAILURE",
+  "authority": false,
+  "full_closure": "HOLD",
+  "main": "ed5567ae9f4c3a20feb13e1f3262a9612581534e",
+  "head": "d53228a25ef8b1e208d55ae60163d3c0153c10e7",
+  "run": 49737662862,
+  "job": 153221740817,
+  "cycles": [
+    {
+      "mode": "normal",
+      "whole_cpu_us": 177893849,
+      "inner_supervisor_us": 8634352,
+      "monitor_us": 2368214,
+      "supervisor_sum_us": 11002566,
+      "supervisor_limit_us": 5000000,
+      "probe": {
+        "positive": 55,
+        "total": 557360,
+        "positive_slots": 13,
+        "sizes": {
+          "5425": 4,
+          "6046": 5,
+          "6951": 2,
+          "11105": 20,
+          "11189": 3,
+          "11211": 1,
+          "11219": 5,
+          "11227": 5,
+          "11242": 10
+        }
+      },
+      "negative_tests": 5,
+      "lineage": "718305f0c8be2784842c0e6ff70d29f3ba2ecd69eacc94c2f327b7d89724079a"
+    },
+    {
+      "mode": "optimized",
+      "whole_cpu_us": 176756102,
+      "inner_supervisor_us": 8642937,
+      "monitor_us": 2354856,
+      "supervisor_sum_us": 10997793,
+      "supervisor_limit_us": 5000000,
+      "probe": {
+        "positive": 55,
+        "total": 557360,
+        "positive_slots": 13,
+        "sizes": {
+          "5425": 4,
+          "6046": 5,
+          "6951": 2,
+          "11105": 20,
+          "11189": 3,
+          "11211": 1,
+          "11219": 5,
+          "11227": 5,
+          "11242": 10
+        }
+      },
+      "negative_tests": 5,
+      "lineage": "c4a611077c8d9cd8ce102e31dbabe1f691360ec93dd357f103dcea44c2dd4df9"
+    }
+  ],
+  "artifact": 16972236796,
+  "sha256": "f36c95f8d2008ec08ddef1f998128b241a86e0088d48d85c4a1a361ec84a7c81",
+  "failure": "cycle_resource_accounting",
+  "scope": "Diagnostic partial observation only. Local same-task fd association; no raw byte proof, no cross-process descriptor transfer or full identity claim. No sandbox qualification.",
+  "earlier_failure": {
+    "job": 153218789942,
+    "artifact": 16971650655,
+    "sha256": "9cd55ed99116f94e20bb588f6ade99682fa918ba03d8058ab106da7ea243f3b1",
+    "failure": "R62_unchanged_budget",
+    "supervisor_cpu_us": 5383013,
+    "limit_us": 5000000
+  },
+  "attempts": [
+    [
+      16972236796,
+      "cycle-independent",
+      1354594,
+      "sha256:f36c95f8d2008ec08ddef1f998128b241a86e0088d48d85c4a1a361ec84a7c81"
+    ],
+    [
+      16972025393,
+      "cycle-sandbox",
+      152,
+      "sha256:97a8187a02f75f137579b5297705f7c863f059c47d0ee3925dbad32b8d0d9626"
+    ],
+    [
+      16971650655,
+      "cycle-independent",
+      384820,
+      "sha256:9cd55ed99116f94e20bb588f6ade99682fa918ba03d8058ab106da7ea243f3b1"
+    ],
+    [
+      16971258588,
+      "cycle-independent",
+      152,
+      "sha256:97a8187a02f75f137579b5297705f7c863f059c47d0ee3925dbad32b8d0d9626"
+    ],
+    [
+      16970629519,
+      "cycle-sandbox",
+      152,
+      "sha256:0f05c3a066403de802b01a33878080a04f90fe685db2a8efeb151a6415e08754"
+    ],
+    [
+      16970323772,
+      "cycle-independent",
+      152,
+      "sha256:8027f9ba419caaa330fe7aacac875efcf3609fea57bfa878e3e996622f4233a6"
+    ],
+    [
+      16969694279,
+      "cycle-sandbox",
+      152,
+      "sha256:0aa7ad8d82c2d43fba438dfa6edfdc56f1df64abf0ff58f379623c1daa904e70"
+    ],
+    [
+      16969689424,
+      "cycle-sandbox",
+      152,
+      "sha256:c6b74a4121289b0b802ca6638d7505cea68ad6e0fb5a22eacfe215bbcae6df55"
+    ]
+  ],
+  "boot_control": {
+    "main": "822a15228b8fb6923aa01009ea72b4b68e381abb",
+    "tree": "22f611ff474c71fcef024ce098f4b762af3044bd",
+    "run": 49739944454,
+    "head": "fe7e0aff370b6a958caeaed070e18320036878c8",
+    "jobs": [
+      [
+        153225963709,
+        "boot (normal)",
+        "success"
+      ],
+      [
+        153225964137,
+        "boot (optimized)",
+        "success"
+      ],
+      [
+        153226275562,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16972940003,
+        "boot-normal",
+        "sha256:255dc9bfe1c8ffc6f4f22d7ddd8a3f7d4c4a5394b5b00e1723c6cce7dd0e45ef"
+      ],
+      [
+        16972450465,
+        "boot-optimized",
+        "sha256:10f49b9ffda0a28d5c507bbf2b1ae533b30dfdabcc832af1dfaadac29ae77496"
+      ]
+    ],
+    "report_sha256": "b721152219128b795409890e7570f3c3b0640fb1dba53cdfdc1bda50df7f8e43"
+  }
+}
