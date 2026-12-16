@@ -1,0 +1,162 @@
+{
+  "artifacts": [
+    [
+      16970397484,
+      "boot-optimized",
+      "bfb2f2710cdb4ead6d33db95df1399971dc1c29351c98e44450a3160ac9a2a6d",
+      "16d1544da4e7e042df94425358d442bf48390a03"
+    ],
+    [
+      16969983992,
+      "boot-normal",
+      "92cd19b5dba0af31c323784d836cabfacfe0dc59f5c519255018d4f98dd1d672",
+      "16d1544da4e7e042df94425358d442bf48390a03"
+    ],
+    [
+      16970597385,
+      "r48-independent",
+      "3783b8ca56bdaa873e1d6bd36554bacf6f1337fd762dd794e06c08173465bbb9",
+      "034923ed1c6c305799cddc4175a7c9fe7fc5b2b9"
+    ],
+    [
+      16970284633,
+      "r48-sandbox",
+      "63fce802e8cbfecdbc22a8676e4332228ae11aa5f006eac92475d35f1a8f0611",
+      "034923ed1c6c305799cddc4175a7c9fe7fc5b2b9"
+    ]
+  ],
+  "parents": "23dad12b55176554fb86403413a7c7c776c4da187541183c7c66fdbefce38b1b  formal/Kuu/Strict.lean\n393bac7f49ea3e1bebdcb10db6c33cbdfd13738d8564f14d69d07d7c6d9c4353  formal/Kuu/Presentation.lean\n",
+  "axioms": {
+    "R46.compose": [
+      "propext"
+    ],
+    "R46.conditional_repair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "R46.criterion": [
+      "Quot.sound"
+    ],
+    "R46.inherited_sufficient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "R46.monotone": [
+      "Quot.sound"
+    ],
+    "R46.no_full": [
+      "Quot.sound"
+    ],
+    "R46.no_read": [
+      "Quot.sound"
+    ],
+    "R46.read_ok": [
+      "Quot.sound"
+    ],
+    "R46.reopen_obstruction": [
+      "Quot.sound"
+    ],
+    "R46.repair_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R46.suffix_repairs": [
+      "Quot.sound"
+    ],
+    "R46.unique": [
+      "Quot.sound"
+    ],
+    "R46.whisker": [
+      "propext"
+    ],
+    "R47.boundary_repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R47.comp_refine": [],
+    "R47.known_unique": [
+      "propext"
+    ],
+    "R47.missing_ambiguous": [],
+    "R47.pattern_loses_key": [
+      "Quot.sound"
+    ],
+    "R47Strict.comparisons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R47Strict.descent_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R47Strict.repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "tree": "5c03b8f6c28bdf0bd846667b82c2f0d42fdaf949",
+  "boot_report": "7466171cb1ba49a6acb98d8963fa8ba6b01abd6c907ff9e21add9e6543466e69",
+  "replay": "621286062cf9fc88ff2ecd6fecf7bb33beed6c6ea36c6ce3e37c2439c84f559a",
+  "proof_head": "034923ed1c6c305799cddc4175a7c9fe7fc5b2b9",
+  "root": "ed5567ae9f4c3a20feb13e1f3262a9612581534e",
+  "boot_head": "16d1544da4e7e042df94425358d442bf48390a03",
+  "distinct_boot_ids": true,
+  "scope": "R48 strict observer and cold boot. Copyright Hidetoshi Itakura / 板倉英俊",
+  "origin": "Direct authorship. Previous R46 and R47 offline models checked with exact project. No CodeAI provider or live Lean MCP claim.",
+  "formal_run": 49737285117,
+  "formal_jobs": [
+    [
+      153217318992,
+      "audit (independent)",
+      "success"
+    ],
+    [
+      153217319334,
+      "audit (sandbox)",
+      "success"
+    ],
+    [
+      153218308079,
+      "compare",
+      "success"
+    ]
+  ],
+  "boot_run": 49737403076,
+  "boot_jobs": [
+    [
+      153217701634,
+      "boot (normal)",
+      "success"
+    ],
+    [
+      153217702222,
+      "boot (optimized)",
+      "success"
+    ],
+    [
+      153218021439,
+      "compare",
+      "success"
+    ]
+  ],
+  "verification": "Sandbox and independent runners compiled Kuu.Strict and the three modules, warning-as-error. #print axioms on 21 named theorems. Verified ZIP SHA-256/CRC, source bytes, matching parent hashes, bindings, distinct boot IDs, replay bytes identical to prior local result.",
+  "recall": [
+    "Kuu.Presentation declared_replacement, descend, descend_spec",
+    "Kuu.Strict descendComparison_comp",
+    "Kuu.F112.PolygonNativeC60FiniteStrictKuu nativeC60AZStrictObserver_iff",
+    "QiC60SharedEdgeStrictKuuCompletionV6_15",
+    "Analogy and direct reuse only. No whole-catalog novelty claim."
+  ],
+  "limits": [
+    "General functorial criterion only. No proof that a live observation functor exists for all Native paths.",
+    "R42 historical replay and synthetic bytes are distinct from R48 live measurements.",
+    "No determination of intermediate contents, inherited descriptors, alternate IPC, clock, entropy or unexecuted branches."
+  ],
+  "full_live_closure": "HOLD",
+  "production": false
+}
