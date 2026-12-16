@@ -1,0 +1,218 @@
+{
+  "stage": "R51D2",
+  "main": "37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025",
+  "previous": "9befa77c1a630905b17d640024713876637ead33",
+  "full_closure": "HOLD",
+  "production": false,
+  "live": "FAILURE",
+  "failure_audit": "SUCCESS",
+  "runs": [
+    {
+      "id": 49756018371,
+      "head": "c309a482b0cac033b9a886df896d1959446b6559",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153278907920,
+          "fixture",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16978561601,
+          "r51-fixture",
+          1748,
+          "sha256:e4602554944e804375a54e888c50df560fb76cd0f73ff027e9817e81a9096d93"
+        ]
+      ]
+    },
+    {
+      "id": 49756306622,
+      "head": "e86128b40b6256a72ee4d07da89228126e727c92",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153279879955,
+          "fixture",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16977234357,
+          "r51d-order",
+          3791,
+          "sha256:cbefd98301dc803b62b38c5330b62e28516826d1b49bb7b5e4a660b586d15e3b"
+        ]
+      ]
+    },
+    {
+      "id": 49756070364,
+      "head": "98bd9090b098b6282fe2df02f87aead32fd7d46a",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153279083932,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153279084427,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153279315161,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16979296218,
+          "cycle-independent",
+          152,
+          "sha256:bb0d4611292692a4ba4b736583689a302659cd6475165120907ff45e91f122c3"
+        ],
+        [
+          16978362781,
+          "cycle-sandbox",
+          152,
+          "sha256:f97bd59e3348d32dc617524975b88b47537a12f760f9a40b16341b6b7715e89e"
+        ]
+      ]
+    },
+    {
+      "id": 49756272557,
+      "head": "8442e513c78d91a440014605cb7b1319f04ff8da",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153279761938,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153279762448,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153284118997,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16980310086,
+          "cycle-sandbox",
+          1492437,
+          "sha256:b04ed1a1af4226c4b99d17f3910f6c08bb4bf574d23b59c48cfde9daca6ae496"
+        ],
+        [
+          16978288456,
+          "cycle-independent",
+          638282,
+          "sha256:f84edf3149028748a176b90224a784f88da8ad342ee934af4c8a7320e8b16e15"
+        ]
+      ]
+    },
+    {
+      "id": 49757786015,
+      "head": "946c391c3511844ef8a9017c178d95ac035f9cae",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153284827293,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16978734887,
+          "r51d-failure-audit",
+          3228,
+          "sha256:f0695a7e68f90ca7d065eaf2f7cfa64bf455c277753adb99e8e2a8444c70d20c"
+        ]
+      ]
+    }
+  ],
+  "diagnostic": {
+    "controls": {
+      "control_assignments": 928972800,
+      "forward": 29,
+      "reverse": 29,
+      "wrong_by_order": 28
+    },
+    "full_closure": "HOLD",
+    "independent": {
+      "collector_ns": 1914470955,
+      "cycle_us": 180044511,
+      "emit_ns": 80484947,
+      "full_cycle": false,
+      "mode": "normal",
+      "observed_inodes": 223,
+      "order": "NO_DATA",
+      "prefix_events": 88260,
+      "prefix_paths": 271,
+      "refusal": "CPU_BUDGET"
+    },
+    "sandbox": [
+      {
+        "collector_ns": 1478061889,
+        "cycle_us": 127580509,
+        "deleted_groups": 0,
+        "extended_ns": 5794600889,
+        "order": {
+          "batches": 69,
+          "candidate_assignments": 23040,
+          "emit_ns": 68635897,
+          "full_closure": "HOLD",
+          "mode": "normal",
+          "reused_linked": 12,
+          "singleton_positions": 9,
+          "stable_while_linked": 229
+        },
+        "stable_inodes": 250,
+        "stopped": false,
+        "supervisor_us": 4316539,
+        "unstable": 110
+      },
+      {
+        "collector_ns": 1630110276,
+        "cycle_us": 140687257,
+        "deleted_groups": 0,
+        "extended_ns": 6801539276,
+        "order": {
+          "batches": 69,
+          "candidate_assignments": 100800,
+          "emit_ns": 70472238,
+          "full_closure": "HOLD",
+          "mode": "optimized",
+          "reused_linked": 16,
+          "singleton_positions": 10,
+          "stable_while_linked": 232
+        },
+        "stable_inodes": 250,
+        "stopped": false,
+        "supervisor_us": 5171429,
+        "unstable": 90
+      }
+    ]
+  },
+  "audit_local_both_modes_sha256": "73131a0c4061e0b9d9d960a2c2d7a31b30e794d547a6751cfe7eeab6203bcaa9",
+  "checks": [
+    "First live attempt rejected stale parent (sandbox) and /etc/gitconfig (independent). Corrected parent only in D2 plus workflow name and path.",
+    "D2 sandbox failed cycle_resource_accounting. Both records from unfinished resident. Collector process CPU includes deferred hash and formatting, excludes final file output. Neither extended supervisor budget passed.",
+    "D2 independent CPU_BUDGET. Also HOLD:r57_message_domain, causality unresolved. No optimized run.",
+    "Archive SHA-256 and CRC for forward, reverse, two D2 service archives and failure audit. Both audit outputs match local bytes."
+  ],
+  "limits": [
+    "The 29 birth inode bindings were directly measured only in the reverse fixture. Live counts are conditional on serialized linked samples, no alias/rename/relink or inode recycling, and complete path replay. Counts need not exhaust real histories.",
+    "Unstable occurrences remain missing. No proof of exact read bytes, all writes, inherited descriptors, alternative channels, clock or entropy independence, or unexecuted paths."
+  ],
+  "next": "Measure inode identity at creation on reused paths in a bounded experiment. Profile acquisition separately from emission before changing runtime. Keep both CPU ceilings."
+}
