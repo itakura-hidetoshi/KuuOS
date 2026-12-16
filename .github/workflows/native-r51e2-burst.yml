@@ -1,0 +1,51 @@
+name: R51E2 bounded collector CPU probe
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51e2-burst.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      matrix:
+        role: [a,b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test only isolated fixture and read evidence
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51EDrain.c)" = 6a662b020c9491ea2396fe1fb636dccb5e439d25
+          test "$(git hash-object research/minimal_core/r51/R51E2Access.py)" = f6dc3ad1a296734bfa4c69e664f8945811cd2106
+          test "$(git hash-object research/minimal_core/r51/R51EBurst.py)" = cefff3cefc85b7be0af8c46ab3b638c93597a335
+          cp research/minimal_core/r51/R51EBurst.py "$RUNNER_TEMP/"
+          for us in 0 500; do
+            mkdir "$RUNNER_TEMP/$us"
+            cp research/minimal_core/r51/R51E2Access.py "$RUNNER_TEMP/$us/R51Access.py"
+            sed "s/^        wakes++;/        wakes++; if ($us) usleep($us);/" research/minimal_core/r51/R51EDrain.c > "$RUNNER_TEMP/$us/probe.c"
+            grep -F "wakes++; if ($us) usleep($us);" "$RUNNER_TEMP/$us/probe.c"
+            gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC "$RUNNER_TEMP/$us/probe.c" -o "$RUNNER_TEMP/$us/R51Drain.so" -lcrypto
+          done
+          cd "$RUNNER_TEMP"
+          cases="0a 500a 500b 0b 0c 500c"
+          if test "${{ matrix.role }}" = b; then cases="500a 0a 0b 500b 500c 0c"; fi
+          mkdir bench
+          cd bench
+          for key in $cases; do
+            sudo -n env -i PATH=/usr/bin:/bin /usr/bin/unshare --mount --propagation private -- /bin/bash -ec '
+              mount -n -t tmpfs -o mode=1777,nosuid,nodev,size=4M tmpfs /tmp
+              /usr/bin/python3 -I -B -S "$1" "$2.json" /usr/bin/python3 -I -B -S "$3" run
+            ' fixture "$RUNNER_TEMP/${key%?}/R51Access.py" "$PWD/$key" "$RUNNER_TEMP/R51EBurst.py" > "$key.child"
+          done
+          python3 -I -B ../R51EBurst.py $cases > normal
+          python3 -I -B -O ../R51EBurst.py $cases > optimized
+          cmp normal optimized
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51e-burst-${{ matrix.role }}
+          path: ${{ runner.temp }}/bench
