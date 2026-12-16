@@ -339,3 +339,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### cbeta-t1564-16-09
 
 [固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1875-L1880) 21b09途中–21b14途中。1875途中–1876問答、1877–78根本、1879–80途中青目。後続「復次：」除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) 476–477／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) 598–599。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) 2789–2794末。2789導入・Pp_129、2790–91根本、2792釈・引用導入、2793–94経典引用（2793 Pp_130）。2795以降除外。
+
+### cbeta-t1564-16-10
+
+[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1880-L1886) 21b14末–21b19末。1880末「復次」、1881–82根本、1883–85青目。1886第十七品題を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) 478–479／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) 600–601。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) 2795–2804末。2795第一義への導入、2797–98根本、2799二釈・Pp_131、2800–01引証、2802譬喩、2804章末。2806以降除外。
