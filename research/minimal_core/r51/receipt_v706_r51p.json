@@ -1,0 +1,640 @@
+{
+  "stage": "R51P",
+  "date_jst": "2026-12-17",
+  "prior": "a1116e60cdfa8013bd204e072ec54605524bc037",
+  "main_tested": "4c6a2057af44f95d98b35bcdff69a172f743c6ca",
+  "tree": "6322eba2095121760db1311671f91386d1f8d40c",
+  "main_reobserved": "4c6a2057af44f95d98b35bcdff69a172f743c6ca",
+  "delta_from": "a2da44b1339712076620bb1847d46174d49c022a",
+  "added": [
+    "formal/KUOS/Architecture/QiC60PathIndexedIncidenceV7_06.lean",
+    "9c39763696c0f4dd9f714c689c34544c23b16b91"
+  ],
+  "limits": {
+    "cpu_s": 180,
+    "wall_s": 240,
+    "supervisor_cpu_s": 5,
+    "poll_ms": 20
+  },
+  "runs": [
+    {
+      "id": 49866193879,
+      "jobs": [
+        [
+          153663929662,
+          "root",
+          "success"
+        ]
+      ],
+      "archives": [
+        [
+          17033065021,
+          "r51p-root",
+          "sha256:94981dfbde1d69e4c92cccf75764ce5a9b8c211fd7209f4989215d3d1df2f2f4",
+          "08d33d852a4da546820aae25723ccf63915a181d"
+        ]
+      ]
+    },
+    {
+      "id": 49866614582,
+      "jobs": [
+        [
+          153666816535,
+          "Eligible runner 1",
+          "failure"
+        ],
+        [
+          153666817265,
+          "Eligible runner 2",
+          "failure"
+        ],
+        [
+          153671328545,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "archives": [
+        [
+          17033575164,
+          "cycle-independent",
+          "sha256:7bceca1d99c785307b9c1bc2b1abcc34dc23b897aa04c8567ee2df5ecc612dfb",
+          "0eae037993cea04b7f1b73a68e03793cd96a005b"
+        ],
+        [
+          17033015620,
+          "cycle-sandbox",
+          "sha256:5a985c089409ea41b4981ebf3458f7432a7e4a2e8e5d0f336e50f9ac2406bc76",
+          "0eae037993cea04b7f1b73a68e03793cd96a005b"
+        ],
+        [
+          17031238494,
+          "cycle-sandbox",
+          "sha256:195da8e1f66473686c8dceee93c3d0204db8e135c65c37f12588608bc25edd1d",
+          "0eae037993cea04b7f1b73a68e03793cd96a005b"
+        ],
+        [
+          17030862784,
+          "cycle-independent",
+          "sha256:5a985c089409ea41b4981ebf3458f7432a7e4a2e8e5d0f336e50f9ac2406bc76",
+          "0eae037993cea04b7f1b73a68e03793cd96a005b"
+        ]
+      ]
+    },
+    {
+      "id": 49868623430,
+      "jobs": [
+        [
+          153672506814,
+          "audit",
+          "success"
+        ]
+      ],
+      "archives": [
+        [
+          17033531070,
+          "r51p-replay",
+          "sha256:357869d1dcf76db8fb57b34101da4f0b72754b43d1638ce4e908d1e0af80d63d",
+          "cfe39a61b1faadf8860f1c254a5d52b427480f16"
+        ]
+      ]
+    }
+  ],
+  "first_attempt": [
+    [
+      153665386284,
+      "Eligible runner 2",
+      "failure"
+    ],
+    [
+      153665387078,
+      "Eligible runner 1",
+      "failure"
+    ],
+    [
+      153666353915,
+      "compare",
+      "skipped"
+    ]
+  ],
+  "profile": "A",
+  "live": "FAILURE",
+  "sandbox": "CPU_BUDGET",
+  "independent": "CPU_BUDGET and collector path rejection",
+  "comparison": "SKIPPED",
+  "full_closure": "HOLD",
+  "production": false,
+  "diagnostic": {
+    "build": {
+      "boot": "fffc4a3b-1169-458a-b60c-f3d8f0cb50fb",
+      "native": "ba2677458d700d696471e69ef0cbdeb2dae5b96447043215380682506951c637",
+      "modes": 2
+    },
+    "controlled_alias": {
+      "accepted": 2,
+      "distinct_mount": true,
+      "live_origin": "NO_DATA",
+      "rejected": 2,
+      "same_inode": true
+    },
+    "outputs_equal": 20,
+    "diagnostic": "SUCCESS"
+  },
+  "report_sha256": {
+    "Residual": "9caf4651114b81114af608ae9ef9117a3a6f4ff1c8a969480b22d43a5274b42a",
+    "Join": "6fbf42df193a52df1bc6aa6559c1558af03903cdad555c707b08e78a0b1654b8",
+    "Life": "a52ead543afe11c5756add2bd8ff9497a3ac51e3c1e5845c5dbdc88bee9dcaa4",
+    "Profile": "77ecc46c9baf0961f0dce353b3d2b38bd43771d45d5ccd5f12e2e88959361ad6",
+    "Gates": "253cf4c0205f6055bd5c0d71a66a9ba379a58626471c6b76cf55a2f91bfa30ef",
+    "Cost": "51bfe7585bce9fd693e3657017b493306caf55e87500e2f65bb859dcaf7ee30d",
+    "Bind": "c70de6159f4e11cd6c6da9d6a976e740fb039f3c0e1bc196baae527bbae63f02",
+    "Children": "24ff4d648c2a0f28d8a08a35f4ae8bf7a647b76ac7396cabb08ee44c1a60510b",
+    "Collector": "5417494c8758699b1de8afc886477da29743391e40f29a974c60a701d7f577c7",
+    "Prior": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75"
+  },
+  "cost": {
+    "closure": "HOLD",
+    "grave": "HOLD",
+    "profile_match": true,
+    "runners": {
+      "17031238494.zip": {
+        "boot": "e56678f4-843e-454c-bfed-1ac150c025a3",
+        "median_ns": {
+          "control-diff": {
+            "M": 14099.5,
+            "P": 12574
+          },
+          "control-diff-O": {
+            "M": 14358,
+            "P": 12761
+          }
+        },
+        "native": "ba2677458d700d696471e69ef0cbdeb2dae5b96447043215380682506951c637",
+        "profile": "A",
+        "rows": [
+          {
+            "collector_ns": 1879838249,
+            "cycle_ns": 181927269249,
+            "mode": "normal",
+            "outer_ns": 1325371000,
+            "refusal": "CPU_BUDGET",
+            "supervisor_ns": "NO_DATA",
+            "wall_ns": 188390961066
+          }
+        ]
+      },
+      "17033575164.zip": {
+        "boot": "4b1aeba6-9194-4ce1-86a4-425e8ab4d870",
+        "median_ns": {
+          "control-diff": {
+            "M": 14368,
+            "P": 12672
+          },
+          "control-diff-O": {
+            "M": 14529.5,
+            "P": 12825
+          }
+        },
+        "native": "ba2677458d700d696471e69ef0cbdeb2dae5b96447043215380682506951c637",
+        "profile": "A",
+        "rows": [
+          {
+            "collector_ns": "NO_DATA",
+            "cycle_excluding_collector_us": 180042037,
+            "cycle_ns": "NO_DATA",
+            "mode": "normal",
+            "refusal": "CPU_BUDGET",
+            "supervisor_ns": "NO_DATA",
+            "wall_ns": 185152582154
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "cycles": {
+      "17031238494.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "excess_us": 47431,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      },
+      "17033575164.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "collector": "FAILURE",
+            "excess_us": 42037,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "life": {
+    "17031238494.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            12964
+          ],
+          "sample": [
+            5065,
+            1142512923
+          ],
+          "waitpid": [
+            5065,
+            5064,
+            135531603,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8688,
+          8689,
+          8690
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "observed_parents": [
+          [
+            8687
+          ],
+          [
+            8687
+          ],
+          [
+            8687
+          ]
+        ],
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8680,
+        "waits": {
+          "8688": [],
+          "8689": [],
+          "8690": []
+        }
+      },
+      {
+        "coverage": "NO_DATA",
+        "kind": "fresh",
+        "mode": "normal"
+      }
+    ],
+    "17033575164.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10570
+          ],
+          "sample": [
+            5376,
+            1643292778
+          ],
+          "waitpid": [
+            5376,
+            5375,
+            154687543,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8675,
+          8676,
+          8677
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "observed_parents": [
+          [
+            8674
+          ],
+          [
+            8674
+          ],
+          [
+            8674
+          ]
+        ],
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8667,
+        "waits": {
+          "8675": [],
+          "8676": [],
+          "8677": []
+        }
+      },
+      {
+        "coverage": "NO_DATA",
+        "kind": "fresh",
+        "mode": "normal"
+      }
+    ]
+  },
+  "waits": {
+    "fixtures": {
+      "16987667493.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      },
+      "16988651326.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      }
+    },
+    "live": {
+      "17031238494.zip": {
+        "boot": "e56678f4-843e-454c-bfed-1ac150c025a3",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "inner_full": "NO_DATA",
+            "inner_old": {
+              "calls": 5065,
+              "empty": 5064,
+              "other_waits": 0,
+              "thread_ns": 135531603
+            },
+            "mode": "normal",
+            "outer_wait": {
+              "calls": 9293,
+              "empty": 9292,
+              "other_waits": 1,
+              "thread_ns": 251043522
+            },
+            "refusal": "CPU_BUDGET",
+            "rejected": 12,
+            "sample_prefix": [
+              5065,
+              1142512923
+            ]
+          }
+        ]
+      },
+      "17033575164.zip": {
+        "boot": "4b1aeba6-9194-4ce1-86a4-425e8ab4d870",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "inner_full": "NO_DATA",
+            "inner_old": {
+              "calls": 5376,
+              "empty": 5375,
+              "other_waits": 0,
+              "thread_ns": 154687543
+            },
+            "mode": "normal",
+            "outer_wait": {
+              "calls": 9100,
+              "empty": 9099,
+              "other_waits": 1,
+              "thread_ns": 269723232
+            },
+            "refusal": "CPU_BUDGET",
+            "rejected": 12,
+            "sample_prefix": [
+              5376,
+              1643292778
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "collector": {
+    "17031238494.zip": {
+      "boot": "e56678f4-843e-454c-bfed-1ac150c025a3",
+      "profile": "A",
+      "rows": [
+        {
+          "closure": "HOLD",
+          "content_calls": 7748,
+          "content_ns": 37045893,
+          "emit_ns": 83464858,
+          "events": 116938,
+          "mode": "normal",
+          "reads": 116916,
+          "rejected": 3,
+          "sampled_batch_ns": 8078854,
+          "sampled_poll_ns": 7963467,
+          "sampled_wakes": 914,
+          "status": 0,
+          "total_ns": 1879838249,
+          "wakes": 116917
+        }
+      ]
+    },
+    "17033575164.zip": {
+      "boot": "4b1aeba6-9194-4ce1-86a4-425e8ab4d870",
+      "profile": "A",
+      "rows": [
+        {
+          "binding": "NO_DATA",
+          "closure": "HOLD",
+          "content_calls": 7055,
+          "content_ns": 36451378,
+          "emit_ns": 74370816,
+          "events": 106035,
+          "mode": "normal",
+          "path": {
+            "after": 1,
+            "errno": 0,
+            "length": 112,
+            "links": 1,
+            "mask": 8,
+            "phase": 1,
+            "retry_length": 112,
+            "retry_tmp_prefix": 0,
+            "same_bytes": 1,
+            "same_inode": 1,
+            "same_mount": 0
+          },
+          "reads": 106005,
+          "rejected": 3,
+          "sampled_batch_ns": 8567738,
+          "sampled_poll_ns": 7817529,
+          "sampled_wakes": 829,
+          "status": -119,
+          "total_ns": "NO_DATA",
+          "wakes": 106005
+        }
+      ]
+    }
+  },
+  "temporary": {
+    "17031238494.zip": {
+      "cycles": [
+        {
+          "bound": 223,
+          "collector_ns": 1879838249,
+          "counts": [
+            116917,
+            116916,
+            116938
+          ],
+          "cycle_us": 180047431,
+          "deleted": 0,
+          "emit_ns": 83464858,
+          "exit": 1,
+          "file_names": 205,
+          "generations": 28,
+          "journal_ns": 1430699,
+          "linked": 207,
+          "mode": "normal",
+          "order": {
+            "1b3aaabad181ba6127664544665109e2c15869265b815d7ae54e11bf4f663cd8": [
+              203,
+              204
+            ],
+            "2526c0dc43c1f78f2a85577454c1c452c68022a02f4a60593885700b3b6fc04f": [
+              200,
+              201
+            ],
+            "30a34ba31a6ced6a4805b08abac73613e4aae8a38642092a35d09b2089e519ca": [
+              55,
+              56
+            ],
+            "36a4a45e00bd00a844d3d04903e6d39c8ca0ea0a28fb6304d13b1ee3d6df62de": [
+              197,
+              198
+            ],
+            "9c5afa74df38b1c80f1699705e2e106123e85f9e6a68966c5f7a033c0397ad16": [
+              52,
+              53
+            ],
+            "a2becd860e537725893d38615dfa4602985ab2ec01b3673dd80cf405d78c2f11": [
+              206,
+              207,
+              208,
+              209,
+              210,
+              211
+            ],
+            "aa6ee24bc12341eae36a07c80b177f7756866e59a13575d1625c3f33b6a4e9c4": [
+              61,
+              62,
+              63,
+              64,
+              65,
+              66
+            ],
+            "db6651530d327c574c6c3f81cb3892a0a07f34b4ac2eea6f5406a43f9f152ffb": [
+              194,
+              195
+            ],
+            "e5d7e84ed26c6f4ef87032ddf861eaa31914880b25b6160ae4ce3d999a875350": [
+              58,
+              59
+            ],
+            "f0da62db12ee914b5faa93b41b817964478e197cf568e824c351d065ae79b846": [
+              49,
+              50
+            ]
+          },
+          "paths": 271,
+          "refusal": "CPU_BUDGET",
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 28,
+          "stable": 223,
+          "trace_events": 90173,
+          "unstable": 57
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": false
+    },
+    "17033575164.zip": {
+      "cycles": [
+        {
+          "binding": "NO_DATA",
+          "collector": "FAILURE",
+          "lineage_events": 81225,
+          "mode": "normal",
+          "refusal": "CPU_BUDGET"
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": false
+    }
+  },
+  "scope": [
+    "Both initial attempts rejected due to mount metadata at 60s. No mutation. Subsequent live runs passed the same checks.",
+    "Both normal cycles were stopped by the CPU gate. IPC payload checks failed. Fresh receipts, optimized cycles and complete supervisor CPU unavailable. No cross-root promotion.",
+    "On independent denial, fstat dev and inode were unchanged. Link count 1 at both observations, same 112 bytes, missing /tmp/ prefix. statx mount id differed from collector /tmp. No raw path recorded. Live origin unknown.",
+    "Poll and drain are sampled once per 128 wakes, not totals. Read and emit include cumulative instrumented CPU within collector. Batch may include both. Never add to process CPU again. Quoted totals include timing overhead.",
+    "Old reaper, complete FD lineage, entire change histories, read-time equality, IPC coverage, kernel dependencies, observer and unexecuted paths remain HOLD."
+  ],
+  "lifecycle": {
+    "former": "R51N2Drain.c",
+    "candidate": "R51PDrain.c",
+    "supersede": "HOLD",
+    "grave": "HOLD",
+    "delete_allowed": false,
+    "history_replay_allowed": true
+  },
+  "next": "Bind the observed mount ID to creator and mount namespace evidence. Preserve refusal on unresolved identity. Isolate event delivery and CPU-heavy worker history before another live replacement."
+}
