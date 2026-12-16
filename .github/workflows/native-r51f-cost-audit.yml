@@ -1,0 +1,57 @@
+name: R51F independent CPU and generation audit only
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51f-cost-audit.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Bind audit code and pinned service ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51FCost.py)" = 731c14780dd195f6bae2d82750e79c47ec21eb80
+          test "$(git hash-object research/minimal_core/r51/R51FBind.py)" = 81423daa7bb134447e6d5c983b92e8001f054b4f
+          test "$(git hash-object research/minimal_core/r51/R51FAccessAudit.py)" = 1c802dab735a6dcb81cb096a354f93532f6ca838
+          test "$(git hash-object research/minimal_core/r51/R51FSampleAudit.py)" = 858489362cf143de92fa74078dfc2d9071608e4d
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979043857/zip" -o 16979043857.zip
+          echo "2f2de33db5719f59c3be980189803cc7ab3b6473ffcc691ec98e47acb33010a3  16979043857.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979019952/zip" -o 16979019952.zip
+          echo "018aa59f922f29976bf0b1c26fe219e156f1c4d6ec5d7eb2ebf7fbfde8fea1be  16979019952.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16980310086/zip" -o 16980310086.zip
+          echo "b04ed1a1af4226c4b99d17f3910f6c08bb4bf574d23b59c48cfde9daca6ae496  16980310086.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16977917732/zip" -o 16977917732.zip
+          echo "8f5e5abd5a869d38510e85e62ad0baa8caa6e22c67ec6a8d46761132c341de38  16977917732.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16980353595/zip" -o 16980353595.zip
+          echo "3f13f49cdf7af296e7ba8929dd129b72870fc61c17a7fa84993ad7729211e713  16980353595.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16980139498/zip" -o 16980139498.zip
+          echo "2fb0e6c6f976b90cc45835b03dee1775d31d4b8f44fd0a5f2996032b37e87aae  16980139498.zip" | sha256sum -c -
+      - name: Replay all counters and scoped observations in two modes
+        run: |
+          set -euo pipefail
+          mkdir reports
+          for m in normal optimized; do
+            args=(-I -B)
+            if test "$m" = optimized; then args+=(-O); fi
+            python3 "${args[@]}" research/minimal_core/r51/R51FCost.py 16979043857.zip 16979019952.zip 16980310086.zip 16977917732.zip 16980353595.zip 16980139498.zip > reports/$m-cost.json
+            echo "7db74b4e596e8f9190ea8756b85c9599f4ae13de0723537b9fbf234af6aad285  reports/$m-cost.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51FBind.py 16980353595.zip 16980139498.zip > reports/$m-birth.json
+            echo "9f29a5658af6129d67da1cb73f6f088e09f7745a2d408edecb7bc50d66589641  reports/$m-birth.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51FAccessAudit.py 871a5e1b714059056db91fd7f3251833aea6a6be 16980139498.zip > reports/$m-access.json
+            echo "6b19f59e1aee321cfba634fedbdd46728844ca3f3e85dcffe2b9e7ef7fec4bb8  reports/$m-access.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51FSampleAudit.py 871a5e1b714059056db91fd7f3251833aea6a6be 16980139498.zip > reports/$m-sample.json
+            echo "70559abb4c32121f023f275b86c0357550d2f16259689c64d02ed59178871ae3  reports/$m-sample.json" | sha256sum -c -
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51f-replay
+          path: reports
