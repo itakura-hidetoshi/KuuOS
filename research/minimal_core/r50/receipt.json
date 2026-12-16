@@ -1,0 +1,255 @@
+{
+  "scope": "R50 private tmpfs notification coverage on four executions. Copyright Hidetoshi Itakura / 板倉英俊.",
+  "root": "822a15228b8fb6923aa01009ea72b4b68e381abb",
+  "tree": "22f611ff474c71fcef024ce098f4b762af3044bd",
+  "parent": "1d17fd88a37a76cb07c06595f8e81942ff0cc8e6",
+  "driver_blob": "002e01a0f05d41b682eeb567dcfbe47508aca1f4",
+  "collector_blob": "9ec5fdbd473f43b022d002c58e9af4f2be093a46",
+  "authority": false,
+  "production": false,
+  "full_live_dependency_closure": "HOLD",
+  "target": "For each selected single-generation path and non-creator TID a positive FAN_ACCESS notification under the private tmpfs mark; no bytes or one-to-one syscall correspondence inferred.",
+  "fixture": "One actual child read through inherited, duplicated FD, one open-only file with no access event. Isolated control only.",
+  "scope_limits": [
+    "Notifications can coalesce. Observed pathname and task co-occurrence does not bind a particular syscall, returned length, content or OFD.",
+    "Task creation graph and selected duplication operations only. No exhaustive descriptor state, close/reassignment, transfer, memory mappings, kernel time/entropy or unexecuted path closure.",
+    "Zero notifications is NO_DATA, not proof of non-use. Snapshots do not certify intervening contents.",
+    "Original inner supervisor + monitor and cycle limits pass. Separate collector process CPU shown as measured inside observe(), excluding interpreter startup and serialization. Combined supervisor + collector exceeds 5s on independent runner in both modes. No blanket budget claim."
+  ],
+  "negative_per_cycle": {
+    "boundary": 19,
+    "namespace": 14,
+    "access": 8
+  },
+  "negative_total": 164,
+  "zip_checks": "SHA-256 and CRC for fixture, both services and pair audit. Audit JSONL matched local bytes.",
+  "role_order": [
+    "cycle-independent",
+    "cycle-sandbox"
+  ],
+  "results": [
+    [
+      {
+        "access_notifications": 123659,
+        "access_paths": 193,
+        "collector_cpu_ns": 3021606984,
+        "deleted_only": 0,
+        "mode": "normal",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 3368142,
+        "supervisor_plus_collector_ns": 6389748984,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 119505603
+      },
+      {
+        "access_notifications": 123662,
+        "access_paths": 193,
+        "collector_cpu_ns": 3036498057,
+        "deleted_only": 0,
+        "mode": "optimized",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 3495385,
+        "supervisor_plus_collector_ns": 6531883057,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 119989737
+      }
+    ],
+    [
+      {
+        "access_notifications": 123656,
+        "access_paths": 193,
+        "collector_cpu_ns": 2728965198,
+        "deleted_only": 0,
+        "mode": "normal",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 2221125,
+        "supervisor_plus_collector_ns": 4950090198,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 105080969
+      },
+      {
+        "access_notifications": 123663,
+        "access_paths": 193,
+        "collector_cpu_ns": 2659757834,
+        "deleted_only": 0,
+        "mode": "optimized",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 2200812,
+        "supervisor_plus_collector_ns": 4860569834,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 103675552
+      }
+    ]
+  ],
+  "coverage_local_only": [
+    {
+      "content_history": "HOLD",
+      "groups": {
+        "no_notification_no_snapshot": 57,
+        "single_generation_access_no_snapshot": 171,
+        "single_generation_access_snapshot": 22
+      },
+      "reused_access_paths": 0,
+      "reused_paths": 10
+    },
+    {
+      "content_history": "HOLD",
+      "groups": {
+        "no_notification_no_snapshot": 57,
+        "single_generation_access_no_snapshot": 171,
+        "single_generation_access_snapshot": 22
+      },
+      "reused_access_paths": 0,
+      "reused_paths": 10
+    },
+    {
+      "content_history": "HOLD",
+      "groups": {
+        "no_notification_no_snapshot": 57,
+        "single_generation_access_no_snapshot": 171,
+        "single_generation_access_snapshot": 22
+      },
+      "reused_access_paths": 0,
+      "reused_paths": 10
+    },
+    {
+      "content_history": "HOLD",
+      "groups": {
+        "no_notification_no_snapshot": 57,
+        "single_generation_access_no_snapshot": 171,
+        "single_generation_access_snapshot": 22
+      },
+      "reused_access_paths": 0,
+      "reused_paths": 10
+    }
+  ],
+  "next": "Profile cost of collector and reduce it without dropping signals. Bind mutation, descriptor transfer and generation evidence to remaining gaps before admitting stronger claims.",
+  "probe": {
+    "id": 49746824662,
+    "head": "e8f77cbee7b0365b15078181a6d9dfdcd654042c",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153248348382,
+        "fixture",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16973574811,
+        "r50-fixture",
+        388,
+        "sha256:43e57e6c03e43f286dd321d3222ba80d5f100bf3c11b1e1c61ce8461c2ce1730"
+      ]
+    ]
+  },
+  "live": {
+    "id": 49746967040,
+    "head": "890fdacbd6cd8df281a230a8833c671e250ebf6a",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153248821840,
+        "service (sandbox)",
+        "success"
+      ],
+      [
+        153248822223,
+        "service (independent)",
+        "success"
+      ],
+      [
+        153252387761,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16975801002,
+        "cycle-independent",
+        1363658,
+        "sha256:016efc10ca13834f37d64c8882e74ef1c38d287fc45caa603e03c738b25b5279"
+      ],
+      [
+        16974104867,
+        "cycle-sandbox",
+        1350408,
+        "sha256:8582181273d3e03d6e5af799e2846ecce6cf86f74e6aea5ee1d76f99272c9de1"
+      ]
+    ]
+  },
+  "verify": {
+    "id": 49748403255,
+    "head": "b9c78c30f33bd816d836cef57cfca4db6b798a7a",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153253533025,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16975249000,
+        "r50-audit",
+        587,
+        "sha256:463f950fb68bfec9b165361b656b2a20654cdc3ee6881b81b47965e31d6c43b9"
+      ]
+    ]
+  }
+}
