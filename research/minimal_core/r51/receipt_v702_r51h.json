@@ -1,0 +1,665 @@
+{
+  "stage": "R51H",
+  "main": "17a5c477b5875279f765ec75b4cc42fe840cce36",
+  "prior": "f8399f9cc21812c477f033d6c5095632985c8b80",
+  "live": "FAILURE",
+  "independent_job": "SUCCESS",
+  "sandbox": "CPU_BUDGET",
+  "comparison": "SKIPPED",
+  "diagnostic_replay": "SUCCESS",
+  "production": false,
+  "full_closure": "HOLD",
+  "adoption": "HOLD",
+  "preflight": {
+    "jobs": [
+      153317896196,
+      153317897108
+    ],
+    "refusal": "/etc/gitconfig profile mismatch; both jobs retried without changing any pin"
+  },
+  "runs": [
+    {
+      "id": 49767605500,
+      "head": "e3c84eb33c51a4d65e738c1614fa52d17a53127f",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153318190261,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153318190765,
+          "service (independent)",
+          "success"
+        ],
+        [
+          153322526542,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16984530240,
+          "cycle-sandbox",
+          152,
+          "sha256:b3507e06fa21e59dfff076e5b5df108538290d8f8997457b389ee052fe8b2949"
+        ],
+        [
+          16983847537,
+          "cycle-sandbox",
+          651660,
+          "sha256:3da021d050ab8df374613966f76ffb41ab36f05e98dc9db291470dfd7f5bed31"
+        ],
+        [
+          16983748056,
+          "cycle-independent",
+          1617792,
+          "sha256:5d040b4f4d0e6a9676b72415b0f62985c782b7aa015da489d6deb904530b069c"
+        ],
+        [
+          16982219141,
+          "cycle-independent",
+          152,
+          "sha256:b3507e06fa21e59dfff076e5b5df108538290d8f8997457b389ee052fe8b2949"
+        ]
+      ]
+    },
+    {
+      "id": 49769148064,
+      "head": "0f276788f790860bf26dfeaf6dcc41aa19a6e2c0",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153323146274,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16984981829,
+          "r51h-replay",
+          15592,
+          "sha256:1a581fde9c36f616cadd7c4d977c4a7691d1845b099fd33a92794793fde57ce8"
+        ]
+      ]
+    }
+  ],
+  "previous_archives": [
+    [
+      16982607627,
+      "cycle-sandbox",
+      1626079,
+      "sha256:a83245368cdea82d7e12412869ee9c0c7689c4067baeb85864bc7d2db0ec8925"
+    ],
+    [
+      16982308604,
+      "cycle-independent",
+      676149,
+      "sha256:898f0072fcf52ee6ad99872f84d2de88fb1652831aed19c9cb4359369fbd4f01"
+    ]
+  ],
+  "diagnostics": {
+    "16983847537.zip": {
+      "cost": {
+        "boot": "6f98bcec-f307-4113-8271-d0abda70951d",
+        "closure": "HOLD",
+        "head": "e3c84eb33c51a4d65e738c1614fa52d17a53127f",
+        "rows": [
+          {
+            "child_lower_us": [
+              97920322,
+              71793175
+            ],
+            "collector_ns": 1934538752,
+            "inclusive_ns": 181983798752,
+            "mode": "normal",
+            "monitor_us": 1792596,
+            "old": {
+              "cpu_ns": 45366044045,
+              "mutations": 8,
+              "ticks": 1800,
+              "waited_children_us": 48051918
+            },
+            "outer_and_tails_us": 8543167,
+            "refusal": "CPU_BUDGET",
+            "rejected": 8,
+            "reuse": {
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 707,
+            "system_us": 16940973,
+            "total_us": 180049260
+          }
+        ],
+        "stopped": false
+      },
+      "observations": {
+        "cycles": [
+          {
+            "bound": 198,
+            "collector_ns": 1934538752,
+            "counts": [
+              111992,
+              111996,
+              112027
+            ],
+            "cycle_us": 180049260,
+            "deleted": 0,
+            "emit_ns": 79318452,
+            "exit": 1,
+            "file_names": 180,
+            "generations": 28,
+            "journal_ns": 1309674,
+            "linked": 176,
+            "mode": "normal",
+            "paths": 239,
+            "refusal": "CPU_BUDGET",
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 28,
+            "stable": 198,
+            "trace_events": 85695,
+            "unstable": 49
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": false
+      },
+      "child_attribution": {
+        "closure": "HOLD",
+        "observed": [
+          {
+            "edge_checked": false,
+            "hz": 100,
+            "kind": "old",
+            "mode": "normal",
+            "other_direct_children": null,
+            "rejected": 8,
+            "sampled": {
+              "8759": {
+                "parent": 8754,
+                "reads": 5177,
+                "start": 171500,
+                "system_ticks": 596,
+                "user_ticks": 3968
+              },
+              "8760": {
+                "parent": 8759,
+                "reads": 5034,
+                "start": 171788,
+                "system_ticks": 1,
+                "user_ticks": 15
+              },
+              "8761": {
+                "parent": 8759,
+                "reads": 5006,
+                "start": 171789,
+                "system_ticks": 200,
+                "user_ticks": 4604
+              },
+              "8762": {
+                "parent": 8761,
+                "reads": 4964,
+                "start": 171875,
+                "system_ticks": 18,
+                "user_ticks": 113
+              },
+              "8763": {
+                "parent": 8761,
+                "reads": 4964,
+                "start": 171875,
+                "system_ticks": 18,
+                "user_ticks": 124
+              },
+              "8764": {
+                "parent": 8761,
+                "reads": 4964,
+                "start": 171875,
+                "system_ticks": 22,
+                "user_ticks": 123
+              }
+            },
+            "unassigned_us": 0,
+            "waited_us": 48051918,
+            "waits": {
+              "8761": {
+                "exit": -9,
+                "system_us": 2005817,
+                "user_us": 46046101
+              }
+            },
+            "within_rounding": true,
+            "worker": 8759
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "16983748056.zip": {
+      "cost": {
+        "boot": "f0a7e7b6-0b63-4a9f-b9dd-f15d7ee13479",
+        "closure": "HOLD",
+        "head": "e3c84eb33c51a4d65e738c1614fa52d17a53127f",
+        "rows": [
+          {
+            "child_lower_us": [
+              52757084,
+              52937238
+            ],
+            "collector_ns": 1331415142,
+            "extended_supervisor_ns": 4111505142,
+            "fresh": {
+              "cpu_ns": 25289859646,
+              "mutations": 8,
+              "ticks": 999,
+              "waited_children_us": 27517127
+            },
+            "inclusive_ns": 112559138142,
+            "mode": "normal",
+            "monitor_us": 782774,
+            "old": {
+              "cpu_ns": 24340653458,
+              "mutations": 8,
+              "ticks": 960,
+              "waited_children_us": 25745561
+            },
+            "outer_and_tails_us": 4750627,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 460,
+            "supervisor_us": 2780090,
+            "system_us": 11672377,
+            "total_us": 111227723
+          },
+          {
+            "child_lower_us": [
+              53037599,
+              56517405
+            ],
+            "collector_ns": 1337180940,
+            "extended_supervisor_ns": 4629027940,
+            "fresh": {
+              "cpu_ns": 26597440836,
+              "mutations": 8,
+              "ticks": 1045,
+              "waited_children_us": 29682088
+            },
+            "inclusive_ns": 116988836940,
+            "mode": "optimized",
+            "monitor_us": 970899,
+            "old": {
+              "cpu_ns": 24576774917,
+              "mutations": 8,
+              "ticks": 975,
+              "waited_children_us": 25898831
+            },
+            "outer_and_tails_us": 5125753,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 473,
+            "supervisor_us": 3291847,
+            "system_us": 11906965,
+            "total_us": 115651656
+          }
+        ],
+        "stopped": true
+      },
+      "observations": {
+        "cycles": [
+          {
+            "bound": 250,
+            "collector_ns": 1331415142,
+            "counts": [
+              132065,
+              132067,
+              132076
+            ],
+            "cycle_us": 111227723,
+            "deleted": 0,
+            "emit_ns": 67747863,
+            "exit": 0,
+            "extended_ns": 4111505142,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 976967,
+            "linked": 240,
+            "mode": "normal",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 2780090,
+            "trace_events": 102322,
+            "unstable": 34
+          },
+          {
+            "bound": 250,
+            "collector_ns": 1337180940,
+            "counts": [
+              132071,
+              132075,
+              132079
+            ],
+            "cycle_us": 115651656,
+            "deleted": 0,
+            "emit_ns": 65278092,
+            "exit": 0,
+            "extended_ns": 4629027940,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 983416,
+            "linked": 237,
+            "mode": "optimized",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 3291847,
+            "trace_events": 102322,
+            "unstable": 22
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": true
+      },
+      "child_attribution": {
+        "closure": "HOLD",
+        "observed": [
+          {
+            "edge_checked": true,
+            "hz": 100,
+            "kind": "old",
+            "mode": "normal",
+            "other_direct_children": [
+              8375
+            ],
+            "rejected": 8,
+            "sampled": {
+              "8374": {
+                "parent": 8369,
+                "reads": 2858,
+                "start": 15939,
+                "system_ticks": 347,
+                "user_ticks": 2106
+              },
+              "8375": {
+                "parent": 8374,
+                "reads": 2772,
+                "start": 16111,
+                "system_ticks": 0,
+                "user_ticks": 10
+              },
+              "8376": {
+                "parent": 8374,
+                "reads": 2756,
+                "start": 16111,
+                "system_ticks": 138,
+                "user_ticks": 2436
+              },
+              "8377": {
+                "parent": 8376,
+                "reads": 2730,
+                "start": 16163,
+                "system_ticks": 9,
+                "user_ticks": 66
+              },
+              "8378": {
+                "parent": 8376,
+                "reads": 2730,
+                "start": 16163,
+                "system_ticks": 9,
+                "user_ticks": 72
+              },
+              "8379": {
+                "parent": 8376,
+                "reads": 2730,
+                "start": 16163,
+                "system_ticks": 10,
+                "user_ticks": 68
+              }
+            },
+            "unassigned_us": 0,
+            "waited_us": 25745561,
+            "waits": {
+              "8376": {
+                "exit": -9,
+                "system_us": 1385154,
+                "user_us": 24360407
+              }
+            },
+            "within_rounding": true,
+            "worker": 8374
+          },
+          {
+            "edge_checked": true,
+            "hz": 100,
+            "kind": "fresh",
+            "mode": "normal",
+            "other_direct_children": [
+              8395
+            ],
+            "rejected": 8,
+            "sampled": {
+              "8394": {
+                "parent": 8369,
+                "reads": 2977,
+                "start": 21859,
+                "system_ticks": 399,
+                "user_ticks": 2147
+              },
+              "8395": {
+                "parent": 8394,
+                "reads": 2896,
+                "start": 22021,
+                "system_ticks": 1,
+                "user_ticks": 9
+              },
+              "8396": {
+                "parent": 8394,
+                "reads": 2783,
+                "start": 22021,
+                "system_ticks": 135,
+                "user_ticks": 2385
+              },
+              "8397": {
+                "parent": 8396,
+                "reads": 2754,
+                "start": 22072,
+                "system_ticks": 11,
+                "user_ticks": 67
+              },
+              "8398": {
+                "parent": 8396,
+                "reads": 2755,
+                "start": 22072,
+                "system_ticks": 12,
+                "user_ticks": 64
+              },
+              "8399": {
+                "parent": 8396,
+                "reads": 2756,
+                "start": 22073,
+                "system_ticks": 11,
+                "user_ticks": 59
+              }
+            },
+            "unassigned_us": 0,
+            "waited_us": 27517127,
+            "waits": {
+              "8396": {
+                "exit": 0,
+                "system_us": 1722126,
+                "user_us": 25795001
+              }
+            },
+            "within_rounding": true,
+            "worker": 8394
+          },
+          {
+            "edge_checked": true,
+            "hz": 100,
+            "kind": "old",
+            "mode": "optimized",
+            "other_direct_children": [
+              8645
+            ],
+            "rejected": 8,
+            "sampled": {
+              "8644": {
+                "parent": 8639,
+                "reads": 2867,
+                "start": 29057,
+                "system_ticks": 347,
+                "user_ticks": 2127
+              },
+              "8645": {
+                "parent": 8644,
+                "reads": 2787,
+                "start": 29219,
+                "system_ticks": 0,
+                "user_ticks": 9
+              },
+              "8646": {
+                "parent": 8644,
+                "reads": 2769,
+                "start": 29219,
+                "system_ticks": 130,
+                "user_ticks": 2459
+              },
+              "8647": {
+                "parent": 8646,
+                "reads": 2742,
+                "start": 29275,
+                "system_ticks": 11,
+                "user_ticks": 68
+              },
+              "8648": {
+                "parent": 8646,
+                "reads": 2742,
+                "start": 29276,
+                "system_ticks": 9,
+                "user_ticks": 60
+              },
+              "8649": {
+                "parent": 8646,
+                "reads": 2742,
+                "start": 29276,
+                "system_ticks": 11,
+                "user_ticks": 73
+              }
+            },
+            "unassigned_us": 0,
+            "waited_us": 25898831,
+            "waits": {
+              "8646": {
+                "exit": -9,
+                "system_us": 1304503,
+                "user_us": 24594328
+              }
+            },
+            "within_rounding": true,
+            "worker": 8644
+          },
+          {
+            "edge_checked": true,
+            "hz": 100,
+            "kind": "fresh",
+            "mode": "optimized",
+            "other_direct_children": [
+              8698
+            ],
+            "rejected": 8,
+            "sampled": {
+              "8696": {
+                "parent": 8639,
+                "reads": 3126,
+                "start": 35003,
+                "system_ticks": 415,
+                "user_ticks": 2261
+              },
+              "8698": {
+                "parent": 8696,
+                "reads": 3044,
+                "start": 35168,
+                "system_ticks": 0,
+                "user_ticks": 10
+              },
+              "8699": {
+                "parent": 8696,
+                "reads": 2927,
+                "start": 35168,
+                "system_ticks": 133,
+                "user_ticks": 2561
+              },
+              "8700": {
+                "parent": 8699,
+                "reads": 2899,
+                "start": 35222,
+                "system_ticks": 11,
+                "user_ticks": 80
+              },
+              "8701": {
+                "parent": 8699,
+                "reads": 2898,
+                "start": 35222,
+                "system_ticks": 9,
+                "user_ticks": 73
+              },
+              "8702": {
+                "parent": 8699,
+                "reads": 2899,
+                "start": 35222,
+                "system_ticks": 11,
+                "user_ticks": 81
+              }
+            },
+            "unassigned_us": 0,
+            "waited_us": 29682088,
+            "waits": {
+              "8699": {
+                "exit": 0,
+                "system_us": 1681024,
+                "user_us": 28001064
+              }
+            },
+            "within_rounding": true,
+            "worker": 8696
+          }
+        ],
+        "stopped": true
+      }
+    }
+  },
+  "matched_normal_and_optimized_sha256": {
+    "cost": "8ffa6d10196ab1f0f07a5b3f53ab7d8b48ea1f4330ea7c752428e771f7e8ab3b",
+    "children": "be2a967e43a894bd55ecb2bd6b4fccd95d333becea495bacddfef2f9563df017",
+    "bind": "1be98c6eb6fda746ea11eef7850b1f1c486955537411d1bd3a944433e6f5b0a0",
+    "access": "89d1383dac248ba7c20c07671ed8f1c5cc9674b3996a1718c534b686b6b9c036",
+    "sample": "f958c18b15728a42e94e7d131c5723bfb6ee7e105f88ce91515f749f09bd873c",
+    "wait": "bfccf2c974cc592a942e190f5849fbe041b3fc8357ec52d84e10514879ab5a9f"
+  },
+  "local_replay_matches": 12,
+  "notes": [
+    "Private runner diagnosis only. Original 20 ms poll and 5 s and 180 s CPU gates retained. No matching completed sandbox for runner comparison. No causal speedup inferred.",
+    "Sandbox normal stopped before fresh worker receipt. CPU_BUDGET and payload assertion recorded. No full descriptor projection for that prefix.",
+    "wait4 usage is per reaped child and may include waited descendants. Sampled own ticks are lower bounds. Neither is added to the cgroup charge. Process counters do not measure unobserved termination or establish a command role.",
+    "Each of four fully traced worker windows has one further direct child with no in-window wait record. Four wait records match aggregate waited CPU exactly. Old children exited by signal 9, fresh children exited normally. Attribution outside observation window remains open.",
+    "Unstable content observations, inherited descriptors, clocks, entropy and unexecuted paths remain open."
+  ],
+  "next": "Bind child roles and terminal state to the observed creation and exec records, account for direct children outside wait window, measure CPU per role without changing budgets."
+}
