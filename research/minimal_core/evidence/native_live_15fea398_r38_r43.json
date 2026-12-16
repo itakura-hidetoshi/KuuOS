@@ -1,0 +1,548 @@
+{
+  "scope": "R65 bounded live dependency observation, separate from production and full Native authority",
+  "repository": "itakura-hidetoshi/KuuOS",
+  "branch": "research/native-boot-14dd0771-20261215-r1",
+  "main": "15fea398d33b4b654af44b6c9d445c80adb52f64",
+  "tree": "1a67211e78eb78fcacf89d7c1dc7d323f5b5197f",
+  "historical_main": "023a260e8ed75ecf7fa9914de91a9c4a288dcae4",
+  "historical_tree": "104265a6d46eb3a37d9f465c14c01e26c7051a8c",
+  "delta": [
+    "A formal/KUOS/Architecture/QiC60BinaryPathRecoveryV6_97.lean"
+  ],
+  "budget": {
+    "cycle_cpu_us": 180000000,
+    "cycle_elapsed_ns": 240000000000,
+    "combined_supervisor_cpu_us": 5000000,
+    "poll_ms": 20,
+    "overshoot": "Sampled overrun retained as failure."
+  },
+  "ci": [
+    {
+      "revision": 38,
+      "head": "b11aebfb4308493c371a699626b3965415f043c2",
+      "run": 49709961188,
+      "main": "023a260e8ed75ecf7fa9914de91a9c4a288dcae4"
+    },
+    {
+      "revision": 39,
+      "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+      "run": 49710981205,
+      "main": "023a260e8ed75ecf7fa9914de91a9c4a288dcae4"
+    },
+    {
+      "revision": 40,
+      "head": "58e84f9bcab86f0bd5be5a4f3f8b2f990143eb9f",
+      "run": 49716343485,
+      "main": "023a260e8ed75ecf7fa9914de91a9c4a288dcae4"
+    },
+    {
+      "revision": 41,
+      "head": "4c8e649c09d1b83459ef97d8eab386ad9ff87d68",
+      "run": 49718892382,
+      "main": "15fea398d33b4b654af44b6c9d445c80adb52f64"
+    },
+    {
+      "revision": 42,
+      "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+      "run": 49719084908,
+      "main": "15fea398d33b4b654af44b6c9d445c80adb52f64"
+    }
+  ],
+  "history": {
+    "R38": {
+      "result": "FAILURE",
+      "faults": [
+        "gitconfig mismatch",
+        "timestamp parser counted zero of 14 terminal paths"
+      ],
+      "archives": [
+        {
+          "id": 16958762950,
+          "name": "cycle-sandbox",
+          "sha256": "454d2bf455f2ed4229764cd50d3c28fbca939f139050baa1579de081790a70de",
+          "size": 152,
+          "head": "b11aebfb4308493c371a699626b3965415f043c2",
+          "run": 49709961188
+        },
+        {
+          "id": 16957749736,
+          "name": "cycle-independent",
+          "sha256": "b15ade99f81d9be2536f892f18aa689644b60ffe1b1686691495cc0c9db22d12",
+          "size": 110699,
+          "head": "b11aebfb4308493c371a699626b3965415f043c2",
+          "run": 49709961188
+        }
+      ]
+    },
+    "R39": {
+      "result": "HOLD",
+      "parser_cases": 6,
+      "sandbox_success": {
+        "job": 153135362926,
+        "artifact": 16960781140,
+        "cpu_us": [
+          125419193,
+          124851726
+        ]
+      },
+      "failures": [
+        "sandbox CPU 180039236 us",
+        "independent supervisor 6087680/5559090 us",
+        "two profile mismatches",
+        "independent supervisor 4648133/5079785 us",
+        "independent CPU 180040657 us"
+      ],
+      "archives": [
+        {
+          "id": 16961362041,
+          "name": "cycle-independent",
+          "sha256": "8aaf7c82363bbb647f3d9620aa72fe6997cc12cc7b380aded3ebf644c1165b32",
+          "size": 1324629,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        },
+        {
+          "id": 16960781140,
+          "name": "cycle-sandbox",
+          "sha256": "9a092d29496d4c24412c308a509f3f3bcfcc244fa92cb33c368e582cb39494fe",
+          "size": 1310928,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        },
+        {
+          "id": 16960597603,
+          "name": "cycle-independent",
+          "sha256": "7aa250889d4fac50b71fc668248bfe9824564cd9d2e3d24566b2847ca097ccfa",
+          "size": 152,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        },
+        {
+          "id": 16959822067,
+          "name": "cycle-independent",
+          "sha256": "bfbecd39cfc2027ad030f37626627c8ffcc6fd13d09df34b5e50c49dd9dcda5b",
+          "size": 1327218,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        },
+        {
+          "id": 16959722024,
+          "name": "cycle-sandbox",
+          "sha256": "6ce51b3c8138bee305aca6127b9176e22aa7c160594570e3431cdabb5e0e9b6b",
+          "size": 132041,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        },
+        {
+          "id": 16959652830,
+          "name": "cycle-independent",
+          "sha256": "3d43403ff5c65fac2c5b749097ea30583a0c16cd5966b6829ffb31ea6c99a845",
+          "size": 152,
+          "head": "38b4a5cb8c190985a3b20139982f5519deb84e55",
+          "run": 49710981205
+        }
+      ],
+      "other_archive": {
+        "id": 16961344265,
+        "sha256": "cb886acff0e006d0ddc5c1f4cd342e612ad9569520b72ad86aa3025176247d4c"
+      }
+    },
+    "R40": {
+      "result": "HOLD",
+      "driver_blob": "1491d88224ddae284e43898f04b260c5d0119842",
+      "change": "Retain outer cpu.stat descriptor, check inode and reread live counters, cross-check fresh descriptor every 128 polls.",
+      "faults": [
+        "profile mismatch",
+        "CPU_BUDGET",
+        "main advanced before binding"
+      ]
+    },
+    "R41": {
+      "result": "PASS cold boot only",
+      "archives": [
+        {
+          "id": 16963230797,
+          "name": "boot-normal",
+          "sha256": "517fb2fb6dfadea2b09b558087ea5df905b909f8fda6caf36eed8d4512c14402",
+          "size": 1612,
+          "head": "4c8e649c09d1b83459ef97d8eab386ad9ff87d68",
+          "run": 49718892382
+        },
+        {
+          "id": 16962003976,
+          "name": "boot-optimized",
+          "sha256": "fc9f11a840ba4eb812022c2b3b702fb313462c73c44e3786679b5b181a1a8cc4",
+          "size": 1612,
+          "head": "4c8e649c09d1b83459ef97d8eab386ad9ff87d68",
+          "run": 49718892382
+        }
+      ],
+      "report_sha256": "4d5aca68ea1a800386c0af7cbc4b60e855341bdee6372e3669a8bc28691738e9"
+    }
+  },
+  "R42": {
+    "driver_blob": "692583a256cbcb305a0ea1c2ca9349fe18861a1f",
+    "checkers": [
+      {
+        "path": "research/minimal_core/evidence/native_live_15fea398_r42_replay.py",
+        "blob": "bc0559c13327eec815fa2b55cc5b9ebd2f6b1304",
+        "commit": "297e86b36704d575be2907f4b6eb6ed0ab43b29c"
+      },
+      {
+        "path": "research/minimal_core/evidence/native_live_15fea398_r42_boundary.py",
+        "blob": "74e648f26130919b5c0e980c70e47453a5abbe0b",
+        "commit": "1d4a959421c9d33cecb67f14e2e8affa84869c06"
+      }
+    ],
+    "reference": {
+      "id": 16941022045,
+      "name": "cycle-sandbox",
+      "sha256": "e2194d0cac83802627af076f6d364de26a7a8c9a6e644f9cea858bd9e607176b",
+      "size": 237257,
+      "head": "5790e3b4c6cda934bcae1cc506280651364a22c1",
+      "run": 49666614679
+    },
+    "attempt1": {
+      "sandbox": 153157971377,
+      "independent": 153157971817,
+      "archives": [
+        {
+          "id": 16963101540,
+          "name": "cycle-sandbox",
+          "sha256": "cb0adcbee887bad2d8cddbfc91f1f7c3b74071b8fef0fe2a7d4308cfab002230",
+          "size": 1331406,
+          "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+          "run": 49719084908
+        },
+        {
+          "id": 16962004934,
+          "name": "cycle-independent",
+          "sha256": "656b9a205999d6f1fb84bb4261b5df37d4143ebe447f4747c2edfa829d96f4a8",
+          "size": 608747,
+          "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+          "run": 49719084908
+        }
+      ],
+      "sandbox_failure": "cycle_resource_accounting",
+      "independent_failure": "CPU_BUDGET",
+      "sandbox_trace_only_each_mode": {
+        "inputs": 2012,
+        "git": 160,
+        "fixture": 1852,
+        "temporary_paths": 304,
+        "file_paths": 231,
+        "directories": 73,
+        "lifetimes": 250,
+        "recreated_paths": 10,
+        "events": 102322,
+        "terminal_directories": 2,
+        "terminal_files": 12,
+        "fresh_files_sha256_and_size": 7,
+        "rejected_boundary_mutations": 19,
+        "rejected_lifecycle_and_content_mutations": 14,
+        "method": "boundary.check and test only on failed job, with R31 reference. replay script validates lineage. No successful stop claimed."
+      }
+    },
+    "attempt2_and_3": "both roles refused prior configuration",
+    "attempt4_sandbox": "profile mismatch /etc/gitconfig",
+    "conclusion": "failure",
+    "independent_success_job": 153163279821,
+    "sandbox_success_job": 153167563886,
+    "additional_profile_failures": [
+      153167241713,
+      153167381013
+    ],
+    "failed_comparison_job": 153171502644,
+    "reason": "download by name selected 152 byte failed sandbox archive 16964157438 missing current.json; correct successful ID 16963919011",
+    "archives_sha256_crc_checked": [
+      {
+        "id": 16964597380,
+        "name": "cycle-independent",
+        "sha256": "20b5ecaf325fc0c885dc0f7881d21b55c342c61e41559b35b091d665397212d5",
+        "size": 1340521,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16964350185,
+        "name": "cycle-independent",
+        "sha256": "c971cc86fc22d2161ae9a3eca1c239b4f3a93a9a8d8889aa38233deff5d9ff22",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16964157438,
+        "name": "cycle-sandbox",
+        "sha256": "fa364a878329ed81b8a240275d7d4375d6a292bc7e7a45c22654440603408c32",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16964135799,
+        "name": "cycle-sandbox",
+        "sha256": "635944da96fa2943e6c5c90e77cd8a42a6f9992774186cb7a5c47d7aaaea26aa",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963919011,
+        "name": "cycle-sandbox",
+        "sha256": "5cbfd3323cb60f75a364b5d237bdcf6d0bfca224125d18660d648db7b2156956",
+        "size": 1333549,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963797353,
+        "name": "cycle-sandbox",
+        "sha256": "1c40ec6881953d0ec17e94822d1c3729a7ace493703a30c7707859009a8fd6df",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963587852,
+        "name": "cycle-sandbox",
+        "sha256": "962d6033bf5de8a13602f89ad0785bfe24ccc46162b73509a159a57768970fb4",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963456898,
+        "name": "cycle-sandbox",
+        "sha256": "6aa3f17c9512b7223f840d80b337cebfafa73a99989bd6b44df83489327145d0",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963284483,
+        "name": "cycle-independent",
+        "sha256": "9e42e8119669fd14bfde9dbf9930bf2e592c0cbc5a373dee8abd394a9811dd15",
+        "size": 152,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16963101540,
+        "name": "cycle-sandbox",
+        "sha256": "cb0adcbee887bad2d8cddbfc91f1f7c3b74071b8fef0fe2a7d4308cfab002230",
+        "size": 1331406,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      },
+      {
+        "id": 16962004934,
+        "name": "cycle-independent",
+        "sha256": "656b9a205999d6f1fb84bb4261b5df37d4143ebe447f4747c2edfa829d96f4a8",
+        "size": 608747,
+        "head": "efceaaec7b98d9bed4eed0de6c55321fc8e136a0",
+        "run": 49719084908
+      }
+    ],
+    "observations": [
+      {
+        "artifact": 16964597380,
+        "stopped": true,
+        "boot": "633dca1bd289ae2ecabdd515e5e5133aefea3790e81d6a007e146a8647f501ab",
+        "cycles": [
+          [
+            "normal",
+            null,
+            164605058,
+            true,
+            4003829
+          ],
+          [
+            "optimized",
+            null,
+            166441098,
+            true,
+            4127948
+          ]
+        ]
+      },
+      {
+        "artifact": 16963919011,
+        "stopped": true,
+        "boot": "05d7a4c070c5c2d3a1a66c30f19642282b01eee0c0b69031d68cad7d63d70074",
+        "cycles": [
+          [
+            "normal",
+            null,
+            154760595,
+            true,
+            4834777
+          ],
+          [
+            "optimized",
+            null,
+            153129469,
+            true,
+            4618380
+          ]
+        ]
+      },
+      {
+        "artifact": 16963101540,
+        "stopped": false,
+        "boot": "cddd5ed023a0f5285942146d6f28c61693014356cc3d8c11abec55c6c68057e4",
+        "cycles": [
+          [
+            "normal",
+            null,
+            168749824,
+            true,
+            6150456
+          ],
+          [
+            "optimized",
+            null,
+            160197498,
+            true,
+            5679932
+          ]
+        ]
+      },
+      {
+        "artifact": 16962004934,
+        "stopped": false,
+        "boot": "aeb92026c4ae18a6056fbf07452d26fe3be80f18ed7a625d37e6195c412a8384",
+        "cycles": [
+          [
+            "normal",
+            "CPU_BUDGET",
+            180051843,
+            true,
+            null
+          ]
+        ]
+      }
+    ],
+    "cycle_columns": [
+      "mode",
+      "refusal",
+      "cpu_us",
+      "drained",
+      "combined_supervisor_us_if_available"
+    ]
+  },
+  "limits": [
+    "Only observed successful syscall subset within these executions. No proof of all intermediate file contents, inherited descriptors, alternative IPC, clocks, entropy sources or unexecuted branches.",
+    "No inference of stable CPU bounds from retries."
+  ],
+  "full_live_dependency_closure_certified": false,
+  "production": false,
+  "world_commit": false,
+  "main_reobserved": "15fea398d33b4b654af44b6c9d445c80adb52f64",
+  "R43": {
+    "head": "ca29b5d8b2d761609bb52d7d406d55da3f68f536",
+    "workflow_blob": "806d678ce30835838d1c9ffd319c958a32225419",
+    "run": 49723357910,
+    "job": 153171968001,
+    "conclusion": "success",
+    "operation": "Comparison only. Verified pinned R42 archives, distinct runners and boot hashes, R31 reference, original projection and resource checks, local reproduction agrees with CI metrics.",
+    "successful_pair": [
+      {
+        "artifact": 16964597380,
+        "name": "cycle-independent",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "boot_sha256": "633dca1bd289ae2ecabdd515e5e5133aefea3790e81d6a007e146a8647f501ab",
+        "status": "PASS",
+        "pid": 8201,
+        "duration_ns": 366112489625,
+        "external_monitor_cpu_ns": 12776683482,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 164605058,
+            "wall_ns": 170624624501,
+            "service_cpu_us": 3864052,
+            "supervisor_cpu_us": 4003829,
+            "host_files": 210,
+            "host_map_digest": "c16c570a82b8c203d0ce2755a5cd0200085ee658bd5065b57ce6fa14ea0a5934",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 18
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 166441098,
+            "wall_ns": 172277905028,
+            "service_cpu_us": 3897596,
+            "supervisor_cpu_us": 4127948,
+            "host_files": 210,
+            "host_map_digest": "c16c570a82b8c203d0ce2755a5cd0200085ee658bd5065b57ce6fa14ea0a5934",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 18
+          }
+        ]
+      },
+      {
+        "artifact": 16963919011,
+        "name": "cycle-sandbox",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "boot_sha256": "05d7a4c070c5c2d3a1a66c30f19642282b01eee0c0b69031d68cad7d63d70074",
+        "status": "PASS",
+        "pid": 8218,
+        "duration_ns": 342567963824,
+        "external_monitor_cpu_ns": 12473602488,
+        "cycles": [
+          {
+            "mode": "normal",
+            "cpu_us": 154760595,
+            "wall_ns": 160283650932,
+            "service_cpu_us": 3464306,
+            "supervisor_cpu_us": 4834777,
+            "host_files": 210,
+            "host_map_digest": "c16c570a82b8c203d0ce2755a5cd0200085ee658bd5065b57ce6fa14ea0a5934",
+            "pyc_delta_vs_first": 0,
+            "inputs": "21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 17
+          },
+          {
+            "mode": "optimized",
+            "cpu_us": 153129469,
+            "wall_ns": 158866660319,
+            "service_cpu_us": 3388423,
+            "supervisor_cpu_us": 4618380,
+            "host_files": 210,
+            "host_map_digest": "c16c570a82b8c203d0ce2755a5cd0200085ee658bd5065b57ce6fa14ea0a5934",
+            "pyc_delta_vs_first": 0,
+            "inputs": "e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645",
+            "process_traces": 22,
+            "unparsed": 0,
+            "unclassified": 0,
+            "heartbeats": 16
+          }
+        ]
+      }
+    ],
+    "per_cycle": {
+      "boundary_negative": 19,
+      "temporary_negative": 14,
+      "temporary_events": 102322,
+      "fresh_files_matched": 7,
+      "temporary_paths": 304,
+      "temporary_opens": 101940,
+      "inputs": 2012,
+      "host_files": 210
+    },
+    "decision": "PASS_BOUNDED_R65_OBSERVED_PROFILE_ONLY",
+    "full_closure": "HOLD"
+  }
+}
