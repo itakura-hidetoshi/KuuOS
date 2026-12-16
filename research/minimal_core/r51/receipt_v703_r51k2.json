@@ -1,0 +1,907 @@
+{
+  "stage": "R51K2",
+  "main": "bc82b74272c14bfc404efef087ae552df0c344b8",
+  "tree": "fa44f174f62f92d6c6bebf6bb0911f299ee610d8",
+  "prior": "3288ae664610f2e516c45ca235965d958f4c4e40",
+  "root_transition": {
+    "run": 49777240578,
+    "from": "17a5c477b5875279f765ec75b4cc42fe840cce36",
+    "status": "success",
+    "added": "formal/KUOS/Architecture/QiC60FinitePathLimitV7_03.lean"
+  },
+  "live": "FAILURE cycle_resource_accounting on both boots",
+  "compare": "SKIPPED",
+  "production": false,
+  "full_closure": "HOLD",
+  "profile_notes": "Original R33 pins retained. Separate diagnostic workflow accepts exactly A or B and rejects mixed comparison. Both measured archives matched A. B synthetic controls are not live evidence.",
+  "preflights": {
+    "v702": "Sandbox rejected gitconfig; independent stopped during canonical binding, exact failing shell test unconfirmed; main advanced.",
+    "v703_gitconfig": [
+      [
+        [
+          153351485998,
+          "failure"
+        ],
+        [
+          153351486215,
+          "failure"
+        ],
+        [
+          153351634221,
+          "skipped"
+        ]
+      ],
+      [
+        [
+          153351731825,
+          "failure"
+        ],
+        [
+          153351732316,
+          "failure"
+        ],
+        [
+          153351855077,
+          "skipped"
+        ]
+      ],
+      [
+        [
+          153351993480,
+          "failure"
+        ],
+        [
+          153351994148,
+          "failure"
+        ],
+        [
+          153352134073,
+          "skipped"
+        ]
+      ],
+      [
+        [
+          153353585481,
+          "failure"
+        ],
+        [
+          153353585920,
+          "failure"
+        ],
+        [
+          153353718042,
+          "skipped"
+        ]
+      ]
+    ],
+    "profile_B_gitconfig": [
+      [
+        [
+          153353369706,
+          "failure"
+        ],
+        [
+          153353370612,
+          "failure"
+        ],
+        [
+          153353453979,
+          "skipped"
+        ]
+      ],
+      [
+        [
+          153353802357,
+          "failure"
+        ],
+        [
+          153353802886,
+          "failure"
+        ],
+        [
+          153353903201,
+          "skipped"
+        ]
+      ]
+    ],
+    "pair_first_attempt": [
+      [
+        153354224060,
+        "failure"
+      ],
+      [
+        153354224739,
+        "failure"
+      ],
+      [
+        153360068725,
+        "skipped"
+      ]
+    ],
+    "pair_retry": "Only independent retried after mount profile refusal; sandbox failure retained."
+  },
+  "observations": [
+    "4 cycles, 304 paths, 250 stable inode digests and 29 reused-name generations per cycle; not all mutations or bytes read.",
+    "12 old descendants SIGKILL with pidfd POLLIN|POLLHUP at snapshot. No matching consuming wait in trace, adopter and reaper NO_DATA. Only the isolated fixture observed adoption by PID 1.",
+    "12 fresh descendants with consuming parent waits and pidfd POLLIN|POLLHUP. Direct worker and tracker returns matched for all 8 windows.",
+    "Popen.poll measured only 3 calls per mode. Wait CPU not resolved. Sample thread CPU is included, never added again."
+  ],
+  "limits": {
+    "cycle_sec": 180,
+    "supervisor_sec": 5,
+    "interval_ms": 20
+  },
+  "budget": {
+    "cycles": {
+      "16990190103.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 164916820735,
+            "mode": "normal",
+            "supervisor_excess_ns": 2695877735,
+            "supervisor_inclusive_ns": 7695877735
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 162949073742,
+            "mode": "optimized",
+            "supervisor_excess_ns": 2294091742,
+            "supervisor_inclusive_ns": 7294091742
+          }
+        ],
+        "stopped": false
+      },
+      "16991186383.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 166480767782,
+            "mode": "normal",
+            "supervisor_excess_ns": 2791163782,
+            "supervisor_inclusive_ns": 7791163782
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 159047304060,
+            "mode": "optimized",
+            "supervisor_excess_ns": 1735906060,
+            "supervisor_inclusive_ns": 6735906060
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "profiles": {
+    "fixtures": {
+      "16987667493.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      },
+      "16988651326.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      }
+    },
+    "live": {
+      "16990190103.zip": {
+        "boot": "b0ba543b-f756-4f1d-b180-53429ac835f6",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 8175,
+            "inner_us": 4210856,
+            "mode": "normal",
+            "monitor_us": 1812913,
+            "python_poll": [
+              3,
+              10717
+            ],
+            "sample_calls": 8176,
+            "sample_ns": 2745221432,
+            "traced_wait_count": 8184
+          },
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 8129,
+            "inner_us": 3962394,
+            "mode": "optimized",
+            "monitor_us": 1681223,
+            "python_poll": [
+              3,
+              10826
+            ],
+            "sample_calls": 8130,
+            "sample_ns": 2532845024,
+            "traced_wait_count": 8138
+          }
+        ]
+      },
+      "16991186383.zip": {
+        "boot": "09968d0e-f92d-4089-aaf4-eadd62a20b99",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 8236,
+            "inner_us": 4289852,
+            "mode": "normal",
+            "monitor_us": 1816700,
+            "python_poll": [
+              3,
+              9653
+            ],
+            "sample_calls": 8237,
+            "sample_ns": 2764486502,
+            "traced_wait_count": 8245
+          },
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 7991,
+            "inner_us": 3634048,
+            "mode": "optimized",
+            "monitor_us": 1493839,
+            "python_poll": [
+              3,
+              10287
+            ],
+            "sample_calls": 7992,
+            "sample_ns": 2292052264,
+            "traced_wait_count": 8000
+          }
+        ]
+      }
+    }
+  },
+  "lifecycle": {
+    "16990190103.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10717
+          ],
+          "sample": [
+            3968,
+            1314512035
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8405,
+          8406,
+          8407
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8397,
+        "waits": {
+          "8405": [],
+          "8406": [],
+          "8407": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10717
+          ],
+          "sample": [
+            8176,
+            2745221432
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8462,
+          8463,
+          8464
+        ],
+        "kind": "fresh",
+        "mode": "normal",
+        "reaper": 8461,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8397,
+        "waits": {
+          "8462": [
+            [
+              8461,
+              0
+            ]
+          ],
+          "8463": [
+            [
+              8461,
+              0
+            ]
+          ],
+          "8464": [
+            [
+              8461,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10826
+          ],
+          "sample": [
+            3981,
+            1239708232
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8718,
+          8719,
+          8720
+        ],
+        "kind": "old",
+        "mode": "optimized",
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8710,
+        "waits": {
+          "8718": [],
+          "8719": [],
+          "8720": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10826
+          ],
+          "sample": [
+            8130,
+            2532845024
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8735,
+          8736,
+          8737
+        ],
+        "kind": "fresh",
+        "mode": "optimized",
+        "reaper": 8734,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8710,
+        "waits": {
+          "8735": [
+            [
+              8734,
+              0
+            ]
+          ],
+          "8736": [
+            [
+              8734,
+              0
+            ]
+          ],
+          "8737": [
+            [
+              8734,
+              0
+            ]
+          ]
+        }
+      }
+    ],
+    "16991186383.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9653
+          ],
+          "sample": [
+            4036,
+            1375916084
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8400,
+          8401,
+          8402
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8392,
+        "waits": {
+          "8400": [],
+          "8401": [],
+          "8402": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9653
+          ],
+          "sample": [
+            8237,
+            2764486502
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8428,
+          8429,
+          8430
+        ],
+        "kind": "fresh",
+        "mode": "normal",
+        "reaper": 8427,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8392,
+        "waits": {
+          "8428": [
+            [
+              8427,
+              0
+            ]
+          ],
+          "8429": [
+            [
+              8427,
+              0
+            ]
+          ],
+          "8430": [
+            [
+              8427,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10287
+          ],
+          "sample": [
+            3879,
+            1124765776
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8711,
+          8712,
+          8713
+        ],
+        "kind": "old",
+        "mode": "optimized",
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8703,
+        "waits": {
+          "8711": [],
+          "8712": [],
+          "8713": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            10287
+          ],
+          "sample": [
+            7992,
+            2292052264
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8730,
+          8731,
+          8732
+        ],
+        "kind": "fresh",
+        "mode": "optimized",
+        "reaper": 8729,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8703,
+        "waits": {
+          "8730": [
+            [
+              8729,
+              0
+            ]
+          ],
+          "8731": [
+            [
+              8729,
+              0
+            ]
+          ],
+          "8732": [
+            [
+              8729,
+              0
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "sources": {
+    "R51K2Join.py": "cd6aa6a1ed4c647c591779088524f54497e25acd",
+    "R51K2Life.py": "595cb289a0bd2071f7c67ac01ef82bbf6a45b8d4",
+    "R51K2Profile.py": "05f3557a3102da559f10681669a8f457fc3bc695",
+    "R51K2SampleAudit.py": "321967c29f841ef3f1ec63ee67de3b8bfd015c95",
+    "R51K2Gates.py": "2606fd6a9b2978911478c14214d517a9f45d2bb4",
+    "R51K2Cost.py": "4758f54d80ef313da706a57e98b5d60bd951c96d",
+    "R51K2Bind.py": "cc3fb6bd3f0d21fb0bdb8188c58d1b63e547e139",
+    "R51K2Children.py": "adc95a20f37a5d15f557579fd1dff82741df8985",
+    "R51JRoles.py": "75eb312b2af6718f460a7f6523b6b79dd0abe05f"
+  },
+  "digests": {
+    "Join": "1ef6a32d19882d720a6822fe65b168132ef45976b2fe38730284038303bbb0a9",
+    "Life": "25799d4811d03a3cf8688c9e3cefebc21b93215bd570422a85ad85f09004fb69",
+    "Profile": "f6e83ff9a5ede22d21b5ae8618c658bad9b7c29af4df904b9a4703f346346e38",
+    "Gates": "44f15bfc304342c5172f90d73a3b9bdc87579b75324da359c4fbe80517c11bbd",
+    "Cost": "84e9441506ecaf8fb82d00b6e2e97d6c58ea9f51dd8a9a9b179e8b8d49444f6f",
+    "Bind": "1d12c6b61ad67cc6705309111b7ddd8a92383d2a72ce3854a0e6e08039e8809b",
+    "Children": "fe0c2ec0828d1f07e7c63ed99ebab7c595111dc85a6627e07b35dbad87e9cf82"
+  },
+  "pending": [
+    "measure actual monitor wait path and reduce sampling CPU without lowering frequency",
+    "identify outside reaper without modifying parentage",
+    "file history, inherited descriptors, other IPC, clock and entropy dependencies and unexecuted paths"
+  ],
+  "runs": [
+    {
+      "id": 49777082597,
+      "head": "fa2c6a0e5653abcce1edf64032ebba946cf0d51f",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153350386977,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153350387400,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153350689457,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988835216,
+          "cycle-independent",
+          1718,
+          "sha256:c452715d51d6fb01b0f753902b7e52e962261c9caf3909a515cdc0034000d2ec"
+        ],
+        [
+          16988510978,
+          "cycle-sandbox",
+          152,
+          "sha256:56c08bd8498c3c19f60fa2ef85604dfc439ce5d52f7e9eb2099b66a3cad11f2c"
+        ]
+      ]
+    },
+    {
+      "id": 49777399986,
+      "head": "342e77750af58173700f317b38f9d0b3dce5f836",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153353585481,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153353585920,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153353718042,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988720659,
+          "cycle-sandbox",
+          152,
+          "sha256:b48e9ba9af522fbc39717b8d95e2bcb0e8db8c6c902584e030b818033c6a36d4"
+        ],
+        [
+          16988557434,
+          "cycle-independent",
+          152,
+          "sha256:0b3890fd6ec3f53299e8920ed34f25dd8f1cd158c3bc845d18131a8c6bf616af"
+        ],
+        [
+          16988546335,
+          "cycle-independent",
+          152,
+          "sha256:f9006bd4d1fc1d0441fc6c6d56c7cdfa1337b525c3d6ccb5d351bd384786860b"
+        ],
+        [
+          16988083941,
+          "cycle-sandbox",
+          152,
+          "sha256:07d35386eb3ec3b8b7234a5eb98dde332708e1a44ec584670e59ba7acd0fe9ed"
+        ],
+        [
+          16987537955,
+          "cycle-independent",
+          152,
+          "sha256:b40933e78bbb77095f6c654afe2eabe94b3b5b3754b00ec3d038d6278ae27ae2"
+        ],
+        [
+          16987292975,
+          "cycle-sandbox",
+          152,
+          "sha256:1d3766996b4b00cc9e88aee50d03686969c1d5bbc7e128793e0e06735575677e"
+        ],
+        [
+          16987178218,
+          "cycle-sandbox",
+          152,
+          "sha256:06fc116939835ae5441684f7d338d8458fdaf3cb9375c3f1079330b136a8aaec"
+        ],
+        [
+          16987029496,
+          "cycle-independent",
+          152,
+          "sha256:06fc116939835ae5441684f7d338d8458fdaf3cb9375c3f1079330b136a8aaec"
+        ]
+      ]
+    },
+    {
+      "id": 49777785282,
+      "head": "edf9e02aaee713ab8ea2a7a209350aea5110d6be",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153352822598,
+          "fixture (independent)",
+          "success"
+        ],
+        [
+          153352823139,
+          "fixture (sandbox)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988651326,
+          "diagnostic-independent",
+          1136,
+          "sha256:b4a7743fbe3d06de6cc572f560a9a8bd9e8b79ffebb4425278d3f1dc0e3f0ace"
+        ],
+        [
+          16987667493,
+          "diagnostic-sandbox",
+          1136,
+          "sha256:265302f09646330930436104217efdada1a6cb68ab3b402d702f038980482469"
+        ]
+      ]
+    },
+    {
+      "id": 49777944437,
+      "head": "bd6177d403478bfafd5b302615379f8d50701891",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153353802357,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153353802886,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153353903201,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988298312,
+          "cycle-sandbox",
+          152,
+          "sha256:01a20d8f4c1a12a889554e9dd504dd6793862e7d8bf5b3308e48690083b670ce"
+        ],
+        [
+          16988102408,
+          "cycle-independent",
+          152,
+          "sha256:d2af25bf811d82051a9db82cb44e759639a32e13d93805a726d6ce287a660a29"
+        ],
+        [
+          16988022362,
+          "cycle-sandbox",
+          152,
+          "sha256:d2af25bf811d82051a9db82cb44e759639a32e13d93805a726d6ce287a660a29"
+        ],
+        [
+          16986689436,
+          "cycle-independent",
+          152,
+          "sha256:a99c58a324ded5d7d3503ab688c97f558c4be3551d5ba1ba68b08b6e5d00571f"
+        ]
+      ]
+    },
+    {
+      "id": 49778191279,
+      "head": "2ad5e193756e2fa3e057d508196f9866c0400c21",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153360477445,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153360480287,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153366289160,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16991186383,
+          "cycle-independent",
+          1837359,
+          "sha256:76fb099898dcdd6317aa79dcabe54ffe4ae81f75715c92073e361536df9a7df5"
+        ],
+        [
+          16990190103,
+          "cycle-sandbox",
+          1840063,
+          "sha256:d43a905625accee967326bae9526cedba85b08feb8286acce711877ab921552b"
+        ],
+        [
+          16989085438,
+          "cycle-independent",
+          152,
+          "sha256:fe3ad285da3f6f1707e0ae046617ac9ea399c16b62c3b0b2522d99115b663c55"
+        ]
+      ]
+    },
+    {
+      "id": 49781960886,
+      "head": "dfad78bc4c2f097666ef0c77447071309785059d",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153367195292,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16991281827,
+          "r51k2-replay",
+          18584,
+          "sha256:8fd7ea9a734abe97dbad4d77cacac58bb45ffa2b4a30a595b5b7192e5594122f"
+        ]
+      ]
+    }
+  ],
+  "diagnostic_replay": "SUCCESS; 14 reports normal and optimized byte-equal to local replay; ZIP digest and CRC verified",
+  "main_reobserved": "bc82b74272c14bfc404efef087ae552df0c344b8"
+}
