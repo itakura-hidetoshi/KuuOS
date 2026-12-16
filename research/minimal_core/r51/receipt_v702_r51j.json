@@ -1,0 +1,223 @@
+{
+  "stage": "R51J",
+  "main": "17a5c477b5875279f765ec75b4cc42fe840cce36",
+  "prior": "3158740f7768990d2094546ccab20e92a3896a09",
+  "live": "FAILURE",
+  "compare": "SKIPPED",
+  "full_closure": "HOLD",
+  "production": false,
+  "limits": {
+    "supervisor_seconds": 5,
+    "cycle_seconds": 180,
+    "sampling_ms": 20
+  },
+  "sandbox": [
+    "normal stopped at 180047570 us before adding collector CPU",
+    "additional payload count or digest assertion on interrupted trace; IPC not certified",
+    "normal fresh and both optimized windows NO_DATA"
+  ],
+  "independent": [
+    "both executions finished; both failed collector-inclusive 5s supervisor gate",
+    "304 paths, 250 stable inode observations, 29 reused generations per mode; not full history"
+  ],
+  "waits": [
+    "5/8 planned windows available; 10 direct wait4 returns matched creator, child PID and terminal status. 18 mutation rejections per available window.",
+    "Old spawn_main -9, fresh 0; resource_tracker 0. Tracker wait entered after receipt creation. Entry time is not return time.",
+    "Independent whole tree: 18/21 creator waits per mode. Three SIGKILL children of killed old spawn_main unmatched per mode. No claim about reaping beyond captured tasks."
+  ],
+  "gates": {
+    "cycles": {
+      "16985969733.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 122236894470,
+            "mode": "normal",
+            "supervisor_excess_ns": 206800470,
+            "supervisor_inclusive_ns": 5206800470
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 123229591973,
+            "mode": "optimized",
+            "supervisor_excess_ns": 344943973,
+            "supervisor_inclusive_ns": 5344943973
+          }
+        ],
+        "stopped": true
+      },
+      "16988050435.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "excess_us": 47570,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "coverage": [
+    {
+      "closure": "HOLD",
+      "creator_waits": 18,
+      "edges": 21,
+      "empty": 13337,
+      "mode": "normal",
+      "old": 8362,
+      "outside_trace": "NO_DATA",
+      "unmatched": [
+        8364,
+        8365,
+        8366
+      ]
+    },
+    {
+      "closure": "HOLD",
+      "creator_waits": 18,
+      "edges": 21,
+      "empty": 13403,
+      "mode": "optimized",
+      "old": 8667,
+      "outside_trace": "NO_DATA",
+      "unmatched": [
+        8668,
+        8669,
+        8670
+      ]
+    }
+  ],
+  "sources": {
+    "R51JJoin.py": "ccf66e98207f0dbeea33c804bfd25722b4be7289",
+    "R51JGates.py": "45c0610da255ed54d3623ddd081498499f0367d6",
+    "R51JBind.py": "64130e62fc74c4762b2ba567a71e70c7227a04d1",
+    "R51JChildren.py": "1cfbea10a71e5128049873fe202932dade6435df",
+    "R51JCost.py": "3f47a1ff081f8aec49585e2fd94f6cf34cb7f8a1",
+    "R51G2AccessAudit.py": "3239639c27771d5c83bc14a283f8595562fe53c0",
+    "R51JRefusal.py": "0ff823952734a8065fc714595a6328fc486c1bfa",
+    "R51G2SampleAudit.py": "a276866846ec09fbae544bf0962b28e86d9b38d7",
+    "R51JRoles.py": "75eb312b2af6718f460a7f6523b6b79dd0abe05f",
+    "R51JDrain.c": "19f8f8fb4dc8696c10d7ac9383aa1d150e9245f0",
+    "R51JTree.py": "d8bd32a73afa46feed67dc06dfde5411e34eafaa"
+  },
+  "reports_sha256": {
+    "join": "1e60ee7efad8af5ac9ff2b4386bf5277e5df1b86c3e680bca85aed3e4742f4c4",
+    "gates": "736493417d21f4791f612e3ac71c4fdab2812aaa77e8f4061cd189a310e08b33",
+    "bind": "e3b6efeaaf6767d2ea153ebf5f23811ff10923efd0b846b4feee7fefc9ec0e82",
+    "children": "478c5af71aebba9352ed06336616a4753788e2d3835f6360d11944a1a2d6a812",
+    "cost": "4a231fec3ba5b5abc6fb9f6b623781e1492b0918893b4ca1ea6d6d474b4cdced",
+    "access": "3af77ca6d4e5f0a960e9f18a69140a79b3db4df23f08d8a43340c2f57323caad",
+    "refusal": "2739b4eb68151e1f56588742346890565339332ab247eb247e6b93744dc3f504",
+    "tree": "9b9b6eefbeb0017375d404b6750a9c98d50c61192b3b7400206b990e54c004d4"
+  },
+  "outstanding": [
+    "supervisor and cycle budgets; no causal speedup established",
+    "out-of-trace reaping and final descendant CPU",
+    "all versions and bytes at read time, inherited FD and other channels, kernel clocks and randomness, unexecuted paths"
+  ],
+  "next": "Measure wait polling and monitoring costs separately; check pre-existing reaper visibility before any intervention. Keep failed observations and fixed limits.",
+  "runs": [
+    {
+      "id": 49774408463,
+      "head": "25d9c0ec7c8421ab5b4d7caecf291b129d6c9319",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153341112618,
+          "probe",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16986279946,
+          "role-control",
+          1308,
+          "sha256:95f7df0d05d81ba4f994de38ac0792d179878c415f5f297f39fbefd3ad08f46b"
+        ]
+      ]
+    },
+    {
+      "id": 49774564684,
+      "head": "52e256470d65dd84350cc36db57c33339c23609a",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153341657722,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153341658243,
+          "service (independent)",
+          "success"
+        ],
+        [
+          153346370002,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988050435,
+          "cycle-sandbox",
+          754735,
+          "sha256:9aec34a5619ea6d3b18baae6f0b532d74e5daf5d6924acabbb962ad9ae1086b8"
+        ],
+        [
+          16985969733,
+          "cycle-independent",
+          1771076,
+          "sha256:679cf6f4bd9b8012fc53063f498ea0304f064aaa0bb532553f165893553eaed0"
+        ]
+      ]
+    },
+    {
+      "id": 49776238329,
+      "head": "02f10cf4bf1816a21a392380d783829813c677ad",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153347467374,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16987646315,
+          "r51j-replay",
+          16932,
+          "sha256:932c61794057a4553e07782d760e241efaf8588871d10e59c31696b48c911fbf"
+        ]
+      ]
+    },
+    {
+      "id": 49776412686,
+      "head": "04c52ad2bb8922b397860855920d3478e546ab12",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153348072651,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16988211529,
+          "r51j-tree",
+          614,
+          "sha256:598a1c8059c32ba59c3aeb56f909bcf0ed9d8e73d439c076583ccaa1608049e1"
+        ]
+      ]
+    }
+  ],
+  "verification": "Five new workflow archives checked for SHA-256 and CRC; all sixteen replay reports matched local bytes. Diagnostic only.",
+  "main_reobserved": "17a5c477b5875279f765ec75b4cc42fe840cce36"
+}
