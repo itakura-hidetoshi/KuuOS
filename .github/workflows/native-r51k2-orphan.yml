@@ -1,0 +1,44 @@
+name: R51K2 isolated adoption and immutable profile diagnostics
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51k2-orphan.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    steps:
+      - run: |
+          mkdir "$RUNNER_TEMP/reports"
+          python3 -I -B - <<'PY' > "$RUNNER_TEMP/reports/profile.json"
+          import hashlib,pathlib,json
+          pins={"/etc/gitconfig":"3a75c2f2a2c532ce0f66c163c48cdca7a1c426c052286b40039b880aedfb50a3","/etc/ld.so.cache":"e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}
+          print(json.dumps({k:hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest() for k in pins},sort_keys=True))
+          PY
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/r51
+          test $(git hash-object R51K2Driver.py) = 2f264bdb8e0badb027c5e11b9b6d75c519c3e10e
+          test $(git hash-object R51K2Probe.py) = 7c5e700127f76b38044927669d91205a1e3ad318
+          test $(git hash-object R51K2Orphan.py) = bb53048c6ed0af7262f96b1c3ac2032ea46bae97
+          for n in Probe Orphan; do
+            python3 -I -B R51K2$n.py R51K2Driver.py > "$RUNNER_TEMP/reports/$n.json"
+            python3 -I -O -B R51K2$n.py R51K2Driver.py > "$RUNNER_TEMP/reports/$n-O.json"
+            cmp "$RUNNER_TEMP/reports/$n.json" "$RUNNER_TEMP/reports/$n-O.json"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: diagnostic-${{ matrix.role }}
+          path: ${{ runner.temp }}/reports
