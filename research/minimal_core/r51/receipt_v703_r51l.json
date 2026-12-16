@@ -1,0 +1,583 @@
+{
+  "stage": "R51L",
+  "prior": "ab98b76e8ef27fafc8251695fbb22bbe2aabb7ff",
+  "main_tested": "bc82b74272c14bfc404efef087ae552df0c344b8",
+  "live": "FAILURE",
+  "full_closure": "HOLD",
+  "production": false,
+  "comparison": "SKIPPED",
+  "interval_ms": 20,
+  "limits_seconds": {
+    "cycle": 180,
+    "supervisor": 5
+  },
+  "first_attempt": [
+    [
+      153373424572,
+      "failure"
+    ],
+    [
+      153373425377,
+      "failure"
+    ],
+    [
+      153376909965,
+      "skipped"
+    ]
+  ],
+  "preflight": "sandbox mount profile rejected; only sandbox retried; independent CPU refusal retained. Both measured traces match profile A.",
+  "findings": [
+    "46,886 successful scoped waitpid calls reconciled by count with wait4 traces. Includes outer monitor and available inner worker windows, not all waits. No individual duration inference.",
+    "Each completed sandbox mode also has one empty inner wait before fresh birth outside the two measurement windows. Preserved separately. Seven other inner consumed waits per mode.",
+    "Sandbox: both completed traces failed supervisor budget. Independent: cycle CPU refusal 180048890 us before collector. Interrupted payload assertion; no certification of IPC or missing fresh/optimized windows.",
+    "Nine old descendants show release, no external reaper identity. Fresh six have traceable creator waits. Snapshot does not prove full lifetime history.",
+    "Batched readiness retains post-read liveness checks. Cross-run CPU comparison cannot establish speedup."
+  ],
+  "open": [
+    "same-root independent cycle and supervisor budgets",
+    "unobserved adoption and final accounting",
+    "all temporary versions and read contents, FD history and communication channels, clocks and randomness, unexecuted paths"
+  ],
+  "report_sha256": {
+    "Join": "5ef564f2c34a2067e48723bac6b24628bdc9e0d5a9f68d950aaef41769a314fc",
+    "Life": "21dc6729c095c3ef6b991f12adae67931c5a2ce7671904d61e96ef4c7ae3f533",
+    "Profile": "b2c7d26a016e8f4915e9e371d145ed94808564ec2d9beab34cf2a6e82cd1d216",
+    "Gates": "6290440006b1f1ec30d44a197c29d2f69bc177010fd6edddf2f67342f3be07b3",
+    "Cost": "4ab752987edddadfa029ba1c62235fecbe192715af32af2cae5481f03866ba14",
+    "Bind": "10aee7d4464384ad97533cef448bf1a060bb4b927013b7ec30bf72fba7c25957",
+    "Children": "e09575adf1a820e77b36211f579ce408d784e67a7882205e8f6652f5b1f1abe5"
+  },
+  "replay": "SUCCESS; all 14 outputs byte-equal; downloaded live and replay ZIP SHA-256 and CRC checked",
+  "Life": {
+    "16993008068.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            8576
+          ],
+          "sample": [
+            4976,
+            1389693853
+          ],
+          "waitpid": [
+            4976,
+            4975,
+            133545971,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8619,
+          8620,
+          8621
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "observed_parents": [
+          [
+            8618
+          ],
+          [
+            8618
+          ],
+          [
+            8618
+          ]
+        ],
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8611,
+        "waits": {
+          "8619": [],
+          "8620": [],
+          "8621": []
+        }
+      },
+      {
+        "coverage": "NO_DATA",
+        "kind": "fresh",
+        "mode": "normal"
+      }
+    ],
+    "16994195373.zip": [
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9254
+          ],
+          "sample": [
+            3889,
+            1055236712
+          ],
+          "waitpid": [
+            3889,
+            3888,
+            77020405,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8402,
+          8403,
+          8404
+        ],
+        "kind": "old",
+        "mode": "normal",
+        "observed_parents": [
+          [
+            8401
+          ],
+          [
+            8401
+          ],
+          [
+            8401
+          ]
+        ],
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8394,
+        "waits": {
+          "8402": [],
+          "8403": [],
+          "8404": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9254
+          ],
+          "sample": [
+            8034,
+            2347240121
+          ],
+          "waitpid": [
+            8034,
+            8032,
+            163241158,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8424,
+          8425,
+          8426
+        ],
+        "kind": "fresh",
+        "mode": "normal",
+        "observed_parents": [
+          [
+            8423
+          ],
+          [
+            8423
+          ],
+          [
+            8423
+          ]
+        ],
+        "reaper": 8423,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8394,
+        "waits": {
+          "8424": [
+            [
+              8423,
+              0
+            ]
+          ],
+          "8425": [
+            [
+              8423,
+              0
+            ]
+          ],
+          "8426": [
+            [
+              8423,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9353
+          ],
+          "sample": [
+            3942,
+            1195913908
+          ],
+          "waitpid": [
+            3942,
+            3941,
+            80817558,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8709,
+          8710,
+          8711
+        ],
+        "kind": "old",
+        "mode": "optimized",
+        "observed_parents": [
+          [
+            8708
+          ],
+          [
+            8708
+          ],
+          [
+            8708
+          ]
+        ],
+        "reaper": "NO_DATA",
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8701,
+        "waits": {
+          "8709": [],
+          "8710": [],
+          "8711": []
+        }
+      },
+      {
+        "cumulative": {
+          "poll": [
+            3,
+            9353
+          ],
+          "sample": [
+            8094,
+            2413600712
+          ],
+          "waitpid": [
+            8094,
+            8092,
+            165057403,
+            0
+          ]
+        },
+        "events": [
+          17,
+          17,
+          17
+        ],
+        "kids": [
+          8726,
+          8727,
+          8728
+        ],
+        "kind": "fresh",
+        "mode": "optimized",
+        "observed_parents": [
+          [
+            8725
+          ],
+          [
+            8725
+          ],
+          [
+            8725
+          ]
+        ],
+        "reaper": 8725,
+        "rejected": 3,
+        "released": 3,
+        "supervisor": 8701,
+        "waits": {
+          "8726": [
+            [
+              8725,
+              0
+            ]
+          ],
+          "8727": [
+            [
+              8725,
+              0
+            ]
+          ],
+          "8728": [
+            [
+              8725,
+              0
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "Profile": {
+    "fixtures": {
+      "16987667493.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      },
+      "16988651326.zip": {
+        "fresh": {
+          "adopted": 0,
+          "adopted_by_init": 0,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        },
+        "old": {
+          "adopted": 3,
+          "adopted_by_init": 3,
+          "events": [
+            17,
+            17,
+            17
+          ],
+          "outside_wait": "NO_DATA"
+        }
+      }
+    },
+    "live": {
+      "16993008068.zip": {
+        "boot": "18f95ed0-c52b-4fba-9f57-3904d36d63b1",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "inner_full": "NO_DATA",
+            "inner_old": {
+              "calls": 4976,
+              "empty": 4975,
+              "other_waits": 0,
+              "thread_ns": 133545971
+            },
+            "mode": "normal",
+            "outer_wait": {
+              "calls": 9242,
+              "empty": 9241,
+              "other_waits": 1,
+              "thread_ns": 252798789
+            },
+            "refusal": "CPU_BUDGET",
+            "rejected": 12,
+            "sample_prefix": [
+              4976,
+              1389693853
+            ]
+          }
+        ]
+      },
+      "16994195373.zip": {
+        "boot": "f36d13ed-6698-4756-98e2-19adb2b88849",
+        "closure": "HOLD",
+        "profile": "A",
+        "rows": [
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 8033,
+            "inner_us": 3787986,
+            "inner_wait": {
+              "calls": 8034,
+              "empty": 8032,
+              "other_waits": 0,
+              "thread_ns": 163241158
+            },
+            "mode": "normal",
+            "monitor_us": 1674711,
+            "outer_wait": {
+              "calls": 8242,
+              "empty": 8241,
+              "other_waits": 1,
+              "thread_ns": 169646491
+            },
+            "outside_empty_us": [
+              1797420351587516
+            ],
+            "python_poll": [
+              3,
+              9254
+            ],
+            "rejected": 12,
+            "sample_calls": 8034,
+            "sample_ns": 2347240121,
+            "traced_wait_count": 8042
+          },
+          {
+            "all_wait_cpu": "NO_DATA",
+            "empty": 8093,
+            "inner_us": 3897373,
+            "inner_wait": {
+              "calls": 8094,
+              "empty": 8092,
+              "other_waits": 0,
+              "thread_ns": 165057403
+            },
+            "mode": "optimized",
+            "monitor_us": 1748805,
+            "outer_wait": {
+              "calls": 8298,
+              "empty": 8297,
+              "other_waits": 1,
+              "thread_ns": 169912378
+            },
+            "outside_empty_us": [
+              1797420533486062
+            ],
+            "python_poll": [
+              3,
+              9353
+            ],
+            "rejected": 12,
+            "sample_calls": 8094,
+            "sample_ns": 2413600712,
+            "traced_wait_count": 8102
+          }
+        ]
+      }
+    }
+  },
+  "Gates": {
+    "cycles": {
+      "16993008068.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "excess_us": 48890,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      },
+      "16994195373.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 161180996890,
+            "mode": "normal",
+            "supervisor_excess_ns": 2114762890,
+            "supervisor_inclusive_ns": 7114762890
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 162716453691,
+            "mode": "optimized",
+            "supervisor_excess_ns": 2289419691,
+            "supervisor_inclusive_ns": 7289419691
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "runs": [
+    {
+      "id": 49783767552,
+      "head": "ddb44694b3b6d362747e61148c9e677bc6192560",
+      "jobs": [
+        [
+          153377135979,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153377139686,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153382867180,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16994195373,
+          "cycle-sandbox",
+          "sha256:81f86859e3675bb22f6771b58e6834532560cb053fcf8d59ac75436e42382a0d"
+        ],
+        [
+          16993008068,
+          "cycle-independent",
+          "sha256:a7a656484b7be3db3fec034fc7fdb1d0cd4ff572d30ba1492f01f412a8573a40"
+        ],
+        [
+          16992562977,
+          "cycle-sandbox",
+          "sha256:25b42e3d9ebc5bfb7f884c02a70f6d855140e308dbc5932133596b9f56d749dd"
+        ]
+      ]
+    },
+    {
+      "id": 49786829661,
+      "head": "f81fa1a673206d109bf821337689ae5fd02c1ca1",
+      "jobs": [
+        [
+          153383940271,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16994935323,
+          "r51l-replay",
+          "sha256:0f433f24d667c08b09d489bb6b773c9dac31187e00d0ed0d97193e64637bd1c7"
+        ]
+      ]
+    }
+  ],
+  "main_reobserved": "4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b"
+}
