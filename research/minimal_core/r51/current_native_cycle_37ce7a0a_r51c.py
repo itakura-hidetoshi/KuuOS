@@ -1,0 +1,518 @@
+"""Research-only R65 current-root harness. Historical checks retain original roots.
+Copyright Hidetoshi Itakura / 板倉英俊. No production permission.
+"""
+import hashlib,importlib.util,os,sys,shutil,json,types
+from pathlib import Path
+MAIN='37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025'
+TREE='07c7f3f3772639ec873d1ef9ac0103ae2619dc62'
+HERE=Path(__file__).resolve()
+base=HERE.parent
+current=base/'current-root'
+old=base/'r64-canonical'
+fixed=base/'r64-fixed'
+out=base/'r64-evidence'
+re=out/'reexecution'
+d='research/minimal_core/integration/'
+src=current/d/'r65_bounded_whole_cycle_native_r6.py'
+b=src.read_bytes()
+if hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()!='bb303d47f3c80d37e4bef189d1d7df483e088b41':
+    raise ValueError('r6 source')
+spec=importlib.util.spec_from_file_location('original_r6',src)
+v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+v.HERE=HERE
+need=v.need
+
+def target(m):
+    need(m.MAIN64==v.EXECUTION_MAIN and m.TREE64=='eb12826b3ea259e30d17fd4135be8b514cb11166','historical pins')
+    m.MAIN64,m.TREE64=MAIN,TREE
+    return m
+
+def validate():
+    h=v.load(fixed/d/v.R64_SOURCE,v.R64_BLOB,'historical')
+    h.canonical_check(old)
+    r=target(v.load(current/d/v.R64_SOURCE,v.R64_BLOB,'current'))
+    r.canonical_check(current)
+    for p in ('runtime','research/minimal_core'):
+        diff=v.git(current,'diff','--no-renames','--name-status',v.EXECUTION_MAIN,MAIN,'--',p).decode().splitlines()
+        need(all(row.startswith('A\t') for row in diff),'nonadditive:'+p+str(diff[:3]))
+    return r
+
+def bind():
+    r=validate()
+    historical=v.read(re/'r64-binding.json')
+    need(historical['root']==str(old) and historical['canonical_main']==v.EXECUTION_MAIN and historical['verification_head']==os.environ['GITHUB_SHA'],'historical binding')
+    inventory=v.read(re/'candidate-fixture-inventory.json')
+    r.fixtures(old,re)
+    for n in inventory:
+        a=old/n; z=current/n
+        need(z.resolve().is_relative_to(current) and not z.is_symlink(),'path')
+        if not z.exists():
+            z.parent.mkdir(parents=True,exist_ok=True)
+            with z.open('xb') as f:f.write(a.read_bytes())
+            z.chmod(inventory[n]['mode'])
+    r.fixtures(current,re)
+    r.canonical_check(current)
+    (re/'r64-binding.json').rename(re/'historical-r64-binding.json')
+    r.put(re,'r64-binding.json',dict(historical,canonical_main=MAIN,canonical_tree=TREE,root=str(current),historical_source=v.EXECUTION_MAIN))
+    print('CURRENT_FIXTURES',len(inventory),MAIN,flush=True)
+
+def finish(repo):
+    r=validate()
+    r.finish(fixed,base/'r64-r62-fixed',current,re)
+    # R6/R3 historical parent comparisons still use the actual historical checkout.
+    # The separately bound R2 resource audit reads the NEW raw service trace.
+    original=v.r2_at
+    def r2_at(p):
+        m=original(p)
+        def load(path,sha,name):
+            mod=m.load(path,sha,name)
+            if name=='raw_wire_independent':
+                need(mod.MAIN==v.EXECUTION_MAIN and sha==m.R64I_BLOB,'raw oracle pin')
+                mod.MAIN,mod.TREE=MAIN,TREE
+            return mod
+        env=dict(m.finish.__globals__,load=load,FIXED_MAIN=MAIN,FIXED_TREE=TREE)
+        # canonical_relation uses its own original globals and historical worktree.
+        m.finish=types.FunctionType(m.finish.__code__,env)
+        return m
+    v.r2_at=r2_at
+    v.finish(repo,base/'r65-r2-fixed',fixed,old,out)
+    row=v.read(out/'r65-r6-result.json')
+    need(row['fixed_execution_main']==MAIN and row['fixed_execution_tree']==TREE and row['whole_cycle_budget_certified'] is True,'current result')
+    for kind,sub in [('old','crash'),('fresh','fresh')]:
+        for mode in ('normal','optimized'):
+            folder=re/'replay'/sub
+            m=v.read(folder/f'reuse-{kind}-{mode}.json')
+            need(m['decoded']['replayed'] is True and m['typed_seal']['checked']>0 and m['driver']==v.blob(HERE.read_bytes()) and m['boot']==v.boot() and m['pid']==v.read(folder/f'r65-r6-history-{mode}.json')['pid'] and m['products']['full_replay'] is True and m['products']['hits']>0 and m['products']['refused']==4,'reuse binding')
+    validate().fixtures(current,re)
+    result=dict(status='CURRENT_ROOT_BOUNDED_NATIVE_PASS',main=MAIN,tree=TREE,historical_parent=v.EXECUTION_MAIN,
+       historical_relation_fields_only=['main_relation','observed_new_main_relation'],harness=os.environ['GITHUB_SHA'],
+       historical_artifacts=16,fixtures=17416,raw_result_sha256=v.h((out/'r65-r6-result.json').read_bytes()),
+       projection={k:row[k] for k in ('actual_stale_request_refusals','actual_new_completed_operations','old_completion_receipts','actual_whole_cycle_budget_passes','actual_nested_fault_refusals','normal_optimized_semantics_exact')},
+       boot_hash=v.h(v.boot().encode()),production_activation=False,execution_permission=False)
+    v.put(out/'current.json',result)
+    print(json.dumps(result))
+import ast,importlib,threading
+from contextlib import contextmanager,ExitStack
+pins={4:'a54067c4b099fdf31d8326002edad07befa1d548',9:'f408431172fb1a479fe1a533442d57fc65ac8db8',11:'211c09e35a1d7aba4e291ae03a673cef8fc86ca7',12:'557b640368dd8449191c50ba9f50492822442e48',13:'dc8119ad59ea0cebceb6135ccd13fcc3e63e6f40',14:'93bb231dd534d9302264acf775f5b4c219ecc4c4',15:'9027b2760a307deb3fed3d275c17295493e70bf3',16:'a7dde00384758269927166724dc8602bea1c3c93'}
+class Serial:
+    """Only pinned checkpoint JSON encoders, ordered typed keys, invocation-local."""
+    def __init__(self,fn):
+        self.fn=fn; self.owner=(os.getpid(),threading.get_ident())
+        self.table={};self.bytes=self.hits=self.misses=self.checked=0
+    def __call__(self,x):
+        if type(x) is not dict or self.owner!=(os.getpid(),threading.get_ident()):return self.fn(x)
+        try:key=v.fast_key(x)
+        except (TypeError,ValueError,v.pickle.PicklingError,RecursionError,OverflowError):return self.fn(x)
+        if key in self.table:
+            self.hits+=1
+            if self.hits%128==1:
+                need(self.table[key]==self.fn(x),'encoder replay');self.checked+=1
+            return self.table[key]
+        b=self.fn(x);self.misses+=1
+        if len(self.table)<512 and self.bytes+len(b)+len(key)<=16777216:
+            v.verify_encoding(key)
+            self.table[key]=b;self.bytes+=len(b)+len(key)
+        return b
+    def audit(self):
+        need(self.checked and self.hits,'encoder coverage')
+        for b in self.table.values():
+            need(self.fn(json.loads(b))==b,'canonical replay')
+        return dict(hits=self.hits,misses=self.misses,checked=self.checked,entries=len(self.table),bytes=self.bytes)
+def checkpoint(root,undo,pinned):
+    encoders=[]
+    for suffix,pin in [('_r16','6b303bd11fc80d44c106da664204677c442d54d4'),('_r21_r2','35e8e39b928e90feea07fa715146895b54ed171d'),('_r21_r5','ba3506b644f1a5b7d805d5a6d5fd2d301649b1ca')]:
+        m=importlib.import_module('runtime.kuuos_minimal_core_reassembly_v9'+suffix)
+        pinned(m,pin)
+        undo.callback(setattr,m,'seal',m.seal)
+        m.seal=Serial(m.seal);encoders.append(m.seal)
+    return encoders
+
+import marshal
+class Decode:
+    """Only JSON trees produced here are marshalled. No external marshal input."""
+    def __init__(self):
+        self.owner=(os.getpid(),threading.get_ident())
+        self.table={}
+        self.hits=self.size=self.checks=0
+    def __getattr__(self,n):return getattr(json,n)
+    def loads(self,s,*args,**kw):
+        if type(s)!=bytes or args or kw or not 64<=len(s)<=2097152 or self.owner!=(os.getpid(),threading.get_ident()):
+            return json.loads(s,*args,**kw)
+        if s in self.table:
+            x=marshal.loads(self.table[s])
+            self.hits+=1
+            if self.hits%128==1:
+                need(v.fast_key(x)==v.fast_key(json.loads(s)),'typed JSON replay')
+                self.checks+=1
+            return x
+        x=json.loads(s)
+        if len(self.table)<128:
+            try:b=marshal.dumps(x,2)
+            except (ValueError,OverflowError,RecursionError):return x
+            cost=len(s)+len(b)
+            if self.size+cost<=16777216:
+                need(v.fast_key(marshal.loads(b))==v.fast_key(x),'typed JSON roundtrip')
+                self.table[s]=b;self.size+=cost
+        return x
+    def audit(self):
+        for s,b in self.table.items():
+            need(v.fast_key(marshal.loads(b))==v.fast_key(json.loads(s)),'decoded replay')
+        need(self.checks and self.hits,'decoder coverage')
+        return dict(entries=len(self.table),hits=self.hits,bytes=self.size,periodic=self.checks,replayed=True)
+
+def extend(undo,pinned):
+    import lifecycle_common as core
+    pinned(core,'2724d61bf605936d6fed48715a5c9215791dc265')
+    decoder=Decode()
+    for suffix,pin in [('_r16','6b303bd11fc80d44c106da664204677c442d54d4'),('_r21_r5','ba3506b644f1a5b7d805d5a6d5fd2d301649b1ca'),('_r21_r4',pins[4]),('_r21_r9',pins[9])]:
+        m=importlib.import_module('runtime.kuuos_minimal_core_reassembly_v9'+suffix)
+        pinned(m,pin)
+        need(m.json is json,'JSON binding')
+        undo.callback(setattr,m,'json',json);m.json=decoder
+    undo.callback(setattr,core,'seal',core.seal)
+    core.seal=Serial(core.seal)
+    import terminal_read as tr,bound_archive as ba
+    pinned(tr,'a98d3a45974c503e73422b000c701b77ae1f207c')
+    pinned(tr.r22,'35a6230a7609af6a41a752a23166ef67fa2016f9')
+    common=Serial(ba.seal)
+    for m in [tr,tr.r22]:
+        need(m.json is json,'historical JSON binding')
+        undo.callback(setattr,m,'json',json);m.json=decoder
+    for i,blob in pins.items():
+        m=importlib.import_module('runtime.kuuos_minimal_core_reassembly_v9_r21_r'+str(i))
+        pinned(m,blob)
+        need(m.seal is ba.seal,'shared canonical codec')
+        undo.callback(setattr,m,'seal',m.seal);m.seal=common
+        if i>=11:
+            need(m.json is json,'product JSON binding')
+            undo.callback(setattr,m,'json',json);m.json=decoder
+    return decoder,core.seal,common
+
+class Products:
+    def __init__(self,distill,codec):
+        self.d,self.c=distill,codec
+        self.restore,self.unpack=distill.restore,codec.unpack
+        self.owner=(os.getpid(),threading.get_ident())
+        self.table={};self.hits=self.misses=self.size=self.checked=0
+    def original(self,b,p,q,bridge,roots):
+        image=self.d.restore(b,p,q)
+        return {k:self.c.unpack(image,bridge+'/'+k,h) for k,h in roots.items()}
+    def __call__(self,b,p,q,bridge,roots):
+        if (self.owner!=(os.getpid(),threading.get_ident()) or self.d.restore is not self.restore or self.c.unpack is not self.unpack or
+            type(b)!=bytes or type(roots)!=dict or not all(type(x)==str for x in (p,q,bridge,*roots,*roots.values()))):
+            return self.original(b,p,q,bridge,roots)
+        key=(b,p,q,bridge,tuple(roots.items()))
+        if key in self.table:
+            self.hits+=1
+            result=dict(self.table[key])
+            if self.hits%128==1:
+                need(result==self.original(b,p,q,bridge,roots),'periodic reconstruction')
+                self.checked+=1
+            return result
+        value=self.original(b,p,q,bridge,roots)
+        self.misses+=1
+        cost=len(b)+sum(map(len,value.values()))+len(bridge)+len(p)+len(q)+sum(len(k)+len(h) for k,h in roots.items())
+        if len(self.table)<64 and self.size+cost<=33554432 and all(type(x)==bytes for x in value.values()):
+            self.table[key]=tuple(value.items());self.size+=cost
+        return value
+    def audit(self):
+        need(self.hits and self.checked and self.table,'actual product reuse')
+        for (b,p,q,t,items),saved in self.table.items():
+            need(tuple(self.original(b,p,q,t,dict(items)).items())==saved,'full original replay')
+        before=len(self.table)
+        for args in [(b+b' ',p,q,t,dict(items)),(b,p,'bad',t,dict(items)),(b,'bad',q,t,dict(items)),(b,p,q,t,{items[0][0]:'bad'})]:
+            try:self(*args)
+            except ValueError:pass
+            else:raise ValueError('changed input accepted')
+        need(before==len(self.table),'cached failure')
+        return dict(entries=before,hits=self.hits,misses=self.misses,periodic=self.checked,bytes=self.size,refused=4,full_replay=True)
+
+@contextmanager
+def reuse(root,metrics):
+    def pinned(m,h):
+        p=Path(m.__file__).resolve();b=p.read_bytes()
+        need(p.is_relative_to(root) and v.blob(b)==h,'source '+str(p))
+        return b
+    import bound_archive as ba
+    from research.minimal_core.memoryos import distill_history as dist
+    from research.minimal_core.r23 import memory_image as codec
+    pinned(ba,'d7d6f9d57e137c7df95295cef59a5a909a850bc2')
+    pinned(dist,'92e5a0c41d56f3ebe910813ec6c2b3575ba1cb17')
+    pinned(codec,'558ea0c5707d87ec90b36b8e6944f6f909f1cfce')
+    products=Products(dist,codec);memo=v.ByteDigestMemo(ba.sha)
+    with ExitStack() as undo:
+        for i,h in pins.items():
+            m=importlib.import_module('runtime.kuuos_minimal_core_reassembly_v9_r21_r'+str(i))
+            b=pinned(m,h)
+            if i in (4,9):
+                need(m.sha is ba.sha,'SHA binding')
+                undo.callback(setattr,m,'sha',m.sha);m.sha=memo
+                continue
+            need(m.distill is dist and m.codec is codec and not hasattr(m,'_exact_products'),'module binding')
+            fn=m.read_product
+            node=next(n for n in ast.parse(b).body if isinstance(n,ast.FunctionDef) and n.name=='read_product')
+            block=next(n for n in node.body if isinstance(n,ast.With)).body
+            j=next(j for j,n in enumerate(block) if isinstance(n,ast.Assign) and ast.unparse(n.targets[0])=='image')
+            first,second=block[j:j+2]
+            need(ast.unparse(first.value.func)=='distill.restore' and isinstance(second.value,ast.DictComp) and ast.unparse(second.value.value.func)=='codec.unpack','pure segment')
+            roots=second.value.generators[0].iter.func.value
+            second.value=ast.Call(ast.Name('_exact_products',ast.Load()),first.value.args+[ast.parse('bridge.pin',mode='eval').body,roots],[])
+            del block[j]
+            ns={};exec(compile(ast.fix_missing_locations(ast.Module([node],[])),m.__file__,'exec'),m.__dict__,ns)
+            undo.callback(delattr,m,'_exact_products');m._exact_products=products
+            undo.callback(setattr,fn,'__code__',fn.__code__);fn.__code__=ns['read_product'].__code__
+        encoders=checkpoint(root,undo,pinned)
+        decoder,extra,common=extend(undo,pinned)
+        try:yield products
+        finally:metrics.update(shared_seal=common.audit(),decoded=decoder.audit(),typed_seal=extra.audit(),encoders=[e.audit() for e in encoders],products=products.audit(),digests=memo.audit())
+
+# Reuse descriptors for the unreaped direct worker only. Every sample
+# seeks and rereads all three fields. Descendants use pidfd-guarded descriptors with live rereads.
+# No file content, counter value or membership result is cached.
+base_meter=v.optimize_meter
+def meter(fn,root):
+    base_meter(fn,root)
+    g=fn.__globals__
+    prior=g['identity']
+    channels={}
+    import select
+    guards={}
+    def retire(pid):
+        if pid in guards:os.close(guards.pop(pid))
+        for field in ('stat','cmdline','cgroup'):
+            fd=channels.pop((pid,field),None)
+            if fd is not None:os.close(fd)
+    # Only reuse descriptors within one live R37 cgroup. Seek and read
+    # kernel state on each iteration. Original initial/final reads stay fresh.
+    active={}
+    original_table=g['table']
+    def read_active(path):
+        if path not in active:
+            active[path]=v.io.FileIO(path,'r')
+        f=active[path]
+        need(os.fstat(f.fileno()).st_ino==os.stat(path).st_ino,'cgroup file identity')
+        f.seek(0)
+        return f.readall().decode()
+    def table(path):
+        if path.name!='cpu.stat' or path.parent/'cgroup.procs' not in active:
+            return original_table(path)
+        rows={}
+        for line in read_active(path).splitlines():
+            k,value=line.split()
+            need(k not in rows and value.isdecimal(),'r37_counter_domain')
+            rows[k]=int(value)
+        return rows
+    g['table']=table
+    def close():
+        while active:active.popitem()[1].close()
+        while guards:os.close(guards.popitem()[1])
+        while channels:os.close(channels.popitem()[1])
+    def read(pid,field):
+        key=(pid,field)
+        if key not in channels:
+            channels[key]=os.open('/proc/%d/%s'%(pid,field),os.O_RDONLY|os.O_CLOEXEC)
+        fd=channels[key]
+        os.lseek(fd,0,os.SEEK_SET)
+        data=os.read(fd,8192)
+        while True:
+            chunk=os.read(fd,8192)
+            if not chunk:return data
+            data+=chunk
+    def direct(pid):
+        stat=read(pid,'stat').decode().rsplit(')',1)[1].split()
+        return dict(pid=pid,start_ticks=int(stat[19]),ppid=int(stat[1]),
+                    cgroup=read(pid,'cgroup').decode().strip(),argv_sha256=g['h'](read(pid,'cmdline')))
+    try:
+        for _ in range(2):need(direct(os.getpid())==prior(os.getpid()),'proc replay')
+    finally:close()
+    checks=0
+    child_checks=0
+    def live(pid):
+        return not select.select([guards[pid]],[],[],0)[0]
+    def descendant(pid):
+        nonlocal child_checks
+        if pid in guards and not live(pid):retire(pid)
+        if pid not in guards:
+            if len(guards)>=64:return prior(pid)
+            guards[pid]=os.pidfd_open(pid,0)
+        try:
+            row=direct(pid)
+            if not live(pid):
+                retire(pid)
+                return prior(pid)
+            child_checks+=1
+            if child_checks==1 or child_checks%128==0:
+                fresh=prior(pid)
+                if not live(pid):
+                    retire(pid)
+                    return prior(pid)
+                need(row==fresh or direct(pid)==fresh,'descendant live replay')
+            return row
+        except (FileNotFoundError,ProcessLookupError):
+            retire(pid)
+            return prior(pid)
+    def sample(group,identities,rootpid):
+        nonlocal checks
+        pids=read_active(group/'cgroup.procs').split()
+        current_pids=set(map(int,pids))
+        for gone in guards.keys()-current_pids:retire(gone)
+        expected='0::/'+group.name
+        for value in pids:
+            pid=int(value)
+            try:
+                if pid==rootpid:
+                    row=direct(pid)
+                    need((pid,row['start_ticks']) in identities,'direct worker changed')
+                    checks+=1
+                    if checks%128==0:
+                        fresh=prior(pid)
+                        need(row==fresh or direct(pid)==fresh,'live proc disagreement')
+                else:row=descendant(pid)
+            except (FileNotFoundError,ProcessLookupError):continue
+            need(row['cgroup']==expected,'r37_membership_mismatch')
+            key=(pid,row['start_ticks'])
+            if key not in identities or pid!=rootpid:identities[key]=row
+    original_populated=g['populated']
+    def populated(group):
+        value=original_populated(group)
+        if not value:close()
+        return value
+    g['populated']=populated
+    g['sample']=sample
+v.optimize_meter=meter
+
+original_adapt=v.adapt_cache
+observations={}
+def wrap(module,root,records):
+    original_adapt(module,root,records)
+    installed=module.install
+    @contextmanager
+    def guarded(p):
+        with reuse(root,observations),installed(p) as mm:yield mm
+    module.install=guarded
+v.adapt_cache=wrap
+if __name__=='__main__':
+    op=sys.argv[1]
+    if op=='bind':bind()
+    elif op=='boundary':validate().boundary(current,re,sys.argv[2])
+    elif op=='finish':finish(Path(sys.argv[2]).resolve())
+    elif op in ('outer','inner'):
+        need(Path(sys.argv[3]).resolve()==current,'target')
+        if op=='inner':
+            import tempfile,stat
+            original_mkdtemp=tempfile.mkdtemp
+            live=[]
+            def observe_dir(*args,**kw):
+                name=original_mkdtemp(*args,**kw)
+                if kw.get('prefix')=='kuuos-r57-':live.append(Path(name))
+                return name
+            tempfile.mkdtemp=observe_dir
+            original_cleanup=tempfile.TemporaryDirectory.cleanup
+            def observed_cleanup(td):
+                root=Path(td.name)
+                if root.parent==Path('/tmp') and root.name.startswith('kuuos-r62-') and root.is_dir():
+                    mode=sys.argv[5]
+                    packet=[]
+                    for kind in ('old','new'):
+                        src=root/kind
+                        dst=re/'replay'/'crash'/('r62-'+kind+'-service-'+mode)
+                        need(src.is_dir() and not src.is_symlink() and dst.is_dir(),'R36 source')
+                        need({p.name for p in src.iterdir()}=={p.name for p in dst.iterdir()},'R36 domain')
+                        for p in sorted(src.iterdir()):
+                            st=p.lstat()
+                            need(stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_nlink==1,'R36 regular')
+                            data=p.read_bytes()
+                            need(data==(dst/p.name).read_bytes(),'R36 export')
+                            packet.append([kind,p.name,v.h(str(p).encode()),len(data),v.h(data)])
+                    need(packet,'R36 empty')
+                    v.put(out/('r36-origin-'+mode+'.json'),dict(pid=os.getpid(),mode=mode,files=packet,boot=v.boot()))
+                return original_cleanup(td)
+            tempfile.TemporaryDirectory.cleanup=observed_cleanup
+        install=v.install_cycle
+        def install_current(r,f,root):
+            install(target(r),f,root)
+            previous=r.measure_fresh
+            def checked_fresh(*args,**kwargs):
+                result=previous(*args,**kwargs)
+                need(len(live)==1,'fresh private directory')
+                folder=live[0]
+                need(folder.parent==Path('/tmp') and not folder.is_symlink() and folder.stat().st_uid==0,'fresh private identity')
+                mode=sys.argv[5]
+                dst=re/'replay'/'fresh'/('r57-service-'+mode)
+                packet=[]
+                for p in sorted(folder.iterdir()):
+                    st=p.lstat()
+                    need(stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_nlink==1,'fresh regular')
+                    data=p.read_bytes()
+                    need(data==(dst/p.name).read_bytes(),'fresh export')
+                    packet.append(['fresh',p.name,v.h(str(p).encode()),len(data),v.h(data)])
+                need(len(packet)==7,'fresh count')
+                v.put(out/('r37-fresh-'+mode+'.json'),dict(pid=os.getpid(),mode=mode,files=packet,boot=v.boot()))
+                return result
+            r.measure_fresh=checked_fresh
+        v.install_cycle=install_current
+        if op=='outer':
+            original_r2_at=v.r2_at
+            def efficient_r2(path):
+                m=original_r2_at(path)
+                def sample(g):
+                    # Unchanged poll and accounting. Only enumerate actual child
+                    # directories. cgroupfs also contains many non-directory files.
+                    result={}
+                    with os.scandir(g) as entries:
+                        names=sorted(x.name for x in entries if x.is_dir())
+                    for name in names:
+                        p=g/name
+                        try:result[name]=dict(inode=p.stat().st_ino,cpu=m.counters(p),populated=m.populated(p))
+                        except FileNotFoundError:continue
+                    return result
+                # Retain only the outer CPU counter descriptor. All child groups,
+                # initial reading and any fallback use the original live reader.
+                prior=m.counters
+                outer=m.outer
+                handles={}
+                reads=0
+                def counter(group):
+                    nonlocal reads
+                    if group.parent!=Path('/sys/fs/cgroup') or not group.name.startswith('kuuos-r65-'):
+                        return prior(group)
+                    path=group/'cpu.stat'
+                    if not handles:
+                        initial=prior(group)
+                        handles[path]=v.io.FileIO(path,'r')
+                        return initial
+                    f=handles[path]
+                    need(os.stat(path).st_ino==os.fstat(f.fileno()).st_ino,'outer counter inode')
+                    f.seek(0)
+                    rows={}
+                    for line in f.readall().decode().splitlines():
+                        key,val=line.split()
+                        need(key not in rows and val.isdecimal(),'counter_domain')
+                        rows[key]=int(val)
+                    now={k:rows[k] for k in m.KEYS}
+                    reads+=1
+                    if reads%128==1:
+                        fresh=prior(group)
+                        need(all(fresh[k]>=now[k] for k in m.KEYS),'counter replay')
+                        return fresh
+                    return now
+                def bounded(*args):
+                    try:
+                        result=outer(*args)
+                        need(reads>1,'outer meter coverage')
+                        return result
+                    finally:
+                        while handles:handles.popitem()[1].close()
+                m.outer=bounded
+                m.counters=counter
+                m.child_samples=sample
+                return m
+            v.r2_at=efficient_r2
+        v.cycle(op,*(Path(x).resolve() for x in sys.argv[2:5]),sys.argv[5],int(sys.argv[6]),int(sys.argv[7]),*sys.argv[8:])
+    elif op=='worker':
+        need(Path(sys.argv[4]).resolve()==current,'worker root')
+        try:v.worker(sys.argv[2],*(Path(x).resolve() for x in sys.argv[3:6]),*sys.argv[6:])
+        finally:
+            need(observations.get('products',{}).get('full_replay') is True,'reuse metrics')
+            v.put(Path(sys.argv[5])/('reuse-'+sys.argv[2]+'-'+sys.argv[6]+'.json'),dict(observations,pid=os.getpid(),boot=v.boot(),driver=v.blob(HERE.read_bytes())))
+    else:raise ValueError(op)
