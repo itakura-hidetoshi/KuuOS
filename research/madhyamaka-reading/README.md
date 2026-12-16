@@ -314,3 +314,4 @@
 - 17.04：[作と無作、表出と記録](readings/17-04.md)・[Lean単体検査](verification/17-04-lean-web-01.md)。
 - 17.05：[受用に随う業と果報](readings/17-05.md)・[Lean単体検査](verification/17-05-lean-web-01.md)。
 - 17.06：[業の存続・消滅と果報の難点](readings/17-06.md)・[Lean単体検査](verification/17-06-lean-web-01.md)。
+- 17.07：[種子から相続を経て果へ](readings/17-07.md)・[Lean単体検査](verification/17-07-lean-web-01.md)。
