@@ -1,0 +1,47 @@
+name: R51D failure evidence only and generation constraints
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51d-failure-audit.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify pinned diagnostic code
+        run: |
+          cd research/minimal_core/r51
+          test "$(git hash-object R51DAudit.py)" = 96a32d4cf9fe76e8dcb65d1562de77c8994426b3
+          test "$(git hash-object R51DConstraints.py)" = f54e111b4dfe82701cd56ba827d4fa4d22bfad07
+          test "$(git hash-object R51DOrder.py)" = 76b0bba30d5824683f204d4fda67197196e59b83
+      - name: Bind four archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16978561601/zip" -o 16978561601.zip
+          echo "e4602554944e804375a54e888c50df560fb76cd0f73ff027e9817e81a9096d93  16978561601.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16977234357/zip" -o 16977234357.zip
+          echo "cbefd98301dc803b62b38c5330b62e28516826d1b49bb7b5e4a660b586d15e3b  16977234357.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16980310086/zip" -o 16980310086.zip
+          echo "b04ed1a1af4226c4b99d17f3910f6c08bb4bf574d23b59c48cfde9daca6ae496  16980310086.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16978288456/zip" -o 16978288456.zip
+          echo "f84edf3149028748a176b90224a784f88da8ad342ee934af4c8a7320e8b16e15  16978288456.zip" | sha256sum -c -
+      - name: Require failures and reproduce ambiguity counts
+        run: |
+          python3 -I -B research/minimal_core/r51/R51DAudit.py > normal.json
+          python3 -I -B -O research/minimal_core/r51/R51DAudit.py > optimized.json
+          cmp normal.json optimized.json
+          echo "73131a0c4061e0b9d9d960a2c2d7a31b30e794d547a6751cfe7eeab6203bcaa9  normal.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51d-failure-audit
+          path: |
+            normal.json
+            optimized.json
