@@ -1,0 +1,54 @@
+name: R51O verify Qi v7.05 tree and append-only scope
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51o-root.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = c7ffc49955e4362eeaa98bb95aa2e027282b41ad
+          main=a2da44b1339712076620bb1847d46174d49c022a
+          old=4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b
+          file=formal/KUOS/Architecture/QiC60FinitePathCoherenceDescentV7_05.lean
+          test "$(git rev-parse origin/main)" = "$main"
+          test "$(git rev-parse "$old^{tree}")" = 8203db15fb9cd249a0528dfc29e201c1cd4b773f
+          test "$(git diff --no-renames --name-status "$old" "$main")" = "$(printf 'A\t%s' "$file")"
+          test "$(git rev-parse "$main:$file")" = 7e73f2aa9be15578ccba98c4dad1e5e7e699ff09
+          git rev-parse "$main^{tree}" | tee tree.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51o-root
+          path: tree.txt
+  inventory:
+    strategy:
+      matrix:
+        slot: [0, 1, 2]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          python3 -I -B - <<'PY'
+          import os,json,pathlib,time
+          P=pathlib.Path
+          def meta(p):
+              try:s=p.lstat()
+              except FileNotFoundError:return None
+              return [s.st_mode,s.st_size,s.st_uid,s.st_ino]
+          observed=[]
+          for i in range(3):
+              if i:time.sleep(2)
+              observed.append([meta(P('/run/mount',k)) for k in ('utab','utab.lock')])
+          P('mount.json').write_text(json.dumps(dict(boot=P('/proc/sys/kernel/random/boot_id').read_text().strip(),image=os.getenv('ImageVersion'),observed=observed)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventory-${{ matrix.slot }}
+          path: mount.json
