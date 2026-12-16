@@ -1,0 +1,50 @@
+name: R51S routing and paired fanotify delivery
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51s-controls.yml']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 679b38f910ff76eea0588b8d84ca5e8cf89929a3
+          mkdir reports
+          cat /proc/sys/kernel/random/boot_id > reports/boot
+          D="$(mktemp -d "$RUNNER_TEMP/r51r.XXXXXXXX")"
+          test "$(git hash-object research/minimal_core/r51/R51RAccess.py)" = 431cb07d5724741984c2562cfc578fbf9fbf4504
+          cp research/minimal_core/r51/R51RAccess.py "$D/"
+          test "$(git hash-object research/minimal_core/r51/R51RDriver.py)" = ed81d3774d21c0eedf2e08d7a8b32ae733e4cf5c
+          cp research/minimal_core/r51/R51RDriver.py "$D/"
+          test "$(git hash-object research/minimal_core/r51/R51RDrain.c)" = 70d9b1954802e7d1ebffc1ed9fcac41e884809bd
+          cp research/minimal_core/r51/R51RDrain.c "$D/"
+          test "$(git hash-object research/minimal_core/r51/R51RFixture.py)" = 2deda3b639f779757df15f3d03e74a02bc2eeeea
+          cp research/minimal_core/r51/R51RFixture.py "$D/"
+          test "$(git hash-object research/minimal_core/r51/R51SDrain.c)" = f3b5d369207cd979bb29b6880687897aaa3b37b6
+          test "$(git hash-object research/minimal_core/r51/R51SDelivery.py)" = b9b3b112cfbebed8e4f0ff3014dd4fd9b2399425
+          cp research/minimal_core/r51/R51S{Drain.c,Delivery.py} "$D/"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC "$D/R51RDrain.c" -o "$D/R51Drain.so" -lcrypto
+          mv "$D/R51Drain.so" "$D/R.so"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC "$D/R51SDrain.c" -o "$D/S.so" -lcrypto
+          status=0
+          for k in R1 S2 S3 R4 S5 R6 R7 S8; do
+            cp "$D/${k:0:1}.so" "$D/R51Drain.so"
+            sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B "$D/R51SDelivery.py" "$D" "$k" > reports/$k.json || status=1
+          done
+          for mode in ok missing changed alias; do
+            sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B "$D/R51RFixture.py" "$D" "$mode" > reports/$mode.json || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51s-controls
+          path: reports
