@@ -1,0 +1,841 @@
+name: Diagnostic only R51Q mount provenance and delivery b999f5ac CPython 3.12.10 service
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-live-b999f5ac-r51q.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  service:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slot: 1
+            role: sandbox
+          - slot: 2
+            role: independent
+    name: Eligible runner ${{ matrix.slot }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - name: Identify exact known profile before restoration
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib,pathlib
+          import time
+          clear=0
+          for tick in range(61):
+              present=[n for n in ('utab','utab.lock') if pathlib.Path('/run/mount',n).exists()]
+              clear=0 if present else clear+1
+              if clear==3:break
+              print('PREFLIGHT_PENDING',tick,present,flush=True)
+              if tick==60:raise ValueError('runtime profile')
+              time.sleep(1)
+          pins={"$REPO/.git/config": "6a4c301e8cdf3886c0aa010e3b032ae47f48982dce1184f0180b62354dd6a773", "$REPO/.git/worktrees/r65-r2-fixed/HEAD": "eda262462e12a0baae205af07446b3756ee4bb7ae904cd4c6958d975ab938b5f", "$REPO/.git/worktrees/r65-r2-fixed/commondir": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47", "$TEMP/current-root/.git": "751fd5fb823bed2ffddd9a78cbb9d9b6e85b566d81c02a721de782075f528c70", "/etc/gitconfig": "b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3", "/etc/ld.so.cache": "b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3", "/etc/locale.alias": "c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b", "/etc/nsswitch.conf": "b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57", "/etc/passwd": "86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce", "/etc/ssl/openssl.cnf": "529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}
+          import os,json
+          profiles={'A':{"/etc/gitconfig":"3a75c2f2a2c532ce0f66c163c48cdca7a1c426c052286b40039b880aedfb50a3","/etc/ld.so.cache":"e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"},'B':{"/etc/gitconfig":"b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3","/etc/ld.so.cache":"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}}
+          observed={k:hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest() for k in profiles['A']}
+          print('PRECHECK',os.getenv('ImageVersion'),tick,clear,flush=True)
+          print('OBSERVED',json.dumps(observed,sort_keys=True),flush=True)
+          profile,=[k for k,v in profiles.items() if observed==v]
+          with open(os.environ['GITHUB_ENV'],'a') as dst:print('DIAG_PROFILE='+profile,file=dst)
+          pins.update(profiles[profile])
+          for k,v in pins.items():
+              if k.startswith('/') and hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest()!=v:raise ValueError('profile mismatch '+k)
+          if any(pathlib.Path('/run/mount/'+n).exists() for n in ('utab','utab.lock')):raise ValueError('runtime profile')
+          PY
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Prepare private CPython with source-only standard library
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/py-source"
+          export P
+          python3 -I -B - <<'PY'
+          import sys,shutil,os,pathlib
+          src=pathlib.Path(sys.base_prefix)
+          dest=pathlib.Path(os.environ['P'])
+          assert src.is_relative_to('/opt/hostedtoolcache') and sys.version_info[:3]==(3,12,10)
+          shutil.copytree(src,dest,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc','site-packages'))
+          assert not list(dest.rglob('*.pyc'))
+          assert (dest/'bin/python3').resolve().is_relative_to(dest)
+          PY
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$P/bin/python3" -I -B -c 'import pathlib,sys;assert sys.base_prefix==sys.argv[1] and pathlib.__file__.startswith(sys.argv[1]+"/")' "$P"
+          echo "$P/bin" >> "$GITHUB_PATH"
+      - name: Verify isolated interpreter
+        run: |
+          set -eu
+          python3 -I -B -c 'import sys; assert sys.version_info[:3]==(3,12,10);print(sys.version)'
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$(command -v python3)" -I -B -c 'import sys,hashlib;assert sys.version_info[:3]==(3,12,10);print(sys.version)'
+      - name: Bind exact merged canonical source and historical verification inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          uname -m
+          if ! test -x /usr/bin/strace; then sudo -n apt-get install -y --no-install-recommends strace; fi
+          /usr/bin/strace -V
+          python3 --version
+          test "$(git rev-parse HEAD^)" = '480823821d3a330a76f8d68cc239032f15093be6'
+          test "$(git hash-object research/minimal_core/r51/R51QDriver.py)" = '4be9f52276d6725b45c43677140e7d0c809b2223'
+          test "$(git hash-object research/minimal_core/r51/R51QDrain.c)" = 37c283536ab143182890aff4b9223b1bd4d5c64b
+          test "$(git hash-object research/minimal_core/r51/R51PAccess.py)" = 67217df411b991433766196c3b2bc1954b6a5eb7
+          test "$(git hash-object research/minimal_core/r51/R51Race.py)" = fcfd3f24052d9f0ccdc66a9d52463858b122fe86
+          python3 -I -B research/minimal_core/r51/R51Race.py
+          test "$(git hash-object research/minimal_core/r51/R51NRead.c)" = ec31f9e32483421fbaaa140ddfa41c215c7d716c
+          P="$RUNNER_TEMP/py-source"
+          SO="$P/lib/python3.12/lib-dynload/_kuu_r51n.so"
+          test ! -e "$SO"
+          test "$(git hash-object research/minimal_core/r51/R51PDrain.c)" = 01853291ed981b32fa8e452252af5011fde43fb8
+          test "$(git hash-object research/minimal_core/r51/R51N2Drain.c)" = 7204e4a39f405cc5e574bff086d8eebc0572ebac
+          test "$(git hash-object research/minimal_core/r51/R51QTest.c)" = 08ae90d69d070ecd5671d9bec8a98af8de91bf68
+          test "$(git hash-object research/minimal_core/r51/R51QTest.py)" = 43f8fff9650964cabee0019519436c08a1e19f98
+          for variant in OLD NEW; do
+            gcc -std=c11 -O2 -Wall -Wextra -Werror -D"$variant" research/minimal_core/r51/R51QTest.c -o "$RUNNER_TEMP/test$variant" -lcrypto
+          done
+          python3 -I -B research/minimal_core/r51/R51QTest.py "$RUNNER_TEMP/testOLD" "$RUNNER_TEMP/testNEW" > "$RUNNER_TEMP/control-drain"
+          python3 -I -B -O research/minimal_core/r51/R51QTest.py "$RUNNER_TEMP/testOLD" "$RUNNER_TEMP/testNEW" > "$RUNNER_TEMP/control-drain-O"
+          cmp "$RUNNER_TEMP/control-drain" "$RUNNER_TEMP/control-drain-O"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC -I"$P/include/python3.12" research/minimal_core/r51/R51NRead.c -o "$SO"
+          sha256sum "$SO" | cut -d' ' -f1 > "$RUNNER_TEMP/control-native"
+          python3 -I -B -c 'import sys,_kuu_r51n;assert _kuu_r51n.__file__==sys.argv[1]' "$SO"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC research/minimal_core/r51/R51QDrain.c -o "$RUNNER_TEMP/R51Drain.so" -lcrypto
+          cp research/minimal_core/r51/R51PAccess.py "$RUNNER_TEMP/R51Access.py"
+          test "$(git hash-object research/minimal_core/r51/R51QControl.py)" = de3f4f78b5ac54f05c5b89b7a01e52de61ab211e
+          python3 -I -B research/minimal_core/r51/R51QControl.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-normal"
+          python3 -I -O -B research/minimal_core/r51/R51QControl.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-optimized"
+          cmp "$RUNNER_TEMP/control-normal" "$RUNNER_TEMP/control-optimized"
+          cat "$RUNNER_TEMP/control-normal"
+          test "$(git hash-object research/minimal_core/r51/R51QStress.py)" = 788d900780437cefaab4c50d70130a14e1aaf1b2
+          python3 -I -B research/minimal_core/r51/R51QStress.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-stress"
+          python3 -I -O -B research/minimal_core/r51/R51QStress.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-stress-O"
+          cmp "$RUNNER_TEMP/control-stress" "$RUNNER_TEMP/control-stress-O"
+          test "$(git hash-object research/minimal_core/r51/R51QWait.py)" = 84537fbdbc5b9f2c65307abe568d3f867354c7fb
+          python3 -I -B research/minimal_core/r51/R51QWait.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-wait"
+          python3 -I -B -O research/minimal_core/r51/R51QWait.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-wait-O"
+          cmp "$RUNNER_TEMP/control-wait" "$RUNNER_TEMP/control-wait-O"
+          test "$(git hash-object research/minimal_core/r51/R51JRoles.py)" = 75eb312b2af6718f460a7f6523b6b79dd0abe05f
+          cp research/minimal_core/r51/R51JRoles.py "$RUNNER_TEMP/R51JRoles.py"
+          test "$(git hash-object research/minimal_core/r51/R51QProbe.py)" = 3158dbf6965cc1a3fb5036966c53878783cc8d16
+          python3 -I -B research/minimal_core/r51/R51QProbe.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-pidfd"
+          python3 -I -O -B research/minimal_core/r51/R51QProbe.py research/minimal_core/r51/R51QDriver.py > "$RUNNER_TEMP/control-pidfd-O"
+          cmp "$RUNNER_TEMP/control-pidfd" "$RUNNER_TEMP/control-pidfd-O"
+          test "$(git hash-object research/minimal_core/r51/R51QDiff.py)" = 99dfa4c7d9c709b3e686a6afb9a15ac95cf69d0b
+          test "$(git hash-object research/minimal_core/r51/R51MDriver.py)" = a026c4650f7010477d73cade56ac8cbb4136bc03
+          python3 -I -B research/minimal_core/r51/R51QDiff.py > "$RUNNER_TEMP/control-diff"
+          python3 -I -O -B research/minimal_core/r51/R51QDiff.py > "$RUNNER_TEMP/control-diff-O"
+          cp research/minimal_core/r51/R51QDriver.py "$RUNNER_TEMP/driver.py"
+          test "$(git hash-object research/minimal_core/evidence/current_native_boot_b72b9503_r8.json)" = 0f6d1dbbc18627d673d70065fc8eba8a0444366f
+          echo "R5 independent CPU_BUDGET 180030375 usec. This is a separate replication, same limits."
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16880879879/zip" -o "$RUNNER_TEMP/prior.zip"
+          python3 -I -B - "$RUNNER_TEMP/prior.zip" <<'PY'
+          import sys,json,zipfile,hashlib,pathlib
+          p=pathlib.Path(sys.argv[1])
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='930120a7c89e23b7779f7b92ac3e09c5f3b12bb0bf3419dd7bd026f55c55e77f'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              c=json.loads(z.read('r65-cycle-normal.json'))
+              assert c['refusal']=='CPU_BUDGET' and c['total_cpu_usec']==180030375 and c['drained'] and c['kill_issued']
+          PY
+          test "$(git rev-parse 'b999f5ac604b0d6789c19e047d57604cbcb88818^{tree}')" = 'ee0df468abe1bb10d7e5b3488812cf4f6b9cc78e'
+          test "$(git diff --name-status 17a5c477b5875279f765ec75b4cc42fe840cce36 bc82b74272c14bfc404efef087ae552df0c344b8)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60FinitePathLimitV7_03.lean')"
+          test "$(git diff --name-status bc82b74272c14bfc404efef087ae552df0c344b8 4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60FinitePathHorizontalDescentV7_04.lean')"
+          test "$(git diff --name-status 4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b a2da44b1339712076620bb1847d46174d49c022a)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60FinitePathCoherenceDescentV7_05.lean')"
+          test "$(git diff --name-status a2da44b1339712076620bb1847d46174d49c022a 4c6a2057af44f95d98b35bcdff69a172f743c6ca)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60PathIndexedIncidenceV7_06.lean')"
+          test "$(git diff --no-renames --name-status 4c6a2057af44f95d98b35bcdff69a172f743c6ca b999f5ac604b0d6789c19e047d57604cbcb88818)" = "$(printf 'A\t%s' formal/KUOS/Architecture/QiC60PathShapeDescentV7_07.lean)"
+          git worktree add --detach "$RUNNER_TEMP/current-root" 'b999f5ac604b0d6789c19e047d57604cbcb88818'
+          git checkout --detach '29f25121b8ec7dff9b7b8d5768a26a58075ed43d'
+          test "$(git rev-parse HEAD^)" = '9821e525c9b4d382d4ed1ee0b6fd9c56e5b151bc'
+          test "$(git rev-parse HEAD^^{tree})" = '3555f8fd061eb104849d3b514c347f779718b5e3'
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' '.github/workflows/central-core-native-r21-r65-r6-bounded-whole-cycle-native.yml' | sort)"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          test "$(git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" ls-remote --exit-code origin refs/heads/main | cut -f1)" = 'b999f5ac604b0d6789c19e047d57604cbcb88818'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '546d6cc832838db839c3ef01889830eed5ae16c3'
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" fetch origin '071957504b510c9e92544f9b7f08d1f2c5f2b318'
+          git worktree add --detach "$RUNNER_TEMP/r64-canonical" 'c9ba6e403ab71ce2fd0f9b021a09261f2a559996'
+          git worktree add --detach "$RUNNER_TEMP/r64-formal" '0f914aa760d57a98f42b0aaa0788d4da939f6ba2'
+          git worktree add --detach "$RUNNER_TEMP/r64-old-main" 'c53b65f98183731810f8a66b15c7adc141a6c3d4'
+          git worktree add --detach "$RUNNER_TEMP/r64-history" 'dae017a705a8edb3587db5dca916a91a24714855'
+          git worktree add --detach "$RUNNER_TEMP/r64-r62-fixed" 'a69d5c42a59aec1c63787396605481f1bf78d378'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63-fixed" '3f9b5f656eb838cc17f09e5a498a2c393de010d3'
+          git worktree add --detach "$RUNNER_TEMP/r64-r63i-fixed" '8490bda5a8bdb63ece3aa658c3ebdb6fa90d78ea'
+          git worktree add --detach "$RUNNER_TEMP/r64-fixed" 'b0853bd367fc6470fc3efcd86a62c12a23473302'
+          git worktree add --detach "$RUNNER_TEMP/r65-r2-fixed" 'c3b62c8234866c3c432b006294d568510e51b0a6'
+          git worktree add --detach "$RUNNER_TEMP/r65-r3-fixed" '72510e08f936b67c8c8a66571576b1913bc17223'
+          git worktree add --detach "$RUNNER_TEMP/r65-r4-fixed" '01e14f85fdc5338a898bd59dab5029a30454dab1'
+          git worktree add --detach "$RUNNER_TEMP/r65-r5-fixed" '07024ea410303a8a959da3eb54755350cf51afad'
+          D="$RUNNER_TEMP/r64-evidence"; mkdir -p "$D/reexecution/replay/crash" "$D/reexecution/replay/fresh"
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          p=Path('research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py')
+          for o in (0,2):compile(p.read_bytes(),str(p),'exec',optimize=o)
+          PY
+          download() {
+            curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$RUNNER_TEMP/$2"
+          }
+          download 16571958127 r61.zip
+          download 16568392191 r60r6.zip
+          download 16574097618 r62r1.zip
+          download 16575116970 r62r2.zip
+          download 16574134762 r62i.zip
+          download 16575659997 r63r1.zip
+          download 16578037870 r63r2.zip
+          download 16582106580 r63i.zip
+          download 16582930714 formalr1.zip
+          download 16584062674 formalr2.zip
+          download 16588835208 r64-independent.zip
+          download 16589066167 r65-r1-failure.zip
+          download 16590565811 r65-r2-failure.zip
+          download 16590263679 r65-r3-failure.zip
+          download 16596267595 r65-r4-failure.zip
+          download 16596553774 r65-r5-failure.zip
+      - name: Revalidate formal execution archive and restore canonical fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"
+          python3 -I -B 'research/minimal_core/integration/r37_whole_worker_sandbox.py' prepare "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-history" "$D/reexecution/replay/crash"
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' stage "$GITHUB_WORKSPACE" "$RUNNER_TEMP/r65-r5-fixed" "$RUNNER_TEMP/r65-r4-fixed" "$RUNNER_TEMP/r65-r3-fixed" "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r65-r2-failure.zip" "$RUNNER_TEMP/r65-r3-failure.zip" "$RUNNER_TEMP/r65-r4-failure.zip" "$RUNNER_TEMP/r65-r5-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r65-r2-fixed/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" stage "$RUNNER_TEMP/r65-r2-fixed" "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-canonical" "$D" "$RUNNER_TEMP/r64-independent.zip" "$RUNNER_TEMP/r65-r1-failure.zip"
+          python3 -I -B "$RUNNER_TEMP/r64-fixed/research/minimal_core/integration/r64_live_stale_request_rejection.py" stage "$RUNNER_TEMP/r64-fixed" "$RUNNER_TEMP/r64-formal" "$RUNNER_TEMP/r64-r63i-fixed" "$RUNNER_TEMP/r64-r63-fixed" "$RUNNER_TEMP/r64-r62-fixed" "$RUNNER_TEMP/r64-old-main" "$RUNNER_TEMP/r64-history" "$RUNNER_TEMP/r64-review" "$RUNNER_TEMP/r64-canonical" "$D/reexecution" "$RUNNER_TEMP/r61.zip" "$RUNNER_TEMP/r60r6.zip" "$RUNNER_TEMP/r62r1.zip" "$RUNNER_TEMP/r62r2.zip" "$RUNNER_TEMP/r62i.zip" "$RUNNER_TEMP/r63r1.zip" "$RUNNER_TEMP/r63r2.zip" "$RUNNER_TEMP/r63i.zip" "$RUNNER_TEMP/formalr1.zip" "$RUNNER_TEMP/formalr2.zip"
+      - name: Bind verified fixtures to current main and check original plus current trees
+        run: python3 -I -B "$RUNNER_TEMP/driver.py" bind
+      - name: Exact historical constructor read-through preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' archive-preflight "$RUNNER_TEMP/current-root" "$RUNNER_TEMP/r64-evidence"
+      - name: Real nested fault tests before live cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          for mode in cpu wall nonzero; do
+            sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 "$PY" -I -B "$R/research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py" outer "$F" "$T" "$D" "$mode" "$(id -u)" "$(id -g)" "$HOME" "$GITHUB_SHA" 2>&1 | tee "$D/r65-fault-$mode.log"
+            sudo -n chown -R "$(id -u):$(id -g)" "$D"
+          done
+          "$PY" -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' fault-preflight "$R" "$D"
+      - name: Metered exact historical key reuse and unchanged cycle verification
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/r64-evidence"; T="$RUNNER_TEMP/current-root"; F="$RUNNER_TEMP/r64-fixed"; R="$RUNNER_TEMP/r65-r2-fixed"; PY="$(command -v python3)"
+          "$PY" -I -B - "$D" "$T" "$F" <<'SUP'
+          import hashlib,json,os,subprocess,sys,time
+          from pathlib import Path
+          D,T,F=map(Path,sys.argv[1:])
+          driver=T.parent/'driver.py'
+          boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+          def identity():
+              return [os.getpid(),int(Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19])]
+          pid=identity()
+          begin=time.monotonic_ns()
+          result=dict(diagnostic_profile=os.environ['DIAG_PROFILE'],main='b999f5ac604b0d6789c19e047d57604cbcb88818',head=os.environ['GITHUB_SHA'],boot=boot,identity=pid,cycles=[],production=False,stopped=False)
+          import ctypes,struct,select
+          libc=ctypes.CDLL(None,use_errno=True)
+          def positive(n):
+              if n<0:raise OSError(ctypes.get_errno(),'watch')
+              return n
+          inv=json.loads((D/'reexecution/candidate-fixture-inventory.json').read_bytes())
+          assert len(inv)==17416
+          gitfiles={}
+          for rec in subprocess.check_output(['git','-C',T,'ls-tree','-rz','HEAD']).split(b'\0'):
+              if rec:
+                  meta,name=rec.split(b'\t',1)
+                  gitfiles[name.decode()]=meta.split()[-1].decode()
+          def monitor():
+              fd=positive(libc.inotify_init1(os.O_NONBLOCK|os.O_CLOEXEC))
+              dirs={}
+              def fail(err):raise err
+              for path,sub,_ in os.walk(T,onerror=fail):
+                  wd=positive(libc.inotify_add_watch(fd,os.fsencode(path),0x01000fce|0x20))
+                  assert wd not in dirs
+                  dirs[wd]=Path(path).relative_to(T)
+              return fd,dirs,set()
+          def drain(fd,dirs,seen):
+              while True:
+                  try:buf=os.read(fd,262144)
+                  except BlockingIOError:return
+                  pos=0
+                  while pos<len(buf):
+                      wd,mask,_,size=struct.unpack_from('iIII',buf,pos)
+                      pos+=16
+                      name=buf[pos:pos+size].split(b'\0')[0].decode()
+                      pos+=size
+                      if wd not in dirs or mask & ~0x40000020:errors.append([wd,mask,name]);continue
+                      if not mask&0x40000000:
+                          assert name
+                          seen.add(str(dirs[wd]/name))
+          def attest(seen):
+              records={}
+              for n in sorted(seen):
+                  if n=='.git':continue
+                  p=T/n
+                  assert p.is_file() and p.resolve()==p
+                  b=p.read_bytes()
+                  h=hashlib.sha256(b).hexdigest()
+                  blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+                  if n in gitfiles:assert gitfiles[n]==blob,n
+                  if n in inv:assert inv[n]['sha256']==h,n
+                  assert n in gitfiles or n in inv,n
+                  records[n]=[h,gitfiles.get(n),n in inv]
+              assert any(n.startswith('runtime/') and n.endswith('.py') for n in records)
+              assert 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' in records
+              return records
+          result['interpreter']=hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest()
+          result['scope']='inotify in current worktree excluding .git control file plus successful open and exec calls in traced process tree'
+          result['full_live_dependency_closure_certified']=False
+          import re,collections
+          baseline={'normal':'21494eca0e8b4de109a2cebb3516c413cd29b5ef6de9516fa44be298d5a76119','optimized':'e9a3ef40e1644d1c54c13fa5fe0fb138573f45bd5673d3018ebfd513e89ad645'}
+          config=['/etc/gitconfig','/etc/ld.so.cache','/etc/locale.alias','/etc/nsswitch.conf','/etc/passwd','/etc/ssl/openssl.cnf','/run/mount/utab','/run/mount/utab.lock']
+          wp=os.environ['GITHUB_WORKSPACE']
+          def snapshot():
+              git=Path(wp)/'.git'
+              paths=[Path(x) for x in config]+[git/'config',T/'.git']+list((git/'worktrees').glob('*/*'))
+              return {str(p).replace(wp,'$REPO').replace(str(T.parent),'$TEMP'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file() and not p.is_symlink()}
+          isolate="""set -eu
+          /usr/bin/mount -n -t tmpfs -o mode=1777,nosuid,nodev,size=1G tmpfs /tmp &
+          creator=$!
+          wait "$creator"
+          echo R51Q_SETUP $$ "$creator" "$(awk '$5==\"/tmp\" {print $1}' /proc/self/mountinfo)"
+          test -z "$(ls -A /tmp)"
+          test "$(stat -f -c %T /tmp)" = tmpfs
+          readlink /proc/self/ns/mnt > "$1"
+          shift
+          rc=0
+          "$@" || rc=$?
+          /usr/bin/python3 -I -S -B - <<'ENDTMP'
+          import hashlib,json,os,stat
+          result={}
+          def fail(e):raise e
+          for p,dirs,files in os.walk('/tmp',onerror=fail):
+              for n in dirs+files:
+                  path=os.path.join(p,n)
+                  info=os.lstat(path)
+                  assert stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)
+                  result[hashlib.sha256(os.fsencode(path)).hexdigest()]=['dir' if stat.S_ISDIR(info.st_mode) else 'file',info.st_size]
+                  if stat.S_ISREG(info.st_mode):
+                      assert info.st_nlink==1
+                      with open(path,'rb') as stream:
+                          result[hashlib.sha256(os.fsencode(path)).hexdigest()].append(hashlib.file_digest(stream,'sha256').hexdigest())
+          print('TMPEND',json.dumps(result,sort_keys=True))
+          ENDTMP
+          exit "$rc"
+          """
+          def tracecheck(trace,row,c):
+              files=set()
+              opened=set()
+              pids={}
+              categories=collections.Counter()
+              missing=0
+              extras=collections.defaultdict(set)
+              unknown=set()
+              import codecs
+              descriptor_events=[]
+              history=[]
+              def token(path):
+                  return hashlib.sha256(os.fsencode(os.path.normpath(path))).hexdigest()
+              def parse_mutation(line):
+                  op=line.split('(',1)[0]
+                  if op not in ('mkdir','mkdirat','rmdir','unlink','unlinkat','rename','renameat','renameat2','link','linkat','symlink','symlinkat'):return False
+                  fields=re.findall(r'(?:(?:\d+<(/[^>]+)>|AT_FDCWD), )?"([^"]*)"',line)
+                  paths=[]
+                  for folder,tail in fields:
+                      path=os.path.normpath(os.path.join(folder,tail))
+                      if path.startswith('/tmp/'):paths.append(token(path))
+                  if not paths:
+                      assert '/tmp/' not in line,'unresolved mutation'
+                      return True
+                  if op.startswith('rename'):
+                      assert len(paths)==2 and 'RENAME_EXCHANGE' not in line
+                      return ['move',*paths]
+                  assert len(paths)==1 and not op.startswith(('link','symlink'))
+                  return ['mkdir' if op.startswith('mkdir') else 'remove',paths[0]]
+              streams=collections.defaultdict(bytearray)
+              created=collections.defaultdict(set)
+              ipc=collections.Counter()
+              virtual=collections.Counter()
+              metadata=set()
+              historical={x.name for x in T.parent.glob('r[0-9]*') if (x/'.git').is_file()}
+              for f in sorted(trace.glob('open.*')):
+                  pid=f.name.split('.')[-1]
+                  n=0
+                  for line in f.open(errors='replace'):
+                      stamp,sep,line=line.strip().partition(' ')
+                      if not sep:continue
+                      line=line.lstrip()
+                      if line.startswith(('+++','---','<')):continue
+                      assert re.fullmatch(r'[0-9]+[.][0-9]{6}',stamp),'timestamp'
+                      if line.startswith(('clone(','clone3(','fork(','vfork(','dup(','dup2(','dup3(','fcntl(','pipe(','pipe2(')):
+                          op=line.split('(',1)[0]
+                          if op=='fcntl' and 'F_DUPFD' not in line:continue
+                          fds=[int(s) for s in re.findall(r'(\d+)<[^>]*>',line)]
+                          ret=int(re.search(r' = (\d+)',line)[1])
+                          descriptor_events.append([stamp,int(pid),op,ret,fds,'CLONE_FILES' in line,'CLOEXEC' in line])
+                          continue
+                      if line.startswith(('mkdir','unlink','rmdir','rename','link','symlink')):
+                          item=parse_mutation(line)
+                          if isinstance(item,list):history.append((stamp,pid,*item))
+                          continue
+                      if line.startswith(('sendmsg(','recvmsg(')):raise ValueError('ancillary channel')
+                      if line.startswith(('sendto(','recvfrom(')):
+                          op=line.split('(')[0]
+                          count=int(line.rsplit(' = ',1)[1])
+                          if count:
+                              left,rest=line.split(', "',1)
+                              packet=rest.rsplit('", ',1)[0]
+                              data=codecs.escape_decode(packet.encode())[0]
+                              assert len(data)>=count and (op=='sendto' or len(data)==count),'wire length'
+                              streams[op,pid,left.split('(')[1]].extend(data[:count])
+                          continue
+                      if line.startswith(('socket(','socketpair(','connect(','bind(','accept(','accept4(')):
+                          family=re.search(r'AF_[A-Z0-9_]+',line)
+                          ipc[line.split('(')[0]+':'+(family[0] if family else 'fd')]+=1
+                          continue
+                      if line.startswith(('execve(','execveat(')):
+                          m=re.search(r'"(/[^"]+)"',line)
+                          assert m,line[:48]
+                          files.add(m[1])
+                          categories['exec']+=1
+                          continue
+                      if not line.startswith(('open(','openat(','openat2(')):continue
+                      m=re.search(r' = \d+<(/.*)>$',line.strip())
+                      if not m:
+                          missing+=1
+                          continue
+                      n+=1
+                      name=m[1]
+                      if name.startswith('/tmp/'):
+                          kind='exclusive' if 'O_CREAT' in line and 'O_EXCL' in line else 'create' if 'O_CREAT' in line else 'open'
+                          history.append((stamp,pid,kind,token(name)))
+                      if name.startswith('/tmp/') and 'O_CREAT' in line:
+                          created[hashlib.sha256(name.encode()).hexdigest()].add(pid)
+                      if name.startswith(str(T)+'/'):
+                          key=name[len(str(T))+1:]
+                          if key in row['opened']:opened.add(key)
+                          elif key!='.git' and not Path(name).is_dir():raise ValueError(key)
+                          categories['current']+=1
+                      elif name.startswith(('/proc/','/sys/','/dev/')):
+                          categories[name.split('/')[1]]+=1
+                          key=re.sub(r'/[0-9]+(?=/|$)','/PID',name)
+                          key=re.sub(r'(?<=/cgroup/).*/','GROUP/',key)
+                          virtual[key]+=1
+                      elif name.startswith(str(D)+'/'):categories['evidence']+=1
+                      elif name.startswith((str(T.parent)+'/py-source/','/usr/','/lib','/opt/','/bin/',str(T.parent)+'/r64-fixed/',str(T.parent)+'/r65-r2-fixed/')) or name==str(driver):
+                          if Path(name).is_file():files.add(name)
+                          categories['platform_or_fixed']+=1
+                      else:
+                          wp=os.environ['GITHUB_WORKSPACE']
+                          tag=None
+                          if name.startswith(wp+'/.git/'):tag='git_metadata'
+                          elif name.startswith('/etc/'):tag='system_config'
+                          elif name.endswith('.zip') and Path(name).parent==T.parent:tag='historical_zip'
+                          elif name.startswith('/tmp/'):tag='temporary'
+                          elif name.startswith('/run/'):tag='system_runtime'
+                          elif Path(name).is_dir():tag='directory'
+                          elif name.startswith(str(T.parent)+'/r') and name.split(str(T.parent)+'/')[1].split('/')[0] in historical:
+                              tag='historical_worktree'
+                          elif name.startswith(wp+'/'):tag='harness_checkout'
+                          if tag is None:
+                              tag='unresolved'
+                              unknown.add(hashlib.sha256(name.encode()).hexdigest())
+                          categories[tag]+=1
+                          if tag!='unresolved':
+                              norm=name.replace(str(T.parent),'$TEMP').replace(wp,'$REPO')
+                              if tag=='temporary':norm=hashlib.sha256(name.encode()).hexdigest()
+                              if tag in ('git_metadata','system_config','system_runtime') and not Path(name).is_dir():metadata.add(norm)
+                              extras[tag].add(norm)
+                              if tag in ('historical_worktree','harness_checkout') and Path(name).is_file():
+                                  files.add(name)
+                  pids[pid]=n
+              hashes={}
+              for name in sorted(files):
+                  p=Path(name)
+                  if p.is_file():
+                      key=name.replace(str(T.parent),'$TEMP')
+                      hashes[key]=hashlib.sha256(p.read_bytes()).hexdigest()
+              digest=hashlib.sha256(json.dumps(row['opened'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+              native_key='$TEMP/py-source/lib/python3.12/lib-dynload/_kuu_r51n.so'
+              assert hashes[native_key]==(T.parent/'control-native').read_text().strip()
+              row['trace']=dict(unknown=sorted(unknown),extras={k:sorted(v) for k,v in extras.items()},by_process=pids,counts=categories,unparsed=missing,pinned_open_count=len(opened),inputs_digest=digest,host_and_fixed=hashes)
+              after=snapshot()
+              endrows=[l for l in (D/'reexecution/replay'/(row['mode']+'.log')).read_text(errors='replace').splitlines() if l.startswith('TMPEND ')]
+              assert len(endrows)==1,'namespace terminal'
+              terminal=json.loads(endrows[0][7:])
+              history.sort(key=lambda r:r[0])
+              domain=sorted({p for event in history for p in event[3:]})
+              ids={p:i for i,p in enumerate(domain)}
+              records=[[int(t.replace('.','')),int(pid),op,*[ids[p] for p in paths]] for t,pid,op,*paths in history]
+              name='lineage-'+row['mode']+'.json'
+              payload=json.dumps(dict(domain=domain,events=records,terminal=terminal),separators=(',',':')).encode()
+              with (D/name).open('xb') as f:f.write(payload)
+              row['lineage_sha256']=hashlib.sha256(payload).hexdigest()
+              active=set()
+              seen=set()
+              issues=[]
+              for t,pid,op,key,*tail in records:
+                  if op in ('open','create','exclusive'):seen.add(domain[key])
+                  if op in ('open','remove','move') and key not in active:issues.append([op,key])
+                  if op in ('exclusive','mkdir') and key in active:issues.append([op,key])
+                  if op in ('create','exclusive','mkdir'):active.add(key)
+                  if op in ('remove','move'):active.discard(key)
+                  if op=='move':active.add(tail[0])
+              row['lineage_issues']=issues
+              print('LINEAGE',len(history),len(domain),len(seen),len(active),len(terminal),len(issues),issues[:4],flush=True)
+              assert not issues and seen==extras['temporary'] and {domain[k] for k in active}==set(terminal),'namespace mismatch'
+              H=lambda b:hashlib.sha256(b).hexdigest()
+              wire={'sendto':[],'recvfrom':[]}
+              for (op,pid,fd),data in streams.items():
+                  assert data.endswith(b'\n'),'partial stream'
+                  for block in data.split(b'\n')[:-1]:
+                      wire[op].append([pid,len(block)+1,H(block+b'\n')])
+              print('WIRE',[(k,len(v)) for k,v in wire.items()],len(created),flush=True)
+              row.update(wire=wire,creators={k:sorted(v) for k,v in created.items()})
+              sent,received=[collections.Counter((size,h) for _,size,h in wire[k]) for k in ('sendto','recvfrom')]
+              assert sent==received and sum(sent.values())==129,'payload count or digest'
+              mode=row['mode']
+              origin=json.loads((D/('r36-origin-'+mode+'.json')).read_bytes())
+              assert origin['mode']==mode and origin['boot']==boot and origin['pid']==c['inner_pid']
+              row['origin']=origin
+              sub=D/'reexecution/replay'
+              for kind,name,key,size,h in origin['files']:
+                  data=(sub/'crash'/('r62-'+kind+'-service-'+mode)/name).read_bytes()
+                  assert size==len(data) and h==H(data) and key in extras['temporary'],'origin mismatch'
+              fresh=json.loads((D/('r37-fresh-'+mode+'.json')).read_bytes())
+              assert fresh['pid']==origin['pid'] and fresh['boot']==boot and fresh['mode']==mode
+              folder=sub/'fresh'/('r57-service-'+mode)
+              crash=json.loads((sub/'crash'/('r62-'+mode+'.json')).read_bytes())
+              service=dict(old=str(crash['old_service_pid']),new=str(crash['new_service_pid']),fresh=str(json.loads((folder/'meter.json').read_bytes())['service_pid']))
+              for kind,name,key,size,h in fresh['files']:
+                  data=(folder/name).read_bytes()
+                  assert size==len(data) and h==H(data) and key in extras['temporary']
+              for kind,name,key,size,h in origin['files']+fresh['files']:
+                  assert created[key]=={service[kind]},'source process'
+              assert all(terminal[key]==['file',size,h] for _,_,key,size,h in fresh['files']),'fresh terminal bytes'
+              row.update(fresh=fresh,services=service)
+              bound={f[2] for f in origin['files']+fresh['files']} | set(terminal)
+              selected=[[k,p,t] for t,p,op,k in records if op=='open' and domain[k] in created and str(p) not in created[domain[k]] and domain[k] not in bound]
+              row['r48b']=dict(events=selected,slots=len({e[0] for e in selected}),opens=len(selected),read_status='HOLD',contents='HOLD')
+              assert row['r48b']['slots']==13 and row['r48b']['opens']==55
+              access=json.loads((trace/'access.json').read_bytes())
+              assert access['namespace']==row['private_mount'] and access['exit']==0
+              target={(k,p) for k,p,_ in selected}
+              hits=collections.defaultdict(set)
+              for h,p,ino,deleted,n in access['events']:
+                  if h in ids and (ids[h],p) in target:
+                      assert n>0 and ino>0
+                      hits[(ids[h],p)].add(ino)
+              scope=sorted(set(k for k,p in target))
+              births=collections.Counter(k for t,p,op,k in records if op in ('create','exclusive'))
+              row['r50']=dict(access=access,descriptors=descriptor_events,targets=sorted(target),witnesses=sorted((k,p,sorted(v)) for (k,p),v in hits.items()),universal='HOLD',contents='HOLD')
+              print('R50_ACCESS',len(hits),len(target),len(descriptor_events),access['collector_cpu_ns'],flush=True)
+              assert len(scope)==len(target)==13 and set(hits)==target and all(len(v)==1 for v in hits.values()) and all(births[k]==1 for k in scope)
+              assert len({next(iter(v)) for v in hits.values()})==13
+              assert {e[3] for e in descriptor_events if e[2] in ('clone','clone3','fork','vfork')} >= {p for k,p in target}
+              print('R48B_BOUNDARY',mode,13,55,flush=True)
+              requests=(sub/'fresh'/('r57-service-'+mode)/'r60-requests.jsonl').read_bytes()
+              pairs=[]
+              for line in requests.splitlines():
+                  rec=json.loads(line)
+                  pair=[]
+                  for k in ('request','reply'):
+                      data=json.dumps(rec[k],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()+b'\n'
+                      key=(len(data),H(data))
+                      assert sent[key]>0,'missing journal payload'
+                      sent[key]-=1
+                      pair.append(key)
+                  assert [service['fresh'],*pair[0]] in wire['recvfrom'] and [service['fresh'],*pair[1]] in wire['sendto']
+                  pairs.append(pair)
+              assert len(pairs)==10
+              row.update(journal_pairs=pairs,requests_digest=H(requests))
+              print('ORIGIN',len(origin['files']),sum(k in created for _,_,k,_,_ in origin['files']),flush=True)
+              row.update(metadata=sorted(metadata),virtual=virtual,ipc=ipc,after=after)
+              print('BOUNDARY',ipc,len(virtual),metadata-set(after),[x for x in metadata if after.get(x)!=row['before'].get(x)],flush=True)
+              assert metadata<=set(after) and all(row['before'].get(k)==after[k] for k in metadata)
+              assert all(k.endswith((':AF_UNIX',':AF_NETLINK',':fd')) for k in ipc)
+              assert not unknown and virtual and categories['temporary']
+              print('TRACE',len(pids),categories,missing,len(opened),len(hashes),digest,flush=True)
+              assert all(str(c[k]) in pids for k in ('inner_pid','observer_pid'))
+              assert not missing and opened==set(row['opened']) and digest==baseline[row['mode']]
+              assert categories['exec'] and hashes and categories['proc'] and categories['sys']
+          def call(*args):
+              subprocess.run([sys.executable,'-I','-B',driver,*args],check=True)
+          try:
+              for mode in ['normal','optimized']:
+                  assert identity()==pid and os.geteuid()!=0
+                  call('boundary',mode+'-before')
+                  errors=[]
+                  fd,dirs,seen=monitor()
+                  row=dict(mode=mode,beats=[],watch_count=len(dirs),errors=errors)
+                  result['cycles'].append(row)
+                  trace=T.parent/('trace-'+mode)
+                  trace.mkdir(mode=0o700)
+                  row['before']=snapshot()
+                  for k,v in ({**{"$REPO/.git/config": "6a4c301e8cdf3886c0aa010e3b032ae47f48982dce1184f0180b62354dd6a773", "$REPO/.git/worktrees/r65-r2-fixed/HEAD": "eda262462e12a0baae205af07446b3756ee4bb7ae904cd4c6958d975ab938b5f", "$REPO/.git/worktrees/r65-r2-fixed/commondir": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47", "$TEMP/current-root/.git": "751fd5fb823bed2ffddd9a78cbb9d9b6e85b566d81c02a721de782075f528c70", "/etc/gitconfig": "b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3", "/etc/ld.so.cache": "b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3", "/etc/locale.alias": "c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b", "/etc/nsswitch.conf": "b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57", "/etc/passwd": "86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce", "/etc/ssl/openssl.cnf": "529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"},**{'A':{"/etc/gitconfig":"3a75c2f2a2c532ce0f66c163c48cdca7a1c426c052286b40039b880aedfb50a3","/etc/ld.so.cache":"e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"},'B':{"/etc/gitconfig":"b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3","/etc/ld.so.cache":"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}}[result['diagnostic_profile']]}).items():assert row['before'][k]==v,k
+                  marker=trace/'namespace'
+                  args=['sudo','-n','env','-i','PATH=/usr/bin:/bin','LANG=C.UTF-8','/usr/bin/unshare','--mount','--propagation','private','--','/bin/bash','-ec',isolate,'private-tmp',marker,'/usr/bin/python3','-I','-B','-S',T.parent/'R51Access.py',trace/'access.json','/usr/bin/strace','-ff','--seccomp-bpf','-ttt','-z','-y','-s','8500000','-e','trace=wait4,waitid,open,openat,openat2,execve,execveat,socket,socketpair,connect,bind,accept,accept4,sendto,recvfrom,sendmsg,recvmsg,mkdir,mkdirat,rmdir,unlink,unlinkat,rename,renameat,renameat2,link,linkat,symlink,symlinkat,clone,clone3,fork,vfork,dup,dup2,dup3,fcntl,pipe,pipe2','-o',trace/'open',sys.executable,'-I','-B',driver,'outer',F,T,D,mode,str(os.getuid()),str(os.getgid()),os.environ['HOME'],result['head']]
+                  with (D/'reexecution/replay'/(mode+'.log')).open('xb') as log:
+                      with subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT) as p:
+                          while p.poll() is None:
+                              row['beats'].append([time.monotonic_ns()-begin,*identity(),p.pid])
+                              until=time.monotonic()+10
+                              while p.poll() is None and time.monotonic()<until:
+                                  if select.select([fd],[],[],0.2)[0]:drain(fd,dirs,seen)
+                  drain(fd,dirs,seen)
+                  os.close(fd)
+                  subprocess.run(['sudo','-n','chown','-R',f'{os.getuid()}:{os.getgid()}',D],check=True)
+                  assert not errors,errors[:3]
+                  row['opened']=attest(seen)
+                  print('OPENED',mode,len(row['opened']),flush=True)
+                  data=(D/f'r65-cycle-{mode}.json').read_bytes()
+                  c=json.loads(data)
+                  lines=(D/'reexecution/replay'/(mode+'.log')).read_text(errors='replace').splitlines()
+                  for tag in ('ORIGIN','READ','SETUP'):
+                      row['q_'+tag]=[list(map(int,line.split()[1:])) for line in lines if re.fullmatch('R51Q_'+tag+' [0-9 ]+',line)]
+                  row['collector_cost']=[list(map(int,line.split()[1:])) for line in lines if re.fullmatch(r'R51P_COST [-0-9 ]+',line)]
+                  row['collector_refusal']=[line for line in lines if re.fullmatch(r'R51P_PATH [-0-9 ]+',line)]
+                  if row['collector_refusal']:print(row['collector_refusal'],flush=True)
+                  row['outer_wait']=[list(map(int,line.split()[1:])) for line in lines if line.startswith('R51P_OUTER ')]
+                  subprocess.run(['sudo','-n','chown','-R',f'{os.getuid()}:{os.getgid()}',trace],check=True)
+                  if (trace/'access.json').is_file():
+                      (D/('r50-access-'+mode+'.json')).write_bytes((trace/'access.json').read_bytes())
+                  if c['exit_code']!=0:
+                      for line in (D/'reexecution/replay'/(mode+'.log')).read_text(errors='replace').splitlines()[-24:]:
+                          if re.fullmatch(r'[a-zA-Z]+Error: [a-zA-Z0-9_ :.-]{1,120}',line):print(line)
+                  row.update(private_mount=marker.read_text().strip(),parent_mount=os.readlink('/proc/self/ns/mnt'))
+                  assert row['private_mount']!=row['parent_mount']
+                  observer=T.parent/'R51JRoles.py'
+                  rolepath=D/('r51i-roles-'+mode+'.json')
+                  subprocess.run([sys.executable,'-I','-B',observer,trace,mode,rolepath],check=True)
+                  row['role_digest']=hashlib.sha256(rolepath.read_bytes()).hexdigest()
+                  tracecheck(trace,row,c)
+                  meter,=row['collector_cost']
+                  assert len(meter)==10 and meter[0]==0 and not row['collector_refusal'] and meter[4]==(meter[1]+127)//128
+                  row.update(sha256=hashlib.sha256(data).hexdigest(),cpu=c['total_cpu_usec'],drained=c['drained'])
+                  assert p.returncode==0 and c['exit_code']==0 and c['drained'] is True and c['boot']==boot and row['cpu']<=180000000 and c['refusal'] is None
+                  assert len(row['beats'])>=2 and all(b[1:3]==pid for b in row['beats'])
+                  call('boundary',mode+'-after')
+                  if mode=='normal':time.sleep(5)
+              call('finish',os.environ['GITHUB_WORKSPACE'])
+              result['stopped']=True
+          finally:
+              result.update(duration_ns=time.monotonic_ns()-begin,supervisor_cpu_ns=time.process_time_ns())
+              with (T.parent/'resident.json').open('x') as f:json.dump(result,f,sort_keys=True)
+              print('RESIDENT',pid,result['duration_ns'],result['stopped'])
+          SUP
+          python3 -I -B - "$D" <<'PY'
+          from pathlib import Path
+          import json,sys
+          d=Path(sys.argv[1])
+          for mode in ('normal','optimized'):
+              for tag,sub,keys in [('old',f'crash/r62-{mode}.json',['old_service_cpu_usec','new_service_cpu_usec','total_cpu_usec']),('fresh',f'fresh/r57-service-{mode}/meter.json',['service_cpu_usec','total_cpu_usec'])]:
+                  row=json.loads((d/'reexecution/replay'/sub).read_bytes())
+                  with (d/f'{tag}-{mode}.json').open('x') as fp:json.dump({k:row[k] for k in keys},fp)
+          PY
+      - name: Retain scoped evidence and failures
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          if test -f "$RUNNER_TEMP/control-normal"; then cp "$RUNNER_TEMP"/control-* "$RUNNER_TEMP/results/"; fi
+          if test -f "$RUNNER_TEMP/resident.json"; then cp "$RUNNER_TEMP/resident.json" "$RUNNER_TEMP/results/"; fi
+          if ! test -d "$RUNNER_TEMP/r64-evidence"; then echo preflight-refused > "$RUNNER_TEMP/results/preflight"; exit 0; fi
+          cd "$RUNNER_TEMP/r64-evidence"
+          sudo -n /usr/bin/python3 -I -B - <<'PY' > "$RUNNER_TEMP/results/stage.json"
+          import json,pathlib
+          base=pathlib.Path('reexecution/replay')
+          print(json.dumps({mode:{n:(base/n).is_file() for n in [
+              'crash/r62-'+mode+'.json','fresh/r57-service-'+mode+'/meter.json',
+              'fresh/r53-'+mode+'/r60-execution-use.json',
+              'crash/r65-r6-history-'+mode+'.json','fresh/r65-r6-history-'+mode+'.json'
+          ]} for mode in ('normal','optimized')}))
+          PY
+          sudo -n /usr/bin/python3 -I -B - > "$RUNNER_TEMP/results/costs.json" <<'PY'
+          import json,pathlib
+          costs={}
+          for path in pathlib.Path('reexecution/replay/crash').glob('r62-*.json'):
+              if path.name in ['r62-normal.json','r62-optimized.json']:
+                  costs[path.name]={k:v for k,v in json.loads(path.read_bytes()).items() if k.endswith('_usec') or k=='elapsed_ns'}
+          print(json.dumps(costs))
+          PY
+          sudo -n find reexecution -name 'reuse-*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
+          sudo -n find . -maxdepth 1 -type f -name '*.json' -exec cp {} "$RUNNER_TEMP/results/" \;
+          sudo -n chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cycle-${{ matrix.role }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+  compare:
+    needs: service
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Compare current source and both distinct service boots
+        run: |
+          python3 -I -B - <<'PY'
+          import json,os,pathlib
+          a,b=[json.loads(pathlib.Path('cycle-'+k+'/current.json').read_bytes()) for k in ['sandbox','independent']]
+          assert a.pop('boot_hash') != b.pop('boot_hash')
+          for x in (a,b):
+              x.pop('raw_result_sha256')
+              assert x['harness']==os.environ['GITHUB_SHA'] and x['main']=='b999f5ac604b0d6789c19e047d57604cbcb88818'
+          assert a==b
+          print(a)
+          PY
+      - name: Recompute CPU wall supervisor service and sample identities
+        run: |
+          python3 -I -B - 'b999f5ac604b0d6789c19e047d57604cbcb88818' 'ee0df468abe1bb10d7e5b3488812cf4f6b9cc78e' "$GITHUB_SHA" <<'PY'
+          """Independent arithmetic checks of scoped KuuOS service evidence on a third runner."""
+          from pathlib import Path
+          import hashlib,json,sys
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def check(v,why):
+              if not v: raise ValueError(why)
+          def audit(root,main,tree,head,detail):
+              def read(n):return json.loads((root/(n+'.json')).read_bytes())
+              def pin(n):return sha((root/(n+'.json')).read_bytes())
+              c=read('current')
+              r=read('r65-r6-result')
+              check(c['main']==main==r['fixed_execution_main'] and c['tree']==tree==r['fixed_execution_tree'] and c['harness']==head,'source')
+              check(c['raw_result_sha256']==pin('r65-r6-result') and r['R2_oracle_result_sha256']==pin('result') and r['archive_preflight_sha256']==pin('r65-r6-archive-preflight'),'receipt')
+              check(c['fixtures']==17416 and c['historical_artifacts']==16 and r['whole_cycle_budget_certified'] is True,'scope')
+              p=dict(actual_stale_request_refusals=2,actual_new_completed_operations=2,old_completion_receipts=0,actual_nested_fault_refusals=3,actual_whole_cycle_budget_passes=2,normal_optimized_semantics_exact=True)
+              check(c['projection']==p and all(r[k]==v and type(r[k]) is type(v) for k,v in p.items()),'projection')
+              results={}
+              for mode,reason in [('cpu','CPU_BUDGET'),('wall','WALL_BUDGET'),('nonzero','WORKER_NONZERO'),('normal',None),('optimized',None)]:
+                  z=read('r65-cycle-'+mode)
+                  i=read('r65-inner-'+mode)
+                  check(i['pid']==z['inner_pid'] and z['mode']==mode and z['boot']==i['boot'] and sha(z['boot'].encode())==c['boot_hash'],'boot')
+                  check(z['drained'] is True and z['refusal']==reason,'termination')
+                  for item in (r,z,i):
+                      check(all(item[k] is False for k in ('authority','production_activation','execution_permission')),'authority')
+                  elapsed=z['end_ns']-z['start_ns']
+                  use=z['cpu_after']['usage_usec']-z['cpu_before']['usage_usec']
+                  cpu=use+z['monitor_cpu_usec']
+                  check(use==z['cgroup_cpu']['usage_usec'] and cpu==z['total_cpu_usec'] and elapsed==z['elapsed_ns'],'arithmetic')
+                  if reason:
+                      check(z['exit_code']!=0 and z['kill_issued'] is (mode!='nonzero'),'fault')
+                      if mode=='cpu':check(cpu>400000,'cpu fault')
+                      if mode=='wall':check(elapsed>1000000000,'wall fault')
+                      continue
+                  s=r['mode_stats'][mode]
+                  t=read('r65-inner-terminal-'+mode)
+                  check(t['pid']==i['pid'] and t['boot']==i['boot'] and z['start_ns']<=i['started_ns']<=t['finished_ns']<=z['end_ns'],'interval')
+                  check(z['exit_code']==0 and z['kill_issued'] is False and not z['remaining_child_groups'],'exit')
+                  check(cpu==s['cycle_cpu_usec']<=180000000 and elapsed==s['cycle_elapsed_ns']<=240000000000,'resource')
+                  check(0<t['supervisor_cpu_usec']+z['monitor_cpu_usec']==s['combined_supervisor_cpu_usec']<=5000000,'supervisor')
+                  samples=z['samples']
+                  check(len(samples)==s['sample_count']>2,'samples')
+                  check(all(x['cgroup_cpu']['usage_usec']+x['monitor_cpu_usec']==x['total_cpu_usec']<=cpu for x in samples),'sample sum')
+                  check(all(a['sample_ns']<b['sample_ns'] and a['total_cpu_usec']<=b['total_cpu_usec'] for a,b in zip(samples,samples[1:])),'monotone')
+                  if detail:
+                      old,new=read('old-'+mode),read('fresh-'+mode)
+                      check(old['old_service_cpu_usec']+old['new_service_cpu_usec']+new['service_cpu_usec']==s['combined_service_cpu_usec']<=10000000,'service')
+                      check(old['total_cpu_usec']+new['total_cpu_usec']==s['individual_cpu_sum_usec']<=use,'subtotal')
+                  results[mode]=[cpu,elapsed,len(samples),s['combined_service_cpu_usec'],s['combined_supervisor_cpu_usec']]
+              return dict(boot=c['boot_hash'],metrics=results,projection=p)
+          if __name__=='__main__':
+              main,tree,head=sys.argv[1:]
+              reports=[audit(Path('cycle-'+role),main,tree,head,True) for role in ('independent','sandbox')]
+              check(reports[0]['boot']!=reports[1]['boot'],'boot collision')
+              platforms={}
+              static={}
+              openings={}
+              check(len({json.loads(Path('cycle-'+r+'/resident.json').read_bytes())['diagnostic_profile'] for r in ('sandbox','independent')})==1,'mixed profiles')
+              for role in ('sandbox','independent'):
+                  base=Path('cycle-'+role)
+                  rec=json.loads((base/'resident.json').read_bytes())
+                  check(rec['stopped'] is True and rec['head']==head and rec['main']==main and rec['production'] is False,'supervisor')
+                  check([x['mode'] for x in rec['cycles']]==['normal','optimized'],'cycles')
+                  last=-1
+                  for row in rec['cycles']:
+                      b=(base/('r65-cycle-'+row['mode']+'.json')).read_bytes()
+                      check(sha(b)==row['sha256'] and json.loads(b)['boot']==rec['boot'] and row['drained'] is True,'binding')
+                      check(row['watch_count']>0 and row['errors']==[] and row['opened'],'coverage')
+                      check(row['opened']==openings.setdefault(row['mode'],row['opened']),'dependency delta')
+                      tr=row['trace']
+                      check(row['private_mount']!=row['parent_mount'] and row['private_mount'].startswith('mnt:['),'namespace')
+                      pins={"$REPO/.git/config": "6a4c301e8cdf3886c0aa010e3b032ae47f48982dce1184f0180b62354dd6a773", "$REPO/.git/worktrees/r65-r2-fixed/HEAD": "eda262462e12a0baae205af07446b3756ee4bb7ae904cd4c6958d975ab938b5f", "$REPO/.git/worktrees/r65-r2-fixed/commondir": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47", "$TEMP/current-root/.git": "751fd5fb823bed2ffddd9a78cbb9d9b6e85b566d81c02a721de782075f528c70", "/etc/gitconfig": "b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3", "/etc/ld.so.cache": "b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3", "/etc/locale.alias": "c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b", "/etc/nsswitch.conf": "b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57", "/etc/passwd": "86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce", "/etc/ssl/openssl.cnf": "529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}
+                      pins.update({'A':{"/etc/gitconfig":"3a75c2f2a2c532ce0f66c163c48cdca7a1c426c052286b40039b880aedfb50a3","/etc/ld.so.cache":"e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"},'B':{"/etc/gitconfig":"b1c52e2f4bd7cfa785b770e18ab28ab95c917c9fd4ec9f38ffb78c6647a275e3","/etc/ld.so.cache":"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3","/etc/locale.alias":"c22cc401a22cb37b7f1c8766035bd4d599fa2d2da9d20bdd85be67711265d02b","/etc/nsswitch.conf":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","/etc/passwd":"86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce","/etc/ssl/openssl.cnf":"529815b0dd4bd6608bafeeb3d410b0683374e61aef792b3e3f38b3767d26f747"}}[rec['diagnostic_profile']])
+                      check(set(row['metadata'])==set(pins)-{'$TEMP/current-root/.git'},'metadata')
+                      check(all(row['before'][k]==row['after'][k]==v for k,v in pins.items()),'profile')
+                      check(row['ipc']=={k+':AF_UNIX':n for k,n in [('accept4',65),('bind',3),('connect',65),('socket',73),('socketpair',16)]},'unix')
+                      check(row['virtual'] and tr['counts']['temporary'] and row['metadata'],'dynamic')
+                      for k in row['metadata']:
+                          v=row['before'][k]
+                          check(v==row['after'][k] and len(v)==64,'mutation')
+                          if k.startswith('/etc/'):check(static.setdefault(k,v)==v,'config difference '+k)
+                      check(all(k.endswith((':AF_UNIX',':AF_NETLINK',':fd')) for k in row['ipc']),'IPC')
+                      import collections
+                      x,y=[collections.Counter((n,h) for pid,n,h in row['wire'][k] if pid in tr['by_process']) for k in ('sendto','recvfrom')]
+                      check(x==y and sum(x.values())==129,'payload bijection')
+                      check(len(row['journal_pairs'])==10 and all(len(pair)==2 for pair in row['journal_pairs']),'journal shape')
+                      for pair in row['journal_pairs']:
+                          for key in pair:
+                              check(x[tuple(key)]>0,'wire journal')
+                              x[tuple(key)]-=1
+                      origin=row['origin']
+                      check(origin==json.loads((base/('r36-origin-'+row['mode']+'.json')).read_bytes()) and origin['boot']==rec['boot'],'origin')
+                      check({f[0] for f in origin['files']}=={'old','new'} and all(f[2] in tr['extras']['temporary'] for f in origin['files']),'private path')
+                      fresh=row['fresh']
+                      check(fresh==json.loads((base/('r37-fresh-'+row['mode']+'.json')).read_bytes()) and len(fresh['files'])==7 and fresh['boot']==rec['boot'],'fresh')
+                      for kind,name,key,size,h in origin['files']+fresh['files']:
+                          check(row['creators'][key]==[row['services'][kind]] and key in tr['extras']['temporary'],'creator')
+                      raw=(base/('lineage-'+row['mode']+'.json')).read_bytes()
+                      check(sha(raw)==row['lineage_sha256'] and not row['lineage_issues'],'lineage')
+                      data=json.loads(raw)
+                      names=data['domain']
+                      live=set()
+                      opens=[]
+                      for t,pid,op,k,*tail in data['events']:
+                          check(str(pid) in tr['by_process'],'pid')
+                          if op in ('create','open','exclusive'):opens.append(names[k])
+                          if op in ('remove','move'):live.remove(names[k])
+                          if op=='move':live.add(names[tail[0]])
+                          if op in ('mkdir','exclusive'):check(names[k] not in live,'duplicate')
+                          if op in ('mkdir','exclusive','create'):live.add(names[k])
+                          if op=='open':check(names[k] in live,'unbound')
+                      check(live==set(data['terminal']) and sorted(set(opens))==tr['extras']['temporary'] and len(opens)==tr['counts']['temporary'],'terminal')
+                      platform=tr['host_and_fixed']
+                      check(tr['unparsed']==0 and tr['unknown']==[] and tr['pinned_open_count']==len(row['opened']),'process trace')
+                      check(not any(k.endswith('.pyc') for k in platform),'precompiled input')
+                      check(any(k.startswith('$TEMP/py-source/') and k.endswith('/json/decoder.py') for k in platform),'private stdlib')
+                      check(platform==platforms.setdefault(row['mode'],platform),'host or fixed byte delta')
+                      access=row['r50']['access']
+                      check(access==json.loads((base/('r50-access-'+row['mode']+'.json')).read_bytes()),'access binding')
+                      check(len(row['r50']['targets'])==len(row['r50']['witnesses'])==13 and 0<access['collector_cpu_ns'],'access coverage')
+                      cpu,_,_,_,sup=reports[int(role=='sandbox')]['metrics'][row['mode']]
+                      ns=access['collector_cpu_ns']
+                      check(cpu*1000+ns<=180000000000 and sup*1000+ns<=5000000000,'collector-inclusive CPU')
+                      samples=access['samples']
+                      check(samples and all(len(e)==6 and e[4]>=0 for e in samples),'snapshot format')
+                      check(all(e[0] in names for e in samples),'source domain')
+                      check(0<access['emit_cpu_ns']<=ns and access['batches']>0,'emission cost')
+                      check(len(samples)==len(access['linked']) and all(type(f)==int and f in (0,1) for f in access['linked']),'snapshot link state')
+                      check(not any(e[3] for e in access['events']),'deleted access')
+                      check(len(access['journal'])==len(access['objects'])==250,'birth cardinality')
+                      check(len(set(access['objects'].values()))==250 and {x[2] for x in access['journal']}==set(access['objects'].values()),'birth handles')
+                      print('R51E2',role,row['mode'],ns,sup*1000+ns,len(samples),sum(e[-1]=='-' for e in samples))
+                      print('OPEN_CHECK',role,row['mode'],len(row['opened']))
+                      for beat in row['beats']:
+                          check(beat[1:3]==rec['identity'] and last<beat[0]<rec['duration_ns'],'heartbeat')
+                          last=beat[0]
+                  print('RESIDENT_VERIFIED',role,rec['duration_ns'])
+              print('RESOURCE_AUDIT',json.dumps(reports,sort_keys=True))
+          PY
+
