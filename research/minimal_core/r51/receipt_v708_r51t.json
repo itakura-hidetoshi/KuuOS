@@ -1,0 +1,858 @@
+{
+  "stage": "R51T",
+  "date_jst": "2026-12-17",
+  "prior": "100ba2d9ff951c0a475eb8e15170ce5dbe2f889b",
+  "main_tested": "e6a5b589ae42eacca3c22edf954642d5bc7d3405",
+  "tree": "c0d52fdd409232a5bd7dfa15fe96c7981a961ac3",
+  "delta_from_v707": {
+    "added": "formal/KUOS/Architecture/QiC60TotalPathLimitV7_08.lean",
+    "blob": "719d3e7551ea5604a30d32a05f36cfe0c44bc1b3",
+    "lines": 249
+  },
+  "limits": {
+    "cpu_s": 180,
+    "wall_s": 240,
+    "supervisor_cpu_s": 5,
+    "poll_ms": 20
+  },
+  "python": "3.12.10",
+  "runs": [
+    {
+      "stage": "root",
+      "id": 49923780740,
+      "sha": "86fbfd3a42bc86406446b59b0b0e00f83d3535a6",
+      "jobs": [
+        [
+          153869088042,
+          "root",
+          "success",
+          null
+        ]
+      ],
+      "archives": [
+        [
+          17058380465,
+          "r51t-root",
+          "sha256:a8de1e57ba50eb55f1e0e722d9683052bdc495e59e746f50f8b0fbe539cced1c",
+          "86fbfd3a42bc86406446b59b0b0e00f83d3535a6",
+          172
+        ]
+      ]
+    },
+    {
+      "stage": "live",
+      "id": 49923970805,
+      "sha": "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+      "jobs": [
+        [
+          153873432684,
+          "Eligible runner 1",
+          "failure",
+          "Metered exact historical key reuse and unchanged cycle verification"
+        ],
+        [
+          153873435792,
+          "Eligible runner 2",
+          "failure",
+          "Metered exact historical key reuse and unchanged cycle verification"
+        ],
+        [
+          153877014117,
+          "compare",
+          "skipped",
+          null
+        ]
+      ],
+      "archives": [
+        [
+          17057223042,
+          "cycle-independent-1",
+          "sha256:3a84e5b8ae6e4b5a9af1d337ac618e6b386a01aa432f69a7f5b46b794880c327",
+          "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+          701226
+        ],
+        [
+          17056987975,
+          "cycle-sandbox-2",
+          "sha256:d5879646803f24f382b1c835f700ccc13485ee210e748e5df3049c46c1d5b7c2",
+          "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+          746987
+        ],
+        [
+          17056668902,
+          "cycle-sandbox-1",
+          "sha256:a3c3b1b55fff38eba51e126822c2f6fdc83737591d2d2e192c4e81f87ba7ef2b",
+          "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+          152
+        ]
+      ],
+      "attempt1": [
+        [
+          153869749779,
+          "sandbox",
+          "preflight refusal"
+        ],
+        [
+          153869750444,
+          "independent",
+          "CPU_BUDGET"
+        ],
+        [
+          153873332639,
+          "compare",
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "stage": "audit",
+      "id": 49926206469,
+      "sha": "348820697ffefd96374ec56b4ebd1e052e0f985d",
+      "jobs": [
+        [
+          153877597815,
+          "audit",
+          "success",
+          null
+        ]
+      ],
+      "archives": [
+        [
+          17055644707,
+          "r51t-replay",
+          "sha256:0be25cf7900720e33ab3513a38379c9df1fe246a729beb24521e78d55065b04c",
+          "348820697ffefd96374ec56b4ebd1e052e0f985d",
+          20914
+        ]
+      ]
+    }
+  ],
+  "archive_members": {
+    "17058380465": 1,
+    "17057223042": 51,
+    "17056987975": 52,
+    "17056668902": 1,
+    "17055644707": 43
+  },
+  "report_sha256": {
+    "Measure": "b616380a4026e0a1e4d8f7a6c00473d815c8dd29258a9b5e66a19854d2a904bf",
+    "Origin": "fb6fe00091d4fc0e284c7f3a4df02b9498e57af3e2c1ab4d7b5c05c75e758813",
+    "Collector": "d7151699adb6a9ec0d1a8f9dd24cff748e8a63747e6415f80bc9b2b4cb632133",
+    "Join": "f37ee5a83c3f4bf5e09b20f3ad86a0703e62a8bcc5bdc73ed8241469e0c08977",
+    "Residual": "546cc2570a5e82d44b07f588bbf76c31b4a98fddd2dbc1e6f7f385b55c17f699",
+    "Gates": "ed1c58784b9597bc58de07f55ff976a05ee4f20c4b337e2dc37b9777327188b7",
+    "Cost": "3d4001e240797fd7d5fd1347d97b2eeff0975b179a13d26c835de33cee561f24",
+    "Bind": "21cbefc1435e72b19a647ef46b03a218be0de9b26d2e43b7e56d53421e89d3c5",
+    "Life": "bb9cce36ab60058fc9cc03714980012f9fe10478525f5d0d248f65405340ee08",
+    "Profile": "ec8283a962cd2a5cc1055a2429600abb18591e956c19836d209e5ba5f1cc874a",
+    "Children": "b6dd167822dac2de9e58cc08aa797c5c26e19a8ca80ecc8370ab1215ac43ad5f",
+    "Prior": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75"
+  },
+  "audit_files_sha256": {
+    "R1.json": "1985be6147a0b6edd02d286ea2080cfd7e280f3c0fd8d66b11f44054d061ec28",
+    "R6.json": "cd88a4d4e0f6d3d9ceb7897dceb86f7f12007f091acaec8e1731cf8a9eb736e1",
+    "R4.json": "ec60a783644535c681a6ea1ef7f80b4982c7602cebbb9914ea3f990dc4b9fbb9",
+    "R7.json": "ae2222cd1ce1d2a7109dcb601357f5b4b814b57b240d85f762f6be1add3f9aed",
+    "S2.json": "1b10575e1fadcab5a3fa33b2dd3156b64e2a079769a1090300aadcbda993a3fe",
+    "S3.json": "eff2caa06b9f6cd993eb4be77651fe373fe6e93329e6baf13a22aabb4628c3bc",
+    "S5.json": "cb21131626e2bbd0f6460a42ee3f6c846cb6575219eeb9717a6e9dc725184f30",
+    "S8.json": "23d9b098e665194c59f8a2993ad256bf13929d206faaf812c88e549df0bf6a85",
+    "alias.json": "85b37af30f5f0cd1452d055c0b0ef031799a0f139ffc8e2d84e33cbcd8ee4276",
+    "bench.json": "5fa5bec323261fdf0374f4e25eec80b0aaa61e12460c060aa290aa425a2d61bf",
+    "build.json": "b4bfe2ff8b9832ddaba6789dc59ff4b5cffd9db0f504a2af0ba635d4a5a8faf3",
+    "changed.json": "49e78dc01f767dba5e72940cecd22a9d1b95920e39cba71bd4e0747af87e2c90",
+    "comparison.json": "7414eadd3e3ee3761fb1dd1809a3e1d444a0bfe84dd6690525ae9bcae2a6e9ef",
+    "header-builds.txt": "2848832ec8ad7f306ed59e8e933bdd23e51b5eebe85539fa98e773fd31d1bd59",
+    "keys-O.json": "c4994ef101dea5a01236b82ddd4b8447b904829c406809a810c87da11f897db8",
+    "keys.json": "a28cbad9811954f77acce7e3453327bb8c838503ff2a343150b90789d880ef13",
+    "missing.json": "0ebfaa79e42a801bfe2eb0dfcd181bdeb1cba62d5a06102b8c4cbc4e38818afe",
+    "mount.json": "b4f2979a66d3374edb3232edabb3fc4455716d9ed15091d44bdacd8eeda8d384",
+    "normal-Bind.json": "21cbefc1435e72b19a647ef46b03a218be0de9b26d2e43b7e56d53421e89d3c5",
+    "normal-Children.json": "b6dd167822dac2de9e58cc08aa797c5c26e19a8ca80ecc8370ab1215ac43ad5f",
+    "normal-Cost.json": "3d4001e240797fd7d5fd1347d97b2eeff0975b179a13d26c835de33cee561f24",
+    "normal-Collector.json": "d7151699adb6a9ec0d1a8f9dd24cff748e8a63747e6415f80bc9b2b4cb632133",
+    "normal-Gates.json": "ed1c58784b9597bc58de07f55ff976a05ee4f20c4b337e2dc37b9777327188b7",
+    "normal-Join.json": "f37ee5a83c3f4bf5e09b20f3ad86a0703e62a8bcc5bdc73ed8241469e0c08977",
+    "normal-Life.json": "bb9cce36ab60058fc9cc03714980012f9fe10478525f5d0d248f65405340ee08",
+    "normal-Measure.json": "b616380a4026e0a1e4d8f7a6c00473d815c8dd29258a9b5e66a19854d2a904bf",
+    "normal-Origin.json": "fb6fe00091d4fc0e284c7f3a4df02b9498e57af3e2c1ab4d7b5c05c75e758813",
+    "normal-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "normal-Profile.json": "ec8283a962cd2a5cc1055a2429600abb18591e956c19836d209e5ba5f1cc874a",
+    "normal-Residual.json": "546cc2570a5e82d44b07f588bbf76c31b4a98fddd2dbc1e6f7f385b55c17f699",
+    "ok.json": "a3cc4f95b9fe412209a88c1638ac35139cc1e31d3cf9d109e344a8df60e319d0",
+    "optimized-Bind.json": "21cbefc1435e72b19a647ef46b03a218be0de9b26d2e43b7e56d53421e89d3c5",
+    "optimized-Children.json": "b6dd167822dac2de9e58cc08aa797c5c26e19a8ca80ecc8370ab1215ac43ad5f",
+    "optimized-Collector.json": "d7151699adb6a9ec0d1a8f9dd24cff748e8a63747e6415f80bc9b2b4cb632133",
+    "optimized-Cost.json": "3d4001e240797fd7d5fd1347d97b2eeff0975b179a13d26c835de33cee561f24",
+    "optimized-Gates.json": "ed1c58784b9597bc58de07f55ff976a05ee4f20c4b337e2dc37b9777327188b7",
+    "optimized-Join.json": "f37ee5a83c3f4bf5e09b20f3ad86a0703e62a8bcc5bdc73ed8241469e0c08977",
+    "optimized-Life.json": "bb9cce36ab60058fc9cc03714980012f9fe10478525f5d0d248f65405340ee08",
+    "optimized-Measure.json": "b616380a4026e0a1e4d8f7a6c00473d815c8dd29258a9b5e66a19854d2a904bf",
+    "optimized-Origin.json": "fb6fe00091d4fc0e284c7f3a4df02b9498e57af3e2c1ab4d7b5c05c75e758813",
+    "optimized-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "optimized-Profile.json": "ec8283a962cd2a5cc1055a2429600abb18591e956c19836d209e5ba5f1cc874a",
+    "optimized-Residual.json": "546cc2570a5e82d44b07f588bbf76c31b4a98fddd2dbc1e6f7f385b55c17f699"
+  },
+  "build": {
+    "boot": "d70f8b96-7eee-4092-b8dd-3d2b24d62f66",
+    "native": "08f469b9775d597c8e80388d66228cf9936450208318af30693fb000e26e893e",
+    "modes": 2
+  },
+  "live": "FAILURE",
+  "diagnostic": "GREEN",
+  "production": false,
+  "full_closure": "HOLD",
+  "grave": "HOLD",
+  "comparison": {
+    "archives": {
+      "17056668902": "preflight refusal",
+      "17056987975": "CPU_BUDGET",
+      "17057223042": "CPU_BUDGET"
+    },
+    "closure": "HOLD",
+    "comparison": "SKIPPED",
+    "projection": "NO_DATA",
+    "selector_refusals": 2
+  },
+  "observations": {
+    "17056987975.zip": {
+      "boot": "0e1726d7-e669-4ee7-b970-26ace26778da",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          11652.0,
+          10978.0
+        ],
+        "proc-O": [
+          11661.5,
+          10988.0
+        ],
+        "table": [
+          23012361.5,
+          5097714.5
+        ],
+        "table-O": [
+          23226642.5,
+          5131021.5
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": "NO_DATA",
+          "collector_ns": 1943692110,
+          "cycle_ns": 181985270110,
+          "dual": 0,
+          "events": 109261,
+          "excess_ns": "NO_DATA",
+          "final": 1,
+          "mode": "normal",
+          "objects": 198,
+          "paired_payloads": 89,
+          "refusal": "CPU_BUDGET",
+          "unmatched": 0,
+          "wakes": 109255,
+          "wall_ns": 186256808447
+        }
+      ],
+      "local_median_reduction_percent": {
+        "proc": 5.784,
+        "proc-O": 5.775
+      },
+      "cycle_excluding_collector_us": 180041578
+    },
+    "17057223042.zip": {
+      "boot": "051170eb-823a-4200-8e51-502e87f5af75",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          11606.5,
+          10926.0
+        ],
+        "proc-O": [
+          11693.0,
+          11000.5
+        ],
+        "table": [
+          23611379.5,
+          5207654.0
+        ],
+        "table-O": [
+          23230034.0,
+          5160642.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": "NO_DATA",
+          "collector_ns": "NO_DATA",
+          "cycle_excluding_collector_us": 180048826,
+          "cycle_ns": "NO_DATA",
+          "dual": 0,
+          "events": 111826,
+          "excess_ns": "NO_DATA",
+          "final": 0,
+          "mode": "normal",
+          "objects": "NO_DATA",
+          "paired_payloads": 89,
+          "path_rejection": "registered route, existing slot, prefix mismatch",
+          "refusal": "CPU_BUDGET",
+          "terminal_actor": "NO_DATA",
+          "unmatched": 0,
+          "wakes": 111816,
+          "wall_ns": 186513594168
+        }
+      ],
+      "local_median_reduction_percent": {
+        "proc": 5.863,
+        "proc-O": 5.922
+      },
+      "cycle_excluding_collector_us": 180048826
+    }
+  },
+  "origin": {
+    "17056987975.zip": {
+      "boot": "0e1726d7-e669-4ee7-b970-26ace26778da",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 198,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 109261,
+          "inner_mount": 419,
+          "inner_namespace": 4026532269,
+          "inner_pid": 8783,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 198,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 300,
+          "outer_namespace": 4026532268,
+          "parent": 8781,
+          "registration_to_pin_ns": 412692551,
+          "rejected": 7,
+          "sampled_batch_other_ns": 6371991,
+          "sampled_read_ns": 3797730,
+          "sampled_reads": 854,
+          "trace_tid": 198
+        }
+      ]
+    },
+    "17057223042.zip": {
+      "boot": "051170eb-823a-4200-8e51-502e87f5af75",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": "NO_DATA",
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 111826,
+          "inner_mount": 419,
+          "inner_namespace": 4026532268,
+          "inner_pid": 8700,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 198,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 333,
+          "outer_namespace": 4026532267,
+          "parent": 8698,
+          "registration_to_pin_ns": 411111093,
+          "rejected": 7,
+          "sampled_batch_other_ns": 6745065,
+          "sampled_read_ns": 3737751,
+          "sampled_reads": 874,
+          "trace_tid": 198
+        }
+      ]
+    }
+  },
+  "cost": {
+    "17056987975.zip": {
+      "boot": "0e1726d7-e669-4ee7-b970-26ace26778da",
+      "closure": "HOLD",
+      "fresh_comparison": "NO_DATA",
+      "head": "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+      "rows": [
+        {
+          "child_lower_us": [
+            100348121,
+            70156131
+          ],
+          "collector_ns": 1943692110,
+          "inclusive_ns": 181985270110,
+          "mode": "normal",
+          "monitor_us": 1700997,
+          "old": {
+            "cpu_ns": 46748973178,
+            "frames": [
+              [
+                "r65_bounded_whole_cycle_native_r6.py",
+                "worker",
+                394,
+                1848
+              ],
+              [
+                "driver.py",
+                "<module>",
+                1,
+                1848
+              ],
+              [
+                "r60_scoped_native_read_execution.py",
+                "worker",
+                362,
+                1846
+              ],
+              [
+                "r57_live_native_qualification_checkpoint.py",
+                "worker",
+                161,
+                1816
+              ],
+              [
+                "r53_same_native_worker_qualification.py",
+                "worker",
+                131,
+                1815
+              ],
+              [
+                "r40_native_resource_policy_sandbox_r4.py",
+                "worker",
+                287,
+                1814
+              ],
+              [
+                "r40_native_resource_policy_sandbox_r4.py",
+                "worker_inner",
+                234,
+                1791
+              ],
+              [
+                "reconcile_native_integration_v9_r21_r36_independent.py",
+                "run",
+                196,
+                1790
+              ],
+              [
+                "r37_r4_immutable_validation.py",
+                "worker",
+                140,
+                1790
+              ],
+              [
+                "r38_native_clock_sandbox.py",
+                "worker",
+                102,
+                1790
+              ],
+              [
+                "r39_native_condition_sandbox_r2.py",
+                "worker",
+                146,
+                1790
+              ],
+              [
+                "probe_native_integration_v9_r21_r36.py",
+                "run",
+                79,
+                1785
+              ],
+              [
+                "probe_live_archival_connection_v9_r21_r28.py",
+                "run",
+                21,
+                1771
+              ],
+              [
+                "probe_live_archival_connection_v9_r21_r28.py",
+                "run.<locals>.positive",
+                171,
+                1683
+              ],
+              [
+                "contextlib.py",
+                "_GeneratorContextManager.__enter__",
+                132,
+                1551
+              ]
+            ],
+            "mutations": 8,
+            "paired": {
+              "abba_ns": [
+                92866045,
+                37849037,
+                35953147,
+                91767292
+              ],
+              "entries": 43,
+              "estimate": 5908281,
+              "fast": 54700,
+              "hits": 199317,
+              "operations_per_method": 21780,
+              "paired_baseline_ns": 184633337,
+              "paired_candidate_ns": 73802184
+            },
+            "ticks": 1848,
+            "top": [
+              [
+                "encoder.py JSONEncoder.iterencode",
+                216
+              ],
+              [
+                "r65_bounded_whole_cycle_native_r6.py fast_key",
+                193
+              ],
+              [
+                "pathlib.py Path.open",
+                119
+              ],
+              [
+                "driver.py materialize",
+                118
+              ],
+              [
+                "driver.py Decode.loads",
+                109
+              ],
+              [
+                "decoder.py JSONDecoder.raw_decode",
+                95
+              ],
+              [
+                "pathlib.py Path.read_bytes",
+                72
+              ],
+              [
+                "bound_archive.py sha",
+                48
+              ],
+              [
+                "driver.py Serial.__call__",
+                48
+              ],
+              [
+                "r40_exact_historical_decode_reuse.py Memo.__call__",
+                45
+              ],
+              [
+                "pathlib.py Path.stat",
+                38
+              ],
+              [
+                "<frozen importlib._bootstrap> _call_with_frames_removed",
+                34
+              ]
+            ],
+            "waited_children_us": 48743899
+          },
+          "outer_and_tails_us": 7836329,
+          "refusal": "CPU_BUDGET",
+          "rejected": 8,
+          "reuse": {
+            "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+          },
+          "samples": 706,
+          "system_us": 17226027,
+          "total_us": 180041578
+        }
+      ],
+      "stopped": false
+    },
+    "17057223042.zip": {
+      "boot": "051170eb-823a-4200-8e51-502e87f5af75",
+      "closure": "HOLD",
+      "fresh_comparison": "NO_DATA",
+      "head": "f55c07277399b2e8e429f43a4d63e3f6e1071826",
+      "rows": [
+        {
+          "child_lower_us": [
+            98327222,
+            72392727
+          ],
+          "collector_ns": "NO_DATA",
+          "inclusive_ns": "NO_DATA",
+          "mode": "normal",
+          "monitor_us": 1609451,
+          "old": {
+            "cpu_ns": 45859438211,
+            "frames": [
+              [
+                "r65_bounded_whole_cycle_native_r6.py",
+                "worker",
+                394,
+                1812
+              ],
+              [
+                "driver.py",
+                "<module>",
+                1,
+                1812
+              ],
+              [
+                "r60_scoped_native_read_execution.py",
+                "worker",
+                362,
+                1811
+              ],
+              [
+                "r53_same_native_worker_qualification.py",
+                "worker",
+                131,
+                1780
+              ],
+              [
+                "r57_live_native_qualification_checkpoint.py",
+                "worker",
+                161,
+                1780
+              ],
+              [
+                "r40_native_resource_policy_sandbox_r4.py",
+                "worker",
+                287,
+                1779
+              ],
+              [
+                "r39_native_condition_sandbox_r2.py",
+                "worker",
+                146,
+                1755
+              ],
+              [
+                "r40_native_resource_policy_sandbox_r4.py",
+                "worker_inner",
+                234,
+                1755
+              ],
+              [
+                "reconcile_native_integration_v9_r21_r36_independent.py",
+                "run",
+                196,
+                1754
+              ],
+              [
+                "r37_r4_immutable_validation.py",
+                "worker",
+                140,
+                1754
+              ],
+              [
+                "r38_native_clock_sandbox.py",
+                "worker",
+                102,
+                1754
+              ],
+              [
+                "probe_native_integration_v9_r21_r36.py",
+                "run",
+                79,
+                1749
+              ],
+              [
+                "probe_live_archival_connection_v9_r21_r28.py",
+                "run",
+                21,
+                1735
+              ],
+              [
+                "probe_live_archival_connection_v9_r21_r28.py",
+                "run.<locals>.positive",
+                171,
+                1647
+              ],
+              [
+                "contextlib.py",
+                "_GeneratorContextManager.__enter__",
+                132,
+                1521
+              ]
+            ],
+            "mutations": 8,
+            "paired": {
+              "abba_ns": [
+                92853410,
+                38922030,
+                35956893,
+                92851315
+              ],
+              "entries": 43,
+              "estimate": 5908281,
+              "fast": 54700,
+              "hits": 199317,
+              "operations_per_method": 21780,
+              "paired_baseline_ns": 185704725,
+              "paired_candidate_ns": 74878923
+            },
+            "ticks": 1812,
+            "top": [
+              [
+                "r65_bounded_whole_cycle_native_r6.py fast_key",
+                202
+              ],
+              [
+                "encoder.py JSONEncoder.iterencode",
+                201
+              ],
+              [
+                "driver.py materialize",
+                125
+              ],
+              [
+                "pathlib.py Path.open",
+                118
+              ],
+              [
+                "driver.py Decode.loads",
+                111
+              ],
+              [
+                "decoder.py JSONDecoder.raw_decode",
+                83
+              ],
+              [
+                "pathlib.py Path.read_bytes",
+                61
+              ],
+              [
+                "driver.py Serial.__call__",
+                55
+              ],
+              [
+                "bound_archive.py sha",
+                48
+              ],
+              [
+                "pathlib.py Path.stat",
+                36
+              ],
+              [
+                "<frozen importlib._bootstrap> _call_with_frames_removed",
+                31
+              ],
+              [
+                "r40_exact_historical_decode_reuse.py Memo.__call__",
+                31
+              ]
+            ],
+            "waited_children_us": 47837568
+          },
+          "outer_and_tails_us": 7719426,
+          "refusal": "CPU_BUDGET",
+          "rejected": 8,
+          "reuse": {
+            "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+          },
+          "samples": 707,
+          "system_us": 17309594,
+          "total_us": 180048826
+        }
+      ],
+      "stopped": false
+    }
+  },
+  "collector": {
+    "17056987975.zip": {
+      "boot": "0e1726d7-e669-4ee7-b970-26ace26778da",
+      "profile": "A",
+      "rows": [
+        {
+          "closure": "HOLD",
+          "content_calls": 7217,
+          "content_ns": 37117376,
+          "emit_ns": 77004990,
+          "events": 109261,
+          "mode": "normal",
+          "reads": 109254,
+          "rejected": 3,
+          "sampled_batch_ns": 10169721,
+          "sampled_poll_ns": 7504503,
+          "sampled_wakes": 854,
+          "status": 0,
+          "total_ns": 1943692110,
+          "wakes": 109255
+        }
+      ]
+    },
+    "17057223042.zip": {
+      "boot": "051170eb-823a-4200-8e51-502e87f5af75",
+      "profile": "A",
+      "rows": [
+        {
+          "binding": "NO_DATA",
+          "closure": "HOLD",
+          "content_calls": 7383,
+          "content_ns": 36290862,
+          "emit_ns": 77542173,
+          "events": 111826,
+          "mode": "normal",
+          "path": {
+            "after": 1,
+            "errno": 0,
+            "length": 112,
+            "links": 1,
+            "mask": 8,
+            "phase": 1,
+            "retry_length": 112,
+            "retry_tmp_prefix": 0,
+            "same_bytes": 1,
+            "same_inode": 1,
+            "same_mount": 0
+          },
+          "reads": 111816,
+          "rejected": 3,
+          "sampled_batch_ns": 10482816,
+          "sampled_poll_ns": 7671098,
+          "sampled_wakes": 874,
+          "status": -119,
+          "total_ns": "NO_DATA",
+          "wakes": 111816
+        }
+      ]
+    }
+  },
+  "gates": {
+    "cycles": {
+      "17056987975.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "excess_us": 41578,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      },
+      "17057223042.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "collector": "FAILURE",
+            "excess_us": 48826,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "scope": [
+    "First sandbox preflight saw utab and utab.lock through tick 60. Refusal retained. Only that job reran. Independent failure was carried forward.",
+    "Both normal cycles exceeded CPU before adding collector. Neither optimized live cycle started. Complete supervisor costs unavailable. IPC multiset intersections 89 per runner, below 129.",
+    "Independent -119: all counted events routed to the pinned inner mount. Last origin index precedes final event. Prefix failure on existing slot, stable reread, no terminal actor or causal attribution.",
+    "Paired medians are direct process identity microbenchmarks. Only exact current bytes within generation eligible. No end-to-end speedup inferred. FADE only, no replacement or retirement.",
+    "Incomplete pairs rejected offline in both orders. Successful pair selection on this live root remains untested. Prior history does not certify this root."
+  ],
+  "next": "R51U: capture path-free terminal event identity and namespace before close, correlate with teardown and PID lifetime. Profile fast_key and JSON encoding on identical inputs before any substitution.",
+  "main_reobserved": "e6a5b589ae42eacca3c22edf954642d5bc7d3405"
+}
