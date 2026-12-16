@@ -343,3 +343,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### cbeta-t1564-16-10
 
 [固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1880-L1886) 21b14末–21b19末。1880末「復次」、1881–82根本、1883–85青目。1886第十七品題を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) 478–479／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) 600–601。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) 2795–2804末。2795第一義への導入、2797–98根本、2799二釈・Pp_131、2800–01引証、2802譬喩、2804章末。2806以降除外。
+
+### cbeta-t1564-17-01
+
+[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1886-L1898) 21b20品題–21c02「子。」。1887–90問、1891–92根本、1893–98途中青目（1896欄標識）。同じ1898の復次以降除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) 480–481／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) 603–604。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) 2808–2823末。2809問、2810–11根本、2815注中の偈、2820頁標識、2823終端。2824以降除外。

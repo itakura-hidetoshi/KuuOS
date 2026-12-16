@@ -308,3 +308,4 @@
 - 16.08：[縛の状態と解く過程](readings/16-08.md)・[Lean単体検査](verification/16-08-lean-web-01.md)。
 - 16.09：[取を離れるという考えへの取](readings/16-09.md)・[Lean単体検査](verification/16-09-lean-web-01.md)。
 - 16.10：[別立の否定と役割差](readings/16-10.md)・[Lean単体検査](verification/16-10-lean-web-01.md)。観縛解品章末。
+- 17.01：[果に特有の種と共通条件](readings/17-01.md)・[Lean単体検査](verification/17-01-lean-web-01.md)。観業品の冒頭。
