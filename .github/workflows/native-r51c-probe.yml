@@ -1,0 +1,48 @@
+name: R51C inherited descriptor positive and open-only negative control
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51c-probe.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test only isolated fixture and read evidence
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51BDrain.c)" = df07e2d20f4033ddb5516d53b8c177a83bd7ccc3
+          test "$(git hash-object research/minimal_core/r51/R51CAccess.py)" = 9ed3ab68bedda7426d1adb81b98e964f4b5b6999
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC research/minimal_core/r51/R51BDrain.c -o "$RUNNER_TEMP/R51Drain.so" -lcrypto
+          cp research/minimal_core/r51/R51CAccess.py "$RUNNER_TEMP/R51Access.py"
+          src="$RUNNER_TEMP/R51Access.py"
+          cd "$RUNNER_TEMP"
+          sudo -n env -i PATH=/usr/bin:/bin /usr/bin/unshare --mount --propagation private -- /bin/bash -ec '
+            mount -n -t tmpfs -o mode=1777,nosuid,nodev,size=4M tmpfs /tmp
+            /usr/bin/python3 -I -B -S "$1" "$2/fixture.json" /usr/bin/python3 -I -B -S "$1" fixture
+          ' fixture "$src" "$RUNNER_TEMP" > child
+          cat fixture.json
+          python3 -I -B - <<'PY'
+          import json,hashlib
+          d=json.load(open('fixture.json'))
+          assert d['exit']==0 and len(d['events'])==1
+          h,p,i,deleted,n=d['events'][0]
+          assert p==int(open('child').read()) and i>0 and not deleted and n==1
+          assert h==hashlib.sha256(b'/tmp/r50').hexdigest()
+          seen={(x[0],x[4],x[5]) for x in d['samples']}
+          for name,byte in [(b'/tmp/r50',b'X'),(b'/tmp/open-only',b'Y')]:
+              assert (hashlib.sha256(name).hexdigest(),1,hashlib.sha256(byte).hexdigest()) in seen
+          assert any(x[3]&8 for x in d['samples'])
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51-fixture
+          path: |
+            ${{ runner.temp }}/fixture.json
+            ${{ runner.temp }}/child
