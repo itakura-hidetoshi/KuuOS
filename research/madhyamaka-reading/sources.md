@@ -397,3 +397,9 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1968-L1970) L1968末「問曰：」導入、L1969–1970（22b19–20）根本偈。独立の青目散文釈なし。L1971「所謂：」以降を除外。
 [梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L504–505／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L636–637。
 [月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2913–2914末（|| 13 ||）。独立の散文釈なし。L2908は前偈の対論配置を読む際の参照であり本回本文ではない。L2916以降は除外。
+
+## 17.14 — 不失法と証文
+
+[固定CBETA 根本偈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1971-L1973)：L1971「所謂：」導入、L1972–1973（22b22–23）根本偈。[青目共有釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1985-L1988)：L1985–1988途中（22c05–08、「阿毘曇中廣說。」まで）。L1974–1984およびL1988「見諦所不斷」以降は除外。共有釈の区切りは講読上のもの。
+[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L506–507／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L639–640。
+[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2916–2921末（L2916導入、L2918–19根本、L2920–21釈）。L2923以降は除外。
