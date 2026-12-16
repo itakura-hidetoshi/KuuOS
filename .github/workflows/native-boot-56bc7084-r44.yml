@@ -1,0 +1,89 @@
+name: Native 56bc7084 bounded boot R44
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-boot-56bc7084-r44.yml']
+permissions:
+  contents: read
+jobs:
+  boot:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, optimized]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind runner to canonical source and pinned test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-status 15fea398d33b4b654af44b6c9d445c80adb52f64 56bc70849fa379b9eba49487fb26729087e28fda)" = "$(printf 'A\tformal/KUOS/Architecture/QiC60FinitePathCutRecoveryV6_98.lean')"
+          git rev-parse '56bc70849fa379b9eba49487fb26729087e28fda^{tree}'
+          test "$(git hash-object research/minimal_core/integration/current_native_boot_14dd0771_r1.py)" = '5de48fee1faa38c8d60da785928ba61fef7e6491'
+          mkdir "$RUNNER_TEMP/receipt"
+          cp research/minimal_core/integration/current_native_boot_14dd0771_r1.py "$RUNNER_TEMP/boot.py"
+          sed -i 's/14dd07719ec61e30b3207f0438999bfd8fa624d8/56bc70849fa379b9eba49487fb26729087e28fda/g' "$RUNNER_TEMP/boot.py"
+          git checkout --detach '56bc70849fa379b9eba49487fb26729087e28fda'
+          git rev-parse 'HEAD^{tree}' | tee "$RUNNER_TEMP/receipt/tree"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/receipt/main"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/receipt/harness"
+          sha256sum /proc/sys/kernel/random/boot_id | cut -d' ' -f1 > "$RUNNER_TEMP/receipt/boot-id"
+          echo "$RUNNER_NAME" > "$RUNNER_TEMP/receipt/runner"
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          python3 -I -B -S - "$RUNNER_TEMP" <<'PY'
+          import sys,runpy,ast,json,shutil
+          from pathlib import Path
+          out=Path(sys.argv[1])
+          env={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse((out/'boot.py').read_bytes()).body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('MANIFESTS','EXTRA')}
+          files=set(env['MANIFESTS'])|set(env['EXTRA'])
+          for m in env['MANIFESTS']:
+              files.update(json.loads(Path(m).read_bytes())['source_members'])
+          if len(files)!=296: raise ValueError('scope')
+          for f in files:
+              p=Path(f)
+              if p.is_absolute() or '..' in p.parts or p.is_symlink():raise ValueError(f)
+              target=out/'native'/p
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,target)
+          PY
+      - name: Run non-root Native in bounded cgroup v2 service
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          opts=()
+          if [ "${{ matrix.mode }}" = optimized ]; then opts+=(-O); fi
+          sudo -n systemd-run --wait --pipe --collect --unit="kuuos-boot-$GITHUB_RUN_ID-${{ matrix.mode }}-$GITHUB_RUN_ATTEMPT" --uid="$(id -u)" --gid="$(id -g)" -p RuntimeMaxSec=240 -p MemoryMax=3G -p TasksMax=64 -p CPUQuota=70% -p NoNewPrivileges=yes -p PrivateNetwork=yes -p WorkingDirectory="$RUNNER_TEMP" /usr/bin/python3 -I -B -S "${opts[@]}" "$RUNNER_TEMP/boot.py" "$RUNNER_TEMP/native" runner "$RUNNER_TEMP/receipt/report.json"
+          sha256sum receipt/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-${{ matrix.mode }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: error
+  compare:
+    needs: boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Compare fresh boot identities and exact reports
+        run: |
+          set -eu
+          test "$(cat boot-normal/boot-id)" != "$(cat boot-optimized/boot-id)"
+          for mode in normal optimized; do
+            test "$(cat boot-$mode/main)" = '56bc70849fa379b9eba49487fb26729087e28fda'
+            test "$(cat boot-$mode/harness)" = "$GITHUB_SHA"
+          done
+          cmp boot-normal/tree boot-optimized/tree
+          cat boot-normal/tree
+          cmp boot-normal/report.json boot-optimized/report.json
+          sha256sum boot-*/report.json
+          cat boot-normal/report.json
+
+
