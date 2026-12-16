@@ -1,0 +1,134 @@
+name: Native R48 strict observer and replay
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r48-strict.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: canonical
+          ref: ed5567ae9f4c3a20feb13e1f3262a9612581534e
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+      - name: Pin sources and replay exact R42 artifacts
+        working-directory: proposal/research/minimal_core/r48/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r48"; mkdir "$out"
+          sha256sum /proc/sys/kernel/random/boot_id | cut -d ' ' -f1 > "$out/boot"
+          git rev-parse HEAD | tee "$out/head" | grep -Fx "$GITHUB_SHA"
+          git -C "$GITHUB_WORKSPACE/canonical" rev-parse HEAD | tee "$out/main" | grep -Fx ed5567ae9f4c3a20feb13e1f3262a9612581534e
+          cat > "$out/pins" <<'PINS'
+          70a1cbc8c4cd72d50804b63ade62266709725b56b5baf74f68640e8594c900d1  R46Audit.py
+          03b1665b1d86c3bdb500ec4e05a2a2398851e0f8a2ab35fab93ec8909f13c337  R46Observer.lean
+          d9087888af20cb4d467d13d0eda2ca0a0b2d889973b3f02d3654c3b5cc20f924  R47Audit.py
+          13c78911d1644a353dd19a2aa91baf319ce7fb2216b6960664fcdcd8a2eee1b5  R47Boundary.lean
+          ee3cf329e2ef6e2f423b08342cffe81b7b91f282e595dbcca87bd3908f9d3969  R47StrictCandidate.lean
+          PINS
+          sha256sum -c "$out/pins"
+          cp *.lean *.py "$out/"
+          for id in 16963919011 16964597380; do
+            curl --retry 3 -fsSL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$id.zip"
+          done
+          python3 -I -B R47Audit.py > "$out/replay.json"
+          python3 -I -B -O R47Audit.py > "$out/opt.json"
+          cmp "$out/replay.json" "$out/opt.json"
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-ed5567ae9f4c3a20feb13e1f3262a9612581534e
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Verify toolchain and rebuild Kuu.Strict
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r48"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"r48"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          git diff --exit-code -- lake-manifest.json lean-toolchain formal/Kuu
+          lake build Kuu.Strict > "$out/build.log" 2>&1 || { tail -60 "$out/build.log"; exit 1; }
+          sha256sum formal/Kuu/{Strict,Presentation}.lean > "$out/parents"
+      - name: Check all proofs against canonical Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/r48"
+          for mod in R46Observer R47Boundary R47StrictCandidate; do
+            test ! -e "$mod.lean"; cp "$out/$mod.lean" .
+            lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$mod" 2>&1 | tee "$out/$mod.log"
+          done
+          cd "$out"
+          python3 -I -B - <<'PY'
+          import json,re,pathlib
+          p=pathlib.Path
+          result={}
+          for mod,ns,n in [('R46Observer','R46',13),('R47Boundary','R47',5),('R47StrictCandidate','R47Strict',3)]:
+              names=re.findall(r'(?m)^#print axioms (\w+)$',p(mod+'.lean').read_text())
+              assert len(names)==len(set(names))==n
+              raw=p(mod+'.log').read_text()
+              for name in names:
+                  q=ns+'.'+name
+                  matches=re.findall("'"+re.escape(q)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",raw)
+                  assert len(matches)==1,q
+                  ax=sorted(t.strip() for t in matches[0].split(',') if t.strip())
+                  assert set(ax)<={'Classical.choice','propext','Quot.sound'},q
+                  result[q]=ax
+          p('axioms.json').write_text(json.dumps(result,sort_keys=True,indent=2))
+          PY
+          echo HOLD_FULL_CLOSURE > scope
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r48-${{ matrix.role }}
+          path: ${{ runner.temp }}/r48
+          if-no-files-found: error
+  compare:
+    needs: audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          test "$(cat r48-sandbox/boot)" != "$(cat r48-independent/boot)"
+          for name in head main pins replay.json opt.json locked-dependencies.json parents lean-version.log axioms.json scope; do
+            cmp "r48-sandbox/$name" "r48-independent/$name"
+          done
+          test "$(cat r48-sandbox/head)" = "$GITHUB_SHA"
+          jq -e 'length == 21' r48-sandbox/axioms.json
+          echo "R48 strict bridge and bounded replay only. Live closure HOLD."
