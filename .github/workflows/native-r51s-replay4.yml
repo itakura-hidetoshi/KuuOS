@@ -1,0 +1,238 @@
+name: R51S R4 independent counter, epoll and resource replay
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51s-replay4.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Bind audit code and pinned service ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 94a959fd31c17899d759435b8330f47e88fbb93c
+          test "$(git hash-object research/minimal_core/r51/R51SJoin.py)" = cf80f5552c4bf96b966504d18e10826b8ca3981b
+          test "$(git hash-object research/minimal_core/r51/R51SResidual.py)" = c58a5e02b0898cd60a5c169e110f3fc66839e0f8
+          test "$(git hash-object research/minimal_core/r51/R51SLife.py)" = 48a4195f59309317a1d48c8d96be3bd8880cc3f7
+          test "$(git hash-object research/minimal_core/r51/R51SProfile.py)" = 00cbb93cc88355530cf2ec57b74d3f215c43bc1f
+          test "$(git hash-object research/minimal_core/r51/R51K2SampleAudit.py)" = 321967c29f841ef3f1ec63ee67de3b8bfd015c95
+          test "$(git hash-object research/minimal_core/r51/R51SGates.py)" = 4b698f8c7108ea341a31cfe9ddb51ec0253329e8
+          test "$(git hash-object research/minimal_core/r51/R51SCost.py)" = 0d69321469c3007d5711c8f31d21918856c63403
+          test "$(git hash-object research/minimal_core/r51/R51SBind.py)" = fa58f0130d2b92eb6e33d1a78714078fca30459c
+          test "$(git hash-object research/minimal_core/r51/R51SChildren.py)" = 8fbbf782d5bb8ddc3991d3638f612b51c7fe97ce
+          test "$(git hash-object research/minimal_core/r51/R51JRoles.py)" = 75eb312b2af6718f460a7f6523b6b79dd0abe05f
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17052323485/zip" -o 17052323485.zip
+          echo "b22e9c03d123e4ac016afee072c292d6ca19c1f1f1bb8efc404a670ac4060155  17052323485.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17053800227/zip" -o 17053800227.zip
+          echo "e5f42a0a18808a34af0de4c48a338cb8c23129c8b7c6e70dad35ca550863751b  17053800227.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16998501445/zip" -o 16998501445.zip
+          echo "3f883d3fd630140866ecffb14e7972b259fec35581096fe3d49b19962dc1c462  16998501445.zip" | sha256sum -c -
+          test "$(git hash-object research/minimal_core/r51/R51NPrior.py)" = 70081a4e6a835d82e085114a0ea9a9b847acab60
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16994684791/zip" -o 16994684791.zip
+          echo "94ac451c31447b20cbcc36c2e2356aad812c4cdc1e6b2f1574bc5677d2748f00  16994684791.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16995504863/zip" -o 16995504863.zip
+          echo "2a13014b0f8b95b27fb901c72e86febc7b228069741c4301034ccecf4e70090c  16995504863.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16996541028/zip" -o 16996541028.zip
+          echo "13f3682066b4d7884683fa9b22afcfc62c2b6fc521d0a69dc1d13ec0b1e4201b  16996541028.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16996921016/zip" -o 16996921016.zip
+          echo "f40835d4988bc4e8f5661a4405b91de0506902a662c021b3703b99b9f1e3deea  16996921016.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16996953167/zip" -o 16996953167.zip
+          echo "fd330c639cfa23352930c30714f35e7fdd0d95e874a5ff8ad74e023e606496c9  16996953167.zip" | sha256sum -c -
+          test "$(unzip -p 16996953167.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16997157178/zip" -o 16997157178.zip
+          echo "7bc0605521fc9e6a2d48dafda93afe1424066f2099f6c5d6765b7c44d1a791e1  16997157178.zip" | sha256sum -c -
+          test "$(unzip -p 16997157178.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16997536289/zip" -o 16997536289.zip
+          echo "438ad26f19b0bab97c750cf7ece8e32ef63a1abda036c4f9ebd52295f6164211  16997536289.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16998405162/zip" -o 16998405162.zip
+          echo "f1242648f97ca15d6663c130129e766d28722fc6a988844e9149412ca0f95a8c  16998405162.zip" | sha256sum -c -
+          test "$(unzip -p 16998405162.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16998790338/zip" -o 16998790338.zip
+          echo "c2fd13f948b5806aacf61d76358c2304b4971795439fb43b420465ae958e25bf  16998790338.zip" | sha256sum -c -
+          test "$(unzip -p 16998790338.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17033015620/zip" -o 17033015620.zip
+          echo "5a985c089409ea41b4981ebf3458f7432a7e4a2e8e5d0f336e50f9ac2406bc76  17033015620.zip" | sha256sum -c -
+          unzip -tq 17033015620.zip
+          test "$(unzip -p 17033015620.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17030862784/zip" -o 17030862784.zip
+          echo "5a985c089409ea41b4981ebf3458f7432a7e4a2e8e5d0f336e50f9ac2406bc76  17030862784.zip" | sha256sum -c -
+          unzip -tq 17030862784.zip
+          test "$(unzip -p 17030862784.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17005792898/zip" -o 17005792898.zip
+          echo "fe90dca27a7d41f7d98f9f2cbf828299016e3a0fca03f3263dcd83e74164112c  17005792898.zip" | sha256sum -c -
+          unzip -tq 17005792898.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17004614042/zip" -o 17004614042.zip
+          echo "b0be98e990ccd8b72dec6fda535d021e16edea1c08881518138596135cca2fe7  17004614042.zip" | sha256sum -c -
+          unzip -tq 17004614042.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17006708641/zip" -o 17006708641.zip
+          echo "b90757ec5047035fbb4c442710f47ab01dbcd6a09de07a9b34e9ffc8bfd341f1  17006708641.zip" | sha256sum -c -
+          unzip -tq 17006708641.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16988651326/zip" -o 16988651326.zip
+          echo "b4a7743fbe3d06de6cc572f560a9a8bd9e8b79ffebb4425278d3f1dc0e3f0ace  16988651326.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16987667493/zip" -o 16987667493.zip
+          echo "265302f09646330930436104217efdada1a6cb68ab3b402d702f038980482469  16987667493.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16986279946/zip" -o 16986279946.zip
+          echo "95f7df0d05d81ba4f994de38ac0792d179878c415f5f297f39fbefd3ad08f46b  16986279946.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17050849617/zip" -o 17050849617.zip
+          echo "7aec18c535eadae2935c0febd146f13f83567ca74c209e88b407650d57f371ac  17050849617.zip" | sha256sum -c -
+          unzip -tq 17050849617.zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17053280137/zip" -o 17053280137.zip
+          echo "cf62a96db5e79a811a52036fa004bb05a3e4b19d75c1cb6eeeba34644df42f3a  17053280137.zip" | sha256sum -c -
+          unzip -tq 17053280137.zip
+          test "$(unzip -p 17053280137.zip preflight)" = preflight-refused
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17053910290/zip" -o 17053910290.zip
+          echo "1161309cbc767bbe2049df9fe67c2673352d01139fb4a8b525e7bbe33a691130  17053910290.zip" | sha256sum -c -
+          unzip -tq 17053910290.zip
+          test "$(unzip -p 17053910290.zip preflight)" = preflight-refused
+      - name: Replay all counters and scoped observations in two modes
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51SCollector.py)" = c2a0014f954c7696488b5c9501bd1880f09d7093
+          test "$(git hash-object research/minimal_core/r51/R51SDrain.c)" = f3b5d369207cd979bb29b6880687897aaa3b37b6
+          test "$(git hash-object research/minimal_core/r51/R51RAccess.py)" = 431cb07d5724741984c2562cfc578fbf9fbf4504
+          test "$(git hash-object research/minimal_core/r51/R51QTest.py)" = 43f8fff9650964cabee0019519436c08a1e19f98
+          test "$(git hash-object research/minimal_core/r51/R51STest.c)" = c2ff5aec7673e9e310596c053c67a47d591f76c7
+          test "$(git hash-object research/minimal_core/r51/R51N2Drain.c)" = 7204e4a39f405cc5e574bff086d8eebc0572ebac
+          test "$(git hash-object research/minimal_core/r51/R51PDrain.c)" = 01853291ed981b32fa8e452252af5011fde43fb8
+          test "$(git hash-object research/minimal_core/r51/R51PDriver.py)" = 27513ccfd2f2dd9c4640029b6a8cd3caa11aef6f
+          test "$(git hash-object research/minimal_core/r51/R51QBench.py)" = 866b21e9f56f8d5fa98d61d719721101e05a5a1c
+          test "$(git hash-object research/minimal_core/r51/R51SOrigin.py)" = ae523bf9ec0b02176d9b15fd47633ed9fd7c8b07
+          test "$(git hash-object research/minimal_core/r51/R51SWarm.c)" = d238f9a58b0e2a71a01e78b6e502a04033198c1b
+          test "$(git hash-object research/minimal_core/r51/R51QDriver.py)" = 4be9f52276d6725b45c43677140e7d0c809b2223
+          test "$(git hash-object research/minimal_core/r51/R51QDrain.c)" = 37c283536ab143182890aff4b9223b1bd4d5c64b
+          test "$(git hash-object research/minimal_core/r51/R51RFixture.py)" = 2deda3b639f779757df15f3d03e74a02bc2eeeea
+          test "$(git hash-object research/minimal_core/r51/R51RDriver.py)" = ed81d3774d21c0eedf2e08d7a8b32ae733e4cf5c
+          test "$(git hash-object research/minimal_core/r51/R51RDrain.c)" = 70d9b1954802e7d1ebffc1ed9fcac41e884809bd
+          test "$(git hash-object research/minimal_core/r51/R51SCounters.py)" = b7226d7d238d58ecb528d6c29cc2eb37111ef98a
+          test "$(git hash-object research/minimal_core/r51/R51SMeasure.py)" = 721aeda931d8cd1f29481ecff6d7c600567d28b5
+          test "$(git hash-object research/minimal_core/r51/R51SEnd.c)" = 4fda2c2b362c1f9551e96dc89745835f96488f03
+          test "$(git hash-object research/minimal_core/r51/R51SDelivery.py)" = b9b3b112cfbebed8e4f0ff3014dd4fd9b2399425
+          for v in OLD NEW; do
+            gcc -std=c11 -O2 -Wall -Wextra -Werror -D"$v" research/minimal_core/r51/R51SEnd.c -o "$RUNNER_TEMP/end$v" -lcrypto
+            "$RUNNER_TEMP/end$v" | tail -1 | grep -Fx 'dual=1 drained=3' 
+            gcc -std=c11 -Wall -Wextra -Werror -O2 -D"$v" research/minimal_core/r51/R51STest.c -o "$RUNNER_TEMP/check$v" -lcrypto
+            gcc -std=c11 -Wall -Wextra -Werror -O2 -D"$v" research/minimal_core/r51/R51SWarm.c -o "$RUNNER_TEMP/warm$v" -lcrypto
+          done
+          mkdir reports
+          test "$(git hash-object research/minimal_core/r51/R51RMount.py)" = fa3c14f90498e305b80ec2051ddd20eb304b0d3b
+          mkdir "$RUNNER_TEMP/mount-alias"
+          sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B research/minimal_core/r51/R51RMount.py "$RUNNER_TEMP/mount-alias" "$RUNNER_TEMP/checkOLD" "$RUNNER_TEMP/checkNEW" "$RUNNER_TEMP/warmOLD" "$RUNNER_TEMP/warmNEW" > reports/mount.json
+          python3 -I -B research/minimal_core/r51/R51QBench.py > reports/bench.json
+          test "$(git hash-object research/minimal_core/r51/R51RKeys.py)" = b1820ddb7db7d8eb70b614c3cb290dd66edf3b79
+          python3 -I -B research/minimal_core/r51/R51RKeys.py > reports/keys.json
+          python3 -I -B -O research/minimal_core/r51/R51RKeys.py > reports/keys-O.json
+          D="$(mktemp -d "$RUNNER_TEMP/r51r.XXXXXXXX")"
+          cp research/minimal_core/r51/R51R{Fixture,Access,Driver}.py "$D/"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC research/minimal_core/r51/R51SDrain.c -o "$D/R51Drain.so" -lcrypto
+          for mode in ok missing changed alias; do
+            sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B "$D/R51RFixture.py" "$D" "$mode" > reports/$mode.json
+          done
+          cp research/minimal_core/r51/R51SDelivery.py "$D/"
+          mv "$D/R51Drain.so" "$D/S.so"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC research/minimal_core/r51/R51RDrain.c -o "$D/R.so" -lcrypto
+          for k in R1 S2 S3 R4 S5 R6 R7 S8; do
+            cp "$D/${k:0:1}.so" "$D/R51Drain.so"
+            sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B "$D/R51SDelivery.py" "$D" "$k" > reports/$k.json
+          done
+          test "$(git hash-object research/minimal_core/r51/R51SCompare.py)" = 9baa9793acbb543e9846847e1fb85a2ae2145232
+          python3 -I -B research/minimal_core/r51/R51SCompare.py 17052323485.zip 17053800227.zip > reports/comparison.json
+          echo "c710d62938840a36327ae936e5eccc3c8c935e97192f7cc6a3d97afb70db7bbe  reports/comparison.json" | sha256sum -c -
+          for m in normal optimized; do
+            args=(-I -B)
+            if test "$m" = optimized; then args+=(-O); fi
+            python3 "${args[@]}" research/minimal_core/r51/R51SMeasure.py 17052323485.zip 17053800227.zip > reports/$m-Measure.json
+            echo "36e3221247738a4de89bcfa32023de233e0bd4eb148a873ccbba7e596c000446  reports/$m-Measure.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SOrigin.py 17052323485.zip 17053800227.zip > reports/$m-Origin.json
+            echo "404a8d9a613d43d63b6a2fb72704d1d622a0f56ea98a3df11f9cfde9273aad2b  reports/$m-Origin.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SJoin.py 17052323485.zip 17053800227.zip > reports/$m-Join.json
+            python3 "${args[@]}" research/minimal_core/r51/R51SResidual.py 17052323485.zip 17053800227.zip > reports/$m-Residual.json
+            echo "a22628faf99aaa15aee7321059523de11ea3c639c17c111aeebc1f62196874ec  reports/$m-Residual.json" | sha256sum -c -
+            echo "5467b9bf6689aebb567a7967ed728faa3014539db3755d880137b078d5110d6d  reports/$m-Join.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SLife.py 17052323485.zip 17053800227.zip > reports/$m-Life.json
+            echo "20b650d18920f4136f4c9155e66eed97bdeb11d36fa3ce8173765ed3caad7886  reports/$m-Life.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SProfile.py 16988651326.zip 16987667493.zip 17052323485.zip 17053800227.zip > reports/$m-Profile.json
+            echo "2862e0b70ae6beae840a40c43c24b587fe6f76adee52250da65f81451351f62c  reports/$m-Profile.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SGates.py 17052323485.zip 17053800227.zip > reports/$m-Gates.json
+            echo "15c7318200270fc7f07225cf0724a4be2f7f4ed90b4965ec41bcf6873a9a81d4  reports/$m-Gates.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SCost.py 17052323485.zip 17053800227.zip > reports/$m-Cost.json
+            echo "dd95f0325e7bae98539ac06f87c844801b5ff55ec6c8a59ea6cd7d981d9cf319  reports/$m-Cost.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SBind.py 17052323485.zip 17053800227.zip > reports/$m-Bind.json
+            echo "543499758d74e9c4fc40d7993b41262e844a5d46b1d069134c5d8429292bb39f  reports/$m-Bind.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51SChildren.py 17052323485.zip 17053800227.zip > reports/$m-Children.json
+            echo "d9de468094d17e8e7756227843184b9e0ad4be2ad221f9a13d8eb43743a54583  reports/$m-Children.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51NPrior.py > reports/$m-Prior.json
+            echo "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75  reports/$m-Prior.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51QTest.py "$RUNNER_TEMP/checkOLD" "$RUNNER_TEMP/checkNEW" | grep -Fx 'paired=12 rejected=1 accesses=384'
+            python3 "${args[@]}" research/minimal_core/r51/R51SCollector.py 17052323485.zip 17053800227.zip > reports/$m-Collector.json
+            echo "f21b52f843d3deef8e889c410c3adbf4da65d9a14c2ea4f3b34abba8eb427287  reports/$m-Collector.json" | sha256sum -c -
+          done
+      - name: Independent native build and boot separation
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51SRead.c)" = ece2d117e83a054838cb22a4548facad27ed2a49
+          test "$(git hash-object research/minimal_core/r51/R51SDiff.py)" = dcd3002997b567a46bca551a3b92de3004d7e82d
+          test "$(git hash-object research/minimal_core/r51/R51MDriver.py)" = a026c4650f7010477d73cade56ac8cbb4136bc03
+          test "$(git hash-object research/minimal_core/r51/R51SDriver.py)" = 6750fe9f4d88793968a736c8fe67874ac6897e79
+          curl -fsSL --retry 2 -H "Authorization: Bearer ${{ github.token }}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16994684791/zip" -o pre.zip
+          echo "94ac451c31447b20cbcc36c2e2356aad812c4cdc1e6b2f1574bc5677d2748f00  pre.zip" | sha256sum -c -
+          unzip -tq pre.zip
+          src="$(python3 -c 'import sysconfig; print(sysconfig.get_path("include"))')"
+          inc="$RUNNER_TEMP/py-source/include/python3.12"
+          mkdir -p "$inc"
+          cp -a "$src/." "$inc/"
+          diff -qr "$src" "$inc"
+          flags=(-std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC)
+          file=research/minimal_core/r51/R51SRead.c
+          gcc "${flags[@]}" -I"$src" "$file" -o "$RUNNER_TEMP/original.so"
+          gcc "${flags[@]}" -I"$inc" "$file" -o "$RUNNER_TEMP/_kuu_r51n.so"
+          gcc "${flags[@]}" -I"$src" -fmacro-prefix-map="$src=$inc" "$file" -o "$RUNNER_TEMP/mapped.so"
+          sha256sum "$RUNNER_TEMP"/{original,mapped,_kuu_r51n}.so | cut -d' ' -f1 > reports/header-builds.txt
+          cat reports/header-builds.txt
+          cmp "$RUNNER_TEMP/mapped.so" "$RUNNER_TEMP/_kuu_r51n.so"
+          strings "$RUNNER_TEMP/_kuu_r51n.so" | grep -F "$inc/" | grep -F 'bytesobject.h' 
+          python3 -I -B - <<'PY'
+          import hashlib,sys,os,json,pathlib,subprocess
+          P=pathlib.Path
+          boot=P('/proc/sys/kernel/random/boot_id').read_text().strip()
+          rows=json.loads(P('reports/normal-Residual.json').read_bytes())['runners']
+          with __import__('zipfile').ZipFile('16998501445.zip') as z:
+              assert z.testzip() is None
+              previous=json.loads(z.read('resident.json'))
+              assert previous['main']=='4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b' and previous['head']=='97620fce2af50031b468b29048dc5e91e54c6870'
+          prior=json.loads(P('reports/normal-Prior.json').read_bytes())['sandbox']
+          with __import__('zipfile').ZipFile('17050849617.zip') as ctrl:
+              assert ctrl.read('boot').decode().strip() not in {boot,*(r['boot'] for r in rows.values())}
+              for k in ('R1','S2','S3','R4','S5','R6','R7','S8'):
+                  for v in (json.loads(ctrl.read(k+'.json')),json.loads(P('reports/'+k+'.json').read_bytes())):
+                      assert v['variant']==k[0] and v['counts'][2]==768 and v['payload']=='9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa'
+          assert '71945802-cd8b-4144-933f-899f94a4371a' not in {boot,*(r['boot'] for r in rows.values())}
+          assert len({boot,previous['boot'],prior['boot'],*(r['boot'] for r in rows.values())})==5
+          root=P(os.environ['RUNNER_TEMP'])
+          h=hashlib.sha256((root/'_kuu_r51n.so').read_bytes()).hexdigest()
+          assert all(r['native']==h for r in rows.values())
+          for opts in [[],['-O']]:
+              cmd=[sys.executable,'-I','-B',*opts,'-c',"import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2])",str(root),'research/minimal_core/r51/R51SDiff.py']
+              test=json.loads(subprocess.check_output(cmd[:-1]+['research/minimal_core/r51/R51SCounters.py']))
+              assert test['equal']==2060 and test['canonical']==2048
+              a=json.loads(subprocess.check_output(cmd))
+              assert [a[k] for k in ('equal','rejections','group_equal','identity_rejections')]==[1024,3,7,2]
+          P('reports/build.json').write_text(json.dumps(dict(boot=boot,native=h,modes=2)))
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51s-replay4
+          path: reports
