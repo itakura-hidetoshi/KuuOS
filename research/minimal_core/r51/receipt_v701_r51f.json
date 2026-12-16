@@ -1,0 +1,393 @@
+{
+  "stage": "R51F",
+  "main": "37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025",
+  "prior": "e23dcbb41f3f3025d5314e5dba915aac47881a94",
+  "full_closure": "HOLD",
+  "production": false,
+  "live": "FAILURE",
+  "sandbox": "SUCCESS",
+  "independent": "CPU_BUDGET",
+  "comparison": "SKIPPED",
+  "diagnostic_replay": "SUCCESS",
+  "runs": [
+    {
+      "id": 49760601097,
+      "head": "871a5e1b714059056db91fd7f3251833aea6a6be",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153294268444,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          153294269142,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153298646748,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16980353595,
+          "cycle-independent",
+          649949,
+          "sha256:3f13f49cdf7af296e7ba8929dd129b72870fc61c17a7fa84993ad7729211e713"
+        ],
+        [
+          16980139498,
+          "cycle-sandbox",
+          1613162,
+          "sha256:2fb0e6c6f976b90cc45835b03dee1775d31d4b8f44fd0a5f2996032b37e87aae"
+        ]
+      ]
+    },
+    {
+      "id": 49762114389,
+      "head": "286ef4a971fc37cecd87c056da8adac259976d1c",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153299340250,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16980823128,
+          "r51f-replay",
+          11064,
+          "sha256:7b1ff511f4419d71b5d26e8aed443069763ca986dde022ed258a831b037a0f52"
+        ]
+      ]
+    }
+  ],
+  "replayed_prior": [
+    [
+      16979043857,
+      "sha256:2f2de33db5719f59c3be980189803cc7ab3b6473ffcc691ec98e47acb33010a3"
+    ],
+    [
+      16979019952,
+      "sha256:018aa59f922f29976bf0b1c26fe219e156f1c4d6ec5d7eb2ebf7fbfde8fea1be"
+    ],
+    [
+      16980310086,
+      "sha256:b04ed1a1af4226c4b99d17f3910f6c08bb4bf574d23b59c48cfde9daca6ae496"
+    ],
+    [
+      16977917732,
+      "sha256:8f5e5abd5a869d38510e85e62ad0baa8caa6e22c67ec6a8d46761132c341de38"
+    ]
+  ],
+  "replay_zip_sha256_crc_and_eight_files_matched": true,
+  "live_results": {
+    "16980353595.zip": {
+      "cost": {
+        "boot": "4cdec7b3-194f-434f-959b-e29b5fc91fd6",
+        "closure": "HOLD",
+        "head": "871a5e1b714059056db91fd7f3251833aea6a6be",
+        "rows": [
+          {
+            "child_lower_us": [
+              95984814,
+              73815747
+            ],
+            "collector_ns": 1731473881,
+            "inclusive_ns": 181760432881,
+            "mode": "normal",
+            "monitor_us": 2112024,
+            "old": {
+              "cpu_ns": 44119128909,
+              "ticks": 1750,
+              "top": [
+                [
+                  "driver.py Decode.loads",
+                  233
+                ],
+                [
+                  "encoder.py JSONEncoder.iterencode",
+                  186
+                ],
+                [
+                  "r65_bounded_whole_cycle_native_r6.py fast_key",
+                  165
+                ],
+                [
+                  "pathlib.py Path.open",
+                  118
+                ]
+              ]
+            },
+            "outer_and_tails_us": 8116374,
+            "refusal": "CPU_BUDGET",
+            "rejected": 8,
+            "reuse": {
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 700,
+            "system_us": 13590630,
+            "total_us": 180028959
+          }
+        ],
+        "stopped": false
+      },
+      "observed": {
+        "cycles": [
+          {
+            "bound": 198,
+            "collector_ns": 1731473881,
+            "counts": [
+              113613,
+              113618,
+              113646
+            ],
+            "cycle_us": 180028959,
+            "deleted": 0,
+            "emit_ns": 101839069,
+            "exit": 1,
+            "file_names": 180,
+            "generations": 28,
+            "journal_ns": 1728884,
+            "linked": 172,
+            "mode": "normal",
+            "paths": 239,
+            "refusal": "CPU_BUDGET",
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 28,
+            "stable": 198,
+            "trace_events": 86896,
+            "unstable": 13
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": false
+      }
+    },
+    "16980139498.zip": {
+      "cost": {
+        "boot": "c982365f-3d83-459e-94b2-db1282c81925",
+        "closure": "HOLD",
+        "head": "871a5e1b714059056db91fd7f3251833aea6a6be",
+        "rows": [
+          {
+            "child_lower_us": [
+              53525212,
+              54511819
+            ],
+            "collector_ns": 1329467265,
+            "extended_supervisor_ns": 4367111265,
+            "fresh": {
+              "cpu_ns": 25693756888,
+              "ticks": 1011,
+              "top": [
+                [
+                  "driver.py Decode.loads",
+                  154
+                ],
+                [
+                  "encoder.py JSONEncoder.iterencode",
+                  105
+                ],
+                [
+                  "r65_bounded_whole_cycle_native_r6.py fast_key",
+                  98
+                ],
+                [
+                  "pathlib.py Path.open",
+                  67
+                ]
+              ]
+            },
+            "inclusive_ns": 115038735265,
+            "mode": "normal",
+            "monitor_us": 911281,
+            "old": {
+              "cpu_ns": 24812149481,
+              "ticks": 981,
+              "top": [
+                [
+                  "driver.py Decode.loads",
+                  153
+                ],
+                [
+                  "encoder.py JSONEncoder.iterencode",
+                  120
+                ],
+                [
+                  "r65_bounded_whole_cycle_native_r6.py fast_key",
+                  73
+                ],
+                [
+                  "pathlib.py Path.open",
+                  72
+                ]
+              ]
+            },
+            "outer_and_tails_us": 4760956,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 468,
+            "supervisor_us": 3037644,
+            "system_us": 11740994,
+            "total_us": 113709268
+          },
+          {
+            "child_lower_us": [
+              53738680,
+              52045600
+            ],
+            "collector_ns": 1311936425,
+            "extended_supervisor_ns": 4206988425,
+            "fresh": {
+              "cpu_ns": 24702184878,
+              "ticks": 977,
+              "top": [
+                [
+                  "driver.py Decode.loads",
+                  136
+                ],
+                [
+                  "encoder.py JSONEncoder.iterencode",
+                  94
+                ],
+                [
+                  "r65_bounded_whole_cycle_native_r6.py fast_key",
+                  84
+                ],
+                [
+                  "pathlib.py Path.open",
+                  58
+                ]
+              ]
+            },
+            "inclusive_ns": 112633132425,
+            "mode": "optimized",
+            "monitor_us": 865695,
+            "old": {
+              "cpu_ns": 24874734955,
+              "ticks": 979,
+              "top": [
+                [
+                  "driver.py Decode.loads",
+                  139
+                ],
+                [
+                  "encoder.py JSONEncoder.iterencode",
+                  107
+                ],
+                [
+                  "r65_bounded_whole_cycle_native_r6.py fast_key",
+                  84
+                ],
+                [
+                  "pathlib.py Path.open",
+                  64
+                ]
+              ]
+            },
+            "outer_and_tails_us": 4671221,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 459,
+            "supervisor_us": 2895052,
+            "system_us": 11204927,
+            "total_us": 111321196
+          }
+        ],
+        "stopped": true
+      },
+      "observed": {
+        "cycles": [
+          {
+            "bound": 250,
+            "collector_ns": 1329467265,
+            "counts": [
+              132029,
+              132035,
+              132060
+            ],
+            "cycle_us": 113709268,
+            "deleted": 0,
+            "emit_ns": 64687939,
+            "exit": 0,
+            "extended_ns": 4367111265,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 981895,
+            "linked": 222,
+            "mode": "normal",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 3037644,
+            "trace_events": 102322,
+            "unstable": 35
+          },
+          {
+            "bound": 250,
+            "collector_ns": 1311936425,
+            "counts": [
+              132054,
+              132055,
+              132066
+            ],
+            "cycle_us": 111321196,
+            "deleted": 0,
+            "emit_ns": 64001886,
+            "exit": 0,
+            "extended_ns": 4206988425,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 980894,
+            "linked": 227,
+            "mode": "optimized",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 2895052,
+            "trace_events": 102322,
+            "unstable": 33
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": true
+      }
+    }
+  },
+  "profile": {
+    "period_us": 25000,
+    "completed_worker_windows": 5,
+    "dispatch_samples": 5698,
+    "decode_loads": 815,
+    "json_encoder_iterencode": 612,
+    "fast_key": 504
+  },
+  "limits": [
+    "Children are sampled lower bounds. CPU residual includes unobserved tails. Monitor is in total, collector is added separately. No double counting of worker CPU.",
+    "SIGPROF represents Python dispatch boundaries, not precise per-function CPU. Only completed worker windows produced profiles. Matching reuse counters do not show equal cost or byte identity.",
+    "Independent normal killed with CPU_BUDGET; HOLD:r57_message_domain and payload assertion also observed. Optimized not reached. No independent certification.",
+    "Creation handles bind observed generations under the R51E2 scope. 35/33 unstable samples remain. Full write histories, actual read bytes, inherited and alternate channels, clocks, entropy and unexecuted paths remain open."
+  ],
+  "next": "Profile child group residual and test lossless decoded tree reconstruction under unchanged fresh reads, mutation isolation, typed equivalence and CPU ceilings."
+}
