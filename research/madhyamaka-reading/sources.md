@@ -371,3 +371,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### cbeta-t1564-17-07
 
 [固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1930-L1940)：1930末の問曰、1931–32根本、非連続1939〜1940途中の共有釈冒頭（22a19–20、穀から芽の説明〜種を離れれば相続が生じないとする句）。1933–38と1940途中の是故從穀子以降を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)492–493、[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)620–621。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2865–2873末：2865別部派の応答導入、2867第六偈後半再引用、2869接続、2871–72根本、2873釈。2863頁標識、2875以降除外。
+
+### cbeta-t1564-17-08
+
+[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1933-L1942)：1933–34根本（22a13–14）＋非連続1940途中「是故從穀子」から1942途中の「斷亦不常。」まで（22a20–22途中）。第九・十偈、既読共有釈前半、「如穀種喻」以降を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)494–495／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)622–623。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2875–2879末：2875接続、2876–77根本、2879釈。2881以降除外。
