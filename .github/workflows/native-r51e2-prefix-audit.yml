@@ -1,0 +1,65 @@
+name: R51E2 failure prefix audit only
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51e2-prefix-audit.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Bind diagnostic code
+        run: |
+          cd research/minimal_core/r51
+          test "$(git hash-object R51EBind.py)" = ac767d5e79f8ee87d50f48e764150513a2495b54
+          test "$(git hash-object R51EControls.py)" = 138b45b27ea74dd3b6dbda9bb56fef48ad92efb4
+          test "$(git hash-object R51EBurst.py)" = cefff3cefc85b7be0af8c46ab3b638c93597a335
+      - name: Bind five archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979418461/zip" -o 16979418461.zip
+          echo "55527fd9087b04af092e84e950a8814e5500e8c56a6a6612b634ed131119be51  16979418461.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16980556327/zip" -o 16980556327.zip
+          echo "bd578dbbdfca57c7f7d5fb729af3e1611f517832c2d8834c58aa5442a197210a  16980556327.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979103453/zip" -o 16979103453.zip
+          echo "fa5b69661877827af8c8ae5a4ec54f9a736ba09ba90ecc9dac44daa67fecb792  16979103453.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979043857/zip" -o 16979043857.zip
+          echo "2f2de33db5719f59c3be980189803cc7ab3b6473ffcc691ec98e47acb33010a3  16979043857.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16979019952/zip" -o 16979019952.zip
+          echo "018aa59f922f29976bf0b1c26fe219e156f1c4d6ec5d7eb2ebf7fbfde8fea1be  16979019952.zip" | sha256sum -c -
+      - name: Reproduce failures and compare partial joins
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir audit
+          for mode in normal optimized; do
+            args=(-I -B)
+            if test "$mode" = optimized; then args+=(-O); fi
+            python3 "${args[@]}" research/minimal_core/r51/R51EControls.py > "audit/$mode-control.json"
+            python3 "${args[@]}" research/minimal_core/r51/R51EBind.py 16979043857.zip 16979019952.zip > "audit/$mode-prefix.json"
+            echo "844135eadf58fbd4983844ca325b1467bcc9eaf90196066d18edc218c064b411  audit/$mode-prefix.json" | sha256sum -c -
+            echo "7134aa495088f4fd17679d6d7d2f0fc745382ea2bd103e1252fcd26219492551  audit/$mode-control.json" | sha256sum -c -
+          done
+          python3 -I -B - <<'PY'
+          import json,zipfile
+          b=json.load(open("audit/normal-prefix.json"))
+          boots=set()
+          for f,v in b.items():
+              with zipfile.ZipFile(f) as z:
+                  boots.add(json.loads(z.read("resident.json"))["boot"])
+                  c=json.loads(z.read("r65-cycle-normal.json"))
+                  assert c["drained"] and c["kill_issued"] and c["refusal"]=="CPU_BUDGET" and c["total_cpu_usec"]>180000000
+                  assert not v["stopped"] and v["full_closure"]=="HOLD"
+          assert len(boots)==2
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51e2-prefix-audit
+          path: audit
