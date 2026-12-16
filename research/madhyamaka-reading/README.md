@@ -319,3 +319,4 @@
 - 17.09：[種子の譬喩と心相続](readings/17-09.md)・[Lean単体検査](verification/17-09-lean-web-01.md)。
 - 17.10：[心相続と業への帰属](readings/17-10.md)・[Lean単体検査](verification/17-10-lean-web-01.md)。
 - 17.11：[善業道・法・果を分ける](readings/17-11.md)・[Lean単体検査](verification/17-11-lean-web-01.md)。
+- 17.12：[相続と同類制約の区別](readings/17-12.md)・[Lean単体検査](verification/17-12-lean-web-01.md)。

@@ -387,3 +387,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ## 17.11 — 善業道・法・果
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1945-L1955) L1945途中「是善業因緣果報」〜1946導入、1947–48根本、1949「白名善淨。」〜1955途中「則攝在十善道中。」青目。1950は改欄、1955「答曰：」以降除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L500–501／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L631–632。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2895–2907末（2896–97根本、2893は頁標識、2908以降除外）。
+
+## 17.12 — 相続と同類制約
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1955-L1968) L1955末「答曰：」導入、L1956–57根本、L1958からL1968途中まで青目釈（1963復次を含む、L1968「問曰：」以降除外）。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L502–503／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L633–634。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2908–2912末（Pp_137は標識、2913以降除外）。
