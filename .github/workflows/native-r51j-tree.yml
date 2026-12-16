@@ -1,0 +1,39 @@
+name: R51J whole observed tree wait gaps
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51j-tree.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Bind audit code and pinned service ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51JJoin.py)" = ccf66e98207f0dbeea33c804bfd25722b4be7289
+          test "$(git hash-object research/minimal_core/r51/R51JTree.py)" = d8bd32a73afa46feed67dc06dfde5411e34eafaa
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16985969733/zip" -o 16985969733.zip
+          echo "679cf6f4bd9b8012fc53063f498ea0304f064aaa0bb532553f165893553eaed0  16985969733.zip" | sha256sum -c -
+      - name: Replay all counters and scoped observations in two modes
+        run: |
+          set -euo pipefail
+          mkdir reports
+          for m in normal optimized; do
+            args=(-I -B)
+            if test "$m" = optimized; then args+=(-O); fi
+            python3 "${args[@]}" research/minimal_core/r51/R51JTree.py 16985969733.zip > reports/$m-tree.json
+            echo "9b9b6eefbeb0017375d404b6750a9c98d50c61192b3b7400206b990e54c004d4  reports/$m-tree.json" | sha256sum -c -
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51j-tree
+          path: reports
