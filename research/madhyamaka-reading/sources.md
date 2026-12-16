@@ -391,3 +391,9 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ## 17.12 — 相続と同類制約
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1955-L1968) L1955末「答曰：」導入、L1956–57根本、L1958からL1968途中まで青目釈（1963復次を含む、L1968「問曰：」以降除外）。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L502–503／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L633–634。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2908–2912末（Pp_137は標識、2913以降除外）。
+
+## 17.13 — 後案の予告と称揚
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1968-L1970) L1968末「問曰：」導入、L1969–1970（22b19–20）根本偈。独立の青目散文釈なし。L1971「所謂：」以降を除外。
+[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L504–505／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L636–637。
+[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2913–2914末（|| 13 ||）。独立の散文釈なし。L2908は前偈の対論配置を読む際の参照であり本回本文ではない。L2916以降は除外。
