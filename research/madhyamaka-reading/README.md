@@ -312,3 +312,4 @@
 - 17.02：[思と従思生](readings/17-02.md)・[Lean単体検査](verification/17-02-lean-web-01.md)。
 - 17.03：[思と身口の業、分類と来歴](readings/17-03.md)・[Lean単体検査](verification/17-03-lean-web-01.md)。
 - 17.04：[作と無作、表出と記録](readings/17-04.md)・[Lean単体検査](verification/17-04-lean-web-01.md)。
+- 17.05：[受用に随う業と果報](readings/17-05.md)・[Lean単体検査](verification/17-05-lean-web-01.md)。

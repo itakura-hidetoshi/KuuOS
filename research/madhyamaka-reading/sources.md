@@ -359,3 +359,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### cbeta-t1564-17-04
 
 [固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1909-L1916)：1909–10根本（21c13–14）、1913–16途中の共有青目釈前半（21c17–20、止悪の説明まで）。1911–12と1916途中の従用生以降は除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)486–487／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)611–612。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2838導入・2840–41根本・2845共有釈前半（Pp_134は頁標識）。2843–44・2846以降除外。
+
+### cbeta-t1564-17-05
+
+[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1911-L1925)：1911–12根本（21c15–16）、1916途中の従用生から1925途中の非空を主張する句まで共有青目釈後半（21c20–22a05、1920改頁）。1913–1916途中の前偈対応と、1925途中の答曰以降は除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)488–489／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)614–615。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2843–44根本・2846–2853末共有釈後半。2845と2855以降を除外。
