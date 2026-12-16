@@ -383,3 +383,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ## 17.10 — 心相続と業への帰属
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1937-L1945) L1937–38根本、共有青目釈は非連続 L1944途中「先業後果故」〜L1945途中「則有斷常。」。L1944末の若を続ける。L1945の「是善業因緣果報」以降と前回釈本文は除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L498–499／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L628–629。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2887–2891末（2887接続、2889–90根本、2891釈。2893は頁標識のみ、2895以降除外）。
+
+## 17.11 — 善業道・法・果
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1945-L1955) L1945途中「是善業因緣果報」〜1946導入、1947–48根本、1949「白名善淨。」〜1955途中「則攝在十善道中。」青目。1950は改欄、1955「答曰：」以降除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L500–501／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L631–632。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2895–2907末（2896–97根本、2893は頁標識、2908以降除外）。
