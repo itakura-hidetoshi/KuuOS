@@ -415,3 +415,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 [固定CBETA 根本偈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1976-L1977) L1976–1977（22b26–27）。[共有青目釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1990-L1991) L1990「若見諦所斷」から L1991途中「是事阿毘曇中廣說。」まで。L1978–1989 と L1991「復次不失法者」以降は除外。
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L510–511／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L644–645。
 [月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2933–2937末（導入L2933、偈L2935–2936、釈L2937）。L2932 は頁標のみ。L2939以降は除外。
+
+## 17.17 — 単一媒介と複数来歴
+
+[固定CBETA 根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1978-L1979) L1978–1979（22b28–29）。[共有青目釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1991-L1992) L1991途中「復次不失法者」〜L1992途中「初受身時果報獨生，」止。「於現在」以降、L1980〜前回の共有釈末を除く。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L512–513／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L647–648。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2939–2941末、L2943以降除外。

@@ -324,3 +324,4 @@
 - 17.14：[不失法の媒介と与果済み](readings/17-14.md)・[Lean単体検査](verification/17-14-lean-web-01.md)。
 - 17.15：[滅・断と不失法の作用条件](readings/17-15.md)・[Lean単体検査](verification/17-15-lean-web-01.md)。
 - 17.16：[経路の失効と未作業の果](readings/17-16.md)・[Lean単体検査](verification/17-16-lean-web-01.md)。
+- 17.17：[単一媒介と複数来歴](readings/17-17.md)・[Lean単体検査](verification/17-17-lean-web-01.md)。
