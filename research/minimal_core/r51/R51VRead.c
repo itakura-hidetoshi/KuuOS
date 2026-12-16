@@ -1,0 +1,190 @@
+// R51N scoped Linux procfs and cgroupfs readers. Hidetoshi Itakura.
+#define PY_SSIZE_T_CLEAN
+#include <Python.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <errno.h>
+
+static PyObject *failure(void) {
+    return PyErr_SetFromErrno(PyExc_OSError);
+}
+// Keep each field independent. Always issue the EOF probe, even after
+// a short read. Do not release the GIL or retain pointers across calls.
+static PyObject *collect(int fd, int positional) {
+    char buf[8192];
+    PyObject *out = NULL;
+    Py_ssize_t pos = 0;
+    for (;;) {
+        ssize_t n = positional ? pread(fd,buf,sizeof buf,pos) : read(fd,buf,sizeof buf);
+        if (n < 0) {
+            if (errno == EINTR) {
+                if (!PyErr_CheckSignals()) continue;
+            } else failure();
+            Py_XDECREF(out);
+            return NULL;
+        }
+        if (!n && (!positional || out)) return out ? out : PyBytes_FromStringAndSize("",0);
+        if (pos > PY_SSIZE_T_MAX-n) {
+            Py_XDECREF(out);
+            return PyErr_NoMemory();
+        }
+        PyObject *chunk = PyBytes_FromStringAndSize(buf,n);
+        if (!chunk) { Py_XDECREF(out); return NULL; }
+        if (!out) out = chunk;
+        else PyBytes_ConcatAndDel(&out,chunk);
+        if (!out) return NULL;
+        pos += n;
+    }
+}
+static PyObject *proc(PyObject *self, PyObject *arg) {
+    (void)self;
+    int fd=PyObject_AsFileDescriptor(arg);
+    return fd<0 ? NULL : collect(fd,1);
+}
+static PyObject *group(PyObject *self, PyObject *args) {
+    (void)self;
+    int fd;
+    const char *path;
+    struct stat held,live;
+    if (!PyArg_ParseTuple(args,"iy",&fd,&path)) return NULL;
+    if (fstat(fd,&held) || stat(path,&live)) return failure();
+    if (held.st_dev!=live.st_dev || held.st_ino!=live.st_ino) {
+        PyErr_SetString(PyExc_ValueError,"cgroup identity");
+        return NULL;
+    }
+    if (lseek(fd,0,SEEK_SET)!=0) return failure();
+    return collect(fd,0);
+}
+// Hot path limited to canonical kernel fields. All other byte sequences
+// go through the previous parser on the very same immutable bytes.
+static int number(const char *p,const char *end,unsigned long long *v){
+    if(p==end || end-p>18)return 0;
+    *v=0;
+    while(p<end){
+        unsigned c=(unsigned char)*p++-'0';
+        if(c>9)return 0;
+        *v=*v*10+c;
+    }
+    return 1;
+}
+static PyObject *stat_fields(PyObject *self,PyObject *raw){
+    (void)self;
+    if(!PyBytes_CheckExact(raw))Py_RETURN_NONE;
+    const char *s=PyBytes_AS_STRING(raw),*end=s+PyBytes_GET_SIZE(raw),*p=end;
+    while(p>s && p[-1]!=')')p--;
+    if(p==s)Py_RETURN_NONE;
+    unsigned long long a[4]={0};
+    for(int i=0;i<=19;i++){
+        if(p==end || *p++!=' ')Py_RETURN_NONE;
+        const char *q=p;
+        while(p<end && *p!=' '){
+            if((unsigned char)*p<=32 || (unsigned char)*p>=127)Py_RETURN_NONE;
+            p++;
+        }
+        if(q==p)Py_RETURN_NONE;
+        int k=i==1?0:i==11?1:i==12?2:i==19?3:-1;
+        if(k>=0 && !number(q,p,&a[k]))Py_RETURN_NONE;
+    }
+    return Py_BuildValue("(KKKK)",a[0],a[1],a[2],a[3]);
+}
+static PyObject *counters(PyObject *self,PyObject *raw){
+    (void)self;
+    if(!PyBytes_CheckExact(raw))Py_RETURN_NONE;
+    const char *p=PyBytes_AS_STRING(raw),*end=p+PyBytes_GET_SIZE(raw);
+    PyObject *d=PyDict_New();
+    if(!d)return NULL;
+    while(p<end){
+        const char *name=p;
+        while(p<end && ((*p>='a' && *p<='z') || *p=='_'))p++;
+        if(p==end || name==p || *p!=' ')goto other;
+        Py_ssize_t len=p-name;
+        const char *start=++p;
+        while(p<end && *p!='\n')p++;
+        unsigned long long n;
+        if(p==end || !number(start,p,&n))goto other;
+        p++;
+        PyObject *key=PyUnicode_FromStringAndSize(name,len);
+        if(!key)goto error;
+        int found=PyDict_Contains(d,key);
+        if(found){Py_DECREF(key);if(found<0)goto error;goto other;}
+        PyObject *val=PyLong_FromUnsignedLongLong(n);
+        int rc=val?PyDict_SetItem(d,key,val):-1;
+        Py_DECREF(key);Py_XDECREF(val);
+        if(rc<0)goto error;
+    }
+    return d;
+other:
+    Py_DECREF(d);Py_RETURN_NONE;
+error:
+    Py_DECREF(d);return NULL;
+}
+#include <dirent.h>
+#include <string.h>
+#define GROUP_DIR "R51V.cgroup"
+static void release_dir(PyObject *cap){
+    DIR *d=PyCapsule_GetPointer(cap,GROUP_DIR);
+    if(d)closedir(d);
+}
+static PyObject *open_dir(PyObject *self,PyObject *path){
+    (void)self;
+    const char *p;
+    if(!PyArg_Parse(path,"y",&p))return NULL;
+    DIR *d=opendir(p);
+    if(!d)return failure();
+    PyObject *cap=PyCapsule_New(d,GROUP_DIR,release_dir);
+    if(!cap)closedir(d);
+    return cap;
+}
+static int match_dir(DIR *d,const char *path){
+    struct stat a,b;
+    if(fstat(dirfd(d),&a)||stat(path,&b)){failure();return 0;}
+    if(a.st_dev==b.st_dev && a.st_ino==b.st_ino)return 1;
+    PyErr_SetString(PyExc_ValueError,"replaced directory");
+    return 0;
+}
+static PyObject *directories(PyObject *self,PyObject *args){
+    (void)self;
+    PyObject *cap;
+    const char *p;
+    if(!PyArg_ParseTuple(args,"Oy",&cap,&p))return NULL;
+    DIR *d=PyCapsule_GetPointer(cap,GROUP_DIR);
+    if(!d||!match_dir(d,p))return NULL;
+    PyObject *rows=PyList_New(0);
+    if(!rows)return NULL;
+    errno=0;
+    rewinddir(d);
+    if(errno){failure();goto err;}
+    for(;;){
+        errno=0;
+        struct dirent *e=readdir(d);
+        if(!e){
+            if(errno){failure();goto err;}
+            break;
+        }
+        if(!strcmp(e->d_name,".")||!strcmp(e->d_name,".."))continue;
+        if(e->d_type==DT_UNKNOWN||e->d_type==DT_LNK){
+            Py_DECREF(rows);
+            Py_RETURN_NONE;
+        }
+        if(e->d_type!=DT_DIR)continue;
+        PyObject *s=PyUnicode_DecodeFSDefault(e->d_name);
+        if(!s)goto err;
+        int rc=PyList_Append(rows,s);
+        Py_DECREF(s);
+        if(rc<0)goto err;
+    }
+    if(!match_dir(d,p)||PyList_Sort(rows))goto err;
+    return rows;
+err:
+    Py_DECREF(rows);
+    return NULL;
+}
+static PyMethodDef methods[]={
+    {"open_dir",open_dir,METH_O,NULL},{"directories",directories,METH_VARARGS,NULL},
+    {"stat_fields",stat_fields,METH_O,NULL},{"counters",counters,METH_O,NULL},
+    {"proc",proc,METH_O,NULL},{"group",group,METH_VARARGS,NULL},{NULL,NULL,0,NULL}
+};
+static struct PyModuleDef module={
+    PyModuleDef_HEAD_INIT,"_kuu_r51n",NULL,-1,methods,NULL,NULL,NULL,NULL
+};
+PyMODINIT_FUNC PyInit__kuu_r51n(void) { return PyModule_Create(&module); }
