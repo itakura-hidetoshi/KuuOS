@@ -1,0 +1,1031 @@
+{
+  "stage": "R51V",
+  "date_jst": "2026-12-17",
+  "prior": "7a7d9759f0541bcca2c1473e28fdc6571e0c1f69",
+  "main_tested": "e6a5b589ae42eacca3c22edf954642d5bc7d3405",
+  "tree": "c0d52fdd409232a5bd7dfa15fe96c7981a961ac3",
+  "main_reobserved": "e6a5b589ae42eacca3c22edf954642d5bc7d3405",
+  "limits": {
+    "cpu_s": 180,
+    "wall_s": 240,
+    "supervisor_cpu_s": 5,
+    "poll_ms": 20
+  },
+  "python": "3.12.10",
+  "runs": [
+    {
+      "stage": "root",
+      "id": 49923780740,
+      "sha": "86fbfd3a42bc86406446b59b0b0e00f83d3535a6",
+      "jobs": [
+        [
+          153869088042,
+          "root",
+          "success",
+          null
+        ]
+      ],
+      "archives": [
+        [
+          17058380465,
+          "r51t-root",
+          "sha256:a8de1e57ba50eb55f1e0e722d9683052bdc495e59e746f50f8b0fbe539cced1c",
+          "86fbfd3a42bc86406446b59b0b0e00f83d3535a6",
+          172
+        ]
+      ]
+    },
+    {
+      "stage": "live",
+      "id": 49932508565,
+      "sha": "e6eb40c2a8505e8cd5107442339972f0c913b35f",
+      "jobs": [
+        [
+          153899488234,
+          "Eligible runner 1",
+          "success",
+          null
+        ],
+        [
+          153899488648,
+          "Eligible runner 2",
+          "success",
+          null
+        ],
+        [
+          153904872427,
+          "compare",
+          "failure",
+          "Recompute CPU wall supervisor service and sample identities"
+        ]
+      ],
+      "archives": [
+        [
+          17062280144,
+          "cycle-independent-1",
+          "sha256:cf709ad11377c0272ae13a03e7e901f822025002ede61f0a43a2222924e754d1",
+          "e6eb40c2a8505e8cd5107442339972f0c913b35f",
+          1848905
+        ],
+        [
+          17059949004,
+          "cycle-sandbox-1",
+          "sha256:232dc2e177657a6b6e069e7081ca8ffdcce2c84f3607cae7678feb2a949a20ba",
+          "e6eb40c2a8505e8cd5107442339972f0c913b35f",
+          1759492
+        ]
+      ]
+    },
+    {
+      "stage": "audit",
+      "id": 49934184422,
+      "sha": "cd7dea613766a923da3a1e3794764ef6054e338e",
+      "jobs": [
+        [
+          153905270060,
+          "audit",
+          "success",
+          null
+        ]
+      ],
+      "archives": [
+        [
+          17062260872,
+          "r51v-replay",
+          "sha256:d37978acd3926efe9c975b54e3102eb09594fe1fe634ed281e7bc9b53f558809",
+          "cd7dea613766a923da3a1e3794764ef6054e338e",
+          35276
+        ]
+      ]
+    }
+  ],
+  "archive_members": {
+    "17058380465": 1,
+    "17062280144": 80,
+    "17059949004": 80,
+    "17062260872": 53
+  },
+  "report_sha256": {
+    "History": "b8fd4b3a89d383d0a289064f158d59c6cc89d6294b9178631436292f60a95dfb",
+    "Provenance": "eb6312c47e790d0fafdbb4201ee9b1e140c7d21896985a60bf1896fbccacb1dc",
+    "Measure": "0f0a0853841a45929f91c9066fa6cc347b1ed43b832902da997ef8e6b8227e0c",
+    "Origin": "bf1e7d80b0e25ecd4e5d660f88c3d932f2b1c6ff5dbd0d89d5f3da4b0c09f9a2",
+    "Collector": "993f3c8bfbba90ce63869d410f6739df35ee6a5564f48952921126300a9e1322",
+    "Join": "b1db4345205247d553ba5bcdbb742630029dae835dbba68aed8e0b05f72e3db2",
+    "Residual": "1f8511e98fa9592023877a870f32e12a37826b040adaaba81e574ec4ef406716",
+    "Gates": "a19e2624dbd7db2f676e4ffb4ec28347a1275cf952798cef8fb3308def4d1a86",
+    "Cost": "ecaeb8e19118d80a223bc82b7aa68be3830b44005b63a1afd5a836ec55914b1e",
+    "Bind": "4a013c5b169d2ad1ece6baa24737e4dafa8437c6a7c740420c034de1c0ce9ff0",
+    "Life": "156696f02ffb361a546463de2d3c23e9f3fdb7f27e02d5f81b16edf163800845",
+    "Profile": "b816f47ad931c71e4936bf8eb2e48c7c977f23b34108e16a5eb06003b68b8508",
+    "Children": "e8622b10c49b18af9b6fd8fcadac3bf8e14a632473d7ac1445b865b7467e9a0e",
+    "Prior": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75"
+  },
+  "audit_files_sha256": {
+    "R6.json": "cfb61c572697166ee5e573083beaa652248311fc853b757c89162a78cc0fb94a",
+    "R4.json": "8b1656f5b8f95dbcd982c01e59c94078ad4194118ae80f9dee1b5f221fc39c66",
+    "R1.json": "716c5b34e535aadc9aeae858bd8f40b77d21bc7b48755ada75ace9358d2fa391",
+    "R7.json": "ee250fa3ddd6c8624b15db99d71b5b7c6088f91ccb28a543ce3360f1b6334463",
+    "S2.json": "24334a4893816341ea097cbd6a0b4b249acc44ba1084712ea8572f942c1d1fb2",
+    "S3.json": "d68ad58f076d51254dbad3fa8c375a2684e4cec1bacf950842209dc9a38bf90a",
+    "S5.json": "dce52f6594e9d01e26b82b278b4a35bd5ebf1b50da8d2b7e093d2223e2a3d37b",
+    "S8.json": "a5c4f0d304a1f68c317b4e851f65b217b9841630f6cf23e812aede7326a6778c",
+    "U10.json": "8319ab86426d422f0d41b20a532f65e0820458205547e255f758daedf9481009",
+    "U9.json": "62d6fd265dd6d9ffcf437d895a21f91ff68c9ab780e8454b774504052fe1c3fc",
+    "alias.json": "cbc77c054823dc8c16059ed4791f3127e766d4ae1aeadd1964f14637259bcb30",
+    "bench.json": "ea70c76b330165535422eaaeb97627b1183efbbe6181bb728f47e4e12c8fcd3e",
+    "build.json": "af88e38f581cd502ccae37ea29556d85f51b83ea29625a02d597241e5ca22cf4",
+    "changed.json": "e8be223c16a2c00754ebf6d4d738c465e390001e700bf97ff042a5870bdfb48a",
+    "comparison.json": "4aad04552c5f670ecda766984a418e516c93552d41d175129231cffd1739c404",
+    "counter-0.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "counter-1.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "keys-O.json": "93e8a8a77c0d409c6a226599318b3d9a670def086416dab901dd6cf0f7e5d564",
+    "header-builds.txt": "dce75a87e1e77c1bbb20bf40117ba9652ec27fe42601d927372f8e5e915a42f9",
+    "keys.json": "04a3f1178e1a168701c15501cb091cc1dd278ebd3968b416da1183afa34de16b",
+    "missing.json": "ebeb5243d68fdb1918142ac863d8a67ab9801b3be87629ce51981af92c3d7bd8",
+    "mount.json": "b4f2979a66d3374edb3232edabb3fc4455716d9ed15091d44bdacd8eeda8d384",
+    "normal-Bind.json": "4a013c5b169d2ad1ece6baa24737e4dafa8437c6a7c740420c034de1c0ce9ff0",
+    "normal-Children.json": "e8622b10c49b18af9b6fd8fcadac3bf8e14a632473d7ac1445b865b7467e9a0e",
+    "normal-Collector.json": "993f3c8bfbba90ce63869d410f6739df35ee6a5564f48952921126300a9e1322",
+    "normal-Gates.json": "a19e2624dbd7db2f676e4ffb4ec28347a1275cf952798cef8fb3308def4d1a86",
+    "normal-Cost.json": "ecaeb8e19118d80a223bc82b7aa68be3830b44005b63a1afd5a836ec55914b1e",
+    "normal-History.json": "b8fd4b3a89d383d0a289064f158d59c6cc89d6294b9178631436292f60a95dfb",
+    "normal-Join.json": "b1db4345205247d553ba5bcdbb742630029dae835dbba68aed8e0b05f72e3db2",
+    "normal-Life.json": "156696f02ffb361a546463de2d3c23e9f3fdb7f27e02d5f81b16edf163800845",
+    "normal-Measure.json": "0f0a0853841a45929f91c9066fa6cc347b1ed43b832902da997ef8e6b8227e0c",
+    "normal-Origin.json": "bf1e7d80b0e25ecd4e5d660f88c3d932f2b1c6ff5dbd0d89d5f3da4b0c09f9a2",
+    "normal-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "normal-Provenance.json": "eb6312c47e790d0fafdbb4201ee9b1e140c7d21896985a60bf1896fbccacb1dc",
+    "normal-Profile.json": "b816f47ad931c71e4936bf8eb2e48c7c977f23b34108e16a5eb06003b68b8508",
+    "normal-Residual.json": "1f8511e98fa9592023877a870f32e12a37826b040adaaba81e574ec4ef406716",
+    "normal-keys.json": "7f0812d0c354aec6d113ea9fee2e54df3f93ce7b74b3a9c9ad2ca5dccebd69e3",
+    "ok.json": "16d9b5afec2ab6ff437084e773bcd9b01514562169a9ae4227a70af4692a3bd3",
+    "optimized-Bind.json": "4a013c5b169d2ad1ece6baa24737e4dafa8437c6a7c740420c034de1c0ce9ff0",
+    "optimized-Children.json": "e8622b10c49b18af9b6fd8fcadac3bf8e14a632473d7ac1445b865b7467e9a0e",
+    "optimized-Collector.json": "993f3c8bfbba90ce63869d410f6739df35ee6a5564f48952921126300a9e1322",
+    "optimized-Cost.json": "ecaeb8e19118d80a223bc82b7aa68be3830b44005b63a1afd5a836ec55914b1e",
+    "optimized-Gates.json": "a19e2624dbd7db2f676e4ffb4ec28347a1275cf952798cef8fb3308def4d1a86",
+    "optimized-History.json": "b8fd4b3a89d383d0a289064f158d59c6cc89d6294b9178631436292f60a95dfb",
+    "optimized-Join.json": "b1db4345205247d553ba5bcdbb742630029dae835dbba68aed8e0b05f72e3db2",
+    "optimized-Life.json": "156696f02ffb361a546463de2d3c23e9f3fdb7f27e02d5f81b16edf163800845",
+    "optimized-Measure.json": "0f0a0853841a45929f91c9066fa6cc347b1ed43b832902da997ef8e6b8227e0c",
+    "optimized-Origin.json": "bf1e7d80b0e25ecd4e5d660f88c3d932f2b1c6ff5dbd0d89d5f3da4b0c09f9a2",
+    "optimized-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "optimized-Profile.json": "b816f47ad931c71e4936bf8eb2e48c7c977f23b34108e16a5eb06003b68b8508",
+    "optimized-Residual.json": "1f8511e98fa9592023877a870f32e12a37826b040adaaba81e574ec4ef406716",
+    "optimized-Provenance.json": "eb6312c47e790d0fafdbb4201ee9b1e140c7d21896985a60bf1896fbccacb1dc",
+    "optimized-keys.json": "dc23a4f10dd09c7be58d5fb55f9f2c171b449e7cf775d027800959e3386ee038"
+  },
+  "build": {
+    "boot": "0b657bdc-c494-4a44-bc73-21e4039d4817",
+    "native": "8cc59e92cdc8d36b028020b61b7553cae5d99fc0b634f5b6dfc41e2c422f0613",
+    "modes": 2
+  },
+  "live": "FAILURE",
+  "diagnostic": "GREEN",
+  "production": false,
+  "full_closure": "HOLD",
+  "grave": "HOLD",
+  "comparison": {
+    "closure": "HOLD",
+    "decisions": [
+      [
+        "sandbox",
+        "normal",
+        "collector-inclusive CPU",
+        true
+      ],
+      [
+        "sandbox",
+        "optimized",
+        "collector-inclusive CPU",
+        true
+      ],
+      [
+        "independent",
+        "normal",
+        "collector-inclusive CPU",
+        false
+      ],
+      [
+        "independent",
+        "optimized",
+        "collector-inclusive CPU",
+        false
+      ]
+    ],
+    "original": "REJECT",
+    "projection": true,
+    "source": "a8da2e64120186e678912370499e9798c26f6e43024399de81b39e1a6bcbdb70"
+  },
+  "observations": {
+    "17059949004.zip": {
+      "boot": "6fd5494d-b373-4f47-8473-d55fec73e1ff",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          9073.5,
+          8732.0
+        ],
+        "proc-O": [
+          9391.5,
+          9032.5
+        ],
+        "table": [
+          12219517.0,
+          2766554.5
+        ],
+        "table-O": [
+          11988782.5,
+          2674211.5
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": 1811964000,
+          "collector_ns": 1261950602,
+          "cycle_ns": 108191113602,
+          "dual": 0,
+          "events": 132066,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "normal",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132043,
+          "wall_ns": 116677808780
+        },
+        {
+          "base_supervisor_ns": 1778412000,
+          "collector_ns": 1248531489,
+          "cycle_ns": 106855105489,
+          "dual": 0,
+          "events": 132075,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "optimized",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132046,
+          "wall_ns": 115328026572
+        }
+      ]
+    },
+    "17062280144.zip": {
+      "boot": "fb1f00a1-891f-4b71-82c2-fc429cdd98de",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          10239.0,
+          9832.0
+        ],
+        "proc-O": [
+          10238.5,
+          9820.5
+        ],
+        "table": [
+          16182477.0,
+          3831663.0
+        ],
+        "table-O": [
+          16901412.5,
+          4060679.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": 4461432000,
+          "collector_ns": 1774155977,
+          "cycle_ns": 165544614977,
+          "dual": 0,
+          "events": 132068,
+          "excess_ns": 1235587977,
+          "final": 1,
+          "mode": "normal",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132049,
+          "wall_ns": 173209896633
+        },
+        {
+          "base_supervisor_ns": 3748835000,
+          "collector_ns": 1671076728,
+          "cycle_ns": 156650793728,
+          "dual": 0,
+          "events": 132073,
+          "excess_ns": 419911728,
+          "final": 1,
+          "mode": "optimized",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132056,
+          "wall_ns": 164661431696
+        }
+      ]
+    }
+  },
+  "origin": {
+    "17059949004.zip": {
+      "boot": "6fd5494d-b373-4f47-8473-d55fec73e1ff",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132066,
+          "inner_mount": 411,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8489,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 324,
+          "outer_namespace": 4026532312,
+          "parent": 8487,
+          "registration_to_pin_ns": 263284201,
+          "rejected": 7,
+          "sampled_batch_other_ns": 4372377,
+          "sampled_read_ns": 2511190,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        },
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132075,
+          "inner_mount": 411,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8793,
+          "mode": "optimized",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 324,
+          "outer_namespace": 4026532312,
+          "parent": 8791,
+          "registration_to_pin_ns": 251933586,
+          "rejected": 7,
+          "sampled_batch_other_ns": 5172305,
+          "sampled_read_ns": 2497282,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        }
+      ]
+    },
+    "17062280144.zip": {
+      "boot": "fb1f00a1-891f-4b71-82c2-fc429cdd98de",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132068,
+          "inner_mount": 420,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8511,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 394,
+          "outer_namespace": 4026532314,
+          "parent": 8509,
+          "registration_to_pin_ns": 342911501,
+          "rejected": 7,
+          "sampled_batch_other_ns": 7650408,
+          "sampled_read_ns": 3435050,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        },
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132073,
+          "inner_mount": 420,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8828,
+          "mode": "optimized",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 394,
+          "outer_namespace": 4026532314,
+          "parent": 8826,
+          "registration_to_pin_ns": 326240233,
+          "rejected": 7,
+          "sampled_batch_other_ns": 5986578,
+          "sampled_read_ns": 3413534,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "17059949004.zip": {
+      "benchmark_ns": {
+        "-O": [
+          [
+            18078731.0,
+            19984843.0
+          ],
+          [
+            2787110.0,
+            2927624.5
+          ],
+          [
+            619894.0,
+            649888.5
+          ]
+        ],
+        "normal": [
+          [
+            18269276.0,
+            19261664.5
+          ],
+          [
+            2782563.5,
+            2826303.0
+          ],
+          [
+            682542.0,
+            704179.5
+          ]
+        ]
+      },
+      "boot": "6fd5494d-b373-4f47-8473-d55fec73e1ff",
+      "grave": "HOLD",
+      "rows": [
+        {
+          "rejection": "NOT_OBSERVED"
+        },
+        {
+          "rejection": "NOT_OBSERVED"
+        }
+      ],
+      "scan_ns": {
+        "-O": [
+          14430527.5,
+          10800125.0
+        ],
+        "normal": [
+          14319251.5,
+          10920104.5
+        ]
+      },
+      "scan_percent_reduction": {
+        "-O": 25.158,
+        "normal": 23.738
+      },
+      "key_percent_reduction_by_size": {
+        "-O": [
+          -10.543,
+          -5.042,
+          -4.839
+        ],
+        "normal": [
+          -5.432,
+          -1.572,
+          -3.17
+        ]
+      }
+    },
+    "17062280144.zip": {
+      "benchmark_ns": {
+        "-O": [
+          [
+            24348427.0,
+            26382639.5
+          ],
+          [
+            3964851.0,
+            4112476.0
+          ],
+          [
+            1245679.0,
+            1273135.5
+          ]
+        ],
+        "normal": [
+          [
+            24375156.5,
+            26705395.0
+          ],
+          [
+            4031005.0,
+            4186601.5
+          ],
+          [
+            1414956.5,
+            1434760.5
+          ]
+        ]
+      },
+      "boot": "fb1f00a1-891f-4b71-82c2-fc429cdd98de",
+      "grave": "HOLD",
+      "rows": [
+        {
+          "rejection": "NOT_OBSERVED"
+        },
+        {
+          "rejection": "NOT_OBSERVED"
+        }
+      ],
+      "scan_ns": {
+        "-O": [
+          16344232.5,
+          11258207.5
+        ],
+        "normal": [
+          16314138.0,
+          11229775.0
+        ]
+      },
+      "scan_percent_reduction": {
+        "-O": 31.118,
+        "normal": 31.165
+      },
+      "key_percent_reduction_by_size": {
+        "-O": [
+          -8.355,
+          -3.723,
+          -2.204
+        ],
+        "normal": [
+          -9.56,
+          -3.86,
+          -1.4
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "ok": {
+      "mode": "ok",
+      "ends": [],
+      "routes": [
+        244,
+        4026532751,
+        1,
+        302,
+        4026532752,
+        2
+      ],
+      "status": 0,
+      "denials": []
+    },
+    "missing": {
+      "mode": "missing",
+      "ends": [
+        [
+          -119,
+          2,
+          2,
+          2502,
+          13779,
+          4026532752,
+          13779,
+          8,
+          1,
+          3,
+          302,
+          1,
+          0,
+          0,
+          0,
+          137818482219,
+          137818491947
+        ]
+      ],
+      "routes": [
+        244,
+        4026532751,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": -119,
+      "denials": [
+        [
+          2502,
+          302,
+          164
+        ]
+      ]
+    },
+    "changed": {
+      "mode": "changed",
+      "ends": [
+        [
+          -119,
+          2,
+          2,
+          2509,
+          13831,
+          4026532752,
+          13831,
+          8,
+          1,
+          3,
+          302,
+          1,
+          0,
+          0,
+          0,
+          138332154054,
+          138332162520
+        ]
+      ],
+      "routes": [
+        244,
+        4026532751,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": -119,
+      "denials": [
+        [
+          2509,
+          302,
+          183
+        ]
+      ]
+    },
+    "alias": {
+      "mode": "alias",
+      "ends": [
+        [
+          -119,
+          3,
+          3,
+          2515,
+          13882,
+          4026532752,
+          13882,
+          1,
+          1,
+          3,
+          323,
+          1,
+          0,
+          0,
+          0,
+          139099477900,
+          139099487153
+        ]
+      ],
+      "routes": [
+        244,
+        4026532751,
+        1,
+        302,
+        4026532752,
+        1
+      ],
+      "status": -119,
+      "denials": []
+    },
+    "mount": {
+      "accepted": 2,
+      "distinct_mount": true,
+      "live_origin": "NO_DATA",
+      "rejected": 2,
+      "same_inode": true,
+      "warm_alias_new_rejected": true,
+      "warm_alias_old_rejected": true
+    },
+    "U9": {
+      "variant": "U",
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 40183627,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa"
+    },
+    "U10": {
+      "variant": "U",
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 39955962,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa"
+    }
+  },
+  "history": {
+    "causal_speedup": "HOLD",
+    "counter_comparison": "MATCH",
+    "current": {
+      "17059949004.zip": {
+        "boot": "6fd5494d-b373-4f47-8473-d55fec73e1ff",
+        "profile": "A",
+        "rows": [
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 22898537972,
+            "hits": 329119,
+            "json_samples": 102,
+            "key_samples": 87,
+            "misses": 420,
+            "mode": "normal",
+            "ticks": 904
+          },
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 22842136480,
+            "hits": 329119,
+            "json_samples": 95,
+            "key_samples": 80,
+            "misses": 420,
+            "mode": "optimized",
+            "ticks": 896
+          }
+        ]
+      },
+      "17062280144.zip": {
+        "boot": "fb1f00a1-891f-4b71-82c2-fc429cdd98de",
+        "profile": "A",
+        "rows": [
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 36040121306,
+            "hits": 329119,
+            "json_samples": 128,
+            "key_samples": 164,
+            "misses": 420,
+            "mode": "normal",
+            "ticks": 1428
+          },
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 34307343918,
+            "hits": 329119,
+            "json_samples": 135,
+            "key_samples": 137,
+            "misses": 420,
+            "mode": "optimized",
+            "ticks": 1354
+          }
+        ]
+      }
+    },
+    "payload_equality": "NO_DATA",
+    "prior": {
+      "17059136959.zip": {
+        "boot": "ca11c6f6-c7bf-46f2-9ffe-05f0a347352f",
+        "profile": "A",
+        "rows": [
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 37227866300,
+            "hits": 329119,
+            "json_samples": 177,
+            "key_samples": 134,
+            "misses": 420,
+            "mode": "normal",
+            "ticks": 1477
+          },
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 36762211624,
+            "hits": 329119,
+            "json_samples": 150,
+            "key_samples": 162,
+            "misses": 420,
+            "mode": "optimized",
+            "ticks": 1460
+          }
+        ]
+      },
+      "17060450476.zip": {
+        "boot": "ec62c7e3-23a8-4349-868b-d4b509856087",
+        "profile": "A",
+        "rows": [
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 22334825107,
+            "hits": 329119,
+            "json_samples": 99,
+            "key_samples": 87,
+            "misses": 420,
+            "mode": "normal",
+            "ticks": 883
+          },
+          {
+            "checks": 2574,
+            "counters_sha256": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48",
+            "cpu_ns": 22858759674,
+            "hits": 329119,
+            "json_samples": 75,
+            "key_samples": 99,
+            "misses": 420,
+            "mode": "optimized",
+            "ticks": 902
+          }
+        ]
+      }
+    }
+  },
+  "residual": {
+    "closure": "HOLD",
+    "grave": "HOLD",
+    "profile_match": true,
+    "runners": {
+      "17059949004.zip": {
+        "boot": "6fd5494d-b373-4f47-8473-d55fec73e1ff",
+        "median_ns": {
+          "control-diff": {
+            "S": 9073.5,
+            "T": 8732.0
+          },
+          "control-diff-O": {
+            "S": 9391.5,
+            "T": 9032.5
+          }
+        },
+        "native": "8cc59e92cdc8d36b028020b61b7553cae5d99fc0b634f5b6dfc41e2c422f0613",
+        "profile": "A",
+        "rows": [
+          {
+            "calls": 5662,
+            "collector_ns": 1261950602,
+            "cycle_ns": 108191113602,
+            "excess_ns": 0,
+            "excluding_sample_ns": 2382101856,
+            "inner_ns": 1287709000,
+            "mode": "normal",
+            "outer_ns": 524255000,
+            "refusal": null,
+            "sample_ns": 691812746,
+            "supervisor_ns": 3073914602,
+            "wall_ns": 116677808780
+          },
+          {
+            "calls": 5598,
+            "collector_ns": 1248531489,
+            "cycle_ns": 106855105489,
+            "excess_ns": 0,
+            "excluding_sample_ns": 2334353715,
+            "inner_ns": 1283298000,
+            "mode": "optimized",
+            "outer_ns": 495114000,
+            "refusal": null,
+            "sample_ns": 692589774,
+            "supervisor_ns": 3026943489,
+            "wall_ns": 115328026572
+          }
+        ]
+      },
+      "17062280144.zip": {
+        "boot": "fb1f00a1-891f-4b71-82c2-fc429cdd98de",
+        "median_ns": {
+          "control-diff": {
+            "S": 10239.0,
+            "T": 9832.0
+          },
+          "control-diff-O": {
+            "S": 10238.5,
+            "T": 9820.5
+          }
+        },
+        "native": "8cc59e92cdc8d36b028020b61b7553cae5d99fc0b634f5b6dfc41e2c422f0613",
+        "profile": "A",
+        "rows": [
+          {
+            "calls": 8353,
+            "collector_ns": 1774155977,
+            "cycle_ns": 165544614977,
+            "excess_ns": 1235587977,
+            "excluding_sample_ns": 4381034770,
+            "inner_ns": 3023391000,
+            "mode": "normal",
+            "outer_ns": 1438041000,
+            "refusal": null,
+            "sample_ns": 1854553207,
+            "supervisor_ns": 6235587977,
+            "wall_ns": 173209896633
+          },
+          {
+            "calls": 7957,
+            "collector_ns": 1671076728,
+            "cycle_ns": 156650793728,
+            "excess_ns": 419911728,
+            "excluding_sample_ns": 3876791395,
+            "inner_ns": 2575457000,
+            "mode": "optimized",
+            "outer_ns": 1173378000,
+            "refusal": null,
+            "sample_ns": 1543120333,
+            "supervisor_ns": 5419911728,
+            "wall_ns": 164661431696
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "cycles": {
+      "17059949004.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 108191113602,
+            "mode": "normal",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 3073914602
+          },
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 106855105489,
+            "mode": "optimized",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 3026943489
+          }
+        ],
+        "stopped": true
+      },
+      "17062280144.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 165544614977,
+            "mode": "normal",
+            "supervisor_excess_ns": 1235587977,
+            "supervisor_inclusive_ns": 6235587977
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 156650793728,
+            "mode": "optimized",
+            "supervisor_excess_ns": 419911728,
+            "supervisor_inclusive_ns": 5419911728
+          }
+        ],
+        "stopped": true
+      }
+    },
+    "role_negatives": 8
+  },
+  "scope": [
+    "Same v7.08 root and fixed budgets. Both service jobs finished on first attempt, distinct profile A boots. Compare selected 17059949004 and 17062280144; projection equal, collector-inclusive supervisor over limit in both independent modes.",
+    "Retained directory listing revalidates device and inode on every native enumeration; unknown types and links trigger fresh scandir. Counter path reuse retains fresh content and identity checks.",
+    "Last length dispatch is a prediction only. All 12 live-runner synthetic block medians regressed relative to original strict key generation. Reject this policy for promotion. No cross-run causal timing inference.",
+    "Directory microbenchmarks improved across four conditions. No certification of a full-cycle benefit. No live rejection event observed, no resolution of R51T terminal identity. Event and IPC matches cover observed runs only."
+  ],
+  "next": "R51W: revert adaptive dispatch in a new candidate, retain exact controls. Isolate inner sample cost, outer monitoring and delivery on the same inputs. No retirement until independently certified.",
+  "counter_differentials": [
+    {
+      "fresh": 1024,
+      "malformed": 4,
+      "missing": 1,
+      "replaced": 1
+    },
+    {
+      "fresh": 1024,
+      "malformed": 4,
+      "missing": 1,
+      "replaced": 1
+    }
+  ],
+  "directory_candidate": "FADE",
+  "adaptive_key_decision": "REJECT_PROMOTION",
+  "root_evidence": "Reused fixed tree artifact from R51T; both R51V jobs independently asserted main and tree."
+}
