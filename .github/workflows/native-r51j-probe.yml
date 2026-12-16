@@ -1,0 +1,49 @@
+name: R51J parent wait probe
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51j-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Exercise real spawn and late tracker shutdown
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51JRoles.py)" = 75eb312b2af6718f460a7f6523b6b79dd0abe05f
+          if ! test -x /usr/bin/strace; then sudo -n apt-get install -y --no-install-recommends strace; fi
+          mkdir "$RUNNER_TEMP/probe"
+          for mode in normal optimized; do
+            args=(-I -B)
+            if test "$mode" = optimized; then args+=(-O); fi
+            mkdir "$RUNNER_TEMP/$mode"
+            strace -ff --seccomp-bpf -ttt -z -y -s 8500000 -e trace=wait4,waitid,open,openat,openat2,execve,execveat,clone,clone3,fork,vfork -o "$RUNNER_TEMP/$mode/open" "$(command -v python3)" "${args[@]}" -c 'import multiprocessing as m,sys; p=m.get_context("spawn").Process(target=print,args=("probe",));p.start();p.join();open(sys.argv[1],"xb").close()' "$RUNNER_TEMP/reuse-old-$mode.json"
+            python3 "${args[@]}" research/minimal_core/r51/R51JRoles.py "$RUNNER_TEMP/$mode" "$mode" "$RUNNER_TEMP/probe/$mode.json"
+          done
+          python3 -I -B - "$RUNNER_TEMP/probe" <<'PY'
+          import sys,json,pathlib
+          for path in pathlib.Path(sys.argv[1]).glob('*.json'):
+              rows=json.loads(path.read_bytes())['processes']
+              print(path.name,rows)
+              assert len(rows)==3 and all(len(r['terminal'])==1 and r['terminal'][0][1]==0 for r in rows.values())
+              roles={r['exec'][0][1]:r for r in rows.values()}
+              got=[(rows[str(w[2])]['exec'][0][1],w[3]) for w in roles['other']['waits'] if w[4]=='consumed']
+              print('consumed',got)
+              assert ('spawn_main',0) in got
+              marker=roles['other']['receipt'][0][0]
+              assert roles['spawn_main']['terminal'][0][0]<marker<roles['resource_tracker']['terminal'][0][0]
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: role-control
+          path: ${{ runner.temp }}/probe
