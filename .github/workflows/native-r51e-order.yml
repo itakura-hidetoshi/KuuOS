@@ -1,0 +1,54 @@
+name: R51E target handles and reverse close order and birth identity
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51e-order.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test only isolated fixture and read evidence
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/minimal_core/r51/R51EDrain.c)" = 6a662b020c9491ea2396fe1fb636dccb5e439d25
+          test "$(git hash-object research/minimal_core/r51/R51EAccess.py)" = 7527e51d8c92a70fd0551539fde420b493e0d639
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC research/minimal_core/r51/R51EDrain.c -o "$RUNNER_TEMP/R51Drain.so" -lcrypto
+          cp research/minimal_core/r51/R51EAccess.py "$RUNNER_TEMP/R51Access.py"
+          test "$(git hash-object research/minimal_core/r51/R51DOrder.py)" = 76b0bba30d5824683f204d4fda67197196e59b83
+          cp research/minimal_core/r51/R51DOrder.py "$RUNNER_TEMP/"
+          src="$RUNNER_TEMP/R51Access.py"
+          cd "$RUNNER_TEMP"
+          sudo -n env -i PATH=/usr/bin:/bin /usr/bin/unshare --mount --propagation private -- /bin/bash -ec '
+            mount -n -t tmpfs -o mode=1777,nosuid,nodev,size=4M tmpfs /tmp
+            /usr/bin/python3 -I -B -S "$1" "$2/fixture.json" /usr/bin/python3 -I -B -S "$2/R51DOrder.py" produce
+          ' fixture "$src" "$RUNNER_TEMP" > child
+          python3 -I -B R51DOrder.py child fixture.json > normal
+          python3 -I -B -O R51DOrder.py child fixture.json > optimized
+          cmp normal optimized
+          cat normal
+          python3 -I -B - <<'PY'
+          import json,hashlib
+          b=json.load(open('child'));a=json.load(open('fixture.json'))
+          assert len(a['objects'])==29 and len(a['journal'])==58
+          assert len(set(x[3] for x in a['journal']))==1
+          for i,(_,g,ino,d,p) in enumerate(b):
+              k=next(k for k in range(10) if hashlib.sha256(('/tmp/order'+str(k)).encode()).hexdigest()==b[i][0])
+              nm=hashlib.sha256(('order'+str(k)).encode()).hexdigest()
+              c,r=a['journal'][2*i:2*i+2]
+              assert c==[256,p,a['objects'][str(ino)],c[3],nm] and r==[512,*c[1:]]
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51e-order
+          path: |
+            ${{ runner.temp }}/fixture.json
+            ${{ runner.temp }}/child
+            ${{ runner.temp }}/normal
+            ${{ runner.temp }}/optimized
