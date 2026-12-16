@@ -1,0 +1,22 @@
+name: R51K verify Qi v7.03 transition
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51k-root703.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          m=bc82b74272c14bfc404efef087ae552df0c344b8
+          test "$(git rev-parse origin/main)" = "$m"
+          test "$(git rev-parse "$m^")" = '17a5c477b5875279f765ec75b4cc42fe840cce36'
+          test "$(git diff --name-status "$m^" "$m")" = "$(printf 'A\tformal/KUOS/Architecture/QiC60FinitePathLimitV7_03.lean')"
+          echo ROOT_TREE=$(git rev-parse "$m^{tree}")
