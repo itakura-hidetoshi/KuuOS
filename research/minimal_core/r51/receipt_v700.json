@@ -1,0 +1,358 @@
+{
+  "root": "822a15228b8fb6923aa01009ea72b4b68e381abb",
+  "scope": "R51 v7.00 bounded sampled hashes only. CPU includes process time to serialization in new collector. No whole lifetime, exact read or whole-system CPU assertion.",
+  "fixture": {
+    "id": 49749492593,
+    "head": "c271f5da0feccbcc890f49e3cb6f4c0d8117e381",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153257086588,
+        "fixture",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16975347343,
+        "r51-fixture",
+        541,
+        "sha256:c28a92d4b40585e962aedf5829c427b3a667bdabe4f5967371a770e6b500f38a"
+      ]
+    ]
+  },
+  "service": {
+    "id": 49749598522,
+    "head": "5eb2f78839c9d3cc2230d5f5386f7c559b63c1e0",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153257439837,
+        "service (sandbox)",
+        "success"
+      ],
+      [
+        153257440591,
+        "service (independent)",
+        "success"
+      ],
+      [
+        153261724607,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16976323147,
+        "cycle-independent",
+        1498600,
+        "sha256:313425de3958037a01c4ef8d8402d2a75a4e027bc4d7eddc2ed9c09eaba521ff"
+      ],
+      [
+        16976073840,
+        "cycle-sandbox",
+        1482032,
+        "sha256:404ddad76a147bb4c01eacd030eea4f09c2bbfe657e80d70f22028c470ce19c0"
+      ]
+    ]
+  },
+  "audit": {
+    "id": 49751404445,
+    "head": "4f1739b29b6f3fd7cad48c4cf3edc00ee4f32404",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153263459428,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16976556772,
+        "r51-audit",
+        1450,
+        "sha256:4fad00b3bb416e66921252356bfd0104e844363d34cd5d62408109a9d3c5aa0b"
+      ]
+    ]
+  },
+  "audit_results": [
+    [
+      {
+        "closed_inodes": 250,
+        "collector_ns": 2017426348,
+        "content_at_read": "HOLD",
+        "counts": {
+          "access171_lifetimes": 171,
+          "access171_multiple_versions": 24,
+          "access171_single_path_attribution": 171,
+          "access171_stable_inodes": 171,
+          "access171_unseen_or_unstable": 0,
+          "access171_zero_only": 0,
+          "other57_lifetimes": 57,
+          "other57_multiple_versions": 0,
+          "other57_single_path_attribution": 27,
+          "other57_stable_inodes": 51,
+          "other57_unseen_or_unstable": 6,
+          "other57_zero_only": 23,
+          "prior22_lifetimes": 22,
+          "prior22_multiple_versions": 17,
+          "prior22_single_path_attribution": 22,
+          "prior22_stable_inodes": 22,
+          "prior22_unseen_or_unstable": 0,
+          "prior22_zero_only": 0
+        },
+        "cycle_plus_collector_ns": 131088975348,
+        "extended_ns": 4792370348,
+        "full_history": "HOLD",
+        "hashed_inodes": 244,
+        "mode": "normal",
+        "mutations": 6,
+        "paths_with_hash": 230,
+        "samples": 8626,
+        "source_gate": "PASS",
+        "supervisor_ns": 2774944000,
+        "unbound": [],
+        "unstable": 52
+      },
+      {
+        "closed_inodes": 248,
+        "collector_ns": 2036426239,
+        "content_at_read": "HOLD",
+        "counts": {
+          "access171_lifetimes": 171,
+          "access171_multiple_versions": 24,
+          "access171_single_path_attribution": 171,
+          "access171_stable_inodes": 171,
+          "access171_unseen_or_unstable": 0,
+          "access171_zero_only": 0,
+          "other57_lifetimes": 57,
+          "other57_multiple_versions": 0,
+          "other57_single_path_attribution": 27,
+          "other57_stable_inodes": 50,
+          "other57_unseen_or_unstable": 7,
+          "other57_zero_only": 23,
+          "prior22_lifetimes": 22,
+          "prior22_multiple_versions": 17,
+          "prior22_single_path_attribution": 22,
+          "prior22_stable_inodes": 22,
+          "prior22_unseen_or_unstable": 0,
+          "prior22_zero_only": 0
+        },
+        "cycle_plus_collector_ns": 131895603239,
+        "extended_ns": 4855301239,
+        "full_history": "HOLD",
+        "hashed_inodes": 243,
+        "mode": "optimized",
+        "mutations": 6,
+        "paths_with_hash": 230,
+        "samples": 8621,
+        "source_gate": "HOLD",
+        "supervisor_ns": 2818875000,
+        "unbound": [
+          [
+            "9998cfe2c2d128dcacfda5976e63d09b1d5e82fb0a03950ea23c5381493598e2",
+            50,
+            8628,
+            8,
+            12824,
+            "-"
+          ],
+          [
+            "0015a040bad343dc29b84daf65cca81d3cfe159e921a6693f9fdd01f195df924",
+            65,
+            8628,
+            8,
+            12824,
+            "-"
+          ]
+        ],
+        "unstable": 76
+      }
+    ],
+    [
+      {
+        "closed_inodes": 250,
+        "collector_ns": 2013426194,
+        "content_at_read": "HOLD",
+        "counts": {
+          "access171_lifetimes": 171,
+          "access171_multiple_versions": 24,
+          "access171_single_path_attribution": 171,
+          "access171_stable_inodes": 171,
+          "access171_unseen_or_unstable": 0,
+          "access171_zero_only": 0,
+          "other57_lifetimes": 57,
+          "other57_multiple_versions": 0,
+          "other57_single_path_attribution": 28,
+          "other57_stable_inodes": 55,
+          "other57_unseen_or_unstable": 2,
+          "other57_zero_only": 23,
+          "prior22_lifetimes": 22,
+          "prior22_multiple_versions": 17,
+          "prior22_single_path_attribution": 22,
+          "prior22_stable_inodes": 22,
+          "prior22_unseen_or_unstable": 0,
+          "prior22_zero_only": 0
+        },
+        "cycle_plus_collector_ns": 115758580194,
+        "extended_ns": 4946722194,
+        "full_history": "HOLD",
+        "hashed_inodes": 248,
+        "mode": "normal",
+        "mutations": 6,
+        "paths_with_hash": 231,
+        "samples": 8623,
+        "source_gate": "PASS",
+        "supervisor_ns": 2933296000,
+        "unbound": [],
+        "unstable": 130
+      },
+      {
+        "closed_inodes": 249,
+        "collector_ns": 2012658616,
+        "content_at_read": "HOLD",
+        "counts": {
+          "access171_lifetimes": 171,
+          "access171_multiple_versions": 24,
+          "access171_single_path_attribution": 171,
+          "access171_stable_inodes": 171,
+          "access171_unseen_or_unstable": 0,
+          "access171_zero_only": 0,
+          "other57_lifetimes": 57,
+          "other57_multiple_versions": 0,
+          "other57_single_path_attribution": 27,
+          "other57_stable_inodes": 54,
+          "other57_unseen_or_unstable": 3,
+          "other57_zero_only": 23,
+          "prior22_lifetimes": 22,
+          "prior22_multiple_versions": 17,
+          "prior22_single_path_attribution": 22,
+          "prior22_stable_inodes": 22,
+          "prior22_unseen_or_unstable": 0,
+          "prior22_zero_only": 0
+        },
+        "cycle_plus_collector_ns": 115148768616,
+        "extended_ns": 4709745616,
+        "full_history": "HOLD",
+        "hashed_inodes": 247,
+        "mode": "optimized",
+        "mutations": 6,
+        "paths_with_hash": 230,
+        "samples": 8622,
+        "source_gate": "HOLD",
+        "supervisor_ns": 2697087000,
+        "unbound": [
+          [
+            "9ff73e70b08b7b6c79a4ecceff9887e69c85a7415297680a537bd5f631ffd78c",
+            49,
+            8664,
+            8,
+            512,
+            "-"
+          ]
+        ],
+        "unstable": 133
+      }
+    ]
+  ],
+  "roles": [
+    "cycle-independent",
+    "cycle-sandbox"
+  ],
+  "source_gate": "HOLD: strict source verification failed for three unstable optimized observations. No content bound to them. R51Samples keeps them separately. Controlled unlink race reproduced, no proven retrospective attribution.",
+  "R51B": {
+    "run": {
+      "id": 49751262388,
+      "head": "692473b632558703d51ecd3c0eaef48010dec27e",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153263000648,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153263001112,
+          "service (independent)",
+          "success"
+        ],
+        [
+          153267945794,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16977565591,
+          "cycle-independent",
+          1516673,
+          "sha256:df39199dd9fdb672096305e254ad5816db841f0a6304c9499e9d3f65f65607de"
+        ],
+        [
+          16976601436,
+          "cycle-sandbox",
+          152,
+          "sha256:ce3137d425bc8256e3d722476504b974f24a6fef9b972bae0a6c4b7dddef9027"
+        ]
+      ]
+    },
+    "outcome": "FAILED: fixed sandbox configuration refusal. Independent role finished; post-check failed extended CPU budget. Two modes each 250 distinct inodes sampled in diagnostics only, no unbound paths.",
+    "cpu": [
+      {
+        "access_notifications": 123657,
+        "access_paths": 193,
+        "collector_cpu_ns": 2835176181,
+        "deleted_only": 0,
+        "mode": "normal",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 4210038,
+        "supervisor_plus_collector_ns": 7045214181,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 152364267
+      },
+      {
+        "access_notifications": 123658,
+        "access_paths": 193,
+        "collector_cpu_ns": 2847749220,
+        "deleted_only": 0,
+        "mode": "optimized",
+        "negative": 8,
+        "notifications": 55,
+        "observation_scope": "path and task co-occurrence; no fd or call bijection",
+        "operations": {
+          "clone": 7,
+          "dup": 4,
+          "dup2": 2,
+          "fcntl": 1348,
+          "pipe2": 42,
+          "vfork": 14
+        },
+        "parent_edges": 21,
+        "path_tid_pairs": 209,
+        "supervisor_cpu_us": 4217114,
+        "supervisor_plus_collector_ns": 7064863220,
+        "tasks": 22,
+        "witnesses": 13,
+        "worker_cpu_us": 151980651
+      }
+    ]
+  },
+  "full_closure": "HOLD",
+  "production": false
+}
