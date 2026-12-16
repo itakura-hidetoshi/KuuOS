@@ -375,3 +375,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### cbeta-t1564-17-08
 
 [固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1933-L1942)：1933–34根本（22a13–14）＋非連続1940途中「是故從穀子」から1942途中の「斷亦不常。」まで（22a20–22途中）。第九・十偈、既読共有釈前半、「如穀種喻」以降を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)494–495／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)622–623。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2875–2879末：2875接続、2876–77根本、2879釈。2881以降除外。
+
+### cbeta-t1564-17-09
+
+[固定CBETA XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1935-L1944)：L1935–36根本、非連続L1942途中「如穀種喻」〜L1944途中「生，乃至果報。」。1937–38と1944の先業後果故以降を除外。[梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm)496–497／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm)625–626。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm)2881–2885末（2881接続、2882–83根本、2885釈、2887以降除外）。

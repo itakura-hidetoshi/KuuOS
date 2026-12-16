@@ -316,3 +316,4 @@
 - 17.06：[業の存続・消滅と果報の難点](readings/17-06.md)・[Lean単体検査](verification/17-06-lean-web-01.md)。
 - 17.07：[種子から相続を経て果へ](readings/17-07.md)・[Lean単体検査](verification/17-07-lean-web-01.md)。
 - 17.08：[種子の消滅と因果の断絶](readings/17-08.md)・[Lean単体検査](verification/17-08-lean-web-01.md)。
+- 17.09：[種子の譬喩と心相続](readings/17-09.md)・[Lean単体検査](verification/17-09-lean-web-01.md)。
