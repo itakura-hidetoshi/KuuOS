@@ -306,3 +306,4 @@
 - 16.06：[既縛と新たな作用](readings/16-06.md)・[Lean単体検査](verification/16-06-lean-web-01.md)。
 - 16.07：[先在と関係における役割](readings/16-07.md)・[Lean単体検査](verification/16-07-lean-web-01.md)。
 - 16.08：[縛の状態と解く過程](readings/16-08.md)・[Lean単体検査](verification/16-08-lean-web-01.md)。
+- 16.09：[取を離れるという考えへの取](readings/16-09.md)・[Lean単体検査](verification/16-09-lean-web-01.md)。
