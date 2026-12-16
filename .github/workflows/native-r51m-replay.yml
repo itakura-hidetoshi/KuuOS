@@ -1,0 +1,71 @@
+name: R51M independent replay of waitpid accounting and refusals
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51m-replay.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Bind audit code and pinned service ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 4a901498a4ee6aa9be81c9eada9dd4409bc0db52
+          test "$(git hash-object research/minimal_core/r51/R51MJoin.py)" = 52072518d7cf42310d80f534626e68f063aba6ca
+          test "$(git hash-object research/minimal_core/r51/R51MResidual.py)" = f3e5524eb00d54a26038c6d91749550ab319a269
+          test "$(git hash-object research/minimal_core/r51/R51MLife.py)" = dfaf5a74c6bd71e15cd371fd08058c45fde98658
+          test "$(git hash-object research/minimal_core/r51/R51MProfile.py)" = 7150594edf63c6545703d6cb037c5ea592e3f6eb
+          test "$(git hash-object research/minimal_core/r51/R51K2SampleAudit.py)" = 321967c29f841ef3f1ec63ee67de3b8bfd015c95
+          test "$(git hash-object research/minimal_core/r51/R51MGates.py)" = e5467b9f7ff9c7c4504417ff41b363650deb2e97
+          test "$(git hash-object research/minimal_core/r51/R51MCost.py)" = 0fced2bab8991763f09cee67605affaf796ac519
+          test "$(git hash-object research/minimal_core/r51/R51MBind.py)" = b9f46c653636140e85b921adfb827b3fa59a7c75
+          test "$(git hash-object research/minimal_core/r51/R51MChildren.py)" = efdb6e0712e4a3d00d9359184a84813a403fe68f
+          test "$(git hash-object research/minimal_core/r51/R51JRoles.py)" = 75eb312b2af6718f460a7f6523b6b79dd0abe05f
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16996145748/zip" -o 16996145748.zip
+          echo "5168292530ed8fa24b126ee2adcc1f42ea7e8c479a42470e90b8baee36009610  16996145748.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16995546833/zip" -o 16995546833.zip
+          echo "1404a5cad06d114209ad25d9c8eac22e8f029d8b3360c66ae9e4175f00d57354  16995546833.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16988651326/zip" -o 16988651326.zip
+          echo "b4a7743fbe3d06de6cc572f560a9a8bd9e8b79ffebb4425278d3f1dc0e3f0ace  16988651326.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16987667493/zip" -o 16987667493.zip
+          echo "265302f09646330930436104217efdada1a6cb68ab3b402d702f038980482469  16987667493.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16986279946/zip" -o 16986279946.zip
+          echo "95f7df0d05d81ba4f994de38ac0792d179878c415f5f297f39fbefd3ad08f46b  16986279946.zip" | sha256sum -c -
+      - name: Replay all counters and scoped observations in two modes
+        run: |
+          set -euo pipefail
+          mkdir reports
+          for m in normal optimized; do
+            args=(-I -B)
+            if test "$m" = optimized; then args+=(-O); fi
+            python3 "${args[@]}" research/minimal_core/r51/R51MJoin.py 16995546833.zip 16996145748.zip > reports/$m-Join.json
+            python3 "${args[@]}" research/minimal_core/r51/R51MResidual.py 16995546833.zip 16996145748.zip > reports/$m-Residual.json
+            echo "9975d533aad44f42e3ddb67b3cdceec9269551d17c367951caaa75444f5fd5fc  reports/$m-Residual.json" | sha256sum -c -
+            echo "53fc5b4604e71ceec718b250f29cd364a9b4ac9397cca20af8b1db734dc2cd48  reports/$m-Join.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MLife.py 16995546833.zip 16996145748.zip > reports/$m-Life.json
+            echo "5d735bc59d83cb41235013e4f78cdc0cf8987f8240fa1c7c524f72c52438daec  reports/$m-Life.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MProfile.py 16988651326.zip 16987667493.zip 16995546833.zip 16996145748.zip > reports/$m-Profile.json
+            echo "7bf8f94c91412e9a9d7095e8e5a9ab69cb4f03ba70bcd8284742424a2fc78b68  reports/$m-Profile.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MGates.py 16995546833.zip 16996145748.zip > reports/$m-Gates.json
+            echo "d2dfdbf312d62680e6cdc27cd6fa616d7a777ad51b1f576f3048886b44d72e50  reports/$m-Gates.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MCost.py 16995546833.zip 16996145748.zip > reports/$m-Cost.json
+            echo "657fdcf95db9923f955dc2f3c3c8c8af66cf1a58bc9860a7602f52459aa4fdcf  reports/$m-Cost.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MBind.py 16995546833.zip 16996145748.zip > reports/$m-Bind.json
+            echo "1538e5208c2358e3af90a2b26868d2e2069e6191e097298c499edcfee52eec54  reports/$m-Bind.json" | sha256sum -c -
+            python3 "${args[@]}" research/minimal_core/r51/R51MChildren.py 16995546833.zip 16996145748.zip > reports/$m-Children.json
+            echo "45ae8f03cdb1102ff974c11e58aa49f3cc7f3bf85b2685e083cc41c37f66b042  reports/$m-Children.json" | sha256sum -c -
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51m-replay
+          path: reports
