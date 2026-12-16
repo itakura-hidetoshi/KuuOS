@@ -1,0 +1,290 @@
+{
+  "stage": "R51C",
+  "main": "37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025",
+  "prior": "950010c878093a2ba0f0e127627dae34a67bff7b",
+  "full_closure": "HOLD",
+  "production": false,
+  "certified": false,
+  "boot": {
+    "id": 49752938713,
+    "head": "f718a8d603051ab965f854eec42d96aa63567511",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153268549484,
+        "boot (normal)",
+        "success"
+      ],
+      [
+        153268549914,
+        "boot (optimized)",
+        "success"
+      ],
+      [
+        153268900698,
+        "compare",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16976314777,
+        "boot-normal",
+        1611,
+        "sha256:1c10a5ab3a0b33118c032fd93aa3dc3e4bd7e8f64a14aa497a7951e908a66acb"
+      ],
+      [
+        16975879990,
+        "boot-optimized",
+        1611,
+        "sha256:5ae401bcdb110d7b03fdeada732355dfcff08907eb39504b8d54ffc8b74f6997"
+      ]
+    ]
+  },
+  "fixture": {
+    "id": 49753022592,
+    "head": "e722245d81552823c578bdeef5825e4e38164761",
+    "conclusion": "success",
+    "jobs": [
+      [
+        153268833295,
+        "fixture",
+        "success"
+      ]
+    ],
+    "artifacts": [
+      [
+        16977029566,
+        "r51-fixture",
+        539,
+        "sha256:5d7a44c049ca969a2236e30daf84088a30eb78cf59ad8a8b8df1880fa85dbe88"
+      ]
+    ]
+  },
+  "live": {
+    "id": 49753174411,
+    "head": "fc42afa04e09790a458175aec997cc06bb07a969",
+    "conclusion": "failure",
+    "jobs": [
+      [
+        153273610393,
+        "service (sandbox)",
+        "failure"
+      ],
+      [
+        153273612285,
+        "service (independent)",
+        "success"
+      ],
+      [
+        153276926982,
+        "compare",
+        "skipped"
+      ]
+    ],
+    "artifacts": [
+      [
+        16978780917,
+        "cycle-sandbox",
+        585546,
+        "sha256:33889510ade3e3dd51dc74bfb33a8426b9295f78a540b6d49a098d413e02cd67"
+      ],
+      [
+        16977917732,
+        "cycle-independent",
+        1492798,
+        "sha256:8f5e5abd5a869d38510e85e62ad0baa8caa6e22c67ec6a8d46761132c341de38"
+      ],
+      [
+        16977556154,
+        "cycle-sandbox",
+        152,
+        "sha256:784bfa7a40d34dc5cb5e33550b86dd7d3c75d54a80c3fd50b377a99aabaedb0b"
+      ]
+    ]
+  },
+  "prior_attempt": {
+    "sandbox": 153269344797,
+    "refusal": "runner profile /etc/gitconfig",
+    "independent": 153269345318
+  },
+  "sandbox_retry": {
+    "artifact": 16978780917,
+    "mode": "normal",
+    "cpu_us": 180039134,
+    "limit_us": 180000000,
+    "refusal": "CPU_BUDGET",
+    "exit": -9,
+    "additional_errors": [
+      "collector line 51",
+      "payload count or digest"
+    ],
+    "optimized": "NO_DATA"
+  },
+  "archive_digest_crc_verified": [
+    16978780917,
+    16977917732
+  ],
+  "diagnostic_source": "a74d69424902d5f5aea6eefcc08c308daf46ec31",
+  "independent_only": {
+    "artifact": 16977917732,
+    "diagnostic_replay_normal_O_equal": true,
+    "cycles": [
+      {
+        "access_groups": 255,
+        "collector_ns": 1185756199,
+        "cycle_us": 122569571,
+        "deleted_groups": 46,
+        "deleted_only_pairs": 0,
+        "diagnostic_only": true,
+        "extended_budget_pass": false,
+        "extended_ns": 5239767199,
+        "full_closure": "HOLD",
+        "groups": {
+          "access171_multiversion": 9,
+          "access171_only_empty": 0,
+          "access171_stable": 171,
+          "access171_unresolved": 0,
+          "other57_multiversion": 0,
+          "other57_only_empty": 23,
+          "other57_stable": 57,
+          "other57_unresolved": 0,
+          "prior22_multiversion": 16,
+          "prior22_only_empty": 0,
+          "prior22_stable": 22,
+          "prior22_unresolved": 0
+        },
+        "mode": "normal",
+        "path_counts_match": true,
+        "prior_no_deletion_gate_pass": false,
+        "stable_inodes": 250,
+        "supervisor_us": 4054011,
+        "unordered_reused_inodes": 29,
+        "unstable_samples": 0
+      },
+      {
+        "access_groups": 259,
+        "collector_ns": 1067339715,
+        "cycle_us": 119334083,
+        "deleted_groups": 50,
+        "deleted_only_pairs": 0,
+        "diagnostic_only": true,
+        "extended_budget_pass": true,
+        "extended_ns": 4718260715,
+        "full_closure": "HOLD",
+        "groups": {
+          "access171_multiversion": 9,
+          "access171_only_empty": 0,
+          "access171_stable": 171,
+          "access171_unresolved": 0,
+          "other57_multiversion": 0,
+          "other57_only_empty": 23,
+          "other57_stable": 57,
+          "other57_unresolved": 0,
+          "prior22_multiversion": 16,
+          "prior22_only_empty": 0,
+          "prior22_stable": 22,
+          "prior22_unresolved": 0
+        },
+        "mode": "optimized",
+        "path_counts_match": true,
+        "prior_no_deletion_gate_pass": false,
+        "stable_inodes": 250,
+        "supervisor_us": 3650921,
+        "unordered_reused_inodes": 29,
+        "unstable_samples": 0
+      }
+    ],
+    "strict_rejections": [
+      "budget",
+      "access join"
+    ],
+    "local_replay_per_mode": {
+      "reference": 16941022045,
+      "paths": 304,
+      "events": 102322,
+      "files": 250,
+      "reused_paths": 10,
+      "boundary_negatives": 19,
+      "lineage_negatives": 14
+    }
+  },
+  "prior_R51B": {
+    "run": 49751262388,
+    "artifact": 16977565591,
+    "root": "822a15228b8fb6923aa01009ea72b4b68e381abb",
+    "head": "692473b632558703d51ecd3c0eaef48010dec27e",
+    "independent": [
+      {
+        "access_groups": 209,
+        "collector_ns": 2835176181,
+        "cycle_us": 152364267,
+        "deleted_groups": 0,
+        "deleted_only_pairs": 0,
+        "diagnostic_only": true,
+        "extended_budget_pass": false,
+        "extended_ns": 7045214181,
+        "full_closure": "HOLD",
+        "groups": {
+          "access171_multiversion": 24,
+          "access171_only_empty": 0,
+          "access171_stable": 171,
+          "access171_unresolved": 0,
+          "other57_multiversion": 0,
+          "other57_only_empty": 23,
+          "other57_stable": 57,
+          "other57_unresolved": 0,
+          "prior22_multiversion": 17,
+          "prior22_only_empty": 0,
+          "prior22_stable": 22,
+          "prior22_unresolved": 0
+        },
+        "mode": "normal",
+        "path_counts_match": true,
+        "prior_no_deletion_gate_pass": true,
+        "stable_inodes": 250,
+        "supervisor_us": 4210038,
+        "unordered_reused_inodes": 29,
+        "unstable_samples": 83
+      },
+      {
+        "access_groups": 209,
+        "collector_ns": 2847749220,
+        "cycle_us": 151980651,
+        "deleted_groups": 0,
+        "deleted_only_pairs": 0,
+        "diagnostic_only": true,
+        "extended_budget_pass": false,
+        "extended_ns": 7064863220,
+        "full_closure": "HOLD",
+        "groups": {
+          "access171_multiversion": 24,
+          "access171_only_empty": 0,
+          "access171_stable": 171,
+          "access171_unresolved": 0,
+          "other57_multiversion": 0,
+          "other57_only_empty": 23,
+          "other57_stable": 57,
+          "other57_unresolved": 0,
+          "prior22_multiversion": 17,
+          "prior22_only_empty": 0,
+          "prior22_stable": 22,
+          "prior22_unresolved": 0
+        },
+        "mode": "optimized",
+        "path_counts_match": true,
+        "prior_no_deletion_gate_pass": true,
+        "stable_inodes": 250,
+        "supervisor_us": 4217114,
+        "unordered_reused_inodes": 29,
+        "unstable_samples": 83
+      }
+    ]
+  },
+  "limits": [
+    "4 ms batching can coalesce notifications. Deleted flags observed. Counts do not bind generation order, all mutations or actual read bytes.",
+    "Collector process CPU excludes final output. Extended supervisor limit 5 seconds, inclusive cycle limit 180 seconds unchanged.",
+    "Inherited descriptors, other channels, clocks, entropy and unexecuted paths unresolved."
+  ],
+  "next": "Measure event drain latency separately from hashing in an isolated fixture. Preserve strict rejection and include all worker CPU."
+}
