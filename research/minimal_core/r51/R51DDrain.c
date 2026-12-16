@@ -1,0 +1,200 @@
+// Copyright Hidetoshi Itakura. Only for the fresh private tmpfs marked by R51Access.
+// Record hashes of observations, never file contents. Samples are not a write log.
+#define _GNU_SOURCE
+#include <sys/fanotify.h>
+#include <sys/stat.h>
+#include <poll.h>
+#include <time.h>
+#include <errno.h>
+#include <limits.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <openssl/sha.h>
+#define LIMIT 4096
+#define REQUIRE(x) do {if (!(x)) return -__LINE__;} while(0)
+struct record {
+    ino_t ino;
+    char path[65];
+    struct timespec mt,ct;
+    off_t size;
+    int stable,access;
+};
+static struct record slots[LIMIT];
+struct pair {int task,deleted; unsigned count; struct pair *next;};
+static struct pair *heads[LIMIT];
+static unsigned samples;
+static FILE *out;
+static void digest(const void *p,size_t n,char hex[65]){
+    static const char abc[]="0123456789abcdef";
+    unsigned char d[32];
+    SHA256(p,n,d);
+    for(int i=0;i<32;i++){hex[2*i]=abc[d[i]>>4];hex[2*i+1]=abc[d[i]&15];}
+    hex[64]=0;
+}
+static int same(struct timespec a,struct timespec b){
+    return a.tv_sec==b.tv_sec && a.tv_nsec==b.tv_nsec;
+}
+// R51D. Copy snapshots synchronously. Defer only hashing and formatting.
+// All work runs on the collector thread and is charged to process CPU.
+struct sample {
+    struct record *r;
+    unsigned char *data;
+    size_t n;
+    int pid, linked;
+    uint64_t mask;
+};
+static struct sample batch[128];
+static size_t used,bytes;
+static uint64_t digest_ns,flushes;
+static uint64_t cpu(void){
+    struct timespec t;
+    if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t))abort();
+    return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
+}
+static int emit(void){
+    if(!used)return 0;
+    uint64_t start=cpu();
+    for(size_t j=0;j<used;j++){
+        struct sample *s=&batch[j];
+        char hex[65]="-";
+        if(s->data)digest(s->data,s->n,hex);
+        free(s->data);
+        REQUIRE(fprintf(out,"S %s %llu %d %llu %zu %s %d\n",s->r->path,
+            (unsigned long long)s->r->ino,s->pid,(unsigned long long)s->mask,
+            s->n,hex,s->linked)>0);
+    }
+    digest_ns+=cpu()-start;
+    flushes++;
+    used=bytes=0;
+    return 0;
+}
+static int queue(struct record *r,struct fanotify_event_metadata *e,
+                 size_t n,unsigned char *data,int linked){
+    if(used==128 || bytes+n>16777216)REQUIRE(emit()==0);
+    batch[used++]=(struct sample){r,data,n,e->pid,linked,e->mask};
+    bytes+=n;
+    return 0;
+}
+static int handle(struct fanotify_event_metadata *e,dev_t dev){
+    struct stat st,end;
+    int fd=e->fd;
+    REQUIRE(e->pid>0 && e->mask && !(e->mask & ~(uint64_t)(FAN_ACCESS|FAN_CLOSE_WRITE)));
+    REQUIRE(fstat(fd,&st)==0 && S_ISREG(st.st_mode) && st.st_dev==dev && st.st_nlink<=1);
+    unsigned k=st.st_ino%LIMIT;
+    REQUIRE(st.st_ino && (!slots[k].ino || slots[k].ino==st.st_ino));
+    struct record *r=&slots[k];
+    int changed=!r->stable || st.st_size!=r->size || !same(st.st_mtim,r->mt) || !same(st.st_ctim,r->ct);
+    if(!r->ino || changed || (e->mask & FAN_CLOSE_WRITE)){
+        char link[64],buf[PATH_MAX+1],key[65];
+        snprintf(link,sizeof link,"/proc/self/fd/%d",fd);
+        ssize_t len=readlink(link,buf,PATH_MAX);
+        REQUIRE(len>5 && len<PATH_MAX && !memcmp(buf,"/tmp/",5));
+        // R51B. If unlink raced the first fstat, read the name again on the
+        // same open file description after confirming it is unlinked.
+        struct stat now;
+        REQUIRE(fstat(fd,&now)==0 && now.st_dev==st.st_dev && now.st_ino==st.st_ino);
+        if(now.st_nlink!=st.st_nlink){
+            REQUIRE(st.st_nlink==1 && now.st_nlink==0);
+            len=readlink(link,buf,PATH_MAX);
+            REQUIRE(len>5 && len<PATH_MAX && !memcmp(buf,"/tmp/",5));
+        }
+        st=now;
+        if(!st.st_nlink){
+            REQUIRE(len>10 && !memcmp(buf+len-10," (deleted)",10));
+            len-=10;
+        }
+        digest(buf,(size_t)len,key);
+        REQUIRE(!r->ino || !strcmp(r->path,key));
+        r->ino=st.st_ino;
+        memcpy(r->path,key,65);
+    }
+    int first=(e->mask & FAN_ACCESS) && !r->access;
+    if(e->mask & FAN_ACCESS){
+        struct pair **p=&heads[k];
+        while(*p && ((*p)->task!=e->pid || (*p)->deleted!=(!st.st_nlink)))p=&(*p)->next;
+        if(!*p){
+            *p=calloc(1,sizeof **p);
+            REQUIRE(*p);
+            (*p)->task=e->pid;(*p)->deleted=!st.st_nlink;
+        }
+        (*p)->count++;
+        r->access=1;
+    }
+    if(changed || first || (e->mask & FAN_CLOSE_WRITE)){
+        REQUIRE(++samples<=200000 && st.st_size>=0 && st.st_size<=16777216);
+        size_t n=(size_t)st.st_size;
+        unsigned char *data=malloc(n+1);
+        REQUIRE(data);
+        ssize_t got=pread(fd,data,n,0);
+        REQUIRE(got>=0 && fstat(fd,&end)==0);
+        r->stable=got==st.st_size && end.st_size==st.st_size &&
+           same(end.st_mtim,st.st_mtim) && same(end.st_ctim,st.st_ctim);
+        // Retain an unstable observation as missing. A fresh bounded sample
+        // on the same fd may still be stable even if the pathname has gone.
+        for(int j=0;!r->stable && j<2;j++){
+            REQUIRE(queue(r,e,n,NULL,0)==0);
+            st=end;
+            REQUIRE(st.st_size>=0 && st.st_size<=16777216);
+            n=(size_t)st.st_size;
+            unsigned char *next=realloc(data,n+1);
+            REQUIRE(next);
+            data=next;
+            got=pread(fd,data,n,0);
+            REQUIRE(got>=0 && fstat(fd,&end)==0);
+            r->stable=got==st.st_size && end.st_size==st.st_size &&
+               same(end.st_mtim,st.st_mtim) && same(end.st_ctim,st.st_ctim);
+        }
+        if(!r->stable){free(data);data=NULL;}
+        REQUIRE(queue(r,e,n,data,r->stable && st.st_nlink==1 && end.st_nlink==1)==0);
+        r->size=st.st_size;r->mt=st.st_mtim;r->ct=st.st_ctim;
+    }
+    return 0;
+}
+int begin_log(int fd){
+    out=fdopen(dup(fd),"w");
+    REQUIRE(out);
+    return 0;
+}
+int drain(int fd,unsigned long long dev){
+    char buf[65536] __attribute__((aligned(8)));
+    for(;;){
+        ssize_t n=read(fd,buf,sizeof buf);
+        if(n<0 && errno==EINTR)continue;
+        if(n<0 && errno==EAGAIN)return 0;
+        REQUIRE(n>0);
+        struct fanotify_event_metadata *e=(void*)buf;
+        while(FAN_EVENT_OK(e,n)){
+            REQUIRE(e->vers==FANOTIFY_METADATA_VERSION && e->fd>=0 && !(e->mask & FAN_Q_OVERFLOW));
+            int ret=handle(e,(dev_t)dev);
+            REQUIRE(close(e->fd)==0);
+            if(ret)return ret;
+            e=FAN_EVENT_NEXT(e,n);
+        }
+        REQUIRE(n==0);
+    }
+}
+int observe_until_exit(int fd,unsigned long long dev,int pidfd){
+    struct pollfd fds[2]={{fd,POLLIN,0},{pidfd,POLLIN,0}};
+    for(;;){
+        int n=poll(fds,2,-1);
+        if(n<0 && errno==EINTR)continue;
+        REQUIRE(n>0 && !(fds[0].revents & ~POLLIN) && !(fds[1].revents & ~(POLLIN|POLLHUP)));
+        int ret=drain(fd,dev);
+        if(ret)return ret;
+        if(fds[1].revents & POLLIN)return 0;
+    }
+}
+int finish_log(void){
+    REQUIRE(emit()==0);
+    REQUIRE(fprintf(out,"T %llu %llu\n",(unsigned long long)digest_ns,(unsigned long long)flushes)>0);
+
+    for(unsigned i=0;i<LIMIT;i++)for(struct pair *p=heads[i];p;p=p->next){
+        REQUIRE(fprintf(out,"A %s %d %llu %d %u\n",slots[i].path,p->task,
+            (unsigned long long)slots[i].ino,p->deleted,p->count)>0);
+    }
+    REQUIRE(fclose(out)==0);
+    return 0;
+}
