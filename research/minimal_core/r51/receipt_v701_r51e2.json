@@ -1,0 +1,247 @@
+{
+  "stage": "R51E2",
+  "main": "37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025",
+  "prior": "dad21ce6beddbc9658560b5fd0697d619c45c8fa",
+  "live": "FAILURE",
+  "optimized_live": "NO_DATA",
+  "full_closure": "HOLD",
+  "production": false,
+  "partial_evidence_audit": "SUCCESS",
+  "runs": [
+    {
+      "id": 49758433037,
+      "head": "7d30d70da367b761a6c991a864d0f04712e61a12",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153286998492,
+          "fixture",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        [
+          16978847357,
+          "r51e-order",
+          1679,
+          "sha256:216e19d5a4de6d47901eed566b65589655fecd3a4da30014350341d576212055"
+        ]
+      ]
+    },
+    {
+      "id": 49758547815,
+      "head": "9ba15647bdb24751081a4ebff201f848d37eeb8c",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153287386323,
+          "fixture",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16979418461,
+          "r51e2-order",
+          5511,
+          "sha256:55527fd9087b04af092e84e950a8814e5500e8c56a6a6612b634ed131119be51"
+        ]
+      ]
+    },
+    {
+      "id": 49758812223,
+      "head": "fb46f63f531916919e8cd725fe3436d71332475c",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153288289470,
+          "fixture (b)",
+          "success"
+        ],
+        [
+          153288289949,
+          "fixture (a)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16980556327,
+          "r51e-burst-a",
+          20498,
+          "sha256:bd578dbbdfca57c7f7d5fb729af3e1611f517832c2d8834c58aa5442a197210a"
+        ],
+        [
+          16979103453,
+          "r51e-burst-b",
+          20556,
+          "sha256:fa5b69661877827af8c8ae5a4ec54f9a736ba09ba90ecc9dac44daa67fecb792"
+        ]
+      ]
+    },
+    {
+      "id": 49758625980,
+      "head": "5381c40ad8971bdf1dc52ebfe19fb147e9ebc179",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153287653130,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153287653749,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153291345768,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16979043857,
+          "cycle-independent",
+          740927,
+          "sha256:2f2de33db5719f59c3be980189803cc7ab3b6473ffcc691ec98e47acb33010a3"
+        ],
+        [
+          16979019952,
+          "cycle-sandbox",
+          626419,
+          "sha256:018aa59f922f29976bf0b1c26fe219e156f1c4d6ec5d7eb2ebf7fbfde8fea1be"
+        ]
+      ]
+    },
+    {
+      "id": 49759974478,
+      "head": "78ecc696d35c55f150e9be53048b40448bbf77aa",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153292185588,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16980830913,
+          "r51e2-prefix-audit",
+          3382,
+          "sha256:8b4088c67fd8d89f83a8904e697c4827bd4bc9f963071056ecd6b11005fe1981"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "16979019952.zip": {
+      "cycles": [
+        {
+          "bound": 198,
+          "collector_ns": 2014765201,
+          "counts": [
+            109065,
+            109068,
+            109096
+          ],
+          "cycle_us": 180039899,
+          "deleted": 0,
+          "emit_ns": 76272943,
+          "exit": 1,
+          "file_names": 180,
+          "generations": 28,
+          "journal_ns": 1261394,
+          "linked": 180,
+          "mode": "normal",
+          "paths": 239,
+          "refusal": "CPU_BUDGET",
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 28,
+          "stable": 198,
+          "trace_events": 83514,
+          "unstable": 51
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": false
+    },
+    "16979043857.zip": {
+      "cycles": [
+        {
+          "bound": 250,
+          "collector_ns": 1369939999,
+          "counts": [
+            131743,
+            131746,
+            131761
+          ],
+          "cycle_us": 180025748,
+          "deleted": 0,
+          "emit_ns": 97290117,
+          "exit": 1,
+          "file_names": 231,
+          "generations": 29,
+          "journal_ns": 1318655,
+          "linked": 237,
+          "mode": "normal",
+          "paths": 304,
+          "refusal": "CPU_BUDGET",
+          "rejected": 10,
+          "reused": 10,
+          "reused_stable": 29,
+          "stable": 250,
+          "trace_events": 101840,
+          "unstable": 47
+        }
+      ],
+      "full_closure": "HOLD",
+      "stopped": false
+    }
+  },
+  "controls": {
+    "birth_binding": 29,
+    "burst": {
+      "0": {
+        "deleted_groups": 0,
+        "linked": 120,
+        "median_ns": 125268353,
+        "trials": 6,
+        "trials_deleted": 0
+      },
+      "500": {
+        "deleted_groups": 38,
+        "linked": 120,
+        "median_ns": 79974912,
+        "trials": 6,
+        "trials_deleted": 6
+      }
+    },
+    "rejected": 10,
+    "wrong_by_close_order": 28
+  },
+  "zip_digest_crc": [
+    16979418461,
+    16980556327,
+    16979103453,
+    16979043857,
+    16979019952,
+    16980830913
+  ],
+  "independent_replay": {
+    "normal_and_optimized_equal": true,
+    "prefix_sha256": "844135eadf58fbd4983844ca325b1467bcc9eaf90196066d18edc218c064b411",
+    "control_sha256": "7134aa495088f4fd17679d6d7d2f0fc745382ea2bd103e1252fcd26219492551"
+  },
+  "scope": [
+    "Combined CREATE/DELETE control rejected metadata. Exact cause unknown. E2 used CREATE alone, retaining syscall removal traces.",
+    "Target handles from the isolated tmpfs creation journal were joined to name_to_handle_at on notification descriptors. Assumes authenticated event order per creator and no lost events, handle aliasing or path substitution. Origin process fstat available only in controls.",
+    "Live traces are incomplete. Both terminated on CPU_BUDGET with HOLD:r57_message_domain also logged. Neither is a successful cycle. No attribution of CPU failure to collection or communication.",
+    "Both acquisition variants retained 120 linked identities in the timing fixture. 500 us batching produced 38 deleted groups and was not adopted. Synthetic timings cannot establish a live budget.",
+    "A stable digest per observed inode does not cover all mutations or actual read bytes. Other channels, inherited descriptors, time, entropy and unexecuted paths remain open."
+  ],
+  "next": "Localize cycle CPU between nested and outer work across fixed evidence, keep the 180 s and 5 s limits, then require complete runs in both modes with birth joins."
+}
