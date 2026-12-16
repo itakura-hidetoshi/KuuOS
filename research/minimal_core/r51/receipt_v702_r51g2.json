@@ -1,0 +1,500 @@
+{
+  "stage": "R51G2",
+  "main": "17a5c477b5875279f765ec75b4cc42fe840cce36",
+  "tree": "971455917474c78c111cad2891f05480e65ca649",
+  "previous": "d4f9645a559f44ae47c6ffbd1516612d8c4bb5b7",
+  "prior_main": "37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025",
+  "live": "FAILURE",
+  "full_closure": "HOLD",
+  "production": false,
+  "adoption": "HOLD",
+  "replay": "SUCCESS",
+  "runs": [
+    {
+      "id": 49762839249,
+      "head": "df4f236c58f2d590491c908f4cf354a89cc3d660",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153301785132,
+          "service (sandbox)",
+          "failure"
+        ],
+        [
+          153301785805,
+          "service (independent)",
+          "success"
+        ],
+        [
+          153307723886,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16982775767,
+          "cycle-independent",
+          1652200,
+          "sha256:912077a54eb3b0ae63b6369e104b93679577c7907ff0a3e33f4022c51c8351eb"
+        ],
+        [
+          16981598528,
+          "cycle-sandbox",
+          152,
+          "sha256:eb505481001326bcf1546ddbb03bcfb7feca164f1468ca7766ccee7b3a82f7b5"
+        ]
+      ]
+    },
+    {
+      "id": 49764795160,
+      "head": "618f90262485c22969c2e9765795866b02738bd9",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153308394891,
+          "boot (optimized)",
+          "success"
+        ],
+        [
+          153308395367,
+          "boot (normal)",
+          "success"
+        ],
+        [
+          153308929716,
+          "compare",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16982686420,
+          "boot-optimized",
+          1608,
+          "sha256:17018413bf98ada76f3f1be8df6ab95dacbe8823c2ad1dd846322f9c6daa551a"
+        ],
+        [
+          16981204604,
+          "boot-normal",
+          1609,
+          "sha256:07c126136f75d71971be4195a5bfd11c8a60af16acacfc9cf680741e50692a30"
+        ]
+      ]
+    },
+    {
+      "id": 49765074031,
+      "head": "27ab1beaac7190d50e072dfb291e9b867c3f571b",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          153309346576,
+          "service (sandbox)",
+          "success"
+        ],
+        [
+          153309347192,
+          "service (independent)",
+          "failure"
+        ],
+        [
+          153313942029,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          16982607627,
+          "cycle-sandbox",
+          1626079,
+          "sha256:a83245368cdea82d7e12412869ee9c0c7689c4067baeb85864bc7d2db0ec8925"
+        ],
+        [
+          16982308604,
+          "cycle-independent",
+          676149,
+          "sha256:898f0072fcf52ee6ad99872f84d2de88fb1652831aed19c9cb4359369fbd4f01"
+        ]
+      ]
+    },
+    {
+      "id": 49766666783,
+      "head": "3dfd22a646090fe5f4899012f1a3200f2b9c62cf",
+      "conclusion": "success",
+      "jobs": [
+        [
+          153314732990,
+          "audit",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          16983282444,
+          "r51g2-replay",
+          14618,
+          "sha256:bf46a000a4bad0cd4fde9f510a3215b2e16211e8c85b01616ed1b748bc3f820b"
+        ]
+      ]
+    }
+  ],
+  "boot_report_sha256": "739093c4db8a62f11e91ef477d6af43e5407f14293ba52408d43ea2445a03309",
+  "prior_archives": [
+    [
+      16980353595,
+      "cycle-independent",
+      649949,
+      "sha256:3f13f49cdf7af296e7ba8929dd129b72870fc61c17a7fa84993ad7729211e713"
+    ],
+    [
+      16980139498,
+      "cycle-sandbox",
+      1613162,
+      "sha256:2fb0e6c6f976b90cc45835b03dee1775d31d4b8f44fd0a5f2996032b37e87aae"
+    ]
+  ],
+  "diagnostic": {
+    "16982607627.zip": [
+      {
+        "boot": "ec9f4ff8-112b-4b64-8dad-8ab0351dccc9",
+        "closure": "HOLD",
+        "head": "27ab1beaac7190d50e072dfb291e9b867c3f571b",
+        "rows": [
+          {
+            "child_lower_us": [
+              58634729,
+              60877241
+            ],
+            "collector_ns": 1462564980,
+            "extended_supervisor_ns": 5722165980,
+            "fresh": {
+              "cpu_ns": 28609706593,
+              "mutations": 8,
+              "paired": {
+                "abba_ns": [
+                  56842123,
+                  24856584,
+                  19969827,
+                  57831987
+                ],
+                "entries": 44,
+                "estimate": 5911392,
+                "fast": 55335,
+                "hits": 202081,
+                "operations_per_method": 23316,
+                "paired_baseline_ns": 114674110,
+                "paired_candidate_ns": 44826411
+              },
+              "ticks": 1127,
+              "waited_children_us": 31939645
+            },
+            "inclusive_ns": 127977206980,
+            "mode": "normal",
+            "monitor_us": 1321177,
+            "old": {
+              "cpu_ns": 26977991753,
+              "mutations": 8,
+              "paired": {
+                "abba_ns": [
+                  51888703,
+                  23941841,
+                  19942696,
+                  53873184
+                ],
+                "entries": 43,
+                "estimate": 5908281,
+                "fast": 54700,
+                "hits": 199317,
+                "operations_per_method": 21780,
+                "paired_baseline_ns": 105761887,
+                "paired_candidate_ns": 43884537
+              },
+              "ticks": 1061,
+              "waited_children_us": 28423200
+            },
+            "outer_and_tails_us": 5681495,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 512,
+            "supervisor_us": 4259601,
+            "system_us": 12650978,
+            "total_us": 126514642
+          },
+          {
+            "child_lower_us": [
+              58967697,
+              61388490
+            ],
+            "collector_ns": 1470178367,
+            "extended_supervisor_ns": 5734571367,
+            "fresh": {
+              "cpu_ns": 28693092173,
+              "mutations": 8,
+              "paired": {
+                "abba_ns": [
+                  74811516,
+                  27865993,
+                  23876603,
+                  59726775
+                ],
+                "entries": 44,
+                "estimate": 5911392,
+                "fast": 55335,
+                "hits": 202081,
+                "operations_per_method": 23316,
+                "paired_baseline_ns": 134538291,
+                "paired_candidate_ns": 51742596
+              },
+              "ticks": 1134,
+              "waited_children_us": 32486342
+            },
+            "inclusive_ns": 129031832367,
+            "mode": "optimized",
+            "monitor_us": 1342539,
+            "old": {
+              "cpu_ns": 27051896522,
+              "mutations": 8,
+              "paired": {
+                "abba_ns": [
+                  55844074,
+                  23914088,
+                  19999220,
+                  55754199
+                ],
+                "entries": 43,
+                "estimate": 5908281,
+                "fast": 54700,
+                "hits": 199317,
+                "operations_per_method": 21780,
+                "paired_baseline_ns": 111598273,
+                "paired_candidate_ns": 43913308
+              },
+              "ticks": 1068,
+              "waited_children_us": 28834123
+            },
+            "outer_and_tails_us": 5862928,
+            "refusal": null,
+            "rejected": 8,
+            "reuse": {
+              "fresh": "34e12072854210b3c624abe8c93eb6f02d9d3efb4bbb37623730008462f17398",
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 516,
+            "supervisor_us": 4264393,
+            "system_us": 13221972,
+            "total_us": 127561654
+          }
+        ],
+        "stopped": true
+      },
+      {
+        "cycles": [
+          {
+            "bound": 250,
+            "collector_ns": 1462564980,
+            "counts": [
+              132016,
+              132018,
+              132049
+            ],
+            "cycle_us": 126514642,
+            "deleted": 0,
+            "emit_ns": 68131175,
+            "exit": 0,
+            "extended_ns": 5722165980,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 1028765,
+            "linked": 226,
+            "mode": "normal",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 4259601,
+            "trace_events": 102322,
+            "unstable": 22
+          },
+          {
+            "bound": 250,
+            "collector_ns": 1470178367,
+            "counts": [
+              132026,
+              132031,
+              132060
+            ],
+            "cycle_us": 127561654,
+            "deleted": 0,
+            "emit_ns": 68262723,
+            "exit": 0,
+            "extended_ns": 5734571367,
+            "file_names": 231,
+            "generations": 29,
+            "journal_ns": 1117667,
+            "linked": 225,
+            "mode": "optimized",
+            "paths": 304,
+            "refusal": null,
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 29,
+            "stable": 250,
+            "supervisor_us": 4264393,
+            "trace_events": 102322,
+            "unstable": 24
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": true
+      }
+    ],
+    "16982308604.zip": [
+      {
+        "boot": "02b0b470-1853-4a82-afd0-aa15585a9efe",
+        "closure": "HOLD",
+        "head": "27ab1beaac7190d50e072dfb291e9b867c3f571b",
+        "rows": [
+          {
+            "child_lower_us": [
+              94861599,
+              75232116
+            ],
+            "collector_ns": 1919756880,
+            "inclusive_ns": 181959712880,
+            "mode": "normal",
+            "monitor_us": 1553902,
+            "old": {
+              "cpu_ns": 44205192487,
+              "mutations": 8,
+              "paired": {
+                "abba_ns": [
+                  90838761,
+                  34953929,
+                  31956609,
+                  90763932
+                ],
+                "entries": 43,
+                "estimate": 5908281,
+                "fast": 54700,
+                "hits": 199317,
+                "operations_per_method": 21780,
+                "paired_baseline_ns": 181602693,
+                "paired_candidate_ns": 66910538
+              },
+              "ticks": 1746,
+              "waited_children_us": 46603913
+            },
+            "outer_and_tails_us": 8392339,
+            "refusal": "CPU_BUDGET",
+            "rejected": 8,
+            "reuse": {
+              "old": "4469dccc129642676ac90d779c9e770310bee4716dc50ce4a24ecc54c5e67d48"
+            },
+            "samples": 714,
+            "system_us": 16951440,
+            "total_us": 180039956
+          }
+        ],
+        "stopped": false
+      },
+      {
+        "cycles": [
+          {
+            "bound": 223,
+            "collector_ns": 1919756880,
+            "counts": [
+              115680,
+              115684,
+              115705
+            ],
+            "cycle_us": 180039956,
+            "deleted": 0,
+            "emit_ns": 81790163,
+            "exit": 1,
+            "file_names": 205,
+            "generations": 28,
+            "journal_ns": 1408719,
+            "linked": 205,
+            "mode": "normal",
+            "paths": 271,
+            "refusal": "CPU_BUDGET",
+            "rejected": 10,
+            "reused": 10,
+            "reused_stable": 28,
+            "stable": 223,
+            "trace_events": 88988,
+            "unstable": 72
+          }
+        ],
+        "full_closure": "HOLD",
+        "stopped": false
+      }
+    ]
+  },
+  "control": {
+    "depth": true,
+    "duplicate": true,
+    "fast": 265,
+    "invalid": 3,
+    "mutations": 144,
+    "plans": 25,
+    "thread": true
+  },
+  "stress": {
+    "cases": 160,
+    "containers": 4382,
+    "fingerprint": "b30f9f2c6b9d548e117b1f1a133dc5427310e40fc32f18154a590eccf0c07559",
+    "mutation_rounds": 320,
+    "planned": 128,
+    "uncached": 32
+  },
+  "refusals": {
+    "full_closure": "HOLD",
+    "independent": [
+      {
+        "cycle_excess_us": 39956,
+        "mode": "normal"
+      }
+    ],
+    "sandbox": [
+      {
+        "mode": "normal",
+        "supervisor_excess_ns": 722165980
+      },
+      {
+        "mode": "optimized",
+        "supervisor_excess_ns": 734571367
+      }
+    ]
+  },
+  "digest_each_mode": {
+    "cost": "8a599c47e32220e2735e9624aa0b940eaafa4f2f57ca673d2df602cac5fbc475",
+    "birth": "971cc0c51b83ca5874abc24ff1bb8840b90a5a472f3ca2db105d3e806c2f4f50",
+    "access": "6979f2a62c6e1390b1763d830008a98ababfd75439163746ce37383a55c43d7a",
+    "stress": "f9fb53a1069ea80c462f97e582806cbb9c1db6a800c82cf973259f95a3e49e91",
+    "control": "7e65b692ea2bbac45c58a7aa7bd9aa2a171372ebad2f8d9f43f5a74d8c0c0e45",
+    "refusal": "07ac86e539fe03cae7bf0889bf5a2deae2cb78c1f89dce615b60cc9735cb9392"
+  },
+  "matched_local_files": 12,
+  "paired": {
+    "windows": 5,
+    "operations_per_method": 111972,
+    "baseline_ns": 648175254,
+    "candidate_ns": 251277390,
+    "scope": "Fixed ABBA microbenchmark of admitted cached JSON values only, inside metered workers. Includes no claim about end-to-end speed."
+  },
+  "notes": [
+    "R51G on v7.01: sandbox profile mismatch /etc/gitconfig; independent completed both modes, extended supervisor budget failed; zero intervals unresolved. Canonical root moved before sandbox retry. Kept separate.",
+    "R51G2 sandbox completed both cycles but the collector-inclusive 5s gate failed twice. Independent normal reached CPU_BUDGET, HOLD:r57_message_domain and payload assertion, optimized not reached. Comparison skipped.",
+    "Third runner replay verified diagnostic outputs and required CPU refusals; not independent live acceptance. Waited child CPU is a component, never added to inclusive cgroup CPU.",
+    "Plan storage estimate is not observed resident memory. Profiling and paired timing costs included. Unstable snapshots and incomplete read/write histories remain. No assertion about all descriptors, clock/entropy or unexecuted paths."
+  ],
+  "next": "Attribute waited-child CPU by process and phase, isolate supervisor overhead from collector costs. Keep birth binding, typed validation, 5 s and 180 s unchanged."
+}
