@@ -1,0 +1,45 @@
+name: R51Q nested namespace positive and negative controls
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51q-namespace.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Bind audit code and pinned service ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6b469bd3668a74c5d9086e5fa2516984a8469293
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17050525487/zip" -o 17050525487.zip
+          echo "02727c510f3c2dcb8d43222e69e6ebe9fc44285a9deeff79f311d5d75de763ee  17050525487.zip" | sha256sum -c -
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17050097291/zip" -o 17050097291.zip
+          echo "d429e04743a069a5faeaafbeece55fc647d33744e5ad9d4a80cf2aa7edb7d10a  17050097291.zip" | sha256sum -c -
+          test "$(git rev-parse c3b62c8234866c3c432b006294d568510e51b0a6:research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py)" = cf7641f9a12b6aa7e7a417dff5f99b018c0f5717
+          src=research/minimal_core/r51/R51QNamespace.py
+          test "$(git hash-object "$src")" = 2c0d8f251b0d7195fe9ebafdc881303b916dc0eb
+          mkdir reports
+          python3 -I -B "$src" 17050525487.zip 17050097291.zip > reports/join.json
+          python3 -I -B -O "$src" 17050525487.zip 17050097291.zip > reports/optimized.json
+          cmp reports/join.json reports/optimized.json
+          echo 'c9964ce78033189292d6a772d5a9bda271f17a4cd239b7dc14d3159745b35845  reports/join.json' | sha256sum -c -
+          sudo -n /usr/bin/unshare --mount --propagation private -- /usr/bin/python3 -I -B "$src" control > reports/control.json
+          cat /proc/sys/kernel/random/boot_id > reports/boot
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: r51q-namespace
+          path: reports
