@@ -1,0 +1,21 @@
+{
+  "stage": "R85BA",
+  "target": "79f0c21c6ad283ffcf2b015ba4c70f4286ed856a",
+  "run": 50070789852,
+  "state": "FADE",
+  "review": [
+    "indefinite directional memory",
+    "unconditional expiry",
+    "feedback from second rejection"
+  ],
+  "preserve": [
+    "paired losses under persistent outage",
+    "first grants",
+    "separate budget and identification limits",
+    "service identities"
+  ],
+  "physical_reclamation": "HOLD",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": "HOLD"
+}
