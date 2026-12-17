@@ -1,0 +1,25 @@
+{
+  "stage": "R85BP-r1",
+  "target": "f20ecad4fa2a4901998d85f223ac3bdabc6ea818",
+  "items": [
+    {
+      "component": "fixed slot 32 handoff",
+      "decision": "FADE; keep as comparison against history trigger"
+    },
+    {
+      "component": "repeated dual outage review",
+      "decision": "FADE: 750 deferrals. Test invalidation and recheck only on relevant changes."
+    },
+    {
+      "component": "old refusal controller",
+      "decision": "HOLD retirement; required for replay; verify control identity separately"
+    },
+    {
+      "component": "offline failure and cycle audits",
+      "decision": "retain for certification only"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
