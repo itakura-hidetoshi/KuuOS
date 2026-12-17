@@ -1,0 +1,25 @@
+{
+  "stage": "R85BR-r1",
+  "target": "7c9a1b523b22f8be087291332c455eaf2ee1260c",
+  "items": [
+    {
+      "component": "historical eligibility alone",
+      "decision": "REJECT for use-time authorization; stale or occupied slots possible"
+    },
+    {
+      "component": "table rebuild",
+      "decision": "HOLD retirement; required on invalid lease or local contention"
+    },
+    {
+      "component": "scan and monitor",
+      "decision": "FADE by context; include ordinary work and tail latency"
+    },
+    {
+      "component": "stress replay",
+      "decision": "certification only"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
