@@ -450,3 +450,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2014-L2029) 根本 L2014–2015（23a04–05）、青目 L2026途中「復次若有不作業者」から L2029途中「有如是等過。」まで。前偈釈末と後続根本・次段を除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L524–525／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L664–665。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2987導入、L2989頁標識、L2991–2992偈、L2994散文の23止。
+
+## 17.24 — 世俗の営みと行為に基づく区別
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2016-L2032) 根本 L2016–2017（23a06–07）。青目 L2029途中「復次作福及作罪」〜L2032途中「則無有分別。」。前偈釈末、後続根本、次段を除外。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L526–527／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L666–667。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2996導入、L2997–2998偈、L3000散文の24止。L3002以降除外。
