@@ -1,0 +1,166 @@
+{
+  "archives": [
+    {
+      "digest": "sha256:ff2a84c214be42aaa5a21e7ea90f3cc21052727dbc445b42865033add85145ea",
+      "id": 17087467115,
+      "name": "r85n-independent",
+      "sha256": {
+        "boot": "7cfa91e94c93abd4dcc516f583841507d70a3356c26d9117e46f187dc166ca55",
+        "head": "70cf1bb27cf4fdf1e3fb5c578bbd4dd463f8ee3d1eee5fb1a006223ee292fbe0",
+        "normal.json": "93ddc075c8e07f713cfac763fe044ffc221da21f3742e8d444a26edcdb0e0795",
+        "normal.txt": "bf70f0a96d3f80a8f944747347cf28d4fac6b77a29f53eab194235b1ab2e83ac",
+        "optimized.json": "93ddc075c8e07f713cfac763fe044ffc221da21f3742e8d444a26edcdb0e0795",
+        "optimized.txt": "bf70f0a96d3f80a8f944747347cf28d4fac6b77a29f53eab194235b1ab2e83ac"
+      },
+      "size_in_bytes": 1162
+    },
+    {
+      "digest": "sha256:1bdc3b5bedecc0b6ef461cbac5066460d315918269b6193c4a26910e58410f75",
+      "id": 17086569250,
+      "name": "r85n-sandbox",
+      "sha256": {
+        "boot": "20689250eff8c52c224983de1781e954d0b3f0a420ea519fb6bf0884c6ca1f99",
+        "head": "70cf1bb27cf4fdf1e3fb5c578bbd4dd463f8ee3d1eee5fb1a006223ee292fbe0",
+        "normal.json": "93ddc075c8e07f713cfac763fe044ffc221da21f3742e8d444a26edcdb0e0795",
+        "optimized.json": "93ddc075c8e07f713cfac763fe044ffc221da21f3742e8d444a26edcdb0e0795"
+      },
+      "size_in_bytes": 824
+    }
+  ],
+  "decision_sha256": "e54bcf2b64965edbe6b1fb7b8a859f667247e87ad1af8f4fc869e560ff8c7d08",
+  "distinct_boot": true,
+  "grave": "HOLD",
+  "jobs": [
+    [
+      154097962827,
+      "sandbox",
+      "success"
+    ],
+    [
+      154098239262,
+      "independent",
+      "success"
+    ]
+  ],
+  "main_observed": "4b3ee0d69f2f6c914fa9a5b38811d78ad60c2769",
+  "organization": "HOLD",
+  "prereg": "b0666ec6e9a9cb63fed58e45e2f0d18dc854df7a",
+  "results": {
+    "law": [
+      [
+        187392,
+        131072,
+        0,
+        145408,
+        131072,
+        0,
+        144000,
+        125312,
+        78336,
+        131072,
+        131072,
+        159232,
+        159232,
+        57856,
+        0,
+        196608
+      ],
+      [
+        187392,
+        131072,
+        0,
+        145408,
+        131072,
+        0,
+        144000,
+        125312,
+        78336,
+        131072,
+        131072,
+        159232,
+        159232,
+        57856,
+        0,
+        196608
+      ],
+      [
+        187392,
+        131072,
+        0,
+        145408,
+        131072,
+        0,
+        144000,
+        125312,
+        78336,
+        131072,
+        131072,
+        159232,
+        159232,
+        57856,
+        0,
+        196608
+      ]
+    ],
+    "state": [
+      [
+        132096,
+        65536,
+        0,
+        94208,
+        72704,
+        55808,
+        105472,
+        82048,
+        58816,
+        65536,
+        65536,
+        84480,
+        84480,
+        43840,
+        35840,
+        196608
+      ],
+      [
+        132096,
+        65536,
+        0,
+        94208,
+        72704,
+        55808,
+        105472,
+        82048,
+        58816,
+        65536,
+        65536,
+        84480,
+        84480,
+        43840,
+        35840,
+        196608
+      ],
+      [
+        132096,
+        65536,
+        0,
+        94208,
+        72704,
+        55808,
+        105472,
+        82048,
+        58816,
+        65536,
+        65536,
+        84480,
+        84480,
+        43840,
+        35840,
+        196608
+      ]
+    ]
+  },
+  "reward_change": false,
+  "run": 49992098641,
+  "tested": "9405ae64092c8fa4f6c39e2f34a0c1caa67113fc",
+  "unrelated_failure_no_jobs": 49992095876
+}
