@@ -330,3 +330,4 @@
 - 17.20：[断常を離れることと業果の経路](readings/17-20.md)・[Lean単体検査](verification/17-20-lean-web-01.md)。
 - 17.21：[不生による不滅と常住の区別](readings/17-21.md)・[Lean単体検査](verification/17-21-lean-web-01.md)。
 - 17.22：[自性の仮定と業の不作](readings/17-22.md)・[Lean単体検査](verification/17-22-lean-web-01.md)。
+- 17.23：[未作業の果と帰属](readings/17-23.md)・[Lean単体検査](verification/17-23-lean-web-01.md)。
