@@ -1,0 +1,26 @@
+{
+  "stage": "FADE",
+  "root": "78f6ebde07d00761a9f7a8f61b83208fa0aa0860",
+  "run": 50008702772,
+  "scope": [
+    "eager six-slot inspection",
+    "raw matcher history"
+  ],
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "raw independent baseline",
+    "time and source checks",
+    "quarantine and validation progress",
+    "direct fallback",
+    "public test key limitations",
+    "upstream failures"
+  ],
+  "unverified": [
+    "producer correctness",
+    "actual net cost",
+    "release for unreachable sources",
+    "authenticated production governance"
+  ]
+}
