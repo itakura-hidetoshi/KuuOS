@@ -1,0 +1,11 @@
+--- r85am_offline_failed.py	2026-12-17 09:53:03.945545013 +0000
++++ r85am_offline.py	2026-12-17 09:53:03.949910236 +0000
+@@ -232,7 +232,7 @@
+ def audit_paths(pairs,trace,calls,loss):
+     h=sha256()
+     names='slack pulse late sustained recovery oscillation inflow cpu'.split()
+-    ticks=[(5,5),(5,5),(1,1),(1,1),(5,5),(5,1),(1,2),(1,1)]
++    ticks=[(5,5),(5,5),(1,1),(1,1),(5,5),(5,1),(1,1),(1,1)]
+     cases='clean missing stale wrong common secondary'.split()
+     rows={k:{f:{a:[0]*9 for a in 'PARB'} for f in cases} for k in names}
+     for n,pruned in pairs:
