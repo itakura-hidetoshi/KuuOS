@@ -1,0 +1,48 @@
+"""Nested samples, never scaled or subtracted from resource gates."""
+import json,sys,zipfile,statistics
+def need(v):
+    if not v:raise ValueError('inconsistent R51Z sample')
+def state(t):
+    n,total=t['thread_cpu']['sample']
+    rows=t['zparts']
+    need(len(rows)==6 and all(len(r)==2 and all(type(i)==int and i>=0 for i in r) for r in rows))
+    count,body=rows[-1]
+    need(0<count==(n+90)//128==rows[4][0] and 0<body<=total)
+    delta=body-sum(r[1] for r in rows[:-1])
+    need(delta>=0)
+    return dict(zip(['stat','cgroup','cmdline','live','procs','body'],[r.copy() for r in rows]),other_ns=delta,clock_calls=2*sum(r[0] for r in rows))
+def drain(x):
+    events,handle,close=x['z_cost'][0]
+    _,calls,read=x['q_READ'][0]
+    m,=x['collector_cost']
+    need(len(x['z_cost'])==len(x['q_READ'])==1 and 0<=events<=m[3] and min(handle,close,read)>=0)
+    delta=m[6]-read-handle-close
+    need(delta>=0)
+    return dict(events=events,handle_ns=handle,close_ns=close,read_ns=read,batch_other_ns=delta,poll_ns=m[5],added_clock_calls=3*events)
+def audit(f):
+    with zipfile.ZipFile(f) as z:
+        read=lambda k:json.loads(z.read(k))
+        r=read('resident.json')
+        c=read('control-z')
+        need(c['rejected']==32 and c['observed'][0]==8208 and [statistics.median(v) for v in c['blocks']]==c['median_ns'])
+        out=[]
+        for x in r['cycles']:
+            mode=x['mode']
+            data=dict(mode=mode,collector=drain(x),state='NO_DATA')
+            for k in ('r36-origin-','r37-fresh-'):
+                name=k+mode+'.json'
+                if name not in z.namelist():continue
+                t=read(name)['cpu_ticks']
+                data[k[:-1]]=state(t)
+                if k=='r37-fresh-':data['state']=data[k[:-1]]
+                t['zparts'][0][1]+=t['thread_cpu']['sample'][1]+1
+                try:state(t)
+                except ValueError:pass
+                else:raise ValueError('tamper')
+            x['z_cost'][0][1]+=x['collector_cost'][0][6]+1
+            try:drain(x)
+            except ValueError:pass
+            else:raise ValueError('tamper')
+            out.append(data)
+        return dict(control_ns=c['median_ns'],rows=out,profile=r['diagnostic_profile'])
+print(json.dumps({f:audit(f) for f in sys.argv[1:]},sort_keys=True))
