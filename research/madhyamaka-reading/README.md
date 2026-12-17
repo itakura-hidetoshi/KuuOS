@@ -327,3 +327,4 @@
 - 17.17：[単一媒介と複数来歴](readings/17-17.md)・[Lean単体検査](verification/17-17-lean-web-01.md)。
 - 17.18：[不失法の存続と再作用](readings/17-18.md)・[Lean単体検査](verification/17-18-lean-web-01.md)。
 - 17.19：[滅の理由と後続の同一性](readings/17-19.md)・[Lean単体検査](verification/17-19-lean-web-01.md)。
+- 17.20：[断常を離れることと業果の経路](readings/17-20.md)・[Lean単体検査](verification/17-20-lean-web-01.md)。

@@ -430,3 +430,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1983-L1984) L1983–1984（22c03–04）。[共有青目釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1995-L1998) L1995途中「若度果已滅」からL1998途中「等應分別。」まで。「答曰」以後を除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L516–517／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L653–654。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2947–2953末、L2955以後を除外。
+
+## 17.20 — 断常を離れることと業果の経路
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L1998-L2008) 前置L1998途中「答曰：是義俱不」〜L2000、根本L2001–2002、青目L2003〜L2008途中「佛所說。」まで。「復次」以降除外。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L518–519／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L655–656。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2955–2963、20止。L2964以降除外。
