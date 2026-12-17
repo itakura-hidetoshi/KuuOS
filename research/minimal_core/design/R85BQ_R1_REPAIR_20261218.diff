@@ -1,0 +1,99 @@
+R1 baseline: separate the impossible option equality from the residual Fits witness. Same statement, data and preregistered checks.
+--- R85BQ_r1.lean
++++ R85BQ_r2.lean
+@@ -9,7 +9,10 @@
+ 
+ theorem baseline (w eligible : N → Prop) (h : Fits w) : Covered w eligible := by
+   obtain ⟨s,t⟩ := h
+-  exact ⟨none, fun _ e => by cases e, s, fun i a => t i a.1⟩
++  refine ⟨none, ?_, ?_⟩
++  · intro i e
++    cases e
++  · exact ⟨s, fun i a => t i a.1⟩
+ 
+ theorem lend (w eligible : N → Prop) (x y : N) (e : eligible x)
+     (h : ∀ i, w i → i = x ∨ i = y) : Covered w eligible := by
+--- native-r85bq-r1.yml
++++ native-r85bq-r2.yml
+@@ -1,8 +1,8 @@
+-name: R85BQ r1 sleeping review and reserve
++name: R85BQ r2 sleeping review and reserve
+ on:
+   push:
+     branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+-    paths: [.github/workflows/native-r85bq-r1.yml]
++    paths: [.github/workflows/native-r85bq-r2.yml]
+ permissions:
+   contents: read
+ jobs:
+@@ -11,14 +11,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = d712fc111f99d7fcc5b496d6d47ccd111d3e6271
++          test "$(git rev-parse HEAD^)" = 973381e54a28c6dc772017fe730527526b4f53b9
++          test "$(git rev-parse HEAD~2)" = d712fc111f99d7fcc5b496d6d47ccd111d3e6271
+           git merge-base --is-ancestor d712fc111f99d7fcc5b496d6d47ccd111d3e6271 HEAD
+           test "$(git rev-parse d712fc111f99d7fcc5b496d6d47ccd111d3e6271^)" = 7d859e636596344063c086f2beddc46d89498042
+           test "$(git diff --no-renames --name-status 7d859e636596344063c086f2beddc46d89498042 HEAD | cut -f1 | sort -u)" = A
+@@ -64,7 +65,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK R85BL R85BM R85BN R85BO R85BP; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BQ_r1.lean"
++          f="$d/R85BQ_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -72,7 +73,7 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bq-r1-sandbox
++          name: r85bq-r2-sandbox
+           path: sandbox
+           if-no-files-found: error
+   independent:
+@@ -80,14 +81,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = d712fc111f99d7fcc5b496d6d47ccd111d3e6271
++          test "$(git rev-parse HEAD^)" = 973381e54a28c6dc772017fe730527526b4f53b9
++          test "$(git rev-parse HEAD~2)" = d712fc111f99d7fcc5b496d6d47ccd111d3e6271
+           git merge-base --is-ancestor d712fc111f99d7fcc5b496d6d47ccd111d3e6271 HEAD
+           test "$(git rev-parse d712fc111f99d7fcc5b496d6d47ccd111d3e6271^)" = 7d859e636596344063c086f2beddc46d89498042
+           test "$(git diff --no-renames --name-status 7d859e636596344063c086f2beddc46d89498042 HEAD | cut -f1 | sort -u)" = A
+@@ -133,7 +135,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK R85BL R85BM R85BN R85BO R85BP; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BQ_r1.lean"
++          f="$d/R85BQ_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -141,6 +143,6 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bq-r1-independent
++          name: r85bq-r2-independent
+           path: independent
+           if-no-files-found: error
