@@ -1,0 +1,21 @@
+{
+  "stage": "R85BM-r1",
+  "target": "04f0098a1c9fd59c59a8bbf9712b885881d2d9fb",
+  "items": [
+    {
+      "component": "unconditional second wave",
+      "decision": "FADE: 1506 fewer resident slots but 793428 more control bytes. Test suppression with validity checks."
+    },
+    {
+      "component": "first-wave refusal after second-wave rescue",
+      "decision": "FADE: no further slot reduction and 1188 extra builds over F. Test final-outcome memory and expiry."
+    },
+    {
+      "component": "monitor, counterfactual and independent evaluator",
+      "decision": "certification only; retain evidence and scan fallback, no runtime dual evaluation"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
