@@ -1,0 +1,10 @@
+--- r1
++++ r2
+@@ -30,6 +30,7 @@
+     obtain ⟨g, hg⟩ := (realizedFactor log t).mp h
+     refine ⟨fun l => if a : ∃ x, log x = l then g ⟨l, a⟩ else fallback, ?_⟩
+     intro x
++    change (if a : ∃ y, log y = log x then g ⟨log x, a⟩ else fallback) = t x
+     rw [dif_pos (show ∃ y, log y = log x from ⟨x, rfl⟩)]
+     exact hg x
+   · rintro ⟨f, hf⟩ x y he

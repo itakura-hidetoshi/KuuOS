@@ -1,0 +1,25 @@
+research/minimal_core/integration/R85AX_r1.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (∃ y, log y = log x) ?m.57 ?m.58
+in the target expression
+  (fun l => if a : ∃ x, log x = l then g ⟨l, a⟩ else fallback) (log x) = t x
+
+case mp
+W L V : Type
+log : W → L
+t : W → V
+fallback : V
+h : Identifies log t
+g : Realized log → V
+hg : ∀ (x : W), g (record log x) = t x
+x : W
+⊢ (fun l => if a : ∃ x, log x = l then g ⟨l, a⟩ else fallback) (log x) = t x
+'R85AX.realizedFactor' depends on axioms: [Classical.choice]
+'R85AX.totalFactor' depends on axioms: [sorryAx]
+'R85AX.emptyBoundary' does not depend on any axioms
+'R85AX.twins' does not depend on any axioms
+'R85AX.postprocess' does not depend on any axioms
+'R85AX.sufficient' does not depend on any axioms
+'R85AX.extraTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R85AX.retirementNecessary' does not depend on any axioms
+'R85AX.playback' does not depend on any axioms
+'R85AX.twoWorld' does not depend on any axioms

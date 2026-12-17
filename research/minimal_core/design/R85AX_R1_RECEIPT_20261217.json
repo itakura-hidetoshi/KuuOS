@@ -1,0 +1,120 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17122391554/zip",
+      "created_at": "2026-12-17T13:40:40Z",
+      "digest": "sha256:f0b3b748a3c7e1c2ccd4d516a4f34961a960c8074b2d6d0c6a179297aa87cd13",
+      "expired": false,
+      "expires_at": "2027-03-17T13:39:36Z",
+      "id": 17122391554,
+      "members": {
+        "axioms": "4f59b68bf152d3bfc18524463b1b7f4346f974043dfa183592f763f7b5ab8d85",
+        "boot": "dfe8f0b1cd17ea6e4e20db35662ab1fc46471fc679fa37917d50d4241dec72f8",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "head": "04331c7110ad5c9d2a60a66ecd944fd176c898ecac649a8738ba4f807ac1caac",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "1043fdc7be817c4747591da1946729dd369ade39df7ccf8c3c4028741f9cc0f6",
+        "normal.cost": "b2d0829379d5b23d91d240d4d9e28d4e623bbb3192852379f39ef0abc2948c4d",
+        "normal.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "optimized.cost": "3c87510fb3abf5c88cdb86b2c4560da18ff7324d91cfe047f179662212a8de8c",
+        "optimized.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "source.lean": "c296ee9a231c069c5cceba10233bca80a92b149c336714eb8162711870dbfc85",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "research/minimal_core/integration/R85AX_r1.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  dite (\u2203 y, log y = log x) ?m.57 ?m.58\nin the target expression\n  (fun l => if a : \u2203 x, log x = l then g \u27e8l, a\u27e9 else fallback) (log x) = t x\n\ncase mp\nW L V : Type\nlog : W \u2192 L\nt : W \u2192 V\nfallback : V\nh : Identifies log t\ng : Realized log \u2192 V\nhg : \u2200 (x : W), g (record log x) = t x\nx : W\n\u22a2 (fun l => if a : \u2203 x, log x = l then g \u27e8l, a\u27e9 else fallback) (log x) = t x\n'R85AX.realizedFactor' depends on axioms: [Classical.choice]\n'R85AX.totalFactor' depends on axioms: [sorryAx]\n'R85AX.emptyBoundary' does not depend on any axioms\n'R85AX.twins' does not depend on any axioms\n'R85AX.postprocess' does not depend on any axioms\n'R85AX.sufficient' does not depend on any axioms\n'R85AX.extraTest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.retirementNecessary' does not depend on any axioms\n'R85AX.playback' does not depend on any axioms\n'R85AX.twoWorld' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "Command exited with non-zero status 1\n0.15 0.07 0.20 469832",
+        "normal.cost": "0.44 0.02 0.47 23792",
+        "optimized.cost": "0.61 0.02 0.63 27952"
+      },
+      "name": "r85ax-r1-sandbox",
+      "size_in_bytes": 18903,
+      "updated_at": "2026-12-17T13:40:40Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17122391554",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "71ef425c96daa4f48efd45192e51096219d78a63",
+        "id": 50066138552,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17121673866/zip",
+      "created_at": "2026-12-17T13:40:30Z",
+      "digest": "sha256:ffaaa6b82de71e771b3e7c7d962bb86dcdf596669f1f1fb25bee75b7ab803727",
+      "expired": false,
+      "expires_at": "2027-03-17T13:39:36Z",
+      "id": 17121673866,
+      "members": {
+        "axioms": "4f59b68bf152d3bfc18524463b1b7f4346f974043dfa183592f763f7b5ab8d85",
+        "boot": "41bfade48213d5bad6567639d9d3a24cb3e9b5aef8c1407de469607434d64c59",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "head": "04331c7110ad5c9d2a60a66ecd944fd176c898ecac649a8738ba4f807ac1caac",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "a23194da0d0d687389a501f41af2687f25d660e811ce2e417caeaa18833a734c",
+        "normal.cost": "87f588919c99565ac9ce3e502a54e743e4906c7cfabe9e9dabe0151ddd93dc22",
+        "normal.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "optimized.cost": "a9b2ec127e1c8875caa7fbf6839273cf2753bd4401e417ce4db142a9603da6f2",
+        "optimized.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "source.lean": "c296ee9a231c069c5cceba10233bca80a92b149c336714eb8162711870dbfc85",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "research/minimal_core/integration/R85AX_r1.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  dite (\u2203 y, log y = log x) ?m.57 ?m.58\nin the target expression\n  (fun l => if a : \u2203 x, log x = l then g \u27e8l, a\u27e9 else fallback) (log x) = t x\n\ncase mp\nW L V : Type\nlog : W \u2192 L\nt : W \u2192 V\nfallback : V\nh : Identifies log t\ng : Realized log \u2192 V\nhg : \u2200 (x : W), g (record log x) = t x\nx : W\n\u22a2 (fun l => if a : \u2203 x, log x = l then g \u27e8l, a\u27e9 else fallback) (log x) = t x\n'R85AX.realizedFactor' depends on axioms: [Classical.choice]\n'R85AX.totalFactor' depends on axioms: [sorryAx]\n'R85AX.emptyBoundary' does not depend on any axioms\n'R85AX.twins' does not depend on any axioms\n'R85AX.postprocess' does not depend on any axioms\n'R85AX.sufficient' does not depend on any axioms\n'R85AX.extraTest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.retirementNecessary' does not depend on any axioms\n'R85AX.playback' does not depend on any axioms\n'R85AX.twoWorld' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "Command exited with non-zero status 1\n0.15 0.08 0.19 469740",
+        "normal.cost": "0.41 0.00 0.41 18000",
+        "optimized.cost": "0.47 0.00 0.47 19960"
+      },
+      "name": "r85ax-r1-independent",
+      "size_in_bytes": 18897,
+      "updated_at": "2026-12-17T13:40:30Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17121673866",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "71ef425c96daa4f48efd45192e51096219d78a63",
+        "id": 50066138552,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": "PASS",
+  "decl": [
+    "realizedFactor",
+    "totalFactor",
+    "emptyBoundary",
+    "twins",
+    "postprocess",
+    "sufficient",
+    "extraTest",
+    "retirementNecessary",
+    "playback",
+    "twoWorld"
+  ],
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "failure",
+      "id": 154349261986,
+      "name": "independent",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "id": 154349262571,
+      "name": "sandbox",
+      "status": "completed"
+    }
+  ],
+  "output": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+  "prereg": "b83265d921013d6fe04d9c356e5d6950b3948a91",
+  "root": "99ec4f354cf4650f3a4da6cd61358807264178b0",
+  "run_id": 50066138552,
+  "schema": "R85AX-1",
+  "target": "71ef425c96daa4f48efd45192e51096219d78a63"
+}
