@@ -1,0 +1,25 @@
+{
+  "stage": "R85BF R2",
+  "target": "7d61eaed380155669cb4373c9863447068a3e703",
+  "items": [
+    {
+      "subject": "retire inactive backup availability after two tests of depth",
+      "decision": "REJECT: even all words through depth two miss 856 pairs requiring depth three"
+    },
+    {
+      "subject": "behavior quotient",
+      "decision": "candidate for shared-policy observation preservation within fixed contexts, 6880 classes over 8457 states, net cost HOLD"
+    },
+    {
+      "subject": "pair enumeration and redundant monitor",
+      "decision": "certification only, preserve for revalidation on change of observations, actions, transition or model"
+    },
+    {
+      "subject": "successor memory",
+      "decision": "require trace preservation, transition congruence for direct update, recovery and resource audit"
+    }
+  ],
+  "grave": false,
+  "production": "NO_CHANGE",
+  "reward": "PAUSED"
+}
