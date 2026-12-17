@@ -465,3 +465,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2020-L2037) 根本 L2020–2021、青目 L2034途中「復次若業從」〜L2037途中「因無性故業亦無性。」。後続の問曰は除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L530–531／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L672–673。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3007異論応答（[kūrma] と ..... は電子版表記）、L3009–3010偈、L3011散文・引用導入、L3013引用、L3015結語26止。L3017以降除外。
+
+## 17.27 — 身の観測と原因の実在論証
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2037-L2045) L2037途中「問曰：若諸煩惱及業」〜L2038 前置、L2039・2041 根本（L2040改欄）、L2042〜2045途中「有決定果？隨因緣故。」まで青目釈。次問を除外。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L532–533／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L675–676。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3017頁標識、L3018問答、L3020–3021偈、L3022散文27止。L3024以後除外。
