@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8227131fc92b/integration/r85ag_joint_failed.py", line 146, in <module>
+    if prior[e]!=row:raise ValueError('AF')
+                     ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: AF
+Traceback (most recent call last):
+  File "/workspace/scratch/8227131fc92b/integration/r85ag_offline_failed.py", line 208, in <module>
+    if json.loads(json.dumps(verify(e)))!=results.pop(e):raise ValueError(e)
+                             ^^^^^^^^^
+  File "/workspace/scratch/8227131fc92b/integration/r85ag_offline_failed.py", line 91, in verify
+    if t==36:eq,picks,chosen=prospective(memory,[k for k in range(28,32) if k in memory])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8227131fc92b/integration/r85ag_offline_failed.py", line 60, in prospective
+    summary.append((sum((l==y)-(r==y) for l,r,y in data),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8227131fc92b/integration/r85ag_offline_failed.py", line 60, in <genexpr>
+    summary.append((sum((l==y)-(r==y) for l,r,y in data),
+                                          ^^^^^
+ValueError: too many values to unpack (expected 3)
