@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "2f6daacfd46bd7d49d6e773b1be3cbe4e192488e",
+  "run": 50004509466,
+  "scope": "local first review and shadow recovery only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "obstructions": [
+    "391/1024 stable false reviews",
+    "positive information supplements every candidate",
+    "switch worsens both reads and Brier vs selective alone"
+  ],
+  "retain": [
+    "original P",
+    "empty and selective comparisons",
+    "no review paths",
+    "adverse cases"
+  ]
+}
