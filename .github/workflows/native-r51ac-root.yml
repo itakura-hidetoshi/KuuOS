@@ -1,0 +1,30 @@
+name: R51AC verify Qi v7.11 tree and append-only scope
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51ac-root.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = dd983aced278de0274e5ce56f67c66dd3ca0330a
+          main=2c6f71ac460beacfa7afa4cdb5939726f471be5b
+          old=5ca12d623310b21438e72fe207b6c13e60f161b6
+          file=formal/KUOS/Architecture/QiC60PathIsoMorphismDescentV7_11.lean
+          test "$(git rev-parse origin/main)" = "$main"
+          test "$(git rev-parse "$old^{tree}")" = 1a0614efb6dcdb22e574a427e2facd27385fa90e
+          test "$(git diff --no-renames --name-status "$old" "$main")" = "$(printf 'A\t%s' "$file")"
+          test "$(git rev-parse "$main:$file")" = 3460894305fcccc72bfc5bcac6d000b3e474377c
+          git rev-parse "$main^{tree}" | tee tree.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51ac-root
+          path: tree.txt
