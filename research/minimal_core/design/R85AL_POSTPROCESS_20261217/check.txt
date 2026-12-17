@@ -1,0 +1,21 @@
+import zipfile,hashlib,json,statistics,sys,os
+H=lambda b:hashlib.sha256(b).hexdigest()
+a=json.load(open(sys.argv[1]))['archives']
+boots=set(); data=set()
+for meta in a:
+ p=str(meta['id'])+'.zip'
+ assert os.stat(p).st_size==meta['size_in_bytes'] and 'sha256:'+H(open(p,'rb').read())==meta['digest']
+ z=zipfile.ZipFile(p); assert z.testzip()==None and len(set(z.namelist()))==len(z.namelist())
+ assert z.read('head').decode().strip()==sys.argv[2]
+ boots.add(z.read('boot'));data.add(z.read('normal.json'))
+ assert z.read('normal.json')==z.read('optimized.json')
+ dig={k:H(z.read(k)) for k in z.namelist()}
+ assert meta.get('sha256',dig)==dig
+ meta['sha256']=dig
+ for k in z.namelist():
+  if k.endswith('.phases'):
+   t=json.loads(z.read(k));assert t==meta.get('phase_ns',{k:t})[k]
+   print(p,k,{n:statistics.median(v)/1e6 for n,v in t.items() if isinstance(v,list)})
+ print(len(dig))
+assert len(boots)==2 and len(data)==1
+json.dump(a,open('verified','w'))

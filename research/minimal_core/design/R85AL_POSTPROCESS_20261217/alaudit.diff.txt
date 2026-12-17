@@ -1,0 +1,10 @@
+--- alaudit_failed	2026-12-17 09:45:52.116039477 +0000
++++ alaudit	2026-12-17 09:45:52.201798555 +0000
+@@ -16,6 +16,7 @@
+  assert z.read('normal.json')==Path('al.json').read_bytes()
+  independent=m['name'].endswith('independent')
+  names={'boot','head'}
++ m['measurements']={}
+  for mode in ['normal','optimized']:
+   data={}
+   for ext in ['cost','phases']+[a+'.'+k for a in 'DPHS' for k in ('rss','trace')]+(['verify.cost','txt'] if independent else []):

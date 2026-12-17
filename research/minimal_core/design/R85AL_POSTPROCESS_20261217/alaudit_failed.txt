@@ -1,0 +1,35 @@
+import json,zipfile,hashlib,statistics,sys
+from pathlib import Path
+a=json.load(open('verified'))
+r=json.load(open('al.json'))
+summary=json.load(open('alsummary'))
+counts=r['trials'][0]
+assert counts['P']==counts['S']==[16896,0,0,0,0]
+assert all(counts[x]==[0,0,0,112640,16896] for x in 'HMTGVUX')
+assert sum(counts['C'][1:3])>0
+for name,v in summary.items():
+ assert v['P']==v['S'] and not any(v['P'][1:4])
+ for key in 'HMTGVUX':
+  assert v[key][1]==(0 if name=='cpu' else 2048) and v[key][4]==0
+for m in a:
+ z=zipfile.ZipFile(str(m['id'])+'.zip')
+ assert z.read('normal.json')==Path('al.json').read_bytes()
+ independent=m['name'].endswith('independent')
+ names={'boot','head'}
+ for mode in ['normal','optimized']:
+  data={}
+  for ext in ['cost','phases']+[a+'.'+k for a in 'DPHS' for k in ('rss','trace')]+(['verify.cost','txt'] if independent else []):
+   file=mode+'.'+ext
+   names.add(file)
+   b=z.read(file)
+   if ext=='txt':assert b==Path('al.txt').read_bytes()
+   data[ext]=b.decode().strip() if ext.endswith(('cost','txt')) else json.loads(b)
+  names.add(mode+'.json')
+  assert all(len(v)==7 and min(v)>0 for v in data['phases'].values())
+  med={k:statistics.median(v) for k,v in data['phases'].items()}
+  data['median_ns']=med
+  data['delta']={k:[v[1][0]-v[0][0],v[2][0]-v[0][0]] for k,v in data.items() if k.endswith(('rss','trace'))}
+  print(m['name'],mode,data['delta'],{k:round(v/1e6,3) for k,v in med.items()})
+  m['measurements'][mode]=data
+ assert names==set(z.namelist())
+json.dump(dict(archives=a,summary=summary,results=r),open('body','w'),sort_keys=True,separators=(',',':'))

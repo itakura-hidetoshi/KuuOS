@@ -1,0 +1,10 @@
+import json
+a=json.load(open('al.json'))
+print(a['trials'][:2])
+r=list(a['results'].values())
+out={}
+for k in r[0][4]:
+ out[k]={m:list(map(sum,zip(*(x[4][k][m] for x in r)))) for m in 'LCPHMTGVSUWX'}
+ print(k,out[k]['L'],out[k]['C'],out[k]['P'],out[k]['H'])
+print(sum(x[2] for x in r),sum(x[3] for x in r)/24576e12)
+json.dump(out,open('alsummary','w'))

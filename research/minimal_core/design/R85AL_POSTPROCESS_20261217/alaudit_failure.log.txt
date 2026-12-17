@@ -1,0 +1,6 @@
+r85al-sandbox normal {'D.rss': [1409024, 1413120], 'D.trace': [1452220, 176], 'P.rss': [1601536, 1601536], 'P.trace': [1679432, 176], 'H.rss': [1630208, 1634304], 'H.trace': [1708628, 176], 'S.rss': [1601536, 1601536], 'S.trace': [1679432, 176]} {'L': 4.479, 'C': 4.516, 'P': 4.952, 'H': 4.342, 'S': 6.204, 'loopD': 62.132, 'loopL': 69.922, 'loopC': 69.98, 'loopP': 70.729, 'loopH': 68.081, 'loopS': 73.439, 'handoff': 0.735}
+Traceback (most recent call last):
+  File "/workspace/scratch/48ae22c64689/alaudit", line 33, in <module>
+    m['measurements'][mode]=data
+    ~^^^^^^^^^^^^^^^^
+KeyError: 'measurements'
