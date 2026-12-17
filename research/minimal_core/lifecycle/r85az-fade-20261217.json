@@ -1,0 +1,22 @@
+{
+  "stage": "R85AZ",
+  "target": "6d6460fbdd7ef479b5a2a9ae7263899b7c08947d",
+  "run": 50069186967,
+  "state": "FADE",
+  "review": [
+    "persistent denial direction after recovery",
+    "fixed clockwise requests",
+    "unverified replay as backup"
+  ],
+  "preserve": [
+    "ambiguity witnesses",
+    "failed-owner trace",
+    "old schedules",
+    "two algorithms"
+  ],
+  "autonomous_organization": "HOLD",
+  "grave": "HOLD",
+  "apoptosis": "HOLD",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED"
+}
