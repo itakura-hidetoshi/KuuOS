@@ -1,0 +1,105 @@
+name: R85AV stream audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85av-stream.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 3c6c762a0e25ebe441517bdb8e12c10c335abc09
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85aq_expiry.py")" = c9e78a53a2338b0cd8fc87e51e2458d3ab48fc13
+          test "$(git hash-object research/minimal_core/design/R85AU_RECEIPT_20261217.json)" = ffe911deb6a5c2c79714b1a6cc5058482e0b4d2e
+          test "$(git hash-object "$d/r85au_value.py")" = 3801eeacc1822ce72d432120077321c557177e1f
+          p=sandbox
+          mkdir "$p"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          git rev-parse HEAD > "$p/head"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            b=$p/$m
+            /usr/bin/time -f '%U %S %e %M' -o "$b.cost" python -I $flag -B "$d/r85av_stream.py" "$b.phases" > "$b.json"
+            for arm in D P N S G; do
+              for mem in trace rss; do
+                python -I $flag -B "$d/r85av_stream.py" mem "$arm" "$mem" > "$b.$arm.$mem"
+              done
+            done
+          done
+          if python -I -B "$d/r85av_offline.py" "$p/normal.json" 2>failed.log; then exit 1; fi
+          grep -Fx "ValueError: ('none', [1, 4])" failed.log
+          tail -n 3 failed.log | cmp - <(tail -n 3 research/minimal_core/design/R85AV_FAILED_LOCAL_20261217.log)
+          cd research/minimal_core
+          diff -u integration/r85av_offline.py integration/r85av_offline_r2.py > /tmp/av.diff || test $? = 1
+          tail -n +3 /tmp/av.diff | cmp - <(tail -n +3 design/R85AV_REPAIR_20261217.diff)
+          cd ../..
+          cmp "$p/normal.json" "$p/optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85av-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85av-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 3c6c762a0e25ebe441517bdb8e12c10c335abc09
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85aq_expiry.py")" = c9e78a53a2338b0cd8fc87e51e2458d3ab48fc13
+          test "$(git hash-object research/minimal_core/design/R85AU_RECEIPT_20261217.json)" = ffe911deb6a5c2c79714b1a6cc5058482e0b4d2e
+          test "$(git hash-object "$d/r85au_value.py")" = 3801eeacc1822ce72d432120077321c557177e1f
+          p=independent
+          mkdir "$p"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          git rev-parse HEAD > "$p/head"
+          cmp sandbox/head "$p/head"
+          if cmp -s sandbox/boot "$p/boot"; then exit 1; fi
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            b=$p/$m
+            /usr/bin/time -f '%U %S %e %M' -o "$b.cost" python -I $flag -B "$d/r85av_stream.py" "$b.phases" > "$b.json"
+            cmp sandbox/$m.json "$b.json"
+            /usr/bin/time -f '%U %S %e %M' -o "$b.verify.cost" python -I $flag -B "$d/r85av_offline_r2.py" "$b.json" > "$b.txt"
+            for arm in D P N S G; do
+              for mem in trace rss; do
+                python -I $flag -B "$d/r85av_stream.py" mem "$arm" "$mem" > "$b.$arm.$mem"
+              done
+            done
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          cmp "$p/normal.txt" "$p/optimized.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85av-independent
+          path: independent
+          if-no-files-found: error

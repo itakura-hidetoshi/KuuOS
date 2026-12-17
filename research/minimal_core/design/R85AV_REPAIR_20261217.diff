@@ -1,0 +1,12 @@
+--- integration/r85av_offline.py	2026-12-17 13:00:43.225087831 +0000
++++ integration/r85av_offline_r2.py	2026-12-17 13:01:28.092205893 +0000
+@@ -320,7 +320,8 @@
+         for k,(x,y) in zip(names,ticks):
+             for f in layout:
+                 for a in 'OPNILSG':
+-                    now=prev(layout[f]) if a in 'IL' else layout[f]
++                    tick=schedule(9,a)[0]
++                    now=prev(layout[f]) if tick < 4 else layout[f]
+                     ans=vote(now,use(now),n,x,y,'-','X') if k!='cpu' else (0,0)
+                     mask=pruned if ans[0]==1 else 2**n-1
+                     kept=bin(mask).count('1')
