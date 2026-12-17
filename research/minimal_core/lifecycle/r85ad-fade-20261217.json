@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "afc4fb6048069aa72cffdae1b7ea54661e2f9d92",
+  "run": 50012434895,
+  "scope": "unconditional diagnostic inheritance, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
