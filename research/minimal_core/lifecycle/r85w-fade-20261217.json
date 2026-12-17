@@ -1,0 +1,21 @@
+{
+  "stage": "FADE",
+  "scope": "directional comparisons for equal delivered bits only",
+  "root": "878853b7251c1e268f3fb07fea8db6b07fc4a587",
+  "run": 50001969344,
+  "omissions": 606444,
+  "baseline": 786432,
+  "retain": [
+    "both port reads",
+    "zero increments and expiry",
+    "unabridged independent audit",
+    "all prior evidence"
+  ],
+  "authority": false,
+  "transition": "HOLD",
+  "unverified": [
+    "net resource savings",
+    "Native production recovery",
+    "retirement authority"
+  ]
+}
