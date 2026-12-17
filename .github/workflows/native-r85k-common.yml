@@ -1,0 +1,66 @@
+name: R85K common history, identical targets, independent count and moment replay
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85k-common.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 64597d16592b654bd43ed5e57689519c63ee7a8a
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85id_mixture.py")" = ca2d1ce74913891787ce13bf657976b192b46884
+          python -I -B "$d/r85k_run.py" sandbox
+          cat /proc/sys/kernel/random/boot_id > sandbox/boot
+          git rev-parse HEAD > sandbox/head
+          python -I -B "$d/r85k_controls.py" sandbox > sandbox/controls
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85k-sandbox
+          path: sandbox
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          d=research/minimal_core/integration
+          python -I -O -B "$d/r85k_run.py" independent
+          cat /proc/sys/kernel/random/boot_id > independent/boot
+          git rev-parse HEAD > independent/head
+          python -I -O -B "$d/r85k_controls.py" independent > independent/controls
+          python -I -O -B "$d/r85k_independent.py" independent > independent/replay
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85k-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          test "$(cat sandbox/boot)" != "$(cat independent/boot)"
+          for f in head controls blocks.jsonl summary.json; do cmp "sandbox/$f" "independent/$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85k-independent
+          path: independent
