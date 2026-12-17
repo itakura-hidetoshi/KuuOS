@@ -1,0 +1,25 @@
+{
+  "stage": "FADE",
+  "scope": "paired reads and observer generation boundary, simulation only",
+  "root": "91a13de357ea653954489977ed50c02978779828",
+  "run": 50003212248,
+  "harvest_sha256": "70ec5c9c7b84a2438de16277b81ef789846e312c2751d0d67315a66c70519c80",
+  "reuse": "time-indexed paired score evidence only. Drop gaps and expired records, preserve original timestamps.",
+  "fixture": "R22 pure step, synthetic GRAVE, no signing or ledger submission",
+  "authority": false,
+  "old_authority_transferred": false,
+  "activation_granted": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "paired reference",
+    "first failure",
+    "periodic and expiry-only alternatives",
+    "closed-generation evidence"
+  ],
+  "unverified": [
+    "unannounced retirement timing",
+    "net resource savings",
+    "Native recovery",
+    "independent governance authorization"
+  ]
+}
