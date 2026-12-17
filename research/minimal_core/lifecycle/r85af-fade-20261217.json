@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "e9ad6f93e2323ec9d8907dba3d2e8abef0bd9684",
+  "run": 50014272228,
+  "scope": "retirement based solely on single-record removal, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
