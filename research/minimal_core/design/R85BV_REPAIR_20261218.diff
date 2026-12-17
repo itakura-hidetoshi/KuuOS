@@ -1,0 +1,10 @@
+--- R85BV_r1.lean	2026-12-17 22:56:14.606126069 +0000
++++ R85BV_r2.lean	2026-12-17 22:59:01.817942148 +0000
+@@ -15,6 +15,7 @@
+ def decideSize (s : State K P) : Y :=
+   policy (fun i => s.1 i < w)
+ 
++omit [DecidableEq K] in
+ theorem active (s : State K P) :
+     decideSize w policy (trim w zero s) = decideSize w policy s := by
+   unfold decideSize
