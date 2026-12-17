@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "479680fcc0fc2f77565847a06f8c574b709a4c97",
+  "run": 50017030379,
+  "scope": "exhaustive action-aware subset search vs rolling prefix test, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
