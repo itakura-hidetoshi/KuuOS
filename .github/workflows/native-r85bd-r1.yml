@@ -1,0 +1,116 @@
+name: R85BD r1 presentation descent
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85bd-r1.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26
+          git merge-base --is-ancestor 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26 HEAD
+          test "$(git rev-parse 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26^)" = 6a626f7b212294b345423f8ba2a3bb97ec41f06a
+          test "$(git diff --no-renames --name-status 6a626f7b212294b345423f8ba2a3bb97ec41f06a HEAD | cut -f1 | sort -u)" = A
+          p=sandbox
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85bd_candidate.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          export LEAN_PATH="$PWD/support"
+          cp "$d/R85BC_r1.lean" support/R85BC.lean
+          python -c 'from pathlib import Path; s=Path("formal/KUOS/DependentOriginationAbstractPresentationDescentV4_49.lean").read_text(); Path("support/WCore.lean").write_text("import Init\nnamespace WCore\n"+s[s.index("universe u v"):s.index("/-- The canonical quotient semantic is unique")]+"end WCore\n")'
+          cp support/WCore.lean "$p/fragment.lean"
+          for module in R85BC WCore; do
+            "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+          done
+          f="$d/R85BD_r1.lean"
+          cp "$f" "$p/source.lean"
+          /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 4
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85bd-r1-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26
+          git merge-base --is-ancestor 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26 HEAD
+          test "$(git rev-parse 1ab83ba8bed703d97949fb69cebc8eb2b0c94d26^)" = 6a626f7b212294b345423f8ba2a3bb97ec41f06a
+          test "$(git diff --no-renames --name-status 6a626f7b212294b345423f8ba2a3bb97ec41f06a HEAD | cut -f1 | sort -u)" = A
+          p=independent
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85bd_reference.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          export LEAN_PATH="$PWD/support"
+          cp "$d/R85BC_r1.lean" support/R85BC.lean
+          python -c 'from pathlib import Path; s=Path("formal/KUOS/DependentOriginationAbstractPresentationDescentV4_49.lean").read_text(); Path("support/WCore.lean").write_text("import Init\nnamespace WCore\n"+s[s.index("universe u v"):s.index("/-- The canonical quotient semantic is unique")]+"end WCore\n")'
+          cp support/WCore.lean "$p/fragment.lean"
+          for module in R85BC WCore; do
+            "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+          done
+          f="$d/R85BD_r1.lean"
+          cp "$f" "$p/source.lean"
+          /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 4
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85bd-r1-independent
+          path: independent
+          if-no-files-found: error
