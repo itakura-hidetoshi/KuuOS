@@ -1,0 +1,1216 @@
+{
+ "target": "edd62b17895a6481ad0680a565785c7f6d972bf5",
+ "rows": [
+  {
+   "env": "brief",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -12.59626850404063,
+     -12.772239548541165,
+     -1.8529626227855478,
+     -1.8555385831531934
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     6.978592675146489,
+     6.8253359259885515,
+     6.255819306757449,
+     6.269065799396589
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -10.896365489883564,
+     -10.547505351075337,
+     -3.6290136708132636,
+     -3.9398106093824103
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     9.05920444110031,
+     9.549904076773252,
+     4.3330332066176425,
+     4.01225336289599
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -7.104641416398538,
+     -7.095650814483712,
+     -2.14524048386886,
+     -2.261999691066574
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     13.700119631462115,
+     13.77729130453831,
+     5.939393824903383,
+     5.8289569883829495
+    ]
+   }
+  },
+  {
+   "env": "hot",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -13.24520121410252,
+     -13.015809878278938,
+     -3.6558665755540343,
+     -3.378296686331439
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     7.589212023939851,
+     7.952711297055415,
+     5.151226422742883,
+     4.8905445548513615
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -11.418668011846389,
+     -10.790039704420307,
+     -4.0367434659834505,
+     -3.9961459627072538
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     9.854392402621603,
+     10.715028502698477,
+     4.735532485590577,
+     4.219820019583187
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -7.032940451367054,
+     -6.928107576348797,
+     -2.2569337139181633,
+     -2.536353886433962
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     15.293364989580716,
+     15.507922975672583,
+     6.678039741370578,
+     5.8045404350377305
+    ]
+   }
+  },
+  {
+   "env": "hs",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -11.962026168472239,
+     -12.350434782317876,
+     -2.5937763690191074,
+     -2.9522386897503083
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     7.789074386053385,
+     7.6954851718927575,
+     5.336464836918142,
+     4.885680672748083
+    ]
+   },
+   "C128-I12": {
+    "passed": false,
+    "cpuPct": [
+     -10.340500147438247,
+     -10.808052227195441,
+     -1.0420691063402043,
+     -1.1380352507349034
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     9.774385738568414,
+     9.590618789293327,
+     7.014502968563563,
+     6.846405577794146
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -4.582710199873963,
+     -6.266435917897118,
+     -2.2175267773071883,
+     -2.0731210843564662
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     16.823921546206687,
+     15.170926811126972,
+     5.743346455051834,
+     5.8357989154384615
+    ]
+   }
+  },
+  {
+   "env": "iid",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -10.463695283026075,
+     -10.36645615967572,
+     -2.9696383830861595,
+     -2.662548881568294
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     5.805335949927826,
+     6.283933045890344,
+     2.430498717781604,
+     3.232855017644609
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -8.867177475501952,
+     -8.781279603298998,
+     -2.9515878007436047,
+     -2.8622234457480245
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     7.691946118943527,
+     8.163573097654808,
+     2.449553888974232,
+     3.0210868328623963
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -6.045941037028857,
+     -5.94234722017235,
+     -2.118417083838642,
+     -1.76637627423335
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     11.025810187942087,
+     11.529867527199599,
+     3.3290939692901977,
+     4.183305802833437
+    ]
+   }
+  },
+  {
+   "env": "return",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -12.460867380307928,
+     -12.386950779038541,
+     -3.048788828616611,
+     -3.159201493452224
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     8.163720818849773,
+     7.948661143786673,
+     4.880714544145093,
+     4.947463694239418
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -10.87264500955456,
+     -10.723023001282705,
+     -3.4722609403824656,
+     -3.9582967419370063
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     10.126135066826624,
+     9.998798394411267,
+     4.422607243216081,
+     4.0814751762603185
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -7.165408940911233,
+     -6.800091309716205,
+     -1.9801210319425722,
+     -2.226818882784798
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     14.706811561307953,
+     14.832270435717842,
+     6.0367871787340155,
+     5.957897227328712
+    ]
+   }
+  },
+  {
+   "env": "sh",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -12.696431899168935,
+     -12.562540079811658,
+     -3.082367763830862,
+     -2.7506497957094034
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     7.5586742597338,
+     7.846885518956337,
+     4.8446171233312185,
+     5.181162813806273
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -10.525571431950375,
+     -10.596612285683937,
+     -3.3502101707139853,
+     -3.6974384967131457
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     10.2331912232011,
+     10.271695090796062,
+     4.5548676324375315,
+     4.1571525114098895
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -6.695378326447798,
+     -6.704469934318979,
+     -1.8776962572868316,
+     -1.797623415847327
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     14.952018890253882,
+     15.072331236611447,
+     6.147819852791425,
+     6.211919550129474
+    ]
+   }
+  },
+  {
+   "env": "shift",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -14.526325848982413,
+     -14.507617388834404,
+     -3.677306293504068,
+     -3.804482079145699
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     8.395808591363373,
+     8.560197150090731,
+     6.1504417842978,
+     5.872747523530797
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -11.4682093938274,
+     -11.87190739062326,
+     -4.0773602176252695,
+     -3.8826447546278064
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     12.274043723006379,
+     11.90708243152747,
+     5.70957059238113,
+     5.786721714990639
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -7.847434955018406,
+     -7.617484645636385,
+     -2.673881147746926,
+     -2.3698171172425897
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     16.86582916946091,
+     17.309446453316756,
+     7.256245810544737,
+     7.451739191493889
+    ]
+   }
+  },
+  {
+   "env": "stride",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -13.582158752497497,
+     -13.453040681955974,
+     -5.151475867589883,
+     -5.655326831564889
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     7.036315565779194,
+     7.49921179144617,
+     3.8116743745296278,
+     3.795181958922589
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -11.41513564487261,
+     -11.47473277390283,
+     -5.254362749404972,
+     -5.497283196660796
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     9.720369759192348,
+     9.956450526027115,
+     3.699064720662082,
+     3.969056829558193
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -7.6564538464603205,
+     -7.894301376115431,
+     -3.447477513491881,
+     -4.190683801210959
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     14.375837256164047,
+     14.403672660326228,
+     5.676699939117302,
+     5.406538326324961
+    ]
+   }
+  },
+  {
+   "env": "sweep",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -11.847381354950725,
+     -12.080790316839185,
+     -2.547603290249334,
+     -3.329794176427825
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     7.959232593421128,
+     7.808605494403054,
+     5.105121082498032,
+     4.59495888514676
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -10.16517286578843,
+     -10.429934564059662,
+     -3.33477561914286,
+     -3.870558934358137
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     10.01940891425579,
+     9.832923697682606,
+     4.256133825801167,
+     4.009863745021747
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -6.237854875274762,
+     -6.513227594031523,
+     -1.7587628794044408,
+     -2.1583773813636964
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     14.829138255518014,
+     14.635682026501119,
+     5.955907411987282,
+     5.862405152311179
+    ]
+   }
+  },
+  {
+   "env": "xs",
+   "C32-I12": {
+    "passed": true,
+    "cpuPct": [
+     -15.459749199952688,
+     -15.326176265919944,
+     -3.867980143590055,
+     -3.860166804849996
+    ]
+   },
+   "C32-E": {
+    "passed": false,
+    "cpuPct": [
+     8.115544587111433,
+     8.649039064507157,
+     5.662165719097478,
+     5.859740356386411
+    ]
+   },
+   "C128-I12": {
+    "passed": true,
+    "cpuPct": [
+     -13.356224071467949,
+     -13.245329519515959,
+     -4.477046677342544,
+     -4.208456401937477
+    ]
+   },
+   "C128-E": {
+    "passed": false,
+    "cpuPct": [
+     10.805668671989043,
+     11.319073196275141,
+     4.992718753149616,
+     5.476238065076289
+    ]
+   },
+   "C256-I12": {
+    "passed": true,
+    "cpuPct": [
+     -8.588159848964395,
+     -8.644674019260234,
+     -2.8687996807493343,
+     -2.654443275169349
+    ]
+   },
+   "C256-E": {
+    "passed": false,
+    "cpuPct": [
+     16.903377812473465,
+     17.22239463761497,
+     6.7604009564892875,
+     7.187364667263796
+    ]
+   }
+  }
+ ],
+ "allcost": {
+  "r85bx-r1-independent_normal.phases": {
+   "M": {
+    "total": 3831327255,
+    "wall": 3837926864,
+    "syncCPU": 4881716,
+    "offsetCPU": 4838910,
+    "combined": 3841047881,
+    "combinedWall": 3848047633,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3836208971,
+    "offset": 3836166165,
+    "max": 7357726,
+    "statePeak": 7461,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "E": {
+    "total": 3383778386,
+    "wall": 3390023611,
+    "syncCPU": 4804231,
+    "offsetCPU": 4859738,
+    "combined": 3393442355,
+    "combinedWall": 3400148796,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3388582617,
+    "offset": 3388638124,
+    "max": 3238433,
+    "statePeak": 7715,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "I12": {
+    "total": 3440221594,
+    "wall": 3446557929,
+    "syncCPU": 383369707,
+    "offsetCPU": 358074268,
+    "combined": 4181665569,
+    "combinedWall": 4188657906,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 69120,
+    "offsetSteps": 65040,
+    "fallback": 2,
+    "replayed": 558,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3823591301,
+    "offset": 3798295862,
+    "max": 3056052,
+    "statePeak": 1199,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "C32": {
+    "total": 3599799666,
+    "wall": 3606010043,
+    "syncCPU": 12065820,
+    "offsetCPU": 35354635,
+    "combined": 3647220121,
+    "combinedWall": 3653951900,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 480,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 0,
+    "offsetSteps": 3600,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 169168043,
+    "faultCPU": 56915098,
+    "sync": 3611865486,
+    "offset": 3635154301,
+    "max": 2348222,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 31
+   },
+   "C128": {
+    "total": 3544874648,
+    "wall": 3551394502,
+    "syncCPU": 57189557,
+    "offsetCPU": 125680380,
+    "combined": 3727744585,
+    "combinedWall": 3734833462,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 120,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 7680,
+    "offsetSteps": 18960,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 116342247,
+    "faultCPU": 17164290,
+    "sync": 3602064205,
+    "offset": 3670555028,
+    "max": 2352882,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 127
+   },
+   "C256": {
+    "total": 3544005749,
+    "wall": 3550404811,
+    "syncCPU": 141281598,
+    "offsetCPU": 210211196,
+    "combined": 3895498543,
+    "combinedWall": 3902588793,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 60,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 23040,
+    "offsetSteps": 34320,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 107515625,
+    "faultCPU": 10794313,
+    "sync": 3685287347,
+    "offset": 3754216945,
+    "max": 3142052,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 255
+   }
+  },
+  "r85bx-r1-independent_optimized.phases": {
+   "M": {
+    "total": 3815259594,
+    "wall": 3821835836,
+    "syncCPU": 4850503,
+    "offsetCPU": 4882882,
+    "combined": 3824992979,
+    "combinedWall": 3831968306,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3820110097,
+    "offset": 3820142476,
+    "max": 7498212,
+    "statePeak": 7461,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "E": {
+    "total": 3362580723,
+    "wall": 3368725518,
+    "syncCPU": 4898405,
+    "offsetCPU": 4858860,
+    "combined": 3372337988,
+    "combinedWall": 3378964099,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3367479128,
+    "offset": 3367439583,
+    "max": 2750271,
+    "statePeak": 7715,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "I12": {
+    "total": 3420247004,
+    "wall": 3426389951,
+    "syncCPU": 383682250,
+    "offsetCPU": 358125748,
+    "combined": 4162055002,
+    "combinedWall": 4168888101,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 69120,
+    "offsetSteps": 65040,
+    "fallback": 2,
+    "replayed": 558,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3803929254,
+    "offset": 3778372752,
+    "max": 3206724,
+    "statePeak": 1199,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "C32": {
+    "total": 3582745692,
+    "wall": 3588877306,
+    "syncCPU": 12019908,
+    "offsetCPU": 35373632,
+    "combined": 3630139232,
+    "combinedWall": 3636761822,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 480,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 0,
+    "offsetSteps": 3600,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 169353664,
+    "faultCPU": 57031167,
+    "sync": 3594765600,
+    "offset": 3618119324,
+    "max": 2361197,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 31
+   },
+   "C128": {
+    "total": 3527481120,
+    "wall": 3533743759,
+    "syncCPU": 57334867,
+    "offsetCPU": 125886129,
+    "combined": 3710702116,
+    "combinedWall": 3717517804,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 120,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 7680,
+    "offsetSteps": 18960,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 116408378,
+    "faultCPU": 17242346,
+    "sync": 3584815987,
+    "offset": 3653367249,
+    "max": 2377542,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 127
+   },
+   "C256": {
+    "total": 3518475707,
+    "wall": 3524566770,
+    "syncCPU": 141869343,
+    "offsetCPU": 210802357,
+    "combined": 3871147407,
+    "combinedWall": 3877830011,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 60,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 23040,
+    "offsetSteps": 34320,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 107777259,
+    "faultCPU": 10755732,
+    "sync": 3660345050,
+    "offset": 3729278064,
+    "max": 3131210,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 255
+   }
+  },
+  "r85bx-r1-sandbox_normal.phases": {
+   "M": {
+    "total": 3024901022,
+    "wall": 3031286502,
+    "syncCPU": 4021914,
+    "offsetCPU": 4018304,
+    "combined": 3032941240,
+    "combinedWall": 3039735558,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3028922936,
+    "offset": 3028919326,
+    "max": 8370855,
+    "statePeak": 7461,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "E": {
+    "total": 2613476088,
+    "wall": 2619452551,
+    "syncCPU": 4121489,
+    "offsetCPU": 4175915,
+    "combined": 2621773492,
+    "combinedWall": 2628216403,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 2617597577,
+    "offset": 2617652003,
+    "max": 2140187,
+    "statePeak": 7715,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "I12": {
+    "total": 2620095807,
+    "wall": 2626080576,
+    "syncCPU": 113769655,
+    "offsetCPU": 106475488,
+    "combined": 2840340950,
+    "combinedWall": 2846955871,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 69120,
+    "offsetSteps": 65040,
+    "fallback": 2,
+    "replayed": 558,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 2733865462,
+    "offset": 2726571295,
+    "max": 4301646,
+    "statePeak": 1199,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "C32": {
+    "total": 2719749297,
+    "wall": 2725722137,
+    "syncCPU": 11054172,
+    "offsetCPU": 18557880,
+    "combined": 2749361349,
+    "combinedWall": 2755817336,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 480,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 0,
+    "offsetSteps": 3600,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 100531079,
+    "faultCPU": 81132954,
+    "sync": 2730803469,
+    "offset": 2738307177,
+    "max": 4103072,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 31
+   },
+   "C128": {
+    "total": 2671444197,
+    "wall": 2677510984,
+    "syncCPU": 24523964,
+    "offsetCPU": 44705708,
+    "combined": 2740673869,
+    "combinedWall": 2747234808,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 120,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 7680,
+    "offsetSteps": 18960,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 49797213,
+    "faultCPU": 24763791,
+    "sync": 2695968161,
+    "offset": 2716149905,
+    "max": 9194548,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 127
+   },
+   "C256": {
+    "total": 2658334600,
+    "wall": 2664539376,
+    "syncCPU": 48259604,
+    "offsetCPU": 68230615,
+    "combined": 2774824819,
+    "combinedWall": 2781544251,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 60,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 23040,
+    "offsetSteps": 34320,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 41410418,
+    "faultCPU": 15477376,
+    "sync": 2706594204,
+    "offset": 2726565215,
+    "max": 2176964,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 255
+   }
+  },
+  "r85bx-r1-sandbox_optimized.phases": {
+   "M": {
+    "total": 3060658519,
+    "wall": 3067010702,
+    "syncCPU": 3982996,
+    "offsetCPU": 4020659,
+    "combined": 3068662174,
+    "combinedWall": 3075433351,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 3064641515,
+    "offset": 3064679178,
+    "max": 9533868,
+    "statePeak": 7461,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "E": {
+    "total": 2641492254,
+    "wall": 2647459042,
+    "syncCPU": 4135992,
+    "offsetCPU": 4196101,
+    "combined": 2649824347,
+    "combinedWall": 2656253381,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 0,
+    "offsetSteps": 0,
+    "fallback": 0,
+    "replayed": 0,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 2645628246,
+    "offset": 2645688355,
+    "max": 2143464,
+    "statePeak": 7715,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "I12": {
+    "total": 2652765469,
+    "wall": 2659043825,
+    "syncCPU": 114085337,
+    "offsetCPU": 106928185,
+    "combined": 2873778991,
+    "combinedWall": 2880655673,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 0,
+    "released": 0,
+    "saveSteps": 0,
+    "syncSteps": 69120,
+    "offsetSteps": 65040,
+    "fallback": 2,
+    "replayed": 558,
+    "checkpoint": 0,
+    "faultCPU": 0,
+    "sync": 2766850806,
+    "offset": 2759693654,
+    "max": 5293792,
+    "statePeak": 1199,
+    "snapshotPeak": 0,
+    "bitPeak": 0,
+    "suffixPeak": 0
+   },
+   "C32": {
+    "total": 2749664761,
+    "wall": 2755689323,
+    "syncCPU": 11027915,
+    "offsetCPU": 18556741,
+    "combined": 2779249417,
+    "combinedWall": 2785749853,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 480,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 0,
+    "offsetSteps": 3600,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 101054579,
+    "faultCPU": 81050029,
+    "sync": 2760692676,
+    "offset": 2768221502,
+    "max": 4669903,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 31
+   },
+   "C128": {
+    "total": 2698757221,
+    "wall": 2704846837,
+    "syncCPU": 24615312,
+    "offsetCPU": 45247701,
+    "combined": 2768620234,
+    "combinedWall": 2775213662,
+    "late": 1,
+    "byteSlots": 337899488,
+    "saves": 120,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 7680,
+    "offsetSteps": 18960,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 50000946,
+    "faultCPU": 24687975,
+    "sync": 2723372533,
+    "offset": 2744004922,
+    "max": 8826847,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 127
+   },
+   "C256": {
+    "total": 2688492810,
+    "wall": 2694620450,
+    "syncCPU": 48478948,
+    "offsetCPU": 68690680,
+    "combined": 2805662438,
+    "combinedWall": 2812313045,
+    "late": 0,
+    "byteSlots": 337899488,
+    "saves": 60,
+    "released": 15120,
+    "saveSteps": 15360,
+    "syncSteps": 23040,
+    "offsetSteps": 34320,
+    "fallback": 2,
+    "replayed": 46,
+    "checkpoint": 41663710,
+    "faultCPU": 15447235,
+    "sync": 2736971758,
+    "offset": 2757183490,
+    "max": 2174713,
+    "statePeak": 15575,
+    "snapshotPeak": 15496,
+    "bitPeak": 6383,
+    "suffixPeak": 255
+   }
+  }
+ },
+ "production": "NO_CHANGE",
+ "reward": "PAUSED",
+ "grave": "HOLD",
+ "M": "keep for full forecasts",
+ "E": "retain exact control",
+ "I12": "full replay comparator",
+ "cuts": "finite validated suffix replacement only"
+}
