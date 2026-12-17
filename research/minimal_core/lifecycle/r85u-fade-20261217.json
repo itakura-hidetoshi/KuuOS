@@ -1,0 +1,38 @@
+{
+  "stage": "FADE",
+  "scope": "R85U research inventory only",
+  "root": "4f9563e9e2c849796e153b83598858c7a7f3edea",
+  "run": 50000110442,
+  "authority": false,
+  "transition": "HOLD",
+  "retain_history": true,
+  "items": [
+    [
+      "supervision",
+      "invariant",
+      "compare count lattice, preserve prefix decisions and reject invalid inputs"
+    ],
+    [
+      "observation",
+      "full disclosure",
+      "A saves samples but worsens M+ risk, retain full arm"
+    ],
+    [
+      "inference",
+      "dual tracking",
+      "test count restoration vs live update cost and exact recovery"
+    ],
+    [
+      "historical audit",
+      "T replay",
+      "retain independent reference and digest replay outside live prediction"
+    ]
+  ],
+  "requires": [
+    "same-root independent successor",
+    "function preservation",
+    "recovery and refusal tests",
+    "explicit reauthorization"
+  ],
+  "production": "NO_CHANGE"
+}
