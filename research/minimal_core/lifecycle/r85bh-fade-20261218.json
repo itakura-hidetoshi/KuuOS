@@ -1,0 +1,29 @@
+{
+  "stage": "R85BH R2",
+  "target": "a98cc1378b92a03c502adcbfb308b749ddd019a2",
+  "items": [
+    {
+      "component": "pre-state witness",
+      "decision": "HOLD pending privilege, model version and side availability at use"
+    },
+    {
+      "component": "full decoder dictionary",
+      "decision": "FADE assess amortization; shorter codes need not reduce total storage"
+    },
+    {
+      "component": "full recomputation",
+      "decision": "FADE compare repeated CPU with table cost before substitution"
+    },
+    {
+      "component": "behavior-only log",
+      "decision": "REJECT for universal exact raw restoration"
+    },
+    {
+      "component": "duplicate exhaustive monitor",
+      "decision": "certification only"
+    }
+  ],
+  "adoption": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": false
+}
