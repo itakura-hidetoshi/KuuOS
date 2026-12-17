@@ -335,3 +335,4 @@
 - 17.25：[存続と再異熟を分ける](readings/17-25.md)・[Lean単体検査](verification/17-25-lean-web-01.md)。
 - 17.26：[原因の働きと自性的成立の区別](readings/17-26.md)・[Lean単体検査](verification/17-26-lean-web-01.md)。
 - 17.27：[身の観測と原因の実在論証](readings/17-27.md)・[Lean単体検査](verification/17-27-lean-web-01.md)。
+- 17.28：[作者と受果者の関係](readings/17-28.md)・[Lean単体検査](verification/17-28-lean-web-01.md)。

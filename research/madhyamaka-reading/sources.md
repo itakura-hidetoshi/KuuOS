@@ -470,3 +470,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2037-L2045) L2037途中「問曰：若諸煩惱及業」〜L2038 前置、L2039・2041 根本（L2040改欄）、L2042〜2045途中「有決定果？隨因緣故。」まで青目釈。次問を除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L532–533／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L675–676。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3017頁標識、L3018問答、L3020–3021偈、L3022散文27止。L3024以後除外。
+
+## 17.28 — 作者と受果者の関係
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2045-L2055) L2045後半の問曰からL2047、L2048–2049根本（23b08–09）、L2050–2055途中の結語まで。L2055末の答曰以降は除外。
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L534–535／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L677–678。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3024異論、L3026–3027偈、L3028釈。L3029以降は除外。
