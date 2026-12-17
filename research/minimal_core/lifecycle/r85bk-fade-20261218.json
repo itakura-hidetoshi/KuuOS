@@ -1,0 +1,25 @@
+{
+  "stage": "R85BK R1",
+  "target": "f04032c99ec614d11642718c0d7d9f88fe804144",
+  "items": [
+    {
+      "component": "resident inverse table",
+      "decision": "HOLD context-dependent cost; lowest aggregate CPU"
+    },
+    {
+      "component": "8-slot timeout",
+      "decision": "FADE sparse rebuild churn, preserve burst comparator"
+    },
+    {
+      "component": "predictive decoder monitor",
+      "decision": "HOLD; reduced byte-slots, increased CPU, 48/48 burst starts cold"
+    },
+    {
+      "component": "forward model and verifier",
+      "decision": "preserve for scan and recertification; no authority transfer"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
