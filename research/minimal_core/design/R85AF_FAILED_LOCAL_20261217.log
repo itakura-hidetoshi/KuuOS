@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8227131fc92b/integration/r85af_offline_failed.py", line 169, in <module>
+    if json.loads(json.dumps(verify(e)))!=results.pop(e):raise ValueError(e)
+                             ^^^^^^^^^
+  File "/workspace/scratch/8227131fc92b/integration/r85af_offline_failed.py", line 116, in verify
+    inputs.append((l,r,x,y))
+    ^^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'append'
