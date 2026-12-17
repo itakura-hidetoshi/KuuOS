@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85az_reference.py", line 135, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85az_reference.py", line 130, in main
+    check(r['requests']==320 and r['sites']==2048 and r['requests']==r['hold']+r['service'])
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85aw_reference.py", line 10, in check
+    if not ok: raise ValueError("audit mismatch")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: audit mismatch

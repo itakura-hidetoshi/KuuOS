@@ -1,0 +1,112 @@
+name: R85AZ r1 observation limits
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85az-r1.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = d05ec7c95407eb647101e45b7d94dbde738a2219
+          git merge-base --is-ancestor d05ec7c95407eb647101e45b7d94dbde738a2219 HEAD
+          test "$(git rev-parse d05ec7c95407eb647101e45b7d94dbde738a2219^)" = 839b794f99c620ed34a01ea9acdd17aa3e827413
+          test "$(git diff --no-renames --name-status 839b794f99c620ed34a01ea9acdd17aa3e827413 HEAD | cut -f1 | sort -u)" = A
+          p=sandbox
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          k=candidate
+          r=research/minimal_core/design
+          diff -u --label failed --label repaired "$d/r85az_failed_$k.py" "$d/r85az_$k.py" > "$p/repair" || test $? = 1
+          cmp "$p/repair" "$r/R85AZ_candidate_20261217.diff"
+          if python -I -B "$d/r85az_failed_$k.py" unused 2> "$p/failed"; then exit 1; fi
+          tail -1 "$p/failed" | cmp - <(tail -1 "$r/R85AZ_candidate_20261217.log")
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85az_candidate.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          f="$d/R85AZ_r1.lean"
+          cp "$f" "$p/source.lean"
+          /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 7
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85az-r1-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = d05ec7c95407eb647101e45b7d94dbde738a2219
+          git merge-base --is-ancestor d05ec7c95407eb647101e45b7d94dbde738a2219 HEAD
+          test "$(git rev-parse d05ec7c95407eb647101e45b7d94dbde738a2219^)" = 839b794f99c620ed34a01ea9acdd17aa3e827413
+          test "$(git diff --no-renames --name-status 839b794f99c620ed34a01ea9acdd17aa3e827413 HEAD | cut -f1 | sort -u)" = A
+          p=independent
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          k=reference
+          r=research/minimal_core/design
+          diff -u --label failed --label repaired "$d/r85az_failed_$k.py" "$d/r85az_$k.py" > "$p/repair" || test $? = 1
+          cmp "$p/repair" "$r/R85AZ_reference_20261217.diff"
+          if python -I -B "$d/r85az_failed_$k.py" unused 2> "$p/failed"; then exit 1; fi
+          tail -1 "$p/failed" | cmp - <(tail -1 "$r/R85AZ_reference_20261217.log")
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85az_reference.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          f="$d/R85AZ_r1.lean"
+          cp "$f" "$p/source.lean"
+          /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 7
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85az-r1-independent
+          path: independent
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+--- failed
++++ repaired
+@@ -133,7 +133,7 @@
+                 if env=='clean':check(answers['L']==answers['R'] and direction['L']==direction['R'])
+                 check(answers['M'].count(-1)<=answers['L'].count(-1))
+     for r in stats.values():
+-        check(r['requests']==320 and r['sites']==2048 and r['requests']==r['hold']+r['service'])
++        check(r['requests']==4*(2*64+2*16) and r['sites']==2048 and r['requests']==r['hold']+r['service'])
+     out=dict(phases=stats,pairs=paired,witnesses=witnesses,trace=traces.hexdigest())
+     print(json.dumps(out,sort_keys=True))
+     Path(sys.argv[1]).write_text(json.dumps(dict(evaluator_ns=clock()-start)))
