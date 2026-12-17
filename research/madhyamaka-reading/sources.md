@@ -440,3 +440,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2008-L2011) L2008末導入、L2009とL2011、L2010は改頁。[青目](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2022-L2023) L2022「第一義中」からL2023途中「非以常故不滅。」止、「若不爾」以降除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L520–521／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L658–659。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2964–2980。所収偈はL2966、2970、2978、引用偈はL2973–2974。
+
+## 17.22 — 自性の仮定と業の不作
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2012-L2026) 根本 L2012–2013（23a02–03）、青目 L2023途中「若不爾」〜L2026冒頭「故。」止。L2014–2021と「復次若有不作業者」以降は除外。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L522–523／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L661–662。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2982導入、2983–2984根本、2986散文（偈番号22止）。L2987以降除外。
