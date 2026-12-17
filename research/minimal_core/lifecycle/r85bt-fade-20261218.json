@@ -1,0 +1,25 @@
+{
+  "stage": "R85BT-r1",
+  "target": "5083e24a0d77c2e8747cf165759f24455e24e7c1",
+  "items": [
+    {
+      "component": "full proof rebuild",
+      "decision": "FADE where identical inputs are certified; retain full audit and invalidation on change"
+    },
+    {
+      "component": "two page LRU",
+      "decision": "HOLD universal use; repeated regeneration on sweep"
+    },
+    {
+      "component": "per-query full scan",
+      "decision": "retain as independent answer oracle; no unconditional retirement"
+    },
+    {
+      "component": "monitor",
+      "decision": "retain source version validation; digest equality alone insufficient"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
