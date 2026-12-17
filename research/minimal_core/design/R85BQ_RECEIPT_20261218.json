@@ -1,0 +1,3915 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17139239133/zip",
+      "cost": {
+        "lean.cost": "0.13 0.07 0.19 471420",
+        "normal.cost": "16.44 0.09 16.53 58960",
+        "optimized.cost": "16.65 0.09 16.75 59868"
+      },
+      "cpu": {
+        "normal.phases": {
+          "evaluator_ns": 16470464414,
+          "phases": [
+            {
+              "B": {
+                "build": 9880197,
+                "history": 592,
+                "loop": 17544035,
+                "monitor": 5726826,
+                "peak": 1448710,
+                "service": 1684859,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "D": {
+                "build": 67603399,
+                "history": 592,
+                "loop": 77578302,
+                "monitor": 7791170,
+                "peak": 1629819,
+                "service": 1883100,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "M": {
+                "build": 65952500,
+                "history": 592,
+                "loop": 73051333,
+                "monitor": 4863294,
+                "peak": 1498814,
+                "service": 1945550,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "Q": {
+                "build": 9799081,
+                "history": 592,
+                "loop": 17327180,
+                "monitor": 5584273,
+                "peak": 1451844,
+                "service": 1691472,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "T": {
+                "build": 68451390,
+                "history": 592,
+                "loop": 75637467,
+                "monitor": 4817271,
+                "peak": 1804149,
+                "service": 2076568,
+                "table": 91344,
+                "table_slots": 29230080
+              }
+            },
+            {
+              "B": {
+                "build": 15885475,
+                "history": 592,
+                "loop": 24289470,
+                "monitor": 6300991,
+                "peak": 1657791,
+                "service": 1832715,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "D": {
+                "build": 41610485,
+                "history": 592,
+                "loop": 49399924,
+                "monitor": 5558940,
+                "peak": 1498343,
+                "service": 1954511,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "M": {
+                "build": 41440728,
+                "history": 592,
+                "loop": 48972156,
+                "monitor": 5220422,
+                "peak": 1521989,
+                "service": 2029860,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "Q": {
+                "build": 15164678,
+                "history": 592,
+                "loop": 23337691,
+                "monitor": 6090497,
+                "peak": 1498324,
+                "service": 1807583,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "T": {
+                "build": 41516015,
+                "history": 592,
+                "loop": 48190802,
+                "monitor": 4508480,
+                "peak": 1663270,
+                "service": 1892913,
+                "table": 91344,
+                "table_slots": 23384064
+              }
+            },
+            {
+              "B": {
+                "build": 13405073,
+                "history": 592,
+                "loop": 21960989,
+                "monitor": 5471000,
+                "peak": 1471163,
+                "service": 2821328,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "D": {
+                "build": 42648317,
+                "history": 592,
+                "loop": 51265495,
+                "monitor": 5250045,
+                "peak": 1493547,
+                "service": 3083080,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "M": {
+                "build": 43144065,
+                "history": 592,
+                "loop": 51619382,
+                "monitor": 4980388,
+                "peak": 1457203,
+                "service": 3206424,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "Q": {
+                "build": 13095675,
+                "history": 592,
+                "loop": 21672679,
+                "monitor": 5452260,
+                "peak": 1528969,
+                "service": 2863141,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "T": {
+                "build": 42766393,
+                "history": 592,
+                "loop": 50241439,
+                "monitor": 4189734,
+                "peak": 1638353,
+                "service": 3008461,
+                "table": 91344,
+                "table_slots": 26307072
+              }
+            },
+            {
+              "B": {
+                "build": 8253063,
+                "history": 592,
+                "loop": 16025200,
+                "monitor": 5768916,
+                "peak": 1193349,
+                "service": 1747521,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "D": {
+                "build": 56804728,
+                "history": 592,
+                "loop": 66289613,
+                "monitor": 7379141,
+                "peak": 1433517,
+                "service": 1828333,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "M": {
+                "build": 57812657,
+                "history": 592,
+                "loop": 65095953,
+                "monitor": 5113527,
+                "peak": 1311825,
+                "service": 1886042,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "Q": {
+                "build": 9047464,
+                "history": 592,
+                "loop": 18395684,
+                "monitor": 6841415,
+                "peak": 1175222,
+                "service": 2225930,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "T": {
+                "build": 55783619,
+                "history": 592,
+                "loop": 62251262,
+                "monitor": 4387855,
+                "peak": 1293258,
+                "service": 1802228,
+                "table": 77104,
+                "table_slots": 24673280
+              }
+            },
+            {
+              "B": {
+                "build": 12734623,
+                "history": 592,
+                "loop": 20458619,
+                "monitor": 5786982,
+                "peak": 1268431,
+                "service": 1678635,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "D": {
+                "build": 34091519,
+                "history": 592,
+                "loop": 41313438,
+                "monitor": 5170159,
+                "peak": 1279718,
+                "service": 1788473,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "M": {
+                "build": 34272338,
+                "history": 592,
+                "loop": 41036876,
+                "monitor": 4711067,
+                "peak": 1227310,
+                "service": 1790534,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "Q": {
+                "build": 13034043,
+                "history": 592,
+                "loop": 21504028,
+                "monitor": 6412149,
+                "peak": 1228291,
+                "service": 1784557,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "T": {
+                "build": 33744973,
+                "history": 592,
+                "loop": 40073611,
+                "monitor": 4275258,
+                "peak": 1296983,
+                "service": 1788891,
+                "table": 77104,
+                "table_slots": 19738624
+              }
+            },
+            {
+              "B": {
+                "build": 11208158,
+                "history": 592,
+                "loop": 19895850,
+                "monitor": 5601374,
+                "peak": 1215812,
+                "service": 2815602,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "D": {
+                "build": 38301098,
+                "history": 592,
+                "loop": 47278501,
+                "monitor": 5679419,
+                "peak": 1635429,
+                "service": 3001084,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "M": {
+                "build": 37280639,
+                "history": 592,
+                "loop": 45736983,
+                "monitor": 5066128,
+                "peak": 1226609,
+                "service": 3109694,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "Q": {
+                "build": 11110405,
+                "history": 592,
+                "loop": 19752456,
+                "monitor": 5543075,
+                "peak": 1202903,
+                "service": 2829868,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "T": {
+                "build": 36117084,
+                "history": 592,
+                "loop": 43671574,
+                "monitor": 4297814,
+                "peak": 1278616,
+                "service": 2988192,
+                "table": 77104,
+                "table_slots": 22205952
+              }
+            },
+            {
+              "B": {
+                "build": 8681070,
+                "history": 592,
+                "loop": 16536742,
+                "monitor": 5862573,
+                "peak": 1273178,
+                "service": 1731272,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "D": {
+                "build": 58727083,
+                "history": 592,
+                "loop": 68518416,
+                "monitor": 7542981,
+                "peak": 2056156,
+                "service": 1950298,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "M": {
+                "build": 57938920,
+                "history": 592,
+                "loop": 65083304,
+                "monitor": 4974466,
+                "peak": 1270444,
+                "service": 1879543,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "Q": {
+                "build": 8433802,
+                "history": 592,
+                "loop": 16451145,
+                "monitor": 6039551,
+                "peak": 1300098,
+                "service": 1713567,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "T": {
+                "build": 58647117,
+                "history": 592,
+                "loop": 65533005,
+                "monitor": 4622213,
+                "peak": 1458905,
+                "service": 1966247,
+                "table": 78416,
+                "table_slots": 25093120
+              }
+            },
+            {
+              "B": {
+                "build": 13369225,
+                "history": 592,
+                "loop": 21681983,
+                "monitor": 6217025,
+                "peak": 1334820,
+                "service": 1824804,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "D": {
+                "build": 36310237,
+                "history": 592,
+                "loop": 43882738,
+                "monitor": 5388991,
+                "peak": 2159580,
+                "service": 1906802,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "M": {
+                "build": 35326700,
+                "history": 592,
+                "loop": 42602130,
+                "monitor": 5024348,
+                "peak": 1306738,
+                "service": 1957379,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "Q": {
+                "build": 13287991,
+                "history": 592,
+                "loop": 21496736,
+                "monitor": 6122133,
+                "peak": 1296603,
+                "service": 1818716,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "T": {
+                "build": 35309848,
+                "history": 592,
+                "loop": 41766705,
+                "monitor": 4320811,
+                "peak": 1425696,
+                "service": 1862882,
+                "table": 78416,
+                "table_slots": 20074496
+              }
+            },
+            {
+              "B": {
+                "build": 12112845,
+                "history": 592,
+                "loop": 20814140,
+                "monitor": 5576841,
+                "peak": 1345216,
+                "service": 2855533,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "D": {
+                "build": 38412349,
+                "history": 592,
+                "loop": 47754171,
+                "monitor": 5728547,
+                "peak": 1460397,
+                "service": 3310101,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "M": {
+                "build": 39253540,
+                "history": 592,
+                "loop": 47889572,
+                "monitor": 5166341,
+                "peak": 1277274,
+                "service": 3164431,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "Q": {
+                "build": 11583904,
+                "history": 592,
+                "loop": 20460892,
+                "monitor": 5665039,
+                "peak": 1335511,
+                "service": 2942667,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "T": {
+                "build": 37920846,
+                "history": 592,
+                "loop": 45861049,
+                "monitor": 4391483,
+                "peak": 1945911,
+                "service": 3250466,
+                "table": 78416,
+                "table_slots": 22583808
+              }
+            },
+            {
+              "B": {
+                "build": 7748259,
+                "history": 592,
+                "loop": 15437023,
+                "monitor": 5733243,
+                "peak": 1392366,
+                "service": 1699110,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "D": {
+                "build": 48751845,
+                "history": 592,
+                "loop": 58268785,
+                "monitor": 7338172,
+                "peak": 1043796,
+                "service": 1896294,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "M": {
+                "build": 51094461,
+                "history": 592,
+                "loop": 58252872,
+                "monitor": 4977514,
+                "peak": 1053751,
+                "service": 1897373,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "Q": {
+                "build": 7344481,
+                "history": 592,
+                "loop": 15021393,
+                "monitor": 5627297,
+                "peak": 1060150,
+                "service": 1789755,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "T": {
+                "build": 48587322,
+                "history": 592,
+                "loop": 54898421,
+                "monitor": 4237542,
+                "peak": 1539895,
+                "service": 1804915,
+                "table": 57928,
+                "table_slots": 18536960
+              }
+            },
+            {
+              "B": {
+                "build": 11321641,
+                "history": 592,
+                "loop": 19021657,
+                "monitor": 5757279,
+                "peak": 1083736,
+                "service": 1683500,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "D": {
+                "build": 29343462,
+                "history": 592,
+                "loop": 36467224,
+                "monitor": 5045191,
+                "peak": 1090056,
+                "service": 1798841,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "M": {
+                "build": 29112701,
+                "history": 592,
+                "loop": 35749855,
+                "monitor": 4612697,
+                "peak": 1096094,
+                "service": 1760194,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "Q": {
+                "build": 11066194,
+                "history": 592,
+                "loop": 18761379,
+                "monitor": 5773669,
+                "peak": 1056445,
+                "service": 1664748,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "T": {
+                "build": 29273318,
+                "history": 592,
+                "loop": 35343429,
+                "monitor": 4050598,
+                "peak": 1073170,
+                "service": 1745600,
+                "table": 57928,
+                "table_slots": 14829568
+              }
+            },
+            {
+              "B": {
+                "build": 9587834,
+                "history": 592,
+                "loop": 18213672,
+                "monitor": 5484813,
+                "peak": 1075043,
+                "service": 2875929,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "D": {
+                "build": 30831908,
+                "history": 592,
+                "loop": 39132978,
+                "monitor": 5007083,
+                "peak": 1282772,
+                "service": 3020021,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "M": {
+                "build": 30487683,
+                "history": 592,
+                "loop": 38316251,
+                "monitor": 4604559,
+                "peak": 1051127,
+                "service": 2949999,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "Q": {
+                "build": 9433166,
+                "history": 592,
+                "loop": 17885944,
+                "monitor": 5383927,
+                "peak": 1036676,
+                "service": 2807159,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "T": {
+                "build": 34688508,
+                "history": 592,
+                "loop": 43348262,
+                "monitor": 4679868,
+                "peak": 1065659,
+                "service": 3698171,
+                "table": 57928,
+                "table_slots": 16683264
+              }
+            },
+            {
+              "B": {
+                "build": 91868455,
+                "history": 592,
+                "loop": 101169761,
+                "monitor": 6007515,
+                "peak": 11703697,
+                "service": 3025035,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "D": {
+                "build": 633560753,
+                "history": 592,
+                "loop": 646083030,
+                "monitor": 9456902,
+                "peak": 11600013,
+                "service": 2703944,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "M": {
+                "build": 638265655,
+                "history": 592,
+                "loop": 647366145,
+                "monitor": 6319326,
+                "peak": 11421347,
+                "service": 2431821,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "Q": {
+                "build": 84913438,
+                "history": 592,
+                "loop": 93604453,
+                "monitor": 5924484,
+                "peak": 11354958,
+                "service": 2499456,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "T": {
+                "build": 623657997,
+                "history": 592,
+                "loop": 632450568,
+                "monitor": 5850812,
+                "peak": 11483028,
+                "service": 2593964,
+                "table": 689368,
+                "table_slots": 220597760
+              }
+            },
+            {
+              "B": {
+                "build": 142831977,
+                "history": 592,
+                "loop": 151778877,
+                "monitor": 6361865,
+                "peak": 11418443,
+                "service": 2309611,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "D": {
+                "build": 386717218,
+                "history": 592,
+                "loop": 396048276,
+                "monitor": 6245308,
+                "peak": 11701274,
+                "service": 2772818,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "M": {
+                "build": 387396429,
+                "history": 592,
+                "loop": 396195657,
+                "monitor": 5727458,
+                "peak": 11752941,
+                "service": 2761780,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "Q": {
+                "build": 144004370,
+                "history": 592,
+                "loop": 153215148,
+                "monitor": 6574583,
+                "peak": 11874132,
+                "service": 2355318,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "T": {
+                "build": 382939123,
+                "history": 592,
+                "loop": 391177354,
+                "monitor": 5178914,
+                "peak": 16218518,
+                "service": 2756554,
+                "table": 689368,
+                "table_slots": 176478208
+              }
+            },
+            {
+              "B": {
+                "build": 120210076,
+                "history": 592,
+                "loop": 130115622,
+                "monitor": 5866984,
+                "peak": 11755735,
+                "service": 3762704,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "D": {
+                "build": 404770161,
+                "history": 592,
+                "loop": 415798318,
+                "monitor": 6216611,
+                "peak": 15994594,
+                "service": 4503752,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "M": {
+                "build": 406848099,
+                "history": 592,
+                "loop": 417963448,
+                "monitor": 5763739,
+                "peak": 11966299,
+                "service": 5038303,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "Q": {
+                "build": 123034525,
+                "history": 592,
+                "loop": 133088324,
+                "monitor": 5855369,
+                "peak": 11442779,
+                "service": 3920387,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "T": {
+                "build": 403886971,
+                "history": 592,
+                "loop": 413936543,
+                "monitor": 4997380,
+                "peak": 16495671,
+                "service": 4736865,
+                "table": 689368,
+                "table_slots": 198537984
+              }
+            },
+            {
+              "B": {
+                "build": 74323638,
+                "history": 592,
+                "loop": 83566628,
+                "monitor": 6130039,
+                "peak": 9725748,
+                "service": 2838316,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "D": {
+                "build": 539509244,
+                "history": 592,
+                "loop": 551631457,
+                "monitor": 9217462,
+                "peak": 10199074,
+                "service": 2552509,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "M": {
+                "build": 538936415,
+                "history": 592,
+                "loop": 548347769,
+                "monitor": 6331513,
+                "peak": 10296009,
+                "service": 2741464,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "Q": {
+                "build": 78078064,
+                "history": 592,
+                "loop": 86542404,
+                "monitor": 5898561,
+                "peak": 13631982,
+                "service": 2288895,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "T": {
+                "build": 534065404,
+                "history": 592,
+                "loop": 542485781,
+                "monitor": 5577622,
+                "peak": 10135960,
+                "service": 2506016,
+                "table": 481392,
+                "table_slots": 154045440
+              }
+            },
+            {
+              "B": {
+                "build": 118668150,
+                "history": 592,
+                "loop": 127444701,
+                "monitor": 6339883,
+                "peak": 9920139,
+                "service": 2160270,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "D": {
+                "build": 327487771,
+                "history": 592,
+                "loop": 336595436,
+                "monitor": 6150603,
+                "peak": 10226685,
+                "service": 2649955,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "M": {
+                "build": 324694902,
+                "history": 592,
+                "loop": 333137651,
+                "monitor": 5705831,
+                "peak": 10115079,
+                "service": 2425658,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "Q": {
+                "build": 117795149,
+                "history": 592,
+                "loop": 126411069,
+                "monitor": 6249929,
+                "peak": 10087578,
+                "service": 2095506,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "T": {
+                "build": 325076634,
+                "history": 592,
+                "loop": 333115218,
+                "monitor": 5122764,
+                "peak": 10369469,
+                "service": 2603653,
+                "table": 481392,
+                "table_slots": 123236352
+              }
+            },
+            {
+              "B": {
+                "build": 103589028,
+                "history": 592,
+                "loop": 113528275,
+                "monitor": 5819117,
+                "peak": 10271322,
+                "service": 3844013,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "D": {
+                "build": 340126070,
+                "history": 592,
+                "loop": 350653675,
+                "monitor": 6100049,
+                "peak": 14437113,
+                "service": 4119688,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "M": {
+                "build": 342098148,
+                "history": 592,
+                "loop": 353080291,
+                "monitor": 5818644,
+                "peak": 10225614,
+                "service": 4834365,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "Q": {
+                "build": 105966044,
+                "history": 592,
+                "loop": 116841023,
+                "monitor": 6051618,
+                "peak": 10393324,
+                "service": 4528468,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "T": {
+                "build": 336491442,
+                "history": 592,
+                "loop": 346126655,
+                "monitor": 4943870,
+                "peak": 10237461,
+                "service": 4383766,
+                "table": 481392,
+                "table_slots": 138640896
+              }
+            }
+          ]
+        },
+        "optimized.phases": {
+          "evaluator_ns": 16610954531,
+          "phases": [
+            {
+              "B": {
+                "build": 9897916,
+                "history": 592,
+                "loop": 17996859,
+                "monitor": 5905248,
+                "peak": 1485835,
+                "service": 1931025,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "D": {
+                "build": 66671309,
+                "history": 592,
+                "loop": 76380516,
+                "monitor": 7471510,
+                "peak": 1661257,
+                "service": 1943541,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "M": {
+                "build": 66499707,
+                "history": 592,
+                "loop": 73725668,
+                "monitor": 4964660,
+                "peak": 1489210,
+                "service": 1975202,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "Q": {
+                "build": 9889714,
+                "history": 592,
+                "loop": 17697613,
+                "monitor": 5755958,
+                "peak": 1510091,
+                "service": 1796191,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "T": {
+                "build": 66335683,
+                "history": 592,
+                "loop": 73159784,
+                "monitor": 4573441,
+                "peak": 1707104,
+                "service": 1967620,
+                "table": 91344,
+                "table_slots": 29230080
+              }
+            },
+            {
+              "B": {
+                "build": 15397189,
+                "history": 592,
+                "loop": 23433755,
+                "monitor": 5945991,
+                "peak": 1710390,
+                "service": 1830454,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "D": {
+                "build": 40057750,
+                "history": 592,
+                "loop": 47455145,
+                "monitor": 5233256,
+                "peak": 1519766,
+                "service": 1895927,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "M": {
+                "build": 40141394,
+                "history": 592,
+                "loop": 47298371,
+                "monitor": 4928143,
+                "peak": 1557041,
+                "service": 1947205,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "Q": {
+                "build": 15130412,
+                "history": 592,
+                "loop": 23197542,
+                "monitor": 5927011,
+                "peak": 1648127,
+                "service": 1878667,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "T": {
+                "build": 39843998,
+                "history": 592,
+                "loop": 46271300,
+                "monitor": 4257957,
+                "peak": 1692052,
+                "service": 1905460,
+                "table": 91344,
+                "table_slots": 23384064
+              }
+            },
+            {
+              "B": {
+                "build": 13432561,
+                "history": 592,
+                "loop": 22208258,
+                "monitor": 5589121,
+                "peak": 1508579,
+                "service": 2910061,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "D": {
+                "build": 43090077,
+                "history": 592,
+                "loop": 51890807,
+                "monitor": 5276196,
+                "peak": 1677000,
+                "service": 3246909,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "M": {
+                "build": 41913937,
+                "history": 592,
+                "loop": 50128329,
+                "monitor": 4767471,
+                "peak": 1518824,
+                "service": 3165851,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "Q": {
+                "build": 13454139,
+                "history": 592,
+                "loop": 22385681,
+                "monitor": 5591742,
+                "peak": 1574046,
+                "service": 3071709,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "T": {
+                "build": 41849106,
+                "history": 592,
+                "loop": 49472572,
+                "monitor": 4158023,
+                "peak": 1755347,
+                "service": 3194657,
+                "table": 91344,
+                "table_slots": 26307072
+              }
+            },
+            {
+              "B": {
+                "build": 8395445,
+                "history": 592,
+                "loop": 16318166,
+                "monitor": 5861198,
+                "peak": 1218487,
+                "service": 1802994,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "D": {
+                "build": 57503945,
+                "history": 592,
+                "loop": 67423342,
+                "monitor": 7664665,
+                "peak": 1489641,
+                "service": 1973533,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "M": {
+                "build": 57047570,
+                "history": 592,
+                "loop": 64248259,
+                "monitor": 4957259,
+                "peak": 1342742,
+                "service": 1963531,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "Q": {
+                "build": 8266715,
+                "history": 592,
+                "loop": 15941455,
+                "monitor": 5695423,
+                "peak": 1181041,
+                "service": 1714655,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "T": {
+                "build": 56688777,
+                "history": 592,
+                "loop": 63562166,
+                "monitor": 4586990,
+                "peak": 1378696,
+                "service": 2000823,
+                "table": 77104,
+                "table_slots": 24673280
+              }
+            },
+            {
+              "B": {
+                "build": 13102989,
+                "history": 592,
+                "loop": 21515374,
+                "monitor": 6242716,
+                "peak": 1355060,
+                "service": 1901025,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "D": {
+                "build": 34187398,
+                "history": 592,
+                "loop": 41692484,
+                "monitor": 5323404,
+                "peak": 1268100,
+                "service": 1912120,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "M": {
+                "build": 34368603,
+                "history": 592,
+                "loop": 41532095,
+                "monitor": 4911936,
+                "peak": 1316643,
+                "service": 1979771,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "Q": {
+                "build": 12802684,
+                "history": 592,
+                "loop": 20775301,
+                "monitor": 5918646,
+                "peak": 1312056,
+                "service": 1786971,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "T": {
+                "build": 33904038,
+                "history": 592,
+                "loop": 40424594,
+                "monitor": 4356288,
+                "peak": 1246348,
+                "service": 1894967,
+                "table": 77104,
+                "table_slots": 19738624
+              }
+            },
+            {
+              "B": {
+                "build": 11108139,
+                "history": 592,
+                "loop": 19829622,
+                "monitor": 5581811,
+                "peak": 1237014,
+                "service": 2875963,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "D": {
+                "build": 36040042,
+                "history": 592,
+                "loop": 44734278,
+                "monitor": 5296093,
+                "peak": 1267890,
+                "service": 3121469,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "M": {
+                "build": 35430141,
+                "history": 592,
+                "loop": 43589412,
+                "monitor": 4767787,
+                "peak": 1251245,
+                "service": 3116554,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "Q": {
+                "build": 11056712,
+                "history": 592,
+                "loop": 19769962,
+                "monitor": 5580515,
+                "peak": 1198507,
+                "service": 2868132,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "T": {
+                "build": 35817255,
+                "history": 592,
+                "loop": 43663102,
+                "monitor": 4345909,
+                "peak": 1393047,
+                "service": 3226780,
+                "table": 77104,
+                "table_slots": 22205952
+              }
+            },
+            {
+              "B": {
+                "build": 8831868,
+                "history": 592,
+                "loop": 17190928,
+                "monitor": 6217833,
+                "peak": 1278926,
+                "service": 1862942,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "D": {
+                "build": 57973457,
+                "history": 592,
+                "loop": 67718222,
+                "monitor": 7386778,
+                "peak": 1798552,
+                "service": 2075847,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "M": {
+                "build": 56562528,
+                "history": 592,
+                "loop": 63682245,
+                "monitor": 4788240,
+                "peak": 1320929,
+                "service": 2051543,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "Q": {
+                "build": 8455617,
+                "history": 592,
+                "loop": 16377285,
+                "monitor": 5722527,
+                "peak": 1337584,
+                "service": 1931991,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "T": {
+                "build": 56214704,
+                "history": 592,
+                "loop": 62820781,
+                "monitor": 4349339,
+                "peak": 1467818,
+                "service": 1976244,
+                "table": 78416,
+                "table_slots": 25093120
+              }
+            },
+            {
+              "B": {
+                "build": 13142124,
+                "history": 592,
+                "loop": 21321896,
+                "monitor": 6092388,
+                "peak": 1304785,
+                "service": 1820839,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "D": {
+                "build": 34552178,
+                "history": 592,
+                "loop": 41924019,
+                "monitor": 5220691,
+                "peak": 1463091,
+                "service": 1870935,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "M": {
+                "build": 34412546,
+                "history": 592,
+                "loop": 41413198,
+                "monitor": 4836253,
+                "peak": 1308490,
+                "service": 1893378,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "Q": {
+                "build": 12865880,
+                "history": 592,
+                "loop": 20723594,
+                "monitor": 5847158,
+                "peak": 1364314,
+                "service": 1750759,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "T": {
+                "build": 34128334,
+                "history": 592,
+                "loop": 40491952,
+                "monitor": 4248818,
+                "peak": 1432235,
+                "service": 1845731,
+                "table": 78416,
+                "table_slots": 20074496
+              }
+            },
+            {
+              "B": {
+                "build": 11286536,
+                "history": 592,
+                "loop": 20014878,
+                "monitor": 5558267,
+                "peak": 1325336,
+                "service": 2893416,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "D": {
+                "build": 47531197,
+                "history": 592,
+                "loop": 59351960,
+                "monitor": 7347671,
+                "peak": 1313158,
+                "service": 4129798,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "M": {
+                "build": 36220804,
+                "history": 592,
+                "loop": 44308935,
+                "monitor": 4691619,
+                "peak": 1390002,
+                "service": 3123579,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "Q": {
+                "build": 11356728,
+                "history": 592,
+                "loop": 20078893,
+                "monitor": 5551597,
+                "peak": 1342402,
+                "service": 2905643,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "T": {
+                "build": 36003072,
+                "history": 592,
+                "loop": 43388963,
+                "monitor": 4106379,
+                "peak": 1497222,
+                "service": 3008240,
+                "table": 78416,
+                "table_slots": 22583808
+              }
+            },
+            {
+              "B": {
+                "build": 7489760,
+                "history": 592,
+                "loop": 15363122,
+                "monitor": 5782202,
+                "peak": 1059169,
+                "service": 1831978,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "D": {
+                "build": 49410787,
+                "history": 592,
+                "loop": 58982910,
+                "monitor": 7380650,
+                "peak": 1069264,
+                "service": 1911565,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "M": {
+                "build": 49663170,
+                "history": 592,
+                "loop": 56725685,
+                "monitor": 4844356,
+                "peak": 1066089,
+                "service": 1936817,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "Q": {
+                "build": 7257247,
+                "history": 592,
+                "loop": 14999451,
+                "monitor": 5709101,
+                "peak": 1076695,
+                "service": 1771440,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "T": {
+                "build": 49200048,
+                "history": 592,
+                "loop": 55715188,
+                "monitor": 4352454,
+                "peak": 1044086,
+                "service": 1883904,
+                "table": 57928,
+                "table_slots": 18536960
+              }
+            },
+            {
+              "B": {
+                "build": 11052548,
+                "history": 592,
+                "loop": 18929950,
+                "monitor": 5891002,
+                "peak": 1061091,
+                "service": 1724158,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "D": {
+                "build": 29703057,
+                "history": 592,
+                "loop": 37076542,
+                "monitor": 5183406,
+                "peak": 1127761,
+                "service": 1918575,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "M": {
+                "build": 29657641,
+                "history": 592,
+                "loop": 36541345,
+                "monitor": 4718144,
+                "peak": 1095683,
+                "service": 1894497,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "Q": {
+                "build": 11318486,
+                "history": 592,
+                "loop": 19202927,
+                "monitor": 5857800,
+                "peak": 1082003,
+                "service": 1769405,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "T": {
+                "build": 29539930,
+                "history": 592,
+                "loop": 35907069,
+                "monitor": 4270831,
+                "peak": 1077747,
+                "service": 1828123,
+                "table": 57928,
+                "table_slots": 14829568
+              }
+            },
+            {
+              "B": {
+                "build": 9638069,
+                "history": 592,
+                "loop": 18330767,
+                "monitor": 5528293,
+                "peak": 1067321,
+                "service": 2900832,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "D": {
+                "build": 30992509,
+                "history": 592,
+                "loop": 39518502,
+                "monitor": 5152048,
+                "peak": 1062695,
+                "service": 3100077,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "M": {
+                "build": 31024422,
+                "history": 592,
+                "loop": 39017075,
+                "monitor": 4685921,
+                "peak": 1067551,
+                "service": 3033320,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "Q": {
+                "build": 9623458,
+                "history": 592,
+                "loop": 18332971,
+                "monitor": 5512806,
+                "peak": 1077677,
+                "service": 2923287,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "T": {
+                "build": 31200337,
+                "history": 592,
+                "loop": 38652482,
+                "monitor": 4119222,
+                "peak": 1072429,
+                "service": 3045949,
+                "table": 57928,
+                "table_slots": 16683264
+              }
+            },
+            {
+              "B": {
+                "build": 91364828,
+                "history": 592,
+                "loop": 100245794,
+                "monitor": 6127955,
+                "peak": 11510460,
+                "service": 2485235,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "D": {
+                "build": 637465525,
+                "history": 592,
+                "loop": 650005971,
+                "monitor": 9496535,
+                "peak": 11518301,
+                "service": 2690400,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "M": {
+                "build": 656404680,
+                "history": 592,
+                "loop": 666408221,
+                "monitor": 6737968,
+                "peak": 11820581,
+                "service": 2911494,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "Q": {
+                "build": 85857483,
+                "history": 592,
+                "loop": 94501110,
+                "monitor": 6017439,
+                "peak": 11795404,
+                "service": 2360051,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "T": {
+                "build": 627467132,
+                "history": 592,
+                "loop": 636557879,
+                "monitor": 5835090,
+                "peak": 11449889,
+                "service": 2899268,
+                "table": 689368,
+                "table_slots": 220597760
+              }
+            },
+            {
+              "B": {
+                "build": 150581620,
+                "history": 592,
+                "loop": 160199050,
+                "monitor": 6659476,
+                "peak": 12073599,
+                "service": 2661557,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "D": {
+                "build": 388700848,
+                "history": 592,
+                "loop": 398061176,
+                "monitor": 6266785,
+                "peak": 12231424,
+                "service": 2771423,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "M": {
+                "build": 388879595,
+                "history": 592,
+                "loop": 397881250,
+                "monitor": 5887424,
+                "peak": 11724198,
+                "service": 2800218,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "Q": {
+                "build": 140294088,
+                "history": 592,
+                "loop": 149425128,
+                "monitor": 6483019,
+                "peak": 12200188,
+                "service": 2370642,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "T": {
+                "build": 388464523,
+                "history": 592,
+                "loop": 396842671,
+                "monitor": 5274821,
+                "peak": 15848647,
+                "service": 2802141,
+                "table": 689368,
+                "table_slots": 176478208
+              }
+            },
+            {
+              "B": {
+                "build": 121440165,
+                "history": 592,
+                "loop": 131658662,
+                "monitor": 6054211,
+                "peak": 11772671,
+                "service": 3879968,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "D": {
+                "build": 417007399,
+                "history": 592,
+                "loop": 429458903,
+                "monitor": 6565711,
+                "peak": 16338858,
+                "service": 5569255,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "M": {
+                "build": 412102519,
+                "history": 592,
+                "loop": 423486430,
+                "monitor": 5999171,
+                "peak": 11979689,
+                "service": 5065894,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "Q": {
+                "build": 128426687,
+                "history": 592,
+                "loop": 139761603,
+                "monitor": 6118682,
+                "peak": 11779200,
+                "service": 4931536,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "T": {
+                "build": 416828780,
+                "history": 592,
+                "loop": 428064145,
+                "monitor": 5222983,
+                "peak": 16620207,
+                "service": 5695870,
+                "table": 689368,
+                "table_slots": 198537984
+              }
+            },
+            {
+              "B": {
+                "build": 74267926,
+                "history": 592,
+                "loop": 83076919,
+                "monitor": 6089873,
+                "peak": 10249379,
+                "service": 2442208,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "D": {
+                "build": 540689547,
+                "history": 592,
+                "loop": 552861639,
+                "monitor": 9353408,
+                "peak": 10236320,
+                "service": 2479731,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "M": {
+                "build": 550600435,
+                "history": 592,
+                "loop": 560269601,
+                "monitor": 6648214,
+                "peak": 10805519,
+                "service": 2670187,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "Q": {
+                "build": 79415509,
+                "history": 592,
+                "loop": 87966889,
+                "monitor": 6088544,
+                "peak": 15241962,
+                "service": 2195172,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "T": {
+                "build": 540888195,
+                "history": 592,
+                "loop": 549613247,
+                "monitor": 5786833,
+                "peak": 10119246,
+                "service": 2592874,
+                "table": 481392,
+                "table_slots": 154045440
+              }
+            },
+            {
+              "B": {
+                "build": 120607384,
+                "history": 592,
+                "loop": 129470251,
+                "monitor": 6477109,
+                "peak": 9818858,
+                "service": 2110745,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "D": {
+                "build": 324932733,
+                "history": 592,
+                "loop": 333824546,
+                "monitor": 6132373,
+                "peak": 10038826,
+                "service": 2446850,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "M": {
+                "build": 323891134,
+                "history": 592,
+                "loop": 332485499,
+                "monitor": 5823808,
+                "peak": 10085145,
+                "service": 2464007,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "Q": {
+                "build": 119695057,
+                "history": 592,
+                "loop": 128858498,
+                "monitor": 6690738,
+                "peak": 10126236,
+                "service": 2172056,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "T": {
+                "build": 331629128,
+                "history": 592,
+                "loop": 339943198,
+                "monitor": 5359371,
+                "peak": 10110974,
+                "service": 2645367,
+                "table": 481392,
+                "table_slots": 123236352
+              }
+            },
+            {
+              "B": {
+                "build": 104524324,
+                "history": 592,
+                "loop": 114642375,
+                "monitor": 6152784,
+                "peak": 10162540,
+                "service": 3682753,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "D": {
+                "build": 346915239,
+                "history": 592,
+                "loop": 357624506,
+                "monitor": 6271709,
+                "peak": 14389151,
+                "service": 4126484,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "M": {
+                "build": 342379601,
+                "history": 592,
+                "loop": 352761497,
+                "monitor": 5726323,
+                "peak": 10079827,
+                "service": 4348966,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "Q": {
+                "build": 104734068,
+                "history": 592,
+                "loop": 114774482,
+                "monitor": 5966159,
+                "peak": 9929673,
+                "service": 3793809,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "T": {
+                "build": 341720208,
+                "history": 592,
+                "loop": 351203285,
+                "monitor": 5023998,
+                "peak": 10294667,
+                "service": 4150723,
+                "table": 481392,
+                "table_slots": 138640896
+              }
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-17T16:39:17Z",
+      "digest": "sha256:53dee83259bfdc02d954aa619651bbae468075a22f997d742da3e5f1935140cf",
+      "expired": false,
+      "expires_at": "2027-03-17T16:37:48Z",
+      "id": 17139239133,
+      "members": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "boot": "b32f966ef20659b4129660aa8c36613ab058e62e55017ecd99454e05e0931de5",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "2d6ab5371b843b0fe3532bac26dbe108bd42d621b2172fb96e9052e997913b2c",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "60f6a88b543a8af197f7b3a5dceed32601984e86eb84b0b8a3c09962b80a5b4a",
+        "normal.cost": "f609eb45da50871392d593e9015f280258c59ab315dbe8eb84ddae21d9dfab55",
+        "normal.json": "45270b70969d5b26a1222e30da58eaeee3bc4b521eb9784feb4573894d416e1d",
+        "normal.phases": "a8d4d62f3c924844607c38c2dc46856e18163d8fbc7aa6cc31715f10a24bc7a6",
+        "optimized.cost": "f05798824f6c38ab55a62558ec36fba9ab910cc108f702cb9b14fdc31ffe4d39",
+        "optimized.json": "45270b70969d5b26a1222e30da58eaeee3bc4b521eb9784feb4573894d416e1d",
+        "optimized.phases": "1a3353f08aeeffecb74b272d520474d6c0b892b226eb260f35cdabb90d0dc7bb",
+        "source.lean": "cce3778beed6b447cb61f94adf55c9c949f54cdf643efeac907a9b07e3b1e7d1",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "name": "r85bq-r2-independent",
+      "size_in_bytes": 20961,
+      "updated_at": "2026-12-17T16:39:17Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17139239133",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "9f208b655230574c271adb4777a6c32ad68dda76",
+        "id": 50103343898,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17138768811/zip",
+      "cost": {
+        "lean.cost": "0.13 0.05 0.16 471152",
+        "normal.cost": "11.92 0.04 11.97 81676",
+        "optimized.cost": "12.01 0.05 12.07 84784"
+      },
+      "cpu": {
+        "normal.phases": {
+          "evaluator_ns": 11851055276,
+          "phases": [
+            {
+              "B": {
+                "build": 7666088,
+                "history": 288,
+                "loop": 13807866,
+                "monitor": 4616724,
+                "peak": 1130682,
+                "service": 1402971,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "D": {
+                "build": 53086108,
+                "history": 288,
+                "loop": 61425305,
+                "monitor": 6547390,
+                "peak": 1229612,
+                "service": 1659093,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "M": {
+                "build": 53611256,
+                "history": 288,
+                "loop": 60343789,
+                "monitor": 4962790,
+                "peak": 1253429,
+                "service": 1631728,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "Q": {
+                "build": 7818419,
+                "history": 288,
+                "loop": 13872713,
+                "monitor": 4401783,
+                "peak": 1193337,
+                "service": 1535426,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "T": {
+                "build": 53032264,
+                "history": 288,
+                "loop": 59151615,
+                "monitor": 4366012,
+                "peak": 1184866,
+                "service": 1618368,
+                "table": 91344,
+                "table_slots": 29230080
+              }
+            },
+            {
+              "B": {
+                "build": 11498540,
+                "history": 288,
+                "loop": 17600404,
+                "monitor": 4532815,
+                "peak": 1127651,
+                "service": 1450830,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "D": {
+                "build": 32312415,
+                "history": 288,
+                "loop": 39061448,
+                "monitor": 4948076,
+                "peak": 1292055,
+                "service": 1672928,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "M": {
+                "build": 32250493,
+                "history": 288,
+                "loop": 38444207,
+                "monitor": 4484524,
+                "peak": 1142125,
+                "service": 1583087,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "Q": {
+                "build": 11595524,
+                "history": 288,
+                "loop": 17609546,
+                "monitor": 4463952,
+                "peak": 1150176,
+                "service": 1435433,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "T": {
+                "build": 32114872,
+                "history": 288,
+                "loop": 37937552,
+                "monitor": 4081981,
+                "peak": 1215070,
+                "service": 1613477,
+                "table": 91344,
+                "table_slots": 23384064
+              }
+            },
+            {
+              "B": {
+                "build": 10577473,
+                "history": 288,
+                "loop": 17382217,
+                "monitor": 4340552,
+                "peak": 1220847,
+                "service": 2332049,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "D": {
+                "build": 32422236,
+                "history": 288,
+                "loop": 39739294,
+                "monitor": 4690810,
+                "peak": 1185326,
+                "service": 2502260,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "M": {
+                "build": 32930930,
+                "history": 288,
+                "loop": 40495155,
+                "monitor": 4704347,
+                "peak": 1138411,
+                "service": 2729368,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "Q": {
+                "build": 10782128,
+                "history": 288,
+                "loop": 18029415,
+                "monitor": 4594322,
+                "peak": 1114026,
+                "service": 2512715,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "T": {
+                "build": 32519345,
+                "history": 288,
+                "loop": 38972001,
+                "monitor": 3808613,
+                "peak": 1222940,
+                "service": 2522250,
+                "table": 91344,
+                "table_slots": 26307072
+              }
+            },
+            {
+              "B": {
+                "build": 6528092,
+                "history": 288,
+                "loop": 12616860,
+                "monitor": 4575615,
+                "peak": 879827,
+                "service": 1391123,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "D": {
+                "build": 42708907,
+                "history": 288,
+                "loop": 50843483,
+                "monitor": 6421466,
+                "peak": 955270,
+                "service": 1583347,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "M": {
+                "build": 43315978,
+                "history": 288,
+                "loop": 49887076,
+                "monitor": 4811115,
+                "peak": 1085517,
+                "service": 1614686,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "Q": {
+                "build": 6219253,
+                "history": 288,
+                "loop": 11993971,
+                "monitor": 4326274,
+                "peak": 889288,
+                "service": 1332043,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "T": {
+                "build": 43409402,
+                "history": 288,
+                "loop": 50003140,
+                "monitor": 4529692,
+                "peak": 1007886,
+                "service": 1909096,
+                "table": 77104,
+                "table_slots": 24673280
+              }
+            },
+            {
+              "B": {
+                "build": 9734684,
+                "history": 288,
+                "loop": 15869486,
+                "monitor": 4608530,
+                "peak": 986844,
+                "service": 1405542,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "D": {
+                "build": 26104275,
+                "history": 288,
+                "loop": 32425542,
+                "monitor": 4717585,
+                "peak": 918948,
+                "service": 1480752,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "M": {
+                "build": 29111436,
+                "history": 288,
+                "loop": 35523381,
+                "monitor": 4694306,
+                "peak": 929822,
+                "service": 1588594,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "Q": {
+                "build": 9561982,
+                "history": 288,
+                "loop": 15551881,
+                "monitor": 4498458,
+                "peak": 919040,
+                "service": 1358382,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "T": {
+                "build": 26115469,
+                "history": 288,
+                "loop": 31766836,
+                "monitor": 4058996,
+                "peak": 952236,
+                "service": 1469182,
+                "table": 77104,
+                "table_slots": 19738624
+              }
+            },
+            {
+              "B": {
+                "build": 8295023,
+                "history": 288,
+                "loop": 15229135,
+                "monitor": 4379239,
+                "peak": 889094,
+                "service": 2422318,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "D": {
+                "build": 26926502,
+                "history": 288,
+                "loop": 34617160,
+                "monitor": 4850377,
+                "peak": 927861,
+                "service": 2706023,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "M": {
+                "build": 27639023,
+                "history": 288,
+                "loop": 35212432,
+                "monitor": 4704967,
+                "peak": 958668,
+                "service": 2738386,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "Q": {
+                "build": 8602126,
+                "history": 288,
+                "loop": 15297401,
+                "monitor": 4311134,
+                "peak": 925157,
+                "service": 2263648,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "T": {
+                "build": 27009536,
+                "history": 288,
+                "loop": 33590289,
+                "monitor": 3971047,
+                "peak": 931739,
+                "service": 2487014,
+                "table": 77104,
+                "table_slots": 22205952
+              }
+            },
+            {
+              "B": {
+                "build": 6279165,
+                "history": 288,
+                "loop": 12488787,
+                "monitor": 4552452,
+                "peak": 933881,
+                "service": 1525994,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "D": {
+                "build": 47522355,
+                "history": 288,
+                "loop": 55798490,
+                "monitor": 6502897,
+                "peak": 4710787,
+                "service": 1629076,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "M": {
+                "build": 43330085,
+                "history": 288,
+                "loop": 49743930,
+                "monitor": 4806764,
+                "peak": 986621,
+                "service": 1472507,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "Q": {
+                "build": 6369576,
+                "history": 288,
+                "loop": 12356628,
+                "monitor": 4527945,
+                "peak": 956063,
+                "service": 1336016,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "T": {
+                "build": 43083385,
+                "history": 288,
+                "loop": 49171857,
+                "monitor": 4324347,
+                "peak": 1126675,
+                "service": 1628735,
+                "table": 78416,
+                "table_slots": 25093120
+              }
+            },
+            {
+              "B": {
+                "build": 9477027,
+                "history": 288,
+                "loop": 15479930,
+                "monitor": 4479028,
+                "peak": 952347,
+                "service": 1401532,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "D": {
+                "build": 25448062,
+                "history": 288,
+                "loop": 31592727,
+                "monitor": 4548545,
+                "peak": 994826,
+                "service": 1474011,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "M": {
+                "build": 25586820,
+                "history": 288,
+                "loop": 31501633,
+                "monitor": 4325335,
+                "peak": 939681,
+                "service": 1457680,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "Q": {
+                "build": 9449857,
+                "history": 288,
+                "loop": 15450389,
+                "monitor": 4487897,
+                "peak": 1003071,
+                "service": 1393517,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "T": {
+                "build": 26060305,
+                "history": 288,
+                "loop": 31992169,
+                "monitor": 4163402,
+                "peak": 1038701,
+                "service": 1636725,
+                "table": 78416,
+                "table_slots": 20074496
+              }
+            },
+            {
+              "B": {
+                "build": 8485618,
+                "history": 288,
+                "loop": 15949250,
+                "monitor": 4601204,
+                "peak": 956993,
+                "service": 2733400,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "D": {
+                "build": 27498215,
+                "history": 288,
+                "loop": 35095015,
+                "monitor": 4800613,
+                "peak": 1014194,
+                "service": 2663865,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "M": {
+                "build": 27562139,
+                "history": 288,
+                "loop": 35163239,
+                "monitor": 4704109,
+                "peak": 1053856,
+                "service": 2760500,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "Q": {
+                "build": 8197587,
+                "history": 288,
+                "loop": 15027106,
+                "monitor": 4333377,
+                "peak": 943882,
+                "service": 2371228,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "T": {
+                "build": 26810501,
+                "history": 288,
+                "loop": 33558341,
+                "monitor": 3943837,
+                "peak": 1067764,
+                "service": 2675732,
+                "table": 78416,
+                "table_slots": 22583808
+              }
+            },
+            {
+              "B": {
+                "build": 5318496,
+                "history": 288,
+                "loop": 11628323,
+                "monitor": 4825788,
+                "peak": 799524,
+                "service": 1357883,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "D": {
+                "build": 36324650,
+                "history": 288,
+                "loop": 44621697,
+                "monitor": 6554542,
+                "peak": 986051,
+                "service": 1606522,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "M": {
+                "build": 35455295,
+                "history": 288,
+                "loop": 41753914,
+                "monitor": 4691733,
+                "peak": 741354,
+                "service": 1473928,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "Q": {
+                "build": 5092741,
+                "history": 288,
+                "loop": 10992375,
+                "monitor": 4451008,
+                "peak": 744268,
+                "service": 1329602,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "T": {
+                "build": 35836807,
+                "history": 288,
+                "loop": 41605907,
+                "monitor": 4168104,
+                "peak": 743682,
+                "service": 1469528,
+                "table": 57928,
+                "table_slots": 18536960
+              }
+            },
+            {
+              "B": {
+                "build": 7934524,
+                "history": 288,
+                "loop": 13958874,
+                "monitor": 4516089,
+                "peak": 766302,
+                "service": 1392409,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "D": {
+                "build": 21647366,
+                "history": 288,
+                "loop": 27912140,
+                "monitor": 4602830,
+                "peak": 758916,
+                "service": 1538698,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "M": {
+                "build": 21902371,
+                "history": 288,
+                "loop": 28217418,
+                "monitor": 4608770,
+                "peak": 777815,
+                "service": 1578923,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "Q": {
+                "build": 8265204,
+                "history": 288,
+                "loop": 14620643,
+                "monitor": 4691455,
+                "peak": 795151,
+                "service": 1538770,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "T": {
+                "build": 21689699,
+                "history": 288,
+                "loop": 27329867,
+                "monitor": 3973347,
+                "peak": 763610,
+                "service": 1540977,
+                "table": 57928,
+                "table_slots": 14829568
+              }
+            },
+            {
+              "B": {
+                "build": 6869346,
+                "history": 288,
+                "loop": 13539498,
+                "monitor": 4241774,
+                "peak": 766297,
+                "service": 2309642,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "D": {
+                "build": 22616034,
+                "history": 288,
+                "loop": 29804764,
+                "monitor": 4615029,
+                "peak": 763601,
+                "service": 2450831,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "M": {
+                "build": 22590048,
+                "history": 288,
+                "loop": 29645885,
+                "monitor": 4459479,
+                "peak": 763199,
+                "service": 2474055,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "Q": {
+                "build": 6809494,
+                "history": 288,
+                "loop": 13374526,
+                "monitor": 4210151,
+                "peak": 765222,
+                "service": 2240054,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "T": {
+                "build": 22347844,
+                "history": 288,
+                "loop": 28898399,
+                "monitor": 3823580,
+                "peak": 777737,
+                "service": 2603885,
+                "table": 57928,
+                "table_slots": 16683264
+              }
+            },
+            {
+              "B": {
+                "build": 67293331,
+                "history": 288,
+                "loop": 74279983,
+                "monitor": 4665831,
+                "peak": 11007485,
+                "service": 2187179,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "D": {
+                "build": 472620582,
+                "history": 288,
+                "loop": 483889470,
+                "monitor": 8642130,
+                "peak": 10961740,
+                "service": 2385962,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "M": {
+                "build": 476044868,
+                "history": 288,
+                "loop": 485274271,
+                "monitor": 6639954,
+                "peak": 10918207,
+                "service": 2340098,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "Q": {
+                "build": 60577395,
+                "history": 288,
+                "loop": 67687155,
+                "monitor": 4718930,
+                "peak": 8343429,
+                "service": 2258789,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "T": {
+                "build": 467197666,
+                "history": 288,
+                "loop": 475272136,
+                "monitor": 5620225,
+                "peak": 14063960,
+                "service": 2228054,
+                "table": 689368,
+                "table_slots": 220597760
+              }
+            },
+            {
+              "B": {
+                "build": 109403106,
+                "history": 288,
+                "loop": 116583508,
+                "monitor": 5003313,
+                "peak": 10900351,
+                "service": 2037693,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "D": {
+                "build": 291153865,
+                "history": 288,
+                "loop": 299679093,
+                "monitor": 5752777,
+                "peak": 11431885,
+                "service": 2593592,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "M": {
+                "build": 283199502,
+                "history": 288,
+                "loop": 291368225,
+                "monitor": 5473480,
+                "peak": 10974986,
+                "service": 2519703,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "Q": {
+                "build": 103705676,
+                "history": 288,
+                "loop": 110938179,
+                "monitor": 5007906,
+                "peak": 11039609,
+                "service": 2081193,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "T": {
+                "build": 289343038,
+                "history": 288,
+                "loop": 296897277,
+                "monitor": 4887129,
+                "peak": 14765796,
+                "service": 2491388,
+                "table": 689368,
+                "table_slots": 176478208
+              }
+            },
+            {
+              "B": {
+                "build": 94541516,
+                "history": 288,
+                "loop": 102466689,
+                "monitor": 4647878,
+                "peak": 13948717,
+                "service": 3121630,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "D": {
+                "build": 302165272,
+                "history": 288,
+                "loop": 312097654,
+                "monitor": 5913913,
+                "peak": 11074773,
+                "service": 3829136,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "M": {
+                "build": 294889873,
+                "history": 288,
+                "loop": 304267397,
+                "monitor": 5553452,
+                "peak": 11079432,
+                "service": 3632643,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "Q": {
+                "build": 89334635,
+                "history": 288,
+                "loop": 97784112,
+                "monitor": 4786326,
+                "peak": 10609140,
+                "service": 3514717,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "T": {
+                "build": 300117478,
+                "history": 288,
+                "loop": 308832223,
+                "monitor": 4829792,
+                "peak": 10739469,
+                "service": 3689571,
+                "table": 689368,
+                "table_slots": 198537984
+              }
+            },
+            {
+              "B": {
+                "build": 53021094,
+                "history": 288,
+                "loop": 59475682,
+                "monitor": 4617354,
+                "peak": 9732712,
+                "service": 1711699,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "D": {
+                "build": 361361259,
+                "history": 288,
+                "loop": 371972225,
+                "monitor": 8398510,
+                "peak": 13242210,
+                "service": 2005376,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "M": {
+                "build": 353106574,
+                "history": 288,
+                "loop": 361833194,
+                "monitor": 6301860,
+                "peak": 12158464,
+                "service": 2224195,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "Q": {
+                "build": 46387792,
+                "history": 288,
+                "loop": 52821066,
+                "monitor": 4528759,
+                "peak": 6380576,
+                "service": 1779038,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "T": {
+                "build": 359862380,
+                "history": 288,
+                "loop": 367625996,
+                "monitor": 5363228,
+                "peak": 9659812,
+                "service": 2199467,
+                "table": 481392,
+                "table_slots": 154045440
+              }
+            },
+            {
+              "B": {
+                "build": 81043326,
+                "history": 288,
+                "loop": 87870154,
+                "monitor": 4889671,
+                "peak": 9681041,
+                "service": 1800438,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "D": {
+                "build": 215342834,
+                "history": 288,
+                "loop": 223134520,
+                "monitor": 5541608,
+                "peak": 9365325,
+                "service": 2079904,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "M": {
+                "build": 217598363,
+                "history": 288,
+                "loop": 225268651,
+                "monitor": 5326493,
+                "peak": 10303508,
+                "service": 2176255,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "Q": {
+                "build": 81857992,
+                "history": 288,
+                "loop": 88709636,
+                "monitor": 4934287,
+                "peak": 10422096,
+                "service": 1780769,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "T": {
+                "build": 221555873,
+                "history": 288,
+                "loop": 228483758,
+                "monitor": 4660405,
+                "peak": 9725827,
+                "service": 2101881,
+                "table": 481392,
+                "table_slots": 123236352
+              }
+            },
+            {
+              "B": {
+                "build": 70533629,
+                "history": 288,
+                "loop": 78287344,
+                "monitor": 4624308,
+                "peak": 9803867,
+                "service": 2992756,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "D": {
+                "build": 232916790,
+                "history": 288,
+                "loop": 242206138,
+                "monitor": 5694578,
+                "peak": 10316123,
+                "service": 3418987,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "M": {
+                "build": 226555505,
+                "history": 288,
+                "loop": 235994930,
+                "monitor": 5494172,
+                "peak": 10301063,
+                "service": 3769097,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "Q": {
+                "build": 70831985,
+                "history": 288,
+                "loop": 78682230,
+                "monitor": 4707187,
+                "peak": 10387711,
+                "service": 3006508,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "T": {
+                "build": 225661560,
+                "history": 288,
+                "loop": 234181882,
+                "monitor": 4699822,
+                "peak": 10319204,
+                "service": 3645200,
+                "table": 481392,
+                "table_slots": 138640896
+              }
+            }
+          ]
+        },
+        "optimized.phases": {
+          "evaluator_ns": 11809065833,
+          "phases": [
+            {
+              "B": {
+                "build": 7538283,
+                "history": 288,
+                "loop": 13541135,
+                "monitor": 4471260,
+                "peak": 1084388,
+                "service": 1412034,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "D": {
+                "build": 50989239,
+                "history": 288,
+                "loop": 58992018,
+                "monitor": 6375206,
+                "peak": 1167088,
+                "service": 1497097,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "M": {
+                "build": 50664420,
+                "history": 288,
+                "loop": 56965374,
+                "monitor": 4600414,
+                "peak": 1135303,
+                "service": 1563593,
+                "table": 91344,
+                "table_slots": 29230080
+              },
+              "Q": {
+                "build": 7378364,
+                "history": 288,
+                "loop": 13264030,
+                "monitor": 4371609,
+                "peak": 1104681,
+                "service": 1393446,
+                "table": 91344,
+                "table_slots": 29778144
+              },
+              "T": {
+                "build": 54178418,
+                "history": 288,
+                "loop": 60096878,
+                "monitor": 4216598,
+                "peak": 4158620,
+                "service": 1572032,
+                "table": 91344,
+                "table_slots": 29230080
+              }
+            },
+            {
+              "B": {
+                "build": 11462767,
+                "history": 288,
+                "loop": 17487560,
+                "monitor": 4504994,
+                "peak": 1133631,
+                "service": 1402582,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "D": {
+                "build": 30414352,
+                "history": 288,
+                "loop": 36520311,
+                "monitor": 4518585,
+                "peak": 1120318,
+                "service": 1468787,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "M": {
+                "build": 30457963,
+                "history": 288,
+                "loop": 36411603,
+                "monitor": 4356657,
+                "peak": 1112723,
+                "service": 1477496,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "Q": {
+                "build": 11399431,
+                "history": 288,
+                "loop": 17486158,
+                "monitor": 4523872,
+                "peak": 1113407,
+                "service": 1445998,
+                "table": 91344,
+                "table_slots": 23384064
+              },
+              "T": {
+                "build": 30590296,
+                "history": 288,
+                "loop": 36036467,
+                "monitor": 3855298,
+                "peak": 1183529,
+                "service": 1474854,
+                "table": 91344,
+                "table_slots": 23384064
+              }
+            },
+            {
+              "B": {
+                "build": 10096737,
+                "history": 288,
+                "loop": 16878874,
+                "monitor": 4261739,
+                "peak": 1230225,
+                "service": 2403425,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "D": {
+                "build": 31924772,
+                "history": 288,
+                "loop": 39174994,
+                "monitor": 4618335,
+                "peak": 1092645,
+                "service": 2511856,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "M": {
+                "build": 31930284,
+                "history": 288,
+                "loop": 38920621,
+                "monitor": 4324424,
+                "peak": 1142014,
+                "service": 2543222,
+                "table": 91344,
+                "table_slots": 26307072
+              },
+              "Q": {
+                "build": 10013526,
+                "history": 288,
+                "loop": 16819727,
+                "monitor": 4312182,
+                "peak": 1102266,
+                "service": 2376777,
+                "table": 91344,
+                "table_slots": 26855136
+              },
+              "T": {
+                "build": 32046923,
+                "history": 288,
+                "loop": 38428528,
+                "monitor": 3787991,
+                "peak": 1226393,
+                "service": 2472132,
+                "table": 91344,
+                "table_slots": 26307072
+              }
+            },
+            {
+              "B": {
+                "build": 6070270,
+                "history": 288,
+                "loop": 12053960,
+                "monitor": 4456147,
+                "peak": 862807,
+                "service": 1402609,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "D": {
+                "build": 41745998,
+                "history": 288,
+                "loop": 49648817,
+                "monitor": 6303656,
+                "peak": 946250,
+                "service": 1469649,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "M": {
+                "build": 41690422,
+                "history": 288,
+                "loop": 47947161,
+                "monitor": 4625180,
+                "peak": 949931,
+                "service": 1502242,
+                "table": 77104,
+                "table_slots": 24673280
+              },
+              "Q": {
+                "build": 6087969,
+                "history": 288,
+                "loop": 11938912,
+                "monitor": 4378834,
+                "peak": 860732,
+                "service": 1358021,
+                "table": 77104,
+                "table_slots": 25135904
+              },
+              "T": {
+                "build": 41740091,
+                "history": 288,
+                "loop": 47482999,
+                "monitor": 4187057,
+                "peak": 1033871,
+                "service": 1432243,
+                "table": 77104,
+                "table_slots": 24673280
+              }
+            },
+            {
+              "B": {
+                "build": 9340762,
+                "history": 288,
+                "loop": 15437028,
+                "monitor": 4533447,
+                "peak": 929969,
+                "service": 1444964,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "D": {
+                "build": 25078528,
+                "history": 288,
+                "loop": 31332748,
+                "monitor": 4645521,
+                "peak": 911600,
+                "service": 1480194,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "M": {
+                "build": 25196137,
+                "history": 288,
+                "loop": 31103058,
+                "monitor": 4351269,
+                "peak": 917566,
+                "service": 1436541,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "Q": {
+                "build": 9304259,
+                "history": 288,
+                "loop": 15343097,
+                "monitor": 4552393,
+                "peak": 890538,
+                "service": 1369177,
+                "table": 77104,
+                "table_slots": 19738624
+              },
+              "T": {
+                "build": 25164907,
+                "history": 288,
+                "loop": 30642860,
+                "monitor": 3929996,
+                "peak": 927773,
+                "service": 1428207,
+                "table": 77104,
+                "table_slots": 19738624
+              }
+            },
+            {
+              "B": {
+                "build": 8171275,
+                "history": 288,
+                "loop": 14875643,
+                "monitor": 4301239,
+                "peak": 893145,
+                "service": 2285686,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "D": {
+                "build": 26416865,
+                "history": 288,
+                "loop": 33576726,
+                "monitor": 4648768,
+                "peak": 902400,
+                "service": 2391522,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "M": {
+                "build": 26330513,
+                "history": 288,
+                "loop": 33272418,
+                "monitor": 4392630,
+                "peak": 885035,
+                "service": 2424949,
+                "table": 77104,
+                "table_slots": 22205952
+              },
+              "Q": {
+                "build": 8147927,
+                "history": 288,
+                "loop": 14877436,
+                "monitor": 4295861,
+                "peak": 884499,
+                "service": 2316861,
+                "table": 77104,
+                "table_slots": 22668576
+              },
+              "T": {
+                "build": 26382195,
+                "history": 288,
+                "loop": 32875298,
+                "monitor": 3916741,
+                "peak": 929927,
+                "service": 2455503,
+                "table": 77104,
+                "table_slots": 22205952
+              }
+            },
+            {
+              "B": {
+                "build": 6094194,
+                "history": 288,
+                "loop": 11963451,
+                "monitor": 4390954,
+                "peak": 930650,
+                "service": 1359643,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "D": {
+                "build": 45469998,
+                "history": 288,
+                "loop": 53338304,
+                "monitor": 6252830,
+                "peak": 4786949,
+                "service": 1484108,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "M": {
+                "build": 42090365,
+                "history": 288,
+                "loop": 48362399,
+                "monitor": 4625754,
+                "peak": 944552,
+                "service": 1509898,
+                "table": 78416,
+                "table_slots": 25093120
+              },
+              "Q": {
+                "build": 6094637,
+                "history": 288,
+                "loop": 11791048,
+                "monitor": 4244587,
+                "peak": 931590,
+                "service": 1332833,
+                "table": 78416,
+                "table_slots": 25563616
+              },
+              "T": {
+                "build": 41639754,
+                "history": 288,
+                "loop": 47212654,
+                "monitor": 3994613,
+                "peak": 952126,
+                "service": 1451552,
+                "table": 78416,
+                "table_slots": 25093120
+              }
+            },
+            {
+              "B": {
+                "build": 9291891,
+                "history": 288,
+                "loop": 15202179,
+                "monitor": 4415153,
+                "peak": 956510,
+                "service": 1375366,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "D": {
+                "build": 25041272,
+                "history": 288,
+                "loop": 31087772,
+                "monitor": 4498308,
+                "peak": 967274,
+                "service": 1424875,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "M": {
+                "build": 24977404,
+                "history": 288,
+                "loop": 30765351,
+                "monitor": 4230585,
+                "peak": 965001,
+                "service": 1440812,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "Q": {
+                "build": 9302183,
+                "history": 288,
+                "loop": 15170167,
+                "monitor": 4400782,
+                "peak": 967606,
+                "service": 1346361,
+                "table": 78416,
+                "table_slots": 20074496
+              },
+              "T": {
+                "build": 24979754,
+                "history": 288,
+                "loop": 30337095,
+                "monitor": 3816461,
+                "peak": 1013231,
+                "service": 1419051,
+                "table": 78416,
+                "table_slots": 20074496
+              }
+            },
+            {
+              "B": {
+                "build": 8090596,
+                "history": 288,
+                "loop": 14699487,
+                "monitor": 4235546,
+                "peak": 933806,
+                "service": 2254850,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "D": {
+                "build": 26188644,
+                "history": 288,
+                "loop": 33259298,
+                "monitor": 4529251,
+                "peak": 921705,
+                "service": 2418992,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "M": {
+                "build": 26324570,
+                "history": 288,
+                "loop": 33058424,
+                "monitor": 4254132,
+                "peak": 1056856,
+                "service": 2357255,
+                "table": 78416,
+                "table_slots": 22583808
+              },
+              "Q": {
+                "build": 8125840,
+                "history": 288,
+                "loop": 14775262,
+                "monitor": 4262939,
+                "peak": 926934,
+                "service": 2268291,
+                "table": 78416,
+                "table_slots": 23054304
+              },
+              "T": {
+                "build": 26179781,
+                "history": 288,
+                "loop": 32425588,
+                "monitor": 3715565,
+                "peak": 1066788,
+                "service": 2409193,
+                "table": 78416,
+                "table_slots": 22583808
+              }
+            },
+            {
+              "B": {
+                "build": 5078489,
+                "history": 288,
+                "loop": 10848148,
+                "monitor": 4309152,
+                "peak": 727099,
+                "service": 1334553,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "D": {
+                "build": 34548431,
+                "history": 288,
+                "loop": 42282700,
+                "monitor": 6159692,
+                "peak": 745372,
+                "service": 1449662,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "M": {
+                "build": 34717415,
+                "history": 288,
+                "loop": 40816373,
+                "monitor": 4488066,
+                "peak": 755376,
+                "service": 1488958,
+                "table": 57928,
+                "table_slots": 18536960
+              },
+              "Q": {
+                "build": 5038607,
+                "history": 288,
+                "loop": 10740086,
+                "monitor": 4253372,
+                "peak": 720094,
+                "service": 1324762,
+                "table": 57928,
+                "table_slots": 18884528
+              },
+              "T": {
+                "build": 34435610,
+                "history": 288,
+                "loop": 39978651,
+                "monitor": 3968920,
+                "peak": 747530,
+                "service": 1452087,
+                "table": 57928,
+                "table_slots": 18536960
+              }
+            },
+            {
+              "B": {
+                "build": 7827543,
+                "history": 288,
+                "loop": 13674408,
+                "monitor": 4379339,
+                "peak": 741977,
+                "service": 1351210,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "D": {
+                "build": 20863364,
+                "history": 288,
+                "loop": 26890209,
+                "monitor": 4501778,
+                "peak": 777249,
+                "service": 1403385,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "M": {
+                "build": 20856750,
+                "history": 288,
+                "loop": 26666523,
+                "monitor": 4244785,
+                "peak": 765603,
+                "service": 1445083,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "Q": {
+                "build": 7863936,
+                "history": 288,
+                "loop": 13712068,
+                "monitor": 4358347,
+                "peak": 755690,
+                "service": 1372149,
+                "table": 57928,
+                "table_slots": 14829568
+              },
+              "T": {
+                "build": 20891579,
+                "history": 288,
+                "loop": 26252918,
+                "monitor": 3786640,
+                "peak": 777076,
+                "service": 1451050,
+                "table": 57928,
+                "table_slots": 14829568
+              }
+            },
+            {
+              "B": {
+                "build": 6806159,
+                "history": 288,
+                "loop": 13337629,
+                "monitor": 4126146,
+                "peak": 751753,
+                "service": 2272520,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "D": {
+                "build": 21908245,
+                "history": 288,
+                "loop": 28921153,
+                "monitor": 4467117,
+                "peak": 722150,
+                "service": 2416074,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "M": {
+                "build": 21895730,
+                "history": 288,
+                "loop": 28623438,
+                "monitor": 4203122,
+                "peak": 730805,
+                "service": 2403161,
+                "table": 57928,
+                "table_slots": 16683264
+              },
+              "Q": {
+                "build": 6776091,
+                "history": 288,
+                "loop": 13352431,
+                "monitor": 4180950,
+                "peak": 746588,
+                "service": 2277910,
+                "table": 57928,
+                "table_slots": 17030832
+              },
+              "T": {
+                "build": 21942566,
+                "history": 288,
+                "loop": 28145821,
+                "monitor": 3666817,
+                "peak": 761597,
+                "service": 2416330,
+                "table": 57928,
+                "table_slots": 16683264
+              }
+            },
+            {
+              "B": {
+                "build": 67885139,
+                "history": 288,
+                "loop": 74862912,
+                "monitor": 4771134,
+                "peak": 11491453,
+                "service": 2051318,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "D": {
+                "build": 480380180,
+                "history": 288,
+                "loop": 491808503,
+                "monitor": 8759558,
+                "peak": 11794522,
+                "service": 2420309,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "M": {
+                "build": 479480062,
+                "history": 288,
+                "loop": 488993154,
+                "monitor": 6806797,
+                "peak": 11087117,
+                "service": 2460772,
+                "table": 689368,
+                "table_slots": 220597760
+              },
+              "Q": {
+                "build": 60617397,
+                "history": 288,
+                "loop": 67432148,
+                "monitor": 4680340,
+                "peak": 8387620,
+                "service": 2000019,
+                "table": 689368,
+                "table_slots": 224733968
+              },
+              "T": {
+                "build": 475588844,
+                "history": 288,
+                "loop": 484027783,
+                "monitor": 5915159,
+                "peak": 14529545,
+                "service": 2273851,
+                "table": 689368,
+                "table_slots": 220597760
+              }
+            },
+            {
+              "B": {
+                "build": 110344173,
+                "history": 288,
+                "loop": 117766909,
+                "monitor": 5105519,
+                "peak": 11463263,
+                "service": 2175229,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "D": {
+                "build": 291815094,
+                "history": 288,
+                "loop": 300256872,
+                "monitor": 5784959,
+                "peak": 11078221,
+                "service": 2455936,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "M": {
+                "build": 284960470,
+                "history": 288,
+                "loop": 293153923,
+                "monitor": 5575209,
+                "peak": 11308986,
+                "service": 2442322,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "Q": {
+                "build": 103149360,
+                "history": 288,
+                "loop": 110361223,
+                "monitor": 5040790,
+                "peak": 10833645,
+                "service": 2017558,
+                "table": 689368,
+                "table_slots": 176478208
+              },
+              "T": {
+                "build": 289735687,
+                "history": 288,
+                "loop": 297131480,
+                "monitor": 4817826,
+                "peak": 14422868,
+                "service": 2401811,
+                "table": 689368,
+                "table_slots": 176478208
+              }
+            },
+            {
+              "B": {
+                "build": 95586033,
+                "history": 288,
+                "loop": 103879115,
+                "monitor": 4756813,
+                "peak": 13839228,
+                "service": 3396249,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "D": {
+                "build": 303939988,
+                "history": 288,
+                "loop": 314263961,
+                "monitor": 6032186,
+                "peak": 11769704,
+                "service": 4103635,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "M": {
+                "build": 297383195,
+                "history": 288,
+                "loop": 307338510,
+                "monitor": 5649509,
+                "peak": 11608608,
+                "service": 4103954,
+                "table": 689368,
+                "table_slots": 198537984
+              },
+              "Q": {
+                "build": 90412844,
+                "history": 288,
+                "loop": 98658166,
+                "monitor": 4699763,
+                "peak": 11305532,
+                "service": 3386036,
+                "table": 689368,
+                "table_slots": 202674192
+              },
+              "T": {
+                "build": 302770326,
+                "history": 288,
+                "loop": 311779029,
+                "monitor": 4817747,
+                "peak": 11083893,
+                "service": 3988451,
+                "table": 689368,
+                "table_slots": 198537984
+              }
+            },
+            {
+              "B": {
+                "build": 52981787,
+                "history": 288,
+                "loop": 59543644,
+                "monitor": 4680412,
+                "peak": 9709038,
+                "service": 1752372,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "D": {
+                "build": 362228070,
+                "history": 288,
+                "loop": 372777015,
+                "monitor": 8158137,
+                "peak": 13112421,
+                "service": 2162542,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "M": {
+                "build": 357832547,
+                "history": 288,
+                "loop": 366516046,
+                "monitor": 6263864,
+                "peak": 13785453,
+                "service": 2203707,
+                "table": 481392,
+                "table_slots": 154045440
+              },
+              "Q": {
+                "build": 46428829,
+                "history": 288,
+                "loop": 52947665,
+                "monitor": 4579188,
+                "peak": 6353960,
+                "service": 1811285,
+                "table": 481392,
+                "table_slots": 156933792
+              },
+              "T": {
+                "build": 360864297,
+                "history": 288,
+                "loop": 368521028,
+                "monitor": 5375406,
+                "peak": 9697933,
+                "service": 2064897,
+                "table": 481392,
+                "table_slots": 154045440
+              }
+            },
+            {
+              "B": {
+                "build": 81621888,
+                "history": 288,
+                "loop": 88538090,
+                "monitor": 4903127,
+                "peak": 10458813,
+                "service": 1871312,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "D": {
+                "build": 217018535,
+                "history": 288,
+                "loop": 225071453,
+                "monitor": 5635687,
+                "peak": 10407880,
+                "service": 2245631,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "M": {
+                "build": 217770715,
+                "history": 288,
+                "loop": 225684123,
+                "monitor": 5429144,
+                "peak": 10502601,
+                "service": 2308757,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "Q": {
+                "build": 81838339,
+                "history": 288,
+                "loop": 88879414,
+                "monitor": 4989656,
+                "peak": 10519696,
+                "service": 1913952,
+                "table": 481392,
+                "table_slots": 123236352
+              },
+              "T": {
+                "build": 223230717,
+                "history": 288,
+                "loop": 230478568,
+                "monitor": 4750354,
+                "peak": 10168005,
+                "service": 2324473,
+                "table": 481392,
+                "table_slots": 123236352
+              }
+            },
+            {
+              "B": {
+                "build": 70709261,
+                "history": 288,
+                "loop": 78627910,
+                "monitor": 4628157,
+                "peak": 9887337,
+                "service": 3150375,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "D": {
+                "build": 233368988,
+                "history": 288,
+                "loop": 242842470,
+                "monitor": 5790099,
+                "peak": 10339576,
+                "service": 3506304,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "M": {
+                "build": 226695924,
+                "history": 288,
+                "loop": 236440425,
+                "monitor": 5554507,
+                "peak": 9994955,
+                "service": 4015834,
+                "table": 481392,
+                "table_slots": 138640896
+              },
+              "Q": {
+                "build": 71161515,
+                "history": 288,
+                "loop": 79171120,
+                "monitor": 4651443,
+                "peak": 10476023,
+                "service": 3222380,
+                "table": 481392,
+                "table_slots": 141529248
+              },
+              "T": {
+                "build": 227578280,
+                "history": 288,
+                "loop": 236315487,
+                "monitor": 4689615,
+                "peak": 10602634,
+                "service": 3870336,
+                "table": 481392,
+                "table_slots": 138640896
+              }
+            }
+          ]
+        }
+      },
+      "created_at": "2026-12-17T16:39:04Z",
+      "digest": "sha256:93d2845dbe633011e3eb445eb80eede2e97f4ec3721758bd7122792be22ce114",
+      "expired": false,
+      "expires_at": "2027-03-17T16:37:48Z",
+      "id": 17138768811,
+      "members": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "boot": "5f606ecbe93751f43accd1eb9c6198f007b83d495dfc2ea4c81b98c905ec6a37",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "2d6ab5371b843b0fe3532bac26dbe108bd42d621b2172fb96e9052e997913b2c",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "4b2af70867866fc794ff39615bd170707bb1a92e57d55547cb75f388d06c1c2b",
+        "normal.cost": "e082baa9f048e24fc61f2f5c2b76c488d1eabe04b43dec28916d5d5b8312bd98",
+        "normal.json": "45270b70969d5b26a1222e30da58eaeee3bc4b521eb9784feb4573894d416e1d",
+        "normal.phases": "0d71193716122abf0f093aea5e701d8ee91ff5183f4d411c2b3f5db935ad044b",
+        "optimized.cost": "6db7d28206485f838e446f077e7514cae9654c2efa9e7a2a45bff3693b244df7",
+        "optimized.json": "45270b70969d5b26a1222e30da58eaeee3bc4b521eb9784feb4573894d416e1d",
+        "optimized.phases": "78b32b0ae1b4d9147eb557d39dd4320d04cb9deb8f9ff64e2a5687a906fbcf06",
+        "source.lean": "cce3778beed6b447cb61f94adf55c9c949f54cdf643efeac907a9b07e3b1e7d1",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "name": "r85bq-r2-sandbox",
+      "size_in_bytes": 20882,
+      "updated_at": "2026-12-17T16:39:04Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17138768811",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "9f208b655230574c271adb4777a6c32ad68dda76",
+        "id": 50103343898,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": true,
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 154480523410,
+      "name": "independent"
+    },
+    {
+      "conclusion": "success",
+      "id": 154480524004,
+      "name": "sandbox"
+    }
+  ],
+  "lean_log": [
+    "'R85BQ.baseline' does not depend on any axioms",
+    "'R85BQ.lend' does not depend on any axioms",
+    "'R85BQ.blocked' does not depend on any axioms",
+    "'R85BQ.reuse' does not depend on any axioms",
+    "'R85BQ.omission' depends on axioms: [propext]",
+    "'R85BQ.staleHold' does not depend on any axioms"
+  ],
+  "output": "45270b70969d5b26a1222e30da58eaeee3bc4b521eb9784feb4573894d416e1d",
+  "prereg": "d712fc111f99d7fcc5b496d6d47ccd111d3e6271",
+  "result": "success",
+  "root": "7d859e636596344063c086f2beddc46d89498042",
+  "run_id": 50103343898,
+  "schema": "R85BQ-r2",
+  "target": "9f208b655230574c271adb4777a6c32ad68dda76"
+}

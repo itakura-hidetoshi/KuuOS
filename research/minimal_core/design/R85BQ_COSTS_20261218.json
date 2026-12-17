@@ -1,0 +1,682 @@
+{
+  "r85bq-r2-independent_normal.phases": {
+    "all": {
+      "T": {
+        "cpu_ms": 3266.109145,
+        "monitor_ms": 84.450289,
+        "build_ms": 3128.924004,
+        "service_ms": 47.466352,
+        "peak_ms": 16.495671,
+        "table_byte_slots": 1274876928
+      },
+      "D": {
+        "cpu_ms": 3323.959777,
+        "monitor_ms": 116.266774,
+        "build_ms": 3155.607647,
+        "service_ms": 46.723604,
+        "peak_ms": 15.994594,
+        "table_byte_slots": 1274876928
+      },
+      "M": {
+        "cpu_ms": 3309.497628,
+        "monitor_ms": 94.981262,
+        "build_ms": 3161.35658,
+        "service_ms": 47.810414,
+        "peak_ms": 11.966299,
+        "table_byte_slots": 1274876928
+      },
+      "B": {
+        "cpu_ms": 939.483244,
+        "monitor_ms": 105.813266,
+        "build_ms": 785.678787,
+        "service_ms": 43.190757,
+        "peak_ms": 11.755735,
+        "table_byte_slots": 1292583552
+      },
+      "Q": {
+        "cpu_ms": 941.769628,
+        "monitor_ms": 107.089829,
+        "build_ms": 786.192474,
+        "service_ms": 43.627193,
+        "peak_ms": 13.631982,
+        "table_byte_slots": 1292583552
+      }
+    },
+    "sync": {
+      "T": {
+        "cpu_ms": 1433.256504,
+        "monitor_ms": 29.493315,
+        "build_ms": 1389.192849,
+        "service_ms": 12.749938,
+        "peak_ms": 11.483028,
+        "table_byte_slots": 472176640
+      },
+      "D": {
+        "cpu_ms": 1468.369603,
+        "monitor_ms": 48.725828,
+        "build_ms": 1404.957052,
+        "service_ms": 12.814478,
+        "peak_ms": 11.600013,
+        "table_byte_slots": 472176640
+      },
+      "M": {
+        "cpu_ms": 1457.197376,
+        "monitor_ms": 32.57964,
+        "build_ms": 1410.000608,
+        "service_ms": 12.781793,
+        "peak_ms": 11.421347,
+        "table_byte_slots": 472176640
+      },
+      "B": {
+        "cpu_ms": 250.279389,
+        "monitor_ms": 35.229112,
+        "build_ms": 200.754682,
+        "service_ms": 12.726113,
+        "peak_ms": 11.703697,
+        "table_byte_slots": 481029952
+      },
+      "Q": {
+        "cpu_ms": 247.342259,
+        "monitor_ms": 35.915581,
+        "build_ms": 197.61633,
+        "service_ms": 12.209075,
+        "peak_ms": 13.631982,
+        "table_byte_slots": 481029952
+      }
+    },
+    "stagger": {
+      "T": {
+        "cpu_ms": 889.667119,
+        "monitor_ms": 27.456825,
+        "build_ms": 847.859911,
+        "service_ms": 12.650493,
+        "peak_ms": 16.218518,
+        "table_byte_slots": 377741312
+      },
+      "D": {
+        "cpu_ms": 903.707036,
+        "monitor_ms": 33.559192,
+        "build_ms": 855.560692,
+        "service_ms": 12.8714,
+        "peak_ms": 11.701274,
+        "table_byte_slots": 377741312
+      },
+      "M": {
+        "cpu_ms": 897.694325,
+        "monitor_ms": 31.001823,
+        "build_ms": 852.243798,
+        "service_ms": 12.725405,
+        "peak_ms": 11.752941,
+        "table_byte_slots": 377741312
+      },
+      "B": {
+        "cpu_ms": 364.675307,
+        "monitor_ms": 36.764025,
+        "build_ms": 314.811091,
+        "service_ms": 11.489535,
+        "peak_ms": 11.418443,
+        "table_byte_slots": 377741312
+      },
+      "Q": {
+        "cpu_ms": 364.726051,
+        "monitor_ms": 37.22296,
+        "build_ms": 314.352425,
+        "service_ms": 11.526428,
+        "peak_ms": 11.874132,
+        "table_byte_slots": 377741312
+      }
+    },
+    "mixed": {
+      "T": {
+        "cpu_ms": 943.185522,
+        "monitor_ms": 27.500149,
+        "build_ms": 891.871244,
+        "service_ms": 22.065921,
+        "peak_ms": 16.495671,
+        "table_byte_slots": 424958976
+      },
+      "D": {
+        "cpu_ms": 951.883138,
+        "monitor_ms": 33.981754,
+        "build_ms": 895.089903,
+        "service_ms": 21.037726,
+        "peak_ms": 15.994594,
+        "table_byte_slots": 424958976
+      },
+      "M": {
+        "cpu_ms": 954.605927,
+        "monitor_ms": 31.399799,
+        "build_ms": 899.112174,
+        "service_ms": 22.303216,
+        "peak_ms": 11.966299,
+        "table_byte_slots": 424958976
+      },
+      "B": {
+        "cpu_ms": 324.528548,
+        "monitor_ms": 33.820129,
+        "build_ms": 270.113014,
+        "service_ms": 18.975109,
+        "peak_ms": 11.755735,
+        "table_byte_slots": 433812288
+      },
+      "Q": {
+        "cpu_ms": 329.701318,
+        "monitor_ms": 33.951288,
+        "build_ms": 274.223719,
+        "service_ms": 19.89169,
+        "peak_ms": 11.442779,
+        "table_byte_slots": 433812288
+      }
+    }
+  },
+  "r85bq-r2-independent_optimized.phases": {
+    "all": {
+      "T": {
+        "cpu_ms": 3295.754378,
+        "monitor_ms": 84.228747,
+        "build_ms": 3157.723248,
+        "service_ms": 48.564741,
+        "peak_ms": 16.620207,
+        "table_byte_slots": 1274876928
+      },
+      "D": {
+        "cpu_ms": 3355.985468,
+        "monitor_ms": 118.022889,
+        "build_ms": 3183.424997,
+        "service_ms": 49.184439,
+        "peak_ms": 16.338858,
+        "table_byte_slots": 1274876928
+      },
+      "M": {
+        "cpu_ms": 3335.503115,
+        "monitor_ms": 94.684697,
+        "build_ms": 3187.200427,
+        "service_ms": 48.342014,
+        "peak_ms": 11.979689,
+        "table_byte_slots": 1274876928
+      },
+      "B": {
+        "cpu_ms": 951.746626,
+        "monitor_ms": 107.757478,
+        "build_ms": 795.561391,
+        "service_ms": 43.548153,
+        "peak_ms": 12.073599,
+        "table_byte_slots": 1292583552
+      },
+      "Q": {
+        "cpu_ms": 944.770385,
+        "monitor_ms": 106.034865,
+        "build_ms": 789.900684,
+        "service_ms": 43.992116,
+        "peak_ms": 15.241962,
+        "table_byte_slots": 1292583552
+      }
+    },
+    "sync": {
+      "T": {
+        "cpu_ms": 1441.429045,
+        "monitor_ms": 29.484147,
+        "build_ms": 1396.794539,
+        "service_ms": 13.320733,
+        "peak_ms": 11.449889,
+        "table_byte_slots": 472176640
+      },
+      "D": {
+        "cpu_ms": 1473.3726,
+        "monitor_ms": 48.753546,
+        "build_ms": 1409.71457,
+        "service_ms": 13.074617,
+        "peak_ms": 11.518301,
+        "table_byte_slots": 472176640
+      },
+      "M": {
+        "cpu_ms": 1485.059679,
+        "monitor_ms": 32.940697,
+        "build_ms": 1436.77809,
+        "service_ms": 13.508774,
+        "peak_ms": 11.820581,
+        "table_byte_slots": 472176640
+      },
+      "B": {
+        "cpu_ms": 250.191788,
+        "monitor_ms": 35.984309,
+        "build_ms": 200.247743,
+        "service_ms": 12.356382,
+        "peak_ms": 11.51046,
+        "table_byte_slots": 481029952
+      },
+      "Q": {
+        "cpu_ms": 247.483803,
+        "monitor_ms": 34.988992,
+        "build_ms": 199.142285,
+        "service_ms": 11.7695,
+        "peak_ms": 15.241962,
+        "table_byte_slots": 481029952
+      }
+    },
+    "stagger": {
+      "T": {
+        "cpu_ms": 899.880784,
+        "monitor_ms": 27.768086,
+        "build_ms": 857.509951,
+        "service_ms": 12.921789,
+        "peak_ms": 15.848647,
+        "table_byte_slots": 377741312
+      },
+      "D": {
+        "cpu_ms": 900.033912,
+        "monitor_ms": 33.359915,
+        "build_ms": 852.133964,
+        "service_ms": 12.81583,
+        "peak_ms": 12.231424,
+        "table_byte_slots": 377741312
+      },
+      "M": {
+        "cpu_ms": 897.151758,
+        "monitor_ms": 31.105708,
+        "build_ms": 851.350913,
+        "service_ms": 12.979076,
+        "peak_ms": 11.724198,
+        "table_byte_slots": 377741312
+      },
+      "B": {
+        "cpu_ms": 374.870276,
+        "monitor_ms": 37.308682,
+        "build_ms": 323.883854,
+        "service_ms": 12.048778,
+        "peak_ms": 12.073599,
+        "table_byte_slots": 377741312
+      },
+      "Q": {
+        "cpu_ms": 362.18299,
+        "monitor_ms": 36.724372,
+        "build_ms": 312.106607,
+        "service_ms": 11.7285,
+        "peak_ms": 12.200188,
+        "table_byte_slots": 377741312
+      }
+    },
+    "mixed": {
+      "T": {
+        "cpu_ms": 954.444549,
+        "monitor_ms": 26.976514,
+        "build_ms": 903.418758,
+        "service_ms": 22.322219,
+        "peak_ms": 16.620207,
+        "table_byte_slots": 424958976
+      },
+      "D": {
+        "cpu_ms": 982.578956,
+        "monitor_ms": 35.909428,
+        "build_ms": 921.576463,
+        "service_ms": 23.293992,
+        "peak_ms": 16.338858,
+        "table_byte_slots": 424958976
+      },
+      "M": {
+        "cpu_ms": 953.291678,
+        "monitor_ms": 30.638292,
+        "build_ms": 899.071424,
+        "service_ms": 21.854164,
+        "peak_ms": 11.979689,
+        "table_byte_slots": 424958976
+      },
+      "B": {
+        "cpu_ms": 326.684562,
+        "monitor_ms": 34.464487,
+        "build_ms": 271.429794,
+        "service_ms": 19.142993,
+        "peak_ms": 11.772671,
+        "table_byte_slots": 433812288
+      },
+      "Q": {
+        "cpu_ms": 335.103592,
+        "monitor_ms": 34.321501,
+        "build_ms": 278.651792,
+        "service_ms": 20.494116,
+        "peak_ms": 11.7792,
+        "table_byte_slots": 433812288
+      }
+    }
+  },
+  "r85bq-r2-sandbox_normal.phases": {
+    "all": {
+      "T": {
+        "cpu_ms": 2375.271245,
+        "monitor_ms": 79.273559,
+        "build_ms": 2253.767424,
+        "service_ms": 39.53053,
+        "peak_ms": 14.765796,
+        "table_byte_slots": 1274876928
+      },
+      "D": {
+        "cpu_ms": 2415.916165,
+        "monitor_ms": 103.743676,
+        "build_ms": 2270.177727,
+        "service_ms": 39.280363,
+        "peak_ms": 13.24221,
+        "table_byte_slots": 1274876928
+      },
+      "M": {
+        "cpu_ms": 2379.938727,
+        "monitor_ms": 90.74765,
+        "build_ms": 2246.680559,
+        "service_ms": 39.765433,
+        "peak_ms": 12.158464,
+        "table_byte_slots": 1274876928
+      },
+      "B": {
+        "cpu_ms": 694.51399,
+        "monitor_ms": 82.718165,
+        "build_ms": 574.500078,
+        "service_ms": 34.977088,
+        "peak_ms": 13.948717,
+        "table_byte_slots": 1292583552
+      },
+      "Q": {
+        "cpu_ms": 670.798972,
+        "monitor_ms": 81.981151,
+        "build_ms": 551.459366,
+        "service_ms": 35.067848,
+        "peak_ms": 11.039609,
+        "table_byte_slots": 1292583552
+      }
+    },
+    "sync": {
+      "T": {
+        "cpu_ms": 1042.830651,
+        "monitor_ms": 28.371608,
+        "build_ms": 1002.421904,
+        "service_ms": 11.053248,
+        "peak_ms": 14.06396,
+        "table_byte_slots": 472176640
+      },
+      "D": {
+        "cpu_ms": 1068.55067,
+        "monitor_ms": 43.066935,
+        "build_ms": 1013.623861,
+        "service_ms": 10.869376,
+        "peak_ms": 13.24221,
+        "table_byte_slots": 472176640
+      },
+      "M": {
+        "cpu_ms": 1048.836174,
+        "monitor_ms": 32.214216,
+        "build_ms": 1004.864056,
+        "service_ms": 10.757142,
+        "peak_ms": 12.158464,
+        "table_byte_slots": 472176640
+      },
+      "B": {
+        "cpu_ms": 184.297501,
+        "monitor_ms": 27.853764,
+        "build_ms": 146.106266,
+        "service_ms": 9.576849,
+        "peak_ms": 11.007485,
+        "table_byte_slots": 481029952
+      },
+      "Q": {
+        "cpu_ms": 169.723908,
+        "monitor_ms": 26.954699,
+        "build_ms": 132.465176,
+        "service_ms": 9.570914,
+        "peak_ms": 8.343429,
+        "table_byte_slots": 481029952
+      }
+    },
+    "stagger": {
+      "T": {
+        "cpu_ms": 654.407459,
+        "monitor_ms": 25.82526,
+        "build_ms": 616.879256,
+        "service_ms": 10.85363,
+        "peak_ms": 14.765796,
+        "table_byte_slots": 377741312
+      },
+      "D": {
+        "cpu_ms": 653.80547,
+        "monitor_ms": 30.111421,
+        "build_ms": 612.008817,
+        "service_ms": 10.839885,
+        "peak_ms": 11.431885,
+        "table_byte_slots": 377741312
+      },
+      "M": {
+        "cpu_ms": 650.323515,
+        "monitor_ms": 28.912908,
+        "build_ms": 609.648985,
+        "service_ms": 10.904242,
+        "peak_ms": 10.974986,
+        "table_byte_slots": 377741312
+      },
+      "B": {
+        "cpu_ms": 267.362356,
+        "monitor_ms": 28.029446,
+        "build_ms": 229.091207,
+        "service_ms": 9.488444,
+        "peak_ms": 10.900351,
+        "table_byte_slots": 377741312
+      },
+      "Q": {
+        "cpu_ms": 262.880274,
+        "monitor_ms": 28.083955,
+        "build_ms": 224.436235,
+        "service_ms": 9.588064,
+        "peak_ms": 11.039609,
+        "table_byte_slots": 377741312
+      }
+    },
+    "mixed": {
+      "T": {
+        "cpu_ms": 678.033135,
+        "monitor_ms": 25.076691,
+        "build_ms": 634.466264,
+        "service_ms": 17.623652,
+        "peak_ms": 10.739469,
+        "table_byte_slots": 424958976
+      },
+      "D": {
+        "cpu_ms": 693.560025,
+        "monitor_ms": 30.56532,
+        "build_ms": 644.545049,
+        "service_ms": 17.571102,
+        "peak_ms": 11.074773,
+        "table_byte_slots": 424958976
+      },
+      "M": {
+        "cpu_ms": 680.779038,
+        "monitor_ms": 29.620526,
+        "build_ms": 632.167518,
+        "service_ms": 18.104049,
+        "peak_ms": 11.079432,
+        "table_byte_slots": 424958976
+      },
+      "B": {
+        "cpu_ms": 242.854133,
+        "monitor_ms": 26.834955,
+        "build_ms": 199.302605,
+        "service_ms": 15.911795,
+        "peak_ms": 13.948717,
+        "table_byte_slots": 433812288
+      },
+      "Q": {
+        "cpu_ms": 238.19479,
+        "monitor_ms": 26.942497,
+        "build_ms": 194.557955,
+        "service_ms": 15.90887,
+        "peak_ms": 10.60914,
+        "table_byte_slots": 433812288
+      }
+    }
+  },
+  "r85bq-r2-sandbox_optimized.phases": {
+    "all": {
+      "T": {
+        "cpu_ms": 2378.169132,
+        "monitor_ms": 77.208804,
+        "build_ms": 2259.940025,
+        "service_ms": 38.358053,
+        "peak_ms": 14.529545,
+        "table_byte_slots": 1274876928
+      },
+      "D": {
+        "cpu_ms": 2412.045324,
+        "monitor_ms": 101.679673,
+        "build_ms": 2269.340563,
+        "service_ms": 38.310558,
+        "peak_ms": 13.112421,
+        "table_byte_slots": 1274876928
+      },
+      "M": {
+        "cpu_ms": 2371.038924,
+        "monitor_ms": 87.976048,
+        "build_ms": 2241.254886,
+        "service_ms": 39.128556,
+        "peak_ms": 13.785453,
+        "table_byte_slots": 1274876928
+      },
+      "B": {
+        "cpu_ms": 693.218082,
+        "monitor_ms": 81.230278,
+        "build_ms": 574.997247,
+        "service_ms": 34.696297,
+        "peak_ms": 13.839228,
+        "table_byte_slots": 1292583552
+      },
+      "Q": {
+        "cpu_ms": 666.720158,
+        "monitor_ms": 80.776908,
+        "build_ms": 549.141054,
+        "service_ms": 34.533816,
+        "peak_ms": 11.305532,
+        "table_byte_slots": 1292583552
+      }
+    },
+    "sync": {
+      "T": {
+        "cpu_ms": 1047.319993,
+        "monitor_ms": 27.657753,
+        "build_ms": 1008.447014,
+        "service_ms": 10.246662,
+        "peak_ms": 14.529545,
+        "table_byte_slots": 472176640
+      },
+      "D": {
+        "cpu_ms": 1068.847357,
+        "monitor_ms": 42.009079,
+        "build_ms": 1015.361916,
+        "service_ms": 10.483367,
+        "peak_ms": 13.112421,
+        "table_byte_slots": 472176640
+      },
+      "M": {
+        "cpu_ms": 1049.600507,
+        "monitor_ms": 31.410075,
+        "build_ms": 1006.475231,
+        "service_ms": 10.72917,
+        "peak_ms": 13.785453,
+        "table_byte_slots": 472176640
+      },
+      "B": {
+        "cpu_ms": 182.81325,
+        "monitor_ms": 27.079059,
+        "build_ms": 145.648162,
+        "service_ms": 9.312529,
+        "peak_ms": 11.491453,
+        "table_byte_slots": 481029952
+      },
+      "Q": {
+        "cpu_ms": 168.113889,
+        "monitor_ms": 26.50793,
+        "build_ms": 131.645803,
+        "service_ms": 9.220366,
+        "peak_ms": 8.38762,
+        "table_byte_slots": 481029952
+      }
+    },
+    "stagger": {
+      "T": {
+        "cpu_ms": 650.879388,
+        "monitor_ms": 24.956575,
+        "build_ms": 614.59294,
+        "service_ms": 10.499446,
+        "peak_ms": 14.422868,
+        "table_byte_slots": 377741312
+      },
+      "D": {
+        "cpu_ms": 651.159365,
+        "monitor_ms": 29.584838,
+        "build_ms": 610.231145,
+        "service_ms": 10.478808,
+        "peak_ms": 11.078221,
+        "table_byte_slots": 377741312
+      },
+      "M": {
+        "cpu_ms": 643.784581,
+        "monitor_ms": 28.187649,
+        "build_ms": 604.219439,
+        "service_ms": 10.551011,
+        "peak_ms": 11.308986,
+        "table_byte_slots": 377741312
+      },
+      "B": {
+        "cpu_ms": 268.106174,
+        "monitor_ms": 27.841579,
+        "build_ms": 229.889024,
+        "service_ms": 9.620663,
+        "peak_ms": 11.463263,
+        "table_byte_slots": 377741312
+      },
+      "Q": {
+        "cpu_ms": 260.952127,
+        "monitor_ms": 27.86584,
+        "build_ms": 222.857508,
+        "service_ms": 9.465195,
+        "peak_ms": 10.833645,
+        "table_byte_slots": 377741312
+      }
+    },
+    "mixed": {
+      "T": {
+        "cpu_ms": 679.969751,
+        "monitor_ms": 24.594476,
+        "build_ms": 636.900071,
+        "service_ms": 17.611945,
+        "peak_ms": 11.083893,
+        "table_byte_slots": 424958976
+      },
+      "D": {
+        "cpu_ms": 692.038602,
+        "monitor_ms": 30.085756,
+        "build_ms": 643.747502,
+        "service_ms": 17.348383,
+        "peak_ms": 11.769704,
+        "table_byte_slots": 424958976
+      },
+      "M": {
+        "cpu_ms": 677.653836,
+        "monitor_ms": 28.378324,
+        "build_ms": 630.560216,
+        "service_ms": 17.848375,
+        "peak_ms": 11.608608,
+        "table_byte_slots": 424958976
+      },
+      "B": {
+        "cpu_ms": 242.298658,
+        "monitor_ms": 26.30964,
+        "build_ms": 199.460061,
+        "service_ms": 15.763105,
+        "peak_ms": 13.839228,
+        "table_byte_slots": 433812288
+      },
+      "Q": {
+        "cpu_ms": 237.654142,
+        "monitor_ms": 26.403138,
+        "build_ms": 194.637743,
+        "service_ms": 15.848255,
+        "peak_ms": 11.305532,
+        "table_byte_slots": 433812288
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "stage": "R85BQ-r2",
+  "target": "9f208b655230574c271adb4777a6c32ad68dda76",
+  "items": [
+    {
+      "component": "repeated denial evaluation",
+      "decision": "FADE: 630/750 and 12/42 skipped respectively; cost depends on hit rate"
+    },
+    {
+      "component": "denial memory without eligibility",
+      "decision": "REJECT as lossless gate; may miss admission"
+    },
+    {
+      "component": "local reserve",
+      "decision": "HOLD physical capacity; revalidate before each use, include competing work and expiry"
+    },
+    {
+      "component": "offline fault audit",
+      "decision": "certification only"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
