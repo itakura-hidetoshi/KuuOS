@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "integration/r85aa_verify_failed.py", line 6, in <module>
+    from r85z_offline import act,probability,loss
+  File "integration/r85z_offline.py", line 138, in <module>
+    for e in ('stable','switch','pulse','split','common','release','opposite'):verify(e,data.pop(e))
+                                                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "integration/r85z_offline.py", line 133, in verify
+    if data.pop(a)!=totals[a]+[chains[a].hexdigest()]:raise ValueError((env,a))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('stable', 'K')
