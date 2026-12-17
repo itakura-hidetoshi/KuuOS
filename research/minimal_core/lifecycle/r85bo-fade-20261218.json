@@ -1,0 +1,25 @@
+{
+  "stage": "R85BO-r1",
+  "target": "3372827097875eca758be1247afb45da98b96d94",
+  "items": [
+    {
+      "component": "old refusal controller",
+      "decision": "FADE: preserve for immediate-response replay; no unconditional equivalence"
+    },
+    {
+      "component": "selective refusal transfer",
+      "decision": "HOLD: no observed route advantage over resetting refusals at slot 32"
+    },
+    {
+      "component": "single spare",
+      "decision": "retain fallback; REJECT universal dual-outage coverage"
+    },
+    {
+      "component": "cycle and failure audit",
+      "decision": "certification only"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
