@@ -1,0 +1,67 @@
+{
+ "target": "c9713ce0971b7ec98f9fc7f7c330262a9fcb8e0a",
+ "root": "8eb28bdb894e05edcb0691cb8e08bc2b12a0430e",
+ "prereg": "1721ea153d882be4ff77373fa5ae6b5190575669",
+ "run_id": 50179877836,
+ "jobs": [
+  {
+   "id": 154749642302,
+   "name": "independent",
+   "conclusion": "failure"
+  },
+  {
+   "id": 154749642899,
+   "name": "sandbox",
+   "conclusion": "failure"
+  }
+ ],
+ "schema": "R85BW-r1",
+ "logs": {
+  "154749642302": "Traceback (most recent call last):\n2026-12-17T23:08:01.1651563Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_reference.py\", line 446, in <module>\n2026-12-17T23:08:01.1652293Z     count=sum(panel(*row['context'],row) for row in contexts)\n2026-12-17T23:08:01.1652665Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:01.1653145Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_reference.py\", line 446, in <genexpr>\n2026-12-17T23:08:01.1653727Z     count=sum(panel(*row['context'],row) for row in contexts)\n2026-12-17T23:08:01.1653898Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:01.1654176Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_reference.py\", line 353, in panel\n2026-12-17T23:08:01.1654678Z     l,u,exponent=enclose(advance(l,weights),advance(u,weights),exponent,bits)\n2026-12-17T23:08:01.1655017Z                                             ^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:01.1655381Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_reference.py\", line 84, in advance\n2026-12-17T23:08:01.1655652Z     r=list(map(int.__mul__,v,l))\n2026-12-17T23:08:01.1655787Z            ^^^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:01.1655926Z TypeError: 'int' object is not iterable\n2026-12-17T23:08:01.1742938Z ",
+  "154749642899": "Traceback (most recent call last):\n2026-12-17T23:08:06.8185538Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_candidate.py\", line 434, in <module>\n2026-12-17T23:08:06.8186355Z     count=sum(panel(*row['context'],row) for row in contexts)\n2026-12-17T23:08:06.8187161Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:06.8187838Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_candidate.py\", line 434, in <genexpr>\n2026-12-17T23:08:06.8188503Z     count=sum(panel(*row['context'],row) for row in contexts)\n2026-12-17T23:08:06.8188929Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:06.8189502Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_candidate.py\", line 342, in panel\n2026-12-17T23:08:06.8190532Z     l,u,exponent=enclose(advance(l,weights),advance(u,weights),exponent,bits)\n2026-12-17T23:08:06.8191019Z                                             ^^^^^^^^^^^^^^^^^^\n2026-12-17T23:08:06.8191717Z   File \"/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/r85bw_candidate.py\", line 79, in advance\n2026-12-17T23:08:06.8192312Z     a,b,c,d=v[0]*l[0],v[1]*l[1],v[2]*l[2],v[3]*l[3]\n2026-12-17T23:08:06.8192680Z             ~^^^\n2026-12-17T23:08:06.8193032Z TypeError: 'int' object is not subscriptable\n2026-12-17T23:08:06.8346739Z "
+ },
+ "archives": [
+  {
+   "id": 17174486748,
+   "name": "r85bw-r1-independent",
+   "size_in_bytes": 716,
+   "digest": "sha256:1d1c7421c0844f94b17e6880fc068fdf62cec19f37ec19a3ab89a9e54a9ac5b3",
+   "workflow_run": {
+    "id": 50179877836,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "c9713ce0971b7ec98f9fc7f7c330262a9fcb8e0a"
+   },
+   "members": {
+    "boot": "88f270d58f3324cdd2fdd84cc472347e67f86822ffa792a42df089600b03d7d2",
+    "head": "8cc1a02f36bcab25a9516ee05eb258099ccbe69a27eb6c700aec413983e06f2d",
+    "normal.cost": "0f4ef921688ca7b908b09e479ccd329f275f36d486d53ddcd1e050cd9dc02a14",
+    "normal.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+   }
+  },
+  {
+   "id": 17173813245,
+   "name": "r85bw-r1-sandbox",
+   "size_in_bytes": 716,
+   "digest": "sha256:9b6602ace863a4c464cede5744d4e2d09a17373007e9e27d50ebf1ae7c9af13f",
+   "workflow_run": {
+    "id": 50179877836,
+    "repository_id": 1235298309,
+    "head_repository_id": 1235298309,
+    "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+    "head_sha": "c9713ce0971b7ec98f9fc7f7c330262a9fcb8e0a"
+   },
+   "members": {
+    "head": "8cc1a02f36bcab25a9516ee05eb258099ccbe69a27eb6c700aec413983e06f2d",
+    "normal.cost": "a2e6f1c3372f9fbec7f98c215cecbffed7ddbdbd081ce5187158fbea47fbea9f",
+    "boot": "de43a381271b2d9a68def0e06269f099f696d124b904ab6b25d40251a64701d3",
+    "normal.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+   }
+  }
+ ],
+ "failure": "page loop clobbered upper vector before interval advance",
+ "repair": "5cf303bc00a213ecde17d1b3375edaccbbb654f0192bd30826045b56905ed09e"
+}

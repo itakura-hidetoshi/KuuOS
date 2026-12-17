@@ -1,0 +1,48 @@
+--- r85bw_candidate.py
++++ r85bw_candidate_r2.py
+@@ -295,16 +295,16 @@
+                 if old!=v:
+                     check(authorize(v,tags[v]))
+                     stat['epochs']+=1
+-                    for u in actions:
+-                        if u in cache:
+-                            if mode!='F' and not changed(old,v,u):
++                    for page_id in actions:
++                        if page_id in cache:
++                            if mode!='F' and not changed(old,v,page_id):
+                                 stat['reused']+=1
+                                 continue
+-                            del cache[u]
++                            del cache[page_id]
+                             stat['invalidated']+=1
+                         if mode in ('F','D'):
+                             stamp=cpu()
+-                            cache[u]=page(v,u)
++                            cache[page_id]=page(v,page_id)
+                             gen+=cpu()-stamp
+                             stat['generated']+=1
+                     old=v
+--- r85bw_reference.py
++++ r85bw_reference_r2.py
+@@ -306,16 +306,16 @@
+                 if old!=v:
+                     check(authorize(v,tags[v]))
+                     stat['epochs']+=1
+-                    for u in actions:
+-                        if u in cache:
+-                            if mode!='F' and not changed(old,v,u):
++                    for page_id in actions:
++                        if page_id in cache:
++                            if mode!='F' and not changed(old,v,page_id):
+                                 stat['reused']+=1
+                                 continue
+-                            del cache[u]
++                            del cache[page_id]
+                             stat['invalidated']+=1
+                         if mode in ('F','D'):
+                             stamp=cpu()
+-                            cache[u]=page(v,u)
++                            cache[page_id]=page(v,page_id)
+                             gen+=cpu()-stamp
+                             stat['generated']+=1
+                     old=v
