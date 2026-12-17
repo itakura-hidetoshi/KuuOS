@@ -1,0 +1,25 @@
+{
+  "stage": "R85BN-r1",
+  "target": "c465fb68eecf51d30fc33778de6191f17ed97081",
+  "items": [
+    {
+      "component": "second wave rescue expiry",
+      "decision": "REJECT as lossless replacement; stability candidate only"
+    },
+    {
+      "component": "guarded erasure",
+      "decision": "logical reuse only; preserves oscillation; revalidate on topology expansion and priority change"
+    },
+    {
+      "component": "duplicate wave for statistics",
+      "decision": "FADE 統計用の再計算を省いたTは4計測とも監督CPU減（13.67–18.91%）。研究用の対照計算として保存。総CPU優位の認定は保留。"
+    },
+    {
+      "component": "scan and cross-check",
+      "decision": "retain fallback and independent certification; no production promotion"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
