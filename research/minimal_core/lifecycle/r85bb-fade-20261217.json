@@ -1,0 +1,23 @@
+{
+  "stage": "R85BB",
+  "target": "f232084995d5cbd06535c2015a6ea0ce6f1fe4b3",
+  "run": 50072135458,
+  "state": "FADE",
+  "review": [
+    "two local proposals as universal maximum",
+    "single incumbent exchange bound",
+    "count-only protection",
+    "composing individual retirements"
+  ],
+  "preserve": [
+    "served identities",
+    "path evidence",
+    "capacity shortfalls",
+    "cost differences"
+  ],
+  "joint_evidence": "EXPLORATORY_LOCAL_ONLY",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": "HOLD",
+  "apoptosis": "HOLD"
+}
