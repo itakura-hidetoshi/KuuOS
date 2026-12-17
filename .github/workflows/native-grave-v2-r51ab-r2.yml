@@ -1,0 +1,38 @@
+name: R2 verify append-only GRAVE catalog and R51AB selection
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-grave-v2-r51ab-r2.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c1271c44fbc2ee3f6cb0f0fc10b2cd4f266b7742
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          test "$(git rev-parse '5ca12d623310b21438e72fe207b6c13e60f161b6^{tree}')" = 1a0614efb6dcdb22e574a427e2facd27385fa90e
+          d=research/minimal_core/lifecycle
+          mkdir reports
+          python -I -B "$d/test_grave_v2.py" "$GITHUB_SHA" > reports/normal.json
+          python -I -B -O "$d/test_grave_v2.py" "$GITHUB_SHA" > reports/optimized.json
+          cmp reports/normal.json reports/optimized.json
+          python -I -B "$d/r51_grave.py" "$GITHUB_SHA" research/minimal_core/r51/R51ABDriver.py diagnostic > "$RUNNER_TEMP/driver.py"
+          python -I -B "$d/r51_grave.py" "$GITHUB_SHA" research/minimal_core/r51/R51ABDrain.c diagnostic > "$RUNNER_TEMP/drain.c"
+          cmp "$RUNNER_TEMP/driver.py" research/minimal_core/r51/R51ABDriver.py
+          cmp "$RUNNER_TEMP/drain.c" research/minimal_core/r51/R51ABDrain.c
+          python -m py_compile "$RUNNER_TEMP/driver.py"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC "$RUNNER_TEMP/drain.c" -o "$RUNNER_TEMP/drain.so" -lcrypto
+      - uses: actions/upload-artifact@v7
+        with:
+          name: grave-v2-r51ab-r2
+          path: reports
