@@ -338,3 +338,4 @@
 - 17.28：[作者と受果者の関係](readings/17-28.md)・[Lean単体検査](verification/17-28-lean-web-01.md)。
 - 17.29：[二つの生起経路と作者の成立](readings/17-29.md)・[Lean単体検査](verification/17-29-lean-web-01.md)。
 - 17.30：[業に由来する果と条件的作用](readings/17-30.md)・[Lean単体検査](verification/17-30-lean-web-01.md)。
+- 17.31：[二段の化現と生成・作用の区別](readings/17-31.md)・[Lean単体検査](verification/17-31-lean-web-01.md)。
