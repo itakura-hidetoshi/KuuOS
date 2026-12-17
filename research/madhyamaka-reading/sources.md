@@ -455,3 +455,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2016-L2032) 根本 L2016–2017（23a06–07）。青目 L2029途中「復次作福及作罪」〜L2032途中「則無有分別。」。前偈釈末、後続根本、次段を除外。  
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L526–527／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L666–667。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L2996導入、L2997–2998偈、L3000散文の24止。L3002以降除外。
+
+## 17.25 — 存続と再異熟を分ける
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2018-L2034) 根本 L2018–2019（23a08–09）、青目 L2032途中「復次是業若決定有性」〜L2034途中「法故有業報，則有如是等過。」。前段末、後続偈、L2034「復次若業從」以降は除外。  
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L528–529／[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L669–670。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3002導入、L3003–3004偈、L3006散文と総括の25止。L3007以降除外。

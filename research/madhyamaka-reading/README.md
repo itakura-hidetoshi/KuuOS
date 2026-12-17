@@ -332,3 +332,4 @@
 - 17.22：[自性の仮定と業の不作](readings/17-22.md)・[Lean単体検査](verification/17-22-lean-web-01.md)。
 - 17.23：[未作業の果と帰属](readings/17-23.md)・[Lean単体検査](verification/17-23-lean-web-01.md)。
 - 17.24：[世俗の営みと行為に基づく区別](readings/17-24.md)・[Lean単体検査](verification/17-24-lean-web-01.md)。
+- 17.25：[存続と再異熟を分ける](readings/17-25.md)・[Lean単体検査](verification/17-25-lean-web-01.md)。
