@@ -1,0 +1,21 @@
+{
+  "stage": "R85AY",
+  "target": "df8138a3705ece4e26bf3692ecf2a375232da3e3",
+  "run": 50067783289,
+  "state": "FADE",
+  "review": [
+    "full archival scans",
+    "repeated exact decisions on immutable snapshots",
+    "inaccessible discriminating observations"
+  ],
+  "preserve": [
+    "mixed-cell witnesses",
+    "budget hold distinction",
+    "snapshot and panel isolation",
+    "independent verification"
+  ],
+  "production": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": "HOLD",
+  "supersede": false
+}

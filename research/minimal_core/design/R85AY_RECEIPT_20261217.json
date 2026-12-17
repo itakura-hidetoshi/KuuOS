@@ -1,0 +1,230 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17124525118/zip",
+      "created_at": "2026-12-17T13:48:49Z",
+      "digest": "sha256:a1d770112561a8bc73acb1eefc4ddee3a642738bb37f81598280857446e61585",
+      "expired": false,
+      "expires_at": "2027-03-17T13:48:04Z",
+      "id": 17124525118,
+      "members": {
+        "axioms": "30e552e58298327719f75cc121774cc03345d28b75a3b3fa146849612274974b",
+        "boot": "a09b76127c087cb5adb7c2019bbf9920713dc6793112048916561e6e9a1fd972",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "head": "6f99eeb3d23b2f1b8f751670d76ca07f023f916fd9aa2a6bef06406daa44dc1d",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "70a307256cb095a1e490ac6dd64b81a7ab61fdd98b866f322a25db4f992c8617",
+        "normal.cost": "aaf09452989850fe50d2346bd0f3599c9d83e29aa194ec7829dec1cc267ae3a9",
+        "normal.json": "93c78c510d04cf173efa6194e12e3f036612bac6e4cb514fadc1a8bc16b53c4a",
+        "normal.phases": "20c0c6fd46af27d41eef9a959f0875e0117bd492147f3981bf566daf41d17332",
+        "optimized.cost": "bf70ee66d67ef3a4a677a596d47a0c3267a7e1c0ab884fb9b17796ab4c1b65c8",
+        "optimized.json": "93c78c510d04cf173efa6194e12e3f036612bac6e4cb514fadc1a8bc16b53c4a",
+        "optimized.phases": "4f51f930baa082dbb3474019747c6663748ffe806e03c1f703d3a1e9a896ac81",
+        "source.lean": "533d69436f77edd0349d32fca6f130d807698b0a7df96bcc5e52346d9698edc5",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85AY.agree' depends on axioms: [propext]\n'R85AY.adaptiveTwins' depends on axioms: [propext]\n'R85AY.forcedHold' does not depend on any axioms\n'R85AY.adaptiveNoGo' depends on axioms: [propext]\n'R85AY.repeatSame' does not depend on any axioms\n'R85AY.pruneAnswer' depends on axioms: [propext]\n'R85AY.budgetSound' depends on axioms: [propext]\n'R85AY.splitComplete' depends on axioms: [propext]",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.27 0.04 0.23 485092",
+        "normal.cost": "0.70 0.00 0.70 19660",
+        "optimized.cost": "0.76 0.00 0.77 21240"
+      },
+      "name": "r85ay-r1-independent",
+      "normal": {
+        "median": [
+          11975348,
+          3278290
+        ],
+        "panel_ns": 547384630,
+        "rounds": [
+          [
+            12276138,
+            12206633,
+            11878414,
+            11975348,
+            12098793,
+            11676302,
+            11671928
+          ],
+          [
+            3474415,
+            3278290,
+            3442475,
+            3254172,
+            3333166,
+            3202076,
+            3207421
+          ]
+        ]
+      },
+      "optimized": {
+        "median": [
+          12022070,
+          3283814
+        ],
+        "panel_ns": 544476726,
+        "rounds": [
+          [
+            11758850,
+            12041329,
+            11868750,
+            12033601,
+            11766935,
+            12154964,
+            12022070
+          ],
+          [
+            3344681,
+            3216870,
+            3302997,
+            3283814,
+            3329182,
+            3188999,
+            3231487
+          ]
+        ]
+      },
+      "size_in_bytes": 19725,
+      "updated_at": "2026-12-17T13:48:49Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17124525118",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "df8138a3705ece4e26bf3692ecf2a375232da3e3",
+        "id": 50067783289,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17123021880/zip",
+      "created_at": "2026-12-17T13:48:56Z",
+      "digest": "sha256:d98c645242d31e7289e979553870d9a1a304ef84eefe5b14160e0e06e5ab65bd",
+      "expired": false,
+      "expires_at": "2027-03-17T13:48:04Z",
+      "id": 17123021880,
+      "members": {
+        "axioms": "30e552e58298327719f75cc121774cc03345d28b75a3b3fa146849612274974b",
+        "boot": "6ad9ab39cfd2d944849350ca366556564fb5bf621073322acc4c701e7833f2e2",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "head": "6f99eeb3d23b2f1b8f751670d76ca07f023f916fd9aa2a6bef06406daa44dc1d",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "a9d712fcfd3a2949ea1199103accb63b18f6aaebdde2fa294292f39ff4eea804",
+        "normal.cost": "3c98cf8e462fcb5bdc631e6d7911c0b0706f278e4c1debce6f50f368f7c06555",
+        "normal.json": "93c78c510d04cf173efa6194e12e3f036612bac6e4cb514fadc1a8bc16b53c4a",
+        "normal.phases": "fdafe03865fd74ddd9d978d9958f36ad6eb26496053859a2627991dfc8b22e85",
+        "optimized.cost": "3ae99a021f7680c13723d39b43a1906908b3fae985a5180ec05077efbb63972a",
+        "optimized.json": "93c78c510d04cf173efa6194e12e3f036612bac6e4cb514fadc1a8bc16b53c4a",
+        "optimized.phases": "839dcbe0d6ccd02f60b6ea972093d4c4cca4a64a3986111c0b8946753b4323f0",
+        "source.lean": "533d69436f77edd0349d32fca6f130d807698b0a7df96bcc5e52346d9698edc5",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85AY.agree' depends on axioms: [propext]\n'R85AY.adaptiveTwins' depends on axioms: [propext]\n'R85AY.forcedHold' does not depend on any axioms\n'R85AY.adaptiveNoGo' depends on axioms: [propext]\n'R85AY.repeatSame' does not depend on any axioms\n'R85AY.pruneAnswer' depends on axioms: [propext]\n'R85AY.budgetSound' depends on axioms: [propext]\n'R85AY.splitComplete' depends on axioms: [propext]",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.27 0.09 0.27 489160",
+        "normal.cost": "0.77 0.01 0.78 25768",
+        "optimized.cost": "0.92 0.02 0.94 29640"
+      },
+      "name": "r85ay-r1-sandbox",
+      "normal": {
+        "median": [
+          9770207,
+          2953871
+        ],
+        "panel_ns": 551163302,
+        "rounds": [
+          [
+            9521027,
+            9770207,
+            9809276,
+            10095913,
+            10620915,
+            9720093,
+            9083485
+          ],
+          [
+            2953871,
+            3932039,
+            2916365,
+            2904198,
+            3357784,
+            3700283,
+            2882065
+          ]
+        ]
+      },
+      "optimized": {
+        "median": [
+          9066159,
+          3034261
+        ],
+        "panel_ns": 538565885,
+        "rounds": [
+          [
+            9116404,
+            9503370,
+            9044316,
+            9066159,
+            9023084,
+            9118166,
+            9034542
+          ],
+          [
+            3412405,
+            3371224,
+            2994091,
+            2989995,
+            3034992,
+            3034261,
+            2966440
+          ]
+        ]
+      },
+      "size_in_bytes": 19719,
+      "updated_at": "2026-12-17T13:48:56Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17123021880",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "df8138a3705ece4e26bf3692ecf2a375232da3e3",
+        "id": 50067783289,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": "PASS",
+  "decl": [
+    "agree",
+    "adaptiveTwins",
+    "forcedHold",
+    "adaptiveNoGo",
+    "repeatSame",
+    "pruneAnswer",
+    "budgetSound",
+    "splitComplete"
+  ],
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 154354964780,
+      "name": "independent",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 154354965553,
+      "name": "sandbox",
+      "status": "completed"
+    }
+  ],
+  "output": "93c78c510d04cf173efa6194e12e3f036612bac6e4cb514fadc1a8bc16b53c4a",
+  "prereg": "d328a00585e4bbc1ae1454edf6ec6ad4bb5630ab",
+  "root": "a1b90a7edede5226018d12820b022225ae8178bd",
+  "run_id": 50067783289,
+  "schema": "R85AY-1",
+  "target": "df8138a3705ece4e26bf3692ecf2a375232da3e3"
+}
