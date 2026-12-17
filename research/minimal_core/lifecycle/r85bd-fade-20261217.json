@@ -1,0 +1,28 @@
+{
+  "stage": "R85BD",
+  "target": "4d9ef0eba4609c974976f9b4bfb83f2bd268925f",
+  "run": 50076801265,
+  "status": "FADE",
+  "candidates": [
+    {
+      "practice": "reset priority after renaming",
+      "decision": "REJECT as pure transport",
+      "different": 288
+    },
+    {
+      "practice": "erase provider links retaining recipients and price",
+      "decision": "REJECT for exact single-loss prediction",
+      "equal_price_order_witnesses": 73
+    },
+    {
+      "practice": "permutation enumeration and dual solvers",
+      "decision": "offline evidence only"
+    }
+  ],
+  "rollback": "do not publish infeasible joint plan",
+  "supersede": "HOLD",
+  "grave": "HOLD",
+  "apoptosis": "HOLD",
+  "reward": "PAUSED",
+  "production": "NO_CHANGE"
+}
