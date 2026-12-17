@@ -1,0 +1,101 @@
+{
+  "adapter": "r51-v1",
+  "entries": [
+    {
+      "delete": false,
+      "events": [
+        "FADE",
+        "SUPERSEDE",
+        "GRAVE"
+      ],
+      "former": {
+        "blob": "eaa5eaaf9a07cc11c79f0b8c44ff0a571d325e4a",
+        "head": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8",
+        "path": "research/minimal_core/r51/R51ZDriver.py",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51z.json",
+        "receipt_blob": "c589ef7d25450ef961eebb972153e3cdb5e569c3",
+        "stage": "R51Z"
+      },
+      "history": true,
+      "kind": "diagnostic",
+      "module": "Driver.py",
+      "reactivation": "explicit-authorization-and-recertification",
+      "reason": "Historical single-field reader; same-root successor tested for EOF and differential behavior.",
+      "select": false,
+      "successor": {
+        "blob": "8fefa2e59a9504770100454184473818b7ebca96",
+        "head": "50f99cc745b7d9a328008562c1380cbc2e9fc747",
+        "path": "research/minimal_core/r51/R51ABDriver.py",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51ab.json",
+        "receipt_blob": "ea579a80a61608f46c9a1b1256948e4513ce7540",
+        "stage": "R51AB"
+      }
+    },
+    {
+      "delete": false,
+      "events": [
+        "FADE",
+        "SUPERSEDE",
+        "GRAVE"
+      ],
+      "former": {
+        "blob": "4f57608aa15fe61f326d100e3bc588fc7932be4a",
+        "head": "6143dbc8d05da39aa69c27c87043487a60ccd26f",
+        "path": "research/minimal_core/r51/R51AADriver.py",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51aa.json",
+        "receipt_blob": "5d4766d7cb5e4d119606405ae6d93beffe7ad78f",
+        "stage": "R51AA"
+      },
+      "history": true,
+      "kind": "diagnostic",
+      "module": "Driver.py",
+      "reactivation": "explicit-authorization-and-recertification",
+      "reason": "Repeated outer path construction superseded by bounded paths with live identity checks.",
+      "select": false,
+      "successor": {
+        "blob": "8fefa2e59a9504770100454184473818b7ebca96",
+        "head": "50f99cc745b7d9a328008562c1380cbc2e9fc747",
+        "path": "research/minimal_core/r51/R51ABDriver.py",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51ab.json",
+        "receipt_blob": "ea579a80a61608f46c9a1b1256948e4513ce7540",
+        "stage": "R51AB"
+      }
+    },
+    {
+      "delete": false,
+      "events": [
+        "FADE",
+        "SUPERSEDE",
+        "GRAVE"
+      ],
+      "former": {
+        "blob": "c0149b3e01dca6845c13119b478ee12bdb71d418",
+        "head": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8",
+        "path": "research/minimal_core/r51/R51ZDrain.c",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51z.json",
+        "receipt_blob": "c589ef7d25450ef961eebb972153e3cdb5e569c3",
+        "stage": "R51Z"
+      },
+      "history": true,
+      "kind": "diagnostic",
+      "module": "Drain.c",
+      "reactivation": "explicit-authorization-and-recertification",
+      "reason": "Single readiness case now dispatched directly. Historical drain retained as delivery control. No speed claim.",
+      "select": false,
+      "successor": {
+        "blob": "d05e851c0e8fb488307214335e708a97c4cc65f3",
+        "head": "50f99cc745b7d9a328008562c1380cbc2e9fc747",
+        "path": "research/minimal_core/r51/R51ABDrain.c",
+        "receipt": "research/minimal_core/r51/receipt_v710_r51ab.json",
+        "receipt_blob": "ea579a80a61608f46c9a1b1256948e4513ce7540",
+        "stage": "R51AB"
+      }
+    }
+  ],
+  "previous": null,
+  "production": false,
+  "root": "5ca12d623310b21438e72fe207b6c13e60f161b6",
+  "schema": 2,
+  "scope": "diagnostic",
+  "tree": "1a0614efb6dcdb22e574a427e2facd27385fa90e"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "r8-r1-to-r2",
+  "former_suite": "r8",
+  "successor_suite": "r8_r2",
+  "former": {
+    "head": "fe98697a1b7fd4679da62e98af51525bf2cc29ae",
+    "tree": "a31e95ca6d7454c1431fd6f99a0853da20bf885a",
+    "evidence_path": "research/minimal_core/evidence/r8/r1-failure-ci-47522727533-job-145682413324.json",
+    "evidence_blob": "9abcf2cd08ad3f5541e74dbcd8212412942723dd",
+    "run": 47522727533,
+    "job": 145682413324
+  },
+  "successor": {
+    "head": "94d918cd96845d103a983c5140bc65f2b5409c14",
+    "tree": "ba88fbb23027ad0f137bdf42d9d3714711d464d2",
+    "evidence_path": "research/minimal_core/evidence/r8/r2-ci-47523067623-job-145683455120.json",
+    "evidence_blob": "6e97155ec53d1bac374ec91120b15289162b13ac",
+    "run": 47523067623,
+    "job": 145683455120
+  },
+  "files": [
+    {
+      "path": "research/minimal_core/r8/next_cycle_replay.py",
+      "blob": "87db27a306da7868c3347665f5f6db354ee4e387",
+      "successor_path": "research/minimal_core/r8_r2/next_cycle_replay.py",
+      "successor_blob": "9d456b20f67e5a5a515fc479a3487ee56981d80e"
+    },
+    {
+      "path": "research/minimal_core/r8/run_original_next_cycle.py",
+      "blob": "13d9b8b6e26c3b8d386e0905ce12d185c55ad086",
+      "successor_path": "research/minimal_core/r8_r2/run_original_next_cycle.py",
+      "successor_blob": "ae411b30882b47042a561ff5ed90e513148ca15b"
+    },
+    {
+      "path": "research/minimal_core/r8/test_next_cycle_replay.py",
+      "blob": "fb722022166be85e66e010c9d799b5387909ef02",
+      "successor_path": "research/minimal_core/r8_r2/test_next_cycle_replay.py",
+      "successor_blob": "55fab1d54fcfe2aa608ce5961978ac8f44829b53"
+    }
+  ],
+  "retained_shared": [],
+  "failed_cases": [
+    {
+      "name": "missing-legacy",
+      "failed_status": "BLOCKED",
+      "required_status": "NO_DATA",
+      "successor_status": "NO_DATA",
+      "successor_ok": true
+    },
+    {
+      "name": "missing-plan",
+      "failed_status": "BLOCKED",
+      "required_status": "NO_DATA",
+      "successor_status": "NO_DATA",
+      "successor_ok": true
+    },
+    {
+      "name": "missing-compiler",
+      "failed_status": "BLOCKED",
+      "required_status": "NO_DATA",
+      "successor_status": "NO_DATA",
+      "successor_ok": true
+    }
+  ],
+  "transitions": [
+    {
+      "event": "FADE",
+      "reason": "observed regression failure; no active selection in replacement profile"
+    },
+    {
+      "event": "SUPERSEDE",
+      "reason": "same-root successor repaired all recorded failing case IDs without changing expected results"
+    },
+    {
+      "event": "GRAVE",
+      "reason": "replacement R2 is sandbox-certified within synthetic runtime scope; obsolete R1 suite removed from R9 active regression dispatch"
+    }
+  ],
+  "former_use_scope": "research-only R1 regression/audit/runner",
+  "death_reason": "superseded verified repair; failure evidence remains",
+  "failure_mode": {
+    "status": "REPAIR_REQUIRED",
+    "observed_failures": [
+      "missing-legacy",
+      "missing-plan",
+      "missing-compiler"
+    ],
+    "cause": "carry_for used None for both positively obstructed and merely unobserved compiler; exact-image comparison incorrectly blocked pure missing evidence",
+    "repair": "compare all independent debt fields; exact compiler binding only when verified or proven absent; if raw compiler supplied check local digest and binding without authority promotion; missing compiler remains NO_DATA; independent conflicts retain BLOCKED"
+  },
+  "possible_reactivation_conditions": "historical replay allowed read-only; new candidate requires explicit new evidence, same-root lineage, full successor revalidation and an append-only new identity; old identity never automatically becomes active",
+  "delete_allowed": false,
+  "history_replay_allowed": true,
+  "active_selection_allowed": false
+}
