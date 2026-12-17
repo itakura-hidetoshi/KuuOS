@@ -1,0 +1,25 @@
+{
+  "stage": "R85BS-r1",
+  "target": "4cd4d83dd67523a69a35112d9e44949616adcaa2",
+  "items": [
+    {
+      "component": "whole table rebuild and repeated full scan",
+      "decision": "FADE only within tested query contract; retain fallback and full integrity audit"
+    },
+    {
+      "component": "budget forecast",
+      "decision": "HOLD as admission authority; history lacks a certified bound"
+    },
+    {
+      "component": "key proofs",
+      "decision": "retain only under fixed model and version; account for refresh before retirement"
+    },
+    {
+      "component": "stress replay",
+      "decision": "certification only"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
