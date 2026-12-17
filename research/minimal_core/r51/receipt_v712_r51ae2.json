@@ -1,0 +1,1831 @@
+{
+ "Boundary": {
+  "17081069851.zip": [
+   {
+    "fd": {
+     "birth_matches": 21,
+     "close_history": "SUCCESSFUL_TRACED_CALLS_ONLY",
+     "counts": {
+      "clone": 7,
+      "dup": 4,
+      "dup2": 2,
+      "fcntl": 1358,
+      "pipe2": 42,
+      "vfork": 14
+     },
+     "immediate_stdout_candidates": [
+      [
+       8838,
+       202,
+       204,
+       8839,
+       2,
+       4,
+       1
+      ],
+      [
+       8840,
+       247,
+       249,
+       8841,
+       2,
+       4,
+       1
+      ]
+     ],
+     "implicit_close": "NO_DATA",
+     "inherited_identity": "HOLD",
+     "local_sequences": {
+      "close": 219826,
+      "exec": 19,
+      "open_close": 217780,
+      "open_close_reopen": 217330,
+      "opens": 217789,
+      "range": 42
+     },
+     "open_file_description_identity": "HOLD",
+     "scope": "per traced TID, successful operations in trace order",
+     "shared_table_observed": false,
+     "stdout_candidates": [
+      {
+       "birth_us": 1797482213497080,
+       "dup_us": 1797482213497473,
+       "kind": "vfork",
+       "latest_us": 1797482213496865,
+       "matching_prior_pipes": 1,
+       "parent": 8838,
+       "pid": 8839,
+       "source": 4,
+       "target": 1
+      },
+      {
+       "birth_us": 1797482213770577,
+       "dup_us": 1797482213770892,
+       "kind": "vfork",
+       "latest_us": 1797482213770338,
+       "matching_prior_pipes": 1,
+       "parent": 8840,
+       "pid": 8841,
+       "source": 4,
+       "target": 1
+      }
+     ]
+    },
+    "mode": "normal",
+    "mutations_rejected": 11,
+    "post_cycle_trace_prefix_cpu_ns": 2744902760,
+    "timing": {
+     "decision_monotonic_ns": null,
+     "drain_observed_monotonic_ns": 482863071915,
+     "event_time": "NO_DATA",
+     "mount_disappearance": "NO_DATA",
+     "poll_cpu_us": 177656875,
+     "sample_boottime_ns": 482861954411,
+     "terminal_lookup": "NOT_OBSERVED",
+     "write_monotonic_ns": null
+    }
+   },
+   {
+    "fd": {
+     "birth_matches": 21,
+     "close_history": "SUCCESSFUL_TRACED_CALLS_ONLY",
+     "counts": {
+      "clone": 7,
+      "dup": 4,
+      "dup2": 2,
+      "fcntl": 1358,
+      "pipe2": 42,
+      "vfork": 14
+     },
+     "immediate_stdout_candidates": [
+      [
+       9217,
+       202,
+       204,
+       9218,
+       2,
+       4,
+       1
+      ],
+      [
+       9219,
+       247,
+       249,
+       9220,
+       2,
+       4,
+       1
+      ]
+     ],
+     "implicit_close": "NO_DATA",
+     "inherited_identity": "HOLD",
+     "local_sequences": {
+      "close": 219826,
+      "exec": 19,
+      "open_close": 217780,
+      "open_close_reopen": 217330,
+      "opens": 217789,
+      "range": 42
+     },
+     "open_file_description_identity": "HOLD",
+     "scope": "per traced TID, successful operations in trace order",
+     "shared_table_observed": false,
+     "stdout_candidates": [
+      {
+       "birth_us": 1797482426387408,
+       "dup_us": 1797482426387726,
+       "kind": "vfork",
+       "latest_us": 1797482426387146,
+       "matching_prior_pipes": 1,
+       "parent": 9217,
+       "pid": 9218,
+       "source": 4,
+       "target": 1
+      },
+      {
+       "birth_us": 1797482426662612,
+       "dup_us": 1797482426662984,
+       "kind": "vfork",
+       "latest_us": 1797482426662388,
+       "matching_prior_pipes": 1,
+       "parent": 9219,
+       "pid": 9220,
+       "source": 4,
+       "target": 1
+      }
+     ]
+    },
+    "mode": "optimized",
+    "mutations_rejected": 11,
+    "post_cycle_trace_prefix_cpu_ns": 2815146829,
+    "timing": {
+     "decision_monotonic_ns": null,
+     "drain_observed_monotonic_ns": 695393192174,
+     "event_time": "NO_DATA",
+     "mount_disappearance": "NO_DATA",
+     "poll_cpu_us": 177655726,
+     "sample_boottime_ns": 695392105323,
+     "terminal_lookup": "NOT_OBSERVED",
+     "write_monotonic_ns": null
+    }
+   }
+  ],
+  "17081620097.zip": [
+   {
+    "fd": {
+     "birth_matches": 21,
+     "close_history": "SUCCESSFUL_TRACED_CALLS_ONLY",
+     "counts": {
+      "clone": 7,
+      "dup": 4,
+      "dup2": 2,
+      "fcntl": 1252,
+      "pipe2": 42,
+      "vfork": 14
+     },
+     "immediate_stdout_candidates": [
+      [
+       8910,
+       202,
+       204,
+       8911,
+       2,
+       4,
+       1
+      ],
+      [
+       8912,
+       247,
+       249,
+       8913,
+       2,
+       4,
+       1
+      ]
+     ],
+     "implicit_close": "NO_DATA",
+     "inherited_identity": "HOLD",
+     "local_sequences": {
+      "close": 215551,
+      "exec": 19,
+      "open_close": 213668,
+      "open_close_reopen": 213264,
+      "opens": 213698,
+      "range": 42
+     },
+     "open_file_description_identity": "HOLD",
+     "scope": "per traced TID, successful operations in trace order",
+     "shared_table_observed": false,
+     "stdout_candidates": [
+      {
+       "birth_us": 1797481752709960,
+       "dup_us": 1797481752710312,
+       "kind": "vfork",
+       "latest_us": 1797481752709737,
+       "matching_prior_pipes": 1,
+       "parent": 8910,
+       "pid": 8911,
+       "source": 4,
+       "target": 1
+      },
+      {
+       "birth_us": 1797481752985604,
+       "dup_us": 1797481752985893,
+       "kind": "vfork",
+       "latest_us": 1797481752985344,
+       "matching_prior_pipes": 1,
+       "parent": 8912,
+       "pid": 8913,
+       "source": 4,
+       "target": 1
+      }
+     ]
+    },
+    "mode": "normal",
+    "mutations_rejected": 11,
+    "post_cycle_trace_prefix_cpu_ns": 3161902433,
+    "timing": {
+     "decision_monotonic_ns": 340352585225,
+     "drain_observed_monotonic_ns": 340376172862,
+     "event_time": "NO_DATA",
+     "mount_disappearance": "NO_DATA",
+     "poll_cpu_us": 180017432,
+     "sample_boottime_ns": 340352437478,
+     "terminal_lookup": "NOT_OBSERVED",
+     "write_monotonic_ns": [
+      340352600177,
+      340355034831
+     ]
+    }
+   }
+  ]
+ },
+ "Collector": {
+  "17081069851.zip": {
+   "boot": "5dd6d801-8a83-4359-85f7-cbacf4008080",
+   "profile": "A",
+   "rows": [
+    {
+     "closure": "HOLD",
+     "content_calls": 8633,
+     "content_ns": 38471888,
+     "emit_ns": 94697315,
+     "events": 132063,
+     "mode": "normal",
+     "reads": 132042,
+     "rejected": 3,
+     "sampled_batch_ns": 11017201,
+     "sampled_poll_ns": 6361000,
+     "sampled_wakes": 1032,
+     "status": 0,
+     "total_ns": 1540641246,
+     "wakes": 132043
+    },
+    {
+     "closure": "HOLD",
+     "content_calls": 8632,
+     "content_ns": 38767772,
+     "emit_ns": 93677252,
+     "events": 132072,
+     "mode": "optimized",
+     "reads": 132053,
+     "rejected": 3,
+     "sampled_batch_ns": 11912068,
+     "sampled_poll_ns": 6172122,
+     "sampled_wakes": 1032,
+     "status": 0,
+     "total_ns": 1528875355,
+     "wakes": 132054
+    }
+   ]
+  },
+  "17081620097.zip": {
+   "boot": "487028e8-2783-4082-bf2a-b7f1fec856e6",
+   "profile": "A",
+   "rows": [
+    {
+     "closure": "HOLD",
+     "content_calls": 8569,
+     "content_ns": 36378712,
+     "emit_ns": 116722952,
+     "events": 130998,
+     "mode": "normal",
+     "reads": 130988,
+     "rejected": 3,
+     "sampled_batch_ns": 10962393,
+     "sampled_poll_ns": 6752913,
+     "sampled_wakes": 1024,
+     "status": 0,
+     "total_ns": 1789551849,
+     "wakes": 130989
+    }
+   ]
+  }
+ },
+ "Gates": {
+  "cycles": {
+   "17081069851.zip": {
+    "full_closure": "HOLD",
+    "rows": [
+     {
+      "budget_pass": false,
+      "cycle_inclusive_ns": 179198430246,
+      "mode": "normal",
+      "supervisor_excess_ns": 317484246,
+      "supervisor_inclusive_ns": 5317484246
+     },
+     {
+      "budget_pass": false,
+      "cycle_inclusive_ns": 179185530355,
+      "mode": "optimized",
+      "supervisor_excess_ns": 241729355,
+      "supervisor_inclusive_ns": 5241729355
+     }
+    ],
+    "stopped": true
+   },
+   "17081620097.zip": {
+    "full_closure": "HOLD",
+    "rows": [
+     {
+      "excess_us": 40997,
+      "mode": "normal",
+      "refusal": "CPU_BUDGET"
+     }
+    ],
+    "stopped": false
+   }
+  },
+  "role_negatives": 8
+ },
+ "Measure": {
+  "17081069851.zip": {
+   "boot": "5dd6d801-8a83-4359-85f7-cbacf4008080",
+   "closure": "HOLD",
+   "paired": {
+    "proc": [
+     5857.5,
+     5302.0
+    ],
+    "proc-O": [
+     5772.5,
+     5239.0
+    ],
+    "table": [
+     19678382.0,
+     4673675.0
+    ],
+    "table-O": [
+     19683618.5,
+     4862836.5
+    ]
+   },
+   "profile": "A",
+   "rows": [
+    {
+     "base_supervisor_ns": 3776843000,
+     "collector_ns": 1540641246,
+     "cycle_ns": 179198430246,
+     "dual": 0,
+     "events": 132063,
+     "excess_ns": 317484246,
+     "final": 1,
+     "mode": "normal",
+     "objects": 250,
+     "paired_payloads": 129,
+     "refusal": null,
+     "unmatched": 0,
+     "wakes": 132043,
+     "wall_ns": 198401032719
+    },
+    {
+     "base_supervisor_ns": 3712854000,
+     "collector_ns": 1528875355,
+     "cycle_ns": 179185530355,
+     "dual": 0,
+     "events": 132072,
+     "excess_ns": 241729355,
+     "final": 1,
+     "mode": "optimized",
+     "objects": 250,
+     "paired_payloads": 129,
+     "refusal": null,
+     "unmatched": 0,
+     "wakes": 132054,
+     "wall_ns": 198041753056
+    }
+   ]
+  },
+  "17081620097.zip": {
+   "boot": "487028e8-2783-4082-bf2a-b7f1fec856e6",
+   "closure": "HOLD",
+   "paired": {
+    "proc": [
+     6436.5,
+     5632.5
+    ],
+    "proc-O": [
+     6376.0,
+     5554.5
+    ],
+    "table": [
+     22944911.5,
+     4963142.5
+    ],
+    "table-O": [
+     24671706.5,
+     4992783.0
+    ]
+   },
+   "profile": "A",
+   "rows": [
+    {
+     "base_supervisor_ns": "NO_DATA",
+     "collector_ns": 1789551849,
+     "cycle_ns": 181830548849,
+     "dual": 0,
+     "events": 130998,
+     "excess_ns": "NO_DATA",
+     "final": 1,
+     "mode": "normal",
+     "objects": 224,
+     "paired_payloads": 122,
+     "refusal": "CPU_BUDGET",
+     "unmatched": 0,
+     "wakes": 130989,
+     "wall_ns": 196426178885
+    }
+   ]
+  }
+ },
+ "Origin": {
+  "17081069851.zip": {
+   "boot": "5dd6d801-8a83-4359-85f7-cbacf4008080",
+   "profile": "A",
+   "rows": [
+    {
+     "creator_matches_first_event_tid": 250,
+     "event_time_identity": "HOLD",
+     "first_inner": 1,
+     "full_closure": "HOLD",
+     "inner_events": 132063,
+     "inner_mount": 411,
+     "inner_namespace": 4026532268,
+     "inner_pid": 8840,
+     "mode": "normal",
+     "namespace_unavailable": 0,
+     "observed_objects": 250,
+     "other_namespace_lookup": 0,
+     "outer_events": 0,
+     "outer_mount": 333,
+     "outer_namespace": 4026532267,
+     "parent": 8838,
+     "registration_to_pin_ns": 426615313,
+     "rejected": 7,
+     "sampled_batch_other_ns": 8490504,
+     "sampled_read_ns": 2526697,
+     "sampled_reads": 1032,
+     "trace_tid": 250
+    },
+    {
+     "creator_matches_first_event_tid": 250,
+     "event_time_identity": "HOLD",
+     "first_inner": 1,
+     "full_closure": "HOLD",
+     "inner_events": 132072,
+     "inner_mount": 411,
+     "inner_namespace": 4026532268,
+     "inner_pid": 9219,
+     "mode": "optimized",
+     "namespace_unavailable": 0,
+     "observed_objects": 250,
+     "other_namespace_lookup": 0,
+     "outer_events": 0,
+     "outer_mount": 333,
+     "outer_namespace": 4026532267,
+     "parent": 9217,
+     "registration_to_pin_ns": 360019928,
+     "rejected": 7,
+     "sampled_batch_other_ns": 9152815,
+     "sampled_read_ns": 2759253,
+     "sampled_reads": 1032,
+     "trace_tid": 250
+    }
+   ]
+  },
+  "17081620097.zip": {
+   "boot": "487028e8-2783-4082-bf2a-b7f1fec856e6",
+   "profile": "A",
+   "rows": [
+    {
+     "creator_matches_first_event_tid": 224,
+     "event_time_identity": "HOLD",
+     "first_inner": 1,
+     "full_closure": "HOLD",
+     "inner_events": 130998,
+     "inner_mount": 420,
+     "inner_namespace": 4026532267,
+     "inner_pid": 8912,
+     "mode": "normal",
+     "namespace_unavailable": 0,
+     "observed_objects": 224,
+     "other_namespace_lookup": 0,
+     "outer_events": 0,
+     "outer_mount": 394,
+     "outer_namespace": 4026532265,
+     "parent": 8910,
+     "registration_to_pin_ns": 368614256,
+     "rejected": 7,
+     "sampled_batch_other_ns": 7796207,
+     "sampled_read_ns": 3166186,
+     "sampled_reads": 1024,
+     "trace_tid": 224
+    }
+   ]
+  }
+ },
+ "Parts": {
+  "17081069851.zip": {
+   "control_ns": [
+    79540.5,
+    577290.5
+   ],
+   "outer_ns": [
+    [
+     2801199.0,
+     2809434.0
+    ],
+    [
+     2792881.0,
+     2812546.0
+    ]
+   ],
+   "pair_ns": [
+    [
+     2387409.5,
+     2387854.0
+    ],
+    [
+     2396365.0,
+     2403844.5
+    ]
+   ],
+   "profile": "A",
+   "rows": [
+    {
+     "collector": {
+      "added_clock_calls": 3099,
+      "batch_other_ns": 1760719,
+      "close_ns": 1410260,
+      "events": 1033,
+      "handle_ns": 5319525,
+      "poll_ns": 6361000,
+      "read_ns": 2526697
+     },
+     "mode": "normal",
+     "r36-origin": {
+      "body": [
+       37,
+       6249156
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 1358,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       177,
+       205491
+      ],
+      "other_ns": 2660829,
+      "pair": [
+       214,
+       1410581
+      ],
+      "procs": [
+       37,
+       704653
+      ],
+      "stat_read_parse": [
+       214,
+       1267602
+      ]
+     },
+     "r37-fresh": {
+      "body": [
+       75,
+       12749605
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 2748,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       358,
+       427926
+      ],
+      "other_ns": 5556400,
+      "pair": [
+       433,
+       2813589
+      ],
+      "procs": [
+       75,
+       1413149
+      ],
+      "stat_read_parse": [
+       433,
+       2538541
+      ]
+     },
+     "state": {
+      "body": [
+       75,
+       12749605
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 2748,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       358,
+       427926
+      ],
+      "other_ns": 5556400,
+      "pair": [
+       433,
+       2813589
+      ],
+      "procs": [
+       75,
+       1413149
+      ],
+      "stat_read_parse": [
+       433,
+       2538541
+      ]
+     }
+    },
+    {
+     "collector": {
+      "added_clock_calls": 3096,
+      "batch_other_ns": 1864317,
+      "close_ns": 1430871,
+      "events": 1032,
+      "handle_ns": 5857627,
+      "poll_ns": 6172122,
+      "read_ns": 2759253
+     },
+     "mode": "optimized",
+     "r36-origin": {
+      "body": [
+       37,
+       6222213
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 1358,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       177,
+       212433
+      ],
+      "other_ns": 2646266,
+      "pair": [
+       214,
+       1462913
+      ],
+      "procs": [
+       37,
+       672293
+      ],
+      "stat_read_parse": [
+       214,
+       1228308
+      ]
+     },
+     "r37-fresh": {
+      "body": [
+       75,
+       12490959
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 2748,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       358,
+       432187
+      ],
+      "other_ns": 5409458,
+      "pair": [
+       433,
+       2864881
+      ],
+      "procs": [
+       75,
+       1357213
+      ],
+      "stat_read_parse": [
+       433,
+       2427220
+      ]
+     },
+     "state": {
+      "body": [
+       75,
+       12490959
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 2748,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       358,
+       432187
+      ],
+      "other_ns": 5409458,
+      "pair": [
+       433,
+       2864881
+      ],
+      "procs": [
+       75,
+       1357213
+      ],
+      "stat_read_parse": [
+       433,
+       2427220
+      ]
+     }
+    }
+   ],
+   "stat_ns": [
+    [
+     563286.0,
+     542837.5
+    ],
+    [
+     560927.0,
+     543293.5
+    ]
+   ]
+  },
+  "17081620097.zip": {
+   "control_ns": [
+    96637.5,
+    589179.0
+   ],
+   "outer_ns": [
+    [
+     2925420.5,
+     2947029.5
+    ],
+    [
+     2935636.0,
+     2919385.0
+    ]
+   ],
+   "pair_ns": [
+    [
+     2400048.0,
+     2414705.5
+    ],
+    [
+     2420598.5,
+     2421124.5
+    ]
+   ],
+   "profile": "A",
+   "rows": [
+    {
+     "collector": {
+      "added_clock_calls": 3072,
+      "batch_other_ns": 1702526,
+      "close_ns": 1279853,
+      "events": 1024,
+      "handle_ns": 4813828,
+      "poll_ns": 6752913,
+      "read_ns": 3166186
+     },
+     "mode": "normal",
+     "r36-origin": {
+      "body": [
+       37,
+       6986054
+      ],
+      "cgroup": [
+       0,
+       0
+      ],
+      "clock_calls": 1358,
+      "cmdline": [
+       0,
+       0
+      ],
+      "live": [
+       177,
+       219433
+      ],
+      "other_ns": 2980393,
+      "pair": [
+       214,
+       1616317
+      ],
+      "procs": [
+       37,
+       780617
+      ],
+      "stat_read_parse": [
+       214,
+       1389294
+      ]
+     },
+     "state": "NO_DATA"
+    }
+   ],
+   "stat_ns": [
+    [
+     579118.5,
+     557937.5
+    ],
+    [
+     571878.0,
+     556866.5
+    ]
+   ]
+  }
+ },
+ "Residual": {
+  "closure": "HOLD",
+  "grave": "HOLD",
+  "profile_match": true,
+  "runners": {
+   "17081069851.zip": {
+    "boot": "5dd6d801-8a83-4359-85f7-cbacf4008080",
+    "median_ns": {
+     "control-diff": {
+      "S": 5857.5,
+      "T": 5302.0
+     },
+     "control-diff-O": {
+      "S": 5772.5,
+      "T": 5239.0
+     }
+    },
+    "native": "08f8b065a1b2c888ae0345e2614d3b7ad98b1412e2256369ad21ccc35e1e2220",
+    "profile": "A",
+    "rows": [
+     {
+      "calls": 9602,
+      "collector_ns": 1540641246,
+      "cycle_ns": 179198430246,
+      "decreasing_counter_rejections": 3,
+      "excess_ns": 317484246,
+      "excluding_sample_ns": 3790431437,
+      "guard_live_ns": "NO_DATA",
+      "inner_ns": 2715841000,
+      "mode": "normal",
+      "outer_ns": 1061002000,
+      "parts_ns": {
+       "collector_other": 1406155475,
+       "content": 38471888,
+       "emit": 94697315,
+       "inner_other": 983773503,
+       "inner_sample": 1527052809,
+       "inner_waitpid": 205014688,
+       "journal": 1316568,
+       "outer": 1061002000
+      },
+      "refusal": null,
+      "sample_ns": 1527052809,
+      "supervisor_ns": 5317484246,
+      "unscaled_sample": {
+       "batch_ns": 11017201,
+       "poll_ns": 6361000,
+       "wakes": 1032
+      },
+      "wall_ns": 198401032719,
+      "windows_calls_sample_ns_wait_ns": [
+       [
+        4715,
+        757634973,
+        100664776
+       ],
+       [
+        4887,
+        769417836,
+        104349912
+       ]
+      ]
+     },
+     {
+      "calls": 9591,
+      "collector_ns": 1528875355,
+      "cycle_ns": 179185530355,
+      "decreasing_counter_rejections": 3,
+      "excess_ns": 241729355,
+      "excluding_sample_ns": 3755774857,
+      "guard_live_ns": "NO_DATA",
+      "inner_ns": 2674356000,
+      "mode": "optimized",
+      "outer_ns": 1038498000,
+      "parts_ns": {
+       "collector_other": 1395157454,
+       "content": 38767772,
+       "emit": 93677252,
+       "inner_other": 985079299,
+       "inner_sample": 1485954498,
+       "inner_waitpid": 203322203,
+       "journal": 1272877,
+       "outer": 1038498000
+      },
+      "refusal": null,
+      "sample_ns": 1485954498,
+      "supervisor_ns": 5241729355,
+      "unscaled_sample": {
+       "batch_ns": 11912068,
+       "poll_ns": 6172122,
+       "wakes": 1032
+      },
+      "wall_ns": 198041753056,
+      "windows_calls_sample_ns_wait_ns": [
+       [
+        4689,
+        720337718,
+        98159726
+       ],
+       [
+        4902,
+        765616780,
+        105162477
+       ]
+      ]
+     }
+    ]
+   },
+   "17081620097.zip": {
+    "boot": "487028e8-2783-4082-bf2a-b7f1fec856e6",
+    "median_ns": {
+     "control-diff": {
+      "S": 6436.5,
+      "T": 5632.5
+     },
+     "control-diff-O": {
+      "S": 6376.0,
+      "T": 5554.5
+     }
+    },
+    "native": "08f8b065a1b2c888ae0345e2614d3b7ad98b1412e2256369ad21ccc35e1e2220",
+    "profile": "A",
+    "rows": [
+     {
+      "collector_ns": 1789551849,
+      "collector_other_ns": 1635104690,
+      "cycle_ns": 181830548849,
+      "mode": "normal",
+      "origin_checkpoint": {
+       "sample": [
+        4740,
+        839541489
+       ],
+       "waitpid": [
+        4740,
+        4739,
+        93856368,
+        0
+       ]
+      },
+      "outer_ns": 1108783000,
+      "refusal": "CPU_BUDGET",
+      "supervisor_ns": "NO_DATA",
+      "wall_ns": 196426178885
+     }
+    ]
+   }
+  }
+ },
+ "audit_files_sha256": {
+  "AE-normal-Bind.json": "4445a259df27eb294b2a220f769a8779290bc396fc98432c6546bdf2e964a095",
+  "AE-normal-Boundary.json": "bd32a29cea068e77d91ed475151f9b5843d78999d515b426d9eee7e00fa8a5f6",
+  "AE-normal-Children.json": "c0d4b6e595fe29d11f686e24ed775b07d38120ef4e2f9b31191bc868213e91e2",
+  "AE-normal-Collector.json": "950a96d2dc32089fbee065768d8575c7b0233244bdcacef700800165727a28d2",
+  "AE-normal-Cost.json": "1878a2fc56f3d31e5288e42eb3a8fc7559b0175c35c7b011cb9e1434db55cfc0",
+  "AE-normal-Descriptors.json": "1142a3ecd183690e1de5e38cbefbede10e289e41059e1f4b0bf46f8615371320",
+  "AE-normal-Gates.json": "fd3f9c85190e39eb5ceb02a25347fedeba5e5021cf6eea0b3aabc63285e5bf8a",
+  "AE-normal-History.json": "2914c1b51f36783ac079f34f71ba11ccc85ad9c4f351c4e769866b079283edba",
+  "AE-normal-Join.json": "943fc59536971f22b0e62611016bd75c7334dfa99168ea20af6493650f758b25",
+  "AE-normal-Life.json": "29ba0a5283c54c3f4b8ad192caff67bf068582957c8a4c7b196e5dd421c702d0",
+  "AE-normal-Measure.json": "1882833ca4604828f5dadd2cd723b217fa1426c1020127b43802808f5225324c",
+  "AE-normal-Origin.json": "860fce8bff088772dff7e1bba05468a7fe02c9d63401dce4a1ff31442d8f65ef",
+  "AE-normal-Parts.json": "91cd0fce1eda33cef8cbd64118012b552d362f604b853a65d648cf8f41c32adc",
+  "AE-normal-Profile.json": "04902607073ebed9f852869b9e77eec0982f9b7a9b42d903eb27e86c3e932373",
+  "AE-normal-Provenance.json": "02f04250a273cc687e98233254f0e18d8ef974e1d6c5a3afe5b60bd8a1cd3c1b",
+  "AE-normal-Residual.json": "afcb3f3c9779bd1de1c09a2fdace760a41995d4c78f73594108126e55523b20f",
+  "AE-optimized-Bind.json": "4445a259df27eb294b2a220f769a8779290bc396fc98432c6546bdf2e964a095",
+  "AE-optimized-Boundary.json": "bd32a29cea068e77d91ed475151f9b5843d78999d515b426d9eee7e00fa8a5f6",
+  "AE-optimized-Children.json": "c0d4b6e595fe29d11f686e24ed775b07d38120ef4e2f9b31191bc868213e91e2",
+  "AE-optimized-Collector.json": "950a96d2dc32089fbee065768d8575c7b0233244bdcacef700800165727a28d2",
+  "AE-optimized-Cost.json": "1878a2fc56f3d31e5288e42eb3a8fc7559b0175c35c7b011cb9e1434db55cfc0",
+  "AE-optimized-Descriptors.json": "1142a3ecd183690e1de5e38cbefbede10e289e41059e1f4b0bf46f8615371320",
+  "AE-optimized-Gates.json": "fd3f9c85190e39eb5ceb02a25347fedeba5e5021cf6eea0b3aabc63285e5bf8a",
+  "AE-optimized-History.json": "2914c1b51f36783ac079f34f71ba11ccc85ad9c4f351c4e769866b079283edba",
+  "AE-optimized-Join.json": "943fc59536971f22b0e62611016bd75c7334dfa99168ea20af6493650f758b25",
+  "AE-optimized-Life.json": "29ba0a5283c54c3f4b8ad192caff67bf068582957c8a4c7b196e5dd421c702d0",
+  "AE-optimized-Measure.json": "1882833ca4604828f5dadd2cd723b217fa1426c1020127b43802808f5225324c",
+  "AE-optimized-Origin.json": "860fce8bff088772dff7e1bba05468a7fe02c9d63401dce4a1ff31442d8f65ef",
+  "AE-optimized-Parts.json": "91cd0fce1eda33cef8cbd64118012b552d362f604b853a65d648cf8f41c32adc",
+  "AE-optimized-Profile.json": "04902607073ebed9f852869b9e77eec0982f9b7a9b42d903eb27e86c3e932373",
+  "AE-optimized-Provenance.json": "02f04250a273cc687e98233254f0e18d8ef974e1d6c5a3afe5b60bd8a1cd3c1b",
+  "AE-optimized-Residual.json": "afcb3f3c9779bd1de1c09a2fdace760a41995d4c78f73594108126e55523b20f",
+  "B10.json": "d002e2f61873772cc6ced24d2e0a42dbc564d3cc14abf13d790adf83c83abe69",
+  "B11.json": "c11db674ef71c3800421a45d1a7a9506c49215eda16ab215a4a9aae1df9f5d51",
+  "B12.json": "de60aab7bc3213984ef51e332dd63d43c9de44ee5c7d5d360aa4f662743bf09e",
+  "B9.json": "82bee97d1651cd48c1a76366fc85c3a755ed03176be1ee06f98abdb44e9ea948",
+  "C10.json": "286a1a434d909a57ed9f0e68b9a0ed29eb990bbe466619218faed0c0eb1e3778",
+  "C11.json": "d135ef262aa943f8f32c79cedab9bc178f3840e3c65670f38c25e85ad5d05e83",
+  "C12.json": "1b86b40306ce862817e1a395a9736779edc3dcfad7ef04ddd945d3b525901948",
+  "C9.json": "5766f54f0bfe9727308aa7caf8f6946b4921833f72153313fd5f335371de2476",
+  "R1.json": "efbd1ef84ff7ab2c3919588d171dfc0389dea48996aa18adfa6b726adaf31015",
+  "R4.json": "21ee720d1564856cff8684bedfa18cac77dc08e7f58900e9fcb3a99005659906",
+  "R6.json": "2f3e34db7c5e7aae2f5dfdce31a271da1750f702f3d8c742f5e41d4146c4af82",
+  "R7.json": "6f34425602188870a07a3b36d48cc452f8002c0198b1f5be79494a2f370c4544",
+  "S2.json": "cc8171eccf1b7e7970f239cd307bc37be173c3dd6bb999495d6ec797d3419c2d",
+  "S3.json": "c1f8f540da90b2f7b687c4b1fdcaab3cfa3747edfb4fda85eb1a31943b882784",
+  "S5.json": "7e43fd3ca1a1f447ae81bdf4d768cee2351537dcbfd0e22e06541bc4261f8757",
+  "S8.json": "7641e137b8a2ef69678ce0d93a4b228b2289677cf77b2a592e8cecc09ed97638",
+  "U10.json": "ca9dcbeee4ecc414a174874ce2950f8da5c92fb8d872f4e7e64c5ec161a43dfd",
+  "U9.json": "b8077f5e1464c14405f6204bb192f44696a6252b8f9ff2e2db8f721eb247a17a",
+  "alias.json": "00a74a0fb854289117ea77fc73689ef66b392f4ca078ed4ee579e275c9f4b5df",
+  "bench.json": "9fb9fe5bc6c5708f9bad0b8ab09a7910e630ccb7bfeb8a6bdca1f1ceb67e0774",
+  "build.json": "e939f7733847a60a79adadad3ad066435a7fed65ff1771eee770eb3c8b40beab",
+  "changed.json": "d2c36d30bb7c0ab0239efae59587336596d1f55a75e1485975496914260b975c",
+  "clock-normal.json": "ab53d91207c8f7cae84d31c6c90490f397d0196ec345e53588d248131535f938",
+  "clock-optimized.json": "ab53d91207c8f7cae84d31c6c90490f397d0196ec345e53588d248131535f938",
+  "copy-0.json": "0ff46420d4d9e4eed855a12435e190471a1505bca20cbe4cab05379b597a7298",
+  "copy-1.json": "ee879de203f0746a2b86571e7f01b4696ac6b7577e2597b621f9ea8906da6ee3",
+  "count.txt": "cc913c1ecd13ad5f3eb9966137f76c36b2fa180942eeb7b19f8a0bf7c1d23ee0",
+  "counter-0.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+  "counter-1.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+  "dispatch.txt": "306850e3148995dbfc44897f1a1ed8dc1e100a162e79250124863fe08fd16854",
+  "guard-0.json": "2a800b5efe57f64fce1e5d6aa7a69ed0e468e25c3bbb217a656481eb973e39af",
+  "guard-1.json": "4d46fcdcba46c301fe702c026c3473d8da1a0e08cfd4ef6aaf89789d1d222e87",
+  "header-builds.txt": "676bdc47427a32acc157caf89503c7304ba661c5c31f14a6ddf4c6498a82d0bb",
+  "keys-O.json": "6b7f84b102f46cda4f3e75959e8fb23dd85f74ebe6d02c2dc6acf7520c24d2c9",
+  "keys.json": "16441edd55f74b0468faa61c890eb57b8d605dc9d915ad6dffa69bd22137f861",
+  "missing.json": "b16d00e706a1d9a09f11a7577d53f46532aa44d55b5d7dc48ff74d272f43be3c",
+  "mount.json": "b4f2979a66d3374edb3232edabb3fc4455716d9ed15091d44bdacd8eeda8d384",
+  "normal-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+  "normal-keys.json": "14de9b36632deaaf43b530c9c06030965b44c50fbfdfc8038885fd999d80cf44",
+  "normal-state-test.json": "6bcf5d2502811934574d5086c313d4a10aa93a5d927595d432972653286f0ff2",
+  "ok.json": "73f40dc1f2be7d51fd7b0476af7594c2d49e0fc9cefa536d9215b3f5356a54ba",
+  "optimized-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+  "optimized-keys.json": "02eb60de865987a8b3b36e828eca2c3458610fe4c0b3d958e334f96aa7291e5b",
+  "optimized-state-test.json": "67b0fd73b6b6f1c6b1047a0983b958cbdba2e0c1849c615d4c7326ea8dab4ef1",
+  "outer-O.json": "ce2ab60d2c44f2de60230e33504ca61563e06876f2027f929eb7b0f320a2445d",
+  "outer.json": "db6143a22e5c8f87ee116df077ac3368b1eee2d8cf4ae1db6e95f72e2785721b",
+  "pair-O.json": "06ca1f6ed4371e5475c1376688ce15d6337edd195061c74a751ded19af9248d8",
+  "pair.json": "dbca8319b67d9335ed6f6623a39837dd33a548befce76ec736dfa0e92a5538df",
+  "prior-normal.json": "6e22fba2f5ec469d9d08a2e45b114e95d823915f7a07eca474d4537f37d505ce",
+  "prior-optimized.json": "6e22fba2f5ec469d9d08a2e45b114e95d823915f7a07eca474d4537f37d505ce",
+  "proc-pair-O.json": "4109ae1a6ccbfa67704c6e7664bc4641d228ceb9dc86a78c70f7a37b2c5ab9c2",
+  "proc-pair.json": "86f88be3a33ce3ebe3a2145e75c79c50908b491c7ba7f987b14186f18db7a6e8",
+  "stat-O.json": "04361ed3a664fa0e22fbec92900fb5f13f6ee8154a4284374cba7d9b6fdd5f1b",
+  "stat.json": "6280dd87baf7097d646beb939b39ffe47f9b9a7b7b03508064c1477c29595a10",
+  "summary.json": "8edc3aa162eccf7f9327d8d9ae9e93fd981446f3f358abd1315728aefa94fe97",
+  "work-0.json": "a6b0aab09fb2d913add6c042a55f263e39249fc49abfc26a4de4628f9d6520c3",
+  "work-1.json": "08c0b2f23d70a30ca25f866ef34bac906da24900b72dc3040320a73240c4e985"
+ },
+ "clock_correction": {
+  "affected_fields": [
+   "last_saved_sample_to_lookup_ns",
+   "lookup_end_to_cycle_end_ns"
+  ],
+  "collector_terminal": "CLOCK_MONOTONIC",
+  "current_kill_and_lookup_comparison": "CLOCK_MONOTONIC only",
+  "cycle": "CLOCK_BOOTTIME",
+  "observed_outer_ast_equal_after_removing_four_clock_reads_and_one_print": true,
+  "prior": "R51AD",
+  "prior_cross_clock_differences": "WITHDRAWN",
+  "prior_kill_order": "NO_DATA",
+  "prior_lookup_interval_ns": 60633,
+  "receipt_blob": "1e07cec6f973377efaacd67d8261c58be25ab20a"
+ },
+ "completed": 2,
+ "controls": {
+  "B10": {
+   "counts": [
+    769,
+    768,
+    768
+   ],
+   "cpu_ns": 56804510,
+   "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+   "variant": "B"
+  },
+  "B11": {
+   "counts": [
+    769,
+    768,
+    768
+   ],
+   "cpu_ns": 54971111,
+   "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+   "variant": "B"
+  },
+  "B12": {
+   "counts": [
+    769,
+    768,
+    768
+   ],
+   "cpu_ns": 53956915,
+   "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+   "variant": "B"
+  },
+  "B9": {
+   "counts": [
+    769,
+    768,
+    768
+   ],
+   "cpu_ns": 55805473,
+   "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+   "variant": "B"
+  },
+  "build": {
+   "boot": "c1789e48-7b1a-4cfb-9bd6-2a17c9a775bc",
+   "modes": 2,
+   "native": "08f8b065a1b2c888ae0345e2614d3b7ad98b1412e2256369ad21ccc35e1e2220"
+  },
+  "outer": {
+   "fresh": 8320,
+   "median": [
+    5338500.0,
+    5292546.5
+   ],
+   "ns": [
+    [
+     5254075,
+     5394563,
+     5184201,
+     5235096,
+     5318460,
+     5451878,
+     5358540,
+     5507982
+    ],
+    [
+     5295275,
+     5439250,
+     5218040,
+     5270158,
+     5289818,
+     5279502,
+     5391448,
+     5432770
+    ]
+   ],
+   "rejected": 64
+  },
+  "outer-O": {
+   "fresh": 8320,
+   "median": [
+    5388369.0,
+    5353603.0
+   ],
+   "ns": [
+    [
+     5391488,
+     5468093,
+     5259482,
+     5385470,
+     5355876,
+     5391268,
+     5463516,
+     5143731
+    ],
+    [
+     5338580,
+     5338039,
+     5467382,
+     5358160,
+     5349046,
+     5373272,
+     5338540,
+     5373167
+    ]
+   ],
+   "rejected": 64
+  }
+ },
+ "counts": {
+  "first_tid_creator": [
+   250,
+   250,
+   224
+  ],
+  "matched_ipc_by_size_digest": [
+   129,
+   129,
+   122
+  ],
+  "old_worker_releases": 9,
+  "open_close_reopen_within_traced_tid": 647924,
+  "stdout_candidates": 6
+ },
+ "date_jst": "2026-12-17",
+ "decision": "Sandbox finished both modes over the inclusive supervisor cap. Independent normal was killed by the CPU gate. Independent optimized was not started. Comparison skipped. Neither path disappearance nor the triggering event time follows from terminal lookup times.",
+ "diagnostic": "SUCCESS",
+ "fd_closure": "HOLD",
+ "fixed_cpu_ratio_sandbox_over_independent": {
+  "builtin_read": {
+   "after": 0.8692633931989038,
+   "after-O": 0.8614470880994264,
+   "before": 0.8685841962317984,
+   "before-O": 0.8703150500703594
+  },
+  "dumps": {
+   "after": 0.9170634893231764,
+   "after-O": 0.9165068882131807,
+   "before": 0.941213036879208,
+   "before-O": 0.9292576096785099
+  },
+  "encoder": {
+   "after": 0.9110393378744759,
+   "after-O": 0.9128127601201047,
+   "before": 0.933594659861849,
+   "before-O": 0.9260824408460362
+  },
+  "fast_key": {
+   "after": 1.0347208776070957,
+   "after-O": 1.011892550716729,
+   "before": 1.0258055243612199,
+   "before-O": 1.0183073695469658
+  },
+  "loads": {
+   "after": 1.007345628152506,
+   "after-O": 0.9957371859086963,
+   "before": 0.9732094489841961,
+   "before-O": 0.9942313155156459
+  },
+  "open_close": {
+   "after": 0.8932489964724486,
+   "after-O": 0.8759089597163238,
+   "before": 0.8801156205233825,
+   "before-O": 0.8847867964157439
+  },
+  "path_read": {
+   "after": 0.8758752720725238,
+   "after-O": 0.8599744559023489,
+   "before": 0.8597680188097359,
+   "before-O": 0.8688391484707404
+  },
+  "scratch": {
+   "after": 1.034481868247393,
+   "after-O": 1.0266629227537691,
+   "before": 1.0312068531221485,
+   "before-O": 1.0154596049235345
+  }
+ },
+ "full_closure": "HOLD",
+ "grave": {
+  "additional_retirements": [],
+  "reason": "No verified repeatable cost reduction.",
+  "registry_entries_retired": 9,
+  "supersede": "HOLD"
+ },
+ "grave_registry": "research/minimal_core/lifecycle/grave-v2/00000001.json",
+ "interpretation": "Descriptor evidence covers successful calls in trace order within each TID. Untraced operations, exec effects, transfer, implicit closes and file description identity remain open. Post-cycle CPU covers a trace parser prefix including existing processing, not total overhead. Additional trace effects are not subtracted.",
+ "lifetime": {
+  "17081069851.zip": [
+   {
+    "events": [
+     17,
+     17,
+     17
+    ],
+    "kids": [
+     8848,
+     8849,
+     8850
+    ],
+    "kind": "old",
+    "mode": "normal",
+    "reaper": "NO_DATA",
+    "released": 3
+   },
+   {
+    "events": [
+     17,
+     17,
+     17
+    ],
+    "kids": [
+     8906,
+     8907,
+     8908
+    ],
+    "kind": "fresh",
+    "mode": "normal",
+    "reaper": 8905,
+    "released": 3
+   },
+   {
+    "events": [
+     17,
+     17,
+     17
+    ],
+    "kids": [
+     9229,
+     9230,
+     9231
+    ],
+    "kind": "old",
+    "mode": "optimized",
+    "reaper": "NO_DATA",
+    "released": 3
+   },
+   {
+    "events": [
+     17,
+     17,
+     17
+    ],
+    "kids": [
+     9247,
+     9248,
+     9249
+    ],
+    "kind": "fresh",
+    "mode": "optimized",
+    "reaper": 9246,
+    "released": 3
+   }
+  ],
+  "17081620097.zip": [
+   {
+    "events": [
+     17,
+     17,
+     17
+    ],
+    "kids": [
+     8920,
+     8921,
+     8922
+    ],
+    "kind": "old",
+    "mode": "normal",
+    "reaper": "NO_DATA",
+    "released": 3
+   },
+   {
+    "coverage": "NO_DATA",
+    "kind": "fresh",
+    "mode": "normal"
+   }
+  ]
+ },
+ "limits": {
+  "cpu_s": 180,
+  "poll_ms": 20,
+  "supervisor_cpu_s": 5,
+  "wall_s": 240
+ },
+ "live": "FAILURE",
+ "main_reobserved": "ed929d5b89d71dd15e4ee844ca95b9d300fedf63",
+ "main_tested": "ed929d5b89d71dd15e4ee844ca95b9d300fedf63",
+ "matched_diagnostic_outputs": [
+  "AE-normal-Bind.json",
+  "AE-normal-Boundary.json",
+  "AE-normal-Children.json",
+  "AE-normal-Collector.json",
+  "AE-normal-Cost.json",
+  "AE-normal-Descriptors.json",
+  "AE-normal-Gates.json",
+  "AE-normal-History.json",
+  "AE-normal-Join.json",
+  "AE-normal-Life.json",
+  "AE-normal-Measure.json",
+  "AE-normal-Origin.json",
+  "AE-normal-Parts.json",
+  "AE-normal-Profile.json",
+  "AE-normal-Provenance.json",
+  "AE-normal-Residual.json",
+  "AE-optimized-Bind.json",
+  "AE-optimized-Boundary.json",
+  "AE-optimized-Children.json",
+  "AE-optimized-Collector.json",
+  "AE-optimized-Cost.json",
+  "AE-optimized-Descriptors.json",
+  "AE-optimized-Gates.json",
+  "AE-optimized-History.json",
+  "AE-optimized-Join.json",
+  "AE-optimized-Life.json",
+  "AE-optimized-Measure.json",
+  "AE-optimized-Origin.json",
+  "AE-optimized-Parts.json",
+  "AE-optimized-Profile.json",
+  "AE-optimized-Provenance.json",
+  "AE-optimized-Residual.json",
+  "clock-normal.json",
+  "clock-optimized.json",
+  "prior-normal.json",
+  "prior-optimized.json",
+  "summary.json",
+  "normal-Prior.json",
+  "optimized-Prior.json"
+ ],
+ "next": "Measure observer overhead on fixed trace inputs. Preserve terminal collector accounting on path rejection. Establish generation and exit attribution across the reparent boundary.",
+ "old_reaper": "NO_DATA",
+ "old_work": {
+  "17081069851.zip": [
+   38214750970,
+   38279471035
+  ],
+  "17081620097.zip": [
+   39373859926
+  ]
+ },
+ "passed": 0,
+ "planned": 4,
+ "prior": "b79ac6ebb6332cfd575d8abc07b94741c265a477",
+ "prior_receipt_sha256": "4bf5092ca30ebb531e8eb1425c5c9cc5223549b78abcc189b2f9f4aaa3b4c4e5",
+ "prior_root_v711": {
+  "collector_cpu": "NO_DATA",
+  "cycle_excluding_collector_us": 180037593,
+  "independent": {
+   "17080796477.zip": [
+    {
+     "fd": {
+      "birth_matches": 21,
+      "close_history": "SUCCESSFUL_TRACED_CALLS_ONLY",
+      "counts": {
+       "clone": 7,
+       "dup": 4,
+       "dup2": 2,
+       "fcntl": 1172,
+       "pipe2": 42,
+       "vfork": 14
+      },
+      "immediate_stdout_candidates": [
+       [
+        8989,
+        202,
+        204,
+        8990,
+        2,
+        4,
+        1
+       ],
+       [
+        8991,
+        247,
+        249,
+        8992,
+        2,
+        4,
+        1
+       ]
+      ],
+      "implicit_close": "NO_DATA",
+      "inherited_identity": "HOLD",
+      "local_sequences": {
+       "close": 198547,
+       "exec": 19,
+       "open_close": 196814,
+       "open_close_reopen": 196445,
+       "opens": 196844,
+       "range": 42
+      },
+      "open_file_description_identity": "HOLD",
+      "scope": "per traced TID, successful operations in trace order",
+      "shared_table_observed": false,
+      "stdout_candidates": [
+       {
+        "birth_us": 1797481217993585,
+        "dup_us": 1797481217993945,
+        "kind": "vfork",
+        "latest_us": 1797481217993351,
+        "matching_prior_pipes": 1,
+        "parent": 8989,
+        "pid": 8990,
+        "source": 4,
+        "target": 1
+       },
+       {
+        "birth_us": 1797481218294306,
+        "dup_us": 1797481218294659,
+        "kind": "vfork",
+        "latest_us": 1797481218294075,
+        "matching_prior_pipes": 1,
+        "parent": 8991,
+        "pid": 8992,
+        "source": 4,
+        "target": 1
+       }
+      ]
+     },
+     "mode": "normal",
+     "mutations_rejected": 11,
+     "post_cycle_trace_prefix_cpu_ns": 2624482592,
+     "timing": {
+      "decision_monotonic_ns": 1560409447451,
+      "decision_to_lookup_start_ns": 8217296,
+      "drain_observed_monotonic_ns": 1560435444190,
+      "event_time": "NO_DATA",
+      "lookup_monotonic_ns": [
+       1560417664747,
+       1560417699410
+      ],
+      "mount_disappearance": "NO_DATA",
+      "poll_cpu_us": 180014876,
+      "sample_boottime_ns": 1560409278336,
+      "terminal_lookup": "AFTER_WRITE",
+      "write_monotonic_ns": [
+       1560409462751,
+       1560414088155
+      ]
+     }
+    }
+   ]
+  },
+  "ipc_pairs_by_digest": 101,
+  "live": "FAILURE",
+  "main": "2c6f71ac460beacfa7afa4cdb5939726f471be5b",
+  "required": 129,
+  "scope": "Excluded from v7.12 comparison. Lookup interval measures diagnostics, not event occurrence or mount loss.",
+  "setup": [
+   "profile refused",
+   "source binding failed",
+   "source binding failed"
+  ],
+  "tree": "3d54a3a2f7db942c264d0e2193a66576410f1a2b"
+ },
+ "prior_verified": "7 ZIP digest size CRC and 115 diagnostic file digests",
+ "production": false,
+ "python": "3.12.10",
+ "runner_cause": "NO_DATA",
+ "runs": [
+  {
+   "archives": [
+    {
+     "created_at": "2026-12-17T04:26:43Z",
+     "digest": "sha256:7907dc347f73c089f233e9946850b7af42127023c6d20d0c195edbade5101b88",
+     "expires_at": "2027-03-17T04:25:55Z",
+     "id": 17080991595,
+     "members": 37,
+     "name": "cycle-sandbox-3",
+     "size_in_bytes": 9411
+    },
+    {
+     "created_at": "2026-12-17T04:23:43Z",
+     "digest": "sha256:0e64c46cad30177d26a474850e92f45f608883f847514f6592ee73fc2ddc70fa",
+     "expires_at": "2027-03-17T04:17:38Z",
+     "id": 17080796477,
+     "members": 74,
+     "name": "cycle-independent-1",
+     "size_in_bytes": 784643
+    },
+    {
+     "created_at": "2026-12-17T04:18:49Z",
+     "digest": "sha256:134878526de449ebad60a7e9ddd588149b4a87cb485687a5b2f42d9114d9e043",
+     "expires_at": "2027-03-17T04:17:38Z",
+     "id": 17080300970,
+     "members": 1,
+     "name": "cycle-sandbox-1",
+     "size_in_bytes": 152
+    },
+    {
+     "created_at": "2026-12-17T04:25:18Z",
+     "digest": "sha256:b9af654a602d13d04d2d3a69a7c0e259a370ef8039d41c8d3a688b8e0ee1823e",
+     "expires_at": "2027-03-17T04:24:28Z",
+     "id": 17080089038,
+     "members": 37,
+     "name": "cycle-sandbox-2",
+     "size_in_bytes": 9453
+    }
+   ],
+   "id": 49974514900,
+   "jobs": [
+    [
+     154044189749,
+     "Eligible runner 1",
+     "failure"
+    ],
+    [
+     154044192310,
+     "Eligible runner 2",
+     "failure"
+    ],
+    [
+     154044557097,
+     "compare",
+     "skipped"
+    ]
+   ],
+   "sha": "759826787fcf8635e02fa556d7a663b5ea309def"
+  },
+  {
+   "archives": [
+    {
+     "created_at": "2026-12-17T04:26:41Z",
+     "digest": "sha256:a6d82813d4b338135d6cc21a666c53b09a0fbd96c3ff510d4dd46e97471432ec",
+     "expires_at": "2027-03-17T04:26:28Z",
+     "id": 17079264680,
+     "members": 1,
+     "name": "r51ae-root",
+     "size_in_bytes": 171
+    }
+   ],
+   "id": 49975688515,
+   "jobs": [
+    [
+     154044427578,
+     "root",
+     "success"
+    ]
+   ],
+   "sha": "d6bf820254b4ef692edc8af5a6601d3725ca6a59"
+  },
+  {
+   "archives": [
+    {
+     "created_at": "2026-12-17T04:32:37Z",
+     "digest": "sha256:a321b057354f02c61255b28d54bd6ebbbae472c36b7868ffd18d5a718bb26a4c",
+     "expires_at": "2027-03-17T04:27:05Z",
+     "id": 17081620097,
+     "members": 75,
+     "name": "cycle-independent-1",
+     "size_in_bytes": 895491
+    },
+    {
+     "created_at": "2026-12-17T04:44:05Z",
+     "digest": "sha256:ff289296528d2c3d14e0771e9f3107368798e56d3a9036c4492cade663f92664",
+     "expires_at": "2027-03-17T04:34:25Z",
+     "id": 17081069851,
+     "members": 99,
+     "name": "cycle-sandbox-3",
+     "size_in_bytes": 1969710
+    },
+    {
+     "created_at": "2026-12-17T04:34:14Z",
+     "digest": "sha256:9c3f31d6b48d8054425545192696572dac743dcf8212ce9f52d6ea6d236e46d5",
+     "expires_at": "2027-03-17T04:33:04Z",
+     "id": 17080851885,
+     "members": 1,
+     "name": "cycle-sandbox-2",
+     "size_in_bytes": 152
+    },
+    {
+     "created_at": "2026-12-17T04:28:15Z",
+     "digest": "sha256:db04bfee64bb0ad512e01003c1c9125ec0c908ec9c2dd34f9faecc4fedfd7235",
+     "expires_at": "2027-03-17T04:27:05Z",
+     "id": 17080184409,
+     "members": 1,
+     "name": "cycle-sandbox-1",
+     "size_in_bytes": 152
+    }
+   ],
+   "id": 49975766812,
+   "jobs": [
+    [
+     154047872938,
+     "Eligible runner 1",
+     "success"
+    ],
+    [
+     154047875742,
+     "Eligible runner 2",
+     "failure"
+    ],
+    [
+     154052288662,
+     "compare",
+     "skipped"
+    ]
+   ],
+   "sha": "99c46ac1e815b44f0a86d53d5ecbf5146add1767"
+  },
+  {
+   "archives": [
+    {
+     "created_at": "2026-12-17T04:49:06Z",
+     "digest": "sha256:e18e420ebb9e980561357fa4f1751ded5c6a5cc23b1ba6b7d0ebb0bb13b1aa8c",
+     "expires_at": "2027-03-17T04:46:48Z",
+     "id": 17082216335,
+     "members": 89,
+     "name": "r51ae-replay",
+     "size_in_bytes": 53123
+    }
+   ],
+   "id": 49978367394,
+   "jobs": [
+    [
+     154053213656,
+     "audit",
+     "success"
+    ]
+   ],
+   "sha": "8ec62d432d325bb222f3915d64688e1b94838817"
+  }
+ ],
+ "stage": "R51AE2",
+ "started": 3,
+ "summary": {
+  "closure": "HOLD",
+  "preflight": [
+   [
+    "sandbox",
+    1,
+    17080184409
+   ],
+   [
+    "sandbox",
+    2,
+    17080851885
+   ]
+  ],
+  "profile_match": true,
+  "roles": {
+   "independent": {
+    "attempt": 1,
+    "boot": "487028e8-2783-4082-bf2a-b7f1fec856e6",
+    "complete": false,
+    "file": "17081620097.zip",
+    "profile": "A"
+   },
+   "sandbox": {
+    "attempt": 3,
+    "boot": "5dd6d801-8a83-4359-85f7-cbacf4008080",
+    "complete": true,
+    "file": "17081069851.zip",
+    "profile": "A"
+   }
+  },
+  "status": "INCOMPLETE"
+ },
+ "terminal_provenance": {
+  "17081069851.zip": [
+   {
+    "rejection": "NOT_OBSERVED"
+   },
+   {
+    "rejection": "NOT_OBSERVED"
+   }
+  ],
+  "17081620097.zip": [
+   {
+    "rejection": "NOT_OBSERVED"
+   }
+  ]
+ },
+ "tree": "7429e8e81b2845802f92ca0f95b0c7eb8bd85235",
+ "v711_job_ids": {
+  "independent": 154040551017,
+  "preflight": 154040550633,
+  "source_check": [
+   154043555948,
+   154044189749
+  ]
+ },
+ "v712_job_ids": {
+  "independent": 154044691959,
+  "preflight": [
+   154044691458,
+   154047285941
+  ],
+  "sandbox": 154047872938
+ }
+}
