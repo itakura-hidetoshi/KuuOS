@@ -1,0 +1,106 @@
+{
+  "activation": false,
+  "archives": [
+    {
+      "boot": "8bc22891-c639-4127-84d6-0f1a7613f0a3",
+      "digest": "sha256:93eca53bb6a59e89c1126afa589bc7918a51c4b073f6c107a57ec16aefc9cca4",
+      "id": 17082670556,
+      "name": "r85j-independent",
+      "sha256": {
+        "boot": "b262bf7747a8d8ed4bc82efdf80cfa63360f11261edbe33e83a4e40899bd291a",
+        "head": "6b4fede4d6f821992d1b36fdbd4f18e069bb4b96ad5a394f432dda8a33251e37",
+        "normal.json": "2019690d71afddc273d4e9bd88c3c51384fcb65640337ba9d50ba3af42944326",
+        "normal.txt": "6fe0ac73dc638ea07643bf6ad290313ba41632ef0c44bdb3a44e097a7030dac0",
+        "optimized.json": "2019690d71afddc273d4e9bd88c3c51384fcb65640337ba9d50ba3af42944326",
+        "optimized.txt": "6fe0ac73dc638ea07643bf6ad290313ba41632ef0c44bdb3a44e097a7030dac0"
+      },
+      "size_in_bytes": 1539
+    },
+    {
+      "boot": "9b838738-e48a-4454-b9ef-b124503c6d7f",
+      "digest": "sha256:16d98218906e97365329c77774c809975122b741ff002208665084902b79257d",
+      "id": 17081453270,
+      "name": "r85j-sandbox",
+      "sha256": {
+        "boot": "1df7572aa2184998a4ab5070245025e818aa6d08257659738914183c8fe4d004",
+        "head": "6b4fede4d6f821992d1b36fdbd4f18e069bb4b96ad5a394f432dda8a33251e37",
+        "normal.json": "2019690d71afddc273d4e9bd88c3c51384fcb65640337ba9d50ba3af42944326",
+        "optimized.json": "2019690d71afddc273d4e9bd88c3c51384fcb65640337ba9d50ba3af42944326"
+      },
+      "size_in_bytes": 1189
+    }
+  ],
+  "authority": false,
+  "causal_organization": "HOLD",
+  "checks": {
+    "adoption": "NO_CHANGE",
+    "authority": false,
+    "controls": {
+      "common_brier": "7/32",
+      "intervention_disagreement": [
+        1,
+        0
+      ],
+      "selected_brier": [
+        "3/16",
+        "1/4"
+      ],
+      "viability": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "grid_decisions_including_repeated_prefixes": 1008,
+    "probe": {
+      "I_H_X": 0,
+      "I_MH_X": 0.1258145837,
+      "I_M_X": 0,
+      "I_M_Y_given_X": 0.0303773314,
+      "gain_at_uniform_prior": 0,
+      "stationary_starts": [
+        [
+          26,
+          "0",
+          false
+        ],
+        [
+          27,
+          "1335155741/361058795520",
+          true
+        ]
+      ]
+    },
+    "self_organization": "HOLD",
+    "unit": "bits"
+  },
+  "formal_lean": "HOLD",
+  "functional_necessity": "HOLD",
+  "jobs": [
+    [
+      154056607438,
+      "sandbox",
+      "success"
+    ],
+    [
+      154056868670,
+      "independent",
+      "success"
+    ]
+  ],
+  "legacy_r58": {
+    "failed_run": 49979403630,
+    "jobs": 0,
+    "prior_failed_run": 49620673695,
+    "reason": "NO_DATA",
+    "workflow_blob": "405f6700d5bdfe23bab80fa55fcbe83481f723bc"
+  },
+  "main_observed": "ed929d5b89d71dd15e4ee844ca95b9d300fedf63",
+  "new_environment": "NO_DATA",
+  "research_parent": "914b8da5af654c05e86c15c6ae1b2ec81368af91",
+  "reward_tuning": false,
+  "run": 49979406518,
+  "scope": "Two distinct boots. Finite checks only. Independent enumerator checks four information quantities and two calibration trees. The grid uses the existing picker and repeated prefixes.",
+  "stage": "R85J",
+  "tested": "78024ef20aea09bd9f1c0a377d5bc4af1f9b2d92",
+  "theory_blob": "30f2b4c462f62e5ec652e0509f63dbf4be50f41d"
+}
