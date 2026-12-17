@@ -1,0 +1,135 @@
+name: R85AK supervisor wake audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85ak-wake.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e12b22987d02db9b123f9510b5987591e547a441
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          mkdir sandbox
+          cat /proc/sys/kernel/random/boot_id > sandbox/boot
+          git rev-parse HEAD > sandbox/head
+          d=research/minimal_core/integration
+          test "$(git hash-object research/minimal_core/design/R85AH_RECEIPT_20261217.json)" = af8a0bdde1b27280c5f7b7bc4550fbcf75343fe6
+          test "$(git hash-object "$d/r85ah_loop.py")" = d62cb53860977399a43a18a5c0cf3bde46515d0b
+          test "$(git hash-object "$d/r85ag_joint.py")" = 4d1e8c52a64ea434b82eb680ea528264735f3b31
+          test "$(git hash-object "$d/r85af_ablate.py")" = 92332530388ad649ed9dac8e2323689f8f08bb9e
+          test "$(git hash-object "$d/r85ae_review.py")" = 7eecb38d293034e3b2c39f3f8ecbabdb1a40c4b5
+          test "$(git hash-object "$d/r85ad_transfer.py")" = 48ec4b1ef443af16b702b0e52c6796a1ad230e4d
+          test "$(git hash-object "$d/r85ac_mutual.py")" = 7045402be3f0e9b808bdb88496f90cc407c83008
+          test "$(git hash-object "$d/r85ab_guard.py")" = 5e63526b83f19deda663f5b504e30cadf7999576
+          test "$(git hash-object "$d/r85aa_routes.py")" = 49ebae295dd27fe040c4036929121b52993c3458
+          test "$(git hash-object "$d/r85z_survival.py")" = ea2726f39666697061ab751d6d0ae9300efdf214
+          test "$(git hash-object "$d/r85z_offline.py")" = 70bdcd7040a329b9a94862fb86cb02a9830ce9d9
+          test "$(git hash-object "$d/r85y_review.py")" = 3677a50644a7849368cddb326249066ef1a496bd
+          test "$(git hash-object "$d/r85x_sleep.py")" = e70060d93177fb9531cb557eca614e749fa3b5d0
+          test "$(git hash-object "$d/r85x_life.py")" = d9ee74a883790153adb71a91e00671679ad4818c
+          test "$(git hash-object "$d/r85w_hold.py")" = 546a6f4a1c54e565a3ed49bc48b2cb87e6b98e3d
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = 2724d61bf605936d6fed48715a5c9215791dc265
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = 2bb836f8c4970adc56c27d18b465452046af6093
+          test "$(git hash-object "$d/r85v_routes.py")" = f30623aecb67585a3edfad9bc182f949c332ce6c
+          test "$(git hash-object "$d/r85ai_prefix.py")" = 765c1288ba399b8aaaa51dd6702cadfc1b00e6c5
+          test "$(git hash-object research/minimal_core/design/R85AI_RECEIPT_20261217.json)" = 27790c3099cf57828726422a3ba6190dcb4f94a1
+          test "$(git hash-object "$d/r85aj_gate.py")" = 526eebcbb07fd9cc0e0011c880b822ece6b21349
+          sed 's/audit(pairs/audit_paths(pairs/g' "$d/r85ak_offline_failed.py" | cmp - "$d/r85ak_offline.py"
+          for mode in normal optimized; do
+            opts=(-I -B)
+            if test "$mode" = optimized; then opts+=(-O); fi
+            p=sandbox/$mode
+            /usr/bin/time -f '%U %S %e %M' -o "$p.cost" python "${opts[@]}" "$d/r85ak_wake.py" "$p.phases" > "$p.json"
+            for a in D J K E; do
+              for m in trace rss; do
+                python "${opts[@]}" "$d/r85ak_wake.py" mem "$a" "$m" > "$p.$a.$m"
+              done
+            done
+          done
+          if python -I -B "$d/r85ak_offline_failed.py" sandbox/normal.json 2>sandbox/failure.log; then exit 1; fi
+          grep -F "TypeError: 'bool' object is not callable" sandbox/failure.log
+          cmp sandbox/normal.json sandbox/optimized.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85ak-sandbox
+          path: sandbox
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e12b22987d02db9b123f9510b5987591e547a441
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          mkdir independent
+          cat /proc/sys/kernel/random/boot_id > independent/boot
+          git rev-parse HEAD > independent/head
+          d=research/minimal_core/integration
+          test "$(git hash-object research/minimal_core/design/R85AH_RECEIPT_20261217.json)" = af8a0bdde1b27280c5f7b7bc4550fbcf75343fe6
+          test "$(git hash-object "$d/r85ah_loop.py")" = d62cb53860977399a43a18a5c0cf3bde46515d0b
+          test "$(git hash-object "$d/r85ag_joint.py")" = 4d1e8c52a64ea434b82eb680ea528264735f3b31
+          test "$(git hash-object "$d/r85af_ablate.py")" = 92332530388ad649ed9dac8e2323689f8f08bb9e
+          test "$(git hash-object "$d/r85ae_review.py")" = 7eecb38d293034e3b2c39f3f8ecbabdb1a40c4b5
+          test "$(git hash-object "$d/r85ad_transfer.py")" = 48ec4b1ef443af16b702b0e52c6796a1ad230e4d
+          test "$(git hash-object "$d/r85ac_mutual.py")" = 7045402be3f0e9b808bdb88496f90cc407c83008
+          test "$(git hash-object "$d/r85ab_guard.py")" = 5e63526b83f19deda663f5b504e30cadf7999576
+          test "$(git hash-object "$d/r85aa_routes.py")" = 49ebae295dd27fe040c4036929121b52993c3458
+          test "$(git hash-object "$d/r85z_survival.py")" = ea2726f39666697061ab751d6d0ae9300efdf214
+          test "$(git hash-object "$d/r85z_offline.py")" = 70bdcd7040a329b9a94862fb86cb02a9830ce9d9
+          test "$(git hash-object "$d/r85y_review.py")" = 3677a50644a7849368cddb326249066ef1a496bd
+          test "$(git hash-object "$d/r85x_sleep.py")" = e70060d93177fb9531cb557eca614e749fa3b5d0
+          test "$(git hash-object "$d/r85x_life.py")" = d9ee74a883790153adb71a91e00671679ad4818c
+          test "$(git hash-object "$d/r85w_hold.py")" = 546a6f4a1c54e565a3ed49bc48b2cb87e6b98e3d
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = 2724d61bf605936d6fed48715a5c9215791dc265
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = 2bb836f8c4970adc56c27d18b465452046af6093
+          test "$(git hash-object "$d/r85v_routes.py")" = f30623aecb67585a3edfad9bc182f949c332ce6c
+          test "$(git hash-object "$d/r85ai_prefix.py")" = 765c1288ba399b8aaaa51dd6702cadfc1b00e6c5
+          test "$(git hash-object research/minimal_core/design/R85AI_RECEIPT_20261217.json)" = 27790c3099cf57828726422a3ba6190dcb4f94a1
+          test "$(git hash-object "$d/r85aj_gate.py")" = 526eebcbb07fd9cc0e0011c880b822ece6b21349
+          sed 's/audit(pairs/audit_paths(pairs/g' "$d/r85ak_offline_failed.py" | cmp - "$d/r85ak_offline.py"
+          for mode in normal optimized; do
+            opts=(-I -B)
+            if test "$mode" = optimized; then opts+=(-O); fi
+            p=independent/$mode
+            /usr/bin/time -f '%U %S %e %M' -o "$p.cost" python "${opts[@]}" "$d/r85ak_wake.py" "$p.phases" > "$p.json"
+            /usr/bin/time -f '%U %S %e %M' -o "$p.verify.cost" python "${opts[@]}" "$d/r85ak_offline.py" "$p.json" > "$p.txt"
+            for a in D J K E; do
+              for m in trace rss; do
+                python "${opts[@]}" "$d/r85ak_wake.py" mem "$a" "$m" > "$p.$a.$m"
+              done
+            done
+          done
+          cmp independent/normal.json independent/optimized.json
+          cmp independent/normal.txt independent/optimized.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85ak-sandbox
+          path: sandbox
+      - run: |
+          set -eu
+          test "$(cat sandbox/boot)" != "$(cat independent/boot)"
+          for f in head normal.json optimized.json; do cmp "sandbox/$f" "independent/$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85ak-independent
+          path: independent

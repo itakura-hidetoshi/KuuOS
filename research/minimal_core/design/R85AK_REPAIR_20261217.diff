@@ -1,0 +1,20 @@
+--- r85ak_offline_failed.py	2026-12-17 09:36:15.806866679 +0000
++++ r85ak_offline.py	2026-12-17 09:36:15.810336334 +0000
+@@ -201,7 +201,7 @@
+             if arm=='F':
+                 calls_total+=sum(len(r[1]) for r,_ in path)
+                 loss_total+=cost
+-    return audit(pairs,digest.hexdigest(),calls_total,loss_total)
++    return audit_paths(pairs,digest.hexdigest(),calls_total,loss_total)
+ 
+ def pack(x):return json.dumps(x,separators=(',',':')).encode()
+ 
+@@ -209,7 +209,7 @@
+     history=[5]+[word[max(observed.intersection(range(j+1)))] for j in range(11)]
+     return sum(2**i for i in range(11) if max(history[i:i+2])<n)
+ 
+-def audit(pairs,trace,calls,loss):
++def audit_paths(pairs,trace,calls,loss):
+     names='slack pulse late sustained recovery oscillation inflow cpu'.split()
+     inputs=[[5]*11,[5]*3+[1]+[5]*7,[5]*9+[1,1],[1]*11,[1]*9+[5,5],
+             [5,1]*5+[5],[5,5,5,4,4,3,3,2,2,1,1],[1]*11]

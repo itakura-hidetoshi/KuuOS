@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/48ae22c64689/integration/r85ak_offline.py", line 273, in <module>
+    expected=verify(e)
+             ^^^^^^^^^
+  File "/workspace/scratch/48ae22c64689/integration/r85ak_offline.py", line 204, in verify
+    return audit(pairs,digest.hexdigest(),calls_total,loss_total)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'bool' object is not callable
