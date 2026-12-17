@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "1cb4448f8d08288cbc5636c190e1fb2960c68d52",
+  "run": 50015158557,
+  "scope": "unconditional retention of old statistics under shared disclosure, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
