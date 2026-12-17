@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "74fb90b124af1f3b0bf6da377a697182631b5162",
+  "run": 50011317484,
+  "scope": "standing third witness requests, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
