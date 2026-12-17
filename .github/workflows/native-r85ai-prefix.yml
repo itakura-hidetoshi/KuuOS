@@ -1,0 +1,109 @@
+name: R85AI prefix and rolling audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85ai-prefix.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f7a2cc8519eac5e1929cd22d30ecd2a38a730de9
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          mkdir sandbox
+          cat /proc/sys/kernel/random/boot_id > sandbox/boot
+          git rev-parse HEAD > sandbox/head
+          d=research/minimal_core/integration
+          test "$(git hash-object research/minimal_core/design/R85AH_RECEIPT_20261217.json)" = af8a0bdde1b27280c5f7b7bc4550fbcf75343fe6
+          test "$(git hash-object "$d/r85ah_loop.py")" = d62cb53860977399a43a18a5c0cf3bde46515d0b
+          test "$(git hash-object "$d/r85ag_joint.py")" = 4d1e8c52a64ea434b82eb680ea528264735f3b31
+          test "$(git hash-object "$d/r85af_ablate.py")" = 92332530388ad649ed9dac8e2323689f8f08bb9e
+          test "$(git hash-object "$d/r85ae_review.py")" = 7eecb38d293034e3b2c39f3f8ecbabdb1a40c4b5
+          test "$(git hash-object "$d/r85ad_transfer.py")" = 48ec4b1ef443af16b702b0e52c6796a1ad230e4d
+          test "$(git hash-object "$d/r85ac_mutual.py")" = 7045402be3f0e9b808bdb88496f90cc407c83008
+          test "$(git hash-object "$d/r85ab_guard.py")" = 5e63526b83f19deda663f5b504e30cadf7999576
+          test "$(git hash-object "$d/r85aa_routes.py")" = 49ebae295dd27fe040c4036929121b52993c3458
+          test "$(git hash-object "$d/r85z_survival.py")" = ea2726f39666697061ab751d6d0ae9300efdf214
+          test "$(git hash-object "$d/r85z_offline.py")" = 70bdcd7040a329b9a94862fb86cb02a9830ce9d9
+          test "$(git hash-object "$d/r85y_review.py")" = 3677a50644a7849368cddb326249066ef1a496bd
+          test "$(git hash-object "$d/r85x_sleep.py")" = e70060d93177fb9531cb557eca614e749fa3b5d0
+          test "$(git hash-object "$d/r85x_life.py")" = d9ee74a883790153adb71a91e00671679ad4818c
+          test "$(git hash-object "$d/r85w_hold.py")" = 546a6f4a1c54e565a3ed49bc48b2cb87e6b98e3d
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = 2724d61bf605936d6fed48715a5c9215791dc265
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = 2bb836f8c4970adc56c27d18b465452046af6093
+          test "$(git hash-object "$d/r85v_routes.py")" = f30623aecb67585a3edfad9bc182f949c332ce6c
+          /usr/bin/time -f '%U %S %e %M' -o sandbox/normal.cost python -I -B "$d/r85ai_prefix.py" research/minimal_core/design/R85AH_RECEIPT_20261217.json sandbox/normal.phases > sandbox/normal.json
+          /usr/bin/time -f '%U %S %e %M' -o sandbox/optimized.cost python -I -O -B "$d/r85ai_prefix.py" research/minimal_core/design/R85AH_RECEIPT_20261217.json sandbox/optimized.phases > sandbox/optimized.json
+          cmp sandbox/normal.json sandbox/optimized.json
+          if python -I -O -B "$d/r85ai_offline_failed.py" sandbox/normal.json research/minimal_core/design/R85AH_RECEIPT_20261217.json 2> sandbox/failure.log; then exit 1; fi
+          grep -Fx 'TypeError: list indices must be integers or slices, not str' sandbox/failure.log
+          sed "s/parent\[k\]\['sha256'\]/parent[k][-1]/;s/ValueError('AG')/ValueError('AH')/" "$d/r85ai_offline_failed.py" | cmp - "$d/r85ai_offline.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85ai-sandbox
+          path: sandbox
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          mkdir independent
+          git rev-parse HEAD > independent/head
+          cat /proc/sys/kernel/random/boot_id > independent/boot
+          d=research/minimal_core/integration
+          test "$(git hash-object research/minimal_core/design/R85AH_RECEIPT_20261217.json)" = af8a0bdde1b27280c5f7b7bc4550fbcf75343fe6
+          test "$(git hash-object "$d/r85ah_loop.py")" = d62cb53860977399a43a18a5c0cf3bde46515d0b
+          test "$(git hash-object "$d/r85ag_joint.py")" = 4d1e8c52a64ea434b82eb680ea528264735f3b31
+          test "$(git hash-object "$d/r85af_ablate.py")" = 92332530388ad649ed9dac8e2323689f8f08bb9e
+          test "$(git hash-object "$d/r85ae_review.py")" = 7eecb38d293034e3b2c39f3f8ecbabdb1a40c4b5
+          test "$(git hash-object "$d/r85ad_transfer.py")" = 48ec4b1ef443af16b702b0e52c6796a1ad230e4d
+          test "$(git hash-object "$d/r85ac_mutual.py")" = 7045402be3f0e9b808bdb88496f90cc407c83008
+          test "$(git hash-object "$d/r85ab_guard.py")" = 5e63526b83f19deda663f5b504e30cadf7999576
+          test "$(git hash-object "$d/r85aa_routes.py")" = 49ebae295dd27fe040c4036929121b52993c3458
+          test "$(git hash-object "$d/r85z_survival.py")" = ea2726f39666697061ab751d6d0ae9300efdf214
+          test "$(git hash-object "$d/r85z_offline.py")" = 70bdcd7040a329b9a94862fb86cb02a9830ce9d9
+          test "$(git hash-object "$d/r85y_review.py")" = 3677a50644a7849368cddb326249066ef1a496bd
+          test "$(git hash-object "$d/r85x_sleep.py")" = e70060d93177fb9531cb557eca614e749fa3b5d0
+          test "$(git hash-object "$d/r85x_life.py")" = d9ee74a883790153adb71a91e00671679ad4818c
+          test "$(git hash-object "$d/r85w_hold.py")" = 546a6f4a1c54e565a3ed49bc48b2cb87e6b98e3d
+          test "$(git hash-object research/minimal_core/r22/lifecycle_common.py)" = 2724d61bf605936d6fed48715a5c9215791dc265
+          test "$(git hash-object research/minimal_core/r3/typed_handoff_adapter.py)" = 2bb836f8c4970adc56c27d18b465452046af6093
+          test "$(git hash-object "$d/r85v_routes.py")" = f30623aecb67585a3edfad9bc182f949c332ce6c
+          for mode in normal optimized; do
+            opts=(-I -B)
+            if test "$mode" = optimized; then opts+=(-O); fi
+            /usr/bin/time -f "%U %S %e %M" -o independent/$mode.cost python "${opts[@]}" "$d/r85ai_prefix.py" research/minimal_core/design/R85AH_RECEIPT_20261217.json independent/$mode.phases > independent/$mode.json
+            /usr/bin/time -f "%U %S %e %M" -o independent/$mode.verify.cost python "${opts[@]}" "$d/r85ai_offline.py" independent/$mode.json research/minimal_core/design/R85AH_RECEIPT_20261217.json > independent/$mode.txt
+          done
+          cmp independent/normal.txt independent/optimized.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85ai-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          test "$(cat sandbox/boot)" != "$(cat independent/boot)"
+          for f in head normal.json optimized.json; do cmp "sandbox/$f" "independent/$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85ai-independent
+          path: independent

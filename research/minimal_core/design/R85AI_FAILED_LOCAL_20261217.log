@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8227131fc92b/integration/r85ai_offline_failed.py", line 213, in <module>
+    if obj.pop('replay')!={k:parent[k]['sha256'] for k in ['none','switch']}:raise ValueError('AG')
+                             ~~~~~~~~~^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
