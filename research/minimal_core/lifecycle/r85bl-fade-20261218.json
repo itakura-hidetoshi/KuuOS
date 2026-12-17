@@ -1,0 +1,25 @@
+{
+  "stage": "R85BL R2",
+  "target": "71655336a21afe4268655d3e5cb35532fbeb2554",
+  "items": [
+    {
+      "component": "snapshot-only simultaneous sleep",
+      "decision": "REJECT universal coverage; 2025 of 6561 vectors lose at least one backup"
+    },
+    {
+      "component": "unused grants",
+      "decision": "FADE test reallocation preserving protected service and pinned providers"
+    },
+    {
+      "component": "control messages",
+      "decision": "FADE assess repeated announcements, expiry and version recheck before reuse"
+    },
+    {
+      "component": "forward scan and monitor",
+      "decision": "HOLD retirement; needed on stale version or unavailable peer"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
