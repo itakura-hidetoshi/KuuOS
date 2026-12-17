@@ -1,0 +1,25 @@
+{
+  "stage": "R85BJ R1",
+  "target": "078a035ce9fa6ab8302241b8d5262f06732599e0",
+  "items": [
+    {
+      "component": "unversioned V1 decoder",
+      "decision": "REJECT for V0; 4874 wrong, 23842 missing"
+    },
+    {
+      "component": "V0 inverse cache",
+      "decision": "FADE; shadow removal verified while pinned V0 forward table remains available; no formal retirement"
+    },
+    {
+      "component": "version per event",
+      "decision": "FADE; contiguous run encoding verified in finite panel only"
+    },
+    {
+      "component": "full prefix verification",
+      "decision": "retain for handoff and after integrity changes; incremental requires trusted immutable prior chain"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
