@@ -343,3 +343,4 @@
 - 17.33：[観業品章末：譬喩、作用、無自性](readings/17-33.md)・[Lean単体検査](verification/17-33-lean-web-01.md)。
 - 18.1：[五陰と我、同一・別異の二枝](readings/18-01.md)・[Lean単体検査](verification/18-01-lean-web-01.md)。
 - 18.2：[我・我所と固着の区別](readings/18-02.md)・[Lean単体検査](verification/18-02-lean-web-01.md)。
+- 18.3：[見る者を立て直さない](readings/18-03.md)・[Lean単体検査](verification/18-03-lean-web-01.md)。
