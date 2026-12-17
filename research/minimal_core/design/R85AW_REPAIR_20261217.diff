@@ -1,0 +1,11 @@
+--- failed
++++ reference
+@@ -33,7 +33,7 @@
+ def matched(seed,r,tapes):
+     picked=set()
+     for block in range(3):
+-        keys={i:int.from_bytes(draw('R85AW-match-%d-%d-%d'%(seed,r,i),16),'big')
++        keys={i:int.from_bytes(draw('R85AW-match-%d-%d-%d'%(seed,int(r),i),16),'big')
+               for i,v in enumerate(tapes) if i//32==block and v%2}
+         quota=sum(not (tapes[i]&8) for i in keys)
+         for i in keys:

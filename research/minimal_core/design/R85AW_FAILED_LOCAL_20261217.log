@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85aw_reference.py", line 173, in <module>
+    if __name__=='__main__':run()
+                            ^^^^^
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85aw_reference.py", line 159, in run
+    for arm in arms:replay(seed,law,tapes,coins,policy,arm)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85aw_reference.py", line 92, in replay
+    ids=matched(seed,arm[1:],tapes) if arm.startswith('M') else None
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bb1fb8f66319/local/integration/r85aw_reference.py", line 36, in matched
+    keys={i:int.from_bytes(draw('R85AW-match-%d-%d-%d'%(seed,r,i),16),'big')
+                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+TypeError: %d format: a real number is required, not str

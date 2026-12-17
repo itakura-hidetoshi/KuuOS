@@ -1,0 +1,86 @@
+name: R85AW selective feedback
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85aw-feedback.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 661516bc82c161e2959b269bbba4860914ceee4b
+          test "$(git rev-parse HEAD^^)" = f7763af8c1f79d120d3f2b800b8696180538b34e
+          test "$(git diff --no-renames --name-status HEAD^^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          r=research/minimal_core/design
+          test "$(git hash-object "$d/r85av_stream.py")" = d03048ca8b7f5a98293a8a32d09c7acfeb18e9cf
+          p=sandbox
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          diff -u --label failed --label reference "$d/r85aw_failed.py" "$d/r85aw_reference.py" > "$p/repair" || test $? = 1
+          cmp "$p/repair" "$r/R85AW_REPAIR_20261217.diff"
+          if python -I -B "$d/r85aw_failed.py" unused 2>"$p/failed"; then exit 1; fi
+          tail -1 "$p/failed" | cmp - <(tail -1 "$r/R85AW_FAILED_LOCAL_20261217.log")
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85aw_candidate.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85aw-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 661516bc82c161e2959b269bbba4860914ceee4b
+          test "$(git rev-parse HEAD^^)" = f7763af8c1f79d120d3f2b800b8696180538b34e
+          test "$(git diff --no-renames --name-status HEAD^^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          r=research/minimal_core/design
+          test "$(git hash-object "$d/r85av_stream.py")" = d03048ca8b7f5a98293a8a32d09c7acfeb18e9cf
+          p=independent
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          diff -u --label failed --label reference "$d/r85aw_failed.py" "$d/r85aw_reference.py" > "$p/repair" || test $? = 1
+          cmp "$p/repair" "$r/R85AW_REPAIR_20261217.diff"
+          if python -I -B "$d/r85aw_failed.py" unused 2>"$p/failed"; then exit 1; fi
+          tail -1 "$p/failed" | cmp - <(tail -1 "$r/R85AW_FAILED_LOCAL_20261217.log")
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85aw_reference.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85aw-independent
+          path: independent
+          if-no-files-found: error
