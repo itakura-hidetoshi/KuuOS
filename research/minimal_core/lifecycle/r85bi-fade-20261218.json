@@ -1,0 +1,25 @@
+{
+  "stage": "R85BI R1",
+  "target": "94630b161539e0b67d4b72a0b986c254c1e7cfef",
+  "items": [
+    {
+      "component": "epoch per event",
+      "decision": "FADE evaluate sharing under version checks; no deletion"
+    },
+    {
+      "component": "full reverse replay after each event",
+      "decision": "certification only; HOLD cheaper checks until independently verified"
+    },
+    {
+      "component": "resident decoder",
+      "decision": "conditional shadow rebuild verified, HOLD actual release pending historical version availability and break-even cost"
+    },
+    {
+      "component": "writer and evaluator",
+      "decision": "HOLD real handoff, crash durability and resource accounting unverified"
+    }
+  ],
+  "reward": "PAUSED",
+  "grave": false,
+  "production": "NO_CHANGE"
+}
