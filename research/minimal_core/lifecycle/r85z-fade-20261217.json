@@ -1,0 +1,21 @@
+{
+  "stage": "FADE",
+  "root": "5ea1bf94746ced895c9fba04286eadd9126803c6",
+  "run": 50005544741,
+  "scope": "duplicate physical acquisitions only, exact matching source and time in finite ring",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "focal service and memory",
+    "additional acquisition on cache miss",
+    "independent observer baseline",
+    "wrong port counterexample"
+  ],
+  "unverified": [
+    "identity and freshness under delay",
+    "common failure handling",
+    "net transfer and compute costs",
+    "R22 governance"
+  ]
+}
