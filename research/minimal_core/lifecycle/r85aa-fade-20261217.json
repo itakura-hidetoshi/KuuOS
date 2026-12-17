@@ -1,0 +1,21 @@
+{
+  "stage": "FADE",
+  "root": "3a24a0305ccb823a68fc3e2fce86bce22d8867fe",
+  "run": 50006741957,
+  "scope": "duplicate acquisitions and continuous six-stream discovery",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "direct fallback",
+    "source and time validation",
+    "corrupt values and interrupted recovery",
+    "frozen and dynamic controls",
+    "failed verifier"
+  ],
+  "unverified": [
+    "value integrity",
+    "transport costs",
+    "live authorization"
+  ]
+}
