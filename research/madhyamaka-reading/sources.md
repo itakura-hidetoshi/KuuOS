@@ -475,3 +475,8 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2045-L2055) L2045後半の問曰からL2047、L2048–2049根本（23b08–09）、L2050–2055途中の結語まで。L2055末の答曰以降は除外。
 [独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L534–535／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L677–678。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3024異論、L3026–3027偈、L3028釈。L3029以降は除外。
+
+## 17.29 — 二つの生起経路と作者の成立
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2055-L2062) L2055末答曰、L2056–2057根本（23b16–17）。L2061途中の五陰からL2062途中の作者の句までを共有釈から参照。L2058–2059の第30偈と共有釈の他の文は範囲外。
+[独立梵旧](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L536–537／[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L680–681。[月称](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L3029答、L3031–3032偈、L3036前半（作者が成り立たないという句まで）。第30偈とL3036途中の果への展開以降は除外。
