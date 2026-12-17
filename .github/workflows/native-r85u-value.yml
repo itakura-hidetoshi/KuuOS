@@ -1,0 +1,95 @@
+name: R85U disclosure audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85u-value.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 11e1c1d8232121c154c6d068710b92b89279be46
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          mkdir sandbox
+          cat /proc/sys/kernel/random/boot_id > sandbox/boot
+          git rev-parse HEAD > sandbox/head
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85t_hold.py")" = 76a9ba99f0e6afd8ed2fca95ab10e2f98c3e2a5f
+          test "$(git hash-object research/minimal_core/design/R85T_RECEIPT_20261217.json)" = 05c38d019ba90bfafbead360788a276c3e29248e
+          test "$(git hash-object "$d/r85s_restore.py")" = 23c4825d26118dd57969899bdace1d0c2dffaa55
+          test "$(git hash-object "$d/r85s_dual.py")" = 5872c8185366cbc4d0572fdf50489425fb17d3ca
+          test "$(git hash-object research/minimal_core/design/R85S_RECEIPT_20261217.json)" = 886c96c03a147c8f2509d4d1b3a97ef541c20289
+          test "$(git hash-object "$d/r85r_events.py")" = 874ddc5574d6f709f37b7bc4abbea9a81b9d286b
+          test "$(git hash-object "$d/r85q_boundaries.py")" = 80e53c30ca4f0692a9a6a77999d007eb9a9415b9
+          test "$(git hash-object "$d/r85p_alarm.py")" = 4bb9c4c53f532486e217376d9713f669ff4c9758
+          test "$(git hash-object "$d/r85k_model.py")" = 239b5200f441897f4a0f3737b7f1aad65235ab94
+          test "$(git hash-object "$d/r85l_disclosure.py")" = 572095c45ad2adca1d6b23ec3b909417812d0eee
+          test "$(git hash-object "$d/r85n_loop.py")" = e40354864d30c86663feb72f3754ef8e2a7a68f9
+          /usr/bin/time -f '%U %S %e %M' -o sandbox/normal.cost python -I -B "$d/r85u_value.py" > sandbox/normal.json
+          /usr/bin/time -f '%U %S %e %M' -o sandbox/optimized.cost python -I -O -B "$d/r85u_value.py" > sandbox/optimized.json
+          python -I -B "$d/r85u_cost.py" > sandbox/normal.micro
+          python -I -O -B "$d/r85u_cost.py" > sandbox/optimized.micro
+          cmp sandbox/normal.json sandbox/optimized.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85u-sandbox
+          path: sandbox
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          mkdir independent
+          git rev-parse HEAD > independent/head
+          cat /proc/sys/kernel/random/boot_id > independent/boot
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85t_hold.py")" = 76a9ba99f0e6afd8ed2fca95ab10e2f98c3e2a5f
+          test "$(git hash-object research/minimal_core/design/R85T_RECEIPT_20261217.json)" = 05c38d019ba90bfafbead360788a276c3e29248e
+          test "$(git hash-object "$d/r85s_restore.py")" = 23c4825d26118dd57969899bdace1d0c2dffaa55
+          test "$(git hash-object "$d/r85s_dual.py")" = 5872c8185366cbc4d0572fdf50489425fb17d3ca
+          test "$(git hash-object research/minimal_core/design/R85S_RECEIPT_20261217.json)" = 886c96c03a147c8f2509d4d1b3a97ef541c20289
+          test "$(git hash-object "$d/r85r_events.py")" = 874ddc5574d6f709f37b7bc4abbea9a81b9d286b
+          test "$(git hash-object "$d/r85q_boundaries.py")" = 80e53c30ca4f0692a9a6a77999d007eb9a9415b9
+          test "$(git hash-object "$d/r85p_alarm.py")" = 4bb9c4c53f532486e217376d9713f669ff4c9758
+          test "$(git hash-object "$d/r85k_model.py")" = 239b5200f441897f4a0f3737b7f1aad65235ab94
+          test "$(git hash-object "$d/r85l_disclosure.py")" = 572095c45ad2adca1d6b23ec3b909417812d0eee
+          test "$(git hash-object "$d/r85n_loop.py")" = e40354864d30c86663feb72f3754ef8e2a7a68f9
+          for mode in normal optimized; do
+            opts=(-I -B)
+            if test "$mode" = optimized; then opts+=(-O); fi
+            /usr/bin/time -f "%U %S %e %M" -o independent/$mode.cost python "${opts[@]}" "$d/r85u_value.py" > independent/$mode.json
+            /usr/bin/time -f "%U %S %e %M" -o independent/$mode.verify.cost python "${opts[@]}" "$d/r85u_verify.py" independent/$mode.json research/minimal_core/design/R85T_RECEIPT_20261217.json > independent/$mode.txt
+            python "${opts[@]}" "$d/r85u_cost.py" > independent/$mode.micro
+          done
+          cmp independent/normal.txt independent/optimized.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85u-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          test "$(cat sandbox/boot)" != "$(cat independent/boot)"
+          for f in head normal.json optimized.json; do cmp "sandbox/$f" "independent/$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85u-independent
+          path: independent
