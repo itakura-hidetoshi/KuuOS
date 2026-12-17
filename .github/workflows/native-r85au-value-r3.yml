@@ -1,0 +1,110 @@
+name: R85AU R3 value audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85au-value-r3.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 07c4af2329ef708fe7e03de7a08ef9c51f8befe0
+          test "$(git rev-parse HEAD^^)" = 6a4c196ee633094afe57cce959e573c48d44ec24
+          test "$(git rev-parse HEAD^^^)" = 4ec1221b4e563fd64cbcb2fdc05dc50d0f9b02e6
+          git diff --exit-code HEAD^ HEAD -- research/minimal_core/integration
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85aq_expiry.py")" = c9e78a53a2338b0cd8fc87e51e2458d3ab48fc13
+          test "$(git hash-object research/minimal_core/design/R85AT_RECEIPT_20261217.json)" = 1fc68d7c36dd161d5cd551c284f72e0d0e602413
+          p=sandbox
+          mkdir "$p"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          git rev-parse HEAD > "$p/head"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            b=$p/$m
+            /usr/bin/time -f '%U %S %e %M' -o "$b.cost" python -I $flag -B "$d/r85au_value.py" "$b.phases" > "$b.json"
+            for arm in D P N S G; do
+              for mem in trace rss; do
+                python -I $flag -B "$d/r85au_value.py" mem "$arm" "$mem" > "$b.$arm.$mem"
+              done
+            done
+          done
+          grep -F "ambiguous argument" research/minimal_core/design/R85AU_R2_FAILURE_20261217.log
+          if python -I -B "$d/r85au_offline.py" "$p/normal.json" 2>failed.log; then exit 1; fi
+          grep -Fx "ValueError: domain" failed.log
+          tail -n 3 failed.log | cmp - <(tail -n 3 research/minimal_core/design/R85AU_FAILED_LOCAL_20261217.log)
+          cd research/minimal_core
+          diff -u integration/r85au_offline.py integration/r85au_offline_r2.py > /tmp/au.diff || test $? = 1
+          tail -n +3 /tmp/au.diff | cmp - <(tail -n +3 design/R85AU_REPAIR_20261217.diff)
+          cd ../..
+          cmp "$p/normal.json" "$p/optimized.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85au-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85au-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 07c4af2329ef708fe7e03de7a08ef9c51f8befe0
+          test "$(git rev-parse HEAD^^)" = 6a4c196ee633094afe57cce959e573c48d44ec24
+          test "$(git rev-parse HEAD^^^)" = 4ec1221b4e563fd64cbcb2fdc05dc50d0f9b02e6
+          git diff --exit-code HEAD^ HEAD -- research/minimal_core/integration
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          d=research/minimal_core/integration
+          test "$(git hash-object "$d/r85aq_expiry.py")" = c9e78a53a2338b0cd8fc87e51e2458d3ab48fc13
+          test "$(git hash-object research/minimal_core/design/R85AT_RECEIPT_20261217.json)" = 1fc68d7c36dd161d5cd551c284f72e0d0e602413
+          p=independent
+          mkdir "$p"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          git rev-parse HEAD > "$p/head"
+          cmp sandbox/head "$p/head"
+          if cmp -s sandbox/boot "$p/boot"; then exit 1; fi
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            b=$p/$m
+            /usr/bin/time -f '%U %S %e %M' -o "$b.cost" python -I $flag -B "$d/r85au_value.py" "$b.phases" > "$b.json"
+            cmp sandbox/$m.json "$b.json"
+            /usr/bin/time -f '%U %S %e %M' -o "$b.verify.cost" python -I $flag -B "$d/r85au_offline_r2.py" "$b.json" > "$b.txt"
+            for arm in D P N S G; do
+              for mem in trace rss; do
+                python -I $flag -B "$d/r85au_value.py" mem "$arm" "$mem" > "$b.$arm.$mem"
+              done
+            done
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          cmp "$p/normal.txt" "$p/optimized.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85au-independent
+          path: independent
+          if-no-files-found: error

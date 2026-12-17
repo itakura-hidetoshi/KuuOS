@@ -1,0 +1,4 @@
+2026-12-17T12:50:08.6037519Z fatal: ambiguous argument 'HEAD^^': unknown revision or path not in the working tree.
+2026-12-17T12:50:08.6038098Z Use '--' to separate paths from revisions, like this:
+2026-12-17T12:50:08.6038431Z 'git <command> [<revision>...] -- [<file>...]'
+2026-12-17T12:50:08.6053171Z ##[error]Process completed with exit code 1.
