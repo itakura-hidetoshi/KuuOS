@@ -1,0 +1,30 @@
+name: R51AE verify Qi v7.12 tree and append-only scope
+on:
+  push:
+    branches: ['research/native-boot-14dd0771-20261215-r1']
+    paths: ['.github/workflows/native-r51ae-root.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 759826787fcf8635e02fa556d7a663b5ea309def
+          main=ed929d5b89d71dd15e4ee844ca95b9d300fedf63
+          old=2c6f71ac460beacfa7afa4cdb5939726f471be5b
+          file=formal/KUOS/Architecture/QiC60PathIsoDescentCategoryV7_12.lean
+          test "$(git rev-parse origin/main)" = "$main"
+          test "$(git rev-parse "$old^{tree}")" = 3d54a3a2f7db942c264d0e2193a66576410f1a2b
+          test "$(git diff --no-renames --name-status "$old" "$main")" = "$(printf 'A\t%s' "$file")"
+          test "$(git rev-parse "$main:$file")" = 218e71e3f02a2125bd81f8afb2fc43f1e61fc62e
+          git rev-parse "$main^{tree}" | tee tree.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r51ae-root
+          path: tree.txt
