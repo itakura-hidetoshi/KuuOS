@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/48ae22c64689/integration/r85au_offline.py", line 340, in <module>
+    if obj['trials']!=independent():raise ValueError('domain')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: domain

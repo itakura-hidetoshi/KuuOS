@@ -1,0 +1,11 @@
+--- integration/r85au_offline.py	2026-12-17 12:46:08.291639102 +0000
++++ integration/r85au_offline_r2.py	2026-12-17 12:47:29.670712927 +0000
+@@ -252,7 +252,7 @@
+     count=taken.bit_count()
+     t=end.bit_length()
+     return [t,count,11*count,0,t-1 if t else 8,2*count,
+-            asleep.bit_count(),(asleep&signal).bit_count(),(taken&~base).bit_count(),taken]
++            asleep.bit_count(),(asleep&(bits if a=="I" else signal)).bit_count(),(taken&~base).bit_count(),taken]
+ 
+ def weighted():
+     out={}
