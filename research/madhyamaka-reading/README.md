@@ -345,3 +345,4 @@
 - 18.2：[我・我所と固着の区別](readings/18-02.md)・[Lean単体検査](verification/18-02-lean-web-01.md)。
 - 18.3：[見る者を立て直さない](readings/18-03.md)・[Lean単体検査](verification/18-03-lean-web-01.md)。
 - 18.4：[取の止滅と条件鎖](readings/18-04.md)・[Lean単体検査](verification/18-04-lean-web-01.md)。
+- 18.5：[戯論・分別と生起の停止](readings/18-05.md)・[Lean単体検査](verification/18-05-lean-web-01.md)。
