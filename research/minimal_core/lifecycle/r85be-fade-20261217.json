@@ -1,0 +1,32 @@
+{
+  "stage": "R85BE",
+  "target": "76634efb47960cee4bfee56a418d56f718b61d7e",
+  "status": "FADE",
+  "items": [
+    {
+      "name": "recipients + price",
+      "decision": "REJECT as sufficient for exact immediate single-failure response in all six panels",
+      "pairs": 26760
+    },
+    {
+      "name": "also used-provider set",
+      "decision": "REJECT universal sufficiency, 6H injective in tested domain",
+      "pairs": 642
+    },
+    {
+      "name": "double failure enumeration and duplicate evaluators",
+      "decision": "certification only, zero new classes after singles"
+    },
+    {
+      "name": "last numeric single probe",
+      "decision": "redundant in tested prefixes with baseline, recheck assumptions before pruning"
+    },
+    {
+      "name": "monitor and selector",
+      "decision": "HOLD pending policy feedback, recovery and ongoing revalidation costs"
+    }
+  ],
+  "grave": false,
+  "production": "NO_CHANGE",
+  "reward": "PAUSED"
+}
