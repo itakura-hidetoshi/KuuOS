@@ -1,0 +1,68 @@
+name: R85J evaluation identities and falsification controls
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85j-theory.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 914b8da5af654c05e86c15c6ae1b2ec81368af91
+          test "$(git diff --no-renames --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          mkdir evidence
+          git rev-parse HEAD > evidence/head
+          cat /proc/sys/kernel/random/boot_id > evidence/boot
+          python -I -B research/minimal_core/integration/r85j_evaluation.py > evidence/normal.json
+          python -I -O -B research/minimal_core/integration/r85j_evaluation.py > evidence/optimized.json
+          cmp evidence/normal.json evidence/optimized.json
+          echo '2019690d71afddc273d4e9bd88c3c51384fcb65640337ba9d50ba3af42944326  evidence/normal.json' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85j-sandbox
+          path: evidence
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r85j-sandbox
+          path: sandbox
+      - run: |
+          set -euo pipefail
+          mkdir replay
+          git rev-parse HEAD > replay/head
+          cmp replay/head sandbox/head
+          cat /proc/sys/kernel/random/boot_id > replay/boot
+          test "$(cat replay/boot)" != "$(cat sandbox/boot)"
+          for mode in normal optimized; do
+            opts=(-I -B)
+            if test "$mode" = optimized; then opts+=(-O); fi
+            python "${opts[@]}" research/minimal_core/integration/r85j_evaluation.py > replay/$mode.json
+            cmp replay/$mode.json sandbox/$mode.json
+            python "${opts[@]}" research/minimal_core/integration/r85j_verify.py replay/$mode.json > replay/$mode.txt
+          done
+          cmp replay/normal.txt replay/optimized.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85j-independent
+          path: replay
