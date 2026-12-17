@@ -1,0 +1,8 @@
+inspect {"'R85AX.totalFactor' depends on axioms: [Classical.choice]", "'R85AX.totalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+Traceback (most recent call last):
+  File "/workspace/scratch/bb1fb8f66319/extra.py", line 25, in <module>
+    ck(actual==expected)
+  File "/workspace/scratch/bb1fb8f66319/extra.py", line 4, in ck
+    if not ok:raise ValueError('check')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: check

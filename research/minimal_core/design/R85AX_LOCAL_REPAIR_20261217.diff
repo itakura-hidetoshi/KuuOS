@@ -1,0 +1,11 @@
+--- extra.py	2026-12-17 13:41:40.032326761 +0000
++++ extra2.py	2026-12-17 13:42:29.271358645 +0000
+@@ -19,7 +19,7 @@
+             actual=z.read('axioms').decode().splitlines()
+             expected=[]
+             for name in r['decl']:
+-                tail={'realizedFactor':'[Classical.choice]','totalFactor':'[Classical.choice]','extraTest':'[propext, Classical.choice, Quot.sound]'}.get(name)
++                tail={'realizedFactor':'[Classical.choice]','totalFactor':'[propext, Classical.choice, Quot.sound]','extraTest':'[propext, Classical.choice, Quot.sound]'}.get(name)
+                 expected.append("'R85AX."+name+"' "+('depends on axioms: '+tail if tail else 'does not depend on any axioms'))
+             if actual!=expected:print('inspect',set(actual)^set(expected))
+             ck(actual==expected)

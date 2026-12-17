@@ -1,0 +1,21 @@
+{
+  "stage": "R85AX",
+  "target": "fbfb773e5ea0403022ff5fe99df6075c6c2ecbfa",
+  "run": 50066472819,
+  "status": "FADE",
+  "review": [
+    "dropping attempt masks",
+    "permanent low-weight removal",
+    "unconditional retention"
+  ],
+  "preserve": [
+    "ambiguity witnesses",
+    "prefix evidence",
+    "reversible hypotheses",
+    "independent verification"
+  ],
+  "autonomy": "HOLD",
+  "grave": "HOLD",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED"
+}

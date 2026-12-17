@@ -1,0 +1,124 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17123010797/zip",
+      "created_at": "2026-12-17T13:42:05Z",
+      "digest": "sha256:8b7efd7a38ead538d536816721e351d3d9b012a66a9eaf07ef0025fec2d0215a",
+      "expired": false,
+      "expires_at": "2027-03-17T13:41:17Z",
+      "id": 17123010797,
+      "members": {
+        "axioms": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "boot": "55ed8316063970723c6d2afdee9b06a072e7d880d619c59b22f43f5e724f120f",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "failed": "4f59b68bf152d3bfc18524463b1b7f4346f974043dfa183592f763f7b5ab8d85",
+        "head": "1f004ec4a7ac9f5dbfd09f66926a5bd240ecec856050a29803639e52bf08b640",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "62f7d658c69ae112a9446228511902c2446cc317ce58df64ce3bba446ed6f55a",
+        "normal.cost": "46b7059223086618fd7a145d01758cf654e46dbf4dddc5b79e8f6a493ec18b3e",
+        "normal.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "optimized.cost": "651e05194cd36577b06e2a2a5297c73a6e8210a805ad5b00448daf0d1b362485",
+        "optimized.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "repair": "013c1fa0315190d4187523468268dd694578c213bc88bfda1e39ca51d59810f2",
+        "source.lean": "7fa65323648bacdfb3a7ea0a6ad8f884fa1e2a4710e6a2f678347f6c230588f7",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85AX.realizedFactor' depends on axioms: [Classical.choice]\n'R85AX.totalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.emptyBoundary' does not depend on any axioms\n'R85AX.twins' does not depend on any axioms\n'R85AX.postprocess' does not depend on any axioms\n'R85AX.sufficient' does not depend on any axioms\n'R85AX.extraTest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.retirementNecessary' does not depend on any axioms\n'R85AX.playback' does not depend on any axioms\n'R85AX.twoWorld' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.14 0.05 0.16 471740",
+        "normal.cost": "0.38 0.01 0.40 23908",
+        "optimized.cost": "0.52 0.00 0.53 27932"
+      },
+      "name": "r85ax-r2-sandbox",
+      "size_in_bytes": 19516,
+      "updated_at": "2026-12-17T13:42:05Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17123010797",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "fbfb773e5ea0403022ff5fe99df6075c6c2ecbfa",
+        "id": 50066472819,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17122915767/zip",
+      "created_at": "2026-12-17T13:42:00Z",
+      "digest": "sha256:3a20d27a34463707c0103431e53808cc40db8987e87e363bacf585ab340b413e",
+      "expired": false,
+      "expires_at": "2027-03-17T13:41:17Z",
+      "id": 17122915767,
+      "members": {
+        "axioms": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "boot": "f484fb1912f1b5c39286cd22073de8cb669bf679427433e2c980e3be94bc83b1",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "failed": "4f59b68bf152d3bfc18524463b1b7f4346f974043dfa183592f763f7b5ab8d85",
+        "head": "1f004ec4a7ac9f5dbfd09f66926a5bd240ecec856050a29803639e52bf08b640",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "da41bc3896ff7ae5846c60a4525d433ad32dffce4bf43f5d1e86aabaa2e59443",
+        "normal.cost": "7182726bd9b14f00c55a94a95a9c7dd718df7cc30152fffc04b522cb0a110b88",
+        "normal.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "optimized.cost": "1618802a5a3b67a2065259d83fc82a95026a932ac7922b8b9ad75e7e9dcb4455",
+        "optimized.json": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+        "repair": "013c1fa0315190d4187523468268dd694578c213bc88bfda1e39ca51d59810f2",
+        "source.lean": "7fa65323648bacdfb3a7ea0a6ad8f884fa1e2a4710e6a2f678347f6c230588f7",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85AX.realizedFactor' depends on axioms: [Classical.choice]\n'R85AX.totalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.emptyBoundary' does not depend on any axioms\n'R85AX.twins' does not depend on any axioms\n'R85AX.postprocess' does not depend on any axioms\n'R85AX.sufficient' does not depend on any axioms\n'R85AX.extraTest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85AX.retirementNecessary' does not depend on any axioms\n'R85AX.playback' does not depend on any axioms\n'R85AX.twoWorld' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.14 0.05 0.16 469884",
+        "normal.cost": "0.36 0.00 0.37 17980",
+        "optimized.cost": "0.43 0.00 0.44 19812"
+      },
+      "name": "r85ax-r2-independent",
+      "size_in_bytes": 19516,
+      "updated_at": "2026-12-17T13:42:00Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17122915767",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "fbfb773e5ea0403022ff5fe99df6075c6c2ecbfa",
+        "id": 50066472819,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": "PASS",
+  "decl": [
+    "realizedFactor",
+    "totalFactor",
+    "emptyBoundary",
+    "twins",
+    "postprocess",
+    "sufficient",
+    "extraTest",
+    "retirementNecessary",
+    "playback",
+    "twoWorld"
+  ],
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 154350408707,
+      "name": "independent",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 154350409334,
+      "name": "sandbox",
+      "status": "completed"
+    }
+  ],
+  "output": "5ef32b64b8cbd5eb2b6e9c5209873b3ae563d9d4c93da46a65cb98a785662b4f",
+  "prereg": "b83265d921013d6fe04d9c356e5d6950b3948a91",
+  "root": "99ec4f354cf4650f3a4da6cd61358807264178b0",
+  "run_id": 50066472819,
+  "schema": "R85AX-1",
+  "target": "fbfb773e5ea0403022ff5fe99df6075c6c2ecbfa"
+}
