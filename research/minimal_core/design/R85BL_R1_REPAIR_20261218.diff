@@ -1,0 +1,103 @@
+R1 used reserved Lean keyword mutual as a theorem name. Rename declaration and audit reference only; unchanged proof, hypotheses and experiment.
+--- R85BL_r1.lean
++++ R85BL_r2.lean
+@@ -44,7 +44,7 @@
+ 
+ def covered (up : Bool → Prop) (x : Bool) := up (!x)
+ 
+-theorem mutual :
++theorem mutualSleep :
+     (∀ x : Bool, covered (fun p => p ≠ x) x) ∧
+     ¬ (∀ x : Bool, covered (fun _ => False) x) := by
+   constructor
+@@ -65,5 +65,5 @@
+ #print axioms R85BL.exclusive
+ #print axioms R85BL.reserved
+ #print axioms R85BL.localPlan
+-#print axioms R85BL.mutual
++#print axioms R85BL.mutualSleep
+ #print axioms R85BL.remote
+--- native-r85bl-r1.yml
++++ native-r85bl-r2.yml
+@@ -1,8 +1,8 @@
+-name: R85BL r1 local compensation
++name: R85BL r2 local compensation
+ on:
+   push:
+     branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+-    paths: [.github/workflows/native-r85bl-r1.yml]
++    paths: [.github/workflows/native-r85bl-r2.yml]
+ permissions:
+   contents: read
+ jobs:
+@@ -11,14 +11,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = e8159c3997e6c2642fb9956e3004ff4858641bfb
++          test "$(git rev-parse HEAD^)" = 1a7e0da9e64c553165c6e22a218fe7aea67f3c76
++          test "$(git rev-parse HEAD~2)" = e8159c3997e6c2642fb9956e3004ff4858641bfb
+           git merge-base --is-ancestor e8159c3997e6c2642fb9956e3004ff4858641bfb HEAD
+           test "$(git rev-parse e8159c3997e6c2642fb9956e3004ff4858641bfb^)" = 0309918b92e9d13bca4d15037286ccc62ac6b10a
+           test "$(git diff --no-renames --name-status 0309918b92e9d13bca4d15037286ccc62ac6b10a HEAD | cut -f1 | sort -u)" = A
+@@ -59,7 +60,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BL_r1.lean"
++          f="$d/R85BL_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -67,7 +68,7 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bl-r1-sandbox
++          name: r85bl-r2-sandbox
+           path: sandbox
+           if-no-files-found: error
+   independent:
+@@ -75,14 +76,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = e8159c3997e6c2642fb9956e3004ff4858641bfb
++          test "$(git rev-parse HEAD^)" = 1a7e0da9e64c553165c6e22a218fe7aea67f3c76
++          test "$(git rev-parse HEAD~2)" = e8159c3997e6c2642fb9956e3004ff4858641bfb
+           git merge-base --is-ancestor e8159c3997e6c2642fb9956e3004ff4858641bfb HEAD
+           test "$(git rev-parse e8159c3997e6c2642fb9956e3004ff4858641bfb^)" = 0309918b92e9d13bca4d15037286ccc62ac6b10a
+           test "$(git diff --no-renames --name-status 0309918b92e9d13bca4d15037286ccc62ac6b10a HEAD | cut -f1 | sort -u)" = A
+@@ -123,7 +125,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BL_r1.lean"
++          f="$d/R85BL_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -131,6 +133,6 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bl-r1-independent
++          name: r85bl-r2-independent
+           path: independent
+           if-no-files-found: error
