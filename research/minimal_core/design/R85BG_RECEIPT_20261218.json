@@ -1,0 +1,219 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17130612549/zip",
+      "cost": {
+        "lean.cost": "0.16 0.07 0.21 477252",
+        "normal.cost": "1.03 0.03 1.07 57424",
+        "optimized.cost": "1.10 0.02 1.13 58216"
+      },
+      "cpu": {
+        "normal.phases": {
+          "evaluator_ns": 1023485146,
+          "phases": [
+            161627383,
+            266588656,
+            262156696
+          ],
+          "policy": {
+            "F": [
+              7796333,
+              67852501
+            ],
+            "G": [
+              96681678,
+              65355780
+            ],
+            "R": [
+              6140101,
+              70457994
+            ]
+          }
+        },
+        "optimized.phases": {
+          "evaluator_ns": 1013063237,
+          "phases": [
+            162485027,
+            264751067,
+            256912757
+          ],
+          "policy": {
+            "F": [
+              7655138,
+              67235175
+            ],
+            "G": [
+              97486089,
+              60000968
+            ],
+            "R": [
+              6083565,
+              71079106
+            ]
+          }
+        }
+      },
+      "created_at": "2026-12-17T15:08:27Z",
+      "digest": "sha256:f4b11964778bb90671467bd043d6497abd9c89db40f3b7839d86f1c598b8b459",
+      "expired": false,
+      "expires_at": "2027-03-17T15:07:29Z",
+      "id": 17130612549,
+      "members": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "boot": "ba329625d9ae85ad49197138a6b8ef8e5cf05f38838c65d27eacdcf6cca69676",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "74f1cb2df5b30e06fe874c4ff85ad60a9519b685eff4895687cd026c6d26b3c1",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "b77ad52ebb778d8fb42e366fd3c4e852caac83ae9b29738a7752d14e653b2e3e",
+        "normal.cost": "7ec4b81a936f274778aecd1f77e56e0d13e94eafee4f2e927ec4c0cd813fbcff",
+        "normal.json": "74e23ac2ede2e1a91a30197aeead21620be090fcdba180dc96b734c2dca03a67",
+        "normal.phases": "96becd2f00b60a9b5609090ff24e0e6003ca0ebf5b773ea30ada0737264d83e3",
+        "optimized.cost": "925b4682e54f2a881820cb4567dc0f2c073414d289ab7b356da1c555e55652be",
+        "optimized.json": "74e23ac2ede2e1a91a30197aeead21620be090fcdba180dc96b734c2dca03a67",
+        "optimized.phases": "5b7237ea2296ced146c485e63884fd9b0ee7bf510ead859d7a7607aaa5793616",
+        "source.lean": "cfd491b3637a4e82f341abd897c082b413631eb34fbfd0b3bb84757821a42b06",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "name": "r85bg-r1-independent",
+      "size_in_bytes": 34884,
+      "updated_at": "2026-12-17T15:08:27Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17130612549",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "f2c5b8f042447ead6f6be4f326ec36e1a42f048b",
+        "id": 50084181445,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17129693082/zip",
+      "cost": {
+        "lean.cost": "0.19 0.07 0.23 477268",
+        "normal.cost": "1.39 0.05 1.45 80996",
+        "optimized.cost": "1.52 0.05 1.58 84600"
+      },
+      "cpu": {
+        "normal.phases": {
+          "evaluator_ns": 1312031902,
+          "phases": [
+            231195648,
+            382894253,
+            295437889
+          ],
+          "policy": {
+            "F": [
+              9578708,
+              78582310
+            ],
+            "G": [
+              116485697,
+              82592696
+            ],
+            "R": [
+              8781279,
+              82267482
+            ]
+          }
+        },
+        "optimized.phases": {
+          "evaluator_ns": 1268928952,
+          "phases": [
+            226310772,
+            368013872,
+            286444307
+          ],
+          "policy": {
+            "F": [
+              9388465,
+              75954068
+            ],
+            "G": [
+              113950757,
+              81319410
+            ],
+            "R": [
+              8553694,
+              76005001
+            ]
+          }
+        }
+      },
+      "created_at": "2026-12-17T15:08:31Z",
+      "digest": "sha256:5f58d84172c66f2fa2039a86d433624c4c1e468ac7d154f06c993e7572b61133",
+      "expired": false,
+      "expires_at": "2027-03-17T15:07:29Z",
+      "id": 17129693082,
+      "members": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "boot": "7f7ac562e21554c143242891dacfa3331d7ecebc7169f7339015263fecd3fcb7",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "74f1cb2df5b30e06fe874c4ff85ad60a9519b685eff4895687cd026c6d26b3c1",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "2f8c32ed81127b5784d96bcdffcaf8683bfd0074c4efb0a9eb2981067e1a4e4d",
+        "normal.cost": "628d886bc4dc27b0163c583936220ee2c4d91f49ec420f5fb3e052694869d1a8",
+        "normal.json": "74e23ac2ede2e1a91a30197aeead21620be090fcdba180dc96b734c2dca03a67",
+        "normal.phases": "e038f9fd1155c226a692add976e80482ef7104068ecbb191476daa9ee8e8e272",
+        "optimized.cost": "9809207a44493a0d3a5650c200a86d79cd73a7f8b2525f6ae726e0c7de05a78a",
+        "optimized.json": "74e23ac2ede2e1a91a30197aeead21620be090fcdba180dc96b734c2dca03a67",
+        "optimized.phases": "887ba0179a734f37c81442d5f6702f5e9a6ed0b15b39625f13f012e1d22d3aeb",
+        "source.lean": "cfd491b3637a4e82f341abd897c082b413631eb34fbfd0b3bb84757821a42b06",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "name": "r85bg-r1-sandbox",
+      "size_in_bytes": 34889,
+      "updated_at": "2026-12-17T15:08:31Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17129693082",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "f2c5b8f042447ead6f6be4f326ec36e1a42f048b",
+        "id": 50084181445,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": true,
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 154412617071,
+      "name": "independent"
+    },
+    {
+      "conclusion": "success",
+      "id": 154412617605,
+      "name": "sandbox"
+    }
+  ],
+  "lean_log": [
+    "'R85BG.projection' depends on axioms: [propext]",
+    "'R85BG.intersection' depends on axioms: [propext]",
+    "'R85BG.erased' depends on axioms: [propext]",
+    "'R85BG.noSingleExperiment' depends on axioms: [propext]",
+    "'R85BG.noReplay' does not depend on any axioms",
+    "'R85BG.sufficientTrace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "output": "74e23ac2ede2e1a91a30197aeead21620be090fcdba180dc96b734c2dca03a67",
+  "prereg": "95658b19054077edcd49d815de386b99877c066c",
+  "result": "success",
+  "root": "75b25914cf73ecdd517b1874752f80a73a6243af",
+  "run_id": 50084181445,
+  "schema": "R85BG-r1",
+  "target": "f2c5b8f042447ead6f6be4f326ec36e1a42f048b"
+}

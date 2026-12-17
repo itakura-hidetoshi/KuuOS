@@ -1,0 +1,27 @@
+{
+  "stage": "R85BG R1",
+  "target": "f2c5b8f042447ead6f6be4f326ec36e1a42f048b",
+  "items": [
+    {
+      "subject": "single policy trace as complete replacement for initial state",
+      "decision": "REJECT on certified obstructed groups",
+      "groups": 141,
+      "unclassified": 479
+    },
+    {
+      "subject": "greedy observer",
+      "decision": "HOLD; higher separation, more policy CPU, fewer baseline matches than replan"
+    },
+    {
+      "subject": "repeated replan",
+      "decision": "HOLD; no extra separation after first step on this panel, baseline matches distinct from identification"
+    },
+    {
+      "subject": "exhaustive pair monitor and duplicated evaluators",
+      "decision": "certification only, preserve before/after evidence and recheck on changes"
+    }
+  ],
+  "grave": false,
+  "production": "NO_CHANGE",
+  "reward": "PAUSED"
+}
