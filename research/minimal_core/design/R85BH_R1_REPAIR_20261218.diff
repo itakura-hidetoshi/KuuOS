@@ -1,0 +1,98 @@
+R1 moreSide inferred S × M as the domain of Prod.snd. Specify D × M on both projections. Same statement, frozen protocol and evaluators.
+--- R85BH_r1.lean
++++ R85BH_r2.lean
+@@ -48,7 +48,9 @@
+ theorem moreSide (s : X → S) (d : X → D) (t : X → V) (m : X → M)
+     (f : ∀ x y, d x = d y → s x = s y) (h : Safe s t m) : Safe d t m := by
+   intro x y e
+-  exact h x y (Prod.ext (f x y (congrArg Prod.fst e)) (congrArg Prod.snd e))
++  have left : d x = d y := congrArg (fun p : D × M => p.1) e
++  have right : m x = m y := congrArg (fun p : D × M => p.2) e
++  exact h x y (Prod.ext (f x y left) right)
+ 
+ theorem blind (s : X → S) (d : X → D) (t : X → V) (x y : X)
+     (a : s x = s y) (b : d x = d y) (n : t x ≠ t y) :
+--- native-r85bh-r1.yml
++++ native-r85bh-r2.yml
+@@ -1,8 +1,8 @@
+-name: R85BH r1 conditional memory
++name: R85BH r2 conditional memory
+ on:
+   push:
+     branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+-    paths: [.github/workflows/native-r85bh-r1.yml]
++    paths: [.github/workflows/native-r85bh-r2.yml]
+ permissions:
+   contents: read
+ jobs:
+@@ -11,14 +11,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = 3c9ea384a6a675f7c11c30e0f79321c01f923b83
++          test "$(git rev-parse HEAD^)" = e024fb586587b2d1a619cb9145d7d7662e53bac0
++          test "$(git rev-parse HEAD~2)" = 3c9ea384a6a675f7c11c30e0f79321c01f923b83
+           git merge-base --is-ancestor 3c9ea384a6a675f7c11c30e0f79321c01f923b83 HEAD
+           test "$(git rev-parse 3c9ea384a6a675f7c11c30e0f79321c01f923b83^)" = 6e1e21b737d8e6956b1a03e3b0dfba6e033c35e5
+           test "$(git diff --no-renames --name-status 6e1e21b737d8e6956b1a03e3b0dfba6e033c35e5 HEAD | cut -f1 | sort -u)" = A
+@@ -55,7 +56,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BH_r1.lean"
++          f="$d/R85BH_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -63,7 +64,7 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bh-r1-sandbox
++          name: r85bh-r2-sandbox
+           path: sandbox
+           if-no-files-found: error
+   independent:
+@@ -71,14 +72,15 @@
+     steps:
+       - uses: actions/checkout@v6
+         with:
+-          fetch-depth: 5
++          fetch-depth: 7
+           persist-credentials: false
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12.10'
+       - run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD^)" = 3c9ea384a6a675f7c11c30e0f79321c01f923b83
++          test "$(git rev-parse HEAD^)" = e024fb586587b2d1a619cb9145d7d7662e53bac0
++          test "$(git rev-parse HEAD~2)" = 3c9ea384a6a675f7c11c30e0f79321c01f923b83
+           git merge-base --is-ancestor 3c9ea384a6a675f7c11c30e0f79321c01f923b83 HEAD
+           test "$(git rev-parse 3c9ea384a6a675f7c11c30e0f79321c01f923b83^)" = 6e1e21b737d8e6956b1a03e3b0dfba6e033c35e5
+           test "$(git diff --no-renames --name-status 6e1e21b737d8e6956b1a03e3b0dfba6e033c35e5 HEAD | cut -f1 | sort -u)" = A
+@@ -115,7 +117,7 @@
+           for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG; do
+             "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+           done
+-          f="$d/R85BH_r1.lean"
++          f="$d/R85BH_r2.lean"
+           cp "$f" "$p/source.lean"
+           /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" "$f" 2>&1 | tee "$p/axioms"
+           test "$(grep -c 'axioms' "$p/axioms")" = 6
+@@ -123,6 +125,6 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: r85bh-r1-independent
++          name: r85bh-r2-independent
+           path: independent
+           if-no-files-found: error
