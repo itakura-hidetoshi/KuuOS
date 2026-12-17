@@ -1,0 +1,138 @@
+{
+  "archives": [
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17126936411/zip",
+      "created_at": "2026-12-17T14:24:55Z",
+      "digest": "sha256:aea8d5968e206b3fe6e9d1861eb6d7875d8cd5d29e6f3f978a8ddc63949d3909",
+      "expired": false,
+      "expires_at": "2027-03-17T14:24:01Z",
+      "id": 17126936411,
+      "members": {
+        "axioms": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "boot": "6f8ef4c38b7eaa51695c58de50eb1c05c047a11e73732128cc98f6cef10f4b31",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "failed": "463e3ec677fda2845c0219bd87e113f9fc7b5b9d431e0ed33cabcc4b5ce4be73",
+        "head": "918eb146604ec4460a19a1a379aa5bc7751f584506c3fa099be288ef9c24a335",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "6995b597b657f32791dc1a40e1be646c9cd1179a9ad308de53610e66060cf3b5",
+        "normal.cost": "abc964a493561cbde74359046a96fa391350f7828b7e8459af80a8191f335da2",
+        "normal.json": "df3dcdd4f29f6105b1d53c05ee1429c50c05cddb8bb8ba368f13b9f1e62a6144",
+        "normal.phases": "a666d15fe746e5701d546f3fa356d1ab6d6533a86d0db77fefd2f554258ac03f",
+        "optimized.cost": "50495ace9770a6b5a786f81325e3d5eb4880dd97a7605cf8f77cfd3812e1c388",
+        "optimized.json": "df3dcdd4f29f6105b1d53c05ee1429c50c05cddb8bb8ba368f13b9f1e62a6144",
+        "optimized.phases": "7596ba546e6bef50e6e393d889ed716c53968b6714a04589378eaab31c4eae19",
+        "repair": "444d674a8bce2f0f18d16b64630cd6d1150fdde724622eb41a1903dcd3eec3b5",
+        "source.lean": "075b85e0eef84e7ce67722c2301d339ca85507cc40a51d87524dcd3bf0493932",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85BC.overlap' does not depend on any axioms\n'R85BC.glueUnique' depends on axioms: [Classical.choice, Quot.sound]\n'R85BC.noGlue' does not depend on any axioms\n'R85BC.capacity' does not depend on any axioms\n'R85BC.eligible' does not depend on any axioms\n'R85BC.protectedPlan' depends on axioms: [Classical.choice, Quot.sound]\n'R85BC.commute' depends on axioms: [propext, Quot.sound]\n'R85BC.abortSafe' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.17 0.07 0.21 478276",
+        "normal.cost": "2.23 0.00 2.24 20152",
+        "optimized.cost": "2.33 0.00 2.34 21304"
+      },
+      "name": "r85bc-r1-independent",
+      "normal": {
+        "evaluator_ns": 2197876916
+      },
+      "optimized": {
+        "evaluator_ns": 2236531137
+      },
+      "size_in_bytes": 7054,
+      "updated_at": "2026-12-17T14:24:55Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17126936411",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "b90a9f6150eeb5397575fe81cb90c7200a0648c3",
+        "id": 50075033663,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17125977406/zip",
+      "created_at": "2026-12-17T14:24:50Z",
+      "digest": "sha256:6ecf8d09ccce2e1602d67b602e218712642b4306aa525c96e51bd114f89734a8",
+      "expired": false,
+      "expires_at": "2027-03-17T14:24:01Z",
+      "id": 17125977406,
+      "members": {
+        "axioms": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "boot": "491ef75483bff8b8741e278c963a6af689a7abb00b813b3564d9461659281b0b",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "failed": "ce48a4d18078d6e07790d3330021c81e75d7a11a8291b2d4beac7e63bbe2b5c3",
+        "head": "918eb146604ec4460a19a1a379aa5bc7751f584506c3fa099be288ef9c24a335",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "3ee384a959a4dd1f647285142939c55cd3b7c0dbad6e53757ef8359c288c7a19",
+        "normal.cost": "c0edbbe1103ae4f111751fb88dc99ef1f6b025ea433651baf29490350fe4ce71",
+        "normal.json": "df3dcdd4f29f6105b1d53c05ee1429c50c05cddb8bb8ba368f13b9f1e62a6144",
+        "normal.phases": "00cdbb723fabf8e51f43504b8051eb0a8aeaab5d8a2893b3828f726c976e9e38",
+        "optimized.cost": "f40bbba91466642cf61a8ea0a6d0faf680b91ab78d68ed168a3fa5daf59a4633",
+        "optimized.json": "df3dcdd4f29f6105b1d53c05ee1429c50c05cddb8bb8ba368f13b9f1e62a6144",
+        "optimized.phases": "f90042bd353cce773d4e49537a2db1925d7fbb3b5abec6707162183259adfa83",
+        "repair": "d4badce138b52c77f7ac6678d518c40080f26eebfcfc0cdd1176a385a177b587",
+        "source.lean": "075b85e0eef84e7ce67722c2301d339ca85507cc40a51d87524dcd3bf0493932",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "metrics": {
+        "axioms": "'R85BC.overlap' does not depend on any axioms\n'R85BC.glueUnique' depends on axioms: [Classical.choice, Quot.sound]\n'R85BC.noGlue' does not depend on any axioms\n'R85BC.capacity' does not depend on any axioms\n'R85BC.eligible' does not depend on any axioms\n'R85BC.protectedPlan' depends on axioms: [Classical.choice, Quot.sound]\n'R85BC.commute' depends on axioms: [propext, Quot.sound]\n'R85BC.abortSafe' does not depend on any axioms",
+        "dist": "5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst",
+        "lean-version": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+        "lean.cost": "0.20 0.10 0.25 478340",
+        "normal.cost": "4.30 0.01 4.32 24700",
+        "optimized.cost": "4.46 0.01 4.48 28756"
+      },
+      "name": "r85bc-r1-sandbox",
+      "normal": {
+        "evaluator_ns": 4150639549
+      },
+      "optimized": {
+        "evaluator_ns": 4104471487
+      },
+      "size_in_bytes": 7052,
+      "updated_at": "2026-12-17T14:24:50Z",
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17125977406",
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "b90a9f6150eeb5397575fe81cb90c7200a0648c3",
+        "id": 50075033663,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "crc": "PASS",
+  "decl": [
+    "overlap",
+    "glueUnique",
+    "noGlue",
+    "capacity",
+    "eligible",
+    "protectedPlan",
+    "commute",
+    "abortSafe"
+  ],
+  "distinct_boots": true,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 154380311514,
+      "name": "sandbox",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 154380312136,
+      "name": "independent",
+      "status": "completed"
+    }
+  ],
+  "output": "df3dcdd4f29f6105b1d53c05ee1429c50c05cddb8bb8ba368f13b9f1e62a6144",
+  "prereg": "53370e3f40b863accd870d7da3e03a52293e47e7",
+  "root": "15e5621eb51ff83693afbf2516b98c17c69be4ce",
+  "run_id": 50075033663,
+  "schema": "R85BC-1",
+  "target": "b90a9f6150eeb5397575fe81cb90c7200a0648c3"
+}

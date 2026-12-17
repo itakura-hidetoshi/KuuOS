@@ -1,0 +1,22 @@
+{
+  "stage": "R85BC",
+  "target": "b90a9f6150eeb5397575fe81cb90c7200a0648c3",
+  "run": 50075033663,
+  "state": "FADE",
+  "review": [
+    "blind concurrent writes",
+    "composing isolated withdrawal plans",
+    "fixed priority"
+  ],
+  "retain": [
+    "cross-patch capacity",
+    "overlap witnesses",
+    "freshness checks",
+    "recipient histories"
+  ],
+  "universal_DO": "OPEN",
+  "joint_authority": "HOLD",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": "HOLD"
+}

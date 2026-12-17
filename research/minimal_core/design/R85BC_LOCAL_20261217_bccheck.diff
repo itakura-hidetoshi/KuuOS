@@ -1,0 +1,12 @@
+--- bccheck.py
++++ bccheck2.py
+@@ -24,7 +24,8 @@
+     for typ in ['warm','cold']:
+         v=r[typ]
+         ck(v['states']==4*(1<<n)*(n+1))
+-        ck(v['extra']==v['proposals']-v['rejected'])
++        if 'proposals' not in v:ck(v['extra']==0 and 'rejected' not in v and 'waves' not in v)
++        else:ck(v['extra']==v['proposals']-v['rejected'])
+     s.update(j['counts'])
+ ck(sum(s.values())==5960 and s['impossible']==1054)
+ print(s)
