@@ -1,0 +1,1101 @@
+{
+  "Gates": {
+    "cycles": {
+      "17070123466.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 151359596180,
+            "mode": "normal",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 4827597180
+          },
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 151453948973,
+            "mode": "optimized",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 4845286973
+          }
+        ],
+        "stopped": true
+      },
+      "17071390427.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "excess_us": 32827,
+            "mode": "normal",
+            "refusal": "CPU_BUDGET"
+          }
+        ],
+        "stopped": false
+      }
+    },
+    "role_negatives": 8
+  },
+  "Measure": {
+    "17070123466.zip": {
+      "boot": "9904d596-90df-4517-b3d5-e6b5fa6adc9f",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          10258.5,
+          9819.5
+        ],
+        "proc-O": [
+          10226.5,
+          9772.0
+        ],
+        "table": [
+          15885162.0,
+          3740047.0
+        ],
+        "table-O": [
+          16198462.5,
+          3853020.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": 3159248000,
+          "collector_ns": 1668349180,
+          "cycle_ns": 151359596180,
+          "dual": 0,
+          "events": 132073,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "normal",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132049,
+          "wall_ns": 159648879585
+        },
+        {
+          "base_supervisor_ns": 3187521000,
+          "collector_ns": 1657765973,
+          "cycle_ns": 151453948973,
+          "dual": 0,
+          "events": 132071,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "optimized",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132049,
+          "wall_ns": 159714402810
+        }
+      ]
+    },
+    "17071390427.zip": {
+      "boot": "08013080-e20a-4cd0-82c3-c495cdd0e1a9",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          6447.0,
+          5639.5
+        ],
+        "proc-O": [
+          6444.0,
+          5659.5
+        ],
+        "table": [
+          22837616.0,
+          5144964.5
+        ],
+        "table-O": [
+          22702383.0,
+          4949909.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": "NO_DATA",
+          "collector_ns": 1537032043,
+          "cycle_ns": 181569859043,
+          "dual": 0,
+          "events": 131004,
+          "excess_ns": "NO_DATA",
+          "final": 1,
+          "mode": "normal",
+          "objects": 224,
+          "paired_payloads": 122,
+          "refusal": "CPU_BUDGET",
+          "unmatched": 0,
+          "wakes": 130984,
+          "wall_ns": 187418764406
+        }
+      ]
+    }
+  },
+  "Origin": {
+    "17070123466.zip": {
+      "boot": "9904d596-90df-4517-b3d5-e6b5fa6adc9f",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132073,
+          "inner_mount": 386,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8525,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 298,
+          "outer_namespace": 4026532313,
+          "parent": 8523,
+          "registration_to_pin_ns": 364186086,
+          "rejected": 7,
+          "sampled_batch_other_ns": 9216283,
+          "sampled_read_ns": 3402553,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        },
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132071,
+          "inner_mount": 386,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8831,
+          "mode": "optimized",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 298,
+          "outer_namespace": 4026532313,
+          "parent": 8829,
+          "registration_to_pin_ns": 331806172,
+          "rejected": 7,
+          "sampled_batch_other_ns": 8134561,
+          "sampled_read_ns": 3413019,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        }
+      ]
+    },
+    "17071390427.zip": {
+      "boot": "08013080-e20a-4cd0-82c3-c495cdd0e1a9",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 224,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 131004,
+          "inner_mount": 411,
+          "inner_namespace": 4026532268,
+          "inner_pid": 8662,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 224,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 281,
+          "outer_namespace": 4026532267,
+          "parent": 8660,
+          "registration_to_pin_ns": 361892877,
+          "rejected": 7,
+          "sampled_batch_other_ns": 7719135,
+          "sampled_read_ns": 2546382,
+          "sampled_reads": 1024,
+          "trace_tid": 224
+        }
+      ]
+    }
+  },
+  "Parts": {
+    "17070123466.zip": {
+      "control_ns": [
+        73694.5,
+        956111.0
+      ],
+      "profile": "A",
+      "rows": [
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 2755038,
+            "close_ns": 1991270,
+            "events": 1032,
+            "handle_ns": 4469975,
+            "poll_ns": 6684715,
+            "read_ns": 3402553
+          },
+          "mode": "normal",
+          "r36-origin": {
+            "body": [
+              30,
+              6387422
+            ],
+            "cgroup": [
+              171,
+              659574
+            ],
+            "clock_calls": 1428,
+            "cmdline": [
+              171,
+              1018256
+            ],
+            "live": [
+              141,
+              302558
+            ],
+            "other_ns": 2556954,
+            "procs": [
+              30,
+              599120
+            ],
+            "stat": [
+              171,
+              1250960
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              61,
+              13045476
+            ],
+            "cgroup": [
+              350,
+              1351174
+            ],
+            "clock_calls": 2922,
+            "cmdline": [
+              350,
+              2069379
+            ],
+            "live": [
+              289,
+              607635
+            ],
+            "other_ns": 5244702,
+            "procs": [
+              61,
+              1258400
+            ],
+            "stat": [
+              350,
+              2514186
+            ]
+          },
+          "state": {
+            "body": [
+              61,
+              13045476
+            ],
+            "cgroup": [
+              350,
+              1351174
+            ],
+            "clock_calls": 2922,
+            "cmdline": [
+              350,
+              2069379
+            ],
+            "live": [
+              289,
+              607635
+            ],
+            "other_ns": 5244702,
+            "procs": [
+              61,
+              1258400
+            ],
+            "stat": [
+              350,
+              2514186
+            ]
+          }
+        },
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 2780971,
+            "close_ns": 1967443,
+            "events": 1032,
+            "handle_ns": 3386147,
+            "poll_ns": 6691980,
+            "read_ns": 3413019
+          },
+          "mode": "optimized",
+          "r36-origin": {
+            "body": [
+              30,
+              6445767
+            ],
+            "cgroup": [
+              171,
+              658358
+            ],
+            "clock_calls": 1428,
+            "cmdline": [
+              171,
+              1042720
+            ],
+            "live": [
+              141,
+              289360
+            ],
+            "other_ns": 2589685,
+            "procs": [
+              30,
+              608656
+            ],
+            "stat": [
+              171,
+              1256988
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              61,
+              13023099
+            ],
+            "cgroup": [
+              350,
+              1320536
+            ],
+            "clock_calls": 2922,
+            "cmdline": [
+              350,
+              2048019
+            ],
+            "live": [
+              289,
+              578699
+            ],
+            "other_ns": 5313327,
+            "procs": [
+              61,
+              1227076
+            ],
+            "stat": [
+              350,
+              2535442
+            ]
+          },
+          "state": {
+            "body": [
+              61,
+              13023099
+            ],
+            "cgroup": [
+              350,
+              1320536
+            ],
+            "clock_calls": 2922,
+            "cmdline": [
+              350,
+              2048019
+            ],
+            "live": [
+              289,
+              578699
+            ],
+            "other_ns": 5313327,
+            "procs": [
+              61,
+              1227076
+            ],
+            "stat": [
+              350,
+              2535442
+            ]
+          }
+        }
+      ]
+    },
+    "17071390427.zip": {
+      "control_ns": [
+        97395.5,
+        591284.0
+      ],
+      "profile": "A",
+      "rows": [
+        {
+          "collector": {
+            "added_clock_calls": 3072,
+            "batch_other_ns": 1490383,
+            "close_ns": 1210413,
+            "events": 1024,
+            "handle_ns": 5018339,
+            "poll_ns": 5635445,
+            "read_ns": 2546382
+          },
+          "mode": "normal",
+          "r36-origin": {
+            "body": [
+              35,
+              7801358
+            ],
+            "cgroup": [
+              205,
+              646252
+            ],
+            "clock_calls": 1710,
+            "cmdline": [
+              205,
+              1142941
+            ],
+            "live": [
+              170,
+              228825
+            ],
+            "other_ns": 3568071,
+            "procs": [
+              35,
+              879128
+            ],
+            "stat": [
+              205,
+              1336141
+            ]
+          },
+          "state": "NO_DATA"
+        }
+      ]
+    }
+  },
+  "Residual": {
+    "closure": "HOLD",
+    "grave": "HOLD",
+    "profile_match": true,
+    "runners": {
+      "17070123466.zip": {
+        "boot": "9904d596-90df-4517-b3d5-e6b5fa6adc9f",
+        "median_ns": {
+          "control-diff": {
+            "S": 10258.5,
+            "T": 9819.5
+          },
+          "control-diff-O": {
+            "S": 10226.5,
+            "T": 9772.0
+          }
+        },
+        "native": "3ba1ac57091858cf0b59e0383d78bee2cafce4d3b150eca779e91f89d04733f8",
+        "profile": "A",
+        "rows": [
+          {
+            "calls": 7729,
+            "collector_ns": 1668349180,
+            "cycle_ns": 151359596180,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 0,
+            "excluding_sample_ns": 3553615518,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 2208417000,
+            "mode": "normal",
+            "outer_ns": 950831000,
+            "parts_ns": {
+              "collector_other": 1552979876,
+              "content": 37398827,
+              "emit": 76758677,
+              "inner_other": 788899119,
+              "inner_sample": 1273981662,
+              "inner_waitpid": 145536219,
+              "journal": 1211800,
+              "outer": 950831000
+            },
+            "refusal": null,
+            "sample_ns": 1273981662,
+            "supervisor_ns": 4827597180,
+            "unscaled_sample": {
+              "batch_ns": 12618836,
+              "poll_ns": 6684715,
+              "wakes": 1032
+            },
+            "wall_ns": 159648879585,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3766,
+                624953051,
+                70280877
+              ],
+              [
+                3963,
+                649028611,
+                75255342
+              ]
+            ]
+          },
+          {
+            "calls": 7734,
+            "collector_ns": 1657765973,
+            "cycle_ns": 151453948973,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 0,
+            "excluding_sample_ns": 3560284511,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 2227407000,
+            "mode": "optimized",
+            "outer_ns": 960114000,
+            "parts_ns": {
+              "collector_other": 1543077468,
+              "content": 37122724,
+              "emit": 76358307,
+              "inner_other": 795255408,
+              "inner_sample": 1285002462,
+              "inner_waitpid": 147149130,
+              "journal": 1207474,
+              "outer": 960114000
+            },
+            "refusal": null,
+            "sample_ns": 1285002462,
+            "supervisor_ns": 4845286973,
+            "unscaled_sample": {
+              "batch_ns": 11547580,
+              "poll_ns": 6691980,
+              "wakes": 1032
+            },
+            "wall_ns": 159714402810,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3762,
+                625475248,
+                71270758
+              ],
+              [
+                3972,
+                659527214,
+                75878372
+              ]
+            ]
+          }
+        ]
+      },
+      "17071390427.zip": {
+        "boot": "08013080-e20a-4cd0-82c3-c495cdd0e1a9",
+        "median_ns": {
+          "control-diff": {
+            "S": 6447.0,
+            "T": 5639.5
+          },
+          "control-diff-O": {
+            "S": 6444.0,
+            "T": 5659.5
+          }
+        },
+        "native": "3ba1ac57091858cf0b59e0383d78bee2cafce4d3b150eca779e91f89d04733f8",
+        "profile": "A",
+        "rows": [
+          {
+            "collector_ns": 1537032043,
+            "collector_other_ns": 1381377058,
+            "cycle_ns": 181569859043,
+            "mode": "normal",
+            "origin_checkpoint": {
+              "sample": [
+                4512,
+                846929189
+              ],
+              "waitpid": [
+                4512,
+                4511,
+                90795770,
+                0
+              ]
+            },
+            "outer_ns": 1497913000,
+            "refusal": "CPU_BUDGET",
+            "supervisor_ns": "NO_DATA",
+            "wall_ns": 187418764406
+          }
+        ]
+      }
+    }
+  },
+  "audit_files_sha256": {
+    "R1.json": "f96c7100ddf94be6fbaea1ce384e5c8a906350442deeae06c2f9a0ffaaf086cc",
+    "R4.json": "6f95be92d1e64512a958dc880054e2b76a4bd50f70a6a490c2c8555f0d744915",
+    "R6.json": "eaf83c2164ec5846b3211104b64e2ec0948cafd18022d2ab741f488435f4a065",
+    "R7.json": "2db439ff35f762395babb240ea82b128d224a1d003ea7261ef52b9a72ddd1d67",
+    "S2.json": "9fa0c1e5b1683144d4cca7d4a3309c22fbef03a87d3b7e1e5cccc44701915996",
+    "S3.json": "2d10c725bd98053ec43d516294ac648f13a68be76d0dc627af62757c9291e281",
+    "S5.json": "a29ea4d429bca7c0f2d644ebefdf9380da3c0b615233111926f4af7365ecb022",
+    "S8.json": "02ae57d2b23cafa0146e8829df5595ca0b5cd798d519e36940eb0f69dcf5e430",
+    "U10.json": "6a31cf1de518bc8ec413ebbcc769c7579ec11d12e4ac9f9d7c1c553b3d9593ef",
+    "U9.json": "93859c0c6b16257c6b811344bf4d60412c34638a51a2f563f3292d2e277f0048",
+    "Z10.json": "92b82a869aba65c34831a55fb38b51e5e8e2c523d73e512f7ca8e6a13aa9f04d",
+    "Z9.json": "ce26f3c2e5eaca6e9e2405c996fb55202b552304e2e1844b14937dbf790a0cfd",
+    "alias.json": "202f3265b6dc8ecb46db35c47bd35d677c96d65fa9fec346d6eabd260b63a67c",
+    "bench.json": "530ba605d122871af14e1e28bfdc4d1f8b9bd63b4d580834c5ce2d4e7796936d",
+    "build.json": "cec8346730b8a1eaa07a7beeb487637c6687842f7721ac36059412d1af4bd22d",
+    "changed.json": "7fe93e06e97843feb4cc5430ca92fade0a4e93dcb52dd743c8b0ceac5a6ff1e1",
+    "comparison.json": "31c7de496d6b167dd879d7181bf9a85cca36f48ffac6e02efdb06d58a3a92be5",
+    "copy-0.json": "361b8696eb5fa2c048c9aeb4eb49c47912de68b29a68c6abb789fe45162fc2a9",
+    "copy-1.json": "cbdd52dfe94b72940bd955329354df0fe80856ced214513e1be44dd23aface9e",
+    "counter-0.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "counter-1.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "guard-0.json": "65dc38d17e34147f68c811bba7cf0c99007f41f4bec3fbd1badbdab80f0e8a43",
+    "guard-1.json": "d281c63f4d715d312e45c972cee2c83486fa48c247d899fe8a0195a7bd39f5ee",
+    "header-builds.txt": "5dc8a687db8d17bd323afc82de9dc05a60e7c81655197fa136ebece9fe1ee5e2",
+    "keys-O.json": "4282f9c1559cbed1dfbc18c0a345eee8789d5c81b3794da508a8d15aa788e277",
+    "keys.json": "f68263b678c7f398c053d0503465a0605abfd504c535c40d33f29fa2a0a88435",
+    "missing.json": "125c5d51fd28090df0e82f9c9206ddac70c5577f44f42648fe76ca5d308b70c6",
+    "mount.json": "b4f2979a66d3374edb3232edabb3fc4455716d9ed15091d44bdacd8eeda8d384",
+    "normal-Bind.json": "c29298fc32b7ec4adee7a6b5f8498c6b6e2888f476733d5149042f1a14fefe95",
+    "normal-Children.json": "5f971ffc2c52b798c618b8ce2fe29f61ea9d94c2bf007a302bdcd5855fc2b7bc",
+    "normal-Collector.json": "f2f726765d5ed4e0d8df24bd900ae150c5f15e92f39a9c8449a6641d7939bc13",
+    "normal-Cost.json": "d778c978908891c17304412ea7508f32db5d8a13b32c32b907b0ad0411e84f3a",
+    "normal-Gates.json": "d50e3580db444e3d46b59f6513a28c1b2dff8b4a8481a3b6f0734b4c7663e05f",
+    "normal-History.json": "9b1f67739e61b3ca536cef52ee1c391eb4c8a488b00202c45a994d9e95a70cf1",
+    "normal-Join.json": "defc3acb66ebe5ae300e2d1e2c076e12703e88bad3047de2e4e820af6b24766a",
+    "normal-Life.json": "f28a76efcc7173207bb9809e9c678fb145a2da568c33acfbcc00d0e5815b4fc6",
+    "normal-Measure.json": "7cf670076ae3d1315534d22eb4bc416e8d9abe8e7f654b3f64f35e03c5af0b4c",
+    "normal-Origin.json": "2efe72ae9db4ee333b818c6d75a2c37aba5c72042b3b215a04482d4803a17d00",
+    "normal-Parts.json": "ec68ab2df2d712fb8fd76a205402de98e9c8bdfd5ac19b56792ca7eca658ff81",
+    "normal-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "normal-Profile.json": "0402a6a4af31f8162c7d53500f8acc9bcb8dadcd42ed9e44e6994ded2bf491e1",
+    "normal-Provenance.json": "15cd32cb9521dccb910536275d3f390da1fd8888fed4b4168f3aae57111a7e53",
+    "normal-Residual.json": "bead8bb6941d65cf9708ff8b6560a18f4b2fdd6ecdec439529f952598fe57b7b",
+    "normal-keys.json": "91261b1a6d380e7e16be0983da6145a7189dc4b320a66ff7cbda9dc6551048e4",
+    "normal-state-test.json": "07062ec9436fc3fbde6ef2e2d2ba1194f4cabdd3470b5ba9abaeaae389d95b59",
+    "ok.json": "e0f550f9f5888487dc707f5ba005a78c8bea6665607f43bfc2521a7395f10117",
+    "optimized-Bind.json": "c29298fc32b7ec4adee7a6b5f8498c6b6e2888f476733d5149042f1a14fefe95",
+    "optimized-Children.json": "5f971ffc2c52b798c618b8ce2fe29f61ea9d94c2bf007a302bdcd5855fc2b7bc",
+    "optimized-Collector.json": "f2f726765d5ed4e0d8df24bd900ae150c5f15e92f39a9c8449a6641d7939bc13",
+    "optimized-Cost.json": "d778c978908891c17304412ea7508f32db5d8a13b32c32b907b0ad0411e84f3a",
+    "optimized-Gates.json": "d50e3580db444e3d46b59f6513a28c1b2dff8b4a8481a3b6f0734b4c7663e05f",
+    "optimized-History.json": "9b1f67739e61b3ca536cef52ee1c391eb4c8a488b00202c45a994d9e95a70cf1",
+    "optimized-Join.json": "defc3acb66ebe5ae300e2d1e2c076e12703e88bad3047de2e4e820af6b24766a",
+    "optimized-Life.json": "f28a76efcc7173207bb9809e9c678fb145a2da568c33acfbcc00d0e5815b4fc6",
+    "optimized-Measure.json": "7cf670076ae3d1315534d22eb4bc416e8d9abe8e7f654b3f64f35e03c5af0b4c",
+    "optimized-Origin.json": "2efe72ae9db4ee333b818c6d75a2c37aba5c72042b3b215a04482d4803a17d00",
+    "optimized-Parts.json": "ec68ab2df2d712fb8fd76a205402de98e9c8bdfd5ac19b56792ca7eca658ff81",
+    "optimized-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "optimized-Profile.json": "0402a6a4af31f8162c7d53500f8acc9bcb8dadcd42ed9e44e6994ded2bf491e1",
+    "optimized-Provenance.json": "15cd32cb9521dccb910536275d3f390da1fd8888fed4b4168f3aae57111a7e53",
+    "optimized-Residual.json": "bead8bb6941d65cf9708ff8b6560a18f4b2fdd6ecdec439529f952598fe57b7b",
+    "optimized-keys.json": "6e4caa5407ec992b86a658df45f796921bcbcb336c3ec80347e364c34b13b847",
+    "optimized-state-test.json": "e40dc5e8373916a8e99dd391a43c58daffd1908a6c803165ba1ce299d4d8a215",
+    "work-0.json": "b55eb5d4b387052e5616250516d34896248f3ee408451e123c4bcaa40f7d37e6",
+    "work-1.json": "5ae406e3f8019d1e2bcd690433182bf876b06af83a749b8dbbb051af8ff8d918"
+  },
+  "comparison": {
+    "archives": {
+      "17069218287": "preflight refusal",
+      "17070123466": "completed",
+      "17071390427": "CPU_BUDGET"
+    },
+    "closure": "HOLD",
+    "comparison": "SKIPPED",
+    "projection": "NO_DATA",
+    "selector_refusals": 2
+  },
+  "controls": {
+    "U10": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 58800320,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "U"
+    },
+    "U9": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 55630236,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "U"
+    },
+    "Z10": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 54362345,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "Z"
+    },
+    "Z9": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 57980773,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "Z"
+    },
+    "build": {
+      "boot": "b903a3b9-b4ab-4607-abc6-7acf19725eb7",
+      "modes": 2,
+      "native": "3ba1ac57091858cf0b59e0383d78bee2cafce4d3b150eca779e91f89d04733f8"
+    },
+    "normal-state-test": {
+      "blocks_ns": [
+        [
+          1391289,
+          1320383,
+          1326272,
+          1315496,
+          1327224,
+          1312041,
+          1321125,
+          1314135,
+          1328987,
+          1341746,
+          1324380,
+          1319653
+        ],
+        [
+          1404218,
+          1412671,
+          1388174,
+          1369186,
+          1370548,
+          1395376,
+          1386683,
+          1378770,
+          1377669,
+          1384479,
+          1385871,
+          1386792
+        ]
+      ],
+      "equal": 6144,
+      "median_ns": [
+        1322752.5,
+        1386277.0
+      ],
+      "rejected": 8
+    },
+    "optimized-state-test": {
+      "blocks_ns": [
+        [
+          1326473,
+          1290630,
+          1268948,
+          1305111,
+          1319052,
+          1273244,
+          1275857,
+          1274115,
+          1273574,
+          1334896,
+          1276829,
+          1274766
+        ],
+        [
+          1339022,
+          1333764,
+          1320033,
+          1323508,
+          1349337,
+          1320995,
+          1317610,
+          1320263,
+          1324790,
+          1322017,
+          1328666,
+          1327385
+        ]
+      ],
+      "equal": 6144,
+      "median_ns": [
+        1276343.0,
+        1324149.0
+      ],
+      "rejected": 8
+    }
+  },
+  "date_jst": "2026-12-17",
+  "diagnostic": "SUCCESS",
+  "fixed_cpu_ratio_sandbox_over_independent": {
+    "builtin_read": {
+      "after": 0.646218456312987,
+      "after-O": 0.6373365180248436,
+      "before": 0.6289896771972591,
+      "before-O": 0.6359517814684763
+    },
+    "dumps": {
+      "after": 1.3191365311243053,
+      "after-O": 1.3553112748394753,
+      "before": 1.3071388286605923,
+      "before-O": 1.3497138927429166
+    },
+    "encoder": {
+      "after": 1.344959218492601,
+      "after-O": 1.362405272271947,
+      "before": 1.3313183391370063,
+      "before-O": 1.3576969228823148
+    },
+    "fast_key": {
+      "after": 1.2381734073195423,
+      "after-O": 1.2262059934622476,
+      "before": 1.2181778073239464,
+      "before-O": 1.2426780981653645
+    },
+    "loads": {
+      "after": 1.263288361186078,
+      "after-O": 1.2356270945011723,
+      "before": 1.269189249527428,
+      "before-O": 1.2572012383607627
+    },
+    "open_close": {
+      "after": 0.6535218274441306,
+      "after-O": 0.6456314789102625,
+      "before": 0.646881661391383,
+      "before-O": 0.6396998307043467
+    },
+    "path_read": {
+      "after": 0.6493590930793931,
+      "after-O": 0.6388713587245227,
+      "before": 0.6356548450755036,
+      "before-O": 0.6359136124964727
+    },
+    "scratch": {
+      "after": 1.1753732706792297,
+      "after-O": 1.145670899693097,
+      "before": 1.1530709679137072,
+      "before-O": 1.1633563376277145
+    }
+  },
+  "full_closure": "HOLD",
+  "grave": "HOLD",
+  "initial_attempt": [
+    [
+      153967647985,
+      "independent",
+      "preflight refusal utab and utab.lock tick 60"
+    ],
+    [
+      153967648313,
+      "sandbox",
+      "CPU_BUDGET"
+    ]
+  ],
+  "interpretation": [
+    "Profile A only. No normalization, imputation or subtraction. Periodic samples may be biased.",
+    "State fields cover native reads and pidfd checks, not complete parsing. procs is read_active. Other includes observer overhead. r37-fresh is cumulative.",
+    "Collector handle includes nested content and emission; never add these samples to cumulative parts. No allocation of the full residual by scaling.",
+    "Sandbox stopped during normal; optimized absent. Only origin checkpoint available. Independent success cannot repair this.",
+    "Event-instant identity, prior denial actor, old reaper, full FD history, kernel sources, unexecuted paths and observer closure remain unresolved."
+  ],
+  "limits": {
+    "cpu_s": 180,
+    "poll_ms": 20,
+    "supervisor_cpu_s": 5,
+    "wall_s": 240
+  },
+  "live": "FAILURE",
+  "main_reobserved": "5ca12d623310b21438e72fe207b6c13e60f161b6",
+  "main_tested": "5ca12d623310b21438e72fe207b6c13e60f161b6",
+  "matched_diagnostic_outputs": [
+    "comparison.json",
+    "normal-Bind.json",
+    "normal-Children.json",
+    "normal-Collector.json",
+    "normal-Cost.json",
+    "normal-Gates.json",
+    "normal-History.json",
+    "normal-Join.json",
+    "normal-Life.json",
+    "normal-Measure.json",
+    "normal-Origin.json",
+    "normal-Parts.json",
+    "normal-Prior.json",
+    "normal-Profile.json",
+    "normal-Provenance.json",
+    "normal-Residual.json",
+    "optimized-Bind.json",
+    "optimized-Children.json",
+    "optimized-Collector.json",
+    "optimized-Cost.json",
+    "optimized-Gates.json",
+    "optimized-History.json",
+    "optimized-Join.json",
+    "optimized-Life.json",
+    "optimized-Measure.json",
+    "optimized-Origin.json",
+    "optimized-Parts.json",
+    "optimized-Prior.json",
+    "optimized-Profile.json",
+    "optimized-Provenance.json",
+    "optimized-Residual.json"
+  ],
+  "next": "FADE only. Evaluate bounded multi-FD fresh reads with PID generation, EOF, identity and error equivalence. Recheck full cycle including historical worker. Do not retire current implementation.",
+  "prior": "e2546c878d7f28bf088ec276174f3d8a67999589",
+  "prior_receipt_sha256": "6f49c32be5a93009553af67fffc0c36ca5266eba410a053a5e448708be307de5",
+  "prior_verified": "4 zip digest/size/CRC, 59 audit files, 28 diagnostic outputs, comparison reject",
+  "production": false,
+  "python": "3.12.10",
+  "runs": [
+    {
+      "archives": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17069996632/zip",
+          "created_at": "2026-12-17T01:37:10Z",
+          "digest": "sha256:f04667113a2e528946d9735151586f5a2dea1f072d4d6ebd395b3341ba160202",
+          "expired": false,
+          "expires_at": "2027-03-17T01:36:56Z",
+          "id": 17069996632,
+          "members": 1,
+          "name": "r51z-root",
+          "size_in_bytes": 171,
+          "updated_at": "2026-12-17T01:37:10Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17069996632",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "6faa992a7524532823d98d5fc03eb36e6bdd78e3",
+            "id": 49952135601,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "id": 49952135601,
+      "jobs": [
+        [
+          153966393863,
+          "root",
+          "success"
+        ]
+      ],
+      "sha": "6faa992a7524532823d98d5fc03eb36e6bdd78e3"
+    },
+    {
+      "archives": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17071390427/zip",
+          "created_at": "2026-12-17T01:44:49Z",
+          "digest": "sha256:efe2acd60e1ba88035dacd224ca5008ff8c6169a0b7ae9c57f17ac0493c1648c",
+          "expired": false,
+          "expires_at": "2027-03-17T01:39:30Z",
+          "id": 17071390427,
+          "members": 65,
+          "name": "cycle-sandbox-1",
+          "size_in_bytes": 854773,
+          "updated_at": "2026-12-17T01:44:49Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17071390427",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8",
+            "id": 49952512418,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17070123466/zip",
+          "created_at": "2026-12-17T01:53:36Z",
+          "digest": "sha256:77bbe82a7f3cd73a1d61a7cdd32f4be324de9f705fd5d0e982c9c5d035eb8f16",
+          "expired": false,
+          "expires_at": "2027-03-17T01:45:28Z",
+          "id": 17070123466,
+          "members": 89,
+          "name": "cycle-independent-2",
+          "size_in_bytes": 1848174,
+          "updated_at": "2026-12-17T01:53:36Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17070123466",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8",
+            "id": 49952512418,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17069218287/zip",
+          "created_at": "2026-12-17T01:40:42Z",
+          "digest": "sha256:3f75dc71bad1eddd5615ab24d38bdcbac08747ccfc6fd9ed24215c6c488346bd",
+          "expired": false,
+          "expires_at": "2027-03-17T01:39:30Z",
+          "id": 17069218287,
+          "members": 1,
+          "name": "cycle-independent-1",
+          "size_in_bytes": 152,
+          "updated_at": "2026-12-17T01:40:42Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17069218287",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8",
+            "id": 49952512418,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "id": 49952512418,
+      "jobs": [
+        [
+          153970545233,
+          "Eligible runner 2",
+          "success"
+        ],
+        [
+          153970547560,
+          "Eligible runner 1",
+          "failure"
+        ],
+        [
+          153974803704,
+          "compare",
+          "skipped"
+        ]
+      ],
+      "sha": "dc82ac327d78bbdae6fb41ece6f3f0f3e1ab51a8"
+    },
+    {
+      "archives": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17070358406/zip",
+          "created_at": "2026-12-17T01:56:39Z",
+          "digest": "sha256:b2ad46d8ab51d171de2136bf9b3effbb7ac48ee4b75ed923b377972ca3c1c596",
+          "expired": false,
+          "expires_at": "2027-03-17T01:55:25Z",
+          "id": 17070358406,
+          "members": 65,
+          "name": "r51z-replay",
+          "size_in_bytes": 41887,
+          "updated_at": "2026-12-17T01:56:39Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17070358406",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "75de30f3730b9e3c40144841beaafcf534e38f76",
+            "id": 49954830917,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "id": 49954830917,
+      "jobs": [
+        [
+          153975324969,
+          "audit",
+          "success"
+        ]
+      ],
+      "sha": "75de30f3730b9e3c40144841beaafcf534e38f76"
+    }
+  ],
+  "stage": "R51Z",
+  "tree": "1a0614efb6dcdb22e574a427e2facd27385fa90e"
+}
