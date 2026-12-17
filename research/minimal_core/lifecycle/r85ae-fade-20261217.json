@@ -1,0 +1,20 @@
+{
+  "stage": "FADE",
+  "root": "7ecc52a1d9b20f5dabfa2f17bd41ea4db78153d3",
+  "run": 50013386085,
+  "scope": "two-window dormant review and FADE flags, research only",
+  "authority": false,
+  "old_authority_transferred": false,
+  "production_transition": "HOLD",
+  "retain": [
+    "independent witnesses",
+    "HOLD",
+    "quarantine state",
+    "common-mode failures"
+  ],
+  "unverified": [
+    "witness independence",
+    "physical costs",
+    "retirement authorization"
+  ]
+}
