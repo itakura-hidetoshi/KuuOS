@@ -1,0 +1,24 @@
+{
+  "stage": "R85AW",
+  "status": "FADE",
+  "target": "cf602a548a71998f0df55b832fa9868a9616bfeb",
+  "run": 50064721368,
+  "review": [
+    "early-only training",
+    "unconditional reopening",
+    "powered likelihood updates",
+    "per-request diagnostic hashing"
+  ],
+  "preserve": [
+    "timing evidence",
+    "full-label comparator",
+    "matched offline control",
+    "counterexamples",
+    "failed verifier"
+  ],
+  "reactivation_effect": "HOLD_NO_ELIGIBLE_SEEDS",
+  "production": "NO_CHANGE",
+  "reward": "PAUSED",
+  "grave": "HOLD",
+  "supersede": false
+}
