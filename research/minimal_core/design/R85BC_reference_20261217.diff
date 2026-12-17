@@ -1,0 +1,11 @@
+--- failed
++++ repaired
+@@ -6,7 +6,7 @@
+ from time import process_time_ns
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import r85bb_reference as bb
+-from r85bb_MODULE import check,people,validate
++from r85bb_reference import check,people,validate
+ 
+ def resources(q):
+     return {(j%2,x) for j,x in enumerate(q)}
