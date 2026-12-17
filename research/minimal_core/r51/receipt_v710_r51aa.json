@@ -1,0 +1,1624 @@
+{
+  "Gates": {
+    "cycles": {
+      "17072786437.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 151965061927,
+            "mode": "normal",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 4925474927
+          },
+          {
+            "budget_pass": false,
+            "cycle_inclusive_ns": 152831274988,
+            "mode": "optimized",
+            "supervisor_excess_ns": 26508988,
+            "supervisor_inclusive_ns": 5026508988
+          }
+        ],
+        "stopped": true
+      },
+      "17073346245.zip": {
+        "full_closure": "HOLD",
+        "rows": [
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 133706075603,
+            "mode": "normal",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 3975951603
+          },
+          {
+            "budget_pass": true,
+            "cycle_inclusive_ns": 137678375140,
+            "mode": "optimized",
+            "supervisor_excess_ns": 0,
+            "supervisor_inclusive_ns": 4450557140
+          }
+        ],
+        "stopped": true
+      }
+    },
+    "role_negatives": 8
+  },
+  "Measure": {
+    "17072786437.zip": {
+      "boot": "27dae623-599c-4fb4-b76a-29312eeaa2f4",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          10261.0,
+          9792.5
+        ],
+        "proc-O": [
+          9616.0,
+          9167.0
+        ],
+        "table": [
+          15843325.0,
+          3906840.5
+        ],
+        "table-O": [
+          15811808.5,
+          3966929.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": 3286767000,
+          "collector_ns": 1638707927,
+          "cycle_ns": 151965061927,
+          "dual": 0,
+          "events": 132057,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "normal",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132035,
+          "wall_ns": 160567772911
+        },
+        {
+          "base_supervisor_ns": 3384729000,
+          "collector_ns": 1641779988,
+          "cycle_ns": 152831274988,
+          "dual": 0,
+          "events": 132075,
+          "excess_ns": 26508988,
+          "final": 1,
+          "mode": "optimized",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132065,
+          "wall_ns": 161340695264
+        }
+      ]
+    },
+    "17073346245.zip": {
+      "boot": "bf87b919-61d2-4096-ba42-966bb3df7384",
+      "closure": "HOLD",
+      "paired": {
+        "proc": [
+          4691.5,
+          4246.0
+        ],
+        "proc-O": [
+          4732.0,
+          4255.0
+        ],
+        "table": [
+          14315556.0,
+          3413812.0
+        ],
+        "table-O": [
+          15931034.5,
+          3823600.0
+        ]
+      },
+      "profile": "A",
+      "rows": [
+        {
+          "base_supervisor_ns": 2803747000,
+          "collector_ns": 1172204603,
+          "cycle_ns": 133706075603,
+          "dual": 0,
+          "events": 132067,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "normal",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132049,
+          "wall_ns": 148255496573
+        },
+        {
+          "base_supervisor_ns": 3236142000,
+          "collector_ns": 1214415140,
+          "cycle_ns": 137678375140,
+          "dual": 0,
+          "events": 132068,
+          "excess_ns": 0,
+          "final": 1,
+          "mode": "optimized",
+          "objects": 250,
+          "paired_payloads": 129,
+          "refusal": null,
+          "unmatched": 0,
+          "wakes": 132042,
+          "wall_ns": 151305265749
+        }
+      ]
+    }
+  },
+  "Origin": {
+    "17072786437.zip": {
+      "boot": "27dae623-599c-4fb4-b76a-29312eeaa2f4",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132057,
+          "inner_mount": 419,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8695,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 393,
+          "outer_namespace": 4026532314,
+          "parent": 8693,
+          "registration_to_pin_ns": 403211272,
+          "rejected": 7,
+          "sampled_batch_other_ns": 8050332,
+          "sampled_read_ns": 3328319,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        },
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132075,
+          "inner_mount": 419,
+          "inner_namespace": 4026532315,
+          "inner_pid": 8973,
+          "mode": "optimized",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 393,
+          "outer_namespace": 4026532314,
+          "parent": 8971,
+          "registration_to_pin_ns": 404117973,
+          "rejected": 7,
+          "sampled_batch_other_ns": 9206546,
+          "sampled_read_ns": 3269556,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        }
+      ]
+    },
+    "17073346245.zip": {
+      "boot": "bf87b919-61d2-4096-ba42-966bb3df7384",
+      "profile": "A",
+      "rows": [
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132067,
+          "inner_mount": 379,
+          "inner_namespace": 4026532362,
+          "inner_pid": 8527,
+          "mode": "normal",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 312,
+          "outer_namespace": 4026532361,
+          "parent": 8525,
+          "registration_to_pin_ns": 359505478,
+          "rejected": 7,
+          "sampled_batch_other_ns": 6885989,
+          "sampled_read_ns": 1902340,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        },
+        {
+          "creator_matches_first_event_tid": 250,
+          "event_time_identity": "HOLD",
+          "first_inner": 1,
+          "full_closure": "HOLD",
+          "inner_events": 132068,
+          "inner_mount": 379,
+          "inner_namespace": 4026532362,
+          "inner_pid": 8834,
+          "mode": "optimized",
+          "namespace_unavailable": 0,
+          "observed_objects": 250,
+          "other_namespace_lookup": 0,
+          "outer_events": 0,
+          "outer_mount": 312,
+          "outer_namespace": 4026532361,
+          "parent": 8832,
+          "registration_to_pin_ns": 274181186,
+          "rejected": 7,
+          "sampled_batch_other_ns": 4703230,
+          "sampled_read_ns": 1927250,
+          "sampled_reads": 1032,
+          "trace_tid": 250
+        }
+      ]
+    }
+  },
+  "Parts": {
+    "17072786437.zip": {
+      "control_ns": [
+        71616.0,
+        952390.5
+      ],
+      "pair_ns": [
+        [
+          4390371.0,
+          4251786.0
+        ],
+        [
+          4402068.5,
+          4268430.5
+        ]
+      ],
+      "profile": "A",
+      "rows": [
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 2751858,
+            "close_ns": 1923611,
+            "events": 1032,
+            "handle_ns": 3374863,
+            "poll_ns": 6561304,
+            "read_ns": 3328319
+          },
+          "mode": "normal",
+          "r36-origin": {
+            "body": [
+              30,
+              6517084
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 1110,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              145,
+              309232
+            ],
+            "other_ns": 2598971,
+            "pair": [
+              175,
+              1618127
+            ],
+            "procs": [
+              30,
+              647202
+            ],
+            "stat": [
+              175,
+              1343552
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              61,
+              13108054
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2234,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              291,
+              627868
+            ],
+            "other_ns": 5196986,
+            "pair": [
+              352,
+              3273559
+            ],
+            "procs": [
+              61,
+              1292384
+            ],
+            "stat": [
+              352,
+              2717257
+            ]
+          },
+          "state": {
+            "body": [
+              61,
+              13108054
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2234,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              291,
+              627868
+            ],
+            "other_ns": 5196986,
+            "pair": [
+              352,
+              3273559
+            ],
+            "procs": [
+              61,
+              1292384
+            ],
+            "stat": [
+              352,
+              2717257
+            ]
+          }
+        },
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 2691284,
+            "close_ns": 1921896,
+            "events": 1032,
+            "handle_ns": 4593366,
+            "poll_ns": 6599646,
+            "read_ns": 3269556
+          },
+          "mode": "optimized",
+          "r36-origin": {
+            "body": [
+              30,
+              6214262
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 1110,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              145,
+              295979
+            ],
+            "other_ns": 2389809,
+            "pair": [
+              175,
+              1573444
+            ],
+            "procs": [
+              30,
+              637455
+            ],
+            "stat": [
+              175,
+              1317575
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              61,
+              12889027
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2234,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              291,
+              606382
+            ],
+            "other_ns": 5051619,
+            "pair": [
+              352,
+              3246075
+            ],
+            "procs": [
+              61,
+              1312738
+            ],
+            "stat": [
+              352,
+              2672213
+            ]
+          },
+          "state": {
+            "body": [
+              61,
+              12889027
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2234,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              291,
+              606382
+            ],
+            "other_ns": 5051619,
+            "pair": [
+              352,
+              3246075
+            ],
+            "procs": [
+              61,
+              1312738
+            ],
+            "stat": [
+              352,
+              2672213
+            ]
+          }
+        }
+      ]
+    },
+    "17073346245.zip": {
+      "control_ns": [
+        53439.5,
+        415746.0
+      ],
+      "pair_ns": [
+        [
+          2091817.5,
+          1976649.0
+        ],
+        [
+          2098147.0,
+          1968970.5
+        ]
+      ],
+      "profile": "A",
+      "rows": [
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 1142751,
+            "close_ns": 843469,
+            "events": 1032,
+            "handle_ns": 4899769,
+            "poll_ns": 4693512,
+            "read_ns": 1902340
+          },
+          "mode": "normal",
+          "r36-origin": {
+            "body": [
+              27,
+              4030964
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 996,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              130,
+              103489
+            ],
+            "other_ns": 1747692,
+            "pair": [
+              157,
+              938666
+            ],
+            "procs": [
+              27,
+              480562
+            ],
+            "stat": [
+              157,
+              760555
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              56,
+              8335881
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2044,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              266,
+              219456
+            ],
+            "other_ns": 3611105,
+            "pair": [
+              322,
+              1979503
+            ],
+            "procs": [
+              56,
+              1013938
+            ],
+            "stat": [
+              322,
+              1511879
+            ]
+          },
+          "state": {
+            "body": [
+              56,
+              8335881
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2044,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              266,
+              219456
+            ],
+            "other_ns": 3611105,
+            "pair": [
+              322,
+              1979503
+            ],
+            "procs": [
+              56,
+              1013938
+            ],
+            "stat": [
+              322,
+              1511879
+            ]
+          }
+        },
+        {
+          "collector": {
+            "added_clock_calls": 3096,
+            "batch_other_ns": 1154762,
+            "close_ns": 868911,
+            "events": 1032,
+            "handle_ns": 2679557,
+            "poll_ns": 4664071,
+            "read_ns": 1927250
+          },
+          "mode": "optimized",
+          "r36-origin": {
+            "body": [
+              28,
+              4960857
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 1034,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              135,
+              114830
+            ],
+            "other_ns": 2129327,
+            "pair": [
+              163,
+              1183712
+            ],
+            "procs": [
+              28,
+              636061
+            ],
+            "stat": [
+              163,
+              896927
+            ]
+          },
+          "r37-fresh": {
+            "body": [
+              57,
+              10345879
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2082,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              271,
+              234006
+            ],
+            "other_ns": 4549496,
+            "pair": [
+              328,
+              2430794
+            ],
+            "procs": [
+              57,
+              1310347
+            ],
+            "stat": [
+              328,
+              1821236
+            ]
+          },
+          "state": {
+            "body": [
+              57,
+              10345879
+            ],
+            "cgroup": [
+              0,
+              0
+            ],
+            "clock_calls": 2082,
+            "cmdline": [
+              0,
+              0
+            ],
+            "live": [
+              271,
+              234006
+            ],
+            "other_ns": 4549496,
+            "pair": [
+              328,
+              2430794
+            ],
+            "procs": [
+              57,
+              1310347
+            ],
+            "stat": [
+              328,
+              1821236
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "Residual": {
+    "closure": "HOLD",
+    "grave": "HOLD",
+    "profile_match": true,
+    "runners": {
+      "17072786437.zip": {
+        "boot": "27dae623-599c-4fb4-b76a-29312eeaa2f4",
+        "median_ns": {
+          "control-diff": {
+            "S": 10261.0,
+            "T": 9792.5
+          },
+          "control-diff-O": {
+            "S": 9616.0,
+            "T": 9167.0
+          }
+        },
+        "native": "7d0ab062885031d0af7ad92870c8363f4509dd4570dd39e794a35749b492ef4a",
+        "profile": "A",
+        "rows": [
+          {
+            "calls": 7767,
+            "collector_ns": 1638707927,
+            "cycle_ns": 151965061927,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 0,
+            "excluding_sample_ns": 3607429104,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 2277954000,
+            "mode": "normal",
+            "outer_ns": 1008813000,
+            "parts_ns": {
+              "collector_other": 1524523385,
+              "content": 36117865,
+              "emit": 76843126,
+              "inner_other": 813151799,
+              "inner_sample": 1318045823,
+              "inner_waitpid": 146756378,
+              "journal": 1223551,
+              "outer": 1008813000
+            },
+            "refusal": null,
+            "sample_ns": 1318045823,
+            "supervisor_ns": 4925474927,
+            "unscaled_sample": {
+              "batch_ns": 11378651,
+              "poll_ns": 6561304,
+              "wakes": 1032
+            },
+            "wall_ns": 160567772911,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3796,
+                655396211,
+                71593102
+              ],
+              [
+                3971,
+                662649612,
+                75163276
+              ]
+            ]
+          },
+          {
+            "calls": 7800,
+            "collector_ns": 1641779988,
+            "cycle_ns": 152831274988,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 26508988,
+            "excluding_sample_ns": 3667780189,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 2341781000,
+            "mode": "optimized",
+            "outer_ns": 1042948000,
+            "parts_ns": {
+              "collector_other": 1527361279,
+              "content": 36752331,
+              "emit": 76451409,
+              "inner_other": 832749937,
+              "inner_sample": 1358728799,
+              "inner_waitpid": 150302264,
+              "journal": 1214969,
+              "outer": 1042948000
+            },
+            "refusal": null,
+            "sample_ns": 1358728799,
+            "supervisor_ns": 5026508988,
+            "unscaled_sample": {
+              "batch_ns": 12476102,
+              "poll_ns": 6599646,
+              "wakes": 1032
+            },
+            "wall_ns": 161340695264,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3793,
+                643306545,
+                72303778
+              ],
+              [
+                4007,
+                715422254,
+                77998486
+              ]
+            ]
+          }
+        ]
+      },
+      "17073346245.zip": {
+        "boot": "bf87b919-61d2-4096-ba42-966bb3df7384",
+        "median_ns": {
+          "control-diff": {
+            "S": 4691.5,
+            "T": 4246.0
+          },
+          "control-diff-O": {
+            "S": 4732.0,
+            "T": 4255.0
+          }
+        },
+        "native": "7d0ab062885031d0af7ad92870c8363f4509dd4570dd39e794a35749b492ef4a",
+        "profile": "A",
+        "rows": [
+          {
+            "calls": 7179,
+            "collector_ns": 1172204603,
+            "cycle_ns": 133706075603,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 0,
+            "excluding_sample_ns": 2960355920,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 1872724000,
+            "mode": "normal",
+            "outer_ns": 931023000,
+            "parts_ns": {
+              "collector_other": 1049046116,
+              "content": 34045997,
+              "emit": 88109449,
+              "inner_other": 739674512,
+              "inner_sample": 1015595683,
+              "inner_waitpid": 117453805,
+              "journal": 1003041,
+              "outer": 931023000
+            },
+            "refusal": null,
+            "sample_ns": 1015595683,
+            "supervisor_ns": 3975951603,
+            "unscaled_sample": {
+              "batch_ns": 8788329,
+              "poll_ns": 4693512,
+              "wakes": 1032
+            },
+            "wall_ns": 148255496573,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3491,
+                495153211,
+                57211953
+              ],
+              [
+                3688,
+                520442472,
+                60241852
+              ]
+            ]
+          },
+          {
+            "calls": 7322,
+            "collector_ns": 1214415140,
+            "cycle_ns": 137678375140,
+            "decreasing_counter_rejections": 3,
+            "excess_ns": 0,
+            "excluding_sample_ns": 3207135339,
+            "guard_live_ns": "NO_DATA",
+            "inner_ns": 2148286000,
+            "mode": "optimized",
+            "outer_ns": 1087856000,
+            "parts_ns": {
+              "collector_other": 1088844479,
+              "content": 36241315,
+              "emit": 88330667,
+              "inner_other": 779189587,
+              "inner_sample": 1243421801,
+              "inner_waitpid": 125674612,
+              "journal": 998679,
+              "outer": 1087856000
+            },
+            "refusal": null,
+            "sample_ns": 1243421801,
+            "supervisor_ns": 4450557140,
+            "unscaled_sample": {
+              "batch_ns": 6630480,
+              "poll_ns": 4664071,
+              "wakes": 1032
+            },
+            "wall_ns": 151305265749,
+            "windows_calls_sample_ns_wait_ns": [
+              [
+                3563,
+                596300924,
+                60285431
+              ],
+              [
+                3759,
+                647120877,
+                65389181
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "audit_files_sha256": {
+    "R1.json": "ff1e0a4e02c5283d87a38f6d760a8f9f3c9f7078e0db5b6239dd75a9d5c3d2fa",
+    "R4.json": "d094407eb64169ffd8499ccdb87eee001a7f2a5e777ff66ec1d10aa2e15b29ab",
+    "R6.json": "d159d96359e65bccd4a2543f848fb1fe9111a43b445e688ee0875bf54b59e4ed",
+    "R7.json": "6b7a0a4f20227a41804c869d8f3ad63a65832765055b7d34492f0d745ebca9d2",
+    "S2.json": "701e577e30977551e9f9aeef01bdfc4326afef97762cfbd54ab873db98c3dee8",
+    "S3.json": "65f7c1f8995efc1945608739018692a7da7f20b2d2f38e5fdcedbb808b17aa89",
+    "S5.json": "af47a1e2df2618a66f532ac72cdcc7b603c5d0511df060692dbb3fee466d1afe",
+    "S8.json": "e4152f30f348ba5aac9cea830edc3907c14c90f231df290e0f729c81e763069f",
+    "U10.json": "08d36bc671e524769b67b1d58812b48181690d93ba77967b9323ef01224c911e",
+    "U9.json": "6e0841d5c194a8e74588c4f76ec65babaca504a310a556c2378e9a4cb26f9ab1",
+    "Z10.json": "697b4ac3ed192c009690fcd8bcbade36454bc2a666054d45b6f9b9d37b0279b0",
+    "Z9.json": "752c96c3a6d083987cce62294a730230dcbc42c6d3ec4dfdaf9f3244152abc5f",
+    "alias.json": "8f64aece2c3c0bf5d1b2943ef91f026368592db272be86aca48a1da2d7141643",
+    "bench.json": "d30ae3282f5864591197bf003aab12ffd43dbf1037a4e8c9f1105af93b071132",
+    "build.json": "19ed6d433663a0c1bdf9e52fbe20e1dcd1f87c69409d80856fadc23a4b872926",
+    "changed.json": "8c1c75b47b0111b293006a85ad5b9e50d121c7a315f149d8cde94b05d643f1be",
+    "comparison.json": "778e6bcd634c15e3502d0a6e981d7a1fdd4443abb2af27754d6b3572f22e8a77",
+    "copy-0.json": "c2b410bace484172b304456423cb138000801eacb74f68824541fa1b69edd351",
+    "copy-1.json": "0409fb73c937e506887f8054a6fa85d740e6e7fef28a21c72620a65bab428651",
+    "counter-0.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "counter-1.json": "4bd3d6551db51a8473ff3c9c54f6b4fab9af29fda7614bee90a622ecf38f1b29",
+    "guard-0.json": "768411103afe8ab4397a03af611e334da4020107b36fe47fa1856c7597049e6d",
+    "guard-1.json": "7890c6f3f4e23dca650b643095d832bfe0f7a9849b87fd98c31c364dbdf44c6f",
+    "header-builds.txt": "f610ca0d8b56c19c0b544d77526e59b6eaa6c849bd23051b2ddbcc7bafa50cb6",
+    "keys-O.json": "c85406d474be3d0b4799525a6074a3d101414169193cc735b78f9ee76945afb1",
+    "keys.json": "14f54c20288922b5a42d50d3a2eb12edb40aeaf28e8b91034e39af73c1f23d68",
+    "missing.json": "e1f9679afc6a3bc33a9498badedd8562f564ab981db0adc01e95175e2e9ff776",
+    "mount.json": "b4f2979a66d3374edb3232edabb3fc4455716d9ed15091d44bdacd8eeda8d384",
+    "normal-Bind.json": "34f9b19e37b214a409f58ca7f9cb06b4c6285791633741934649583303b78dc2",
+    "normal-Children.json": "24ec2daedc6f06dafc02701e33ab25db0253778f5e187022bbac7a691613598b",
+    "normal-Collector.json": "a14f518fcfd0884bfe777504c1a94937462aff58712a00fa2dcdd55b1461be73",
+    "normal-Cost.json": "1f82ed00ed5a29e78177000e24d00643783f540ada055ed6b90fec9ab34f69ae",
+    "normal-Gates.json": "75978924931107b231b8843bb4d17dfbeaf021ff1d83d8ca8e05d1c4541f5d2e",
+    "normal-History.json": "2990facb0467b27305fcf723be586d8d6f29d10620ba8a1192070c1a43472e7b",
+    "normal-Join.json": "4d7bc30140b50039e2eefb09178ae2a136ae20ce8b7ae3c1905c830b41344b38",
+    "normal-Life.json": "fb734983d5cbf466ba29991ddc2de0ea67249a22eb460ac175354ae19d0c5eed",
+    "normal-Measure.json": "5ae8a8b09ba4126d50ef1fc0db8cac9cbe44a33da401259515cc86fef5b4e980",
+    "normal-Origin.json": "53f77f4c70f5ed3cf09e9621052d40b1e81e06d5c8e3a40f80225688f2fc6e81",
+    "normal-Parts.json": "c59d426c554181a1c9abcb1965c6fa49788e4332119b6144567f92af8e1d9e25",
+    "normal-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "normal-Profile.json": "82d0f4d6582433f2272459add71baec0eb826868c4548b0045d692dcabd74f4d",
+    "normal-Provenance.json": "5b5affacdc4807061965beed347560219d35aa18ecfcd7fff669f69ac2b3b0a8",
+    "normal-Residual.json": "ffea301b54f620a35e38bf59d22f7fb5ce53234a17031d3fb8467f78db3c5d36",
+    "normal-keys.json": "a278575a2ee05c5f0865d3ccbe0cc4d1c3ea6aa6ea7b67dc58de40828a7cc346",
+    "normal-state-test.json": "b4630b0986dd4a8b1dba55480eae8fa6b3534127b4cccaf92ddcf933b6afcc7b",
+    "ok.json": "c24db54a8774db9c739089a17595bad647f8bc806a739c713885c74e66cd0899",
+    "optimized-Bind.json": "34f9b19e37b214a409f58ca7f9cb06b4c6285791633741934649583303b78dc2",
+    "optimized-Children.json": "24ec2daedc6f06dafc02701e33ab25db0253778f5e187022bbac7a691613598b",
+    "optimized-Collector.json": "a14f518fcfd0884bfe777504c1a94937462aff58712a00fa2dcdd55b1461be73",
+    "optimized-Cost.json": "1f82ed00ed5a29e78177000e24d00643783f540ada055ed6b90fec9ab34f69ae",
+    "optimized-Gates.json": "75978924931107b231b8843bb4d17dfbeaf021ff1d83d8ca8e05d1c4541f5d2e",
+    "optimized-History.json": "2990facb0467b27305fcf723be586d8d6f29d10620ba8a1192070c1a43472e7b",
+    "optimized-Join.json": "4d7bc30140b50039e2eefb09178ae2a136ae20ce8b7ae3c1905c830b41344b38",
+    "optimized-Life.json": "fb734983d5cbf466ba29991ddc2de0ea67249a22eb460ac175354ae19d0c5eed",
+    "optimized-Measure.json": "5ae8a8b09ba4126d50ef1fc0db8cac9cbe44a33da401259515cc86fef5b4e980",
+    "optimized-Origin.json": "53f77f4c70f5ed3cf09e9621052d40b1e81e06d5c8e3a40f80225688f2fc6e81",
+    "optimized-Parts.json": "c59d426c554181a1c9abcb1965c6fa49788e4332119b6144567f92af8e1d9e25",
+    "optimized-Prior.json": "890d131f1d7c708211af16d855331805fe9d8de453e056260af7af59c3faca75",
+    "optimized-Profile.json": "82d0f4d6582433f2272459add71baec0eb826868c4548b0045d692dcabd74f4d",
+    "optimized-Provenance.json": "5b5affacdc4807061965beed347560219d35aa18ecfcd7fff669f69ac2b3b0a8",
+    "optimized-Residual.json": "ffea301b54f620a35e38bf59d22f7fb5ce53234a17031d3fb8467f78db3c5d36",
+    "optimized-keys.json": "32777252644fb40673686b39bc7ae29786f7cd4ac14099d0fdc3b4989b3ae32a",
+    "optimized-state-test.json": "ded08dfc8385ddb678b71d797d9cd7fc48a24c0c522b193fbe10c7fd7571321f",
+    "pair-O.json": "b217ab48773f5d45340826c0e7c3d9fec28f07c8d4b97c5cc979f720a5479426",
+    "pair.json": "c667bb1c5ac08569f76b85d539dcd56187d3bae024acc56e71180ba0088af6f5",
+    "proc-pair-O.json": "66e0032363ed2ca814a8982453238a7367f0d5ee71ae306476afab3b99b62f34",
+    "proc-pair.json": "42d2a649a682e160524cb44f8bd3f7b3fceb7919387e4926fd9ebef4b9cdaa25",
+    "work-0.json": "a4f7ac6649385f68929961a1e498216d6a2850bca1dbf82530f7c3f24dfb97ae",
+    "work-1.json": "76f37913a7a74d02ced8a9aabbc0efbde4a6e0c7810678688e60ea08cc3a06f5"
+  },
+  "comparison": {
+    "closure": "HOLD",
+    "decisions": [
+      [
+        "sandbox",
+        "normal",
+        "collector-inclusive CPU",
+        true
+      ],
+      [
+        "sandbox",
+        "optimized",
+        "collector-inclusive CPU",
+        false
+      ],
+      [
+        "independent",
+        "normal",
+        "collector-inclusive CPU",
+        true
+      ],
+      [
+        "independent",
+        "optimized",
+        "collector-inclusive CPU",
+        true
+      ]
+    ],
+    "original": "REJECT",
+    "projection": true,
+    "source": "a8da2e64120186e678912370499e9798c26f6e43024399de81b39e1a6bcbdb70"
+  },
+  "controls": {
+    "U10": {
+      "counts": [
+        765,
+        764,
+        768
+      ],
+      "cpu_ns": 43524266,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "U"
+    },
+    "U9": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 40396930,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "U"
+    },
+    "Z10": {
+      "counts": [
+        768,
+        767,
+        768
+      ],
+      "cpu_ns": 44449766,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "Z"
+    },
+    "Z9": {
+      "counts": [
+        769,
+        768,
+        768
+      ],
+      "cpu_ns": 40993380,
+      "payload": "9553a854655e8454da083e5a7024483068a19c4dff4d92c3ce8a9b6b7106e7fa",
+      "variant": "Z"
+    },
+    "build": {
+      "boot": "f16baade-2b94-48e8-a2df-957d07091287",
+      "modes": 2,
+      "native": "7d0ab062885031d0af7ad92870c8363f4509dd4570dd39e794a35749b492ef4a"
+    },
+    "normal-state-test": {
+      "blocks_ns": [
+        [
+          1089700,
+          1053418,
+          1040056,
+          1066725,
+          1044138,
+          1064086,
+          1072645,
+          1046355,
+          1038634,
+          1055567,
+          1043707,
+          1044915
+        ],
+        [
+          1059935,
+          1040278,
+          1059726,
+          1044750,
+          1036253,
+          1037831,
+          1051344,
+          1065341,
+          1043559,
+          1076051,
+          1040777,
+          1058916
+        ]
+      ],
+      "equal": 6144,
+      "median_ns": [
+        1049886.5,
+        1048047.0
+      ],
+      "rejected": 8
+    },
+    "optimized-state-test": {
+      "blocks_ns": [
+        [
+          1092221,
+          1059048,
+          1053499,
+          1058232,
+          1035338,
+          1033575,
+          1048643,
+          1051139,
+          1047286,
+          1051754,
+          1040808,
+          1044213
+        ],
+        [
+          1050536,
+          1036020,
+          1029320,
+          1051407,
+          1035384,
+          1079681,
+          1044340,
+          1051296,
+          1033506,
+          1066094,
+          1042339,
+          1055351
+        ]
+      ],
+      "equal": 6144,
+      "median_ns": [
+        1049891.0,
+        1047438.0
+      ],
+      "rejected": 8
+    },
+    "pair": {
+      "equal": 1024,
+      "median": [
+        1910029.5,
+        1829469.5
+      ],
+      "ns": [
+        [
+          1902535,
+          1916747,
+          1919631,
+          1954360,
+          1908602,
+          1921250,
+          1905236,
+          1929346,
+          1905601,
+          1916593,
+          1903096,
+          1911457,
+          1905085,
+          1905237,
+          1916456,
+          1906639
+        ],
+        [
+          1824110,
+          1839054,
+          1824389,
+          1829256,
+          1844466,
+          1829683,
+          1827338,
+          1817950,
+          1842206,
+          1828117,
+          1832652,
+          1827421,
+          1833064,
+          1840751,
+          1811356,
+          1838608
+        ]
+      ],
+      "rejected": 7
+    },
+    "pair-O": {
+      "equal": 1024,
+      "median": [
+        1880301.0,
+        1793975.0
+      ],
+      "ns": [
+        [
+          1897711,
+          1880742,
+          1877800,
+          1876867,
+          1926696,
+          1875581,
+          1895928,
+          1879860,
+          1891839,
+          1888994,
+          1876432,
+          1894585,
+          1875742,
+          1888008,
+          1876277,
+          1875201
+        ],
+        [
+          1805990,
+          1795196,
+          1798873,
+          1805058,
+          1800657,
+          1792754,
+          1786030,
+          1796622,
+          1780222,
+          1790782,
+          1798234,
+          1780659,
+          1802256,
+          1786647,
+          1784361,
+          1788228
+        ]
+      ],
+      "rejected": 7
+    },
+    "proc-pair": {
+      "changed": 32,
+      "equal": 4096,
+      "median": [
+        436080.5,
+        422605.5
+      ],
+      "ns": [
+        [
+          457196,
+          425949,
+          435704,
+          436212,
+          438891,
+          440819,
+          424234,
+          438222,
+          443598,
+          425485,
+          435949,
+          435103,
+          426318,
+          452665,
+          434885,
+          437190
+        ],
+        [
+          421034,
+          433042,
+          417474,
+          417731,
+          437348,
+          415039,
+          424177,
+          415851,
+          432709,
+          434284,
+          417302,
+          413805,
+          429535,
+          413907,
+          427876,
+          437550
+        ]
+      ]
+    },
+    "proc-pair-O": {
+      "changed": 32,
+      "equal": 4096,
+      "median": [
+        437161.5,
+        429962.0
+      ],
+      "ns": [
+        [
+          456055,
+          428062,
+          442084,
+          443363,
+          431048,
+          440151,
+          427356,
+          436455,
+          446524,
+          429657,
+          426565,
+          441495,
+          434227,
+          437868,
+          453691,
+          427786
+        ],
+        [
+          422032,
+          432932,
+          421083,
+          433214,
+          432970,
+          420481,
+          419468,
+          432632,
+          421097,
+          429257,
+          430305,
+          419591,
+          440611,
+          430705,
+          431311,
+          429619
+        ]
+      ]
+    }
+  },
+  "date_jst": "2026-12-17",
+  "diagnostic": "SUCCESS",
+  "fixed_cpu_ratio_sandbox_over_independent": {
+    "builtin_read": {
+      "after": 2.5136949844091445,
+      "after-O": 2.4901006667964523,
+      "before": 2.2136854897205307,
+      "before-O": 2.4994611236441178
+    },
+    "dumps": {
+      "after": 1.1105063624799203,
+      "after-O": 1.1053208319333525,
+      "before": 0.9471469910094772,
+      "before-O": 1.11042248357165
+    },
+    "encoder": {
+      "after": 1.1015441459056299,
+      "after-O": 1.089289293369341,
+      "before": 0.9423782968744218,
+      "before-O": 1.1097350658280978
+    },
+    "fast_key": {
+      "after": 1.082348430307616,
+      "after-O": 1.066375561131826,
+      "before": 0.9344400899790534,
+      "before-O": 1.0668661957404393
+    },
+    "loads": {
+      "after": 1.1128262903080264,
+      "after-O": 1.1071992675184366,
+      "before": 0.9662085680123498,
+      "before-O": 1.107265265136545
+    },
+    "open_close": {
+      "after": 2.4874632172633646,
+      "after-O": 2.464571605775346,
+      "before": 2.1623964256226174,
+      "before-O": 2.49266535725945
+    },
+    "path_read": {
+      "after": 2.4854399511233933,
+      "after-O": 2.4579280993418946,
+      "before": 2.190034582444006,
+      "before-O": 2.494189774614019
+    },
+    "scratch": {
+      "after": 1.1413852103732938,
+      "after-O": 1.156133299364917,
+      "before": 0.98712484051397,
+      "before-O": 1.1298272451042457
+    }
+  },
+  "full_closure": "HOLD",
+  "grave": "HOLD",
+  "interpretation": [
+    "No normalization or subtraction. Periodic samples are not scaled. Pair measurements nest inside body. Combined reads cannot identify individual field costs.",
+    "Stat parsing, PID ticks and generation precede the paired path. On a changed cgroup return to decode before cmdline. Only byte equality on both fresh EOF reads permits reuse.",
+    "Fixed direct() inputs use memfd and timings include parsing. Separate third-runner /proc/self benchmarks only measure held cgroup and cmdline. No extrapolation to complete cycles.",
+    "All refused preflights retained. No promotion of incomplete cycles or historical roots. Event-instant identity, reaper, FD history, kernel sources, unexecuted paths and observer closure remain open."
+  ],
+  "limits": {
+    "cpu_s": 180,
+    "poll_ms": 20,
+    "supervisor_cpu_s": 5,
+    "wall_s": 240
+  },
+  "live": "FAILURE",
+  "main_reobserved": "5ca12d623310b21438e72fe207b6c13e60f161b6",
+  "main_tested": "5ca12d623310b21438e72fe207b6c13e60f161b6",
+  "matched_diagnostic_outputs": [
+    "comparison.json",
+    "normal-Bind.json",
+    "normal-Children.json",
+    "normal-Collector.json",
+    "normal-Cost.json",
+    "normal-Gates.json",
+    "normal-History.json",
+    "normal-Join.json",
+    "normal-Life.json",
+    "normal-Measure.json",
+    "normal-Origin.json",
+    "normal-Parts.json",
+    "normal-Prior.json",
+    "normal-Profile.json",
+    "normal-Provenance.json",
+    "normal-Residual.json",
+    "optimized-Bind.json",
+    "optimized-Children.json",
+    "optimized-Collector.json",
+    "optimized-Cost.json",
+    "optimized-Gates.json",
+    "optimized-History.json",
+    "optimized-Join.json",
+    "optimized-Life.json",
+    "optimized-Measure.json",
+    "optimized-Origin.json",
+    "optimized-Parts.json",
+    "optimized-Prior.json",
+    "optimized-Profile.json",
+    "optimized-Provenance.json",
+    "optimized-Residual.json"
+  ],
+  "next": "R51AB: prioritize observer work outside paired reads and historical worker costs. Keep AA in FADE until same-root evidence supports replacement.",
+  "original_sandbox": 153981213172,
+  "pair_status": "FADE",
+  "preflight_refused_jobs": [
+    153981213562,
+    153985756885
+  ],
+  "prior": "23a7fff6738135997a9b1736992e276786d46d95",
+  "prior_receipt_sha256": "bb80ce1b626ce88d39e8ed96199b27e662961b33a9128b064d90219ff2f5a402",
+  "prior_verified": "5 saved ZIP digest/size/CRC, 65 audit files",
+  "production": false,
+  "python": "3.12.10",
+  "reason": "utab and utab.lock present at tick 60 in both refused attempts",
+  "runner_cause": "NO_DATA",
+  "runs": [
+    {
+      "archives": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17073346245/zip",
+          "created_at": "2026-12-17T02:26:35Z",
+          "digest": "sha256:995e8cc9dcb9a3e8d71df69d7622bfae7d9426297910ab0976f071e6902c04c8",
+          "expired": false,
+          "expires_at": "2027-03-17T02:18:39Z",
+          "id": 17073346245,
+          "members": 92,
+          "name": "cycle-independent-3",
+          "size_in_bytes": 1831442,
+          "updated_at": "2026-12-17T02:26:35Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17073346245",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "6143dbc8d05da39aa69c27c87043487a60ccd26f",
+            "id": 49956596693,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17072786437/zip",
+          "created_at": "2026-12-17T02:16:08Z",
+          "digest": "sha256:37d28ab02538c017c5073653cba519a0391f7f1bb71f2502e3cee15e825abcb3",
+          "expired": false,
+          "expires_at": "2027-03-17T02:07:42Z",
+          "id": 17072786437,
+          "members": 92,
+          "name": "cycle-sandbox-1",
+          "size_in_bytes": 1846215,
+          "updated_at": "2026-12-17T02:16:08Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17072786437",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "6143dbc8d05da39aa69c27c87043487a60ccd26f",
+            "id": 49956596693,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17072701968/zip",
+          "created_at": "2026-12-17T02:18:17Z",
+          "digest": "sha256:67b7d914256785482ceaa38e75184dc03ff855c5971c8c3fcbae640804b9e2d0",
+          "expired": false,
+          "expires_at": "2027-03-17T02:17:05Z",
+          "id": 17072701968,
+          "members": 1,
+          "name": "cycle-independent-2",
+          "size_in_bytes": 152,
+          "updated_at": "2026-12-17T02:18:17Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17072701968",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "6143dbc8d05da39aa69c27c87043487a60ccd26f",
+            "id": 49956596693,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17071213861/zip",
+          "created_at": "2026-12-17T02:08:54Z",
+          "digest": "sha256:cb8c9861576e28fb38ffa8a3f736dfe05d415846237b6570fd284b56a9984cc4",
+          "expired": false,
+          "expires_at": "2027-03-17T02:07:42Z",
+          "id": 17071213861,
+          "members": 1,
+          "name": "cycle-independent-1",
+          "size_in_bytes": 152,
+          "updated_at": "2026-12-17T02:08:54Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17071213861",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "6143dbc8d05da39aa69c27c87043487a60ccd26f",
+            "id": 49956596693,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "id": 49956596693,
+      "jobs": [
+        [
+          153986522693,
+          "Eligible runner 2",
+          "success"
+        ],
+        [
+          153986526306,
+          "Eligible runner 1",
+          "success"
+        ],
+        [
+          153990652841,
+          "compare",
+          "failure"
+        ]
+      ],
+      "sha": "6143dbc8d05da39aa69c27c87043487a60ccd26f"
+    },
+    {
+      "archives": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17073211507/zip",
+          "created_at": "2026-12-17T02:29:56Z",
+          "digest": "sha256:8c7acccdb55b224d2fc79102218354b993f08526a5eb26c364fc76f262f1931f",
+          "expired": false,
+          "expires_at": "2027-03-17T02:28:24Z",
+          "id": 17073211507,
+          "members": 69,
+          "name": "r51aa-replay",
+          "size_in_bytes": 47711,
+          "updated_at": "2026-12-17T02:29:56Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17073211507",
+          "workflow_run": {
+            "head_branch": "research/native-boot-14dd0771-20261215-r1",
+            "head_repository_id": 1235298309,
+            "head_sha": "2106b7dae463c96c7deb2c69bd8ae3e3c975f95b",
+            "id": 49959558258,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "id": 49959558258,
+      "jobs": [
+        [
+          153991168460,
+          "audit",
+          "success"
+        ]
+      ],
+      "sha": "2106b7dae463c96c7deb2c69bd8ae3e3c975f95b"
+    }
+  ],
+  "stage": "R51AA",
+  "tree": "1a0614efb6dcdb22e574a427e2facd27385fa90e"
+}
