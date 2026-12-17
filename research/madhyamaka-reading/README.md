@@ -341,3 +341,4 @@
 - 17.31：[二段の化現と生成・作用の区別](readings/17-31.md)・[Lean単体検査](verification/17-31-lean-web-01.md)。
 - 17.32：[化人の譬喩と作者・業の帰属](readings/17-32.md)・[Lean単体検査](verification/17-32-lean-web-01.md)。
 - 17.33：[観業品章末：譬喩、作用、無自性](readings/17-33.md)・[Lean単体検査](verification/17-33-lean-web-01.md)。
+- 18.1：[五陰と我、同一・別異の二枝](readings/18-01.md)・[Lean単体検査](verification/18-01-lean-web-01.md)。
