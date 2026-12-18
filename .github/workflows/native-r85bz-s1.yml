@@ -1,0 +1,46 @@
+name: R85BZ S1 conditional retry coverage
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85bz-s1.yml]
+permissions:
+  contents: read
+jobs:
+  retry:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f198fd0d9edbcd83b7de4ecb756a7a07c7b80bec
+          test "$(git rev-parse HEAD^^)" = 2631c8cc407b999497f9a9a6eecc2f6024147e1a
+          test "$(git diff --no-renames --name-status 471a2ec8810fe6e8f5d5088b30ababf9cd246738 HEAD | cut -f1 | sort -u)" = A
+          mkdir proof
+          git rev-parse HEAD > proof/head
+          cat /proc/sys/kernel/random/boot_id > proof/boot
+          python -V > proof/version
+          d=research/minimal_core/integration
+          role=${{ matrix.role }}
+          sha256sum "$d/r85bz_retry.py" "$d/r85bz_$role.py" > proof/source
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "proof/$m.cost" python -I $flag -B "$d/r85bz_retry.py" "$role" > "proof/$m.json"
+          done
+          cmp proof/normal.json proof/optimized.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85bz-s1-${{ matrix.role }}
+          path: proof
+          if-no-files-found: error
