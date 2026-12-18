@@ -1,0 +1,3 @@
+Direct authorship on 8bb20edda75eb605c8dc6a62eed4ece97b34a5a0. Whole-library lexical review of d2cc45a65d69199a9506dea364a7e6220e91ff0014a8fa92269a8b6f718c15ba. No novelty claim.
+Use V623 support, V700 restriction, V701 and V708 reconstruction pattern and Sigma.incl fully faithful. V707Comparison fixes shape. V720Iso permits cancellation only at the zero target. V721 coherence and functor transports give actual arrow equality. V702Right reconstructs the global object, V721Image and V723Full yield universal factorization. No incoming frame assumption, quotient extension, pseudofunctorial reflection or hyperdescent claim.
+R2 restores missing section variables a b : Fin 9. Preserve R1 log and check the exact patch.
