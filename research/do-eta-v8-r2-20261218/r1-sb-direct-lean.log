@@ -1,0 +1,285 @@
+formal/KUOS/Architecture/DependentOriginationEtaV8.lean:124:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (V.map p).toFunctor.map d ≫ (V.map₂ τ).toNatTrans.app ((U.map f ≫ b.app j).toFunctor.obj y)
+in the target expression
+  (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫
+      (V.map₂ τ).toNatTrans.app ((V.map (Y.map f)).toFunctor.obj t) ≫ (V.map q).toFunctor.map d =
+    (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫
+      (V.map p).toFunctor.map d ≫ (V.map₂ τ).toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y))
+
+case app.h
+I : Type uLA
+inst✝¹ : Bicategory I
+D : Type uLD
+inst✝ : Bicategory D
+Y : I ⥤ᵖ D
+U : I ⥤ᵖ Cat
+V : D ⥤ᵖ Cat
+b : U ⟶ Y.comp V
+X : D
+i j : I
+f : i ⟶ j
+p q : Y.obj j ⟶ X
+τ : p ⟶ q
+y : ↑(U.obj i)
+t : ↑((Y.comp V).obj i) := (b.app i).toFunctor.obj y
+d : (b.app i ≫ (Y.comp V).map f).toFunctor.obj y ⟶ (U.map f ≫ b.app j).toFunctor.obj y :=
+  (b.naturality f).inv.toNatTrans.app y
+e :
+  (V.map₂ (Y.map f ◁ τ)).toNatTrans.app t ≫ (V.mapComp (Y.map f) q).hom.toNatTrans.app t =
+    (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫ (V.map₂ τ).toNatTrans.app ((V.map (Y.map f)).toFunctor.obj t)
+⊢ (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫
+      (V.map₂ τ).toNatTrans.app ((V.map (Y.map f)).toFunctor.obj t) ≫ (V.map q).toFunctor.map d =
+    (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫
+      (V.map p).toFunctor.map d ≫ (V.map₂ τ).toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y))
+formal/KUOS/Architecture/DependentOriginationEtaV8.lean:193:73: error: unsolved goals
+I : Type uLA
+inst✝¹ : Bicategory I
+D : Type uLD
+inst✝ : Bicategory D
+Y : I ⥤ᵖ D
+U : I ⥤ᵖ Cat
+V : D ⥤ᵖ Cat
+b : U ⟶ Y.comp V
+X : D
+i j k : I
+f : i ⟶ j
+g : j ⟶ k
+p : Y.obj k ⟶ X
+y : ↑(U.obj i)
+t : ↑((Y.comp V).obj i) := (b.app i).toFunctor.obj y
+F : ↑(V.obj (Y.obj k)) ⥤ ↑(V.obj X) := (V.map p).toFunctor
+a : Y.obj i ⟶ Y.obj j := Y.map f
+c : Y.obj j ⟶ Y.obj k := Y.map g
+d : (b.app i ≫ (Y.comp V).map f).toFunctor.obj y ⟶ (U.map f ≫ b.app j).toFunctor.obj y :=
+  (b.naturality f).inv.toNatTrans.app y
+e : (b.app j ≫ (Y.comp V).map g).toFunctor.obj ((U.map f).toFunctor.obj y) ⟶
+  (U.map g ≫ b.app k).toFunctor.obj ((U.map f).toFunctor.obj y) :=
+  (b.naturality g).inv.toNatTrans.app ((U.map f).toFunctor.obj y)
+h :
+  (V.mapComp (Y.map (f ≫ g)) p).hom.toNatTrans.app t ≫
+      (V.map p).toFunctor.map ((V.map₂ (Y.mapComp f g).hom).toNatTrans.app t) =
+    (V.map₂ ((Y.mapComp f g).hom ▷ p)).toNatTrans.app t ≫ (V.mapComp (Y.map f ≫ Y.map g) p).hom.toNatTrans.app t
+l :
+  (V.mapComp (a ≫ c) p).hom.toNatTrans.app t ≫
+      (V.map p).toFunctor.map ((V.mapComp a c).hom.toNatTrans.app t) ≫
+        (V.map p).toFunctor.map ((V.map c).toFunctor.map d) =
+    (V.map₂ (α_ a c p).hom).toNatTrans.app t ≫
+      ((V.mapComp a (c ≫ p)).hom.toNatTrans.app t ≫ (V.map (c ≫ p)).toFunctor.map d) ≫
+        (V.mapComp c p).hom.toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y))
+⊢ (V.map₂ ((Y.mapComp f g).hom ▷ p)).toNatTrans.app t ≫
+      (V.map₂ (α_ a c p).hom).toNatTrans.app t ≫
+        (V.mapComp a (c ≫ p)).hom.toNatTrans.app t ≫
+          (V.map (c ≫ p)).toFunctor.map d ≫
+            (V.mapComp c p).hom.toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y)) ≫
+              F.map ((b.naturality g).inv.toNatTrans.app ((U.map f).toFunctor.obj y)) =
+    (V.map₂ ((Y.mapComp f g).hom ▷ p)).toNatTrans.app t ≫
+      (V.map₂ (α_ a c p).hom).toNatTrans.app t ≫
+        (V.mapComp a (c ≫ p)).hom.toNatTrans.app t ≫
+          (V.map (c ≫ p)).toFunctor.map d ≫
+            (V.mapComp c p).hom.toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y)) ≫ F.map e
+formal/KUOS/Architecture/DependentOriginationEtaV8.lean:553:42: error: unsolved goals
+B : Type uRcb
+inst✝¹ : Bicategory B
+D : Type uRcd
+inst✝ : Bicategory D
+K : B ⥤ᵖ D
+U V : D ⥤ᵖ Cat
+γ : K.comp U ⟶ K.comp V
+F : (X : D) → U.obj X ⟶ V.obj X
+c : {b : B} → {X : D} → (p : K.obj b ⟶ X) → U.map p ≫ F X ≅ γ.app b ≫ V.map p
+hc :
+  ∀ {b : B} {X : D} {p q : K.obj b ⟶ X} (s : p ⟶ q) (y : ↑(U.obj (K.obj b))),
+    (F X).toFunctor.map ((U.map₂ s).toNatTrans.app y) ≫ (c q).hom.toNatTrans.app y =
+      (c p).hom.toNatTrans.app y ≫ (V.map₂ s).toNatTrans.app ((γ.app b).toFunctor.obj y)
+hp :
+  ∀ {a b : B} {X : D} (u : a ⟶ b) (p : K.obj b ⟶ X) (y : ↑(U.obj (K.obj a))),
+    (F X).toFunctor.map ((U.mapComp (K.map u) p).hom.toNatTrans.app y) ≫
+        (c p).hom.toNatTrans.app ((U.map (K.map u)).toFunctor.obj y) ≫
+          (V.map p).toFunctor.map ((γ.naturality u).hom.toNatTrans.app y) =
+      (c (K.map u ≫ p)).hom.toNatTrans.app y ≫ (V.mapComp (K.map u) p).hom.toNatTrans.app ((γ.app a).toFunctor.obj y)
+a b : B
+u : a ⟶ b
+y : ↑(U.obj (K.obj a))
+f : K.obj a ⟶ K.obj b := K.map u
+z : ↑(U.obj (K.obj b)) := (U.map f).toFunctor.obj y
+hn :
+  (V.map (𝟙 (K.obj b))).toFunctor.map ((γ.naturality u).hom.toNatTrans.app y) ≫
+      (V.mapId (K.obj b)).hom.toNatTrans.app ((V.map f).toFunctor.obj ((γ.app a).toFunctor.obj y)) =
+    (V.mapId (K.obj b)).hom.toNatTrans.app ((γ.app b).toFunctor.obj z) ≫ (γ.naturality u).hom.toNatTrans.app y
+e : (F (K.obj b)).toFunctor.obj ((U.map (f ≫ 𝟙 (K.obj b))).toFunctor.obj y) ≅
+  (F (K.obj b)).toFunctor.obj ((U.map f).toFunctor.obj y) :=
+  (F (K.obj b)).toFunctor.mapIso ((Cat.Hom.toNatIso (U.map₂Iso (ρ_ f))).app y)
+⊢ (F (K.obj b)).toFunctor.map ((U.mapComp f (𝟙 (K.obj b))).hom.toNatTrans.app y) ≫
+      (c (𝟙 (K.obj b))).hom.toNatTrans.app z ≫
+        (V.map (𝟙 (K.obj b))).toFunctor.map ((γ.naturality u).hom.toNatTrans.app y) ≫
+          (V.mapId (K.obj b)).hom.toNatTrans.app ((V.map f).toFunctor.obj ((γ.app a).toFunctor.obj y)) =
+    (F (K.obj b)).toFunctor.map ((U.mapComp (K.map u) (𝟙 (K.obj b))).hom.toNatTrans.app y) ≫
+      (c (𝟙 (K.obj b))).hom.toNatTrans.app ((U.map (K.map u)).toFunctor.obj y) ≫
+        (V.map (𝟙 (K.obj b))).toFunctor.map ((γ.naturality u).hom.toNatTrans.app y) ≫
+          (V.mapId (K.obj b)).hom.toNatTrans.app ((V.map f).toFunctor.obj ((γ.app a).toFunctor.obj y))
+formal/KUOS/Architecture/DependentOriginationEtaV8.lean:923:45: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KUOS.Architecture.DependentOriginationEtaV8.leftPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.crossPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legSquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legInputUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legInputComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legConeUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legConeComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.legCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.strongCompCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.strongCompId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.strongCompAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.globalStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoveryLeftUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoveryAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoveryAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoveryPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoveryPre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.recoverGlobal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.componentExtAlong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.finishPreSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.inputInvAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.wholeLegPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCongr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCompIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjComp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeIdBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeIdEssSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.reversalEssSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.presentationReversalEssSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.etaEssSurjOfStackEssSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.pushNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.postRealization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.pushEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.extendedValue' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onNerve' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onLeg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onLeg_app' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onArrowAtNerve' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onArrow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onArrow_app' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onLeg_cell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onLeg_pre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onArrow_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.onArrow_leg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.extendStrong' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.extendStrongRecovery' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEssSurj' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionIsEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEssSurj' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionIsEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence_functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionIsEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence_functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

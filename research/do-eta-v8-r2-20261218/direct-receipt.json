@@ -1,0 +1,320 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 61,
+  "axioms": {
+    "componentExtAlong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "crossPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEssSurjOfStackEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionIsEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extendStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extendStrongRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extendedValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "finishPreSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inputInvAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legChange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legConeComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legConeUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legInputComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legInputUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftIsoAlong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftIsoAlong_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onArrowAtNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onArrow_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onArrow_leg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onArrow_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onLeg_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onLeg_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onLeg_pre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionIsEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "postRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationReversalEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeEssSurjComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeEssSurjCompIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeEssSurjCongr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeEssSurjInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeIdBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeIdEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pushEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pushNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryAt_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryLeftUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversalEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionEssSurj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionIsEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strongCompAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strongCompCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strongCompId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wholeLegPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "3e82bd32fd1e9b01e0a752de40d0219a420e0a85",
+  "candidate_blob": "2a5e6662c0556f2e81967e9372455387d2e7e6c0",
+  "candidate_head": "cee8ebac16efce35b24b7e8e0274886ba71a27d6",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "restriction_equivalence_direct_lean": true,
+  "source_sha256": "be58ed0f2f1bc222eef102a0c472b62aae589eedb91d53206120fca374d6d8be",
+  "status": "DO_ETA_V8_R2_DIRECT_LEAN_GREEN"
+}

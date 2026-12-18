@@ -1,0 +1,40 @@
+--- R1
++++ R2
+@@ -120,8 +120,9 @@
+       (V.mapComp (Y.map f) q).hom.toNatTrans.app t ≫ (V.map q).toFunctor.map d =
+     ((V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫ (V.map p).toFunctor.map d) ≫
+       (V.map₂ τ).toNatTrans.app ((b.app j).toFunctor.obj ((U.map f).toFunctor.obj y))
+-  rw [← Category.assoc, e, Category.assoc, Category.assoc,
+-    (V.map₂ τ).toNatTrans.naturality d]
++  rw [← Category.assoc, e, Category.assoc, Category.assoc]
++  exact congrArg (fun v => (V.mapComp (Y.map f) p).hom.toNatTrans.app t ≫ v)
++    ((V.map₂ τ).toNatTrans.naturality d).symm
+ 
+ /-- Unit constraint for the input, evaluated in the orientation used by a cone. -/
+ theorem legInputUnit (i : I) (y : U.obj i) :
+@@ -217,6 +218,7 @@
+       ← Category.assoc (F.map ((V.mapComp a c).hom.toNatTrans.app t)),
+       ← Category.assoc ((V.mapComp (a ≫ c) p).hom.toNatTrans.app t), l]
+   simp only [Category.assoc]
++  rfl
+ 
+ end LegAction
+ 
+@@ -572,6 +574,7 @@
+   conv_rhs =>
+     rw [← Category.assoc, ← hp u (𝟙 (K.obj b)) y]
+   simp only [Category.assoc]
++  rfl
+ 
+ /-- The restriction of the assembled strong transformation is isomorphic
+ to the input. The two unitor computations meet at the same leg. -/
+@@ -920,7 +923,8 @@
+               (V.map (p ≫ f)).toFunctor.map l := by
+         change T.map ((tensorLeftMap G ((densityAction W A h X Z).obj f)).map
+           (crossLeg (localizedNerve W A h X) G u p y)) = _
+-        rw [tensorLeftMap_cross, T.map_comp] <;> rfl
++        rw [tensorLeftMap_cross, T.map_comp]
++        rfl
+       exact (congrArg (fun v => v ≫ (e a p ((G.map u.as.op.toLoc).toFunctor.obj y)).hom)
+         eq).trans ((Category.assoc _ _ _).trans (crossPost V g p f l).symm)
+   refine NatIso.ofComponents (fun t =>
