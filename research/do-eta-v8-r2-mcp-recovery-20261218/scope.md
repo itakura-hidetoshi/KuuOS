@@ -1,0 +1,1 @@
+Independent recovery for unchanged cee8ebac16efce35b24b7e8e0274886ba71a27d6. Original independent job 50298746514 timed out on lean_verify after a full diagnostics pass. Rebuild in a separate job and verify through an import of the byte-checked new module. Preserve full-file diagnostics, original failure and all theorem and dependency checks.
