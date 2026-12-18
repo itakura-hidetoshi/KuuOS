@@ -1,0 +1,84 @@
+formal/KUOS/Architecture/DependentOriginationEtaV6.lean:137:2: error: Type mismatch
+  Eq.symm (repEvaluation_interchange U p T.hom f.hom)
+has type
+  (f.hom.app { as := op (op (unop (unop b.as))) }).toFunctor.map ((repEvaluationPre U p).hom.app T.hom) ≫
+      (f.hom.naturality p.op.op.toLoc).hom.toNatTrans.app ((repEvaluation (unop (unop a.as)) U).obj T.hom) =
+    (repEvaluationPre (higherStackObjectVal W A Z) p).hom.app (T.hom ≫ f.hom)
+but is expected to have type
+  (f.hom.app b).toFunctor.map ((repEvaluationPre U p).hom.app T.hom) ≫
+      (f.hom.naturality g).hom.toNatTrans.app ((repEvaluation x U).obj T.hom) =
+    (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫
+      (V.map g).toFunctor.map (𝟙 ((f.hom.app a).toFunctor.obj ((repEvaluation x U).obj T.hom)))
+formal/KUOS/Architecture/DependentOriginationEtaV6.lean:136:13: error: This simp argument is unused:
+  CategoryTheory.Functor.map_id
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵a̵t̵e̵g̵o̵r̵y̵T̵h̵e̵o̵r̵y̵.̵F̵u̵n̵c̵t̵o̵r̵.̵m̵a̵p̵_̵i̵d̵,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵i̵d̵_̵c̵o̵m̵p̵,̵[̲C̲a̲t̲e̲g̲o̲r̲y̲.̲i̲d̲_̲c̲o̲m̲p̲,̲ Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KUOS.Architecture.DependentOriginationEtaV6.probeRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.modificationAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densitySquareAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densitySquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityAction_isEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEquivalence_functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityCounitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityLiftUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.LegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.legExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.restrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.legIsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.restrictionReflectsIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.tensorPointLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.stackLegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.stackRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaLegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaModificationIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.physicalRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.physicalModificationIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

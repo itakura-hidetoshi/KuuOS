@@ -1,0 +1,77 @@
+{
+  "densityAction_isEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityEquivalence_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityLiftUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaLegsCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaModificationIsoIff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaRestrictionFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legExt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legIsIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalModificationIsoIff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalRestrictionFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionReflectsIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackLegsCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackRestrictionFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tensorPointLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

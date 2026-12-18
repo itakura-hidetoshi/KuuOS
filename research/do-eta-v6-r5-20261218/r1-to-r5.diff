@@ -1,0 +1,226 @@
+--- R1
++++ R5
+@@ -1,5 +1,5 @@
+ import KUOS.Architecture.DependentOriginationEtaV5
+-import KUOS.Architecture.DependentOriginationEtaV2
++import KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61
+ 
+ /-!
+ # Density and detection of modifications for the DO unit
+@@ -17,7 +17,6 @@
+ open KUOS.DependentOriginationHigherStackDescentV2_8
+ open KUOS.DependentOriginationHigherStackCarrierV2_9
+ open KUOS.DependentOriginationHigherLocalizationInterfaceV2_10
+-open KUOS.Architecture.DependentOriginationEtaV2
+ open KUOS.Architecture.DependentOriginationEtaV3
+ open KUOS.Architecture.DependentOriginationEtaV4
+ open KUOS.Architecture.DependentOriginationEtaV5
+@@ -29,6 +28,32 @@
+ set_option maxHeartbeats 64000000
+ noncomputable section
+ 
++section NativeRestriction
++open KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61.StrongTransPrecomposition
++universe uSrc vSrc wSrc uMid vMid wMid uDst vDst wDst
++variable {B : Type uSrc} [Bicategory.{wSrc,vSrc} B]
++  {D : Type uMid} [Bicategory.{wMid,vMid} D]
++  {T : Type uDst} [Bicategory.{wDst,vDst} T]
++  (K : Pseudofunctor B D)
++
++/-- Same v5.61 operations as EtaV2.higherRestriction. Keep the general
++functor available independently of the physical path imports in EtaV2. -/
++def probeRestriction (F G : Pseudofunctor D T) :
++    (F ⟶ G) ⥤ (K.comp F ⟶ K.comp G) where
++  obj α := strongTrans K α
++  map m := ⟨modification K m.as⟩
++  map_id _ := rfl
++  map_comp _ _ := rfl
++
++def modificationAt {F G : Pseudofunctor D T} {α β : F ⟶ G} (i : α ≅ β) (a : D) :
++    α.app a ≅ β.app a where
++  hom := i.hom.as.app a
++  inv := i.inv.as.app a
++  hom_inv_id := congrArg (fun t : α ⟶ α => t.as.app a) i.hom_inv_id
++  inv_hom_id := congrArg (fun t : β ⟶ β => t.as.app a) i.inv_hom_id
++
++end NativeRestriction
++
+ section DensityTransport
+ universe uDt vDt wDt
+ variable {B : Type uDt} [Bicategory.{wDt,vDt} B] {a b : B}
+@@ -64,7 +89,6 @@
+ open KUOS.DependentOriginationHigherStackCarrierV2_9
+ open KUOS.DependentOriginationHigherLocalizationInterfaceV2_10
+ open KUOS.Architecture.DependentOriginationEtaV4
+-open KUOS.Architecture.DependentOriginationEtaV2
+ 
+ universe uDen vDen wDen
+ variable {C : Type uDen} [Category.{vDen} C] (W : MorphismProperty C)
+@@ -86,7 +110,7 @@
+ /-- The actual nerve action is postcomposition on every representable probe. -/
+ def densityAction : (X ⟶ Z) ⥤ (localizedNerve W A h X ⟶ localizedNerve W A h Z) :=
+   Bicategory.postcomposing₂ X Z ⋙
+-    higherRestriction (localizedIndex W A h) (Bicategory.yoneda₀ X) (Bicategory.yoneda₀ Z)
++    probeRestriction (localizedIndex W A h) (Bicategory.yoneda₀ X) (Bicategory.yoneda₀ Z)
+ 
+ /-- Evaluation intertwines postcomposition with the underlying stack morphism.
+ The modification law is exactly the mixed square of the v4 evaluation. -/
+@@ -107,9 +131,14 @@
+   change 𝟙 _ ≫ 𝟙 _ ≫
+     (f.hom.app b).toFunctor.map ((repEvaluationPre U p).hom.app T.hom) ≫ 𝟙 _ ≫
+     (f.hom.naturality g).hom.toNatTrans.app ((repEvaluation x U).obj T.hom) ≫ 𝟙 _ =
+-      (𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫ 𝟙 _) ≫ 𝟙 _
++      (𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫ 𝟙 _) ≫
++        (V.map g).toFunctor.map (𝟙 ((f.hom.app a).toFunctor.obj ((repEvaluation x U).obj T.hom)))
+   simp only [Category.id_comp, Category.comp_id]
+-  exact (repEvaluation_interchange U p T.hom f.hom).symm
++  let z := (f.hom.app a).toFunctor.obj ((repEvaluation x U).obj T.hom)
++  let k := (repEvaluationPre V p).hom.app (T.hom ≫ f.hom)
++  refine (repEvaluation_interchange U p T.hom f.hom).symm.trans ?_
++  exact (Category.comp_id k).symm.trans
++    (congrArg (fun v => k ≫ v) ((V.map g).toFunctor.map_id z).symm)
+ 
+ /-- The mixed square is natural in all modifications. -/
+ def densitySquare :
+@@ -162,6 +191,15 @@
+ theorem densityEquivalence_functor :
+     (densityEquivalence W A h X Z).functor = densityRestriction W A h X Z := rfl
+ 
++/-- Evaluating a leg of this very cone recovers the original fibre object. -/
++def densityCounitAt (z : LocalizedContext W)
++    (x : (higherStackObjectVal (W := W) A X).obj ⟨op (op z)⟩) :
++    (stackEvaluation W A h z X).functor.obj
++      (((densityCone W A h X).app ⟨op (op z)⟩).toFunctor.obj x) ≅ x := by
++  let i := (densityEvaluation W A h X).counit
++  let a := LocallyDiscrete.mk (op (op z))
++  exact (Cat.Hom.toNatIso (modificationAt i a)).app x
++
+ theorem densityLiftUnique {f g : X ⟶ Z}
+     (m : (densityRestriction W A h X Z).obj f ⟶ (densityRestriction W A h X Z).obj g) :
+     ∃! n : f ⟶ g, (densityRestriction W A h X Z).map n = m := by
+@@ -198,22 +236,22 @@
+   obtain ⟨b, p, y, ⟨i⟩⟩ := h X x
+   have eq : m.toNatTrans.app ((U.map p).toFunctor.obj y) =
+       n.toNatTrans.app ((U.map p).toFunctor.obj y) :=
+-    congrArg (fun v => v.toNatTrans.app y) (e b p)
++    congrArg (fun v : U.map p ≫ F ⟶ U.map p ≫ H => v.toNatTrans.app y) (e b p)
+   apply (cancel_epi (F.toFunctor.map i.hom)).mp
+   rw [m.toNatTrans.naturality, n.toNatTrans.naturality, eq]
+ 
+ /-- The restriction functor of v2 is faithful without its object-bijection
+ hypothesis, provided that the source pseudofunctor has covering legs. -/
+ theorem restrictionFaithful (h : LegsCover K U) (V : Pseudofunctor D Cat.{uT,uT}) :
+-    (higherRestriction K U V).Faithful where
++    (probeRestriction K U V).Faithful where
+   map_injective {α β} {m n} e := by
+     apply Pseudofunctor.StrongTrans.homCategory.ext
+     intro X
+     apply legExt K h (X := X)
+     intro b p
+     have he : m.as.app (K.obj b) = n.as.app (K.obj b) :=
+-      congrArg (fun t : (higherRestriction K U V).obj α ⟶
+-        (higherRestriction K U V).obj β => t.as.app b) e
++      congrArg (fun t : (probeRestriction K U V).obj α ⟶
++        (probeRestriction K U V).obj β => t.as.app b) e
+     rw [← cancel_mono (β.naturality p).hom, m.as.naturality p, n.as.naturality p, he]
+ 
+ /-- Isomorphisms are tested by the same legs. -/
+@@ -239,24 +277,20 @@
+   infer_instance
+ 
+ theorem restrictionReflectsIso (h : LegsCover K U) {α β : U ⟶ V} (m : α ⟶ β)
+-    (e : IsIso ((higherRestriction K U V).map m)) : IsIso m := by
+-  letI : IsIso ((higherRestriction K U V).map m) := e
+-  let r := asIso ((higherRestriction K U V).map m)
++    (e : IsIso ((probeRestriction K U V).map m)) : IsIso m := by
++  letI : IsIso ((probeRestriction K U V).map m) := e
++  let r := asIso ((probeRestriction K U V).map m)
+   have hi (X : D) : IsIso (m.as.app X) := by
+     apply legIsIso K h (X := X)
+     intro b p
+-    let i : α.app (K.obj b) ≅ β.app (K.obj b) :=
+-      { hom := m.as.app (K.obj b)
+-        inv := r.inv.as.app b
+-        hom_inv_id := congrArg (fun t => t.as.app b) r.hom_inv_id
+-        inv_hom_id := congrArg (fun t => t.as.app b) r.inv_hom_id }
++    let i : α.app (K.obj b) ≅ β.app (K.obj b) := modificationAt r b
+     have eq : U.map p ◁ m.as.app X =
+         (α.naturality p).hom ≫ (i.hom ▷ V.map p) ≫ (β.naturality p).inv := by
+       rw [← Category.assoc, ← show U.map p ◁ m.as.app X ≫ (β.naturality p).hom =
+         (α.naturality p).hom ≫ i.hom ▷ V.map p from m.as.naturality p,
+         Category.assoc, Iso.hom_inv_id, Category.comp_id]
+     rw [eq]
+-    infer_instance
++    exact ( (α.naturality p) ≪≫ whiskerRightIso i (V.map p) ≪≫ (β.naturality p).symm ).isIso_hom
+   let i : α ≅ β := Pseudofunctor.StrongTrans.isoMk
+     (fun X => @asIso _ _ _ _ (m.as.app X) (hi X)) (fun f => m.as.naturality f)
+   change IsIso i.hom
+@@ -284,9 +318,9 @@
+   let F := higherStackObjectVal (W := W) A X
+   let s : Point F G := t
+   let z := s.a.as.unop.unop
+-  let E := stackEvaluation W A h z X
+-  refine ⟨z, E.inverse.obj s.x, s.y, ⟨?_⟩⟩
+-  exact ((coneFibre F G s.a).mapIso (E.counitIso.app s.x)).app s.y
++  let p := ((densityCone W A h X).app s.a).toFunctor.obj s.x
++  refine ⟨z, p, s.y, ⟨?_⟩⟩
++  exact ((coneFibre F G s.a).mapIso (densityCounitAt W A h X z s.x)).app s.y
+ 
+ theorem stackLegsCover : LegsCover (stackYoneda W A h) (stackExtension W A G) := by
+   intro X t
+@@ -294,7 +328,7 @@
+   exact ⟨⟨op z⟩, p, (repInclusion z G).obj y, i⟩
+ 
+ theorem stackRestrictionFaithful :
+-    (higherRestriction (stackYoneda W A h) (stackExtension W A G) V).Faithful :=
++    (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).Faithful :=
+   restrictionFaithful _ (stackLegsCover W A h G) V
+ 
+ variable (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
+@@ -314,11 +348,11 @@
+   exact ⟨p, (repInclusion z G).obj y, i⟩
+ 
+ theorem etaRestrictionFaithful :
+-    (higherRestriction (eta W A hi hn) (stackExtension W A G) V).Faithful :=
++    (probeRestriction (eta W A hi hn) (stackExtension W A G) V).Faithful :=
+   restrictionFaithful _ (etaLegsCover W A G hi hn) V
+ 
+ theorem etaModificationIsoIff {α β : stackExtension W A G ⟶ V} (m : α ⟶ β) :
+-    IsIso ((higherRestriction (eta W A hi hn) (stackExtension W A G) V).map m) ↔ IsIso m :=
++    IsIso ((probeRestriction (eta W A hi hn) (stackExtension W A G) V).map m) ↔ IsIso m :=
+   ⟨restrictionReflectsIso _ (etaLegsCover W A G hi hn) m, fun h => by letI := h; infer_instance⟩
+ 
+ end RepresentableProbes
+@@ -332,13 +366,13 @@
+     localizedFaceAtlas) Cat.{0,0})
+ 
+ theorem physicalRestrictionFaithful :
+-    (higherRestriction physicalEta (physicalExtension S D k) V).Faithful :=
++    (probeRestriction physicalEta (physicalExtension S D k) V).Faithful :=
+   etaRestrictionFaithful physicalMarks localizedFaceAtlas
+     ((undoDoubleOpposite ⋙ (reverseFunctor physicalIso).op).toPseudofunctor.comp
+       (physicalLift S D k).lift) V physicalIso physicalNonempty
+ 
+ theorem physicalModificationIsoIff {α β : physicalExtension S D k ⟶ V} (m : α ⟶ β) :
+-    IsIso ((higherRestriction physicalEta (physicalExtension S D k) V).map m) ↔ IsIso m :=
++    IsIso ((probeRestriction physicalEta (physicalExtension S D k) V).map m) ↔ IsIso m :=
+   etaModificationIsoIff physicalMarks localizedFaceAtlas
+     ((undoDoubleOpposite ⋙ (reverseFunctor physicalIso).op).toPseudofunctor.comp
+       (physicalLift S D k).lift) V physicalIso physicalNonempty m
+@@ -346,6 +380,8 @@
+ end PhysicalDetection
+ 
+ end
++#print axioms probeRestriction
++#print axioms modificationAt
+ #print axioms densityPre
+ #print axioms densityPost
+ #print axioms densityEvaluation
+@@ -357,6 +393,7 @@
+ #print axioms densityRestriction
+ #print axioms densityEquivalence
+ #print axioms densityEquivalence_functor
++#print axioms densityCounitAt
+ #print axioms densityLiftUnique
+ #print axioms LegsCover
+ #print axioms legExt

@@ -1,0 +1,89 @@
+formal/KUOS/Architecture/DependentOriginationEtaV6.lean:131:2: error: 'change' tactic failed, pattern
+  𝟙 ((f.hom.app b).toFunctor.obj ((precomp U (repMap p) ⋙ repEvaluation (unop (unop b.as)) U).obj T.hom)) ≫
+      𝟙 ((f.hom.app b).toFunctor.obj ((precomp U (repMap p) ⋙ repEvaluation (unop (unop b.as)) U).obj T.hom)) ≫
+        (f.hom.app b).toFunctor.map ((repEvaluationPre U p).hom.app T.hom) ≫
+          𝟙
+              ((f.hom.app b).toFunctor.obj
+                ((repEvaluation (unop (unop a.as)) U ⋙ (U.map p.op.op.toLoc).toFunctor).obj T.hom)) ≫
+            (f.hom.naturality g).hom.toNatTrans.app ((repEvaluation x U).obj T.hom) ≫
+              𝟙 ((f.hom.app a ≫ (higherStackObjectVal W A Z).map g).toFunctor.obj ((repEvaluation x U).obj T.hom)) =
+    (𝟙 ((precomp V (repMap p) ⋙ repEvaluation (unop (unop b.as)) V).obj (T.hom ≫ f.hom)) ≫
+        𝟙 ((precomp V (repMap p) ⋙ repEvaluation (unop (unop b.as)) V).obj (T.hom ≫ f.hom)) ≫
+          𝟙 ((precomp V (repMap p) ⋙ repEvaluation (unop (unop b.as)) V).obj (T.hom ≫ f.hom)) ≫
+            (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫
+              𝟙 ((repEvaluation (unop (unop a.as)) V ⋙ (V.map p.op.op.toLoc).toFunctor).obj (T.hom ≫ f.hom))) ≫
+      𝟙 ((repEvaluation (unop (unop a.as)) V ⋙ (V.map p.op.op.toLoc).toFunctor).obj (T.hom ≫ f.hom))
+is not definitionally equal to target
+  ((localizedNerve W A h X).map g ◁ ((fun a => Iso.refl ((nerveEvaluation W A h X).app a ≫ f.hom.app a)) b).hom ≫
+            ((nerveEvaluation W A h X ≫ f.hom).naturality g).hom).toNatTrans.app
+      t =
+    ((((densityAction W A h X Z).obj f ≫ nerveEvaluation W A h Z).naturality g).hom ≫
+            ((fun a => Iso.refl ((nerveEvaluation W A h X).app a ≫ f.hom.app a)) a).hom ▷
+              (higherStackObjectVal W A Z).map g).toNatTrans.app
+      t
+'KUOS.Architecture.DependentOriginationEtaV6.probeRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.modificationAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densitySquareAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densitySquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityAction_isEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityEquivalence_functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityCounitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.densityLiftUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.LegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.legExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.restrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.legIsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.restrictionReflectsIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.tensorPointLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.stackLegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.stackRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaLegsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.etaModificationIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.physicalRestrictionFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV6.physicalModificationIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,249 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 28,
+  "axioms": {
+    "LegsCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityAction_isEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityCounitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityLiftUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densitySquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densitySquareAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLegsCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModificationIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIsIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionReflectsIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLegsCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorPointLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "8bb20edda75eb605c8dc6a62eed4ece97b34a5a0",
+  "candidate_blob": "adaf66eeaaf0e13295133da33c964ddbfd33c14e",
+  "candidate_head": "6be12fd670c4cec7d330069085bd7038e47e97d9",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "8e32d59d7553f2f3e07d799a26ab8c034ebf70514eb4b94239bfef8a29828489",
+    "candidate-blob.txt": "24445e2f9d016bb3dbdb4fc5d8ecbb693b0cd8b3ce3a936209c2a83c9519a3c5",
+    "candidate.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+    "closure.txt": "be34e48a19810b37c1f481ebc546ab1b3bb234023c67ec712cdc337475770ed1",
+    "direct-axioms.json": "61c68599a2a3d14150492f976795543e7dea25ca5e8c3f89e2f4c2efa200525f",
+    "direct-receipt.json": "f2b0c27343f42992460491a38681aa4015cd1a73dc7bea7111712aa02504dd05",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "893a12e09f2158995e4e7e7a629df2d5841b80927544bf4b53fc0bdaf6344c9d",
+    "parents.json": "5d39aa1411957af9f1315aee10fb3cb19466a1d7982c22dbba272e4f6a12ebdb",
+    "proposal.txt": "9bb6e2bf12de6f4a6a93ea53409a792589730cfb61c924498a8dd9e382d65d34"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452021,
+  "mcp_axioms": {
+    "densityAction_isEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityLiftUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLegsCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModificationIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIsIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionReflectsIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLegsCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorPointLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "c293b55c7c674b75edc2f328142fe6ca9a2b6801d7c467298a84853b952a2a70",
+  "sandbox_runner": 1000452020,
+  "sandbox_zip_sha256": "10756be0b189a39f00525285d38d1fc09c2927ef64e0b110b546db73069bd5a0",
+  "source_sha256": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+  "stack_density_direct_lean": true,
+  "status": "DO_ETA_V6_R5_INDEPENDENT_GREEN"
+}

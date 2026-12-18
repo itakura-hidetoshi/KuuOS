@@ -1,0 +1,19 @@
+--- R2
++++ R5
+@@ -131,9 +131,14 @@
+   change 𝟙 _ ≫ 𝟙 _ ≫
+     (f.hom.app b).toFunctor.map ((repEvaluationPre U p).hom.app T.hom) ≫ 𝟙 _ ≫
+     (f.hom.naturality g).hom.toNatTrans.app ((repEvaluation x U).obj T.hom) ≫ 𝟙 _ =
+-      (𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫ 𝟙 _) ≫ 𝟙 _
++      (𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ (repEvaluationPre V p).hom.app (T.hom ≫ f.hom) ≫ 𝟙 _) ≫
++        (V.map g).toFunctor.map (𝟙 ((f.hom.app a).toFunctor.obj ((repEvaluation x U).obj T.hom)))
+   simp only [Category.id_comp, Category.comp_id]
+-  exact (repEvaluation_interchange U p T.hom f.hom).symm
++  let z := (f.hom.app a).toFunctor.obj ((repEvaluation x U).obj T.hom)
++  let k := (repEvaluationPre V p).hom.app (T.hom ≫ f.hom)
++  refine (repEvaluation_interchange U p T.hom f.hom).symm.trans ?_
++  exact (Category.comp_id k).symm.trans
++    (congrArg (fun v => k ≫ v) ((V.map g).toFunctor.map_id z).symm)
+ 
+ /-- The mixed square is natural in all modifications. -/
+ def densitySquare :
