@@ -1,0 +1,84 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 5,
+  "axioms": {
+    "densityAt_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "precompDetected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizationOfComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "9eda00d353a854b46acade45581372b0bd6469a9",
+  "candidate_blob": "9a3f2ae4126c43ec3fa0681d6d94577827aea0a5",
+  "candidate_head": "b17bbba83fc58eedfd8af4b862ffe02893423c16",
+  "canonical_publication": false,
+  "density_direct_lean": true,
+  "exact_compared_members": {
+    "base.txt": "f37ad21d31cc372c2651d8b480a257b7c8f945fb43cf24c7b296f83928749938",
+    "candidate-blob.txt": "0d24a151313763aa47cb99385970cd1fc8591e4e34b004e5d7be39c741d24e3c",
+    "candidate.lean": "885442c81e4155e246a3a61563b4cdae16d6342f1cb8b463b9d6269df64e5f6e",
+    "closure.txt": "c164c4054ca6ed1b6eb943081804fac6593d9d7d711a0d49a7e292e9e5d8eed8",
+    "direct-axioms.json": "fc9d388234228fa05a2168a3a3f9220c3092f09f4ee8ecc3253557dddd613040",
+    "direct-receipt.json": "569a1dd92dee2446f19f8f02da506f2653d374a17ddb92a7c660477d60fd971e",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "2bc056a32ee591bc78dca63b372b26f0913a5f75602397760b5e7668e5073820",
+    "parents.json": "f52f3dd9466bf4c8daa73358c47d077d4c2677f71a8e00b62db1b65dd10dfffe",
+    "proposal.txt": "d0918b80002c64b5ae2f273d3f87ab87d00b6e76a4185e6698ae5e5f323d476a"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452308,
+  "mcp_axioms": {
+    "densityAt_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "precompDetected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizationOfComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "3086c1e4dfebf670232185cc585450ca0cd32d9280040a38349af4ea0babf310",
+  "sandbox_runner": 1000452290,
+  "sandbox_zip_sha256": "21903edb80261b5b543fe3f1e7c5b5552b756ab0470ff556755f9ab7c3049401",
+  "source_sha256": "885442c81e4155e246a3a61563b4cdae16d6342f1cb8b463b9d6269df64e5f6e",
+  "status": "DO_ETA_V10_R1_INDEPENDENT_GREEN"
+}

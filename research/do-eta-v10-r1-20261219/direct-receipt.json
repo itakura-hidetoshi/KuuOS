@@ -1,0 +1,40 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 5,
+  "axioms": {
+    "densityAt_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "precompDetected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizationOfComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "9eda00d353a854b46acade45581372b0bd6469a9",
+  "candidate_blob": "9a3f2ae4126c43ec3fa0681d6d94577827aea0a5",
+  "candidate_head": "b17bbba83fc58eedfd8af4b862ffe02893423c16",
+  "canonical_publication": false,
+  "density_direct_lean": true,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "885442c81e4155e246a3a61563b4cdae16d6342f1cb8b463b9d6269df64e5f6e",
+  "status": "DO_ETA_V10_R1_DIRECT_LEAN_GREEN"
+}

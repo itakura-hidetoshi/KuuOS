@@ -1,0 +1,27 @@
+{
+  "densityAt_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalDensity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "precompDetected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "realizationOfComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "realization_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
