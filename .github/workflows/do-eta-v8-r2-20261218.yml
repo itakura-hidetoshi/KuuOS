@@ -1,0 +1,503 @@
+name: DO eta v8 R2 equivalence on strong transformations
+on:
+  push:
+    branches:
+      - validation/do-eta-v8-r2-20261218
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV8.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 2a5e6662c0556f2e81967e9372455387d2e7e6c0
+          test "$(git -C canonical rev-parse HEAD^{tree})" = becb063a93102a4e4e6a385dbe1d37277c1b4843
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV7.lean)" = 590cc23596240f982eaac1ec70a0f4462df41213
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV6.lean)" = adaf66eeaaf0e13295133da33c964ddbfd33c14e
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17225520843" > "$out/catalog.json"
+          jq -e '.id==17225520843 and .size_in_bytes==5263805 and .workflow_run.id==50294277534 and .workflow_run.head_sha=="3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .digest=="sha256:370998fb3972fee99681bcd8db3ffef3fa3ef3da400d7dcc452dc67c2d8c167d" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/DependentOriginationEtaV8.lean" "$out/candidate.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226929636/zip" > "$RUNNER_TEMP/v8-r1.zip"
+          echo "9808bb4b65a9d4cdfb5bc4b05fcf4045ec263286d3bcf5e94d837f3dd5481d07  $RUNNER_TEMP/v8-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v8-r1.zip"
+          unzip -p "$RUNNER_TEMP/v8-r1.zip" candidate.lean > "$out/v8-r1.lean"
+          echo "5f741c130d9045fc6ddea26aab64de66a2e67a28ca78de34aab9e88aa1129d0f  $out/v8-r1.lean" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v8-r1.lean" "$out/candidate.lean" > "$out/v8-r1-r2.diff" || test "$?" = 1
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cand=(Path(os.environ["RUNNER_TEMP"])/"do-eta"/"candidate.lean").read_text()
+          import re
+          assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+          PY
+          test "$(git hash-object "$out/candidate.lean")" = 2a5e6662c0556f2e81967e9372455387d2e7e6c0
+          cp canonical/formal/KUOS/Architecture/DependentOriginationEtaV7.lean "$out/parent.lean"
+          printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV7.lean":"590cc23596240f982eaac1ec70a0f4462df41213","formal/KUOS/Architecture/DependentOriginationEtaV6.lean":"adaf66eeaaf0e13295133da33c964ddbfd33c14e"}' > "$out/parents.json"
+          test "$(git -C proposal rev-parse HEAD^)" = 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          test "$(git -C proposal rev-parse HEAD)" = "$GITHUB_SHA" 
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50294277651" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226615203" > "$out/cache-artifact.json"
+          jq -e '.id == 50294277651 and .head_sha == "3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17226615203 and .size_in_bytes == 941255843 and .digest == "sha256:2fda0edbeb62121adaa27b4a4849f1aa47702da2dbd864715c644923203fae55" and .workflow_run.id == 50294277651 and .workflow_run.head_sha == "3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=3e82bd32fd1e9b01e0a752de40d0219a420e0a85 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 3e82bd32fd1e9b01e0a752de40d0219a420e0a85 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17226615203
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaV7' 'import KUOS.Architecture.DependentOriginationEtaV6' > "$out/ImportProbe.lean"
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' verified_canonical_import > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            printf '%s\n' targeted_lake_materialization > "$out/parent-materialization-mode.txt"
+            lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV7 KUOS.Architecture.DependentOriginationEtaV6 2>&1 | tee "$out/parent-build.log"
+            lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          fi
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV7.olean .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV6.olean > "$out/parent-olean.sha256"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV7.lean)" = 590cc23596240f982eaac1ec70a0f4462df41213
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV6.lean)" = adaf66eeaaf0e13295133da33c964ddbfd33c14e
+          git diff --exit-code
+      - name: Evaluate equivalence on strong transformations in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          target="formal/KUOS/Architecture/DependentOriginationEtaV8.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall("(?m)^#print axioms ([\\w'.₀-₉]+)[ \\t]*$",src)
+          assert names==["leftPost","crossPost","legAction","legChange","legSquare","legInputUnit","legInputComp","legConeUnit","legConeComp","legCone","strongCompCell","strongCompId","strongCompAssoc","globalStrong","recoveryLeftUnit","recoveryAt","recoveryAt_eq","recoveryPost","recoveryPre","recoverGlobal","componentExtAlong","finishPreSquare","inputInvAt","wholeLegPre","probeEssSurjCongr","probeEssSurjCompIff","probeEssSurjComp","probeIdBoundary","probeIdEssSurj","probeEssSurjInverse","reversalEssSurj","presentationReversalEssSurj","etaEssSurjOfStackEssSurj","liftIsoAlong","liftIsoAlong_app","pushNerve","postRealization","pushEvaluation","extendedValue","onNerve","onLeg","onLeg_app","onArrowAtNerve","onArrow","onArrow_app","onLeg_cell","onLeg_pre","onArrow_point","onArrow_leg","extendStrong","extendStrongRecovery","stackRestrictionEssSurj","stackRestrictionIsEquivalence","stackRestrictionEquivalence","etaRestrictionEssSurj","etaRestrictionIsEquivalence","etaRestrictionEquivalence","etaRestrictionEquivalence_functor","physicalRestrictionIsEquivalence","physicalRestrictionEquivalence","physicalRestrictionEquivalence_functor"]
+          assert len(names) == len(set(names)) == 61
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.DependentOriginationEtaV8."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"DO_ETA_V8_R2_DIRECT_LEAN_GREEN","base":"3e82bd32fd1e9b01e0a752de40d0219a420e0a85","candidate_blob":"2a5e6662c0556f2e81967e9372455387d2e7e6c0","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":61,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"restriction_equivalence_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          mkdir -p .lake/build/lib/lean/KUOS/Architecture
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV8.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.DependentOriginationEtaV8
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.DependentOriginationEtaV8.leftPost, `KUOS.Architecture.DependentOriginationEtaV8.crossPost, `KUOS.Architecture.DependentOriginationEtaV8.legAction, `KUOS.Architecture.DependentOriginationEtaV8.legChange, `KUOS.Architecture.DependentOriginationEtaV8.legSquare, `KUOS.Architecture.DependentOriginationEtaV8.legInputUnit, `KUOS.Architecture.DependentOriginationEtaV8.legInputComp, `KUOS.Architecture.DependentOriginationEtaV8.legConeUnit, `KUOS.Architecture.DependentOriginationEtaV8.legConeComp, `KUOS.Architecture.DependentOriginationEtaV8.legCone, `KUOS.Architecture.DependentOriginationEtaV8.strongCompCell, `KUOS.Architecture.DependentOriginationEtaV8.strongCompId, `KUOS.Architecture.DependentOriginationEtaV8.strongCompAssoc, `KUOS.Architecture.DependentOriginationEtaV8.globalStrong, `KUOS.Architecture.DependentOriginationEtaV8.recoveryLeftUnit, `KUOS.Architecture.DependentOriginationEtaV8.recoveryAt, `KUOS.Architecture.DependentOriginationEtaV8.recoveryAt_eq, `KUOS.Architecture.DependentOriginationEtaV8.recoveryPost, `KUOS.Architecture.DependentOriginationEtaV8.recoveryPre, `KUOS.Architecture.DependentOriginationEtaV8.recoverGlobal, `KUOS.Architecture.DependentOriginationEtaV8.componentExtAlong, `KUOS.Architecture.DependentOriginationEtaV8.finishPreSquare, `KUOS.Architecture.DependentOriginationEtaV8.inputInvAt, `KUOS.Architecture.DependentOriginationEtaV8.wholeLegPre, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCongr, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCompIff, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjComp, `KUOS.Architecture.DependentOriginationEtaV8.probeIdBoundary, `KUOS.Architecture.DependentOriginationEtaV8.probeIdEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjInverse, `KUOS.Architecture.DependentOriginationEtaV8.reversalEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.presentationReversalEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.etaEssSurjOfStackEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong, `KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong_app, `KUOS.Architecture.DependentOriginationEtaV8.pushNerve, `KUOS.Architecture.DependentOriginationEtaV8.postRealization, `KUOS.Architecture.DependentOriginationEtaV8.pushEvaluation, `KUOS.Architecture.DependentOriginationEtaV8.extendedValue, `KUOS.Architecture.DependentOriginationEtaV8.onNerve, `KUOS.Architecture.DependentOriginationEtaV8.onLeg, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_app, `KUOS.Architecture.DependentOriginationEtaV8.onArrowAtNerve, `KUOS.Architecture.DependentOriginationEtaV8.onArrow, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_app, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_cell, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_pre, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_point, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_leg, `KUOS.Architecture.DependentOriginationEtaV8.extendStrong, `KUOS.Architecture.DependentOriginationEtaV8.extendStrongRecovery, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence_functor, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence_functor]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV8.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v8-r2-20261218-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV8.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 2a5e6662c0556f2e81967e9372455387d2e7e6c0
+          test "$(git -C canonical rev-parse HEAD^{tree})" = becb063a93102a4e4e6a385dbe1d37277c1b4843
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV7.lean)" = 590cc23596240f982eaac1ec70a0f4462df41213
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV6.lean)" = adaf66eeaaf0e13295133da33c964ddbfd33c14e
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17225520843" > "$out/catalog.json"
+          jq -e '.id==17225520843 and .size_in_bytes==5263805 and .workflow_run.id==50294277534 and .workflow_run.head_sha=="3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .digest=="sha256:370998fb3972fee99681bcd8db3ffef3fa3ef3da400d7dcc452dc67c2d8c167d" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/DependentOriginationEtaV8.lean" "$out/candidate.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226929636/zip" > "$RUNNER_TEMP/v8-r1.zip"
+          echo "9808bb4b65a9d4cdfb5bc4b05fcf4045ec263286d3bcf5e94d837f3dd5481d07  $RUNNER_TEMP/v8-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v8-r1.zip"
+          unzip -p "$RUNNER_TEMP/v8-r1.zip" candidate.lean > "$out/v8-r1.lean"
+          echo "5f741c130d9045fc6ddea26aab64de66a2e67a28ca78de34aab9e88aa1129d0f  $out/v8-r1.lean" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v8-r1.lean" "$out/candidate.lean" > "$out/v8-r1-r2.diff" || test "$?" = 1
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cand=(Path(os.environ["RUNNER_TEMP"])/"do-eta"/"candidate.lean").read_text()
+          import re
+          assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+          PY
+          test "$(git hash-object "$out/candidate.lean")" = 2a5e6662c0556f2e81967e9372455387d2e7e6c0
+          cp canonical/formal/KUOS/Architecture/DependentOriginationEtaV7.lean "$out/parent.lean"
+          printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV7.lean":"590cc23596240f982eaac1ec70a0f4462df41213","formal/KUOS/Architecture/DependentOriginationEtaV6.lean":"adaf66eeaaf0e13295133da33c964ddbfd33c14e"}' > "$out/parents.json"
+          test "$(git -C proposal rev-parse HEAD^)" = 3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          test "$(git -C proposal rev-parse HEAD)" = "$GITHUB_SHA" 
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-3e82bd32fd1e9b01e0a752de40d0219a420e0a85
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50294277651" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226615203" > "$out/cache-artifact.json"
+          jq -e '.id == 50294277651 and .head_sha == "3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17226615203 and .size_in_bytes == 941255843 and .digest == "sha256:2fda0edbeb62121adaa27b4a4849f1aa47702da2dbd864715c644923203fae55" and .workflow_run.id == 50294277651 and .workflow_run.head_sha == "3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=3e82bd32fd1e9b01e0a752de40d0219a420e0a85 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 3e82bd32fd1e9b01e0a752de40d0219a420e0a85 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17226615203
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaV7' 'import KUOS.Architecture.DependentOriginationEtaV6' > "$out/ImportProbe.lean"
+          printf '%s\n' targeted_pinned_lake_build > "$out/parent-materialization-mode.txt"
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV7 KUOS.Architecture.DependentOriginationEtaV6 2>&1 | tee "$out/parent-lake-rebuild.log"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV7.olean .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV6.olean > "$out/parent-olean.sha256"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV7.lean)" = 590cc23596240f982eaac1ec70a0f4462df41213
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV6.lean)" = adaf66eeaaf0e13295133da33c964ddbfd33c14e
+          git diff --exit-code
+      - name: Evaluate equivalence on strong transformations in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          target="formal/KUOS/Architecture/DependentOriginationEtaV8.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall("(?m)^#print axioms ([\\w'.₀-₉]+)[ \\t]*$",src)
+          assert names==["leftPost","crossPost","legAction","legChange","legSquare","legInputUnit","legInputComp","legConeUnit","legConeComp","legCone","strongCompCell","strongCompId","strongCompAssoc","globalStrong","recoveryLeftUnit","recoveryAt","recoveryAt_eq","recoveryPost","recoveryPre","recoverGlobal","componentExtAlong","finishPreSquare","inputInvAt","wholeLegPre","probeEssSurjCongr","probeEssSurjCompIff","probeEssSurjComp","probeIdBoundary","probeIdEssSurj","probeEssSurjInverse","reversalEssSurj","presentationReversalEssSurj","etaEssSurjOfStackEssSurj","liftIsoAlong","liftIsoAlong_app","pushNerve","postRealization","pushEvaluation","extendedValue","onNerve","onLeg","onLeg_app","onArrowAtNerve","onArrow","onArrow_app","onLeg_cell","onLeg_pre","onArrow_point","onArrow_leg","extendStrong","extendStrongRecovery","stackRestrictionEssSurj","stackRestrictionIsEquivalence","stackRestrictionEquivalence","etaRestrictionEssSurj","etaRestrictionIsEquivalence","etaRestrictionEquivalence","etaRestrictionEquivalence_functor","physicalRestrictionIsEquivalence","physicalRestrictionEquivalence","physicalRestrictionEquivalence_functor"]
+          assert len(names) == len(set(names)) == 61
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.DependentOriginationEtaV8."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"DO_ETA_V8_R2_DIRECT_LEAN_GREEN","base":"3e82bd32fd1e9b01e0a752de40d0219a420e0a85","candidate_blob":"2a5e6662c0556f2e81967e9372455387d2e7e6c0","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":61,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"restriction_equivalence_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          mkdir -p .lake/build/lib/lean/KUOS/Architecture
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV8.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.DependentOriginationEtaV8
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.DependentOriginationEtaV8.leftPost, `KUOS.Architecture.DependentOriginationEtaV8.crossPost, `KUOS.Architecture.DependentOriginationEtaV8.legAction, `KUOS.Architecture.DependentOriginationEtaV8.legChange, `KUOS.Architecture.DependentOriginationEtaV8.legSquare, `KUOS.Architecture.DependentOriginationEtaV8.legInputUnit, `KUOS.Architecture.DependentOriginationEtaV8.legInputComp, `KUOS.Architecture.DependentOriginationEtaV8.legConeUnit, `KUOS.Architecture.DependentOriginationEtaV8.legConeComp, `KUOS.Architecture.DependentOriginationEtaV8.legCone, `KUOS.Architecture.DependentOriginationEtaV8.strongCompCell, `KUOS.Architecture.DependentOriginationEtaV8.strongCompId, `KUOS.Architecture.DependentOriginationEtaV8.strongCompAssoc, `KUOS.Architecture.DependentOriginationEtaV8.globalStrong, `KUOS.Architecture.DependentOriginationEtaV8.recoveryLeftUnit, `KUOS.Architecture.DependentOriginationEtaV8.recoveryAt, `KUOS.Architecture.DependentOriginationEtaV8.recoveryAt_eq, `KUOS.Architecture.DependentOriginationEtaV8.recoveryPost, `KUOS.Architecture.DependentOriginationEtaV8.recoveryPre, `KUOS.Architecture.DependentOriginationEtaV8.recoverGlobal, `KUOS.Architecture.DependentOriginationEtaV8.componentExtAlong, `KUOS.Architecture.DependentOriginationEtaV8.finishPreSquare, `KUOS.Architecture.DependentOriginationEtaV8.inputInvAt, `KUOS.Architecture.DependentOriginationEtaV8.wholeLegPre, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCongr, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjCompIff, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjComp, `KUOS.Architecture.DependentOriginationEtaV8.probeIdBoundary, `KUOS.Architecture.DependentOriginationEtaV8.probeIdEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.probeEssSurjInverse, `KUOS.Architecture.DependentOriginationEtaV8.reversalEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.presentationReversalEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.etaEssSurjOfStackEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong, `KUOS.Architecture.DependentOriginationEtaV8.liftIsoAlong_app, `KUOS.Architecture.DependentOriginationEtaV8.pushNerve, `KUOS.Architecture.DependentOriginationEtaV8.postRealization, `KUOS.Architecture.DependentOriginationEtaV8.pushEvaluation, `KUOS.Architecture.DependentOriginationEtaV8.extendedValue, `KUOS.Architecture.DependentOriginationEtaV8.onNerve, `KUOS.Architecture.DependentOriginationEtaV8.onLeg, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_app, `KUOS.Architecture.DependentOriginationEtaV8.onArrowAtNerve, `KUOS.Architecture.DependentOriginationEtaV8.onArrow, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_app, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_cell, `KUOS.Architecture.DependentOriginationEtaV8.onLeg_pre, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_point, `KUOS.Architecture.DependentOriginationEtaV8.onArrow_leg, `KUOS.Architecture.DependentOriginationEtaV8.extendStrong, `KUOS.Architecture.DependentOriginationEtaV8.extendStrongRecovery, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.stackRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEssSurj, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.etaRestrictionEquivalence_functor, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionIsEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence, `KUOS.Architecture.DependentOriginationEtaV8.physicalRestrictionEquivalence_functor]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV8.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Verify 40 actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/do-eta-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/do-eta-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/do-eta-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/do-eta-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          target=root/"formal/KUOS/Architecture/DependentOriginationEtaV8.lean"
+          parents = [root/q for q in ["formal/KUOS/Architecture/DependentOriginationEtaV7.lean","formal/KUOS/Architecture/DependentOriginationEtaV6.lean",".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV7.olean",".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV6.olean"]]
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,*parents,root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=[n for k,n in re.findall("(?m)^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]+)*(?:(?:noncomputable|protected|unsafe|partial)[ \\t]+)*(def|abbrev|theorem|lemma|structure|inductive|instance|class)[ \\t]+([\\w'.₀-₉]+)",re.sub(r"/\-.*?\-/|--[^\n]*","",target.read_text(),flags=re.S)) if k in ("theorem","lemma")]
+          assert names==["leftPost","crossPost","legInputUnit","legInputComp","legConeUnit","legConeComp","strongCompCell","strongCompId","strongCompAssoc","recoveryLeftUnit","recoveryAt_eq","recoveryPost","recoveryPre","componentExtAlong","finishPreSquare","inputInvAt","wholeLegPre","probeEssSurjCongr","probeEssSurjCompIff","probeEssSurjComp","probeIdBoundary","probeIdEssSurj","probeEssSurjInverse","reversalEssSurj","presentationReversalEssSurj","etaEssSurjOfStackEssSurj","liftIsoAlong_app","onLeg_app","onArrow_app","onLeg_cell","onLeg_pre","onArrow_point","onArrow_leg","stackRestrictionEssSurj","stackRestrictionIsEquivalence","etaRestrictionEssSurj","etaRestrictionIsEquivalence","etaRestrictionEquivalence_functor","physicalRestrictionIsEquivalence","physicalRestrictionEquivalence_functor"]
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"do-eta-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.DependentOriginationEtaV8."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          after=inputs();save("mcp-inputs-observed-after.json",after)
+          assert after==before, (before,after)
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean parents.json locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==40 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="DO_ETA_V8_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v8-r2-20261218-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
