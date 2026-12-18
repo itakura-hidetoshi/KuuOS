@@ -368,3 +368,4 @@
 - 20.7：[同時生起と生成の方向](readings/20-07.md)・[Lean単体検査](verification/20-07-lean-web-01.md)。
 - 20.8：[果の先在と和合への依存](readings/20-08.md)・[Lean単体検査](verification/20-08-lean-web-01.md)。
 - 20.9：[因の移行、素材、形成物の識別](readings/20-09.md)・[Lean単体検査](verification/20-09-lean-web-01.md)。
+- 20.10：[因の停止、媒介、既生と観測](readings/20-10.md)・[Lean単体検査](verification/20-10-lean-web-01.md)。
