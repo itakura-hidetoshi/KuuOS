@@ -1,0 +1,11 @@
+{
+  ".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV3.olean": "536bb8da97b2bc9ce8070ee83ea7645736cbd2d7fe4e794ad71fdac442bab2d9",
+  ".lake/build/lib/lean/KUOS/DependentOriginationHigherStackCarrierV2_9.olean": "1ef0ff0453d471fe34091de947a70af78fda24901e8e2ab1d623270b0a5753e1",
+  ".lake/build/lib/lean/KUOS/DependentOriginationSourceComplementsGroupoidV3_57.olean": "cad42e8bd7391b99b676d78a08aa4949c6ad4b5b0cf094b25d7fe2fd76c39088",
+  "formal/KUOS/Architecture/DependentOriginationEtaV3.lean": "c2844bd52db02a5354ed09b0ba763cade130de5d1669b1e12cfe6bf219380c86",
+  "formal/KUOS/Architecture/DependentOriginationEtaV4.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+  "formal/KUOS/DependentOriginationHigherStackCarrierV2_9.lean": "1674a6b2a4d92d900d34db1e1957cb8953acb380de1714b92a7254d54eafa3a0",
+  "formal/KUOS/DependentOriginationSourceComplementsGroupoidV3_57.lean": "256a339e809ec855d335410ad200dd6d0abb08ee381012dc1f5e2d88b8a18592",
+  "lake-manifest.json": "c9b03df11cd9d0d648518e4b921ceec3f6385c644649d2fc4b04aaeb4d12486f",
+  "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+}

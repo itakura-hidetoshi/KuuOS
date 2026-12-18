@@ -1,0 +1,44 @@
+{
+  "physicalKernelCriterion": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalKernelCriterion"
+  ],
+  "physicalExactPresentation": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalExactPresentation"
+  ],
+  "flagRawTwoStep_ne_diagonal": [
+    "DEP Kuu.F112.Zigzag Kuu.F112.Physical.flagRawTwoStep_ne_diagonal"
+  ],
+  "physicalFlagTwoStep_localized": [
+    "DEP Kuu.F112.Localization Kuu.F112.Physical.physicalFlagTwoStep_localized"
+  ],
+  "physicalFlagComparison": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalFlagComparison"
+  ],
+  "exactPresentationCriterion": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.exactPresentationCriterion"
+  ],
+  "stackOfPointwise": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.stackOfPointwise"
+  ],
+  "allLocalizationArrows_isIso_of_sourceComplements": [
+    "DEP KUOS.DependentOriginationSourceComplementsGroupoidV3_57 KUOS.DependentOriginationSourceComplementsGroupoidV3_57.allLocalizationArrows_isIso_of_sourceComplements"
+  ],
+  "hasHigherLocalizationFactorization_of_generatedHolonomyTrivial": [
+    "DEP KUOS.DependentOriginationGeneratedFactorizationV2_68 KUOS.DependentOriginationGeneratedFactorizationV2_68.hasHigherLocalizationFactorization_of_generatedHolonomyTrivial"
+  ],
+  "cancelDescentPostcomp": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.cancelDescentPostcomp"
+  ],
+  "physicalWord_surjective": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalWord_surjective"
+  ],
+  "representativeLift": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.representativeLift"
+  ],
+  "exactUniversalAmbientRestrictionHomEquivalence_canonical": [
+    "DEP KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11 KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientRestrictionHomEquivalence_canonical"
+  ],
+  "pointwiseComparisonToCoherentEquivalence": [
+    "DEP KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34 KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.pointwiseComparisonToCoherentEquivalence"
+  ]
+}

@@ -1,0 +1,743 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 147,
+  "axioms": {
+    "RepresentablesDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RepresentedByNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allStacksIffNonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptySystem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEquivalence_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluationPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluationPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluationPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluationPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluation_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEvaluation_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaHom_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverse_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverse_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLiftIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLift_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaObject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRepresentationIffFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWith": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWith_inverts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exactOnGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exactOnRetracts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flatPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flatRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flipHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatedTopologyBotIffNonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatedTopologyBotIffRetract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homTransport_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homTransport_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idAtlas": [],
+    "idAtlasDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityChartEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityChartEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityChartEvalFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityChartEvalFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexCellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isStackBot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isStackOfGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isStackOfRetracts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedAtlas": [
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedFaceAtlas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedFaceChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedNerve_isStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedNerve_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedNerve_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveEvaluation_isEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveHomEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "orientationObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExactByEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExactFlag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExactIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalFlagImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImageIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalNonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRepresentationIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTopology": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationNerveComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawNerveComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawNerve_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawNerve_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverFibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverFibre_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverFibre_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repActionSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repArrowTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repArrows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAtId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAtIdEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAtIdMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAtIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCatIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCellObjEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repElement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repElementMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEquivalence_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEquivalence_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPost_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPost_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPost_modification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_compNamed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_idNamed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluation_interchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repHomEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repHomEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repMapUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repModExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repModIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repPost": [
+      "propext"
+    ],
+    "repStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnitFibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedIffExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseFunctor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rootOfEmptyChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackArrowComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackArrowEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackArrowId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackNerveCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackNerveEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackNerveEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackPointExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackYoneda": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twoPointObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniqueStackArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unwrapStackHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e11ae44fff62043f74dd0d74571ebb9c74e590c8",
+  "candidate_blob": "1e67d789a2259b3b587985b3020db0a810cc79a3",
+  "candidate_head": "7e13b047add696d1312842834e7905bfa500eee6",
+  "canonical_publication": false,
+  "covariant_yoneda_unit_direct_lean": true,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+  "status": "DO_ETA_V4_R4_DIRECT_LEAN_GREEN"
+}

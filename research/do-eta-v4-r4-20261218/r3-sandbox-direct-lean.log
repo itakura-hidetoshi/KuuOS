@@ -1,0 +1,383 @@
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1442:22: error: Application type mismatch: The argument
+  F.isoWhiskerLeft ?m.158
+has type
+  F ⋙ ?m.141 ≅ F ⋙ ?m.142
+but is expected to have type
+  ((localizedNerve W A h X).map f).toFunctor ⋙ (stackEvaluation W A h (unop (unop b.as)) X).functor.toCatHom.toFunctor ≅
+    (stackEvaluation W A h (unop (unop a.as)) X).functor.toCatHom.toFunctor ⋙
+      ((higherStackObjectVal W A X).map f).toFunctor
+in the application
+  Cat.Hom.isoMk (F.isoWhiskerLeft ?m.158)
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1443:4: error: Application type mismatch: The argument
+  repEvaluationPre (higherStackObjectVal W A X) f.as.unop.unop
+has type
+  precomp (higherStackObjectVal W A X) (repMap f.as.unop.unop) ⋙
+      repEvaluation (unop (unop b.as)) (higherStackObjectVal W A X) ≅
+    repEvaluation (unop (unop a.as)) (higherStackObjectVal W A X) ⋙
+      ((higherStackObjectVal W A X).map f.as.unop.unop.op.op.toLoc).toFunctor
+but is expected to have type
+  ?m.141 ≅ ?m.142
+in the application
+  F.isoWhiskerLeft (repEvaluationPre (higherStackObjectVal W A X) f.as.unop.unop)
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1464:4: error: 'change' tactic failed, pattern
+  (repEvaluationPre Y (𝟙 x)).hom.app T.hom ≫
+      (Y.mapId { as := op (op x) }).hom.toNatTrans.app ((repEvaluation x Y).obj T.hom) =
+    ((repEvaluation x Y).map (u ▷ T.hom) ≫ 𝟙 ((repEvaluation x Y).obj (𝟙 (rep x) ≫ T.hom))) ≫
+      𝟙 ((repEvaluation x Y).obj (𝟙 (rep x) ≫ T.hom)) ≫ 𝟙 ((repEvaluation x Y).obj (𝟙 (rep x) ≫ T.hom))
+is not definitionally equal to target
+  ((nerveSquare W A h X (𝟙 a)).hom ≫
+            (stackEvaluation W A h (unop (unop a.as)) X).functor.toCatHom ◁
+              ((higherStackObjectVal W A X).mapId a).hom).toNatTrans.app
+      t =
+    (((localizedNerve W A h X).mapId a).hom ▷ (stackEvaluation W A h (unop (unop a.as)) X).functor.toCatHom ≫
+            (λ_ (stackEvaluation W A h (unop (unop a.as)) X).functor.toCatHom).hom ≫
+              (ρ_ (stackEvaluation W A h (unop (unop a.as)) X).functor.toCatHom).inv).toNatTrans.app
+      t
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1477:38: error: Type mismatch
+  t
+has type
+  ↑((localizedNerve W A h X).obj a)
+but is expected to have type
+  stackPoint W A h z ⟶ X
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1481:48: error: Application type mismatch: The argument
+  T.hom
+has type
+  higherStackObjectVal W A (stackPoint W A h z) ⟶ higherStackObjectVal W A X
+but is expected to have type
+  rep (unop (unop a.as)) ⟶ Y
+in the application
+  (repEvaluationPre Y (p ≫ q)).hom.app T.hom
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1483:33: error: Application type mismatch: The argument
+  T.hom
+has type
+  higherStackObjectVal W A (stackPoint W A h z) ⟶ higherStackObjectVal W A X
+but is expected to have type
+  rep x ⟶ Y
+in the application
+  (repEvaluation x Y).obj T.hom
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1485:51: error: Application type mismatch: The argument
+  T.hom
+has type
+  higherStackObjectVal W A (stackPoint W A h z) ⟶ higherStackObjectVal W A X
+but is expected to have type
+  rep (unop (unop a.as)) ⟶ Y
+in the application
+  repMap p ≫ T.hom
+formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1486:76: error: Application type mismatch: The argument
+  T.hom
+has type
+  higherStackObjectVal W A (stackPoint W A h z) ⟶ higherStackObjectVal W A X
+but is expected to have type
+  rep (unop (unop a.as)) ⟶ Y
+in the application
+  (repEvaluationPre Y p).hom.app T.hom
+'KUOS.Architecture.DependentOriginationEtaV4.repCellExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repCatIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repPost' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV4.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repModExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repModIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.identityChartEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.identityChartEvalFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.identityChartEvalFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.identityChartEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.isStackBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.generatedTopologyBotIffRetract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.generatedTopologyBotIffNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.isStackOfRetracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.isStackOfGroupoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.emptySystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.rootOfEmptyChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.allStacksIffNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repCellObjEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repAtId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repAtIdMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repAtIdEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repAtIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repMapUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repHomEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repActionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repElementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repCounit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repUnitFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repUnitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repArrowTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluation_interchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_modification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.RepresentablesDescend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackPointExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackArrowId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackArrowComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackYoneda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackArrowEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaWith_inverts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.reverseFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.groupoidDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.exactOnRetracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.exactOnGroupoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.unwrapStackHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.uniqueStackArrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_idNamed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_compNamed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaInverse_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaInverse_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedAtlas' depends on axioms: [propext, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedFaceAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedFaceChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalExactIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalExactFlag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.flipHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaLift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaHom_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaLiftIsoIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalImageIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalFlagImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalExactByEta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.liftPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.flatPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.flatRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalRecovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.recoverTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.indexCellExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.nerveSquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.nerveEvaluation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.nerveEvaluation_isEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_isStack' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackNerve' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackNerveCounit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.rawNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.rawNerveComparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.RepresentedByNerve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.presentationNerveComparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.representedIffExact' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.representedCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.rawNerve_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.rawNerve_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.etaRepresentationIffFlat' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.physicalRepresentationIff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.orientationObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.idAtlas' does not depend on any axioms
+'KUOS.Architecture.DependentOriginationEtaV4.idAtlasDescend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.twoPointObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.homTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.homTransport_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.homTransport_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackNerveEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.stackNerveEquivalence_hom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV4.nerveHomEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

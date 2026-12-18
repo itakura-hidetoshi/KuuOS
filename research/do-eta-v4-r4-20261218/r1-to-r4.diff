@@ -1,0 +1,946 @@
+--- R1
++++ R4
+@@ -3,6 +3,7 @@
+ import KUOS.DependentOriginationSourceComplementsGroupoidV3_57
+ import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
+ import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
++import Mathlib.CategoryTheory.Bicategory.Yoneda
+ 
+ /-!
+ # The covariant representable unit of the localized stack bicategory
+@@ -79,7 +80,7 @@
+     apply repCatIso
+     intro h
+     exact congrArg Discrete.mk (Category.assoc h f.as.unop.unop g.as.unop.unop).symm
+-  map₂_whisker_left _ _ := by apply repCellExt
++  map₂_whisker_left := by intros; apply repCellExt
+   map₂_whisker_right _ _ := by apply repCellExt
+   map₂_associator _ _ _ := by apply repCellExt
+   map₂_left_unitor _ := by apply repCellExt
+@@ -264,7 +265,7 @@
+     apply repCatIso
+     intro i
+     rfl
+-  map₂_whisker_left _ _ := by apply repCellExt
++  map₂_whisker_left := by intros; apply repCellExt
+   map₂_whisker_right _ _ := by apply repCellExt
+   map₂_associator _ _ _ := by apply repCellExt
+   map₂_left_unitor _ := by apply repCellExt
+@@ -631,6 +632,129 @@
+ 
+ end EvaluationComparisons
+ 
++section EvaluationCoherence
++
++universe uJ vJ
++variable {L : Type uJ} [Category.{vJ} L] {x y z : L}
++  (X : Pseudofunctor (LocallyDiscrete (Lᵒᵖ)ᵒᵖ) Cat.{vJ,vJ})
++
++/-- Identity coherence of the source comparison. The formula holds for
++any supplied comparison modification, in particular for the unit constraint. -/
++theorem repEvaluationPre_id (T : rep x ⟶ X)
++    (u : repMap (𝟙 x) ⟶ 𝟙 (rep x)) :
++    (repEvaluationPre X (𝟙 x)).hom.app T ≫
++      (X.mapId ⟨op (op x)⟩).hom.toNatTrans.app ((repEvaluation x X).obj T) =
++    (repEvaluation x X).map (u ▷ T) := by
++  let a := LocallyDiscrete.mk (op (op x))
++  let i : (rep x).obj a := Discrete.mk (𝟙 x)
++  let s := (repArrowTransport (𝟙 x)).hom
++  have h : s ≫ ((rep x).mapId a).hom.toNatTrans.app i =
++      (u.as.app a).toNatTrans.app i := by
++    exact (Discrete.instSubsingletonDiscreteHom (α := x ⟶ x) _ _).elim _ _
++  have e := congrArg (fun t => t.toNatTrans.app i) (T.naturality_id a)
++  change (T.naturality (𝟙 a)).hom.toNatTrans.app i ≫
++      (X.mapId a).hom.toNatTrans.app ((T.app a).toFunctor.obj i) =
++    (T.app a).toFunctor.map (((rep x).mapId a).hom.toNatTrans.app i) ≫ 𝟙 _ ≫ 𝟙 _ at e
++  change ((T.app a).toFunctor.map s ≫ (T.naturality (𝟙 a)).hom.toNatTrans.app i) ≫
++      (X.mapId a).hom.toNatTrans.app ((T.app a).toFunctor.obj i) =
++    (T.app a).toFunctor.map ((u.as.app a).toNatTrans.app i)
++  simp only [Category.comp_id] at e
++  rw [Category.assoc, e, ← CategoryTheory.Functor.map_comp, h]
++
++/-- Composition coherence at a transformation. Only the two paths inside
++the original discrete representable are identified by thinness. -/
++theorem repEvaluationPre_comp (g : z ⟶ y) (f : y ⟶ x) (T : rep z ⟶ X)
++    (u : repMap (g ≫ f) ⟶ repMap f ≫ repMap g) :
++    (repEvaluationPre X (g ≫ f)).hom.app T ≫
++      (X.mapComp g.op.op.toLoc f.op.op.toLoc).hom.toNatTrans.app ((repEvaluation z X).obj T) =
++    (repEvaluation x X).map (u ▷ T) ≫
++      (repEvaluationPre X f).hom.app (repMap g ≫ T) ≫
++      (X.map f.op.op.toLoc).toFunctor.map ((repEvaluationPre X g).hom.app T) := by
++  let a := LocallyDiscrete.mk (op (op x))
++  let b := LocallyDiscrete.mk (op (op y))
++  let c := LocallyDiscrete.mk (op (op z))
++  let p := g.op.op.toLoc
++  let q := f.op.op.toLoc
++  let i : (rep z).obj c := Discrete.mk (𝟙 z)
++  let j : (rep y).obj b := Discrete.mk (𝟙 y)
++  let k : (rep x).obj a := Discrete.mk (𝟙 x)
++  let d := ((repMap g).app b).toFunctor.obj j
++  let r := (repArrowTransport g).hom
++  let s := (repArrowTransport (g ≫ f)).hom
++  let v := (u.as.app a).toNatTrans.app k
++  let w := ((repMap g).app a).toFunctor.map (repArrowTransport f).hom
++  let t := ((repMap g).naturality q).hom.toNatTrans.app j
++  have h : s ≫ ((rep z).mapComp p q).hom.toNatTrans.app i =
++      v ≫ w ≫ t ≫ ((rep z).map q).toFunctor.map r := by
++    exact (Discrete.instSubsingletonDiscreteHom (α := z ⟶ x) _ _).elim _ _
++  have e := congrArg (fun cell => cell.toNatTrans.app i) (T.naturality_comp p q)
++  change (T.naturality (p ≫ q)).hom.toNatTrans.app i ≫
++      (X.mapComp p q).hom.toNatTrans.app ((T.app c).toFunctor.obj i) =
++    (T.app a).toFunctor.map (((rep z).mapComp p q).hom.toNatTrans.app i) ≫ 𝟙 _ ≫
++      (T.naturality q).hom.toNatTrans.app (((rep z).map p).toFunctor.obj i) ≫ 𝟙 _ ≫
++      (X.map q).toFunctor.map ((T.naturality p).hom.toNatTrans.app i) ≫ 𝟙 _ at e
++  have n := (T.naturality q).hom.toNatTrans.naturality r
++  change (T.app a).toFunctor.map (((rep z).map q).toFunctor.map r) ≫
++      (T.naturality q).hom.toNatTrans.app (((rep z).map p).toFunctor.obj i) =
++    (T.naturality q).hom.toNatTrans.app d ≫
++      (X.map q).toFunctor.map ((T.app b).toFunctor.map r) at n
++  change ((T.app a).toFunctor.map s ≫ (T.naturality (p ≫ q)).hom.toNatTrans.app i) ≫
++      (X.mapComp p q).hom.toNatTrans.app ((T.app c).toFunctor.obj i) =
++    (T.app a).toFunctor.map v ≫
++      ((T.app a).toFunctor.map w ≫ 𝟙 _ ≫ (T.app a).toFunctor.map t ≫ 𝟙 _ ≫
++        (T.naturality q).hom.toNatTrans.app d ≫ 𝟙 _) ≫
++      (X.map q).toFunctor.map
++        ((T.app b).toFunctor.map r ≫ (T.naturality p).hom.toNatTrans.app i)
++  simp only [Category.id_comp, Category.comp_id] at e
++  rw [Category.assoc, e, ← CategoryTheory.Functor.map_comp_assoc, h]
++  simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_comp, Category.assoc]
++  rw [← Category.assoc ((T.app a).toFunctor.map (((rep z).map q).toFunctor.map r)), n,
++    Category.assoc]
++
++/-- Mixed square for the two variables. The postcomposition comparisons are
++the identity on each evaluated point. -/
++theorem repEvaluation_interchange (f : y ⟶ x) (T : rep y ⟶ X)
++    {Y : Pseudofunctor (LocallyDiscrete (Lᵒᵖ)ᵒᵖ) Cat.{vJ,vJ}} (S : X ⟶ Y) :
++    (repEvaluationPre Y f).hom.app (T ≫ S) =
++    (S.app ⟨op (op x)⟩).toFunctor.map ((repEvaluationPre X f).hom.app T) ≫
++    (S.naturality f.op.op.toLoc).hom.toNatTrans.app ((repEvaluation y X).obj T) := by
++  let a := LocallyDiscrete.mk (op (op x))
++  let b := LocallyDiscrete.mk (op (op y))
++  let i : (rep y).obj b := Discrete.mk (𝟙 y)
++  let p := f.op.op.toLoc
++  let r := (repArrowTransport f).hom
++  change (S.app a).toFunctor.map ((T.app a).toFunctor.map r) ≫ 𝟙 _ ≫
++       (S.app a).toFunctor.map ((T.naturality p).hom.toNatTrans.app i) ≫ 𝟙 _ ≫
++       (S.naturality p).hom.toNatTrans.app ((T.app b).toFunctor.obj i) ≫ 𝟙 _ =
++    (S.app a).toFunctor.map
++      ((T.app a).toFunctor.map r ≫ (T.naturality p).hom.toNatTrans.app i) ≫
++      (S.naturality p).hom.toNatTrans.app ((T.app b).toFunctor.obj i)
++  simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_comp, Category.assoc]
++
++theorem repEvaluationPost_modification (T : rep x ⟶ X)
++    {Y : Pseudofunctor (LocallyDiscrete (Lᵒᵖ)ᵒᵖ) Cat.{vJ,vJ}}
++    {S S' : X ⟶ Y} (m : S ⟶ S') :
++    (repEvaluation x Y).map (T ◁ m) =
++      (m.as.app ⟨op (op x)⟩).toNatTrans.app ((repEvaluation x X).obj T) := rfl
++
++theorem repEvaluationPost_id (T : rep x ⟶ X) :
++    (repEvaluationPost X x (𝟙 X)).hom.app T =
++      (repEvaluation x X).map (ρ_ T).hom := rfl
++
++theorem repEvaluationPost_comp (T : rep x ⟶ X)
++    {Y Z : Pseudofunctor (LocallyDiscrete (Lᵒᵖ)ᵒᵖ) Cat.{vJ,vJ}}
++    (S : X ⟶ Y) (R : Y ⟶ Z) :
++    (repEvaluationPost X x (S ≫ R)).hom.app T =
++      (repEvaluation x Z).map (α_ T S R).inv ≫
++      (repEvaluationPost Y x R).hom.app (T ≫ S) ≫
++      (R.app ⟨op (op x)⟩).toFunctor.map ((repEvaluationPost X x S).hom.app T) := by
++  let a := LocallyDiscrete.mk (op (op x))
++  let z := (S.app a).toFunctor.obj ((repEvaluation x X).obj T)
++  change 𝟙 ((R.app a).toFunctor.obj z) = 𝟙 _ ≫ 𝟙 _ ≫ (R.app a).toFunctor.map (𝟙 z)
++  simp only [CategoryTheory.Functor.map_id, Category.id_comp]
++
++end EvaluationCoherence
++
+ section StackYoneda
+ universe uc vc wc
+ variable {C : Type uc} [Category.{vc} C] (W : MorphismProperty C)
+@@ -681,7 +805,7 @@
+   map₂_comp _ _ := by apply stackPointExt
+   mapId t := stackArrowId W A h t.as.unop
+   mapComp f g := stackArrowComp W A h f.as.unop g.as.unop
+-  map₂_whisker_left _ _ := by apply stackPointExt
++  map₂_whisker_left := by intros; apply stackPointExt
+   map₂_whisker_right _ _ := by apply stackPointExt
+   map₂_associator _ _ _ := by apply stackPointExt
+   map₂_left_unitor _ := by apply stackPointExt
+@@ -854,6 +978,133 @@
+ 
+ end Evaluation
+ 
++section StackEvaluationComparisons
++
++universe uN vN wN
++variable {C : Type uN} [Category.{vN} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uN,max uN vN,wN} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (X : DependentOriginationCompletion2.{uN,vN,wN,max uN vN,max uN vN} (W := W) A)
++
++/-- The contravariant action on evaluation induced by a raw arrow is transport
++by the inverse localized arrow. -/
++def etaEvaluationPre {c d : C} (f : c ⟶ d) :
++    Bicategory.precomp X ((eta W A hi hn).map f.toLoc) ⋙
++      (etaEvaluation W A hi hn c X).functor ≅
++    (etaEvaluation W A hi hn d X).functor ⋙
++      ((higherStackObjectVal (W := W) A X).map
++        (letI := hi (W.Q.map f); inv (W.Q.map f)).op.op.toLoc).toFunctor := by
++  letI := hi (W.Q.map f)
++  let F : ((eta W A hi hn).obj ⟨d⟩ ⟶ X) ⥤
++      (rep (W.Q.obj d) ⟶ higherStackObjectVal (W := W) A X) :=
++    (unwrapStackHom W A ((eta W A hi hn).obj ⟨d⟩) X).functor
++  exact CategoryTheory.Functor.isoWhiskerLeft F
++    (repEvaluationPre (higherStackObjectVal (W := W) A X) (inv (W.Q.map f)))
++
++/-- Comparison for postcomposition by an actual morphism of stacks. -/
++def etaEvaluationPost (c : C)
++    {Y : DependentOriginationCompletion2.{uN,vN,wN,max uN vN,max uN vN} (W := W) A}
++    (S : X ⟶ Y) :
++    Bicategory.postcomp ((eta W A hi hn).obj ⟨c⟩) S ⋙
++      (etaEvaluation W A hi hn c Y).functor ≅
++    (etaEvaluation W A hi hn c X).functor ⋙
++      (S.hom.app ⟨op (op (W.Q.obj c))⟩).toFunctor := by
++  let F : ((eta W A hi hn).obj ⟨c⟩ ⟶ X) ⥤
++      (rep (W.Q.obj c) ⟶ higherStackObjectVal (W := W) A X) :=
++    (unwrapStackHom W A ((eta W A hi hn).obj ⟨c⟩) X).functor
++  exact CategoryTheory.Functor.isoWhiskerLeft F
++    (repEvaluationPost (higherStackObjectVal (W := W) A X) (W.Q.obj c)
++      (Y := higherStackObjectVal (W := W) A Y) S.hom)
++
++end StackEvaluationComparisons
++
++section EvaluationTransport
++universe uI vI
++variable {L : Type uI} [Category.{vI} L] {x y z : L}
++  (X : Pseudofunctor (LocallyDiscrete (Lᵒᵖ)ᵒᵖ) Cat.{vI,vI})
++
++/-- Permit a named representative of the identity. -/
++theorem repEvaluationPre_idNamed (p : x ⟶ x) (hp : p = 𝟙 x) (T : rep x ⟶ X)
++    (u : repMap p ⟶ 𝟙 (rep x)) :
++    (repEvaluationPre X p).hom.app T ≫
++      (X.mapId' p.op.op.toLoc (by subst p; rfl)).hom.toNatTrans.app
++        ((repEvaluation x X).obj T) =
++    (repEvaluation x X).map (u ▷ T) := by
++  subst p
++  change (repEvaluationPre X (𝟙 x)).hom.app T ≫
++      (X.mapId' (𝟙 (LocallyDiscrete.mk (op (op x)))) rfl).hom.toNatTrans.app
++        ((repEvaluation x X).obj T) = _
++  rw [X.mapId'_eq_mapId]
++  exact repEvaluationPre_id X T u
++
++/-- Permit a named representative of the composite. -/
++theorem repEvaluationPre_compNamed (g : z ⟶ y) (f : y ⟶ x)
++    (p : z ⟶ x) (hp : g ≫ f = p) (T : rep z ⟶ X)
++    (u : repMap p ⟶ repMap f ≫ repMap g) :
++    (repEvaluationPre X p).hom.app T ≫
++      (X.mapComp' g.op.op.toLoc f.op.op.toLoc p.op.op.toLoc
++        (by subst p; rfl)).hom.toNatTrans.app ((repEvaluation z X).obj T) =
++    (repEvaluation x X).map (u ▷ T) ≫
++      (repEvaluationPre X f).hom.app (repMap g ≫ T) ≫
++      (X.map f.op.op.toLoc).toFunctor.map ((repEvaluationPre X g).hom.app T) := by
++  subst p
++  change (repEvaluationPre X (g ≫ f)).hom.app T ≫
++      (X.mapComp' g.op.op.toLoc f.op.op.toLoc (g.op.op.toLoc ≫ f.op.op.toLoc)
++        rfl).hom.toNatTrans.app ((repEvaluation z X).obj T) = _
++  rw [X.mapComp'_eq_mapComp]
++  exact repEvaluationPre_comp X g f T u
++
++end EvaluationTransport
++
++section EtaCoherence
++universe uZ vZ wZ
++variable {C : Type uZ} [Category.{vZ} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uZ,max uZ vZ,wZ} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (X : DependentOriginationCompletion2.{uZ,vZ,wZ,max uZ vZ,max uZ vZ} (W := W) A)
++
++/-- The arrow whose action computes change of context on evaluations. -/
++def etaInverse {c d : C} (f : c ⟶ d) : W.Q.obj d ⟶ W.Q.obj c :=
++  ((W.Q ⋙ reverseFunctor hi).map f).unop
++
++theorem etaInverse_id (c : C) : etaInverse W hi (𝟙 c) = 𝟙 (W.Q.obj c) :=
++  congrArg Quiver.Hom.unop ((W.Q ⋙ reverseFunctor hi).map_id c)
++
++theorem etaInverse_comp {c d e : C} (f : c ⟶ d) (g : d ⟶ e) :
++    etaInverse W hi g ≫ etaInverse W hi f = etaInverse W hi (f ≫ g) :=
++  congrArg Quiver.Hom.unop ((W.Q ⋙ reverseFunctor hi).map_comp f g).symm
++
++/-- Identity constraint for evaluation with the actual unit of eta. -/
++theorem etaEvaluationPre_id (c : C) (T : (eta W A hi hn).obj ⟨c⟩ ⟶ X) :
++    (etaEvaluationPre W A hi hn X (𝟙 c)).hom.app T ≫
++      ((higherStackObjectVal (W := W) A X).mapId' (etaInverse W hi (𝟙 c)).op.op.toLoc
++        (by rewrite [etaInverse_id]; rfl)).hom.toNatTrans.app
++          ((etaEvaluation W A hi hn c X).functor.obj T) =
++    (etaEvaluation W A hi hn c X).functor.map
++      (((eta W A hi hn).mapId ⟨c⟩).hom ▷ T) :=
++  repEvaluationPre_idNamed (higherStackObjectVal (W := W) A X) _ (etaInverse_id W hi c)
++    T.hom ((eta W A hi hn).mapId ⟨c⟩).hom.hom
++
++/-- Composition constraint for evaluation with both pseudofunctor compositors. -/
++theorem etaEvaluationPre_comp {c d e : C} (f : c ⟶ d) (g : d ⟶ e)
++    (T : (eta W A hi hn).obj ⟨e⟩ ⟶ X) :
++    (etaEvaluationPre W A hi hn X (f ≫ g)).hom.app T ≫
++      ((higherStackObjectVal (W := W) A X).mapComp' (etaInverse W hi g).op.op.toLoc
++        (etaInverse W hi f).op.op.toLoc (etaInverse W hi (f ≫ g)).op.op.toLoc
++        (by rewrite [← etaInverse_comp]; rfl)).hom.toNatTrans.app
++          ((etaEvaluation W A hi hn e X).functor.obj T) =
++    (etaEvaluation W A hi hn c X).functor.map
++      (((eta W A hi hn).mapComp f.toLoc g.toLoc).hom ▷ T) ≫
++    (etaEvaluationPre W A hi hn X f).hom.app ((eta W A hi hn).map g.toLoc ≫ T) ≫
++    ((higherStackObjectVal (W := W) A X).map (etaInverse W hi f).op.op.toLoc).toFunctor.map
++      ((etaEvaluationPre W A hi hn X g).hom.app T) :=
++  repEvaluationPre_compNamed (higherStackObjectVal (W := W) A X) _ _ _ (etaInverse_comp W hi f g)
++    T.hom ((eta W A hi hn).mapComp f.toLoc g.toLoc).hom.hom
++
++end EtaCoherence
++
+ section Physical
+ open Kuu.F112.Physical
+ open KUOS.DependentOriginationSourceComplementsGroupoidV3_57
+@@ -934,6 +1185,558 @@
+ 
+ end Physical
+ 
++section Detection
++universe ud vd wd
++variable {C : Type ud} [Category.{vd} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{ud,max ud vd,wd} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++
++def flipHom {L : Type ud} [Category.{vd} L] (h : ∀ {x y : L} (f : x ⟶ y), IsIso f)
++    (x y : L) : (y ⟶ x) ≃ (x ⟶ y) where
++  toFun f := letI := h f; inv f
++  invFun f := letI := h f; inv f
++  left_inv f := by
++    letI := h f
++    exact IsIso.inv_inv
++  right_inv f := by
++    letI := h f
++    exact IsIso.inv_inv
++
++def etaLift {c d : C} (f : W.Q.obj c ⟶ W.Q.obj d) :
++    (eta W A hi hn).obj ⟨c⟩ ⟶ (eta W A hi hn).obj ⟨d⟩ :=
++  letI := hi f
++  stackArrow W A (groupoidDescent W A hi hn) (inv f)
++
++theorem etaLift_map {c d : C} (f : c ⟶ d) :
++    etaLift W A hi hn (W.Q.map f) = (eta W A hi hn).map f.toLoc := rfl
++
++/-- Inverting the evaluated arrow restores the original direction. -/
++def etaHom (c d : C) :
++    CategoryTheory.Equivalence ((eta W A hi hn).obj ⟨c⟩ ⟶ (eta W A hi hn).obj ⟨d⟩)
++      (Discrete (W.Q.obj c ⟶ W.Q.obj d)) :=
++  (etaEvaluation W A hi hn c ((eta W A hi hn).obj ⟨d⟩)).trans
++    (Discrete.equivalence (flipHom hi (W.Q.obj c) (W.Q.obj d)))
++
++theorem etaHom_lift {c d : C} (f : W.Q.obj c ⟶ W.Q.obj d) :
++    (etaHom W A hi hn c d).functor.obj (etaLift W A hi hn f) = Discrete.mk f := by
++  letI := hi f
++  let e := flipHom hi (W.Q.obj c) (W.Q.obj d)
++  change Discrete.mk (e (inv f ≫ 𝟙 _)) = Discrete.mk f
++  rw [Category.comp_id]
++  exact congrArg Discrete.mk (e.apply_symm_apply f)
++
++theorem etaLiftIsoIff {c d : C} (f g : W.Q.obj c ⟶ W.Q.obj d) :
++    Nonempty (etaLift W A hi hn f ≅ etaLift W A hi hn g) ↔ f = g := by
++  constructor
++  · rintro ⟨i⟩
++    have e := obj_ext_of_isDiscrete ((etaHom W A hi hn c d).functor.mapIso i).hom
++    rw [etaHom_lift, etaHom_lift] at e
++    exact congrArg Discrete.as e
++  · rintro rfl
++    exact ⟨Iso.refl _⟩
++
++end Detection
++
++section ZigzagDetection
++open Kuu.F112.Physical
++universe zd ze
++def physicalImage {s t : Site} (p : Kuu.F112.Physical.Zigzag s t) :
++    physicalEta.obj ⟨s⟩ ⟶ physicalEta.obj ⟨t⟩ :=
++  etaLift physicalMarks localizedFaceAtlas physicalIso physicalNonempty
++    (c := s) (d := t) (zigzagToLocalization p)
++
++theorem physicalImageIsoIff {s t : Site} (p q : Kuu.F112.Physical.Zigzag s t) :
++    Nonempty (physicalImage p ≅ physicalImage q) ↔
++      zigzagToLocalization p = zigzagToLocalization q :=
++  etaLiftIsoIff physicalMarks localizedFaceAtlas physicalIso physicalNonempty
++    (c := s) (d := t) _ _
++
++theorem physicalFlagImage (e : Edge) (i j : Bool) :
++    flagRawTwoStep e i j ≠ flagRawDiagonal e i j ∧
++    Nonempty (physicalImage (flagRawTwoStep e i j) ≅ physicalImage (flagRawDiagonal e i j)) :=
++  ⟨flagRawTwoStep_ne_diagonal e i j, (physicalImageIsoIff _ _).mpr
++    (physicalFlagTwoStep_localized e i j)⟩
++
++/-- The kernel in the exact presentation test can be read inside DO₂. -/
++theorem physicalExactByEta
++    (R : RawHigherContextualSystem.{0,0,zd,ze} (Context := Site))
++    (D : PointwiseWAdjointEquivalenceData (W := physicalMarks) R) :
++    HasExactHigherDependentOriginationPresentation (W := physicalMarks) localizedFaceAtlas R ↔
++      ∀ {s t : Site} (p q : Kuu.F112.Physical.Zigzag s t),
++        Nonempty (physicalImage p ≅ physicalImage q) → uniquePhysicalComparison R D p q := by
++  rw [physicalExactIff R D]
++  exact ⟨fun h _ _ p q i => h p q ((physicalImageIsoIff p q).mp i),
++    fun h _ _ p q e => h p q ((physicalImageIsoIff p q).mpr e)⟩
++
++end ZigzagDetection
++
++section RawRecovery
++universe ur vr wr
++variable {C : Type ur} [Category.{vr} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{ur,max ur vr,wr} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (R : RawHigherContextualSystem.{ur,vr,max ur vr,max ur vr} (Context := C))
++
++/-- Evaluate in the actual carrier, then use the given comparison back to the
++raw system. The same presentation is used simultaneously at all contexts. -/
++def recoverFibre (P : ExactHigherDependentOriginationPresentation (W := W) A R) (c : C) :
++    CategoryTheory.Equivalence ((eta W A hi hn).obj ⟨c⟩ ⟶ P.carrier) (R.obj ⟨c⟩) := by
++  letI := P.comparison_isEquivalence c
++  exact (etaEvaluation W A hi hn c P.carrier).trans
++    (P.comparison.app (.mk c)).toFunctor.asEquivalence
++
++theorem recoverFibre_obj (P : ExactHigherDependentOriginationPresentation (W := W) A R)
++    (c : C) (a : (eta W A hi hn).obj ⟨c⟩ ⟶ P.carrier) :
++    (recoverFibre W A hi hn R P c).functor.obj a =
++      (P.comparison.app (.mk c)).toFunctor.obj
++        ((a.hom.app ⟨op (op (W.Q.obj c))⟩).toFunctor.obj (Discrete.mk (𝟙 (W.Q.obj c)))) :=
++  rfl
++
++theorem recoverFibre_map (P : ExactHigherDependentOriginationPresentation (W := W) A R)
++    (c : C) {a b : (eta W A hi hn).obj ⟨c⟩ ⟶ P.carrier} (m : a ⟶ b) :
++    (recoverFibre W A hi hn R P c).functor.map m =
++      (P.comparison.app (.mk c)).toFunctor.map
++        ((m.hom.as.app ⟨op (op (W.Q.obj c))⟩).toNatTrans.app (Discrete.mk (𝟙 (W.Q.obj c)))) :=
++  rfl
++
++/-- Retain the v3 representative-path lift itself. No choice of a new
++presentation from an existence theorem is needed. -/
++def liftPresentation (H : HigherLocalizationFactorization (W := W) R) :
++    ExactHigherDependentOriginationPresentation (W := W) A R :=
++  exactPresentationOfHigherStackLocalizationFactorization (W := W) A
++    { toHigherLocalizationFactorization := H
++      isStack := isStackOfGroupoid A hi hn H.lift }
++
++variable (D : PointwiseWAdjointEquivalenceData (W := W) R)
++
++def flatPresentation (t : GeneratedHolonomyTrivial W R D) :
++    ExactHigherDependentOriginationPresentation (W := W) A R :=
++  liftPresentation W A hi hn R (representativeLift W R D t)
++
++def flatRecovery (t : GeneratedHolonomyTrivial W R D) (c : C) :
++    CategoryTheory.Equivalence
++      ((eta W A hi hn).obj ⟨c⟩ ⟶ (flatPresentation W A hi hn R D t).carrier)
++      (R.obj ⟨c⟩) :=
++  recoverFibre W A hi hn R (flatPresentation W A hi hn R D t) c
++
++end RawRecovery
++
++section PhysicalRecovery
++open Kuu.F112.Physical
++variable (R : RawHigherContextualSystem.{0,0,0,0} (Context := Site))
++  (D : PointwiseWAdjointEquivalenceData (W := physicalMarks) R)
++
++/-- A C60 kernel comparison witness supplies one stack for the entire site. -/
++def physicalPresentation (k : physicalCondition R D) :
++    ExactHigherDependentOriginationPresentation (W := physicalMarks) localizedFaceAtlas R :=
++  liftPresentation physicalMarks localizedFaceAtlas physicalIso physicalNonempty R
++    (physicalLift R D k)
++
++def physicalRecovery (k : physicalCondition R D) (s : Site) :
++    CategoryTheory.Equivalence (physicalEta.obj ⟨s⟩ ⟶ (physicalPresentation R D k).carrier)
++      (R.obj ⟨s⟩) :=
++  recoverFibre physicalMarks localizedFaceAtlas physicalIso physicalNonempty R
++    (physicalPresentation R D k) s
++
++end PhysicalRecovery
++
++section RecoveryComparisons
++universe urn vrn wrn
++variable {C : Type urn} [Category.{vrn} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{urn,max urn vrn,wrn} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (R : RawHigherContextualSystem.{urn,vrn,max urn vrn,max urn vrn} (Context := C))
++
++/-- The inverse of the unit arrow uses the original localized arrow. -/
++theorem etaEquivalence_inv {c d : C} (f : c ⟶ d) :
++    (etaEquivalence W A hi hn f).inv =
++      stackArrow W A (groupoidDescent W A hi hn) (W.Q.map f) := rfl
++
++/-- Precomposition by this inverse recovers *covariant* transport in the
++raw system, by the Yoneda and presentation comparison squares. -/
++def recoverTransport (P : ExactHigherDependentOriginationPresentation (W := W) A R)
++    {c d : C} (f : c ⟶ d) :
++    Bicategory.precomp P.carrier (etaEquivalence W A hi hn f).inv ⋙
++      (recoverFibre W A hi hn R P d).functor ≅
++    (recoverFibre W A hi hn R P c).functor ⋙ (R.map f.toLoc).toFunctor := by
++  let X := higherStackObjectVal (W := W) A P.carrier
++  let F : ((eta W A hi hn).obj ⟨c⟩ ⟶ P.carrier) ⥤ (rep (W.Q.obj c) ⟶ X) :=
++    (unwrapStackHom W A ((eta W A hi hn).obj ⟨c⟩) P.carrier).functor
++  let j := CategoryTheory.Functor.isoWhiskerLeft F (repEvaluationPre X (W.Q.map f))
++  let k := Cat.Hom.toNatIso (P.comparison.naturality f.toLoc)
++  exact CategoryTheory.Functor.isoWhiskerRight j (P.comparison.app (.mk d)).toFunctor ≪≫
++    CategoryTheory.Functor.isoWhiskerLeft (etaEvaluation W A hi hn c P.carrier).functor k
++
++end RecoveryComparisons
++
++section PhysicalTransport
++open Kuu.F112.Physical
++variable (R : RawHigherContextualSystem.{0,0,0,0} (Context := Site))
++  (D : PointwiseWAdjointEquivalenceData (W := physicalMarks) R)
++
++def physicalTransport (k : physicalCondition R D) {s t : Site} (f : s ⟶ t) :
++    Bicategory.precomp (physicalPresentation R D k).carrier
++      (etaEquivalence physicalMarks localizedFaceAtlas physicalIso physicalNonempty f).inv ⋙
++        (physicalRecovery R D k t).functor ≅
++    (physicalRecovery R D k s).functor ⋙ (R.map f.toLoc).toFunctor :=
++  recoverTransport physicalMarks localizedFaceAtlas physicalIso physicalNonempty R
++    (physicalPresentation R D k) f
++
++end PhysicalTransport
++
++section NerveEvaluation
++universe uNe vNe wNe
++variable {C : Type uNe} [Category.{vNe} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uNe,max uNe vNe,wNe} (LocalizedContext W))
++  (h : RepresentablesDescend W A)
++
++theorem indexCellExt {x y : LocalizedContext W}
++    {a b : op (stackPoint W A h x) ⟶ op (stackPoint W A h y)} (m n : a ⟶ b) :
++    m = n :=
++  congrArg Bicategory.Opposite.op2
++    (stackPointExt W A h (x := y) (y := x) m.unop2 n.unop2)
++
++/-- The index for the nerve, with the opposite taken in the bicategorical sense. -/
++def localizedIndex : Pseudofunctor (LocallyDiscrete ((HigherLocalizedSite W)ᵒᵖ))
++    (DependentOriginationCompletion2.{uNe,vNe,wNe,max uNe vNe,max uNe vNe}
++      (W := W) A)ᵒᵖ where
++  obj t := op (stackPoint W A h t.as.unop.unop)
++  map f := (stackArrow W A h f.as.unop.unop).op
++  map₂ {a b f g} e := eqToHom (congrArg
++    (fun k : a ⟶ b => (stackArrow W A h k.as.unop.unop).op) (LocallyDiscrete.eq_of_hom e))
++  map₂_id _ := by apply indexCellExt
++  map₂_comp _ _ := by apply indexCellExt
++  mapId t := (stackArrowId W A h t.as.unop.unop).op2
++  mapComp f g := (stackArrowComp W A h g.as.unop.unop f.as.unop.unop).op2
++  map₂_whisker_left := by intros; apply indexCellExt
++  map₂_whisker_right _ _ := by apply indexCellExt
++  map₂_associator _ _ _ := by apply indexCellExt
++  map₂_left_unitor _ := by apply indexCellExt
++  map₂_right_unitor _ := by apply indexCellExt
++
++variable (X : DependentOriginationCompletion2.{uNe,vNe,wNe,max uNe vNe,max uNe vNe} (W := W) A)
++
++/-- The nerve is a pseudofunctor, with all unit and composition constraints
++inherited from the bicategorical Yoneda construction. -/
++def localizedNerve : HigherLocalizedDescentSystem.{uNe,vNe,max uNe vNe,max uNe vNe} (W := W) :=
++  (localizedIndex W A h).comp (Bicategory.yoneda₀ X)
++
++theorem localizedNerve_obj (x : LocalizedContext W) :
++    (localizedNerve W A h X).obj ⟨op (op x)⟩ =
++      Cat.of (stackPoint W A h x ⟶ X) := rfl
++
++theorem localizedNerve_map {x y : LocalizedContext W} (f : x ⟶ y) :
++    (localizedNerve W A h X).map f.op.op.toLoc =
++      (Bicategory.precomp X (stackArrow W A h f)).toCatHom := rfl
++
++def nerveSquare {a b : LocallyDiscrete ((HigherLocalizedSite W)ᵒᵖ)} (f : a ⟶ b) :
++    (localizedNerve W A h X).map f ≫ (stackEvaluation W A h b.as.unop.unop X).functor.toCatHom ≅
++      (stackEvaluation W A h a.as.unop.unop X).functor.toCatHom ≫
++        (higherStackObjectVal (W := W) A X).map f := by
++  let F : (stackPoint W A h a.as.unop.unop ⟶ X) ⥤
++      (rep a.as.unop.unop ⟶ higherStackObjectVal (W := W) A X) :=
++    (unwrapStackHom W A (stackPoint W A h a.as.unop.unop) X).functor
++  let j := CategoryTheory.Functor.isoWhiskerLeft F
++    (repEvaluationPre (higherStackObjectVal (W := W) A X) f.as.unop.unop)
++  exact Cat.Hom.isoMk j
++
++/-- The fibre equivalences assemble on the entire localized site.
++The nontrivial constraints are the two source coherence formulas. -/
++def nerveEvaluation :
++    localizedNerve W A h X ⟶ higherStackObjectVal (W := W) A X where
++  app a := (stackEvaluation W A h a.as.unop.unop X).functor.toCatHom
++  naturality f := nerveSquare W A h X f
++  naturality_naturality {a b f g} k := by
++    obtain rfl := LocallyDiscrete.eq_of_hom k
++    rw [show k = 𝟙 f from Subsingleton.elim _ _, (localizedNerve W A h X).map₂_id,
++      (higherStackObjectVal (W := W) A X).map₂_id]
++    simp
++  naturality_id a := by
++    apply Cat.Hom₂.ext
++    apply NatTrans.ext
++    funext t
++    let x := a.as.unop.unop
++    let T : stackPoint W A h x ⟶ X := t
++    let Y := higherStackObjectVal (W := W) A X
++    let u : repMap (𝟙 x) ⟶ 𝟙 (rep x) := (stackArrowId W A h x).hom.hom
++    change (repEvaluationPre Y (𝟙 x)).hom.app T.hom ≫
++      (Y.mapId ⟨op (op x)⟩).hom.toNatTrans.app ((repEvaluation x Y).obj T.hom) =
++      ((repEvaluation x Y).map (u ▷ T.hom) ≫ 𝟙 _) ≫ 𝟙 _ ≫ 𝟙 _
++    simp only [Category.comp_id]
++    exact repEvaluationPre_id Y T.hom u
++  naturality_comp {a b c} f g := by
++    apply Cat.Hom₂.ext
++    apply NatTrans.ext
++    funext t
++    let x := a.as.unop.unop
++    let z := c.as.unop.unop
++    let p := f.as.unop.unop
++    let q := g.as.unop.unop
++    let T : stackPoint W A h x ⟶ X := t
++    let Y := higherStackObjectVal (W := W) A X
++    let u : repMap (p ≫ q) ⟶ repMap q ≫ repMap p :=
++      (stackArrowComp W A h q p).hom.hom
++    change (repEvaluationPre Y (p ≫ q)).hom.app T.hom ≫
++      (Y.mapComp p.op.op.toLoc q.op.op.toLoc).hom.toNatTrans.app
++        ((repEvaluation x Y).obj T.hom) =
++      ((repEvaluation z Y).map (u ▷ T.hom) ≫ 𝟙 _) ≫ 𝟙 _ ≫
++        (repEvaluationPre Y q).hom.app (repMap p ≫ T.hom) ≫ 𝟙 _ ≫
++        (Y.map q.op.op.toLoc).toFunctor.map ((repEvaluationPre Y p).hom.app T.hom) ≫ 𝟙 _
++    simp only [Category.id_comp, Category.comp_id]
++    exact repEvaluationPre_comp Y p q T.hom u
++
++theorem nerveEvaluation_isEquivalence (a : LocallyDiscrete ((HigherLocalizedSite W)ᵒᵖ)) :
++    ((nerveEvaluation W A h X).app a).toFunctor.IsEquivalence := by
++  change (stackEvaluation W A h a.as.unop.unop X).functor.IsEquivalence
++  infer_instance
++
++/-- Descent for the nerve is reflected from the original stack by the
++pointwise-equivalence theorem of Eta v3. -/
++theorem localizedNerve_isStack :
++    (localizedNerve W A h X).IsStack A.generatedTopology :=
++  stackOfPointwise (nerveEvaluation W A h X) (nerveEvaluation_isEquivalence W A h X)
++    A.generatedTopology (completion2ObjectIsStack (W := W) A X)
++
++def stackNerve :
++    DependentOriginationCompletion2.{uNe,vNe,wNe,max uNe vNe,max uNe vNe} (W := W) A :=
++  ⟨localizedNerve W A h X, localizedNerve_isStack W A h X⟩
++
++def stackNerveCounit : stackNerve W A h X ⟶ X :=
++  completion2MkHom (W := W) A (X := stackNerve W A h X) (Y := X)
++    (nerveEvaluation W A h X)
++
++end NerveEvaluation
++
++section ExactNerve
++open KUOS.DependentOriginationCoherentWeakHigherLocalizationV2_19
++open KUOS.DependentOriginationPointwiseEquivalenceTransportV2_17
++open KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34
++open KUOS.DependentOriginationExactUniversalTargetNaturalityV4_55
++
++universe uN vN wN
++variable {C : Type uN} [Category.{vN} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uN,max uN vN,wN} (LocalizedContext W))
++  (h : RepresentablesDescend W A)
++  (X : DependentOriginationCompletion2.{uN,vN,wN,max uN vN,max uN vN} (W := W) A)
++
++def rawNerve : RawHigherContextualSystem.{uN,vN,max uN vN,max uN vN} (Context := C) :=
++  restrictHigherLocalizedSystem W (localizedNerve W A h X)
++
++def rawNerveComparison :
++    HigherPointwiseEquivalenceComparison (rawNerve W A h X)
++      (restrictHigherLocalizedSystem W (higherStackObjectVal (W := W) A X)) where
++  comparison := restrictHigherLocalizedStrongTrans W (nerveEvaluation W A h X)
++  comparison_isEquivalence c := nerveEvaluation_isEquivalence W A h X
++    (.mk (op (op (W.Q.obj c))))
++
++variable (R : RawHigherContextualSystem.{uN,vN,max uN vN,max uN vN} (Context := C))
++
++/-- One stack, one strong comparison on the whole category, and its
++coherent inverse. No prior presentation is required in this predicate. -/
++def RepresentedByNerve : Prop :=
++  ∃ Y : DependentOriginationCompletion2.{uN,vN,wN,max uN vN,max uN vN} (W := W) A,
++    Nonempty (HigherRawSystemCoherentEquivalence (rawNerve W A h Y) R)
++
++def presentationNerveComparison
++    (P : ExactHigherDependentOriginationPresentation (W := W) A R) :
++    HigherRawSystemCoherentEquivalence (rawNerve W A h P.carrier) R :=
++  pointwiseComparisonToCoherentEquivalence
++    (HigherPointwiseEquivalenceComparison.comp (rawNerveComparison W A h P.carrier)
++      ⟨P.comparison, P.comparison_isEquivalence⟩)
++
++theorem representedIffExact :
++    RepresentedByNerve W A h R ↔
++      HasExactHigherDependentOriginationPresentation (W := W) A R := by
++  constructor
++  · rintro ⟨Y, ⟨e⟩⟩
++    exact ⟨{ carrier := stackNerve W A h Y
++             comparison := e.forward.comparison
++             comparison_isEquivalence := e.forward.comparison_isEquivalence }⟩
++  · rintro ⟨P⟩
++    exact ⟨P.carrier, ⟨presentationNerveComparison W A h R P⟩⟩
++
++theorem representedCriterion :
++    RepresentedByNerve W A h R ↔
++      ∃ (a : IsHigherWAdmissible W R)
++        (t : GeneratedHolonomyTrivial W R (pointwiseWAdjointEquivalenceDataOfAdmissible W a)),
++        IsHigherGrothendieckDescentComplete W A
++          (representativeLift W R (pointwiseWAdjointEquivalenceDataOfAdmissible W a) t).lift :=
++  (representedIffExact W A h R).trans (exactPresentationCriterion W A R)
++
++variable (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++
++theorem rawNerve_obj (c : C) :
++    (rawNerve W A (groupoidDescent W A hi hn) X).obj ⟨c⟩ =
++      Cat.of ((eta W A hi hn).obj ⟨c⟩ ⟶ X) := rfl
++
++theorem rawNerve_map {c d : C} (f : c ⟶ d) :
++    ((rawNerve W A (groupoidDescent W A hi hn) X).map f.toLoc).toFunctor =
++      Bicategory.precomp X (etaEquivalence W A hi hn f).inv := rfl
++
++theorem etaRepresentationIffFlat (D : PointwiseWAdjointEquivalenceData (W := W) R) :
++    RepresentedByNerve W A (groupoidDescent W A hi hn) R ↔
++      GeneratedHolonomyTrivial W R D :=
++  (representedIffExact W A _ R).trans
++    ((exactOnGroupoid W A hi hn R).trans (factorizationIffFlat W R D))
++
++end ExactNerve
++
++section PhysicalNerve
++open Kuu.F112.Physical
++variable (R : RawHigherContextualSystem.{0,0,0,0} (Context := Site))
++  (D : PointwiseWAdjointEquivalenceData (W := physicalMarks) R)
++
++theorem physicalRepresentationIff :
++    RepresentedByNerve physicalMarks localizedFaceAtlas
++        (groupoidDescent physicalMarks localizedFaceAtlas physicalIso physicalNonempty) R ↔
++      ∀ {s t : Site} (p q : Kuu.F112.Physical.Zigzag s t),
++        Nonempty (physicalImage p ≅ physicalImage q) → uniquePhysicalComparison R D p q :=
++  (representedIffExact physicalMarks localizedFaceAtlas _ R).trans (physicalExactByEta R D)
++
++end PhysicalNerve
++
++section Orientation
++universe uo vo wo
++variable {C : Type uo} [Category.{vo} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uo,max uo vo,wo} (LocalizedContext W))
++
++/-- Even agreement up to equivalence on objects would force a reverse
++localized morphism for every original arrow. -/
++theorem orientationObstruction (h : RepresentablesDescend W A)
++    {c d : C} (f : c ⟶ d) (hn : ¬ Nonempty (W.Q.obj d ⟶ W.Q.obj c)) :
++    ¬ ∃ F : Pseudofunctor (LocallyDiscrete C)
++        (DependentOriginationCompletion2.{uo,vo,wo,max uo vo,max uo vo} (W := W) A),
++      ∀ x : C, Nonempty (Bicategory.Equivalence (F.obj ⟨x⟩) (stackPoint W A h (W.Q.obj x))) := by
++  rintro ⟨F, e⟩
++  obtain ⟨i⟩ := e c
++  obtain ⟨j⟩ := e d
++  obtain ⟨g, _⟩ := uniqueStackArrow W A h (i.inv ≫ F.map f.toLoc ≫ j.hom)
++  exact hn ⟨g⟩
++
++def idAtlas (L : Type uo) [Category.{vo} L] : RefinementAtlas.{uo,vo,0} L where
++  Index _ := Unit
++  chart x _ := x
++  toChart _ _ := 𝟙 _
++
++theorem idAtlasDescend :
++    RepresentablesDescend W (idAtlas (LocalizedContext W)) :=
++  fun x => isStackOfRetracts _ (fun y => ⟨(), 𝟙 y, Category.id_comp _⟩) (rep x)
++
++/-- The two-element chain with no marked arrows has trivial topology but
++cannot carry a covariant pseudofunctor with the given representable objects. -/
++theorem twoPointObstruction :
++    let P : MorphismProperty (Fin 2) := ⊥
++    let B := idAtlas (LocalizedContext P)
++    ¬ ∃ F : Pseudofunctor (LocallyDiscrete (Fin 2))
++        (DependentOriginationCompletion2.{0,0,0,0,0} (W := P) B),
++      ∀ x : Fin 2, Nonempty (Bicategory.Equivalence (F.obj ⟨x⟩)
++        (stackPoint P B (idAtlasDescend P) (P.Q.obj x))) := by
++  intro P B
++  apply orientationObstruction P B (idAtlasDescend P)
++    (homOfLE (show (0 : Fin 2) ≤ 1 by decide))
++  rintro ⟨g⟩
++  have hi : P.IsInvertedBy (𝟭 (Fin 2)) := by
++    intro x y f hf
++    exact False.elim hf
++  let L := Localization.Construction.lift (𝟭 (Fin 2)) hi
++  have r : (1 : Fin 2) ⟶ 0 := L.map g
++  exact (show ¬ (1 : Fin 2) ≤ 0 by decide) (leOfHom r)
++
++end Orientation
++
++section TransportAlongEquivalences
++universe uht vht wht
++variable {T : Type uht} [Bicategory.{wht,vht} T] {A A' B B' : T}
++
++/-- Conjugate by adjoint equivalences of both endpoints, retaining all
++2-cells. The forward functor sends k to (e.hom ≫ k) ≫ f.inv. -/
++def homTransport (e : Bicategory.Equivalence A A') (f : Bicategory.Equivalence B B') :
++    CategoryTheory.Equivalence (A' ⟶ B') (A ⟶ B) := by
++  let L : CategoryTheory.Equivalence (A' ⟶ B') (A ⟶ B') :=
++    CategoryTheory.Equivalence.mk (Bicategory.precomp B' e.hom) (Bicategory.precomp B' e.inv)
++      ((Bicategory.leftUnitorNatIso A' B').symm ≪≫
++        (Bicategory.precomposing A' A' B').mapIso e.counit.symm ≪≫
++        Bicategory.associatorNatIsoRight e.inv e.hom B')
++      ((Bicategory.associatorNatIsoRight e.hom e.inv B').symm ≪≫
++        (Bicategory.precomposing A A B').mapIso e.unit.symm ≪≫
++        Bicategory.leftUnitorNatIso A B')
++  let R : CategoryTheory.Equivalence (A ⟶ B') (A ⟶ B) :=
++    CategoryTheory.Equivalence.mk (Bicategory.postcomp A f.inv) (Bicategory.postcomp A f.hom)
++      ((Bicategory.rightUnitorNatIso A B').symm ≪≫
++        (Bicategory.postcomposing A B' B').mapIso f.counit.symm ≪≫
++        (Bicategory.associatorNatIsoLeft A f.inv f.hom).symm)
++      (Bicategory.associatorNatIsoLeft A f.hom f.inv ≪≫
++        (Bicategory.postcomposing A B B).mapIso f.unit.symm ≪≫
++        Bicategory.rightUnitorNatIso A B)
++  exact L.trans R
++
++theorem homTransport_obj (e : Bicategory.Equivalence A A') (f : Bicategory.Equivalence B B')
++    (k : A' ⟶ B') :
++    (homTransport e f).functor.obj k = (e.hom ≫ k) ≫ f.inv := rfl
++
++theorem homTransport_map (e : Bicategory.Equivalence A A') (f : Bicategory.Equivalence B B')
++    {k l : A' ⟶ B'} (m : k ⟶ l) :
++    (homTransport e f).functor.map m = (e.hom ◁ m) ▷ f.inv := rfl
++
++end TransportAlongEquivalences
++
++section NerveLocal
++open KUOS.DependentOriginationPointwiseEquivalenceTransportV2_17
++open KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34
++open KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92
++open KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11
++
++universe unv vnv wnv
++variable {C : Type unv} [Category.{vnv} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{unv,max unv vnv,wnv} (LocalizedContext W))
++  (h : RepresentablesDescend W A)
++  (X : DependentOriginationCompletion2.{unv,vnv,wnv,max unv vnv,max unv vnv} (W := W) A)
++
++def stackNerveEquivalence : Bicategory.Equivalence (stackNerve W A h X) X := by
++  let e : HigherPointwiseEquivalenceComparison (Context := (HigherLocalizedSite W)ᵒᵖ)
++      (localizedNerve W A h X) (higherStackObjectVal (W := W) A X) :=
++    ⟨nerveEvaluation W A h X, fun t => nerveEvaluation_isEquivalence W A h X ⟨t⟩⟩
++  let i := pointwiseComparisonToCoherentEquivalence e
++  let g : X ⟶ stackNerve W A h X :=
++    completion2MkHom (W := W) A (X := X) (Y := stackNerve W A h X) i.backward.comparison
++  exact Bicategory.Equivalence.mkOfAdjointifyCounit
++    (f := stackNerveCounit W A h X) (g := g)
++    (InducedBicategory.isoMk i.unit) (InducedBicategory.isoMk i.counit)
++
++theorem stackNerveEquivalence_hom :
++    (stackNerveEquivalence W A h X).hom = stackNerveCounit W A h X := rfl
++
++end NerveLocal
++
++section NerveHomComparison
++open KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92
++open KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11
++universe uNH vNH
++variable {C : Type uNH} [Category.{vNH} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uNH,max uNH vNH,max uNH vNH} (LocalizedContext W))
++  (h : RepresentablesDescend W A)
++  (X Y : DependentOriginationCompletion2.{uNH,vNH,max uNH vNH,max uNH vNH,max uNH vNH}
++    (W := W) A)
++
++/-- The same universe convention as v5.11. Transport between stack hom
++categories and then use restriction on all strong transformations and
++modifications. -/
++def nerveHomEquivalence :
++    CategoryTheory.Equivalence (X ⟶ Y) (rawNerve W A h X ⟶ rawNerve W A h Y) := by
++  let R := higherLocalizedRestrictionHomFunctor (W := W)
++    (localizedNerve W A h X) (localizedNerve W A h Y)
++  letI : R.IsEquivalence :=
++    exactUniversalAmbientRestrictionHomEquivalence_canonical.{uNH,vNH,max uNH vNH,max uNH vNH}
++      (W := W) A (stackNerve W A h X) (stackNerve W A h Y)
++  exact (homTransport (stackNerveEquivalence W A h X) (stackNerveEquivalence W A h Y)).trans
++    ((unwrapStackHom W A (stackNerve W A h X) (stackNerve W A h Y)).trans R.asEquivalence)
++
++end NerveHomComparison
++
+ end
+ #print axioms repCellExt
+ #print axioms repCatIso
+@@ -980,6 +1783,12 @@
+ #print axioms repArrowTransport
+ #print axioms repEvaluationPre
+ #print axioms repEvaluationPost
++#print axioms repEvaluationPre_id
++#print axioms repEvaluationPre_comp
++#print axioms repEvaluation_interchange
++#print axioms repEvaluationPost_modification
++#print axioms repEvaluationPost_id
++#print axioms repEvaluationPost_comp
+ #print axioms RepresentablesDescend
+ #print axioms stackPoint
+ #print axioms stackArrow
+@@ -1005,6 +1814,15 @@
+ #print axioms etaEvaluation
+ #print axioms etaEvaluation_obj
+ #print axioms etaEvaluation_map
++#print axioms etaEvaluationPre
++#print axioms etaEvaluationPost
++#print axioms repEvaluationPre_idNamed
++#print axioms repEvaluationPre_compNamed
++#print axioms etaInverse
++#print axioms etaInverse_id
++#print axioms etaInverse_comp
++#print axioms etaEvaluationPre_id
++#print axioms etaEvaluationPre_comp
+ #print axioms localizedAtlas
+ #print axioms localizedFaceAtlas
+ #print axioms localizedFaceChart
+@@ -1015,4 +1833,56 @@
+ #print axioms physicalEvaluation
+ #print axioms physicalExactIff
+ #print axioms physicalExactFlag
++#print axioms flipHom
++#print axioms etaLift
++#print axioms etaLift_map
++#print axioms etaHom
++#print axioms etaHom_lift
++#print axioms etaLiftIsoIff
++#print axioms physicalImage
++#print axioms physicalImageIsoIff
++#print axioms physicalFlagImage
++#print axioms physicalExactByEta
++#print axioms recoverFibre
++#print axioms recoverFibre_obj
++#print axioms recoverFibre_map
++#print axioms liftPresentation
++#print axioms flatPresentation
++#print axioms flatRecovery
++#print axioms physicalPresentation
++#print axioms physicalRecovery
++#print axioms etaEquivalence_inv
++#print axioms recoverTransport
++#print axioms physicalTransport
++#print axioms indexCellExt
++#print axioms localizedIndex
++#print axioms localizedNerve
++#print axioms localizedNerve_obj
++#print axioms localizedNerve_map
++#print axioms nerveSquare
++#print axioms nerveEvaluation
++#print axioms nerveEvaluation_isEquivalence
++#print axioms localizedNerve_isStack
++#print axioms stackNerve
++#print axioms stackNerveCounit
++#print axioms rawNerve
++#print axioms rawNerveComparison
++#print axioms RepresentedByNerve
++#print axioms presentationNerveComparison
++#print axioms representedIffExact
++#print axioms representedCriterion
++#print axioms rawNerve_obj
++#print axioms rawNerve_map
++#print axioms etaRepresentationIffFlat
++#print axioms physicalRepresentationIff
++#print axioms orientationObstruction
++#print axioms idAtlas
++#print axioms idAtlasDescend
++#print axioms twoPointObstruction
++#print axioms homTransport
++#print axioms homTransport_obj
++#print axioms homTransport_map
++#print axioms stackNerveEquivalence
++#print axioms stackNerveEquivalence_hom
++#print axioms nerveHomEquivalence
+ end KUOS.Architecture.DependentOriginationEtaV4

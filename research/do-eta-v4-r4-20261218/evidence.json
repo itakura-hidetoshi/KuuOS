@@ -1,0 +1,114 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:fd3e06bbbce3322365bd06222e5546de33865d049423781a05deb2ca2e9bd41e",
+      "id": 17205910773,
+      "name": "do-eta-v4-r1-20261218-sandbox-50249721333-1",
+      "size_in_bytes": 41883,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r1-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "437a66bbb8048b803e3dde421e2fa5c58548b641",
+        "id": 50249721333,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:ab771a76491c9613f5ab961658fea358a256bbafb1be288d54be02a062b803d7",
+      "id": 17206197184,
+      "name": "do-eta-v4-r2-20261218-sandbox-50250427960-1",
+      "size_in_bytes": 1236439,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r2-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "d7116a2e6014e9639d22c96f13af23eb24dfaacc",
+        "id": 50250427960,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:eda7a29e0388791cba4fe56789fdeee48badf3303c2f713291834a2f54bc1958",
+      "id": 17205559006,
+      "name": "do-eta-v4-r2-20261218-independent-50250427960-1",
+      "size_in_bytes": 2497542,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r2-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "d7116a2e6014e9639d22c96f13af23eb24dfaacc",
+        "id": 50250427960,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:28fa0be5c62c9b45416bbe0d30069e1fa34acc00079b5c408938f2fe3dad1879",
+      "id": 17206592330,
+      "name": "do-eta-v4-r3-20261218-sandbox-50251167861-1",
+      "size_in_bytes": 89328,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r3-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "e9179ed742e137e390e7c2c7dfcd4a31b385f3bc",
+        "id": 50251167861,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:ed906d5e41ef64671ea4c405194d8bab0dfc72c8dcedc591994272c1cb535a97",
+      "id": 17207755154,
+      "name": "do-eta-v4-r4-20261218-independent-50251795066-1",
+      "size_in_bytes": 2969376,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r4-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "7e13b047add696d1312842834e7905bfa500eee6",
+        "id": 50251795066,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:b711945871d9ead1a6130691a190bab3855b19438ab319cd6d9f87892c4268de",
+      "id": 17205773480,
+      "name": "do-eta-v4-r4-20261218-sandbox-50251795066-1",
+      "size_in_bytes": 1469785,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v4-r4-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "7e13b047add696d1312842834e7905bfa500eee6",
+        "id": 50251795066,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "base": "e11ae44fff62043f74dd0d74571ebb9c74e590c8",
+  "blob": "1e67d789a2259b3b587985b3020db0a810cc79a3",
+  "closure_count": 7703,
+  "closure_sha256": "a624b89c1adbcf57f9c5b8447bb650e993c9452863b751d415440b44b1e72cd7",
+  "commits": {
+    "1": "437a66bbb8048b803e3dde421e2fa5c58548b641",
+    "2": "d7116a2e6014e9639d22c96f13af23eb24dfaacc",
+    "3": "e9179ed742e137e390e7c2c7dfcd4a31b385f3bc",
+    "4": "7e13b047add696d1312842834e7905bfa500eee6"
+  },
+  "declarations": 147,
+  "exact_members": 11,
+  "forbidden": 0,
+  "formal": "f7f07ecec3d51431acf9470ae1fcb92369c49ab0",
+  "formal_parent": "310c5f25a8b825a9ee3e3f8ac21c8e1deb3c495b",
+  "mcp": 73,
+  "other_changes_since_base": [
+    [
+      "formal/KUOS/Architecture/QiC60CoherentBicategoryV7_25.lean",
+      "added",
+      "f619cde7c7ed178ef022794b56653d23c471c342"
+    ]
+  ],
+  "pr": 3811,
+  "r": 4,
+  "receipt": "b14862135abc74494a950fb213a4fc664bcfba5b1c058b8a9294da7029568f35",
+  "runners": [
+    1000451897,
+    1000451898
+  ],
+  "source_sha256": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+  "zip_crc": "verified"
+}

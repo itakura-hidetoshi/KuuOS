@@ -1,0 +1,29 @@
+--- R3
++++ R4
+@@ -1436,11 +1436,12 @@
+     (localizedNerve W A h X).map f ≫ (stackEvaluation W A h b.as.unop.unop X).functor.toCatHom ≅
+       (stackEvaluation W A h a.as.unop.unop X).functor.toCatHom ≫
+         (higherStackObjectVal (W := W) A X).map f := by
+-  let F : (stackPoint W A h b.as.unop.unop ⟶ X) ⥤
+-      (rep b.as.unop.unop ⟶ higherStackObjectVal (W := W) A X) :=
+-    (unwrapStackHom W A (stackPoint W A h b.as.unop.unop) X).functor
+-  exact Cat.Hom.isoMk (CategoryTheory.Functor.isoWhiskerLeft F
+-    (repEvaluationPre (higherStackObjectVal (W := W) A X) f.as.unop.unop))
++  let F : (stackPoint W A h a.as.unop.unop ⟶ X) ⥤
++      (rep a.as.unop.unop ⟶ higherStackObjectVal (W := W) A X) :=
++    (unwrapStackHom W A (stackPoint W A h a.as.unop.unop) X).functor
++  let j := CategoryTheory.Functor.isoWhiskerLeft F
++    (repEvaluationPre (higherStackObjectVal (W := W) A X) f.as.unop.unop)
++  exact Cat.Hom.isoMk j
+ 
+ /-- The fibre equivalences assemble on the entire localized site.
+ The nontrivial constraints are the two source coherence formulas. -/
+@@ -1474,7 +1475,7 @@
+     let z := c.as.unop.unop
+     let p := f.as.unop.unop
+     let q := g.as.unop.unop
+-    let T : stackPoint W A h z ⟶ X := t
++    let T : stackPoint W A h x ⟶ X := t
+     let Y := higherStackObjectVal (W := W) A X
+     let u : repMap (p ≫ q) ⟶ repMap q ≫ repMap p :=
+       (stackArrowComp W A h q p).hom.hom
