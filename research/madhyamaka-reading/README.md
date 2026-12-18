@@ -365,3 +365,4 @@
 - 20.4：[無果の一致と生成能力の差](readings/20-04.md)・[Lean単体検査](verification/20-04-lean-web-01.md)。
 - 20.5：[因として与えることと、同じ因が残ること](readings/20-05.md)・[Lean単体検査](verification/20-05-lean-web-01.md)。
 - 20.6：[因を与えないことと無因の差](readings/20-06.md)・[Lean単体検査](verification/20-06-lean-web-01.md)。
+- 20.7：[同時生起と生成の方向](readings/20-07.md)・[Lean単体検査](verification/20-07-lean-web-01.md)。
