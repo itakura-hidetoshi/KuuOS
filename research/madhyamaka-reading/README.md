@@ -357,3 +357,4 @@
 - 19.2：[指定時点の不在と依存](readings/19-02.md)・[Lean単体検査](verification/19-02-lean-web-01.md)。
 - 19.3：[相待しない枝と結論の射程](readings/19-03.md)・[Lean単体検査](verification/19-03-lean-web-01.md)。
 - 19.4：[同じ論法を別の基準に移す条件](readings/19-04.md)・[Lean単体検査](verification/19-04-lean-web-01.md)。
+- 19.5：[時間を測れることと、時そのものを立てること](readings/19-05.md)・[Lean単体検査](verification/19-05-lean-web-01.md)。
