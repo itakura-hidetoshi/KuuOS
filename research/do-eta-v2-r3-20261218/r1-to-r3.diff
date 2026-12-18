@@ -1,0 +1,158 @@
+--- R1
++++ R3
+@@ -56,7 +56,7 @@
+   map_id _ := rfl
+   map_comp _ _ := rfl
+ 
+-theorem modificationTransport {α β : Pseudofunctor.StrongTrans F G}
++theorem modificationTransport {α β : F ⟶ G}
+     {x y : D} {f g : x ⟶ y} (e : f ≅ g)
+     (p : α.app x ⟶ β.app x) (q : α.app y ⟶ β.app y)
+     (h : F.map f ◁ q ≫ (β.naturality f).hom =
+@@ -74,7 +74,7 @@
+ required of its components, and only local essential surjectivity is used. -/
+ theorem modificationDescent (hk : Function.Bijective K.obj)
+     (hs : ∀ x y, (K.mapFunctor x y).EssSurj)
+-    {α β : Pseudofunctor.StrongTrans F G}
++    {α β : F ⟶ G}
+     (m : (higherRestriction K F G).obj α ⟶ (higherRestriction K F G).obj β) :
+     ∃! n : α ⟶ β, (higherRestriction K F G).map n = m := by
+   obtain ⟨b, hb⟩ := familyDescent K.obj hk (fun x => α.app x ⟶ β.app x) m.as.app
+@@ -87,7 +87,7 @@
+     letI := hs u v
+     let f := (K.mapFunctor u v).objPreimage g
+     let e : K.map f ≅ g := (K.mapFunctor u v).objObjPreimageIso g
+-    apply modificationTransport (α := α) (β := β) e
++    refine modificationTransport (α := α) (β := β) e (b (K.obj u)) (b (K.obj v)) ?_
+     rw [he, he]
+     exact m.as.naturality f
+   let n : α ⟶ β := ⟨⟨b, @hn⟩⟩
+@@ -96,15 +96,15 @@
+   apply Pseudofunctor.StrongTrans.homCategory.ext
+   intro x
+   obtain ⟨u, rfl⟩ := hk.2 x
+-  exact (congrArg (fun t => t.as.app u) h).trans (he u).symm
++  exact (congrArg (fun t : (higherRestriction K F G).obj α ⟶ (higherRestriction K F G).obj β => t.as.app u) h).trans (he u).symm
+ 
+ def higherFullyFaithful (hk : Function.Bijective K.obj)
+     (hs : ∀ x y, (K.mapFunctor x y).EssSurj) (F G : Pseudofunctor D T) :
+     (higherRestriction K F G).FullyFaithful where
+-  preimage m := (modificationDescent K hk hs m).exists.choose
+-  map_preimage m := (modificationDescent K hk hs m).exists.choose_spec
+-  preimage_map m := (modificationDescent K hk hs ((higherRestriction K F G).map m)).unique
+-    (modificationDescent K hk hs ((higherRestriction K F G).map m)).exists.choose_spec rfl
++  preimage {α β} m := (modificationDescent K hk hs (F := F) (G := G) (α := α) (β := β) m).exists.choose
++  map_preimage {α β} m := (modificationDescent K hk hs (F := F) (G := G) (α := α) (β := β) m).exists.choose_spec
++  preimage_map {α β} m := (modificationDescent K hk hs (F := F) (G := G) (α := α) (β := β) ((higherRestriction K F G).map m)).unique
++    (modificationDescent K hk hs (F := F) (G := G) (α := α) (β := β) ((higherRestriction K F G).map m)).exists.choose_spec rfl
+ 
+ end
+ 
+@@ -388,17 +388,18 @@
+   exact congrArg (fun P : SelectedV716Vertex a b => (⟨P.val⟩ : SelectedV717Vertex a b)) h
+ 
+ def physicalHigherRepresentation (F G : Pseudofunctor (SelectedV716Vertex a b) T) :
+-    Pseudofunctor.StrongTrans F G ≌
+-      Pseudofunctor.StrongTrans ((selectedV717Comparison a b).comp F)
+-        ((selectedV717Comparison a b).comp G) :=
++    (F ⟶ G) ≌
++      ((selectedV717Comparison a b).comp F ⟶ (selectedV717Comparison a b).comp G) :=
+   higherRepresentation (selectedV717Comparison a b) (physicalBijection a b)
+     (fun X Y => selectedV717LocalEquivalence X Y) F G
+ 
+ theorem physicalModificationUnique (F G : Pseudofunctor (SelectedV716Vertex a b) T)
+-    {α β : Pseudofunctor.StrongTrans F G}
+-    (m : strongTrans (selectedV717Comparison a b) α ⟶ strongTrans (selectedV717Comparison a b) β) :
++    {α β : F ⟶ G}
++    (m : (higherRestriction (selectedV717Comparison a b) F G).obj α ⟶
++      (higherRestriction (selectedV717Comparison a b) F G).obj β) :
+     ∃! n : α ⟶ β, (higherRestriction (selectedV717Comparison a b) F G).map n = m := by
+-  apply modificationDescent _ (physicalBijection a b)
++  refine modificationDescent (selectedV717Comparison a b) (physicalBijection a b) ?_
++    (α := α) (β := β) m
+   intro x y
+   letI := selectedV717LocalEquivalence x y
+   infer_instance
+@@ -563,6 +564,72 @@
+ end Actual
+ end
+ 
++
++/- The two restrictions interact. A modification can be specified entirely
++on C60 global vertices by cells of the raw contextual systems. Its precise
++compatibility test is imposed only on global paths, with the two composites
++compared after restriction to raw systems. -/
++section Joint
++universe jU jV jH jL
++variable {C : Type jU} [Category.{jV} C] {W : MorphismProperty C}
++variable (A : RefinementAtlas.{jU, max jU jV, jH} (LocalizedContext W))
++variable {a b : Fin 9}
++variable (F G : Pseudofunctor (SelectedV716Vertex a b)
++  (DependentOriginationCompletion2.{jU, jV, jH, jH, jL} (W := W) A))
++
++abbrev observeAt (x y : SelectedV717Vertex a b) :=
++  (stackRestrictionEquivalence (W := W) A
++    (F.obj ((selectedV717Comparison a b).obj x))
++    (G.obj ((selectedV717Comparison a b).obj y))).functor
++
++variable {α β : F ⟶ G}
++variable (p : ∀ x : SelectedV717Vertex a b,
++  (observeAt (W := W) A F G x x).obj (α.app ((selectedV717Comparison a b).obj x)) ⟶
++  (observeAt (W := W) A F G x x).obj (β.app ((selectedV717Comparison a b).obj x)))
++
++abbrev decodeAt (x : SelectedV717Vertex a b) :
++    α.app ((selectedV717Comparison a b).obj x) ⟶ β.app ((selectedV717Comparison a b).obj x) :=
++  (observeAt (W := W) A F G x x).preimage (p x)
++
++def rawCompatible : Prop :=
++  ∀ {x y : SelectedV717Vertex a b} (f : x ⟶ y),
++    (observeAt (W := W) A F G x y).map
++        (F.map ((selectedV717Comparison a b).map f) ◁ decodeAt (W := W) A F G (α := α) (β := β) p y ≫
++          (β.naturality ((selectedV717Comparison a b).map f)).hom) =
++      (observeAt (W := W) A F G x y).map
++        ((α.naturality ((selectedV717Comparison a b).map f)).hom ≫
++          decodeAt (W := W) A F G (α := α) (β := β) p x ▷ G.map ((selectedV717Comparison a b).map f))
++
++theorem physicalStackCriterion :
++    (∃! n : α ⟶ β, ∀ x : SelectedV717Vertex a b,
++      (observeAt (W := W) A F G x x).map (n.as.app ((selectedV717Comparison a b).obj x)) = p x) ↔
++      rawCompatible (W := W) A F G (α := α) (β := β) p := by
++  let K := selectedV717Comparison a b
++  have component : ∀ n : α ⟶ β,
++      (∀ x : SelectedV717Vertex a b, (observeAt (W := W) A F G x x).map (n.as.app (K.obj x)) = p x) →
++        ∀ x : SelectedV717Vertex a b, n.as.app (K.obj x) = decodeAt (W := W) A F G (α := α) (β := β) p x := by
++    intro n h x
++    apply (observeAt (W := W) A F G x x).map_injective
++    exact (h x).trans ((observeAt (W := W) A F G x x).map_preimage (p x)).symm
++  constructor
++  · rintro ⟨n, hn, _⟩ x y f
++    rw [← component n hn y, ← component n hn x]
++    exact congrArg (fun z => (observeAt (W := W) A F G x y).map z) (n.as.naturality (K.map f))
++  · intro h
++    let m : (higherRestriction K F G).obj α ⟶ (higherRestriction K F G).obj β := ⟨{
++      app := fun x => decodeAt (W := W) A F G (α := α) (β := β) p x
++      naturality := fun {x y} f => (observeAt (W := W) A F G x y).map_injective (h f) }⟩
++    obtain ⟨n, hn, hu⟩ := physicalModificationUnique (a := a) (b := b) F G (α := α) (β := β) m
++    refine ⟨n, ?_, ?_⟩
++    · intro x
++      have hx : n.as.app (K.obj x) = decodeAt (W := W) A F G (α := α) (β := β) p x :=
++        congrArg (fun z : (higherRestriction K F G).obj α ⟶ (higherRestriction K F G).obj β => z.as.app x) hn
++      exact (congrArg (observeAt (W := W) A F G x x).map hx).trans
++        ((observeAt (W := W) A F G x x).map_preimage (p x))
++    · intro n' hn'
++      exact hu n' (Pseudofunctor.StrongTrans.homCategory.ext (component n' hn'))
++end Joint
++
+ #print axioms familyDescent
+ #print axioms higherRestriction
+ #print axioms modificationTransport
+@@ -603,5 +670,9 @@
+ #print axioms actualRestrictionEquivalence
+ #print axioms actualRestrictionEquivalence_obj
+ #print axioms actualRestrictionEquivalence_map
++#print axioms observeAt
++#print axioms decodeAt
++#print axioms rawCompatible
++#print axioms physicalStackCriterion
+ end
+ end KUOS.Architecture.DependentOriginationEtaV2

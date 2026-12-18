@@ -1,0 +1,354 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 44,
+  "axioms": {
+    "actualLabelledStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualLabelledStackEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualRestrictedStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualRestrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualRestrictionEquivalence_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualRestrictionEquivalence_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decodeAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyDescent": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "higherFullyFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "higherRepresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "higherRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "labelledStackHomEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "labelledStackHomForget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftLocalIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftLocalIso_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquareIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_natural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noLabelledStackMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observeAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairDescent": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "physicalBijection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalHigherRepresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalStackCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawCompatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squareIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squareLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squareRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackHomEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackHomForget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strongDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "1c4878ffce6d263c6225729b0e277cad58188c80",
+  "candidate_blob": "7057280b2f30e66bdbb1c1c34ff12b95535dc403",
+  "candidate_head": "fc8e18f68848f7e3149f5bb99abcc0bb92dd2742",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "c0665cf29bcb26e8114f4ef0866a9c2ba0104771af3cab815b2aa84c61b841a0",
+    "candidate-blob.txt": "76992034ba3b7c2f1ec5fb9fdafe96115597c0df9600c9b7e1e9f9f1f8287a35",
+    "candidate.lean": "556cac46ac85f1a910547f74e6a4d5f81efe2497e2963ab1aa7d9f1cae62c998",
+    "closure.txt": "da0d11914e15099fe7b992bb1fc60e58611661499a509eae8fd0b08c037759eb",
+    "direct-axioms.json": "ff869a9d062456e8e386fd9d3ef2ea9f8515512fac4a269716eb796782529d94",
+    "direct-receipt.json": "97ab56b89cb88458f60ccb0a86d3e87dcb3ed4f3d764dc7a588076e741844ddd",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "cd28d1d35def5248f84559504688861495be37e9f7a5d05e615cb4d89a638631",
+    "proposal.txt": "b1427f92912c0191a750033a49feb273948a61d27e5280f4bb101d5e2985e2a9"
+  },
+  "global_strict_three_category_constructed": false,
+  "higher_hom_representation_direct_lean": true,
+  "independent_ci": true,
+  "independent_runner": 1000451805,
+  "mcp_axioms": {
+    "actualRestrictionEquivalence_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualRestrictionEquivalence_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyDescent": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "liftLocalIso_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_comp_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare_natural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noLabelledStackMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairDescent": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "physicalBijection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalStackCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "strongDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "781ce431aa4d03032a6583450085db20cdcd3c5e4f29d4bd9a0835e93e06c06f",
+  "sandbox_runner": 1000451801,
+  "sandbox_zip_sha256": "9e682aba769688b3aef23f52e8b63833aea54ba58a2b7283b062255186da3496",
+  "source_sha256": "556cac46ac85f1a910547f74e6a4d5f81efe2497e2963ab1aa7d9f1cae62c998",
+  "status": "DO_ETA_V2_R3_INDEPENDENT_GREEN"
+}

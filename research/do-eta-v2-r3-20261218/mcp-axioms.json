@@ -1,0 +1,105 @@
+{
+  "actualRestrictionEquivalence_map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actualRestrictionEquivalence_obj": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "familyDescent": [
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "liftLocalIso_image": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_cancel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_comp_image": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_comp_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_comp_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_image": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftSquare_natural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modificationDescent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modificationTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "noLabelledStackMap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pairDescent": [
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "physicalBijection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalModificationUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalStackCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackRestrictionEquivalence_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "strongDescent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

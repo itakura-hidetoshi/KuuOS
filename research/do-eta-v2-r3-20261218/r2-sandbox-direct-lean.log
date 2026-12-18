@@ -1,0 +1,141 @@
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:79:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (F.StrongTrans G)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:104:17: error(lean.unknownIdentifier): Unknown identifier `modificationDescent`
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:105:21: error(lean.unknownIdentifier): Unknown identifier `modificationDescent`
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:106:21: error(lean.unknownIdentifier): Unknown identifier `modificationDescent`
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:391:4: error: overloaded, errors 
+  failed to synthesize instance of type class
+    Bicategory (Type (max (max 0 vT) wT))
+  
+  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+  
+  failed to synthesize instance of type class
+    Category.{?u.146345, max vT wT} (F.StrongTrans G)
+  
+  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:399:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (((selectedV717Comparison a b).comp F).StrongTrans ((selectedV717Comparison a b).comp G))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:400:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (F.StrongTrans G)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:603:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (F.StrongTrans G)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:607:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (F.StrongTrans G)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:618:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver ((K.comp F).StrongTrans (K.comp G))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:621:26: error(lean.unknownIdentifier): Unknown identifier `physicalModificationUnique`
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:621:11: error: Tactic `rcases` failed: `x✝ : Type u_1` is not an inductive datatype
+'KUOS.Architecture.DependentOriginationEtaV2.familyDescent' depends on axioms: [Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.higherRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.modificationTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:635:14: error(lean.unknownIdentifier): Unknown constant `modificationDescent`
+'KUOS.Architecture.DependentOriginationEtaV2.higherFullyFaithful' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftLocalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftLocalIso_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.squareLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.squareRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.squareIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquareIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_comp_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_comp_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_comp_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.liftSquare_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.pairDescent' depends on axioms: [Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.strongDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.higherRepresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.physicalBijection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.physicalHigherRepresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV2.lean:657:14: error(lean.unknownIdentifier): Unknown constant `physicalModificationUnique`
+'KUOS.Architecture.DependentOriginationEtaV2.stackRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.stackHomForget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.stackHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.stackRestrictionEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.stackRestrictionEquivalence_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.labelledStackHomForget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.labelledStackHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.noLabelledStackMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualLabelledStack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualLabelledStackEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualRestrictedStack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualRestrictionEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualRestrictionEquivalence_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.actualRestrictionEquivalence_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.observeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.decodeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.rawCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV2.physicalStackCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
