@@ -1,0 +1,176 @@
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:267:22: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.explicitUniv` found
+  DependentOriginationCompletion2.{uE, uE, wE, uE, uE}
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:273:33: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.term𝒟` has not been implemented
+  𝒟
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:283:24: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.term𝒟` has not been implemented
+  𝒟
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:303:28: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.term𝒟` has not been implemented
+  𝒟
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:305:7: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.term𝒟` has not been implemented
+  𝒟
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:307:39: error: Unknown identifier `α` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:312:30: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:313:5: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:315:7: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:316:33: error(lean.unknownIdentifier): Unknown identifier `α`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:316:42: error(lean.unknownIdentifier): Unknown identifier `β`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:316:45: error(lean.unknownIdentifier): Unknown identifier `m`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:315:69: error: unsolved goals
+C : Type uE
+inst✝ : Category.{uE, uE} C
+W : MorphismProperty C
+A : RefinementAtlas (LocalizedContext W)
+h : RepresentablesDescend W A
+G : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+z w : LocalizedContext W
+u : z ⟶ w
+p : stackPoint W A h z ⟶ sorry
+t : ↑(𝒰.obj (stackPoint W A h w))
+⊢ sorry = sorry
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:325:30: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:326:5: error(lean.unknownIdentifier): Unknown identifier `α.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:328:7: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:330:5: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:331:7: error(lean.unknownIdentifier): Unknown identifier `β.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:333:6: error(lean.unknownIdentifier): Unknown identifier `nerveCross`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:332:68: error: unsolved goals
+C : Type uE
+inst✝ : Category.{uE, uE} C
+W : MorphismProperty C
+A : RefinementAtlas (LocalizedContext W)
+h : RepresentablesDescend W A
+G : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+z w : LocalizedContext W
+u : z ⟶ w
+p : stackPoint W A h z ⟶ sorry
+y : ↑(G.obj { as := op (op (op w)) })
+⊢ sorry ≫ sorry = sorry ≫ sorry
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:340:35: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:341:35: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:340:49: error(lean.unknownIdentifier): Unknown identifier `α.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:341:49: error(lean.unknownIdentifier): Unknown identifier `β.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:342:45: error(lean.unknownIdentifier): Unknown identifier `X`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:342:56: error(lean.unknownIdentifier): Unknown identifier `V.obj`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:343:19: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:346:32: error(lean.unknownIdentifier): Unknown identifier `α`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:346:41: error(lean.unknownIdentifier): Unknown identifier `β`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:346:44: error(lean.unknownIdentifier): Unknown identifier `m`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:346:71: error(lean.unknownIdentifier): Unknown identifier `X`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:349:11: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:352:10: error(lean.unknownIdentifier): Unknown identifier `nerveLegCross`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:357:10: error(lean.unknownIdentifier): Unknown identifier `α.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:357:20: error(lean.unknownIdentifier): Unknown identifier `β.app`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:358:70: error(lean.unknownIdentifier): Unknown identifier `X`
+
+Note: It is not possible to treat `X` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:359:24: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV7.0.KUOS.Architecture.DependentOriginationEtaV7.termν` has not been implemented
+  ν
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:360:41: error(lean.unknownIdentifier): Unknown identifier `X`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:361:80: error(lean.unknownIdentifier): Unknown identifier `X`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:362:13: error(lean.unknownIdentifier): Unknown identifier `X`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:362:17: error(lean.unknownIdentifier): Unknown identifier `V.obj`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:359:40: error: unsolved goals
+C : Type uE
+inst✝ : Category.{uE, uE} C
+W : MorphismProperty C
+A : RefinementAtlas (LocalizedContext W)
+h : RepresentablesDescend W A
+G : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+E : ↑(tensor (localizedNerve W A h sorry) G) ≌ ↑(𝒰.obj sorry) := stackExtensionAtNerve W A G h sorry
+⊢ ∃ t, ∀ (b : LocallyDiscrete (LocalizedContext W)ᵒᵖ) (p : 𝒴.obj b ⟶ sorry), 𝒰.map p ◁ t = sorry
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:378:11: error(lean.unknownIdentifier): Unknown identifier `α`
+
+Note: It is not possible to treat `α` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:378:15: error(lean.unknownIdentifier): Unknown identifier `β`
+
+Note: It is not possible to treat `β` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:378:40: error(lean.unknownIdentifier): Unknown identifier `V`
+
+Note: It is not possible to treat `V` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:378:51: error(lean.unknownIdentifier): Unknown identifier `m`
+
+Note: It is not possible to treat `m` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:379:31: error(lean.unknownIdentifier): Unknown identifier `α`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:379:40: error(lean.unknownIdentifier): Unknown identifier `β`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:379:43: error(lean.unknownIdentifier): Unknown identifier `m`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:380:14: error(lean.unknownIdentifier): Unknown identifier `liftOneValue`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:382:53: error(lean.unknownIdentifier): Unknown identifier `V`
+
+Note: It is not possible to treat `V` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:384:39: error: Invalid argument name `α` for function `stackModificationUnique`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `C`: α̵C̲
+  • `W`: α̵W̲
+  • `A`: α̵A̲
+  • `h`: α̵h̲
+  • `G`: α̵G̲
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:462:8: error: declaration uses `sorry`
+'KUOS.Architecture.DependentOriginationEtaV7.transportedPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.cancelLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.assembleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.tensorNatural' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:513:14: error(lean.unknownIdentifier): Unknown constant `extensionCompAt`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:514:14: error(lean.unknownIdentifier): Unknown constant `nerveCross`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:515:14: error(lean.unknownIdentifier): Unknown constant `extensionLegPre`
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:516:14: error(lean.unknownIdentifier): Unknown constant `nerveLegCross`
+'KUOS.Architecture.DependentOriginationEtaV7.nerveTransformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:518:14: error(lean.unknownIdentifier): Unknown constant `liftOneValue`
+'KUOS.Architecture.DependentOriginationEtaV7.stackModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.stackRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.reversalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.reversalRestrictionFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaFullOfStackFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.physicalRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.physicalModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

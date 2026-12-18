@@ -1,0 +1,128 @@
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:296:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tensorLeftMap ?G ?F).map (leftLeg ?X ?G ?a ?k ?y)
+in the target expression
+  leftLeg F G b ((p.hom.app b).toFunctor.map r ≫ (p.hom.naturality f).hom.toNatTrans.app d) y ≫
+      crossLeg F G f ((p.hom.app a).toFunctor.obj d) y =
+    (tensorLeftMap G p.hom).map (leftLeg (rep z) G b r y) ≫ (tensorLeftMap G p.hom).map (crossLeg (rep z) G f d y)
+
+C : Type uE
+inst✝ : Category.{uE, uE} C
+W : MorphismProperty C
+A : RefinementAtlas (LocalizedContext W)
+h : RepresentablesDescend W A
+G : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+X : DependentOriginationCompletion2 W A
+z w : LocalizedContext W
+u : z ⟶ w
+p : stackPoint W A h z ⟶ X
+y : ↑(G.obj { as := op (op (op w)) })
+F : HigherLocalizedDescentSystem W := higherStackObjectVal W A X
+a : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖ := { as := op (op z) }
+b : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖ := { as := op (op w) }
+r : ((repMap u).app { as := op (op w) }).toFunctor.obj { as := 𝟙 w } ⟶
+  ((rep z).map u.op.op.toLoc).toFunctor.obj { as := 𝟙 z } :=
+  (repArrowTransport u).hom
+d : ↑((rep z).obj a) := { as := 𝟙 z }
+f : { as := op (op z) } ⟶ { as := op (op w) } := u.op.op.toLoc
+⊢ leftLeg F G b ((p.hom.app b).toFunctor.map r ≫ (p.hom.naturality f).hom.toNatTrans.app d) y ≫
+      crossLeg F G f ((p.hom.app a).toFunctor.obj d) y =
+    (tensorLeftMap G p.hom).map (leftLeg (rep z) G b r y) ≫ (tensorLeftMap G p.hom).map (crossLeg (rep z) G f d y)
+formal/KUOS/Architecture/DependentOriginationEtaV7.lean:313:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ 𝟙 ?m.255
+in the target expression
+  (legValue (stackYoneda W A h) m p).toNatTrans.app
+      (((stackExtension W A G).map ((stackYoneda W A h).map u.op.toLoc)).toFunctor.obj t) =
+    (legValue (stackYoneda W A h) m ((stackYoneda W A h).map u.op.toLoc ≫ p)).toNatTrans.app t ≫
+      𝟙
+        ((β.app X).toFunctor.obj
+          (((stackExtension W A G).map ((stackYoneda W A h).map u.op.toLoc ≫ p)).toFunctor.obj t))
+
+C : Type uE
+inst✝ : Category.{uE, uE} C
+W : MorphismProperty C
+A : RefinementAtlas (LocalizedContext W)
+h : RepresentablesDescend W A
+G : LocallyDiscrete (LocalizedContext W)ᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+V : DependentOriginationCompletion2 W A ⥤ᵖ Cat
+α β : stackExtension W A G ⟶ V
+m :
+  (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj α ⟶
+    (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj β
+X : DependentOriginationCompletion2 W A
+z w : LocalizedContext W
+u : z ⟶ w
+p : stackPoint W A h z ⟶ X
+t : ↑((stackExtension W A G).obj (stackPoint W A h w))
+e :
+  (legValue (stackYoneda W A h) m p).toNatTrans.app
+      (((stackExtension W A G).map ((stackYoneda W A h).map u.op.toLoc)).toFunctor.obj t) =
+    (legValue (stackYoneda W A h) m ((stackYoneda W A h).map u.op.toLoc ≫ p)).toNatTrans.app t ≫
+      𝟙
+        ((β.app X).toFunctor.obj
+          (((stackExtension W A G).map ((stackYoneda W A h).map u.op.toLoc ≫ p)).toFunctor.obj t))
+⊢ (legValue (stackYoneda W A h) m p).toNatTrans.app
+      (((stackExtension W A G).map (stackArrow W A h u)).toFunctor.obj t) =
+    (legValue (stackYoneda W A h) m (stackArrow W A h u ≫ p)).toNatTrans.app t
+'KUOS.Architecture.DependentOriginationEtaV7.transportedPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legValue_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.legUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.cancelLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.assembleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.tensorNatural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.extensionCompAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.nerveCross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.extensionLegPre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.nerveLegCross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.nerveTransformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.liftOneValue' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.stackModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.stackRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.reversalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.reversalRestrictionFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaFullOfStackFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.etaModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.physicalRestrictionFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV7.physicalModificationUnique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

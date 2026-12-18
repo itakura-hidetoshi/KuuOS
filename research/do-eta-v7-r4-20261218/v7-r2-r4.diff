@@ -1,0 +1,60 @@
+--- R2
++++ R4
+@@ -266,7 +266,8 @@
+ 
+ /-- At a tensor point the extension compositor acts by the identity.
+ The forgetful comparison still contributes a mapped identity. -/
+-theorem extensionCompAt {X Y Z : (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A)} (p : X ⟶ Y) (q : Y ⟶ Z) (t : (stackExtension W A G).obj X) :
++theorem extensionCompAt {X Y Z : (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A)}
++    (p : X ⟶ Y) (q : Y ⟶ Z) (t : (stackExtension W A G).obj X) :
+     ((stackExtension W A G).mapComp p q).hom.toNatTrans.app t = 𝟙 (((stackExtension W A G).map (p ≫ q)).toFunctor.obj t) := by
+   let R := p.hom ≫ q.hom
+   have eq : (tensorLeftCell G (𝟙 R)).app t = 𝟙 ((tensorLeftMap G R).obj t) :=
+@@ -293,11 +294,20 @@
+       crossLeg F G f ((p.hom.app a).toFunctor.obj d) y =
+     (tensorLeftMap G p.hom).map
+       (leftLeg (rep z) G b r y ≫ crossLeg (rep z) G f d y)
+-  rw [(tensorLeftMap G p.hom).map_comp, tensorLeftMap_left, tensorLeftMap_cross,
+-    leftLeg_comp, Category.assoc]
++  rw [(tensorLeftMap G p.hom).map_comp]
++  let l := (p.hom.app b).toFunctor.map r
++  let k := (p.hom.naturality f).hom.toNatTrans.app d
++  let c := crossLeg F G f ((p.hom.app a).toFunctor.obj d) y
++  have e : (tensorLeftMap G p.hom).map (crossLeg (rep z) G f d y) =
++      leftLeg F G b k y ≫ c :=
++    tensorLeftMap_cross G (X := rep z) (Y := F) p.hom f d y
++  exact (congrArg (fun v => v ≫ c) (leftLeg_comp G (X := F) b l k y)).trans
++    ((Category.assoc (leftLeg F G b l y) (leftLeg F G b k y) c).trans
++      (congrArg (fun v => leftLeg F G b l y ≫ v) e.symm))
+ 
+ variable (V : Pseudofunctor (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A) Cat.{uE,uE}) {α β : (stackExtension W A G) ⟶ V}
+-  (m : (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj α ⟶ (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj β)
++  (m : (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj α ⟶
++      (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj β)
+   (X : (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A))
+ 
+ /-- The leg component on a composite needs no further conjugation at a
+@@ -310,8 +320,10 @@
+   have e := legValue_pre (stackYoneda W A h) (α := α) (β := β) m (b := ⟨op z⟩) (b' := ⟨op w⟩)
+     u.op.toLoc p t
+   rw [extensionCompAt W A G, (α.app X).toFunctor.map_id,
+-    (β.app X).toFunctor.map_id, Category.id_comp, Category.comp_id] at e
+-  exact e
++    (β.app X).toFunctor.map_id, Category.id_comp] at e
++  exact e.trans (Category.comp_id
++    ((legValue (stackYoneda W A h) (α := α) (β := β) m (b := ⟨op w⟩)
++      (stackArrow W A h u ≫ p)).toNatTrans.app t))
+ 
+ /-- The change of index square is naturality on the original leg at
+ the co-Yoneda comparison. -/
+@@ -331,7 +343,9 @@
+ /-- Build the transformation on the tensor of the nerve, where every
+ object already contains its representing leg. -/
+ def nerveTransformation
+-    (m : (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj α ⟶ (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj β) (X : (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A)) :
++    (m : (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj α ⟶
++      (probeRestriction (stackYoneda W A h) (stackExtension W A G) V).obj β)
++    (X : (DependentOriginationCompletion2.{uE,uE,wE,uE,uE} (W := W) A)) :
+     (stackExtensionAtNerve W A G h X).functor ⋙ (α.app X).toFunctor ⟶
+     (stackExtensionAtNerve W A G h X).functor ⋙ (β.app X).toFunctor := by
+   refine tensorNatural (localizedNerve W A h X) G (T := V.obj X) _ _

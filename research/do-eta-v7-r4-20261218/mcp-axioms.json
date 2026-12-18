@@ -1,0 +1,107 @@
+{
+  "assembleModification": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cancelLeg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaFullOfStackFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaModificationUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "etaRestrictionFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "extensionCompAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "extensionLegPre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legValue_cell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legValue_pre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legValue_square": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftOneValue": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nerveCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nerveLegCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalModificationUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalRestrictionFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reversalLift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reversalRestrictionFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackModificationUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackRestrictionFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transportedPre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

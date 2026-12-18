@@ -1,0 +1,259 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 24,
+  "axioms": {
+    "assembleModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaFullOfStackFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCompAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionLegPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_pre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftOneValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveLegCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveTransformation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversalLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversalRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportedPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "d4c41565471a09ea7bd8e590bca5cb7d911f0426",
+  "candidate_blob": "590cc23596240f982eaac1ec70a0f4462df41213",
+  "candidate_head": "bc5e56da5e7f04f6ac2b21a5063b3c464b625879",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+    "candidate-blob.txt": "54ddb231a55d9ca3026acc40fe14b2e0490e027825131e38d8997cfe32f9bd1a",
+    "candidate.lean": "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68",
+    "closure.txt": "3a7b557f852e3bad161b07afd88af5c12888676e067b197ae28fcac7d80ca18e",
+    "direct-axioms.json": "116ac31700b4773c36f523155f238919288057d3c504b5e879c7b0639e8b4e4a",
+    "direct-receipt.json": "77e50991f2ff167906c691af3687df7455e02849385fef403cd1a4c1c6984ec3",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+    "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+    "proposal.txt": "e6c36d36f767146ac3673a0b19a0a46e8d792935fa07d31e48b00d3d658714df"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452079,
+  "mcp_axioms": {
+    "assembleModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaFullOfStackFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCompAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionLegPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_pre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftOneValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveLegCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversalLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversalRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackModificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportedPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "modification_fullness_direct_lean": true,
+  "receipt_digest": "f858b5f13fded6e6dd69c2ee935fe5bfe2fb43b15fdf7d8751980daa9c10cf76",
+  "sandbox_runner": 1000452078,
+  "sandbox_zip_sha256": "9e4caa78e4644f99e0eab48d7016b52c753c35086fff3a179392bc75af08811e",
+  "source_sha256": "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68",
+  "status": "DO_ETA_V7_R4_INDEPENDENT_GREEN"
+}

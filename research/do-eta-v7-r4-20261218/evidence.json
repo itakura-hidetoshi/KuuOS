@@ -1,0 +1,419 @@
+{
+  "architecture_imports": [
+    "adaf66eeaaf0e13295133da33c964ddbfd33c14e",
+    "96c81250a2e08d57523c373555b91ceb50fa4790"
+  ],
+  "artifact_measurements": [
+    {
+      "artifact": 17224475135,
+      "crc_verified": true,
+      "members": {
+        "ImportProbe.lean": "68716a231b38b7905a5f0e8940c27d96c2f2b60afdebdf57166ceb35e7fedb21",
+        "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+        "cache-artifact.json": "1166b9e4a3627cb4bd501ac77f1ca15c50dcd93090527d63689e158d386a1e08",
+        "cache-restore.log": "6050b4d3d17fc6539c2daa740c5e75e790791b64decba806ce4b7fb93f405f05",
+        "cache-run.json": "a379d1549da1bcbb137b27a599477afa86a9e425b9033e7dc4f705ebd6813007",
+        "candidate-blob.txt": "f301c2ad236f91e5abcbecf1c2f54f9f9f912861b6ec9a204d52004aeff912ff",
+        "candidate.lean": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15",
+        "catalog.json": "6d6191d20c8317987c6d5f450d807dc606d8984fdd8e1167afe5a42dcd218aef",
+        "direct-lean.log": "39c4c6863c933727cc78663a662b4e3f3f3ed8168b0fd172baf26a272b0f3434",
+        "import-before.log": "50378d3897bcc04a4b4cd193accee7504c73f0a9ad224bd9b009cf0923a445e9",
+        "import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent-build.log": "60392f60d9c7da022a3557bb75c392b553d64e5de54abcbad5d22033a3ab4a59",
+        "parent-materialization-mode.txt": "415d1edc8781694ad0c1b64e1e0117b1621dbd6a219d38979423accb5f1dedf5",
+        "parent-olean.sha256": "c4e7ea642e9c44bf530f90cb4e0db344da28f366c17d09b2185d6665e598098f",
+        "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+        "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+        "proposal.txt": "ed644f417d9b353fece63ff16853c94d3bde25936249be5693539cea02cba59b"
+      },
+      "role": "sb",
+      "round": 1,
+      "sha256": "dda2414e9471f37464092a0323570f0d3d761a728dcbb235c06d58e001216f34",
+      "size": 35449
+    },
+    {
+      "artifact": 17223982275,
+      "crc_verified": true,
+      "members": {
+        "ImportProbe.lean": "68716a231b38b7905a5f0e8940c27d96c2f2b60afdebdf57166ceb35e7fedb21",
+        "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+        "cache-artifact.json": "1166b9e4a3627cb4bd501ac77f1ca15c50dcd93090527d63689e158d386a1e08",
+        "cache-restore.log": "6050b4d3d17fc6539c2daa740c5e75e790791b64decba806ce4b7fb93f405f05",
+        "cache-run.json": "a379d1549da1bcbb137b27a599477afa86a9e425b9033e7dc4f705ebd6813007",
+        "candidate-blob.txt": "f7d6a87dfb25f09f1241f2b3667f1b2232d1d74481a42f8e6376563a1b2efd52",
+        "candidate.lean": "4ea7de7c94c8808c74fbf89c65ffbc7a0ce7c50fbb57d2ee7347863368564949",
+        "catalog.json": "6d6191d20c8317987c6d5f450d807dc606d8984fdd8e1167afe5a42dcd218aef",
+        "direct-lean.log": "b6f24220ddcdcf931e7dabe8be9bd9e7149ceee84a743115071b3447345a05a3",
+        "import-before.log": "50378d3897bcc04a4b4cd193accee7504c73f0a9ad224bd9b009cf0923a445e9",
+        "import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent-build.log": "6046e7cd5f40c5e02240638758d14d56a774bc5b65183eb28d62c5b1f7a91614",
+        "parent-materialization-mode.txt": "415d1edc8781694ad0c1b64e1e0117b1621dbd6a219d38979423accb5f1dedf5",
+        "parent-olean.sha256": "c4e7ea642e9c44bf530f90cb4e0db344da28f366c17d09b2185d6665e598098f",
+        "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+        "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+        "proposal.txt": "751cf61acae1b5ee27da06d440f83d3f675b549701ba862699fc29f047dead11",
+        "v7-r1-r2.diff": "015f34d225b7ba9691798ff3ce0ecb9bbedef5f09c7323d54c0c97776edb820a",
+        "v7-r1.lean": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15"
+      },
+      "role": "sb",
+      "round": 2,
+      "sha256": "efec19eff2243e431004699c3a3cfdc7da31b20c94ecc8275f9cbd53f2f95fb4",
+      "size": 44291
+    },
+    {
+      "artifact": 17223193244,
+      "crc_verified": true,
+      "members": {
+        "ImportProbe.lean": "68716a231b38b7905a5f0e8940c27d96c2f2b60afdebdf57166ceb35e7fedb21",
+        "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+        "cache-artifact.json": "1166b9e4a3627cb4bd501ac77f1ca15c50dcd93090527d63689e158d386a1e08",
+        "cache-restore.log": "6050b4d3d17fc6539c2daa740c5e75e790791b64decba806ce4b7fb93f405f05",
+        "cache-run.json": "a379d1549da1bcbb137b27a599477afa86a9e425b9033e7dc4f705ebd6813007",
+        "candidate-blob.txt": "47b88877bc5e08610bba8ddb9b3cea9eb5befaeb2fb9425a81baf6b7e76f5d26",
+        "candidate.lean": "336e06f02cdc2e8f0aec0b8cac58819b87e5f2b21152a98ebd87bc8ede71c678",
+        "catalog.json": "6d6191d20c8317987c6d5f450d807dc606d8984fdd8e1167afe5a42dcd218aef",
+        "direct-lean.log": "ffcd71d21d0b49945cd2f1eb8d5c665aba90c7c2d0c57c1cd20b54bdf35062bd",
+        "import-before.log": "50378d3897bcc04a4b4cd193accee7504c73f0a9ad224bd9b009cf0923a445e9",
+        "import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent-build.log": "d23b9dc979761465bd5d30209313ade54f22e657aec79b9fc2299833ed41a3e6",
+        "parent-materialization-mode.txt": "415d1edc8781694ad0c1b64e1e0117b1621dbd6a219d38979423accb5f1dedf5",
+        "parent-olean.sha256": "c4e7ea642e9c44bf530f90cb4e0db344da28f366c17d09b2185d6665e598098f",
+        "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+        "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+        "proposal.txt": "87221005aec35b9d8a1ee42c943f06fb082a33b585d875502a3f6dc58b94fa0e",
+        "v7-r1-r3.diff": "04e9808a547f8ff20852a663e10404fa8bbef97913baeeb01f22412b6fcafa30",
+        "v7-r1.lean": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15",
+        "v7-r2-r3.diff": "119b0095715d7006bbb8f6d4dc8445c46e0ad2bd603554131e348ea864134cbf",
+        "v7-r2.lean": "4ea7de7c94c8808c74fbf89c65ffbc7a0ce7c50fbb57d2ee7347863368564949"
+      },
+      "role": "sb",
+      "round": 3,
+      "sha256": "a3fecd97e4a1c5773e9b85158eb8a4ad73c0c28482412548685c520b6e539938",
+      "size": 52313
+    },
+    {
+      "artifact": 17223999467,
+      "crc_verified": true,
+      "members": {
+        "ImportProbe.lean": "68716a231b38b7905a5f0e8940c27d96c2f2b60afdebdf57166ceb35e7fedb21",
+        "Probe.lean": "ff352333e783e9aa4021814d075600affede2566bf29e868ceb0d43b2f3ff594",
+        "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+        "cache-artifact.json": "1166b9e4a3627cb4bd501ac77f1ca15c50dcd93090527d63689e158d386a1e08",
+        "cache-restore.log": "6050b4d3d17fc6539c2daa740c5e75e790791b64decba806ce4b7fb93f405f05",
+        "cache-run.json": "a379d1549da1bcbb137b27a599477afa86a9e425b9033e7dc4f705ebd6813007",
+        "candidate-blob.txt": "54ddb231a55d9ca3026acc40fe14b2e0490e027825131e38d8997cfe32f9bd1a",
+        "candidate.lean": "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68",
+        "candidate.olean": "abba8723980fd49a4ac25904886fe2d6aab298ecd57cc1733529764d71be1980",
+        "catalog.json": "6d6191d20c8317987c6d5f450d807dc606d8984fdd8e1167afe5a42dcd218aef",
+        "closure.txt": "3a7b557f852e3bad161b07afd88af5c12888676e067b197ae28fcac7d80ca18e",
+        "dependencies.log": "28dd969856f0ce82ba3b5f3b3767aeb55329807df160d002ce81935531b11982",
+        "direct-axioms.json": "116ac31700b4773c36f523155f238919288057d3c504b5e879c7b0639e8b4e4a",
+        "direct-lean.log": "b7455c7e4a8a4f3bd46415e08e960ab7981d75bac2049d94379e5d7a66dbbb77",
+        "direct-receipt.json": "77e50991f2ff167906c691af3687df7455e02849385fef403cd1a4c1c6984ec3",
+        "import-before.log": "50378d3897bcc04a4b4cd193accee7504c73f0a9ad224bd9b009cf0923a445e9",
+        "import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent-build.log": "aa10af841193bac99ee2a17e9a6ea8e50c3454107f423bf3dc2039934f43746b",
+        "parent-materialization-mode.txt": "415d1edc8781694ad0c1b64e1e0117b1621dbd6a219d38979423accb5f1dedf5",
+        "parent-olean.sha256": "c4e7ea642e9c44bf530f90cb4e0db344da28f366c17d09b2185d6665e598098f",
+        "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+        "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+        "proposal.txt": "e6c36d36f767146ac3673a0b19a0a46e8d792935fa07d31e48b00d3d658714df",
+        "v7-r1-r4.diff": "087d5aeaae6670edb48d50159b98fefae55ffefc8d163de3453dd7eac3dd5e4f",
+        "v7-r1.lean": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15",
+        "v7-r2-r4.diff": "776940d80266e59adeadfd88ee5a7194527a87b7bc38276a54825d41f2218369",
+        "v7-r2.lean": "4ea7de7c94c8808c74fbf89c65ffbc7a0ce7c50fbb57d2ee7347863368564949",
+        "v7-r3-r4.diff": "f97c14150938eb48adac70a37a2a1fa680a9143d86022e58c8cd99ce0cee1d45",
+        "v7-r3.lean": "336e06f02cdc2e8f0aec0b8cac58819b87e5f2b21152a98ebd87bc8ede71c678"
+      },
+      "role": "sb",
+      "round": 4,
+      "sha256": "9e4caa78e4644f99e0eab48d7016b52c753c35086fff3a179392bc75af08811e",
+      "size": 636348
+    },
+    {
+      "artifact": 17222849802,
+      "crc_verified": true,
+      "members": {
+        "ImportProbe.lean": "68716a231b38b7905a5f0e8940c27d96c2f2b60afdebdf57166ceb35e7fedb21",
+        "Probe.lean": "ff352333e783e9aa4021814d075600affede2566bf29e868ceb0d43b2f3ff594",
+        "base.txt": "7f25adb63c6a3f6e3064649100f763413c5157f77f505b2068bf4cd3ad862cb2",
+        "cache-artifact.json": "1166b9e4a3627cb4bd501ac77f1ca15c50dcd93090527d63689e158d386a1e08",
+        "cache-restore.log": "6050b4d3d17fc6539c2daa740c5e75e790791b64decba806ce4b7fb93f405f05",
+        "cache-run.json": "a379d1549da1bcbb137b27a599477afa86a9e425b9033e7dc4f705ebd6813007",
+        "candidate-blob.txt": "54ddb231a55d9ca3026acc40fe14b2e0490e027825131e38d8997cfe32f9bd1a",
+        "candidate.lean": "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68",
+        "candidate.olean": "abba8723980fd49a4ac25904886fe2d6aab298ecd57cc1733529764d71be1980",
+        "catalog.json": "6d6191d20c8317987c6d5f450d807dc606d8984fdd8e1167afe5a42dcd218aef",
+        "closure.txt": "3a7b557f852e3bad161b07afd88af5c12888676e067b197ae28fcac7d80ca18e",
+        "dependencies.log": "28dd969856f0ce82ba3b5f3b3767aeb55329807df160d002ce81935531b11982",
+        "direct-axioms.json": "116ac31700b4773c36f523155f238919288057d3c504b5e879c7b0639e8b4e4a",
+        "direct-lean.log": "b7455c7e4a8a4f3bd46415e08e960ab7981d75bac2049d94379e5d7a66dbbb77",
+        "direct-receipt.json": "77e50991f2ff167906c691af3687df7455e02849385fef403cd1a4c1c6984ec3",
+        "import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "independent-receipt.json": "111e402d9d100d08efe9ab66c9a786dc552703b32d515a525b7682a9cf035701",
+        "jobs.json": "12102989df4623bf373dd9ffdf8b11b3859aad080c6832029b39619aabbbf3fc",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "mcp-axioms.json": "a0901c4b99e20f7ee1a82550058d67e4f9a699949fb35a0974e34bc8ffc5be1f",
+        "mcp-diagnostics.json": "112c26b64ed9be8a6f2805525056b983a10ac86011508530902dd9c5c32db3a7",
+        "mcp-init.json": "bd56b173b9e845551666c0969b633320b3cd31772f8c5163a8a750a33a4317e9",
+        "mcp-inputs-after.json": "44003365d637c4fe004d6f945e7dc0070191db390021ff9c512d4afb715bad86",
+        "mcp-inputs-before.json": "44003365d637c4fe004d6f945e7dc0070191db390021ff9c512d4afb715bad86",
+        "mcp-inputs-observed-after.json": "44003365d637c4fe004d6f945e7dc0070191db390021ff9c512d4afb715bad86",
+        "mcp-tools.json": "13b091e0093e7f04fe077a1cd48ae855cce57de191563827f3d18b04248c8fd3",
+        "mcp-verify-assembleModification.json": "8828d7698f8deb26aa0fb0acd561f41607ea5a18cbcd0f3794c6f1119ae764a4",
+        "mcp-verify-cancelLeg.json": "e0e8a1df9abc667932653704a732d84199957f984aeadc14431a32be21dd0136",
+        "mcp-verify-etaFullOfStackFull.json": "5fba06ad00663d2da06b344d4433b32204992ce39d59697994ff4eb124de613f",
+        "mcp-verify-etaModificationUnique.json": "cbbac3b80e28cddc6ab449d5f092e822d1a3f6260892be36f675d9c633313356",
+        "mcp-verify-etaRestrictionFull.json": "d41c2ca0216f0437a799e32bb5ee2fb44fb9d74b5ae5fcbda7260135bb3b43e1",
+        "mcp-verify-extensionCompAt.json": "90054e7eb944fd4abea780313111ccdd18ff14800c495f562f069ad06a52b210",
+        "mcp-verify-extensionLegPre.json": "badb9f1267018af40e74e12428253eeea25e47fd4d1be0c92c53d05377daca6a",
+        "mcp-verify-legUnit.json": "d2bbcde120a819c29ded831d34f1006aedb7b7cd93e5c5284ae0184f2148e82d",
+        "mcp-verify-legValue_cell.json": "5a2a3dac19b3399ffa2424953ab3834eee3778ed6a81da5d3a3930d8a98116a9",
+        "mcp-verify-legValue_pre.json": "788c01aa31bf021b52eed93dc2ff0a920a228fda9169c6de3c609d8adb6233a2",
+        "mcp-verify-legValue_square.json": "9255cd6275c74b0854d694ced17101e3cdaf30fe308e4341cd9eee766ffc5864",
+        "mcp-verify-liftOneValue.json": "1b2e1c6e48545ea59c99557d5904f2255e188988e29d58510a9fc46fc6056400",
+        "mcp-verify-nerveCross.json": "1a7db33f14c95ca2fd5b779c82b235c074fb92f411e884da0cda9c874c3e3031",
+        "mcp-verify-nerveLegCross.json": "c1d6ad2890c8ee59831ec0ae8fbe4be6e3d355dc4e6f2695d4e4757b922f42d4",
+        "mcp-verify-physicalModificationUnique.json": "90c7bae7e9baec1fabf4d5860e3fc5d716853dd8c91b05b4c8e098c6589dfad3",
+        "mcp-verify-physicalRestrictionFull.json": "9573271acd06c9e54878a195cb29615cf14d73a6bfe83cdac6254c90e01b1269",
+        "mcp-verify-reversalLift.json": "bd5c4f987b59440074b385201b24bc2889903f7373e8c3897ee649033cbe0e70",
+        "mcp-verify-reversalRestrictionFull.json": "8a8ab510d3632144d068034fd3e5f8a7c007e34a0ad8c177584bd1be0ce96e0e",
+        "mcp-verify-stackModificationUnique.json": "b378d49f96db762dfcdef7b914c3ffd1012b2b7ad4e143d08e1f71896cccb344",
+        "mcp-verify-stackRestrictionFull.json": "60c527a4e405a9c883fe29a8f2096ecf28b7033a88a5057a284c87b7df45dce2",
+        "mcp-verify-transportedPre.json": "a25999b7c93d247db4410ced13b642b7eb7fcaa19debee7e32c49c5443ce0166",
+        "parent-lake-rebuild.log": "10cdd9c8fd6dd4b84afa0711cffe213aec18a898c6d45ca10fdd39c4ca59876f",
+        "parent-materialization-mode.txt": "9c3bdbb5f811c65ae0e802d0eb4948867cd2d382711e261e62dc1ca6d83a6765",
+        "parent-olean.sha256": "c4e7ea642e9c44bf530f90cb4e0db344da28f366c17d09b2185d6665e598098f",
+        "parent.lean": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+        "parents.json": "213b14e021abe20772e6762c33fa4641be70dbd22955fd9a662226211604ce77",
+        "proposal.txt": "e6c36d36f767146ac3673a0b19a0a46e8d792935fa07d31e48b00d3d658714df",
+        "sandbox.zip": "9e4caa78e4644f99e0eab48d7016b52c753c35086fff3a179392bc75af08811e",
+        "v7-r1-r4.diff": "087d5aeaae6670edb48d50159b98fefae55ffefc8d163de3453dd7eac3dd5e4f",
+        "v7-r1.lean": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15",
+        "v7-r2-r4.diff": "776940d80266e59adeadfd88ee5a7194527a87b7bc38276a54825d41f2218369",
+        "v7-r2.lean": "4ea7de7c94c8808c74fbf89c65ffbc7a0ce7c50fbb57d2ee7347863368564949",
+        "v7-r3-r4.diff": "f97c14150938eb48adac70a37a2a1fa680a9143d86022e58c8cd99ce0cee1d45",
+        "v7-r3.lean": "336e06f02cdc2e8f0aec0b8cac58819b87e5f2b21152a98ebd87bc8ede71c678"
+      },
+      "role": "in",
+      "round": 4,
+      "sha256": "f0d7b8a8a2b6b4b2d3dd514523645c7d70f69391eb8a7a76a15b52cbdf689974",
+      "size": 1285465
+    }
+  ],
+  "base": "d4c41565471a09ea7bd8e590bca5cb7d911f0426",
+  "cache": {
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17220750060/zip",
+    "created_at": "2026-12-18T11:01:06Z",
+    "digest": "sha256:966502ce853dec4ca326f43f3629335ee21ef04ad657f6a243b6a6084c39c94a",
+    "expired": false,
+    "expires_at": "2027-01-17T11:01:01Z",
+    "id": 17220750060,
+    "name": "kuuos-verified-lean-project-v1-289baeb2330ab87a415bf5bcf5aee2b04f8474b79e34221643899556574385c3",
+    "size_in_bytes": 941255717,
+    "updated_at": "2026-12-18T11:01:06Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17220750060",
+    "workflow_run": {
+      "head_branch": "main",
+      "head_repository_id": 1235298309,
+      "head_sha": "d4c41565471a09ea7bd8e590bca5cb7d911f0426",
+      "id": 50280843398,
+      "repository_id": 1235298309
+    }
+  },
+  "catalog": {
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17219706305/zip",
+    "created_at": "2026-12-18T10:57:33Z",
+    "digest": "sha256:e5635d0b13bb6ddfb6d1cc3bfbd88d93aaaa0027ac257f503107874c6412fc2c",
+    "expired": false,
+    "expires_at": "2027-01-17T10:57:31Z",
+    "id": 17219706305,
+    "name": "prior-proof-library-v03-d4c41565471a09ea7bd8e590bca5cb7d911f0426",
+    "size_in_bytes": 5259717,
+    "updated_at": "2026-12-18T10:57:33Z",
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17219706305",
+    "workflow_run": {
+      "head_branch": "main",
+      "head_repository_id": 1235298309,
+      "head_sha": "d4c41565471a09ea7bd8e590bca5cb7d911f0426",
+      "id": 50280843393,
+      "repository_id": 1235298309
+    }
+  },
+  "closure_size": 7433,
+  "forbidden_hits": 0,
+  "i": 4,
+  "receipt_digest": "f858b5f13fded6e6dd69c2ee935fe5bfe2fb43b15fdf7d8751980daa9c10cf76",
+  "rounds": [
+    {
+      "artifacts": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17224475135/zip",
+          "created_at": "2026-12-18T11:55:52Z",
+          "digest": "sha256:dda2414e9471f37464092a0323570f0d3d761a728dcbb235c06d58e001216f34",
+          "expired": false,
+          "expires_at": "2027-01-17T11:55:51Z",
+          "id": 17224475135,
+          "name": "do-eta-v7-r1-20261218-sandbox-50289389490-1",
+          "size_in_bytes": 35449,
+          "updated_at": "2026-12-18T11:55:52Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17224475135",
+          "workflow_run": {
+            "head_branch": "validation/do-eta-v7-r1-20261218",
+            "head_repository_id": 1235298309,
+            "head_sha": "c362a12db3bd1c55ad123cb10ce3194de3336820",
+            "id": 50289389490,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "source": {
+        "blob": "473f1729a40f09ec3b8fbd552d337a9451038dc7",
+        "hash": "cadc959750c25fd06a0e2549f62466ab045c651da7dd259579ee157ce159eb15",
+        "name": "do-eta-v7-r1-20261218",
+        "nd": 24,
+        "nt": 21
+      },
+      "validation": {
+        "branch": "validation/do-eta-v7-r1-20261218",
+        "sha": "c362a12db3bd1c55ad123cb10ce3194de3336820",
+        "tree": "31a8f8728822c8c898b0728fdd7a65e7e182931e"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223982275/zip",
+          "created_at": "2026-12-18T12:01:05Z",
+          "digest": "sha256:efec19eff2243e431004699c3a3cfdc7da31b20c94ecc8275f9cbd53f2f95fb4",
+          "expired": false,
+          "expires_at": "2027-01-17T12:01:04Z",
+          "id": 17223982275,
+          "name": "do-eta-v7-r2-20261218-sandbox-50290212892-1",
+          "size_in_bytes": 44291,
+          "updated_at": "2026-12-18T12:01:05Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223982275",
+          "workflow_run": {
+            "head_branch": "validation/do-eta-v7-r2-20261218",
+            "head_repository_id": 1235298309,
+            "head_sha": "e04caa49b614f1c8a8dcd728264ced50e272be8c",
+            "id": 50290212892,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "source": {
+        "blob": "ee3593228acf9632aa6d314e14473cf58c9f396a",
+        "hash": "4ea7de7c94c8808c74fbf89c65ffbc7a0ce7c50fbb57d2ee7347863368564949",
+        "name": "do-eta-v7-r2-20261218",
+        "nd": 24,
+        "nt": 21
+      },
+      "validation": {
+        "branch": "validation/do-eta-v7-r2-20261218",
+        "sha": "e04caa49b614f1c8a8dcd728264ced50e272be8c",
+        "tree": "fbcf40dc66fba9a9b17734bb6c9180288e0cab47"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223193244/zip",
+          "created_at": "2026-12-18T12:06:46Z",
+          "digest": "sha256:a3fecd97e4a1c5773e9b85158eb8a4ad73c0c28482412548685c520b6e539938",
+          "expired": false,
+          "expires_at": "2027-01-17T12:06:45Z",
+          "id": 17223193244,
+          "name": "do-eta-v7-r3-20261218-sandbox-50291062066-1",
+          "size_in_bytes": 52313,
+          "updated_at": "2026-12-18T12:06:46Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223193244",
+          "workflow_run": {
+            "head_branch": "validation/do-eta-v7-r3-20261218",
+            "head_repository_id": 1235298309,
+            "head_sha": "db4dcdeebf4e254b5b1ff66b7eb3aa271bcd5637",
+            "id": 50291062066,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "source": {
+        "blob": "233e59e6fb5fd2bfbef6dc67adbe36d26dad9ef9",
+        "hash": "336e06f02cdc2e8f0aec0b8cac58819b87e5f2b21152a98ebd87bc8ede71c678",
+        "name": "do-eta-v7-r3-20261218",
+        "nd": 24,
+        "nt": 21
+      },
+      "validation": {
+        "branch": "validation/do-eta-v7-r3-20261218",
+        "sha": "db4dcdeebf4e254b5b1ff66b7eb3aa271bcd5637",
+        "tree": "1c807346bcfc9ce690709e44bbf4f386fc8c86b3"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223999467/zip",
+          "created_at": "2026-12-18T12:07:43Z",
+          "digest": "sha256:9e4caa78e4644f99e0eab48d7016b52c753c35086fff3a179392bc75af08811e",
+          "expired": false,
+          "expires_at": "2027-01-17T12:07:42Z",
+          "id": 17223999467,
+          "name": "do-eta-v7-r4-20261218-sandbox-50291150838-1",
+          "size_in_bytes": 636348,
+          "updated_at": "2026-12-18T12:07:43Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17223999467",
+          "workflow_run": {
+            "head_branch": "validation/do-eta-v7-r4-20261218",
+            "head_repository_id": 1235298309,
+            "head_sha": "bc5e56da5e7f04f6ac2b21a5063b3c464b625879",
+            "id": 50291150838,
+            "repository_id": 1235298309
+          }
+        },
+        {
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17222849802/zip",
+          "created_at": "2026-12-18T12:14:10Z",
+          "digest": "sha256:f0d7b8a8a2b6b4b2d3dd514523645c7d70f69391eb8a7a76a15b52cbdf689974",
+          "expired": false,
+          "expires_at": "2027-01-17T12:14:08Z",
+          "id": 17222849802,
+          "name": "do-eta-v7-r4-20261218-independent-50291150838-1",
+          "size_in_bytes": 1285465,
+          "updated_at": "2026-12-18T12:14:10Z",
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17222849802",
+          "workflow_run": {
+            "head_branch": "validation/do-eta-v7-r4-20261218",
+            "head_repository_id": 1235298309,
+            "head_sha": "bc5e56da5e7f04f6ac2b21a5063b3c464b625879",
+            "id": 50291150838,
+            "repository_id": 1235298309
+          }
+        }
+      ],
+      "source": {
+        "blob": "590cc23596240f982eaac1ec70a0f4462df41213",
+        "hash": "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68",
+        "name": "do-eta-v7-r4-20261218",
+        "nd": 24,
+        "nt": 21
+      },
+      "validation": {
+        "branch": "validation/do-eta-v7-r4-20261218",
+        "sha": "bc5e56da5e7f04f6ac2b21a5063b3c464b625879",
+        "tree": "3ed91b51e0373291fca77693ba60bc238bc6c3da"
+      }
+    }
+  ],
+  "strict_kuu": true,
+  "tree": "37035b7fd01b8dae992eac517f6cada351a19aaf"
+}

@@ -1,0 +1,11 @@
+--- R3
++++ R4
+@@ -301,7 +301,7 @@
+   have e : (tensorLeftMap G p.hom).map (crossLeg (rep z) G f d y) =
+       leftLeg F G b k y ≫ c :=
+     tensorLeftMap_cross G (X := rep z) (Y := F) p.hom f d y
+-  exact (congrArg (fun v => v ≫ c) (leftLeg_comp F G b l k y)).trans
++  exact (congrArg (fun v => v ≫ c) (leftLeg_comp G (X := F) b l k y)).trans
+     ((Category.assoc (leftLeg F G b l y) (leftLeg F G b k y) c).trans
+       (congrArg (fun v => leftLeg F G b l y ≫ v) e.symm))
+ 
