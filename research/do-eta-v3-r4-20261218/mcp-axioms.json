@@ -1,0 +1,317 @@
+{
+  "alignedLeft": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedLoop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedOfCell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedRefl": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedRight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedSymm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "alignedTrans": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cancelDescentPostcomp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cancelMateComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "descComparisonPaste": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "descMapComm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "descMapFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "descMapFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "descentOfPointwise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exactIffRepresentative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exactPresentationCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "factorizationCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "factorizationIffFlat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "factorizationIffPathIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "flatChoiceIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "holonomyNecessary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inverseMate_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inverseMate_second": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inverseSquare_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inverseSquare_second": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "localizedPairTriangle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nonfactorizationIffWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "octahedralWitness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pathSquare_mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pathSquare_neg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pathSquare_nil": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pathSquare_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalExactPresentation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalFlagComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalKernelCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalWord_append": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalWord_projects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalWord_surjective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rho_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rho_naturality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rho_pullHom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackBetweenLifts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackLiftIndependent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackOfPointwise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksClosure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksComp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksFirst": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksGenerated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksGenerator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksId": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksLeft": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksRight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tracksSecond": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transportedTriangle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordMul_assoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordMul_hom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordMul_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordMul_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordSquare_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordSquare_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordSquare_mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordSquare_nil": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wordUnit_hom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 86,
+  "axioms": {
+    "aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedLoop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedOfCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedRefl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedSymm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "alignedTrans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelDescentPostcomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelMateComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descComparisonPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descMapComm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descMapFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descMapFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descObj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descentOfPointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exactIffRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exactPresentationCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorizationCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorizationIffFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorizationIffPathIndependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flatChoiceIndependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "holonomyNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseMate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseMate_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseMate_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseSquare_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseSquare_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedWords": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedPairTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nonfactorizationIffWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "octahedralWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathSquare_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathSquare_neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathSquare_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathSquare_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCondition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExactPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalFlagComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalKernelCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalMarks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWord_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWord_projects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWord_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectWords": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawBetweenLifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representativeLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rho": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rho_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rho_naturality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rho_pullHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackBetweenLifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLiftIndependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackOfPointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksClosure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksFirst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksGenerated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksGenerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tracksSecond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportedTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniquePhysicalComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertexComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordMul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordMul_assoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordMul_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordMul_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordMul_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordSquare_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordSquare_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordSquare_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordSquare_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wordUnit_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+  "candidate_blob": "6200c3ee7e954e0ae90af0193122c1a9e600bfbe",
+  "candidate_head": "42b2fb164b5a1703e31b7fbeeacb2e7b2c79a9de",
+  "canonical_publication": false,
+  "generated_holonomy_direct_lean": true,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "c2844bd52db02a5354ed09b0ba763cade130de5d1669b1e12cfe6bf219380c86",
+  "status": "DO_ETA_V3_R4_DIRECT_LEAN_GREEN"
+}

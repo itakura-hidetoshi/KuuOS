@@ -1,0 +1,98 @@
+--- R3
++++ R4
+@@ -676,6 +676,15 @@
+     Category.assoc] at h
+   exact h.symm
+ 
++/-- Reassociate before substituting definitionally equal Cat endpoints. -/
++theorem cancelMateComparison {S T U : Cat.{vH,uH}} {p q u v : S ⟶ T}
++    (a : T ⟶ U) (i : p ≅ q) (b : p ⟶ u) (c : u ⟶ v)
++    {r s : S ⟶ U} (l : q ≫ a ⟶ r) (m : r ⟶ s) (n : s ⟶ v ≫ a)
++    (e : l ≫ m ≫ n = (i.inv ≫ b ≫ c) ▷ a) :
++    b ▷ a ≫ c ▷ a = (i.hom ▷ a ≫ l ≫ m) ≫ n := by
++  rw [Category.assoc, Category.assoc, e]
++  conv_rhs => rw [← comp_whiskerRight, Iso.hom_inv_id_assoc, comp_whiskerRight]
++
+ theorem tracksFirst {X Y : Context} (w : X ⟶ Y) (hw : W w) :
+     tracks W R D H (generating2CellEvaluationIso W R D (.Winv₁ w hw)) := by
+   apply alignedOfCell H.lift _ _ _ (higherLocalizedIsoHomInvRelation (W := W) (wIso w hw))
+@@ -690,9 +699,14 @@
+   have ht := (Category.comp_id (pathSquare W R D H (ψ₁ W w ≫ ψ₂ W w hw)).hom).symm.trans ht
+   rw [pathSquare_pos, pathSquare_neg] at ht
+   rw [pathSquare_nil, ht]
+-  change _ = _ ≫ H.comparison.app (.mk X) ◁ (forwardInverseIso W R D w hw).hom
+-  rw [Category.assoc, Category.assoc, inverseSquare_first W R D H w hw]
+-  conv_rhs => rw [← comp_whiskerRight, Iso.hom_inv_id_assoc, comp_whiskerRight]
++  exact cancelMateComparison (H.comparison.app (.mk X))
++    (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc)
++    (H.lift.map₂ (higherLocalizedIsoHomInvRelation W (wIso w hw)).hom)
++    (H.lift.mapId (higherLocalizedPathObject W (ιPaths W X))).hom
++    (H.lift.map (W.Q.map w).op.op.toLoc ◁ (inverseSquare W R D H w hw).hom)
++    ((H.comparison.naturality w.toLoc).hom ▷ PointwiseWAdjointEquivalenceData.inverse W D w hw)
++    (H.comparison.app (.mk X) ◁ (forwardInverseIso W R D w hw).hom)
++    (inverseSquare_first W R D H w hw)
+ 
+ theorem tracksSecond {X Y : Context} (w : X ⟶ Y) (hw : W w) :
+     tracks W R D H (generating2CellEvaluationIso W R D (.Winv₂ w hw)) := by
+@@ -708,9 +722,14 @@
+   have ht := (Category.comp_id (pathSquare W R D H (ψ₂ W w hw ≫ ψ₁ W w)).hom).symm.trans ht
+   rw [pathSquare_neg, pathSquare_pos] at ht
+   rw [pathSquare_nil, ht]
+-  change _ = _ ≫ H.comparison.app (.mk Y) ◁ (inverseForwardIso W R D w hw).hom
+-  rw [Category.assoc, Category.assoc, inverseSquare_second W R D H w hw]
+-  conv_rhs => rw [← comp_whiskerRight, Iso.hom_inv_id_assoc, comp_whiskerRight]
++  exact cancelMateComparison (H.comparison.app (.mk Y))
++    (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc)
++    (H.lift.map₂ (higherLocalizedIsoInvHomRelation W (wIso w hw)).hom)
++    (H.lift.mapId (higherLocalizedPathObject W (ιPaths W Y))).hom
++    (H.lift.map (wInv w hw).op.op.toLoc ◁ (H.comparison.naturality w.toLoc).hom)
++    ((inverseSquare W R D H w hw).hom ▷ R.map w.toLoc)
++    (H.comparison.app (.mk Y) ◁ (inverseForwardIso W R D w hw).hom)
++    (inverseSquare_second W R D H w hw)
+ 
+ theorem tracksGenerator {X Y : LocalizationPaths W} {p q : X ⟶ Y}
+     (i : LocalizationGenerating2Cell W p q) :
+@@ -928,6 +947,13 @@
+       (rho h g ((F.map k.op.toLoc).toFunctor.obj x)).hom ≫
+       (G.map g.op.toLoc).toFunctor.map (rho h k x).hom := by
+   subst q
++  change (rho h (g ≫ k) x).hom ≫
++      (G.mapComp' k.op.toLoc g.op.toLoc (k.op.toLoc ≫ g.op.toLoc) rfl).hom.toNatTrans.app
++        ((h.app (.mk (op T))).toFunctor.obj x) =
++    (h.app (.mk (op Y))).toFunctor.map
++      ((F.mapComp' k.op.toLoc g.op.toLoc (k.op.toLoc ≫ g.op.toLoc) rfl).hom.toNatTrans.app x) ≫
++      (rho h g ((F.map k.op.toLoc).toFunctor.obj x)).hom ≫
++      (G.map g.op.toLoc).toFunctor.map (rho h k x).hom
+   rw [F.mapComp'_eq_mapComp k.op.toLoc g.op.toLoc,
+     G.mapComp'_eq_mapComp k.op.toLoc g.op.toLoc]
+   have e := congrArg (fun z => z.toNatTrans.app x) (h.naturality_comp k.op.toLoc g.op.toLoc)
+@@ -959,7 +985,7 @@
+       ((h.app (.mk (op X₂))).toFunctor.obj x₂)).hom).mp
+   simp only [pullHom, CategoryTheory.Functor.map_comp, Category.assoc,
+     Iso.app_hom, Cat.Hom.toNatIso_hom, Cat.Hom.inv_hom_id_toNatTrans_app,
+-    Category.comp_id, Iso.hom_inv_id_assoc]
++    Iso.hom_inv_id_assoc]
+   rw [← Category.assoc (rho h gf₁ x₁).hom, rho_comp h f₁ g gf₁ hgf₁ x₁,
+     rho_comp h f₂ g gf₂ hgf₂ x₂]
+   simp only [Category.assoc, Iso.map_hom_inv_id_assoc]
+@@ -968,6 +994,12 @@
+     Cat.Hom.inv_hom_id_toNatTrans_app, CategoryTheory.Functor.map_id, Category.id_comp,
+     ← Category.assoc _ (rho h g ((F.map f₂.op.toLoc).toFunctor.obj x₂)).hom,
+     rho_naturality h g φ, Category.assoc]
++  exact congrArg (fun z =>
++    (h.app (.mk (op Y'))).toFunctor.map
++        ((F.mapComp' f₁.op.toLoc g.op.toLoc gf₁.op.toLoc (by grind)).hom.toNatTrans.app x₁) ≫
++      (rho h g ((F.map f₁.op.toLoc).toFunctor.obj x₁)).hom ≫
++      (G.map g.op.toLoc).toFunctor.map ((h.app (.mk (op Y))).toFunctor.map φ) ≫ z)
++    (Category.comp_id ((G.map g.op.toLoc).toFunctor.map (rho h f₂ x₂).hom))
+ 
+ variable {ι : Type si} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
+ 
+@@ -1362,6 +1394,7 @@
+ #print axioms tracksRight
+ #print axioms tracksId
+ #print axioms tracksComp
++#print axioms cancelMateComparison
+ #print axioms tracksFirst
+ #print axioms tracksSecond
+ #print axioms tracksGenerator

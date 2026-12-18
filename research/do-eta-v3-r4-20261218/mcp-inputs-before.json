@@ -1,0 +1,15 @@
+{
+  ".lake/build/lib/lean/KUOS/DependentOriginationExactLiftabilityCriterionV5_18.olean": "63c5f8ba2d632d657234526ce9d48f8c5284db004ee285adedd8243d430b7fa5",
+  ".lake/build/lib/lean/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.olean": "441395d5107b98b97797e70a3225d153e15f96a86dba350437046b06a2c10b77",
+  ".lake/build/lib/lean/KUOS/DependentOriginationGeneratedFactorizationV2_68.olean": "857523ff6ab99605e5924dfe166daad90dde1bf8bc4ba385b74467379d9b18fd",
+  ".lake/build/lib/lean/KUOS/DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.olean": "c36f41b64f3a82b0ebf5852a35e9b6d34f2db9f013076bdd0b1e3f96bb0ae6a8",
+  ".lake/build/lib/lean/Kuu/F112/Localization.olean": "2d5b0d77f51f6e2af128d11a1845efeaf7afca95894c6bfdc6e7183f7053e7d5",
+  "formal/KUOS/Architecture/DependentOriginationEtaV3.lean": "c2844bd52db02a5354ed09b0ba763cade130de5d1669b1e12cfe6bf219380c86",
+  "formal/KUOS/DependentOriginationExactLiftabilityCriterionV5_18.lean": "f38e328ff39be8f0a2082e603dc388555866a8e1d271777b1ec51ec5b213746e",
+  "formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean": "cc6f394b947d418780558a3cd956d09f4976dbdca16970595929b2016e44aa04",
+  "formal/KUOS/DependentOriginationGeneratedFactorizationV2_68.lean": "ad928c25bbc664d22593b2617e7e1482d293713f09ae6b731b67b5faba25a383",
+  "formal/KUOS/DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.lean": "8c2bebe9eb9aa9e79409e372512dec8c0d0fa59fb015115647491bc01cadb224",
+  "formal/Kuu/F112/Localization.lean": "41006abf512b3832ecf2d6ae202d618cb441be0175d17a9bb11951368fa53e68",
+  "lake-manifest.json": "c9b03df11cd9d0d648518e4b921ceec3f6385c644649d2fc4b04aaeb4d12486f",
+  "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+}

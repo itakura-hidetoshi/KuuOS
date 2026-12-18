@@ -1,0 +1,358 @@
+formal/KUOS/Architecture/DependentOriginationEtaV3.lean:694:22: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    H.lift.map₂ (higherLocalizedIsoHomInvRelation W (wIso w hw)).hom ▷ vertexComponent W R D H (ιPaths W X) ≫
+        (H.lift.mapId (higherLocalizedPathObject W (ιPaths W X))).hom ▷ vertexComponent W R D H (ιPaths W X) =
+      (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X } ≫
+        (H.lift.map (W.Q.map w).op.op.toLoc ◁ (inverseSquare W R D H w hw).hom ≫
+            (H.comparison.naturality w.toLoc).hom ▷ PointwiseWAdjointEquivalenceData.inverse W D w hw) ≫
+          H.comparison.app { as := X } ◁ (forwardInverseIso W R D w hw).hom
+Error: Application type mismatch: The argument
+  (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X }
+has type
+  H.lift.map ((W.Q.map w).op.op.toLoc ≫ (wInv w hw).op.op.toLoc) ≫ H.comparison.app { as := X } ⟶
+    (H.lift.map (W.Q.map w).op.op.toLoc ≫ H.lift.map (wInv w hw).op.op.toLoc) ≫ H.comparison.app { as := X }
+but is expected to have type
+  H.lift.map ((wIso w hw).hom.op.op.toLoc ≫ (wIso w hw).inv.op.op.toLoc) ≫ vertexComponent W R D H (ιPaths W X) ⟶ _a
+in the application
+  CategoryStruct.comp
+    ((H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X })
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Context : Type u
+inst✝ : Category.{v, u} Context
+W : MorphismProperty Context
+R : RawHigherContextualSystem
+D : PointwiseWAdjointEquivalenceData W R
+H : HigherLocalizationFactorization W R
+X Y : Context
+w : X ⟶ Y
+hw : W w
+ht✝ :
+  (pathSquare W R D H (ψ₁ W w ≫ ψ₂ W w hw)).hom ≫
+      𝟙 (H.comparison.app { as := X } ≫ (freePathEvaluator W R D).map (ψ₁ W w ≫ ψ₂ W w hw)) =
+    (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X } ≫
+      H.lift.map (W.Q.map w).op.op.toLoc ◁ (pathSquare W R D H (ψ₂ W w hw)).hom ≫
+        (pathSquare W R D H (ψ₁ W w)).hom ▷ PointwiseWAdjointEquivalenceData.inverse W D w hw
+ht :
+  (pathSquare W R D H (ψ₁ W w ≫ ψ₂ W w hw)).hom =
+    (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X } ≫
+      H.lift.map (W.Q.map w).op.op.toLoc ◁ (inverseSquare W R D H w hw).hom ≫
+        (H.comparison.naturality w.toLoc).hom ▷ PointwiseWAdjointEquivalenceData.inverse W D w hw
+⊢ H.lift.map₂ (higherLocalizedIsoHomInvRelation W (wIso w hw)).hom ▷ vertexComponent W R D H (ιPaths W X) ≫
+      (H.lift.mapId (higherLocalizedPathObject W (ιPaths W X))).hom ▷ vertexComponent W R D H (ιPaths W X) =
+    (H.lift.mapComp (W.Q.map w).op.op.toLoc (wInv w hw).op.op.toLoc).hom ▷ H.comparison.app { as := X } ≫
+      (H.lift.map (W.Q.map w).op.op.toLoc ◁ (inverseSquare W R D H w hw).hom ≫
+          (H.comparison.naturality w.toLoc).hom ▷ PointwiseWAdjointEquivalenceData.inverse W D w hw) ≫
+        H.comparison.app { as := X } ◁ (forwardInverseIso W R D w hw).hom
+formal/KUOS/Architecture/DependentOriginationEtaV3.lean:712:22: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    H.lift.map₂ (higherLocalizedIsoInvHomRelation W (wIso w hw)).hom ▷ vertexComponent W R D H (ιPaths W Y) ≫
+        (H.lift.mapId (higherLocalizedPathObject W (ιPaths W Y))).hom ▷ vertexComponent W R D H (ιPaths W Y) =
+      (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y } ≫
+        (H.lift.map (wInv w hw).op.op.toLoc ◁ (H.comparison.naturality w.toLoc).hom ≫
+            (inverseSquare W R D H w hw).hom ▷ R.map w.toLoc) ≫
+          H.comparison.app { as := Y } ◁ (inverseForwardIso W R D w hw).hom
+Error: Application type mismatch: The argument
+  (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y }
+has type
+  H.lift.map ((wInv w hw).op.op.toLoc ≫ (W.Q.map w).op.op.toLoc) ≫ H.comparison.app { as := Y } ⟶
+    (H.lift.map (wInv w hw).op.op.toLoc ≫ H.lift.map (W.Q.map w).op.op.toLoc) ≫ H.comparison.app { as := Y }
+but is expected to have type
+  H.lift.map ((wIso w hw).inv.op.op.toLoc ≫ (wIso w hw).hom.op.op.toLoc) ≫ vertexComponent W R D H (ιPaths W Y) ⟶ _a
+in the application
+  CategoryStruct.comp
+    ((H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y })
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Context : Type u
+inst✝ : Category.{v, u} Context
+W : MorphismProperty Context
+R : RawHigherContextualSystem
+D : PointwiseWAdjointEquivalenceData W R
+H : HigherLocalizationFactorization W R
+X Y : Context
+w : X ⟶ Y
+hw : W w
+ht✝ :
+  (pathSquare W R D H (ψ₂ W w hw ≫ ψ₁ W w)).hom ≫
+      𝟙 (H.comparison.app { as := Y } ≫ (freePathEvaluator W R D).map (ψ₂ W w hw ≫ ψ₁ W w)) =
+    (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y } ≫
+      H.lift.map (wInv w hw).op.op.toLoc ◁ (pathSquare W R D H (ψ₁ W w)).hom ≫
+        (pathSquare W R D H (ψ₂ W w hw)).hom ▷ R.map w.toLoc
+ht :
+  (pathSquare W R D H (ψ₂ W w hw ≫ ψ₁ W w)).hom =
+    (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y } ≫
+      H.lift.map (wInv w hw).op.op.toLoc ◁ (H.comparison.naturality w.toLoc).hom ≫
+        (inverseSquare W R D H w hw).hom ▷ R.map w.toLoc
+⊢ H.lift.map₂ (higherLocalizedIsoInvHomRelation W (wIso w hw)).hom ▷ vertexComponent W R D H (ιPaths W Y) ≫
+      (H.lift.mapId (higherLocalizedPathObject W (ιPaths W Y))).hom ▷ vertexComponent W R D H (ιPaths W Y) =
+    (H.lift.mapComp (wInv w hw).op.op.toLoc (W.Q.map w).op.op.toLoc).hom ▷ H.comparison.app { as := Y } ≫
+      (H.lift.map (wInv w hw).op.op.toLoc ◁ (H.comparison.naturality w.toLoc).hom ≫
+          (inverseSquare W R D H w hw).hom ▷ R.map w.toLoc) ≫
+        H.comparison.app { as := Y } ◁ (inverseForwardIso W R D w hw).hom
+formal/KUOS/Architecture/DependentOriginationEtaV3.lean:931:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.mapComp' k.op.toLoc g.op.toLoc (k.op.toLoc ≫ g.op.toLoc) ⋯
+in the target expression
+  (rho h (g ≫ k) x).hom ≫
+      (G.mapComp' k.op.toLoc g.op.toLoc (g ≫ k).op.toLoc ⋯).hom.toNatTrans.app
+        ((h.app { as := op T }).toFunctor.obj x) =
+    (h.app { as := op Y }).toFunctor.map ((F.mapComp' k.op.toLoc g.op.toLoc (g ≫ k).op.toLoc ⋯).hom.toNatTrans.app x) ≫
+      (rho h g ((F.map k.op.toLoc).toFunctor.obj x)).hom ≫ (G.map g.op.toLoc).toFunctor.map (rho h k x).hom
+
+C : Type su
+inst✝ : Category.{sv, su} C
+F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
+h : F.StrongTrans G
+Y Z T : C
+k : Z ⟶ T
+g : Y ⟶ Z
+x : ↑(F.obj { as := op T })
+⊢ (rho h (g ≫ k) x).hom ≫
+      (G.mapComp' k.op.toLoc g.op.toLoc (g ≫ k).op.toLoc ⋯).hom.toNatTrans.app
+        ((h.app { as := op T }).toFunctor.obj x) =
+    (h.app { as := op Y }).toFunctor.map ((F.mapComp' k.op.toLoc g.op.toLoc (g ≫ k).op.toLoc ⋯).hom.toNatTrans.app x) ≫
+      (rho h g ((F.map k.op.toLoc).toFunctor.obj x)).hom ≫ (G.map g.op.toLoc).toFunctor.map (rho h k x).hom
+formal/KUOS/Architecture/DependentOriginationEtaV3.lean:955:28: error: unsolved goals
+C : Type su
+inst✝ : Category.{sv, su} C
+F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
+h : F.StrongTrans G
+X₁ X₂ Y Y' : C
+x₁ : ↑(F.obj { as := op X₁ })
+x₂ : ↑(F.obj { as := op X₂ })
+f₁ : Y ⟶ X₁
+f₂ : Y ⟶ X₂
+φ : (F.map f₁.op.toLoc).toFunctor.obj x₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj x₂
+g : Y' ⟶ Y
+gf₁ : Y' ⟶ X₁
+gf₂ : Y' ⟶ X₂
+hgf₁ : g ≫ f₁ = gf₁
+hgf₂ : g ≫ f₂ = gf₂
+⊢ (h.app { as := op Y' }).toFunctor.map ((F.mapComp' f₁.op.toLoc g.op.toLoc gf₁.op.toLoc ⋯).hom.toNatTrans.app x₁) ≫
+      (rho h g ((F.map f₁.op.toLoc).toFunctor.obj x₁)).hom ≫
+        (G.map g.op.toLoc).toFunctor.map ((h.app { as := op Y }).toFunctor.map φ) ≫
+          (G.map g.op.toLoc).toFunctor.map (rho h f₂ x₂).hom ≫
+            𝟙 ((G.map f₂.op.toLoc ≫ G.map g.op.toLoc).toFunctor.obj ((h.app { as := op X₂ }).toFunctor.obj x₂)) =
+    (h.app { as := op Y' }).toFunctor.map ((F.mapComp' f₁.op.toLoc g.op.toLoc gf₁.op.toLoc ⋯).hom.toNatTrans.app x₁) ≫
+      (rho h g ((F.map f₁.op.toLoc).toFunctor.obj x₁)).hom ≫
+        (G.map g.op.toLoc).toFunctor.map ((h.app { as := op Y }).toFunctor.map φ) ≫
+          (G.map g.op.toLoc).toFunctor.map (rho h f₂ x₂).hom
+formal/KUOS/Architecture/DependentOriginationEtaV3.lean:962:4: error: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  simp only [pullHom, CategoryTheory.Functor.map_comp, Category.assoc,
+  ̵  ̵ ̵ ̵Iso.app_hom,
+  ̲  ̲ ̲ ̲Cat.Hom.toNatIso_hom, Cat.Hom.inv_hom_id_toNatTrans_app,
+  ̵  ̵ ̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵c̵o̵m̵p̵_̵i̵d̵,̵ ̵Iso.hom_inv_id_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KUOS.Architecture.DependentOriginationEtaV3.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedOfCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedRefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.alignedLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordUnit_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordMul_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordMul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordMul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordMul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseMate_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseMate_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.transportedTriangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.localizedPairTriangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.projectWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.liftedWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.vertexComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.edgeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.pathSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksFirst' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksSecond' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksGenerator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksClosure' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.tracksGenerated' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.holonomyNecessary' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.factorizationIffFlat' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.factorizationIffPathIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.flatChoiceIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.factorizationCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.nonfactorizationIffWitness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.octahedralWitness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_projects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.uniquePhysicalComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalKernelCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalFlagComparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.rho_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.rho_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.rho_pullHom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descObj' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descMapComm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descMapFaithful' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descMapFull' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descComparisonPaste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.cancelDescentPostcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.descentOfPointwise' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.stackOfPointwise' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.representativeLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.rawBetweenLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.stackBetweenLifts' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.stackLiftIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.exactIffRepresentative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.exactPresentationCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalLift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV3.physicalExactPresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
