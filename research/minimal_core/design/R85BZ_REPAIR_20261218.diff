@@ -1,0 +1,11 @@
+--- R85BZ_r1.lean
++++ R85BZ_r2.lean
+@@ -30,7 +30,7 @@
+   have le := Nat.mul_le_mul_left a lower
+   rw [Nat.add_mul] at h
+   simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
+-  rw [Nat.mul_left_comm b 28, Nat.mul_left_comm a 28]
++  rw [Nat.mul_left_comm b 28 u, Nat.mul_left_comm b 28 l, Nat.mul_left_comm a 28]
+   omega
+ 
+ -- b = Q - 1824. The common denominator of both new endpoints is immaterial.
