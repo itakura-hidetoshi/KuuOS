@@ -1,0 +1,20 @@
+--- R85BY_r1.lean
++++ R85BY_r2.lean
+@@ -82,7 +82,7 @@
+       222240*(a*c)+14816*(a*d)+480*(b*c)+32*(b*d) := by
+     rw [Nat.add_mul, Nat.mul_add, Nat.mul_add, ← Nat.add_assoc]
+     have t (i j u v : Nat) : i*u*(j*v) = (i*j)*(u*v) := by ac_rfl
+-    rw [t, t, Nat.mul_left_comm b 480, Nat.mul_left_comm b 32]
++    rw [t 463 480 a c, t 463 32 a d, Nat.mul_left_comm b 480, Nat.mul_left_comm b 32]
+   unfold lt at *
+   simp only [step, expand]
+   rw [Nat.mul_comm y.1 x.1, Nat.mul_comm y.2 x.2, Nat.mul_comm x.2 y.1, Nat.mul_comm y.2 x.1]
+@@ -90,7 +90,7 @@
+ 
+ theorem above (n : Nat) : lt (orbit 0) (orbit (n+1)) := by
+   induction n with
+-  | zero => decide
++  | zero => unfold lt; decide
+   | succ n ih =>
+     simp only [lt, orbit, step] at ih ⊢
+     omega
