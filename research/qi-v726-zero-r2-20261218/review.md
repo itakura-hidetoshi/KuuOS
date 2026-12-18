@@ -1,0 +1,3 @@
+Direct authorship on 310c5f25a8b825a9ee3e3f8ac21c8e1deb3c495b. Whole-library lexical review of 39475994f4890c69f9a97b793bc9314242811ba61680d53950793a782eaa2a6d for pseudofunctors, zero subbicategories and coherence. No novelty claim.
+Use V717Cancel, V716Natural, V724Include and V725Thin for pseudofunctoriality. Pinned Mathlib Pseudofunctor.comp supplies global composition. V720Iso recovers the invertible glue, V724Zero closes composition and V725 provides the coherence laws. Keep all directed 2-cells on zero objects. V722Closed obstructs local essential surjectivity into unrestricted data. No explicit pseudoinverse or hyperdescent claim.
+R2 anonymizes unused implicit binders in the two unitor fields. R1 artifact, log, source and exact diff verified by both jobs.
