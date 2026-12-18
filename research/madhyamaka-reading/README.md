@@ -349,3 +349,4 @@
 - 18.6：[我・無我の説示と目的・効果](readings/18-06.md)・[Lean単体検査](verification/18-06-lean-web-01.md)。
 - 18.7：[言表対象の止滅と認識の来歴](readings/18-07.md)・[Lean単体検査](verification/18-07-lean-web-01.md)。
 - 18.8：[評価基準の異なる四句と説示の働き](readings/18-08.md)・[Lean単体検査](verification/18-08-lean-web-01.md)。
+- 18.9：[教示と自知、障りを取り除くこと](readings/18-09.md)・[Lean単体検査](verification/18-09-lean-web-01.md)。
