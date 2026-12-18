@@ -1,0 +1,77 @@
+{
+  "archive_sha256": "3f74ddc1b31f93ecc2270bd80b12825ab7345f87f3566e227b15a6b7c1e745c7",
+  "archive_size": 937022196,
+  "proof_authority": false,
+  "run_attempt": 1,
+  "run_id": 50269622945,
+  "schema": "kuuos.verified-main-lean-project-cache.v1",
+  "scope": {
+    "entries": {
+      ".github/workflows/lean-certified-project-cache-v1.yml": [
+        "100644",
+        "blob",
+        "4bc374b690d7b10e99eae39bcf01a5d2c19e93cf"
+      ],
+      "formal": [
+        "040000",
+        "tree",
+        "06412700ca8abbbdd9c8979e2effb5a02a8acddb"
+      ],
+      "lake-manifest.json": [
+        "100644",
+        "blob",
+        "4b795033645fd37e42e67014abc3e0d5925a227c"
+      ],
+      "lakefile.toml": [
+        "100644",
+        "blob",
+        "947bac41f9535a7ba2ef03a93081cdfbc1b946f7"
+      ],
+      "lean": [
+        "040000",
+        "tree",
+        "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+      ],
+      "lean-toolchain": [
+        "100644",
+        "blob",
+        "6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+      ],
+      "scripts/bootstrap_pinned_lean_ci.sh": [
+        "100644",
+        "blob",
+        "434dae14bd0be17f16c0e61f7dd3c97db0cf0d4e"
+      ],
+      "scripts/build_lean4.sh": [
+        "100644",
+        "blob",
+        "1c486a631000c9e7fb542cfb8aee0af2ed961395"
+      ],
+      "scripts/ci_verified_lean_project_cache_v1.py": [
+        "100644",
+        "blob",
+        "c24aa71855ae15ed2f7a72a1fbd31d50f49f05be"
+      ]
+    },
+    "repository": "itakura-hidetoshi/KuuOS",
+    "runner": "ubuntu-24.04/Linux/X64",
+    "schema": "kuuos.verified-main-lean-project-cache.v1",
+    "strict_command": [
+      "lake",
+      "-KleanArgs=-DwarningAsError=true",
+      "-KleanArgs=-DsorryAsError=true",
+      "build",
+      "KuuOSFormal"
+    ]
+  },
+  "scope_digest": "481fe2b2f3ba9add23b095e990c07fbdd8324192d979567079fa9b7c36d53169",
+  "source_head": "8bb20edda75eb605c8dc6a62eed4ece97b34a5a0",
+  "strict_command": [
+    "lake",
+    "-KleanArgs=-DwarningAsError=true",
+    "-KleanArgs=-DsorryAsError=true",
+    "build",
+    "KuuOSFormal"
+  ],
+  "strict_log_sha256": "2c13ef6dc33145d3f0b88626ba5e5c002d8e48616d5843716e48337d98fe1655"
+}

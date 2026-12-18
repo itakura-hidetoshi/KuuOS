@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "dcba4eeea4e904b59cbbc34cd90bc8c26a5f28bcfaaf1e9f27c8bb0ec6be8acc",
+  "artifact": 17217713166,
+  "crc": "verified",
+  "digest": "sha256:f1cb450d0f80d63f0a55e2b95d1ca2de81c679ddad2789b74b102bbbb76bf0b4",
+  "entries": 17023,
+  "merge": "ba460ab1a8f108ab074440897788e74c1d611eaa",
+  "module_olean_in_archive": false,
+  "proof_authority": false,
+  "run": "50278079800",
+  "size": 941255726,
+  "source_sha256": "bfe2b4a755c145bc100c984993c61efb5b6898024c243a5cd2f05cec9ae07d0e",
+  "strict_log_sha256": "2204ae45fe38f0b77665de6b962595c7ad158dd2116d7e46596295edbd74d2bb"
+}
