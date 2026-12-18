@@ -1,0 +1,62 @@
+name: DO eta v7 R4 published archive readback
+on:
+  push:
+    branches: [validation/do-eta-v7-r4-published-cache-20261218]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify merged source, published ZIP, CRC, manifest and archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir records
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.parents[0].sha' | grep -x '3e82bd32fd1e9b01e0a752de40d0219a420e0a85'
+          gh api "repos/$GITHUB_REPOSITORY/contents/formal/KUOS/Architecture/DependentOriginationEtaV7.lean?ref=3e82bd32fd1e9b01e0a752de40d0219a420e0a85" -H "Accept: application/vnd.github.raw+json" > module.lean
+          test "$(git hash-object module.lean)" = '590cc23596240f982eaac1ec70a0f4462df41213'
+          echo "05cd1c95a155448ba446bdc763e264a6627479658fa71387e47d503752d59c68  module.lean" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226615203" > metadata.json
+          jq -e '.workflow_run.head_sha == "3e82bd32fd1e9b01e0a752de40d0219a420e0a85" and .workflow_run.id == 50294277651 and .id == 17226615203 and .digest == "sha256:2fda0edbeb62121adaa27b4a4849f1aa47702da2dbd864715c644923203fae55" and .size_in_bytes == 941255843 and .expired == false' metadata.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17226615203/zip" > project.zip
+          test "$(stat -c %s project.zip)" = 941255843
+          echo "2fda0edbeb62121adaa27b4a4849f1aa47702da2dbd864715c644923203fae55  project.zip" | sha256sum -c -
+          unzip -tq project.zip
+          python3 - <<'PY'
+          import sys,json,hashlib,zipfile,tarfile,os,shutil
+          from pathlib import Path
+          def digest(p):
+              h=hashlib.sha256()
+              with open(p,"rb") as f:
+                  for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+              return h.hexdigest()
+          m=json.load(open('metadata.json'))
+          with zipfile.ZipFile('project.zip') as z:
+              assert len(z.namelist())==3 and set(z.namelist())=={'manifest.json','build.tar.gz','strict.log'}
+              for n in z.namelist():
+                  with z.open(n) as src,open(n,'xb') as dst:shutil.copyfileobj(src,dst)
+          f=json.load(open('manifest.json'))
+          assert f['source_head']==m['workflow_run']['head_sha'] and str(f['run_id'])=='50294277651'
+          assert f['proof_authority'] is False
+          assert f['scope_digest']==hashlib.sha256(json.dumps(f['scope'],sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==m['name'].split('-')[-1]
+          assert f['archive_size']==Path('build.tar.gz').stat().st_size and digest('build.tar.gz')==f['archive_sha256']
+          assert digest('strict.log')==f['strict_log_sha256']=='30004bec14ce6d55ce16c1f518d15036e9990be3896697719123795d5c345ef9'
+          with tarfile.open('build.tar.gz','r|gz') as tar:
+              names=[i.name for i in tar]
+          assert len(names)==len(set(names)) and 'lib/lean/KuuOSFormal.olean' in names
+          shutil.copyfile('manifest.json','records/manifest.json')
+          data=dict(run=os.environ['GITHUB_RUN_ID'],merge=f['source_head'],source_sha256=digest('module.lean'),artifact=m['id'],digest=m['digest'],size=m['size_in_bytes'],archive_sha256=f['archive_sha256'],entries=len(names),crc='verified',module_olean_in_archive='lib/lean/KUOS/Architecture/DependentOriginationEtaV7.olean' in names,strict_log_sha256=f['strict_log_sha256'],proof_authority=False)
+          print(data)
+          Path('records/readback.json').write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v7-r4-readback-${{ github.run_id }}
+          path: records/
+          if-no-files-found: error
+          retention-days: 30
+
