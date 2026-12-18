@@ -370,3 +370,4 @@
 - 20.9：[因の移行、素材、形成物の識別](readings/20-09.md)・[Lean単体検査](verification/20-09-lean-web-01.md)。
 - 20.10：[因の停止、媒介、既生と観測](readings/20-10.md)・[Lean単体検査](verification/20-10-lean-web-01.md)。
 - 20.11：[果の特定、未見、実行と帰属](readings/20-11.md)・[Lean単体検査](verification/20-11-lean-web-01.md)。
+- 20.12：[過去因と過去果の固定軸、共在と来歴](readings/20-12.md)・[Lean単体検査](verification/20-12-lean-web-01.md)。
