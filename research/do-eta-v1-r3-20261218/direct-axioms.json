@@ -1,0 +1,152 @@
+{
+  "admissible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "colouredObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "colouredSubterminal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "faceAtlas": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "faceMaximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "factorUniqueIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "imageEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalCollapse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalConstantCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalConstantFails": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalFF": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalFactor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalHigher": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalNoGo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalRepresentation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalSiteRepresentation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "positiveOutside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preserving": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "relativeRepresentation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictRealize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionFullyFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sheafTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sheafTestClosed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "subterminalDescent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unrestrictedCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "zeroFibre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "kuuos.do.eta.relative.evidence.v1",
+  "origin": "direct",
+  "repo": "itakura-hidetoshi/KuuOS",
+  "base": "8a299d26a5edb14018fe474411c7c8738ad66188",
+  "source": "formal/KUOS/Architecture/DependentOriginationEtaV1.lean",
+  "proposal": "7fcf1c3bd4abdd881c10343a2169510e8bd3d3ba",
+  "blob": "d4b89a2cee4af1640ca2b6112bfa67dd3f4ab4d8",
+  "evidence_run": 50226671238,
+  "receipt_digest": "6c4e33b697e8341bba1647399b0e605e41c23b41e5222e9576a6f44657e9261f",
+  "receipt_sha256": "0a9c817c9c188219037cdb71a57f14b085014b99d0dd37cdee73e8226ce987d2",
+  "closure_sha256": "dd279a33318c82b0ee98239f7c03878ff85de0a58888447ec7453b2ace5b78bd",
+  "closure_lines": 7727,
+  "forbidden_matches": 0,
+  "archives": [
+    {
+      "id": 17194356467,
+      "head": "8f51f8612fb57cdb58d17f9e72d7204d82c12f41",
+      "name": "do-eta-v1-r1-20261218-sandbox-50221526539-1",
+      "bytes": 154261,
+      "digest": "sha256:a9c9ec622f041fdbde5949a94a8b8bc71e634a7d65e45e4d587a1a7d11d371e0",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17195791232,
+      "head": "cdb2dab8309fbd17d4cb2aa2a8d7ab271c97cb57",
+      "name": "do-eta-v1-r2-20261218-independent-50222327187-1",
+      "bytes": 487111,
+      "digest": "sha256:6af799e609e7cb7c29df0ebcda809484e72a80e207198e6cd8eee6616f451e84",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17193948022,
+      "head": "cdb2dab8309fbd17d4cb2aa2a8d7ab271c97cb57",
+      "name": "do-eta-v1-r2-20261218-sandbox-50222327187-1",
+      "bytes": 471463,
+      "digest": "sha256:fe85307872a52dee22a5c0c90ecbde3f5bc292936d046750e1c261937f1949d9",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17196650831,
+      "head": "7fcf1c3bd4abdd881c10343a2169510e8bd3d3ba",
+      "name": "do-eta-v1-r3-20261218-sandbox-50226671238-1",
+      "bytes": 473678,
+      "digest": "sha256:9046731e76b534c3fe973dbe7906127f4eca4021bd18862265b9b98ea2aca320",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17197245498,
+      "head": "7fcf1c3bd4abdd881c10343a2169510e8bd3d3ba",
+      "name": "do-eta-v1-r3-20261218-independent-50226671238-1",
+      "bytes": 940160,
+      "digest": "sha256:836c0085af7220ac2c862395548c7847543cb1f8b2d62661092a3932bd19429c",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17197505438,
+      "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+      "name": "audit-summary-50226724977-1",
+      "bytes": 7256,
+      "digest": "sha256:3e2b4402df8686d2bb4f9a307919db83646ccd106a22edfd17c012657a725197",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17196919340,
+      "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+      "name": "audit-check-lean-formal-50226724977-1",
+      "bytes": 116377,
+      "digest": "sha256:f99a1b6dfebb8be683bd708cb273a09cb5daf516017d69861895dce0c22b6fcb",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17196545294,
+      "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+      "name": "audit-check-kuu-independent-foundation-50226724977-1",
+      "bytes": 25000,
+      "digest": "sha256:40adfe27e6d5ea2cb7eb34cb50ea62d15d67104742d2565271cfd83d58986435",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17196356239,
+      "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+      "name": "audit-selection-50226724977-1",
+      "bytes": 5145,
+      "digest": "sha256:53969eb9ffebc37e699611dd68638bd406286692e0ef874542b4d705b4d7cbbc",
+      "zip_crc_verified": true
+    },
+    {
+      "id": 17196026170,
+      "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+      "name": "audit-check-workflow-integrity-50226724977-1",
+      "bytes": 919,
+      "digest": "sha256:3721699b4d501e0ecd7bc311c5bb5a8187e15bd06fe41ccbb8540c3cb82d8114",
+      "zip_crc_verified": true
+    }
+  ],
+  "same_records": [
+    "base.txt",
+    "candidate-blob.txt",
+    "candidate.lean",
+    "closure.txt",
+    "direct-axioms.json",
+    "direct-receipt.json",
+    "lean-version.log",
+    "locked-dependencies.json",
+    "parent.lean",
+    "proposal.txt"
+  ],
+  "unrestricted_general_construction": false,
+  "independently_checked": true,
+  "pr": 3806,
+  "integration_base": "bac4e07bd2f0369bcaa1dfab9b4f5ec57e3a63d8",
+  "head": "82e1756d71abadb38cf469052d698f1f1f64a1dd",
+  "test_merge": "96952dafac249f26c2ac00ca1c0d1c972c51fd90",
+  "governance": 50226724977
+}

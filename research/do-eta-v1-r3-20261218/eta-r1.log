@@ -1,0 +1,131 @@
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:52:15: error: Application type mismatch: The argument
+  ObjectProperty.isoMk ?m.107
+has type
+  (ObjectProperty.FullSubcategory.obj ?m.108 ≅ ObjectProperty.FullSubcategory.obj ?m.109) → (?m.108 ≅ ?m.109)
+but is expected to have type
+  L.obj x ≅ e
+in the application
+  Nonempty.intro (ObjectProperty.isoMk ?m.107)
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:53:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  L.IsEquivalence
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:64:2: error: Type mismatch
+  isoWhiskerRight (T.isoWhiskerLeft L.counitIso) H.ι
+has type
+  comp.{v, vE, vE, u, uE, uE} (T ⋙ L.inverse ⋙ L.functor) H.ι ≅ (T ⋙ 𝟭 H.FullSubcategory) ⋙ H.ι
+but is expected to have type
+  comp.{v, vX, vE, u, uX, uE} (T ⋙ L.inverse) R ≅ F
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:95:86: error: unexpected token 'include'; expected 'lemma'
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:138:73: error: unexpected token 'include'; expected 'lemma'
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:156:73: error: Application type mismatch: The argument
+  Iso.refl ?m.250
+has type
+  ?m.250 ≅ ?m.250
+but is expected to have type
+  (imageEquivalence (restrictRealize η R) (restrictionFullyFaithful W η R ff) (admissible W H J) hi).functor ⋙
+      (admissible W H J).ι ≅
+    restrictRealize η R
+in the application
+  Nonempty.intro (Iso.refl ?m.250)
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:162:31: error: Application type mismatch: The argument
+  (opOpEquivalence C).inverse
+has type
+  C ⥤ Cᵒᵖᵒᵖ
+but is expected to have type
+  Cᵒᵖᵒᵖ ⥤ C
+in the application
+  (opOpEquivalence C).inverse.comp
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:167:64: error: Application type mismatch: The argument
+  h
+has type
+  sheafTest T E X✝
+but is expected to have type
+  Presheaf.IsSheaf T ?m.44
+in the application
+  (Presheaf.isSheaf_of_iso_iff ?m.60).mp h
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:167:13: error: Application type mismatch: The argument
+  (opOpEquivalence C).inverse.isoWhiskerLeft ?m.59
+has type
+  (opOpEquivalence C).inverse ⋙ ?m.57 ≅ (opOpEquivalence C).inverse ⋙ ?m.58
+but is expected to have type
+  ?m.44 ≅ ?m.45
+in the application
+  Presheaf.isSheaf_of_iso_iff ((opOpEquivalence C).inverse.isoWhiskerLeft ?m.59)
+formal/KUOS/Architecture/DependentOriginationEtaV1.lean:247:41: error: Application type mismatch: The argument
+  L
+has type
+  C ⥤ D
+but is expected to have type
+  Cᵒᵖᵒᵖ ⥤ D
+in the application
+  L.comp
+'KUOS.Architecture.DependentOriginationEtaV1.imageEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.liftDiagram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.restrictRealize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.restrictionFullyFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.restrictionImage' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.restrictionUnique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.factorUniqueIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.relativeRepresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.unrestrictedCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.sheafTest' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.sheafTestClosed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.zeroFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalFF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalRepresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalFactor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.positiveOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalSiteRepresentation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.colouredObstruction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.faceAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.faceMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalConstantFails' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV1.physicalNoGo' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

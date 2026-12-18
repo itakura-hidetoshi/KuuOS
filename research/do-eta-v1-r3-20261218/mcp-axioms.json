@@ -1,0 +1,87 @@
+{
+  "colouredObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "colouredSubterminal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "faceMaximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "factorUniqueIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "liftDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalCollapse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalConstantCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalConstantFails": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalFactor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalHigher": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalNoGo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "positiveOutside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "restrictionUnique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "subterminalDescent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unrestrictedCriterion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

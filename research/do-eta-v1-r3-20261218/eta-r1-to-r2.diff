@@ -1,0 +1,178 @@
+--- R1
++++ R2
+@@ -49,7 +49,8 @@
+     constructor
+     intro e
+     obtain ⟨x, ⟨i⟩⟩ := (image e.obj).mpr e.property
+-    exact ⟨x, ⟨ObjectProperty.isoMk i⟩⟩
++    exact ⟨x, ⟨H.isoMk (X := L.obj x) (Y := e) i⟩⟩
++  letI : L.IsEquivalence := {}
+   exact L.asEquivalence
+ 
+ /-- Independently lift the whole diagram. Object choices alone do not define
+@@ -92,7 +93,7 @@
+       exact ff.isIso_of_isIso_map (G.map f)
+     exact ⟨Localization.lift G hG η, ⟨isoWhiskerRight (Localization.fac G hG η) R ≪≫ i⟩⟩
+ 
+-/-- A prescribed comparison admits exactly one lift, also for noninvertible arrows. -/
++/- A prescribed comparison admits exactly one lift, also for noninvertible arrows. -/
+ include W ff in
+ theorem restrictionUnique {K L : D ⥤ X}
+     (τ : (restrictRealize η R).obj K ⟶ (restrictRealize η R).obj L) :
+@@ -134,7 +135,7 @@
+     obtain ⟨K, ⟨i⟩⟩ := (restrictionImage W η R hR H hH F).mpr ⟨hw, hh⟩
+     exact ⟨⟨K, J.prop_of_iso i.symm hj⟩, ⟨i⟩⟩
+ 
+-/-- Unrestricted functors work exactly when every composite passes J.
++/- Unrestricted functors work exactly when every composite passes J.
+ The equivalence must be implemented by restriction, up to natural iso. -/
+ include ff image in
+ theorem unrestrictedCriterion :
+@@ -159,12 +160,12 @@
+ variance correction. J is a genuine Grothendieck topology. -/
+ def sheafTest (T : GrothendieckTopology Cᵒᵖ) (Y : Type uE) [Category.{vE} Y] :
+     ObjectProperty (C ⥤ Y) :=
+-  fun F => Presheaf.IsSheaf T ((opOpEquivalence C).inverse ⋙ F)
++  fun F => Presheaf.IsSheaf T ((opOpEquivalence C).functor ⋙ F)
+ 
+ instance sheafTestClosed (T : GrothendieckTopology Cᵒᵖ) :
+     (sheafTest T E).IsClosedUnderIsomorphisms where
+   of_iso i h := (Presheaf.isSheaf_of_iso_iff
+-    (J := T) (isoWhiskerLeft (opOpEquivalence C).inverse i)).mp h
++    (J := T) (isoWhiskerLeft (opOpEquivalence C).functor i)).mp h
+ 
+ section PhysicalFibres
+ variable {a b : Fin 9} (A B : SelectedV688Vertex a b)
+@@ -244,7 +245,7 @@
+     (i j : A.Index c) (diff : colour i ≠ colour j) (L : C ⥤ D) :
+     ¬ sheafTest A.generatedTopology (Type 0) (L ⋙ (Functor.const D).obj Bool) := by
+   intro h
+-  let P := (opOpEquivalence C).inverse ⋙ L ⋙ (Functor.const D).obj Bool
++  let P := (opOpEquivalence C).functor ⋙ L ⋙ (Functor.const D).obj Bool
+   have hp : Presheaf.IsSheaf A.generatedTopology P := h
+   have hs : Presieve.IsSheafFor P (A.presieveAt (op c)) :=
+     (Presieve.isSheafFor_iff_generate (P := P) _).mpr
+@@ -298,6 +299,113 @@
+   exact physicalConstantFails L ((sheafTest faceAtlas.generatedTopology (Type 0)).prop_of_iso
+     (i.app K) (requiresJ _ (e.functor.obj K).property))
+ 
++/-- In any target, two monic restriction legs in different colour classes
++force the value at the root to be subterminal. -/
++theorem colouredSubterminal (A : RefinementAtlas C) (c : C)
++    (colour : A.Index c → Bool)
++    (compat : ∀ i j (z : C), (A.chart c i ⟶ z) → (A.chart c j ⟶ z) → colour i = colour j)
++    (i j : A.Index c) (diff : colour i ≠ colour j)
++    (F : C ⥤ E) (h : sheafTest A.generatedTopology E F)
++    [Mono (F.map (A.toChart c i))] [Mono (F.map (A.toChart c j))] :
++    IsSubterminal (F.obj c) := by
++  intro Z x y
++  let b (k : A.Index c) : Z ⟶ F.obj c := if colour k = colour i then x else y
++  have hp : Presheaf.IsSheaf A.generatedTopology ((opOpEquivalence C).functor ⋙ F) := h
++  obtain ⟨t, ht, _⟩ := hp.existsUnique_amalgamation_ofArrows
++    (S := op c) (I := A.Index c) (X := fun k => op (A.chart c k)) (fun k => (A.toChart c k).op)
++    (A.generate_presieveAt_mem_generatedTopology (op c))
++    (fun k => b k ≫ F.map (A.toChart c k)) (by
++      intro U r s f g w
++      have hw : A.toChart c r ≫ f.unop = A.toChart c s ≫ g.unop := by
++        simpa using congrArg Quiver.Hom.unop w
++      have hb : b r = b s := by unfold b; rw [compat r s (unop U) f.unop g.unop]
++      change (b r ≫ F.map (A.toChart c r)) ≫ F.map f.unop =
++        (b s ≫ F.map (A.toChart c s)) ≫ F.map g.unop
++      rw [Category.assoc, Category.assoc, ← F.map_comp, ← F.map_comp, hw, hb])
++  have h1 : t = b i := (cancel_mono (F.map (A.toChart c i))).mp (ht i)
++  have h2 : t = b j := (cancel_mono (F.map (A.toChart c j))).mp (ht j)
++  simpa [b, Ne.symm diff] using h1.symm.trans h2
++
++/-- All 182 sites, via the same connectivity argument as path shape descent. -/
++theorem physicalCollapse (F : Site ⥤ E)
++    (hw : (⊤ : MorphismProperty Site).IsInvertedBy F)
++    (hj : sheafTest faceAtlas.generatedTopology E F) (s : Site) :
++    IsSubterminal (F.obj s) := by
++  let a : AroundEdge := ⟨.north, .s0⟩
++  let e := Site.edge (.around a)
++  letI : IsIso (F.map (faceAtlas.toChart e false)) := hw _ trivial
++  letI : IsIso (F.map (faceAtlas.toChart e true)) := hw _ trivial
++  have root : IsSubterminal (F.obj e) := by
++    refine colouredSubterminal faceAtlas e (fun k => k) ?_ false true (by decide) F hj
++    intro i j z f g
++    have p := faceMaximal (p := faceAt (.around a) i) f
++    have q := faceMaximal (p := faceAt (.around a) j) g
++    have eq := p.symm.trans q
++    cases i <;> cases j <;> first | rfl | cases eq
++  let L : Site → Prop := fun t => IsSubterminal (F.obj t)
++  have step : ∀ t u : Site, t ≤ u → L t = L u := by
++    intro t u h
++    let f := F.map (homOfLE h)
++    letI : IsIso f := hw (homOfLE h) trivial
++    apply propext
++    constructor
++    · intro p Z x y
++      exact (cancel_mono (CategoryTheory.inv f)).mp (p _ _)
++    · intro p Z x y
++      exact (cancel_mono f).mp (p _ _)
++  exact (KUOS.Architecture.QiC60SharedEdgeV707.selectedV707Constant L step e s).mp root
++
++/-- Subterminal values and descent for the corresponding constants suffice,
++including in the presence of empty covering sieves. -/
++theorem subterminalDescent (T : GrothendieckTopology Cᵒᵖ) (F : C ⥤ E)
++    (hw : (⊤ : MorphismProperty C).IsInvertedBy F)
++    (hs : ∀ c, IsSubterminal (F.obj c))
++    (hc : ∀ c, sheafTest T E ((Functor.const C).obj (F.obj c))) : sheafTest T E F := by
++  intro Z c S hS x _
++  let P := (opOpEquivalence C).functor ⋙ (Functor.const C).obj (F.obj c.unop)
++  have hp : Presieve.IsSheafFor (P ⋙ coyoneda.obj (op Z)) S.arrows :=
++    hc c.unop Z S hS
++  let y : Presieve.FamilyOfElements (P ⋙ coyoneda.obj (op Z)) S.arrows := by
++    intro u f hf
++    letI : IsIso (F.map f.unop) := hw f.unop trivial
++    exact (x f hf : Z ⟶ F.obj (unop u)) ≫ CategoryTheory.inv (F.map f.unop)
++  obtain ⟨t, _, _⟩ := hp y (by
++    intro _ _ _ _ _ _ _ _ _ _
++    exact hs c.unop _ _)
++  refine ⟨t, ?_, ?_⟩
++  · intro u _ _
++    exact hs u.unop _ _
++  · intro _ _
++    exact hs c.unop _ _
++
++/-- For this physical site and W = top, testing every localized diagram
++is equivalent to testing constants. No assumptions on the size of X. -/
++theorem physicalConstantCriterion (L : Site ⥤ D)
++    (hw : (⊤ : MorphismProperty Site).IsInvertedBy L) :
++    (∀ K : D ⥤ X, sheafTest faceAtlas.generatedTopology E ((L ⋙ K) ⋙ R)) ↔
++      ∀ x : X, sheafTest faceAtlas.generatedTopology E ((Functor.const Site).obj (R.obj x)) := by
++  constructor
++  · intro h x
++    let K := (Functor.const D).obj x
++    let i : ((L ⋙ K) ⋙ R) ≅ (Functor.const Site).obj (R.obj x) :=
++      NatIso.ofComponents (fun _ => Iso.refl _) (by
++        intro c d f
++        change R.map (𝟙 x) ≫ 𝟙 _ = 𝟙 _ ≫ 𝟙 _
++        rw [R.map_id])
++    exact (sheafTest faceAtlas.generatedTopology E).prop_of_iso i (h K)
++  · intro h K
++    let F := (L ⋙ K) ⋙ R
++    have w : (⊤ : MorphismProperty Site).IsInvertedBy F :=
++      MorphismProperty.IsInvertedBy.of_comp _ L hw (K ⋙ R)
++    refine subterminalDescent _ F w ?_ (fun c => h (K.obj (L.obj c)))
++    intro c
++    let U := (Functor.const Site).obj (F.obj c)
++    have hu : (⊤ : MorphismProperty Site).IsInvertedBy U := by
++      intro i j f _
++      change IsIso (𝟙 (F.obj c))
++      infer_instance
++    exact physicalCollapse U hu (h (K.obj (L.obj c))) c
++
+ #print axioms imageEquivalence
+ #print axioms liftDiagram
+ #print axioms restrictRealize
+@@ -324,5 +432,9 @@
+ #print axioms faceMaximal
+ #print axioms physicalConstantFails
+ #print axioms physicalNoGo
++#print axioms colouredSubterminal
++#print axioms physicalCollapse
++#print axioms subterminalDescent
++#print axioms physicalConstantCriterion
+ end
+ end KUOS.Architecture.DependentOriginationEtaV1

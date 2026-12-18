@@ -1,0 +1,7 @@
+{
+  ".lake/build/lib/lean/KUOS/Architecture/QiC60PositiveDescentV7_22.olean": "c0a279a92c2a0c56a6e38457c7391415625fbfceb272bdc4565766c6d7caaa88",
+  "formal/KUOS/Architecture/DependentOriginationEtaV1.lean": "cd28d1d35def5248f84559504688861495be37e9f7a5d05e615cb4d89a638631",
+  "formal/KUOS/Architecture/QiC60PositiveDescentV7_22.lean": "945135f75f69e662483a75cd4922d4a8693d85d421dd22f1a66580087cf3103b",
+  "lake-manifest.json": "c9b03df11cd9d0d648518e4b921ceec3f6385c644649d2fc4b04aaeb4d12486f",
+  "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+}

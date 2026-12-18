@@ -1,0 +1,268 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 30,
+  "axioms": {
+    "admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "colouredObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "colouredSubterminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "faceAtlas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "faceMaximal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorUniqueIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCollapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalConstantCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalConstantFails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalFF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalHigher": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalNoGo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRepresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalSiteRepresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "positiveOutside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preserving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "relativeRepresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictRealize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFullyFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sheafTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sheafTestClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "subterminalDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unrestrictedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zeroFibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "8a299d26a5edb14018fe474411c7c8738ad66188",
+  "candidate_blob": "d4b89a2cee4af1640ca2b6112bfa67dd3f4ab4d8",
+  "candidate_head": "7fcf1c3bd4abdd881c10343a2169510e8bd3d3ba",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "1518333663eda956f3f6e05e35f08efad698fffd4c9c2f4fdbd4324ab0873346",
+    "candidate-blob.txt": "024d5990c004374a539f8971043e644c6c19d7196f2e7c969e27892d3052945a",
+    "candidate.lean": "cd28d1d35def5248f84559504688861495be37e9f7a5d05e615cb4d89a638631",
+    "closure.txt": "dd279a33318c82b0ee98239f7c03878ff85de0a58888447ec7453b2ace5b78bd",
+    "direct-axioms.json": "862edfa48c9f17ead6a29c2dbec1f3021b3ad43f2e0ac78e42549a2c11c2ec9c",
+    "direct-receipt.json": "9613539fdadf9c18dd172e4dcc0d105a69ec548a8c09bbd3b561d4a67a804bc7",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "945135f75f69e662483a75cd4922d4a8693d85d421dd22f1a66580087cf3103b",
+    "proposal.txt": "f7a08534e154a86754d4464ccd81a7bb8454a6b1ba153e9e0fab0353211cb23c"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000451773,
+  "mcp_axioms": {
+    "colouredObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "colouredSubterminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "faceMaximal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorUniqueIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCollapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalConstantCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalConstantFails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalHigher": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalNoGo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "positiveOutside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "subterminalDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unrestrictedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "6c4e33b697e8341bba1647399b0e605e41c23b41e5222e9576a6f44657e9261f",
+  "relative_representation_direct_lean": true,
+  "sandbox_runner": 1000451768,
+  "sandbox_zip_sha256": "9046731e76b534c3fe973dbe7906127f4eca4021bd18862265b9b98ea2aca320",
+  "source_sha256": "cd28d1d35def5248f84559504688861495be37e9f7a5d05e615cb4d89a638631",
+  "status": "DO_ETA_R3_INDEPENDENT_GREEN"
+}
