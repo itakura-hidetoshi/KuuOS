@@ -1,0 +1,101 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:14424f2be50d7c1286b6092e00799b8829abc19304b7c263b21174246ccbd134",
+      "id": 17212165222,
+      "name": "do-eta-v5-r1-20261218-sandbox-50262422978-1",
+      "size_in_bytes": 46619,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v5-r1-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "0ef1cd95e332810961d69ce0348ef63fbf460b17",
+        "id": 50262422978,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:ba718112c9753269c873e840f0748f698a8de618930f89b4f8ab3af58dd5988d",
+      "id": 17211936479,
+      "name": "do-eta-v5-r2-20261218-sandbox-50263475554-1",
+      "size_in_bytes": 64651,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v5-r2-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "b848917ceb645eae3ac1c5cf65ccc92b3167eb2b",
+        "id": 50263475554,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:9e91563fe3f6309da124df30a93e3127e894168afc843123b1bc77b50b3e1c24",
+      "id": 17211937275,
+      "name": "do-eta-v5-r3-20261218-sandbox-50264389072-1",
+      "size_in_bytes": 96158,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v5-r3-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "ae74068a12149ab8ab1d125e89612ef3d471e508",
+        "id": 50264389072,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:f0dde336053fe62298264e51f0df4d6c21354d49dd7d7865f94731c59e6e4db5",
+      "id": 17213950455,
+      "name": "do-eta-v5-r4-20261218-independent-50265477969-1",
+      "size_in_bytes": 4711042,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v5-r4-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "5a11cefa269d8be548ab07f3da2c556a957e5c0e",
+        "id": 50265477969,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:88fabb0cd2fcaa2769cac72c6fcc6cdba7698d56bb3f1b0e4bb72e34dc030c33",
+      "id": 17212342449,
+      "name": "do-eta-v5-r4-20261218-sandbox-50265477969-1",
+      "size_in_bytes": 2349645,
+      "workflow_run": {
+        "head_branch": "validation/do-eta-v5-r4-20261218",
+        "head_repository_id": 1235298309,
+        "head_sha": "5a11cefa269d8be548ab07f3da2c556a957e5c0e",
+        "id": 50265477969,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "base": "8e8087401022f88094334acf96b644c1d3e9dbb2",
+  "blob": "96c81250a2e08d57523c373555b91ceb50fa4790",
+  "closure_count": 7523,
+  "closure_sha256": "ce417a2683d7702bdc3bbbcef43fa39180ff60284d9dda0e85781aa9091d6215",
+  "commits": {
+    "1": "0ef1cd95e332810961d69ce0348ef63fbf460b17",
+    "2": "b848917ceb645eae3ac1c5cf65ccc92b3167eb2b",
+    "3": "ae74068a12149ab8ab1d125e89612ef3d471e508",
+    "4": "5a11cefa269d8be548ab07f3da2c556a957e5c0e"
+  },
+  "declarations": 144,
+  "exact_members": 11,
+  "forbidden": 0,
+  "formal": "bd2a095e1aef657440b8150a0f4abe65ad0790f8",
+  "formal_parent": "2f3b8d5d0dd29fa67b6df4eff6291574bf5c423a",
+  "mcp": 55,
+  "other_changes_since_base": [
+    [
+      "formal/KUOS/Architecture/QiC60ZeroDescentV7_26.lean",
+      "added",
+      "8b09991cfc14981f949efe74907d420380ab7823"
+    ]
+  ],
+  "pr": 3813,
+  "r": 4,
+  "receipt": "cb6feb1f5af8c45a38c04c5f9b828cc313856d7fad9f7f80230e9baeffa2eb9b",
+  "runners": [
+    1000451966,
+    1000451982
+  ],
+  "source_sha256": "893a12e09f2158995e4e7e7a629df2d5841b80927544bf4b53fc0bdaf6344c9d",
+  "zip_crc": "verified"
+}

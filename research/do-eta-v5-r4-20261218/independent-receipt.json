@@ -1,0 +1,1009 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 144,
+  "axioms": {
+    "ExtendsAlongEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysicalDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TensorHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Term": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "backLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coYonedaStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coYonedaStrong_isEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentWeightedRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneCrossLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneCrossRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneFibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conePostComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conePostUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTargetComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTargetExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTargetUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "covariantHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "crossLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "crossLeg_left_assoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descendTerm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descendTerm_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descendTerm_ext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "detectEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "discretePseudoEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "doubleOp": [
+      "propext"
+    ],
+    "evalPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evalTerm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionIffFactorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionIffFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flatWeightedRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homArrowCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homArrowCell_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homOp": [
+      "propext"
+    ],
+    "homOpCell": [
+      "propext"
+    ],
+    "homPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homPreIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homReverseAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedDiagram_mapComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedDiagram_mapId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLeg_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLeg_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noExtensionIffWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryCompEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoYoneda": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherentRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionAtEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionByImages": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionFlag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRecoveryAtIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTestDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWeightedRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "postCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "postDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pseudoAssocEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pseudoDataEq": [],
+    "pt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeFunctor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeRestrictCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeRestrictMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeReverseSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryAtEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCoYoneda": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCoYoneda_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusionPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusionPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusionPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repTensorEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repTensorEquivalence_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repTensorEquivalence_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictFunctor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeightAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_post": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCompositeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnitSquare": [
+      "Quot.sound"
+    ],
+    "rightLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sendAdjointEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtensionAtNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtensionAtPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_compositor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_ext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_induction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "termClass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tested": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "undoDoubleOpposite": [
+      "propext"
+    ],
+    "undoReversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unrestrictEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightCounitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightStrong_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightUnitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "8e8087401022f88094334acf96b644c1d3e9dbb2",
+  "candidate_blob": "96c81250a2e08d57523c373555b91ceb50fa4790",
+  "candidate_head": "5a11cefa269d8be548ab07f3da2c556a957e5c0e",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "bf25d342b94462c97eb3591accb0d42282e11a33c76d36224b86caf645e4b633",
+    "candidate-blob.txt": "5e89206016b2cecff946d43fe10d66663a9ad3e7f9eb7d201189335eda4190a1",
+    "candidate.lean": "893a12e09f2158995e4e7e7a629df2d5841b80927544bf4b53fc0bdaf6344c9d",
+    "closure.txt": "ce417a2683d7702bdc3bbbcef43fa39180ff60284d9dda0e85781aa9091d6215",
+    "direct-axioms.json": "9e102a1214f2cd5fa0a006fe8a279fc910162d7f8adb2caa729f9c8cfa96b61d",
+    "direct-receipt.json": "25060b8c724c95c0abbd87a80f24acf2a5afc8349aef9c192b103ce68afbba79",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+    "parents.json": "e90e4a559e8bcc25a403cef3de4e2a749373fadebb16c6ec69da1b0ec70e4565",
+    "proposal.txt": "06798281ab8c6fbcc5047152d031d955918c6516b6b2fcc8e66275cd5238f087"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000451982,
+  "mcp_axioms": {
+    "coYonedaStrong_isEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTargetExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "crossLeg_left_assoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descendTerm_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descendTerm_ext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "discretePseudoEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionIffFactorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionIffFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homArrowCell_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homReverseAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedDiagram_mapComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedDiagram_mapId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLeg_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLeg_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noExtensionIffWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinaryCompEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionByImages": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionFlag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pseudoAssocEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pseudoDataEq": [],
+    "realizeRestrictCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeRestrictMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realizeReverseSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "realize_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCoYoneda_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusionPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repInclusionPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repTensorEquivalence_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repTensorEquivalence_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictPost_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictWeight_post": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCompositeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnitSquare": [
+      "Quot.sound"
+    ],
+    "tensorLeftMap_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_cross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorLeftMap_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_compositor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_ext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_induction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensor_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "undoReversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightStrong_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "cb6feb1f5af8c45a38c04c5f9b828cc313856d7fad9f7f80230e9baeffa2eb9b",
+  "sandbox_runner": 1000451966,
+  "sandbox_zip_sha256": "88fabb0cd2fcaa2769cac72c6fcc6cdba7698d56bb3f1b0e4bb72e34dc030c33",
+  "source_sha256": "893a12e09f2158995e4e7e7a629df2d5841b80927544bf4b53fc0bdaf6344c9d",
+  "status": "DO_ETA_V5_R4_INDEPENDENT_GREEN",
+  "weighted_bicolimit_direct_lean": true
+}

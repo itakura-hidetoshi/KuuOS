@@ -1,0 +1,9 @@
+{
+  ".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV4.olean": "e9f88c1225dec1e7bd10b534c08958a960ccd621e68762f01360895670e5214d",
+  ".lake/build/lib/lean/KUOS/DependentOriginationStrongTransModificationPrecompositionV5_61.olean": "e8ed02c77624247de47f79217dad4fb9441155d31f5cd6a9447c55f7782881c7",
+  "formal/KUOS/Architecture/DependentOriginationEtaV4.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+  "formal/KUOS/Architecture/DependentOriginationEtaV5.lean": "893a12e09f2158995e4e7e7a629df2d5841b80927544bf4b53fc0bdaf6344c9d",
+  "formal/KUOS/DependentOriginationStrongTransModificationPrecompositionV5_61.lean": "f6d4d826ef011b018b1cb772a230dbf11183fa7e56e70ee3345261f8133b61ef",
+  "lake-manifest.json": "c9b03df11cd9d0d648518e4b921ceec3f6385c644649d2fc4b04aaeb4d12486f",
+  "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+}

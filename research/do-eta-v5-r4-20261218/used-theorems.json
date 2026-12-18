@@ -1,0 +1,38 @@
+{
+  "repEquivalence": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV4 KUOS.Architecture.DependentOriginationEtaV4.repEquivalence"
+  ],
+  "physicalEta": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV4 KUOS.Architecture.DependentOriginationEtaV4.physicalEta"
+  ],
+  "physicalLift": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalLift"
+  ],
+  "physicalKernelCriterion": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalKernelCriterion"
+  ],
+  "representativeLift": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.representativeLift"
+  ],
+  "physicalFlagImage": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV4 KUOS.Architecture.DependentOriginationEtaV4.physicalFlagImage"
+  ],
+  "physicalWord_surjective": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.physicalWord_surjective"
+  ],
+  "allLocalizationArrows_isIso_of_sourceComplements": [
+    "DEP KUOS.DependentOriginationSourceComplementsGroupoidV3_57 KUOS.DependentOriginationSourceComplementsGroupoidV3_57.allLocalizationArrows_isIso_of_sourceComplements"
+  ],
+  "pointwiseComparisonToCoherentEquivalence": [
+    "DEP KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34 KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.pointwiseComparisonToCoherentEquivalence"
+  ],
+  "stackNerveEquivalence": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV4 KUOS.Architecture.DependentOriginationEtaV4.stackNerveEquivalence"
+  ],
+  "factorizationCriterion": [
+    "DEP KUOS.Architecture.DependentOriginationEtaV3 KUOS.Architecture.DependentOriginationEtaV3.factorizationCriterion"
+  ],
+  "KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61.StrongTransPrecomposition.strongTrans": [
+    "DEP KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61 KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61.StrongTransPrecomposition.strongTrans"
+  ]
+}

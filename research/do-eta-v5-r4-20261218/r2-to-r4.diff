@@ -1,0 +1,534 @@
+--- R2
++++ R4
+@@ -1,4 +1,5 @@
+ import KUOS.Architecture.DependentOriginationEtaV4
++import KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61
+ 
+ /-!
+ # Small Cat-weighted bicolimits over an ordinary index category
+@@ -1195,7 +1196,8 @@
+   refine NatIso.ofComponents (fun s => Iso.refl s) ?_
+   intro s t p
+   change (tensorLeftMap G (𝟙 X)).map p ≫ 𝟙 t = 𝟙 s ≫ p
+-  rw [Category.comp_id, Category.id_comp, tensorLeftMap_id]
++  exact (Category.comp_id ((tensorLeftMap G (𝟙 X)).map p)).trans
++    ((tensorLeftMap_id G X p).trans (Category.id_comp p).symm)
+ 
+ def tensorLeftComp (F : X ⟶ Y) (K : Y ⟶ Z) :
+     tensorLeftMap G (F ≫ K) ≅ tensorLeftMap G F ⋙ tensorLeftMap G K := by
+@@ -1587,6 +1589,479 @@
+   physicalWeightedRecovery S D k s
+ end ExtensionOnStacks
+ 
++section CoYonedaPrecomposition
++
++open KUOS.Architecture.DependentOriginationEtaV4
++universe uCoY
++
++/-- Move a covariant fibre arrow across a balancing constraint. -/
++theorem crossLeg_left_assoc {I : Type uCoY} [Category.{uCoY} I]
++    (X : Pseudofunctor (LocallyDiscrete I) Cat.{uCoY,uCoY})
++    (G : Pseudofunctor (LocallyDiscrete Iᵒᵖ) Cat.{uCoY,uCoY})
++    {a b : LocallyDiscrete I} (f : a ⟶ b) {d e : X.obj a} (k : d ⟶ e)
++    (p : G.obj ⟨op b.as⟩) {q : tensor X G}
++    (t : pt X G a e ((G.map f.as.op.toLoc).toFunctor.obj p) ⟶ q) :
++    crossLeg X G f d p ≫ leftLeg X G a k ((G.map f.as.op.toLoc).toFunctor.obj p) ≫ t =
++      leftLeg X G b ((X.map f).toFunctor.map k) p ≫ crossLeg X G f e p ≫ t := by
++  have h := NatTrans.naturality_app (coneCrossLeft X G f).hom p k
++  change leftLeg X G b ((X.map f).toFunctor.map k) p ≫ crossLeg X G f e p =
++    crossLeg X G f d p ≫ leftLeg X G a k ((G.map f.as.op.toLoc).toFunctor.obj p) at h
++  rw [← Category.assoc, ← h, Category.assoc]
++
++variable {L : Type uCoY} [Category.{uCoY} L]
++  (G : Pseudofunctor (LocallyDiscrete ((Lᵒᵖ)ᵒᵖ)ᵒᵖ) Cat.{uCoY,uCoY})
++  {x y z : L}
++
++/-- The identity fibre is natural in the representing variable. -/
++def repInclusionPre (f : y ⟶ x) :
++    repInclusion x G ⋙ tensorLeftMap G (repMap f) ≅
++      (G.map f.op.op.op.toLoc).toFunctor ⋙ repInclusion y G :=
++  (coneFibre (rep y) G ⟨op (op x)⟩).mapIso (repArrowTransport f) ≪≫
++    coneCrossRight (rep y) G f.op.op.toLoc (Discrete.mk (𝟙 y))
++
++theorem repInclusionPre_id (x : L) (u : repMap (𝟙 x) ⟶ 𝟙 (rep x))
++    (p : G.obj ⟨op (op (op x))⟩) :
++    (repInclusionPre G (𝟙 x)).hom.app p ≫
++        (repInclusion x G).map ((G.mapId ⟨op (op (op x))⟩).hom.toNatTrans.app p) =
++      (tensorLeftCell G u).app ((repInclusion x G).obj p) := by
++  let a := LocallyDiscrete.mk (op (op x))
++  let d : (rep x).obj a := Discrete.mk (𝟙 x)
++  let k := (repArrowTransport (𝟙 x)).hom
++  let v := (u.as.app a).toNatTrans.app d
++  change (leftLeg (rep x) G a k p ≫ crossLeg (rep x) G (𝟙 a) d p) ≫
++      rightLeg (rep x) G a d ((G.mapId ⟨op a.as⟩).hom.toNatTrans.app p) =
++    leftLeg (rep x) G a v p
++  have h : k ≫ ((rep x).mapId a).hom.toNatTrans.app d = v :=
++    (Discrete.instSubsingletonDiscreteHom (α := x ⟶ x) _ _).elim _ _
++  rw [Category.assoc, tensor_unit, ← leftLeg_comp, h]
++
++/-- Both pseudofunctor compositors enter the comparison. Only the parallel
++arrows internal to a discrete representable fibre are identified by thinness. -/
++theorem repInclusionPre_comp (f : z ⟶ y) (g : y ⟶ x)
++    (u : repMap (f ≫ g) ⟶ repMap g ≫ repMap f) (p : G.obj ⟨op (op (op x))⟩) :
++    (repInclusionPre G (f ≫ g)).hom.app p ≫
++        (repInclusion z G).map
++          ((G.mapComp g.op.op.op.toLoc f.op.op.op.toLoc).hom.toNatTrans.app p) =
++      (tensorLeftCell G u).app ((repInclusion x G).obj p) ≫
++        (tensorLeftMap G (repMap f)).map ((repInclusionPre G g).hom.app p) ≫
++        (repInclusionPre G f).hom.app ((G.map g.op.op.op.toLoc).toFunctor.obj p) := by
++  let a := LocallyDiscrete.mk (op (op z))
++  let b := LocallyDiscrete.mk (op (op y))
++  let c := LocallyDiscrete.mk (op (op x))
++  let r := f.op.op.toLoc
++  let s := g.op.op.toLoc
++  let d : (rep z).obj a := Discrete.mk (𝟙 z)
++  let e : (rep y).obj b := Discrete.mk (𝟙 y)
++  let F := repMap f
++  let i := (repArrowTransport (f ≫ g)).hom
++  let k := (repArrowTransport f).hom
++  let l := (repArrowTransport g).hom
++  let v := (u.as.app c).toNatTrans.app (Discrete.mk (𝟙 x))
++  let p' := (G.map s.as.op.toLoc).toFunctor.obj p
++  change (leftLeg (rep z) G c i p ≫ crossLeg (rep z) G (r ≫ s) d p) ≫
++      rightLeg (rep z) G a d ((G.mapComp s.as.op.toLoc r.as.op.toLoc).hom.toNatTrans.app p) =
++    leftLeg (rep z) G c v p ≫
++      (tensorLeftMap G F).map (leftLeg (rep y) G c l p ≫ crossLeg (rep y) G s e p) ≫
++      leftLeg (rep z) G b k p' ≫ crossLeg (rep z) G r d p'
++  have h : i ≫ ((rep z).mapComp r s).hom.toNatTrans.app d =
++      ((v ≫ (F.app c).toFunctor.map l) ≫ (F.naturality s).hom.toNatTrans.app e) ≫
++        ((rep z).map s).toFunctor.map k :=
++    (Discrete.instSubsingletonDiscreteHom (α := z ⟶ x) _ _).elim _ _
++  rw [Category.assoc, tensor_compositor, (tensorLeftMap G F).map_comp,
++    tensorLeftMap_left, tensorLeftMap_cross]
++  simp only [Category.assoc]
++  rw [crossLeg_left_assoc (rep z) G s k p]
++  let t := crossLeg (rep z) G s (((rep z).map r).toFunctor.obj d) p ≫
++    crossLeg (rep z) G r d p'
++  have w := congrArg (fun j => leftLeg (rep z) G c j p ≫ t) h
++  simp only [leftLeg_comp, Category.assoc] at w
++  exact w
++
++end CoYonedaPrecomposition
++
++section BundledCoYoneda
++
++open KUOS.DependentOriginationGeneratedRefinementTopologyV2_4
++open KUOS.DependentOriginationLocalizedSheafUniversalityV2_6
++open KUOS.DependentOriginationHigherStackDescentV2_8
++open KUOS.DependentOriginationHigherStackCarrierV2_9
++open KUOS.DependentOriginationHigherLocalizationInterfaceV2_10
++open KUOS.Architecture.DependentOriginationEtaV3
++open KUOS.Architecture.DependentOriginationEtaV4
++
++universe uCY vCY
++
++/-- The indexing change is covariant and does not require any morphism
++in the localization to be invertible. -/
++def doubleOp (L : Type uCY) [Category.{uCY} L] : L ⥤ (Lᵒᵖ)ᵒᵖ where
++  obj x := op (op x)
++  map f := f.op.op
++  map_id _ := rfl
++  map_comp _ _ := rfl
++
++/-- Reorient a composite of two invertible structure squares. -/
++theorem reverseCompositeSquare {D : Type uCY} [Category.{uCY} D]
++    {a b c d e : D} (i : a ≅ b) (j : c ≅ d) (k : d ≅ e)
++    (v : a ⟶ c) (r : b ⟶ e) (h : i.hom ≫ r = v ≫ j.hom ≫ k.hom) :
++    i.inv ≫ v = r ≫ k.inv ≫ j.inv := by
++  rw [← cancel_epi i.hom, Iso.hom_inv_id_assoc, ← Category.assoc, h]
++  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
++
++theorem reverseUnitSquare {D : Type uCY} [Category.{uCY} D]
++    {a b c : D} (i : a ≅ b) (v : a ⟶ c) (r : b ⟶ c) (h : i.hom ≫ r = v) :
++    i.inv ≫ v = r := by
++  rw [← h, Iso.inv_hom_id_assoc]
++
++variable {C : Type uCY} [Category.{uCY} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uCY,uCY,vCY} (LocalizedContext W))
++  (h : RepresentablesDescend W A)
++  (G : Pseudofunctor (LocallyDiscrete (((LocalizedContext W)ᵒᵖ)ᵒᵖ)ᵒᵖ) Cat.{uCY,uCY})
++
++/-- Read the diagram on the native source of the stack Yoneda embedding. -/
++def indexedDiagram : Pseudofunctor (LocallyDiscrete (LocalizedContext W)ᵒᵖ)
++    Cat.{uCY,uCY} :=
++  (doubleOp (LocalizedContext W)ᵒᵖ).toPseudofunctor.comp G
++
++theorem indexedDiagram_mapId (i : LocallyDiscrete (LocalizedContext W)ᵒᵖ) :
++    ((indexedDiagram W G).mapId i).hom = (G.mapId ⟨op (op i.as)⟩).hom := by
++  let t := LocallyDiscrete.mk (op (op i.as))
++  change G.map₂ (𝟙 (𝟙 t)) ≫ (G.mapId t).hom = (G.mapId t).hom
++  rw [G.map₂_id, Category.id_comp]
++
++theorem indexedDiagram_mapComp {i j k : LocallyDiscrete (LocalizedContext W)ᵒᵖ}
++    (f : i ⟶ j) (g : j ⟶ k) :
++    ((indexedDiagram W G).mapComp f g).hom =
++      (G.mapComp f.as.op.op.toLoc g.as.op.op.toLoc).hom := by
++  let p := f.as.op.op.toLoc
++  let q := g.as.op.op.toLoc
++  change G.map₂ (𝟙 (p ≫ q)) ≫ (G.mapComp p q).hom = (G.mapComp p q).hom
++  rw [G.map₂_id, Category.id_comp]
++
++/-- The co-Yoneda inclusions assemble into a strong transformation on
++the opposite localization. Its squares point in the inverse direction
++to the crossings used to construct the tensor. -/
++def coYonedaStrong : indexedDiagram W G ⟶ (stackYoneda W A h).comp (stackExtension W A G) where
++  app i := (repInclusion i.as.unop G).toCatHom
++  naturality f := Cat.Hom.isoMk (repInclusionPre G f.as.unop).symm
++  naturality_naturality {a b f g} m := by
++    obtain rfl := LocallyDiscrete.eq_of_hom m
++    rw [show m = 𝟙 f from Subsingleton.elim _ _, (indexedDiagram W G).map₂_id,
++      ((stackYoneda W A h).comp (stackExtension W A G)).map₂_id]
++    simp
++  naturality_id i := by
++    rw [indexedDiagram_mapId]
++    apply Cat.Hom₂.ext
++    apply NatTrans.ext
++    funext t
++    let x := i.as.unop
++    let p : G.obj ⟨op (op (op x))⟩ := t
++    let s := (repInclusion x G).obj p
++    let u : repMap (𝟙 x) ⟶ 𝟙 (rep x) := (stackArrowId W A h x).hom.hom
++    let r := (repInclusion x G).map ((G.mapId ⟨op (op (op x))⟩).hom.toNatTrans.app p)
++    have hu : (tensorLeftCell G (𝟙 (𝟙 (rep x)))).app s = 𝟙 s :=
++      congrArg (fun v => v.toNatTrans.app s) ((tensorLeft G).map₂_id (𝟙 (rep x)))
++    change (repInclusionPre G (𝟙 x)).inv.app p ≫ (tensorLeftCell G u).app s ≫
++        (tensorLeftCell G (𝟙 (𝟙 (rep x)))).app s ≫ 𝟙 _ = r ≫ 𝟙 _ ≫ 𝟙 _
++    simp only [hu, Category.comp_id]
++    refine Eq.trans (congrArg (fun v => (repInclusionPre G (𝟙 x)).inv.app p ≫ v)
++      (Category.comp_id ((tensorLeftCell G u).app s))) ?_
++    exact reverseUnitSquare ((repInclusionPre G (𝟙 x)).app p) ((tensorLeftCell G u).app s)
++      r (repInclusionPre_id G x u p)
++  naturality_comp {i j k} f g := by
++    rw [indexedDiagram_mapComp]
++    apply Cat.Hom₂.ext
++    apply NatTrans.ext
++    funext t
++    let x := i.as.unop
++    let z := k.as.unop
++    let a := f.as.unop
++    let b := g.as.unop
++    let p : G.obj ⟨op (op (op x))⟩ := t
++    let s := (repInclusion x G).obj p
++    let q := (G.map a.op.op.op.toLoc).toFunctor.obj p
++    let u : repMap (b ≫ a) ⟶ repMap a ≫ repMap b := (stackArrowComp W A h a b).hom.hom
++    let r := (repInclusion z G).map ((G.mapComp a.op.op.op.toLoc b.op.op.op.toLoc).hom.toNatTrans.app p)
++    let H := tensorLeftMap G (repMap b)
++    let R := repMap a ≫ repMap b
++    have hu : (tensorLeftCell G (𝟙 R)).app s = 𝟙 ((tensorLeftMap G R).obj s) :=
++      congrArg (fun v => v.toNatTrans.app s) ((tensorLeft G).map₂_id R)
++    change (repInclusionPre G (b ≫ a)).inv.app p ≫ (tensorLeftCell G u).app s ≫
++        (tensorLeftCell G (𝟙 R)).app s ≫ 𝟙 _ =
++      r ≫ 𝟙 _ ≫ (repInclusionPre G b).inv.app q ≫ 𝟙 _ ≫
++        H.map ((repInclusionPre G a).inv.app p) ≫ 𝟙 _
++    simp only [hu, Category.id_comp, Category.comp_id]
++    refine Eq.trans (congrArg (fun v => (repInclusionPre G (b ≫ a)).inv.app p ≫ v)
++      (Category.comp_id ((tensorLeftCell G u).app s))) ?_
++    exact reverseCompositeSquare ((repInclusionPre G (b ≫ a)).app p)
++      (H.mapIso ((repInclusionPre G a).app p)) ((repInclusionPre G b).app q)
++      ((tensorLeftCell G u).app s) r (repInclusionPre_comp G b a u p)
++
++/-- The strong comparison is an equivalence at every localized object. -/
++theorem coYonedaStrong_isEquivalence (i : LocallyDiscrete (LocalizedContext W)ᵒᵖ) :
++    ((coYonedaStrong W A h G).app i).toFunctor.IsEquivalence := by
++  change (repCoYoneda i.as.unop G).functor.IsEquivalence
++  infer_instance
++
++end BundledCoYoneda
++
++section PseudoComposition
++universe uPcA uPcB uPcC uPcD vPcA vPcB vPcC vPcD wPcA wPcB wPcC wPcD
++
++theorem pseudoDataEq
++    {A : Type uPcA} [Bicategory.{wPcA,vPcA} A]
++    {B : Type uPcB} [Bicategory.{wPcB,vPcB} B]
++    {P Q : Pseudofunctor A B}
++    (same : P.toPrelaxFunctor = Q.toPrelaxFunctor)
++    (units : HEq P.mapId Q.mapId)
++    (comps : HEq (@P.mapComp) (@Q.mapComp)) : P = Q := by
++  rcases P with ⟨p,i,c,_,_,_,_,_⟩
++  rcases Q with ⟨q,j,d,_,_,_,_,_⟩
++  change p = q at same
++  subst q
++  change HEq i j at units
++  have h := eq_of_heq units
++  subst j
++  change HEq (@c) (@d) at comps
++  have k := eq_of_heq comps
++  subst d
++  rfl
++
++/-- Composition of pseudofunctors is associative as an equality of the complete
++records, including their identity and composition constraints. -/
++theorem pseudoAssocEq
++    {A : Type uPcA} [Bicategory.{wPcA,vPcA} A]
++    {B : Type uPcB} [Bicategory.{wPcB,vPcB} B]
++    {C : Type uPcC} [Bicategory.{wPcC,vPcC} C]
++    {D : Type uPcD} [Bicategory.{wPcD,vPcD} D]
++    (F : Pseudofunctor A B) (G : Pseudofunctor B C) (H : Pseudofunctor C D) :
++    (F.comp G).comp H = F.comp (G.comp H) := by
++  apply pseudoDataEq
++  · rfl
++  · apply heq_of_eq
++    funext a
++    apply Iso.ext
++    change H.map₂ (G.map₂ (F.mapId a).hom ≫ (G.mapId (F.obj a)).hom) ≫
++        (H.mapId (G.obj (F.obj a))).hom =
++      H.map₂ (G.map₂ (F.mapId a).hom) ≫ H.map₂ (G.mapId (F.obj a)).hom ≫
++        (H.mapId (G.obj (F.obj a))).hom
++    rw [H.map₂_comp, Category.assoc]
++  · apply heq_of_eq
++    funext a b c f g
++    apply Iso.ext
++    change H.map₂ (G.map₂ (F.mapComp f g).hom ≫ (G.mapComp (F.map f) (F.map g)).hom) ≫
++        (H.mapComp (G.map (F.map f)) (G.map (F.map g))).hom =
++      H.map₂ (G.map₂ (F.mapComp f g).hom) ≫
++        H.map₂ (G.mapComp (F.map f) (F.map g)).hom ≫
++        (H.mapComp (G.map (F.map f)) (G.map (F.map g))).hom
++    rw [H.map₂_comp, Category.assoc]
++
++variable {A : Type uPcA} [Category.{vPcA} A]
++  {B : Type uPcB} [Category.{vPcB} B]
++
++theorem discretePseudoEq
++    (P Q : Pseudofunctor (LocallyDiscrete A) (LocallyDiscrete B))
++    (e : P.toPrelaxFunctor.toPrelaxFunctorStruct.toPrefunctor =
++      Q.toPrelaxFunctor.toPrelaxFunctorStruct.toPrefunctor) : P = Q := by
++  rcases P with ⟨⟨⟨p, u⟩, _, _⟩, i, c, _, _, _, _, _⟩
++  rcases Q with ⟨⟨⟨q, v⟩, _, _⟩, j, d, _, _, _, _, _⟩
++  change p = q at e
++  subst q
++  have hu : @u = @v := by
++    funext a b f g η
++    exact Subsingleton.elim _ _
++  subst v
++  have hi : i = j := by
++    funext a
++    apply Iso.ext
++    exact Subsingleton.elim _ _
++  subst j
++  have hc : @c = @d := by
++    funext a b z f g
++    apply Iso.ext
++    exact Subsingleton.elim _ _
++  subst d
++  rfl
++
++/-- Ordinary composition has the same locally discrete lift as the composite
++of the lifts. All parallel 2-cells here package proofs of equality. -/
++theorem ordinaryCompEq {C : Type uPcC} [Category.{vPcC} C]
++    (F : A ⥤ B) (G : B ⥤ C) :
++    F.toPseudofunctor.comp G.toPseudofunctor = (F ⋙ G).toPseudofunctor := by
++  apply discretePseudoEq
++  rfl
++
++/-- Restriction of strong transformations along an ordinary functor. -/
++def preStrong (F : A ⥤ B)
++    {X Y : Pseudofunctor (LocallyDiscrete B) Cat.{vPcD,uPcD}} (a : X ⟶ Y) :
++    F.toPseudofunctor.comp X ⟶ F.toPseudofunctor.comp Y :=
++  KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61.StrongTransPrecomposition.strongTrans
++    F.toPseudofunctor a
++
++end PseudoComposition
++
++section RestrictionAlongEta
++open KUOS.DependentOriginationGeneratedRefinementTopologyV2_4
++open KUOS.DependentOriginationLocalizedSheafUniversalityV2_6
++open KUOS.DependentOriginationHigherStackDescentV2_8
++open KUOS.DependentOriginationHigherStackCarrierV2_9
++open KUOS.DependentOriginationHigherLocalizationInterfaceV2_10
++open KUOS.DependentOriginationPointwiseWAdjointEquivalenceV2_56
++open KUOS.DependentOriginationGeneratedLocalizationHolonomyV2_68
++open KUOS.DependentOriginationExactHigherPresentationSectorV4_50
++open KUOS.DependentOriginationPointwiseEquivalenceTransportV2_17
++open KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34
++open KUOS.DependentOriginationExactUniversalTargetNaturalityV4_55
++open KUOS.Architecture.DependentOriginationEtaV3
++open KUOS.Architecture.DependentOriginationEtaV4
++open Kuu.F112.Physical
++
++universe uExt wExt
++
++variable {C : Type uExt} [Category.{uExt} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{uExt,uExt,wExt} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (R : RawHigherContextualSystem.{uExt,uExt,uExt,uExt} (Context := C))
++
++/-- Quantify over actual pseudofunctors on the full stack carrier. No continuity
++or chosen formula is assumed in this predicate. -/
++def ExtendsAlongEta : Prop :=
++  ∃ U : Pseudofunctor (DependentOriginationCompletion2.{uExt,uExt,wExt,uExt,uExt}
++      (W := W) A) Cat.{uExt,uExt},
++    Nonempty (HigherRawSystemCoherentEquivalence ((eta W A hi hn).comp U) R)
++
++/-- Restriction along eta always factors through the original localization. -/
++def unrestrictEta
++    (U : Pseudofunctor (DependentOriginationCompletion2.{uExt,uExt,wExt,uExt,uExt}
++      (W := W) A) Cat.{uExt,uExt}) :
++    HigherLocalizationFactorization (W := W) ((eta W A hi hn).comp U) := by
++  let E := stackYoneda W A (groupoidDescent W A hi hn)
++  let d := undoDoubleOpposite ⋙ reverseFunctor hi
++  let K := d.toPseudofunctor.comp (E.comp U)
++  have h : restrictHigherLocalizedSystem W K = (eta W A hi hn).comp U := by
++    change (higherPresentationUnitFunctor W).toPseudofunctor.comp
++      (d.toPseudofunctor.comp (E.comp U)) =
++        ((W.Q ⋙ reverseFunctor hi).toPseudofunctor.comp E).comp U
++    rw [← pseudoAssocEq (higherPresentationUnitFunctor W).toPseudofunctor,
++      ordinaryCompEq, pseudoAssocEq (W.Q ⋙ reverseFunctor hi).toPseudofunctor E U]
++    rfl
++  have j : HigherPointwiseEquivalenceComparison (restrictHigherLocalizedSystem W K)
++      ((eta W A hi hn).comp U) := by
++    rw [h]
++    exact HigherPointwiseEquivalenceComparison.refl _
++  exact ⟨K, j.comparison, j.comparison_isEquivalence⟩
++
++theorem extensionNecessary (h : ExtendsAlongEta W A hi hn R) :
++    HasHigherLocalizationFactorization (W := W) R := by
++  obtain ⟨U, ⟨e⟩⟩ := h
++  exact ⟨higherLocalizationFactorizationOfPointwiseEquivalenceComparison
++    (W := W) (unrestrictEta W A hi hn U) e.forward⟩
++
++/-- Turning variance twice recovers the covariant localization functor.
++The groupoid hypothesis is used on morphisms, not just on objects. -/
++theorem undoReversal :
++    ((W.Q ⋙ reverseFunctor hi) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙
++      (undoDoubleOpposite ⋙ (reverseFunctor hi).op) = higherPresentationUnitFunctor W := by
++  refine CategoryTheory.Functor.ext
++    (F := ((W.Q ⋙ reverseFunctor hi) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙
++      (undoDoubleOpposite ⋙ (reverseFunctor hi).op))
++    (G := higherPresentationUnitFunctor W) (fun _ => rfl) ?_
++  intro a b f
++  simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
++  letI := hi (W.Q.map f)
++  exact congrArg (fun k : W.Q.obj a ⟶ W.Q.obj b => k.op.op)
++    (show inv (inv (W.Q.map f)) = W.Q.map f from IsIso.inv_inv)
++
++def unitRecovery (P : HigherLocalizationFactorization (W := W) R) :
++    HigherPointwiseEquivalenceComparison (restrictHigherLocalizedSystem W P.lift)
++      ((eta W A hi hn).comp (liftedExtension W A hi R P)) := by
++  let D := W.Q ⋙ reverseFunctor hi
++  let E := stackYoneda W A (groupoidDescent W A hi hn)
++  let T := undoDoubleOpposite ⋙ (reverseFunctor hi).op
++  let G := T.toPseudofunctor.comp P.lift
++  let U := stackExtension W A G
++  let a := coYonedaStrong W A (groupoidDescent W A hi hn) G
++  have cmp : HigherPointwiseEquivalenceComparison
++      (D.toPseudofunctor.comp (indexedDiagram W G)) (D.toPseudofunctor.comp (E.comp U)) :=
++    ⟨preStrong D a, fun c => coYonedaStrong_isEquivalence W A
++      (groupoidDescent W A hi hn) G ⟨D.obj c⟩⟩
++  have back : D.toPseudofunctor.comp (indexedDiagram W G) =
++      restrictHigherLocalizedSystem W P.lift := by
++    change D.toPseudofunctor.comp ((doubleOp (LocalizedContext W)ᵒᵖ).toPseudofunctor.comp
++      (T.toPseudofunctor.comp P.lift)) =
++      (higherPresentationUnitFunctor W).toPseudofunctor.comp P.lift
++    rw [← pseudoAssocEq D.toPseudofunctor, ordinaryCompEq,
++      ← pseudoAssocEq, ordinaryCompEq, undoReversal W hi]
++  rw [back, ← pseudoAssocEq D.toPseudofunctor E U] at cmp
++  exact cmp
++
++/-- The objectwise co-Yoneda inclusions assemble over the raw source. A
++coherent inverse and the original presentation comparison recover R. -/
++def coherentWeightedRecovery (P : HigherLocalizationFactorization (W := W) R) :
++    HigherRawSystemCoherentEquivalence
++      ((eta W A hi hn).comp (liftedExtension W A hi R P)) R :=
++  pointwiseComparisonToCoherentEquivalence
++    (HigherPointwiseEquivalenceComparison.comp
++      (pointwiseComparisonToCoherentEquivalence (unitRecovery W A hi hn R P)).backward
++      ⟨P.comparison, P.comparison_isEquivalence⟩)
++
++theorem extensionIffFactorization :
++    ExtendsAlongEta W A hi hn R ↔ HasHigherLocalizationFactorization (W := W) R := by
++  refine ⟨extensionNecessary W A hi hn R, ?_⟩
++  rintro ⟨P⟩
++  exact ⟨liftedExtension W A hi R P, ⟨coherentWeightedRecovery W A hi hn R P⟩⟩
++
++theorem extensionIffFlat (D : PointwiseWAdjointEquivalenceData (W := W) R) :
++    ExtendsAlongEta W A hi hn R ↔ GeneratedHolonomyTrivial W R D :=
++  (extensionIffFactorization W A hi hn R).trans (factorizationIffFlat W R D)
++
++theorem extensionCriterion :
++    ExtendsAlongEta W A hi hn R ↔
++      ∃ h : IsHigherWAdmissible W R,
++        GeneratedHolonomyTrivial W R (pointwiseWAdjointEquivalenceDataOfAdmissible W h) :=
++  (extensionIffFactorization W A hi hn R).trans (factorizationCriterion W R)
++
++open KUOS.DependentOriginationFreePathEvaluatorV2_57
++open KUOS.DependentOriginationQuotientRelationIsoExistenceV2_58
++
++theorem noExtensionIffWitness (D : PointwiseWAdjointEquivalenceData (W := W) R) :
++    ¬ ExtendsAlongEta W A hi hn R ↔
++      ∃ (X Y : LocalizationPaths W) (p : X ⟶ Y) (γ : GeneratedLocalizationLoop W p),
++        generatedHolonomy W R D γ ≠ Iso.refl _ :=
++  (not_congr (extensionIffFactorization W A hi hn R)).trans (nonfactorizationIffWitness W R D)
++
++variable (S : RawHigherContextualSystem.{0,0,0,0} (Context := Site))
++    (D : PointwiseWAdjointEquivalenceData (W := physicalMarks) S)
++
++def physicalCoherentRecovery (k : physicalCondition S D) :
++    HigherRawSystemCoherentEquivalence (physicalEta.comp (physicalExtension S D k)) S :=
++  coherentWeightedRecovery physicalMarks localizedFaceAtlas physicalIso physicalNonempty S
++    (physicalLift S D k)
++
++theorem physicalExtensionIff :
++    ExtendsAlongEta physicalMarks localizedFaceAtlas physicalIso physicalNonempty S ↔
++      physicalCondition S D :=
++  (extensionIffFactorization physicalMarks localizedFaceAtlas physicalIso physicalNonempty S).trans
++    (physicalKernelCriterion S D)
++
++theorem physicalExtensionByImages :
++    ExtendsAlongEta physicalMarks localizedFaceAtlas physicalIso physicalNonempty S ↔
++      ∀ {s t : Site} (p q : Kuu.F112.Physical.Zigzag s t),
++        Nonempty (physicalImage p ≅ physicalImage q) → uniquePhysicalComparison S D p q := by
++  rw [physicalExtensionIff S D]
++  exact ⟨fun k _ _ p q i => k p q ((physicalImageIsoIff p q).mp i),
++    fun k _ _ p q e => k p q ((physicalImageIsoIff p q).mpr e)⟩
++
++theorem physicalExtensionFlag
++    (h : ExtendsAlongEta physicalMarks localizedFaceAtlas physicalIso physicalNonempty S)
++    (e : Edge) (i j : Bool) :
++    flagRawTwoStep e i j ≠ flagRawDiagonal e i j ∧
++      uniquePhysicalComparison S D (flagRawTwoStep e i j) (flagRawDiagonal e i j) :=
++  ⟨(physicalFlagImage e i j).1,
++    (physicalExtensionByImages S D).mp h _ _ (physicalFlagImage e i j).2⟩
++
++end RestrictionAlongEta
++
+ end
+ #print axioms homOp
+ #print axioms homOpCell
+@@ -1701,4 +2176,35 @@
+ #print axioms flatWeightedRecovery
+ #print axioms physicalExtension
+ #print axioms physicalExtensionAtEta
++#print axioms crossLeg_left_assoc
++#print axioms repInclusionPre
++#print axioms repInclusionPre_id
++#print axioms repInclusionPre_comp
++#print axioms doubleOp
++#print axioms reverseCompositeSquare
++#print axioms reverseUnitSquare
++#print axioms indexedDiagram
++#print axioms indexedDiagram_mapId
++#print axioms indexedDiagram_mapComp
++#print axioms coYonedaStrong
++#print axioms coYonedaStrong_isEquivalence
++#print axioms pseudoDataEq
++#print axioms pseudoAssocEq
++#print axioms discretePseudoEq
++#print axioms ordinaryCompEq
++#print axioms preStrong
++#print axioms ExtendsAlongEta
++#print axioms unrestrictEta
++#print axioms extensionNecessary
++#print axioms undoReversal
++#print axioms unitRecovery
++#print axioms coherentWeightedRecovery
++#print axioms extensionIffFactorization
++#print axioms extensionIffFlat
++#print axioms extensionCriterion
++#print axioms noExtensionIffWitness
++#print axioms physicalCoherentRecovery
++#print axioms physicalExtensionIff
++#print axioms physicalExtensionByImages
++#print axioms physicalExtensionFlag
+ end KUOS.Architecture.DependentOriginationEtaV5

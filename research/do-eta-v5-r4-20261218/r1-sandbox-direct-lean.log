@@ -1,0 +1,555 @@
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:71:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    G.map₂ (α_ p q r).inv =
+      (G.mapComp p (q ≫ r)).hom ≫
+        G.map p ◁ (G.mapComp q r).hom ≫
+          (α_ (G.map p) (G.map q) (G.map r)).inv ≫ (G.mapComp p q).inv ▷ G.map r ≫ (G.mapComp (p ≫ q) r).inv
+Error: Application type mismatch: The argument
+  α_ p q r
+has type
+  (p ≫ q) ≫ r ≅ p ≫ q ≫ r
+but is expected to have type
+  (p ≫ q) ≫ r ≅ _a
+in the application
+  (α_ p q r).inv
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+L : Type uHom
+inst✝ : Category.{uHom, uHom} L
+G : LocallyDiscrete Lᵒᵖ ⥤ᵖ Cat
+a b c d : LocallyDiscrete Lᵒᵖ
+p : a ⟶ b
+q : b ⟶ c
+r : c ⟶ d
+⊢ G.map₂ (α_ p q r).inv =
+    (G.mapComp p (q ≫ r)).hom ≫
+      G.map p ◁ (G.mapComp q r).hom ≫
+        (α_ (G.map p) (G.map q) (G.map r)).inv ≫ (G.mapComp p q).inv ▷ G.map r ≫ (G.mapComp (p ≫ q) r).inv
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:243:16: error: Function expected at
+  evalTerm ?m.219
+but this term has type
+  evalPoint T ?m.217 ⟶ evalPoint T ?m.218
+
+Note: Expected a function because this term is being applied to the argument
+  p
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:243:31: error: Function expected at
+  evalTerm ?m.223
+but this term has type
+  evalPoint T ?m.221 ⟶ evalPoint T ?m.222
+
+Note: Expected a function because this term is being applied to the argument
+  q
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:243:40: error: Application type mismatch: The argument
+  T
+has type
+  X ⟶ homDiagram G B
+but is expected to have type
+  Term X G ?m.221 ?m.222
+in the application
+  evalTerm T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:274:4: error: 'change' tactic failed, pattern
+  evalTerm U p ≫ evalTerm U q = evalTerm U p' ≫ evalTerm U q'
+is not definitionally equal to target
+  evalTerm U (p.mul q) = evalTerm U (p'.mul q')
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:282:13: error: Tactic `rfl` failed: The left-hand side
+  descendTerm T (tensorComp ⟦p⟧ ⟦q⟧)
+is not definitionally equal to the right-hand side
+  descendTerm T ⟦p⟧ ≫ descendTerm T ⟦q⟧
+
+case h.h
+L : Type uT
+inst✝ : Category.{uT, uT} L
+X : LocallyDiscrete L ⥤ᵖ Cat
+G : LocallyDiscrete Lᵒᵖ ⥤ᵖ Cat
+B : Cat
+T : X ⟶ homDiagram G B
+s t v : Point X G
+p : Term X G s t
+q : Term X G t v
+⊢ descendTerm T (tensorComp ⟦p⟧ ⟦q⟧) = descendTerm T ⟦p⟧ ≫ descendTerm T ⟦q⟧
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:294:10: error: typeclass instance problem is stuck
+  Category.{?u.300408, ?u.300407} ?m.68
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Category` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:300:4: error: Type mismatch
+  Category.comp_id ?m.108
+has type
+  ?m.108 ≫ 𝟙 ?m.107 = ?m.108
+but is expected to have type
+  descendTerm U p ≫ descendTerm U (termClass (Term.nil t)) = descendTerm U p
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:285:0: error: Definition `KUOS.Architecture.DependentOriginationEtaV5.tensorCategory` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:334:14: error: Type mismatch
+  rfl
+has type
+  ?m.33 = ?m.33
+but is expected to have type
+  descendTerm T (𝟙 x✝) = 𝟙 (evalPoint T x✝)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:338:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.71 ?m.72) ⥤ ↑?m.73
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:342:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.96 ?m.97) ⥤ ↑?m.98
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:346:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.97 ?m.98) ⥤ ↑?m.99
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:350:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.85 ?m.86) ⥤ ↑?m.87
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:354:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.85 ?m.86) ⥤ ↑?m.87
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:357:56: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.34 ?m.35) ⥤ ↑?m.36
+
+Note: Expected a function because this term is being applied to the argument
+  U
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:357:76: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.41 ?m.42) ⥤ ↑?m.43
+
+Note: Expected a function because this term is being applied to the argument
+  U
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:359:36: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (D : Cat) (U : X ⟶ homDiagram G D), Eq.{u_1} ?m.24 ?m.26
+but is expected to have type
+  ∀ (D : Cat) (U : X ⟶ homDiagram G D), Eq.{uT + 1} (descendTerm U p) (descendTerm U q)
+in the application
+  descendTerm_ext h
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:396:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:397:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:401:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:402:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:411:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:412:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:425:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:426:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:433:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:434:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:452:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:453:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:457:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:458:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:468:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:469:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:483:10: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:484:10: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:508:8: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:509:8: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:527:8: error(lean.unknownIdentifier): Unknown identifier `tensor_ext`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:528:8: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:587:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.24 ?m.25) ⥤ ↑?m.26
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:587:25: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.31 ?m.32) ⥤ ↑?m.33
+
+Note: Expected a function because this term is being applied to the argument
+  U
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:601:29: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.19 ?m.20) ⥤ ↑?m.21
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:601:41: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.25 ?m.26) ⥤ ↑?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  U
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:629:11: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.34 ?m.35) ⥤ ↑?m.36
+
+Note: Expected a function because this term is being applied to the argument
+  T
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:630:11: error(lean.unknownIdentifier): Unknown identifier `realizeMap`
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:679:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.67 ?m.68) ⥤ ↑?m.69
+
+Note: Expected a function because this term is being applied to the argument
+  ((restrictFunctor X G B).obj F)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:688:5: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.28 ?m.29) ⥤ ↑?m.30
+
+Note: Expected a function because this term is being applied to the argument
+  ((restrictFunctor X G B).obj F)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:689:11: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.37 ?m.38) ⥤ ↑?m.39
+
+Note: Expected a function because this term is being applied to the argument
+  ((restrictFunctor X G B).obj F)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:688:65: error: unsolved goals
+L : Type uUniv
+inst✝ : Category.{uUniv, uUniv} L
+X : LocallyDiscrete L ⥤ᵖ Cat
+G : LocallyDiscrete Lᵒᵖ ⥤ᵖ Cat
+B : Cat
+F : ↑(tensor X G) ⥤ ↑B
+s t : ↑(tensor X G)
+p : s ⟶ t
+⊢ sorry = F.map p
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:711:39: error: Type mismatch
+  Iso.refl (F.obj s)
+has type
+  F.obj s ≅ F.obj s
+but is expected to have type
+  F.obj s ≅ ((realizeFunctor X G B).obj ((restrictFunctor X G B).obj F)).obj s
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:714:19: error: Function expected at
+  realize
+but this term has type
+  ↑(tensor ?m.76 ?m.77) ⥤ ↑?m.78
+
+Note: Expected a function because this term is being applied to the argument
+  ((restrictFunctor X G B).obj F)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:723:2: error: 'change' tactic failed, pattern
+  m.app p ≫ 𝟙 (K.obj p) = 𝟙 (F.obj p) ≫ m.app p
+is not definitionally equal to target
+  ((𝟭 (↑(tensor X G) ⥤ ↑B)).map m ≫ (weightUnitAt X G B K).hom).app p =
+    ((weightUnitAt X G B F).hom ≫ (restrictFunctor X G B ⋙ realizeFunctor X G B).map m).app p
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:730:51: error: Type mismatch
+  Iso.refl (T.app a)
+has type
+  T.app a ≅ T.app a
+but is expected to have type
+  ((restrictFunctor X G B).obj ((realizeFunctor X G B).obj T)).app a ≅ T.app a
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:754:2: error: 'change' tactic failed, pattern
+  k ≫ 𝟙 (((U.app a).toFunctor.obj x).obj y) = 𝟙 (((T.app a).toFunctor.obj x).obj y) ≫ k
+is not definitionally equal to target
+  ((((realizeFunctor X G B ⋙ restrictFunctor X G B).map m ≫ (weightCounitAt X G B U).hom).as.app a).toNatTrans.app
+          x).app
+      y =
+    ((((weightCounitAt X G B T).hom ≫ (𝟭 (X ⟶ homDiagram G B)).map m).as.app a).toNatTrans.app x).app y
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:772:4: error: Type mismatch
+  Category.id_comp (𝟙 (F.obj (pt X G a x y)))
+has type
+  𝟙 (F.obj (pt X G a x y)) ≫ 𝟙 (F.obj (pt X G a x y)) = 𝟙 (F.obj (pt X G a x y))
+but is expected to have type
+  ((((restrictFunctor X G B).map ((weightUnit X G B).hom.app F) ≫
+                      (weightCounit X G B).hom.app ((restrictFunctor X G B).obj F)).as.app
+                a).toNatTrans.app
+          x).app
+      y =
+    (((𝟙 ((restrictFunctor X G B).obj F)).as.app a).toNatTrans.app x).app y
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:893:6: error: Invalid pattern variable: Variable name must be atomic, but `Comonad.counit._@.formal.KUOS.Architecture.DependentOriginationEtaV5.3945395481._hygCtx._hyg.133` has multiple components
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:894:2: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:924:0: error: Not a definitional equality: the left-hand side
+  (repCoYoneda x G).functor
+is not definitionally equal to the right-hand side
+  repInclusion x G
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:924:78: error: Type mismatch
+  rfl
+has type
+  ?m.13 = ?m.13
+but is expected to have type
+  (repCoYoneda x G).functor = repInclusion x G
+'KUOS.Architecture.DependentOriginationEtaV5.homOp' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.homOpCell' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.homPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homPreIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homArrowCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homArrowCell_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homReverseAssoc' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homDiagram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.postDiagram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.postCell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.Term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.evalPoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.evalTerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tested' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.TensorHom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.termClass' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm_ext' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorCategory' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.leftLeg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.rightLeg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.crossLeg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.backLeg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_obj' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_left' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_cross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_back' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1021:14: error(lean.unknownIdentifier): Unknown constant `tensor_ext`
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_induction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneRight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneLeft' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneFibre' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneApp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCrossRight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCrossLeft' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneSquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_compositor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.universalCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1034:14: error(lean.unknownIdentifier): Unknown constant `realizeComponent`
+'KUOS.Architecture.DependentOriginationEtaV5.realizeReverseSquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1036:14: error(lean.unknownIdentifier): Unknown constant `realizeMap`
+'KUOS.Architecture.DependentOriginationEtaV5.realizeFunctor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictFunctor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeRestrictCross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeRestrictMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightUnitAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightCounitAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightCounit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.conePostUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.conePostComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_cell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_id' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.detectEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repInclusion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence_obj' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repCoYoneda' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repCoYoneda_functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.PhysicalDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalCoYoneda' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.undoDoubleOpposite' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalTestDiagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalWeightedRecovery' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalRecoveryAtIdentity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

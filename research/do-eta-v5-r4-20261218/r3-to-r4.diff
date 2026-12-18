@@ -1,0 +1,131 @@
+--- R3
++++ R4
+@@ -1,4 +1,5 @@
+ import KUOS.Architecture.DependentOriginationEtaV4
++import KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61
+ 
+ /-!
+ # Small Cat-weighted bicolimits over an ordinary index category
+@@ -1670,8 +1671,11 @@
+     tensorLeftMap_left, tensorLeftMap_cross]
+   simp only [Category.assoc]
+   rw [crossLeg_left_assoc (rep z) G s k p]
+-  simp only [← Category.assoc, ← leftLeg_comp]
+-  rw [h]
++  let t := crossLeg (rep z) G s (((rep z).map r).toFunctor.obj d) p ≫
++    crossLeg (rep z) G r d p'
++  have w := congrArg (fun j => leftLeg (rep z) G c j p ≫ t) h
++  simp only [leftLeg_comp, Category.assoc] at w
++  exact w
+ 
+ end CoYonedaPrecomposition
+ 
+@@ -1759,6 +1763,8 @@
+     change (repInclusionPre G (𝟙 x)).inv.app p ≫ (tensorLeftCell G u).app s ≫
+         (tensorLeftCell G (𝟙 (𝟙 (rep x)))).app s ≫ 𝟙 _ = r ≫ 𝟙 _ ≫ 𝟙 _
+     simp only [hu, Category.comp_id]
++    refine Eq.trans (congrArg (fun v => (repInclusionPre G (𝟙 x)).inv.app p ≫ v)
++      (Category.comp_id ((tensorLeftCell G u).app s))) ?_
+     exact reverseUnitSquare ((repInclusionPre G (𝟙 x)).app p) ((tensorLeftCell G u).app s)
+       r (repInclusionPre_id G x u p)
+   naturality_comp {i j k} f g := by
+@@ -1784,6 +1790,8 @@
+       r ≫ 𝟙 _ ≫ (repInclusionPre G b).inv.app q ≫ 𝟙 _ ≫
+         H.map ((repInclusionPre G a).inv.app p) ≫ 𝟙 _
+     simp only [hu, Category.id_comp, Category.comp_id]
++    refine Eq.trans (congrArg (fun v => (repInclusionPre G (b ≫ a)).inv.app p ≫ v)
++      (Category.comp_id ((tensorLeftCell G u).app s))) ?_
+     exact reverseCompositeSquare ((repInclusionPre G (b ≫ a)).app p)
+       (H.mapIso ((repInclusionPre G a).app p)) ((repInclusionPre G b).app q)
+       ((tensorLeftCell G u).app s) r (repInclusionPre_comp G b a u p)
+@@ -1799,6 +1807,25 @@
+ section PseudoComposition
+ universe uPcA uPcB uPcC uPcD vPcA vPcB vPcC vPcD wPcA wPcB wPcC wPcD
+ 
++theorem pseudoDataEq
++    {A : Type uPcA} [Bicategory.{wPcA,vPcA} A]
++    {B : Type uPcB} [Bicategory.{wPcB,vPcB} B]
++    {P Q : Pseudofunctor A B}
++    (same : P.toPrelaxFunctor = Q.toPrelaxFunctor)
++    (units : HEq P.mapId Q.mapId)
++    (comps : HEq (@P.mapComp) (@Q.mapComp)) : P = Q := by
++  rcases P with ⟨p,i,c,_,_,_,_,_⟩
++  rcases Q with ⟨q,j,d,_,_,_,_,_⟩
++  change p = q at same
++  subst q
++  change HEq i j at units
++  have h := eq_of_heq units
++  subst j
++  change HEq (@c) (@d) at comps
++  have k := eq_of_heq comps
++  subst d
++  rfl
++
+ /-- Composition of pseudofunctors is associative as an equality of the complete
+ records, including their identity and composition constraints. -/
+ theorem pseudoAssocEq
+@@ -1808,16 +1835,18 @@
+     {D : Type uPcD} [Bicategory.{wPcD,vPcD} D]
+     (F : Pseudofunctor A B) (G : Pseudofunctor B C) (H : Pseudofunctor C D) :
+     (F.comp G).comp H = F.comp (G.comp H) := by
+-  unfold Pseudofunctor.comp
+-  congr 1
+-  · funext a
++  apply pseudoDataEq
++  · rfl
++  · apply heq_of_eq
++    funext a
+     apply Iso.ext
+     change H.map₂ (G.map₂ (F.mapId a).hom ≫ (G.mapId (F.obj a)).hom) ≫
+         (H.mapId (G.obj (F.obj a))).hom =
+       H.map₂ (G.map₂ (F.mapId a).hom) ≫ H.map₂ (G.mapId (F.obj a)).hom ≫
+         (H.mapId (G.obj (F.obj a))).hom
+     rw [H.map₂_comp, Category.assoc]
+-  · funext a b c f g
++  · apply heq_of_eq
++    funext a b c f g
+     apply Iso.ext
+     change H.map₂ (G.map₂ (F.mapComp f g).hom ≫ (G.mapComp (F.map f) (F.map g)).hom) ≫
+         (H.mapComp (G.map (F.map f)) (G.map (F.map g))).hom =
+@@ -1864,18 +1893,9 @@
+ /-- Restriction of strong transformations along an ordinary functor. -/
+ def preStrong (F : A ⥤ B)
+     {X Y : Pseudofunctor (LocallyDiscrete B) Cat.{vPcD,uPcD}} (a : X ⟶ Y) :
+-    F.toPseudofunctor.comp X ⟶ F.toPseudofunctor.comp Y where
+-  app b := a.app (F.toPseudofunctor.obj b)
+-  naturality f := a.naturality (F.toPseudofunctor.map f)
+-  naturality_naturality η := a.naturality_naturality (F.toPseudofunctor.map₂ η)
+-  naturality_id b := by
+-    apply Cat.Hom₂.ext
+-    simp [CategoryTheory.Pseudofunctor.comp, CategoryTheory.Functor.toPseudofunctor,
+-      CategoryTheory.pseudofunctorOfIsLocallyDiscrete]
+-  naturality_comp f g := by
+-    apply Cat.Hom₂.ext
+-    simp [CategoryTheory.Pseudofunctor.comp, CategoryTheory.Functor.toPseudofunctor,
+-      CategoryTheory.pseudofunctorOfIsLocallyDiscrete]
++    F.toPseudofunctor.comp X ⟶ F.toPseudofunctor.comp Y :=
++  KUOS.DependentOriginationStrongTransModificationPrecompositionV5_61.StrongTransPrecomposition.strongTrans
++    F.toPseudofunctor a
+ 
+ end PseudoComposition
+ 
+@@ -1942,7 +1962,10 @@
+ theorem undoReversal :
+     ((W.Q ⋙ reverseFunctor hi) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙
+       (undoDoubleOpposite ⋙ (reverseFunctor hi).op) = higherPresentationUnitFunctor W := by
+-  apply CategoryTheory.Functor.ext (fun _ => rfl)
++  refine CategoryTheory.Functor.ext
++    (F := ((W.Q ⋙ reverseFunctor hi) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙
++      (undoDoubleOpposite ⋙ (reverseFunctor hi).op))
++    (G := higherPresentationUnitFunctor W) (fun _ => rfl) ?_
+   intro a b f
+   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
+   letI := hi (W.Q.map f)
+@@ -2165,6 +2188,7 @@
+ #print axioms indexedDiagram_mapComp
+ #print axioms coYonedaStrong
+ #print axioms coYonedaStrong_isEquivalence
++#print axioms pseudoDataEq
+ #print axioms pseudoAssocEq
+ #print axioms discretePseudoEq
+ #print axioms ordinaryCompEq

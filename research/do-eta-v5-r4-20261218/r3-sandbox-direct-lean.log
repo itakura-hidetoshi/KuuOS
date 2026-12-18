@@ -1,0 +1,584 @@
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1674:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  i ≫ ((rep z).mapComp r s).hom.toNatTrans.app d
+in the target expression
+  ((leftLeg (rep z) G c i p ≫ leftLeg (rep z) G { as := op (op x) } (((rep z).mapComp r s).hom.toNatTrans.app d) p) ≫
+        crossLeg (rep z) G s (((rep z).map r).toFunctor.obj d) p) ≫
+      crossLeg (rep z) G r d ((G.map s.as.op.toLoc).toFunctor.obj p) =
+    ((leftLeg (rep z) G c (v ≫ (F.app c).toFunctor.map l) p ≫
+          leftLeg (rep z) G { as := op (op x) }
+            ((F.naturality s).hom.toNatTrans.app e ≫ ((rep z).map s).toFunctor.map k) p) ≫
+        crossLeg (rep z) G s (((rep z).map f.op.op.toLoc).toFunctor.obj { as := 𝟙 z }) p) ≫
+      crossLeg (rep z) G r d p'
+
+L : Type uCoY
+inst✝ : Category.{uCoY, uCoY} L
+G : LocallyDiscrete Lᵒᵖᵒᵖᵒᵖ ⥤ᵖ Cat
+x y z : L
+f : z ⟶ y
+g : y ⟶ x
+u : repMap (f ≫ g) ⟶ repMap g ≫ repMap f
+p : ↑(G.obj { as := op (op (op x)) })
+a : LocallyDiscrete Lᵒᵖᵒᵖ := { as := op (op z) }
+b : LocallyDiscrete Lᵒᵖᵒᵖ := { as := op (op y) }
+c : LocallyDiscrete Lᵒᵖᵒᵖ := { as := op (op x) }
+r : { as := op (op z) } ⟶ { as := op (op y) } := f.op.op.toLoc
+s : { as := op (op y) } ⟶ { as := op (op x) } := g.op.op.toLoc
+d : ↑((rep z).obj a) := { as := 𝟙 z }
+e : ↑((rep y).obj b) := { as := 𝟙 y }
+F : rep y ⟶ rep z := repMap f
+i : ((repMap (f ≫ g)).app { as := op (op x) }).toFunctor.obj { as := 𝟙 x } ⟶
+  ((rep z).map (f ≫ g).op.op.toLoc).toFunctor.obj { as := 𝟙 z } :=
+  (repArrowTransport (f ≫ g)).hom
+k : ((repMap f).app { as := op (op y) }).toFunctor.obj { as := 𝟙 y } ⟶
+  ((rep z).map f.op.op.toLoc).toFunctor.obj { as := 𝟙 z } :=
+  (repArrowTransport f).hom
+l : ((repMap g).app { as := op (op x) }).toFunctor.obj { as := 𝟙 x } ⟶
+  ((rep y).map g.op.op.toLoc).toFunctor.obj { as := 𝟙 y } :=
+  (repArrowTransport g).hom
+v : ((repMap (f ≫ g)).app c).toFunctor.obj { as := 𝟙 x } ⟶ ((repMap g ≫ repMap f).app c).toFunctor.obj { as := 𝟙 x } :=
+  (u.as.app c).toNatTrans.app { as := 𝟙 x }
+p' : ↑(G.obj { as := op { as := op (op y) }.as }) := (G.map s.as.op.toLoc).toFunctor.obj p
+h :
+  i ≫ ((rep z).mapComp r s).hom.toNatTrans.app d =
+    ((v ≫ (F.app c).toFunctor.map l) ≫ (F.naturality s).hom.toNatTrans.app e) ≫ ((rep z).map s).toFunctor.map k
+⊢ ((leftLeg (rep z) G c i p ≫ leftLeg (rep z) G { as := op (op x) } (((rep z).mapComp r s).hom.toNatTrans.app d) p) ≫
+        crossLeg (rep z) G s (((rep z).map r).toFunctor.obj d) p) ≫
+      crossLeg (rep z) G r d ((G.map s.as.op.toLoc).toFunctor.obj p) =
+    ((leftLeg (rep z) G c (v ≫ (F.app c).toFunctor.map l) p ≫
+          leftLeg (rep z) G { as := op (op x) }
+            ((F.naturality s).hom.toNatTrans.app e ≫ ((rep z).map s).toFunctor.map k) p) ≫
+        crossLeg (rep z) G s (((rep z).map f.op.op.toLoc).toFunctor.obj { as := 𝟙 z }) p) ≫
+      crossLeg (rep z) G r d p'
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1762:4: error: Type mismatch
+  reverseUnitSquare ((repInclusionPre G (𝟙 x)).app p) ((tensorLeftCell G u).app s) r (repInclusionPre_id G x u p)
+has type
+  ((repInclusionPre G (𝟙 x)).app p).inv ≫ (tensorLeftCell G u).app s = r
+but is expected to have type
+  (repInclusionPre G (𝟙 x)).inv.app p ≫ (tensorLeftCell G u).app s ≫ 𝟙 s = r
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1787:4: error: Type mismatch
+  reverseCompositeSquare ((repInclusionPre G (b ≫ a)).app p) (H.mapIso ((repInclusionPre G a).app p))
+    ((repInclusionPre G b).app q) ((tensorLeftCell G u).app s) r (repInclusionPre_comp G b a u p)
+has type
+  ((repInclusionPre G (b ≫ a)).app p).inv ≫ (tensorLeftCell G u).app s =
+    r ≫ ((repInclusionPre G b).app q).inv ≫ (H.mapIso ((repInclusionPre G a).app p)).inv
+but is expected to have type
+  (repInclusionPre G (b ≫ a)).inv.app p ≫ (tensorLeftCell G u).app s ≫ 𝟙 ((tensorLeftMap G R).obj s) =
+    r ≫ (repInclusionPre G b).inv.app q ≫ H.map ((repInclusionPre G a).inv.app p)
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1813:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (let __PrelaxFunctor :=
+      (let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+          { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+            mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+            map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+            map₂_right_unitor := ⋯ }).comp
+        H.toPrelaxFunctor;
+    { toPrelaxFunctor := __PrelaxFunctor,
+      mapId := fun a =>
+        H.map₂Iso
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).mapId
+              a) ≪≫
+          H.mapId
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).obj
+              a),
+      mapComp := fun {a b c} f g =>
+        H.map₂Iso
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).mapComp
+              f g) ≪≫
+          H.mapComp
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).map
+              f)
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).map
+              g),
+      map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+      map₂_right_unitor := ⋯ }) =
+    let __PrelaxFunctor :=
+      F.comp
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+          { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+            mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+            map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+            map₂_right_unitor := ⋯ }).toPrelaxFunctor;
+    { toPrelaxFunctor := __PrelaxFunctor,
+      mapId := fun a =>
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).map₂Iso
+            (F.mapId a) ≪≫
+          (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).mapId
+            (F.obj a),
+      mapComp := fun {a b c} f g =>
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).map₂Iso
+            (F.mapComp f g) ≪≫
+          (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).mapComp
+            (F.map f) (F.map g),
+      map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+      map₂_right_unitor := ⋯ }
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.856814.132} {β : α → Sort ?u.856814.131} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+A : Type uPcA
+inst✝³ : Bicategory A
+B : Type uPcB
+inst✝² : Bicategory B
+C : Type uPcC
+inst✝¹ : Bicategory C
+D : Type uPcD
+inst✝ : Bicategory D
+F : A ⥤ᵖ B
+G : B ⥤ᵖ C
+H : C ⥤ᵖ D
+⊢ (let __PrelaxFunctor :=
+      (let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+          { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+            mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+            map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+            map₂_right_unitor := ⋯ }).comp
+        H.toPrelaxFunctor;
+    { toPrelaxFunctor := __PrelaxFunctor,
+      mapId := fun a =>
+        H.map₂Iso
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).mapId
+              a) ≪≫
+          H.mapId
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).obj
+              a),
+      mapComp := fun {a b c} f g =>
+        H.map₂Iso
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).mapComp
+              f g) ≪≫
+          H.mapComp
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).map
+              f)
+            ((let __PrelaxFunctor := F.comp G.toPrelaxFunctor;
+                { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => G.map₂Iso (F.mapId a) ≪≫ G.mapId (F.obj a),
+                  mapComp := fun {a b c} f g => G.map₂Iso (F.mapComp f g) ≪≫ G.mapComp (F.map f) (F.map g),
+                  map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                  map₂_right_unitor := ⋯ }).map
+              g),
+      map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+      map₂_right_unitor := ⋯ }) =
+    let __PrelaxFunctor :=
+      F.comp
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+          { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+            mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+            map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+            map₂_right_unitor := ⋯ }).toPrelaxFunctor;
+    { toPrelaxFunctor := __PrelaxFunctor,
+      mapId := fun a =>
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).map₂Iso
+            (F.mapId a) ≪≫
+          (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).mapId
+            (F.obj a),
+      mapComp := fun {a b c} f g =>
+        (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).map₂Iso
+            (F.mapComp f g) ≪≫
+          (let __PrelaxFunctor := G.comp H.toPrelaxFunctor;
+              { toPrelaxFunctor := __PrelaxFunctor, mapId := fun a => H.map₂Iso (G.mapId a) ≪≫ H.mapId (G.obj a),
+                mapComp := fun {a b c} f g => H.map₂Iso (G.mapComp f g) ≪≫ H.mapComp (G.map f) (G.map g),
+                map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+                map₂_right_unitor := ⋯ }).mapComp
+            (F.map f) (F.map g),
+      map₂_whisker_left := ⋯, map₂_whisker_right := ⋯, map₂_associator := ⋯, map₂_left_unitor := ⋯,
+      map₂_right_unitor := ⋯ }
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1820:2: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1871:21: error: unsolved goals
+case h
+A : Type uPcA
+inst✝¹ : Category.{vPcA, uPcA} A
+B : Type uPcB
+inst✝ : Category.{vPcB, uPcB} B
+F : A ⥤ B
+X Y : LocallyDiscrete B ⥤ᵖ Cat
+a : X ⟶ Y
+b : LocallyDiscrete A
+⊢ (a.naturality (F.map (𝟙 b.as)).toLoc).hom.toNatTrans ≫
+      (a.app { as := F.obj b.as }).toFunctor.whiskerLeft (Y.map₂ (eqToHom ⋯)).toNatTrans ≫
+        (a.app { as := F.obj b.as }).toFunctor.whiskerLeft (Y.mapId { as := F.obj b.as }).hom.toNatTrans =
+    Functor.whiskerRight (X.map₂ (eqToHom ⋯)).toNatTrans (a.app { as := F.obj b.as }).toFunctor ≫
+      Functor.whiskerRight (X.mapId { as := F.obj b.as }).hom.toNatTrans (a.app { as := F.obj b.as }).toFunctor ≫
+        (a.app { as := F.obj b.as }).toFunctor.leftUnitor.hom ≫ (a.app { as := F.obj b.as }).toFunctor.rightUnitor.inv
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1875:25: error: unsolved goals
+case h
+A : Type uPcA
+inst✝¹ : Category.{vPcA, uPcA} A
+B : Type uPcB
+inst✝ : Category.{vPcB, uPcB} B
+F : A ⥤ B
+X Y : LocallyDiscrete B ⥤ᵖ Cat
+a : X ⟶ Y
+a✝ b✝ c✝ : LocallyDiscrete A
+f : a✝ ⟶ b✝
+g : b✝ ⟶ c✝
+⊢ (a.naturality (F.map (f.as ≫ g.as)).toLoc).hom.toNatTrans ≫
+      (a.app { as := F.obj a✝.as }).toFunctor.whiskerLeft (Y.map₂ (eqToHom ⋯)).toNatTrans ≫
+        (a.app { as := F.obj a✝.as }).toFunctor.whiskerLeft
+          (Y.mapComp (F.map f.as).toLoc (F.map g.as).toLoc).hom.toNatTrans =
+    Functor.whiskerRight (X.map₂ (eqToHom ⋯)).toNatTrans (a.app { as := F.obj c✝.as }).toFunctor ≫
+      Functor.whiskerRight (X.mapComp (F.map f.as).toLoc (F.map g.as).toLoc).hom.toNatTrans
+          (a.app { as := F.obj c✝.as }).toFunctor ≫
+        ((X.map (F.map f.as).toLoc).toFunctor.associator (X.map (F.map g.as).toLoc).toFunctor
+              (a.app { as := F.obj c✝.as }).toFunctor).hom ≫
+          (X.map (F.map f.as).toLoc).toFunctor.whiskerLeft (a.naturality (F.map g.as).toLoc).hom.toNatTrans ≫
+            ((X.map (F.map f.as).toLoc).toFunctor.associator (a.app { as := F.obj b✝.as }).toFunctor
+                  (Y.map (F.map g.as).toLoc).toFunctor).inv ≫
+              Functor.whiskerRight (a.naturality (F.map f.as).toLoc).hom.toNatTrans
+                  (Y.map (F.map g.as).toLoc).toFunctor ≫
+                ((a.app { as := F.obj a✝.as }).toFunctor.associator (Y.map (F.map f.as).toLoc).toFunctor
+                    (Y.map (F.map g.as).toLoc).toFunctor).hom
+formal/KUOS/Architecture/DependentOriginationEtaV5.lean:1945:2: error: Tactic `apply` failed: could not unify the type of `CategoryTheory.Functor.ext (fun x => rfl) ?m.76`
+  ?m.70 = ?m.70
+with the goal
+  ((W.Q ⋙ reverseFunctor ⋯) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙ undoDoubleOpposite ⋙ (reverseFunctor ⋯).op =
+    higherPresentationUnitFunctor W
+
+C : Type uExt
+inst✝ : Category.{uExt, uExt} C
+W : MorphismProperty C
+hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f
+⊢ ((W.Q ⋙ reverseFunctor ⋯) ⋙ doubleOp (LocalizedContext W)ᵒᵖ) ⋙ undoDoubleOpposite ⋙ (reverseFunctor ⋯).op =
+    higherPresentationUnitFunctor W
+'KUOS.Architecture.DependentOriginationEtaV5.homOp' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.homOpCell' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.homPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homPreIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homArrowCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homArrowCell_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homReverseAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.homDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.postDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.postCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.Term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.evalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.evalTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.TensorHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.termClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.descendTerm_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.leftLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.rightLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.crossLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.backLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realize_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneApp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCrossRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneCrossLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensor_compositor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.universalCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeReverseSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeRestrictCross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.realizeRestrictMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightUnitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightCounitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightCounit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.conePostUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.conePostComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictPost_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.covariantHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneTargetUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneTargetComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneTargetExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coneTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.weightStrong_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.leftLeg_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.leftLeg_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftMap_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftMap_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftMap_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftMap_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeftComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.tensorLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeightAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeight_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeight_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeight_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.restrictWeight_post' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.detectEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repTensorEquivalence_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repCoYoneda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repCoYoneda_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.PhysicalDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalCoYoneda' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.undoDoubleOpposite' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalTestDiagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalWeightedRecovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalRecoveryAtIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.sendAdjointEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.stackExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.stackExtensionAtPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.stackExtensionAtNerve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.liftedExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.recoveryAtEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.flatWeightedRecovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalExtensionAtEta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.crossLeg_left_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repInclusionPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repInclusionPre_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.repInclusionPre_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.doubleOp' depends on axioms: [propext]
+'KUOS.Architecture.DependentOriginationEtaV5.reverseCompositeSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.reverseUnitSquare' depends on axioms: [Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.indexedDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.indexedDiagram_mapId' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.indexedDiagram_mapComp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coYonedaStrong' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coYonedaStrong_isEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.pseudoAssocEq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.discretePseudoEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.ordinaryCompEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.preStrong' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.ExtendsAlongEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.unrestrictEta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.extensionNecessary' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.undoReversal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.unitRecovery' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.coherentWeightedRecovery' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.extensionIffFactorization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.extensionIffFlat' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.extensionCriterion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.noExtensionIffWitness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalCoherentRecovery' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalExtensionIff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalExtensionByImages' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV5.physicalExtensionFlag' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
