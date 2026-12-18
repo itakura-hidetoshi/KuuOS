@@ -1,0 +1,1621 @@
+ℹ [8333/8667] Replayed KUOS.DependentOriginationPointwiseInverseNaturalityV4_81
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:272:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.pointwiseInverseNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:273:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.pointwiseInverseNaturalityIso_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:274:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.pointwiseInverseNaturalityIso_inv_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:275:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.pointwiseInverseNaturalityIso_hom_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:276:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.pointwiseInverseNaturalityIso_unitCompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseNaturalityV4_81.lean:277:0: 'KUOS.DependentOriginationPointwiseInverseNaturalityV4_81.existsUnique_pointwiseInverseNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8334/8667] Replayed KUOS.DependentOriginationPointwiseInverseCoherenceV4_82
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:406:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.pointwiseInverseNaturality_twoCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:407:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.pointwiseInverseNaturality_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:408:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.pointwiseInverseNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:409:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.pointwiseInverseStrongTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:410:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.pointwiseInverseUnitModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseInverseCoherenceV4_82.lean:411:0: 'KUOS.DependentOriginationPointwiseInverseCoherenceV4_82.exists_pointwiseInverseRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8335/8667] Replayed Kuu.Presentation
+info: formal/Kuu/Presentation.lean:95:0: 'Kuu.project_exact' depends on axioms: [propext, Quot.sound]
+info: formal/Kuu/Presentation.lean:96:0: 'Kuu.replacement_context' depends on axioms: [propext, Quot.sound]
+info: formal/Kuu/Presentation.lean:97:0: 'Kuu.replacement_comp' depends on axioms: [propext, Quot.sound]
+info: formal/Kuu/Presentation.lean:98:0: 'Kuu.observer_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Presentation.lean:99:0: 'Kuu.identity_projection_reflects' depends on axioms: [propext, Quot.sound]
+ℹ [8336/8667] Replayed Kuu.Strict
+info: formal/Kuu/Strict.lean:83:0: 'Kuu.one_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:84:0: 'Kuu.one_left_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:85:0: 'Kuu.one_right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:86:0: 'Kuu.two_interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:87:0: 'Kuu.two_horizontal_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:88:0: 'Kuu.two_horizontal_left_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:89:0: 'Kuu.two_horizontal_right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:90:0: 'Kuu.descendComparison_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Strict.lean:91:0: 'Kuu.descendComparison_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8337/8667] Replayed Kuu.Incidence
+info: formal/Kuu/Incidence.lean:45:0: 'Kuu.incidenceDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Incidence.lean:46:0: 'Kuu.incidence_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Incidence.lean:47:0: 'Kuu.incidence_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/Incidence.lean:48:0: 'Kuu.incidence_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8338/8667] Replayed Kuu.F112.TotalChange
+info: formal/Kuu/F112/TotalChange.lean:99:0: 'Kuu.F112.totalChange_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:100:0: 'Kuu.F112.totalChange_overBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:101:0: 'Kuu.F112.totalCatIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:102:0: 'Kuu.F112.totalEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:103:0: 'Kuu.F112.totalEquivalence_overBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:104:0: 'Kuu.F112.quotientSourceIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/TotalChange.lean:105:0: 'Kuu.F112.quotientSourceIso_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8339/8667] Replayed Kuu.F112.Physical
+info: formal/Kuu/F112/Physical.lean:257:0: 'Kuu.F112.Physical.each_edge_on_faces' depends on axioms: [propext, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:258:0: 'Kuu.F112.Physical.incidentDart_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:259:0: 'Kuu.F112.Physical.edgeFace_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:260:0: 'Kuu.F112.Physical.vertex_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:261:0: 'Kuu.F112.Physical.edge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:262:0: 'Kuu.F112.Physical.face_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:263:0: 'Kuu.F112.Physical.site_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:264:0: 'Kuu.F112.Physical.flag_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Physical.lean:265:0: 'Kuu.F112.Physical.flagTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8340/8667] Replayed Kuu.F112.Zigzag
+info: formal/Kuu/F112/Zigzag.lean:141:0: 'Kuu.F112.Physical.append_nil_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:142:0: 'Kuu.F112.Physical.append_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:143:0: 'Kuu.F112.Physical.backtrack_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:144:0: 'Kuu.F112.Physical.flag_vertex_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:145:0: 'Kuu.F112.Physical.flag_edge_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:146:0: 'Kuu.F112.Physical.flagRawTwoStep_ne_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:147:0: 'Kuu.F112.Physical.physicalFreeGroupoid_isLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:148:0: 'Kuu.F112.Physical.physicalFreeGroupoidEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Zigzag.lean:149:0: 'Kuu.F112.Physical.physicalGroupoidComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8341/8667] Replayed Kuu.F112.Localization
+info: formal/Kuu/F112/Localization.lean:197:0: 'Kuu.F112.Physical.siteLocalization_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:198:0: 'Kuu.F112.Physical.siteLocalization_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:199:0: 'Kuu.F112.Physical.siteLocalization_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:200:0: 'Kuu.F112.Physical.zigzagToLocalization_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:201:0: 'Kuu.F112.Physical.rawForward_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:202:0: 'Kuu.F112.Physical.rawBackward_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:203:0: 'Kuu.F112.Physical.physicalFlagTwoStep_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:204:0: 'Kuu.F112.Physical.zigzagLocalizationFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:205:0: 'Kuu.F112.Physical.zigzagKernel_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:206:0: 'Kuu.F112.Physical.zigzagKernel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:207:0: 'Kuu.F112.Physical.zigzagKernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:208:0: 'Kuu.F112.Physical.zigzagKernelLift_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Kuu/F112/Localization.lean:209:0: 'Kuu.F112.Physical.physicalFlagTwoStep_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8595/8667] Replayed KUOS.DependentOriginationExactUniversalCompatibleIsoV4_75
+info: formal/KUOS/DependentOriginationExactUniversalCompatibleIsoV4_75.lean:285:0: 'KUOS.DependentOriginationExactUniversalCompatibleIsoV4_75.exactUniversalSourceIsoEquivCompatibleComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalCompatibleIsoV4_75.lean:286:0: 'KUOS.DependentOriginationExactUniversalCompatibleIsoV4_75.exactUniversalTwoCell_isIso_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8596/8667] Replayed KUOS.DependentOriginationExactUniversalRealizationFaithfulV4_76
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFaithfulV4_76.lean:207:0: 'KUOS.DependentOriginationExactUniversalRealizationFaithfulV4_76.rawWhiskerLeft_injective_of_pointwiseEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFaithfulV4_76.lean:208:0: 'KUOS.DependentOriginationExactUniversalRealizationFaithfulV4_76.exactUniversalCompletion2_map_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFaithfulV4_76.lean:209:0: 'KUOS.DependentOriginationExactUniversalRealizationFaithfulV4_76.exactUniversalTwoCell_eq_iff_lift_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFaithfulV4_76.lean:210:0: 'KUOS.DependentOriginationExactUniversalRealizationFaithfulV4_76.exactUniversalSourceIso_eq_iff_lift_hom_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8597/8667] Replayed KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.lean:312:0: '_private.KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.0.KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.pointwiseWhiskerPreimage_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.lean:313:0: 'KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.pseudofunctorWhiskerLeft_surjective_of_pointwiseEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.lean:314:0: 'KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.exactUniversalCompletion2HomFullyFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.lean:315:0: 'KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.exactUniversalTwoCellEquivLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.lean:316:0: 'KUOS.DependentOriginationExactUniversalRealizationFullyFaithfulV4_77.exactUniversalSourceIsoOfLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8608/8667] Replayed KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:296:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversal_leftTriangle_iff_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:297:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversal_rightTriangle_iff_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:298:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversalAdjunctionEquivLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:299:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.existsUnique_exactUniversalAdjunction_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:300:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversalEquivalenceOfLiftTriangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:301:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversalEquivalenceOfLiftTriangle_unit_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAdjunctionLiftingV4_79.lean:302:0: 'KUOS.DependentOriginationExactUniversalAdjunctionLiftingV4_79.exactUniversalEquivalenceOfLiftTriangle_counit_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8609/8667] Replayed KUOS.DependentOriginationExactUniversalHomSectionV4_80
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:358:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exists_retraction_iff_allTargetOneCellLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:359:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalMorphismOfComparisonRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:360:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalHomSectionOfRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:361:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalHomSection_comp_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:362:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalSourceIsoSection_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:363:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalSourceIsoSection_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:364:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalHomSectionUnitIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:365:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalHomEquivalenceOfRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomSectionV4_80.lean:366:0: 'KUOS.DependentOriginationExactUniversalHomSectionV4_80.exactUniversalCompletion2HomIsEquivalenceOfRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8610/8667] Replayed KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:318:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalComparisonRetraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:319:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalOneCellOfLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:320:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exists_exactUniversalOneCell_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:321:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exists_exactUniversalOneCell_iso_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:322:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalHomSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:323:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalHomSection_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:324:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalHomUnitIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:325:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:326:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.exactUniversalCompletion2HomFunctor_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalHomEquivalenceV4_83.lean:327:0: 'KUOS.DependentOriginationExactUniversalHomEquivalenceV4_83.existsUnique_exactUniversalAdjunction_on_liftedLegs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8611/8667] Replayed KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:310:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionIdIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:311:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionCompIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:312:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionIdIso_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:313:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionCompIso_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:314:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionCompIso_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:315:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionPseudofunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSectionPseudofunctorV4_84.lean:316:0: 'KUOS.DependentOriginationExactUniversalSectionPseudofunctorV4_84.exactUniversalSectionPseudofunctor_map₂_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8612/8667] Replayed KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:225:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledRealizationStrictCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:226:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:227:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledRealization_map_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:228:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledRealization_section_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:229:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledRealization_section_map₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledRealizationV4_85.lean:230:0: 'KUOS.DependentOriginationExactUniversalLabelledRealizationV4_85.exactUniversalLabelledHomRoundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8613/8667] Replayed KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:221:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:222:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtripCoreIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:223:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtripNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:224:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtripNaturalityIso_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:225:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtripNaturalityIso_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitSquaresV4_86.lean:226:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitSquaresV4_86.exactUniversalSourceRoundtripNaturalityIso_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8614/8667] Replayed KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:248:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceTwoCell_comp_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:249:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtrip_map₂_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:250:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtrip_mapId_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:251:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtrip_mapComp_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:252:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtripUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:253:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtripUnit_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.lean:254:0: 'KUOS.DependentOriginationExactUniversalGlobalUnitStrongTransV4_87.exactUniversalSourceRoundtripUnit_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8615/8667] Replayed KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:295:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:296:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtrip_map_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:297:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtrip_map₂_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:298:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtrip_mapId_hom_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:299:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtrip_mapComp_hom_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:300:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtripCoreIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:301:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtripNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:302:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtripCounit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:303:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtripCounit_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.lean:304:0: 'KUOS.DependentOriginationExactUniversalGlobalCounitStrongTransV4_88.exactUniversalRealizedRoundtripCounit_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8616/8667] Replayed KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:282:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalRealizedHomWrapperEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:283:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalLabelledHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:284:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalLabelledHomEquivalence_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:285:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalLabelledWhiteheadBiequivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:286:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalLabelledBiequivalenceCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalLabelledBiequivalenceV4_89.lean:287:0: 'KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89.exactUniversalLabelledObjectEssentialSurjectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8617/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCoverageReductionV4_90.lean:183:0: 'KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90.exactUniversalAmbientHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCoverageReductionV4_90.lean:184:0: 'KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90.exactUniversalAmbientHomEquivalence_functor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCoverageReductionV4_90.lean:185:0: 'KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90.exactUniversalAmbientWhiteheadBiequivalenceOfCoverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCoverageReductionV4_90.lean:186:0: 'KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90.exactUniversalAmbientObjectCoverage_of_whitehead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCoverageReductionV4_90.lean:187:0: 'KUOS.DependentOriginationExactUniversalAmbientCoverageReductionV4_90.exactUniversalAmbientWhiteheadExistence_iff_objectCoverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8618/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:232:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exactUniversalAmbientRestrictionPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:233:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exactUniversalAmbientSourceOfRestrictionUniversalTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:234:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exists_exactUniversalAmbientSource_carrier_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:235:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exactUniversalAmbientObjectCoverage_of_restrictionUniversality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:236:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exactUniversalAmbientWhiteheadBiequivalenceOfRestrictionUniversality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.lean:237:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionUniversalityV4_91.exactUniversalAmbientWhiteheadExistence_of_restrictionUniversality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8619/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:269:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.higherLocalizedRestrictionHomFunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:270:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.exactUniversalAmbientRestrictionPresentation_isUniversal_of_homEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:271:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.exactUniversalAmbientRestrictionUniversality_of_homEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:272:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.exactUniversalAmbientObjectCoverage_of_restrictionHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:273:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.exactUniversalAmbientWhiteheadBiequivalenceOfRestrictionHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.lean:274:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionHomEquivalenceV4_92.exactUniversalAmbientWhiteheadExistence_of_restrictionHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8620/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:238:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.higherPresentationUnitFunctor_obj_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:239:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.higherPresentationUnitLocallyDiscrete_obj_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:240:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.higherLocalizedRestrictionHomFunctor_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:241:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.exactUniversalAmbientRestrictionHomEquivalence_iff_full_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:242:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.exactUniversalAmbientRestrictionUniversality_of_homFull_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:243:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.exactUniversalAmbientObjectCoverage_of_restrictionHomFull_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.lean:244:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFaithfulSplitV4_93.exactUniversalAmbientWhiteheadExistence_of_restrictionHomFull_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8621/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:569:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationExtensionApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:570:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationExtensionApp_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:571:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:572:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:573:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:574:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:575:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:576:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationNaturalityProperty_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:577:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedModificationExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:578:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.restrictHigherLocalizedModification_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:579:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.higherLocalizedRestrictionHomFunctor_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:580:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.exactUniversalAmbientRestrictionHomFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:581:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.exactUniversalAmbientRestrictionHomEquivalence_iff_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:582:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.exactUniversalAmbientRestrictionUniversality_of_homEssSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:583:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.exactUniversalAmbientObjectCoverage_of_restrictionHomEssSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRestrictionFullV4_94.lean:584:0: 'KUOS.DependentOriginationExactUniversalAmbientRestrictionFullV4_94.exactUniversalAmbientWhiteheadExistence_of_restrictionHomEssSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8622/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:256:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.higherLocalizedStrongTransExtensionApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:257:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.higherLocalizedStrongTransExtensionApp_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:258:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.HigherLocalizedStrongTransCoherenceExtension.toStrongTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:259:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.HigherLocalizedStrongTransCoherenceExtension.restrictionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:260:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.higherLocalizedRestrictionHomFunctor_essSurj_of_extensionExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:261:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.exactUniversalAmbientRestrictionHomEssSurj_of_strongTransExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.lean:262:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransExtensionV4_95.exactUniversalAmbientWhiteheadExistence_of_strongTransExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8623/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.lean:244:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.higherLocalizedStrongTransNaturalityNaturality_of_locallyDiscrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.lean:245:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.HigherLocalizedStrongTransOneCellCoherenceExtension.toCoherenceExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.lean:247:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.higherLocalizedStrongTransExtensionExists_iff_oneCellExtensionExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.lean:248:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.exactUniversalAmbientRestrictionStrongTransExtension_iff_oneCellExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.lean:250:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransLocallyDiscreteV4_96.exactUniversalAmbientWhiteheadExistence_of_oneCellExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8624/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.lean:174:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.higherLocalizedStrongTransPresentationNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.lean:175:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.higherLocalizedStrongTransPresentationNaturality_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.lean:176:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.higherLocalizedStrongTransPresentationNaturality_restrictionSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.lean:177:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationNaturalityV4_97.exists_higherLocalizedStrongTransPresentationNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8625/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.lean:253:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.higherLocalizedStrongTransInverseWhiskeredSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.lean:254:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.higherLocalizedStrongTransNaturality_invOfIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.lean:255:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.higherLocalizedStrongTransNaturality_invOfIso_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.lean:256:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.higherLocalizedStrongTransWInverseNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.lean:257:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWInverseNaturalityV4_98.exists_higherLocalizedStrongTransWInverseNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8626/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.lean:179:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.higherLocalizedStrongTransNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.lean:180:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.higherLocalizedStrongTransNaturality_comp_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.lean:181:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.exists_higherLocalizedStrongTransNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.lean:182:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionNaturalityV4_99.HigherLocalizedStrongTransNaturalityExists.comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8627/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:193:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.higherLocalizedStrongTransNaturalityProperty_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:194:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.higherLocalizedStrongTransNaturalityProperty_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:195:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.higherLocalizedStrongTransNaturalityProperty_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:196:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.higherLocalizedStrongTransNaturalityProperty_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:197:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.higherLocalizedStrongTransNaturalityProperty_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.lean:198:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransAllArrowNaturalityV5_00.exists_higherLocalizedStrongTransNaturality_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8628/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.lean:127:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.higherLocalizedStrongTransNaturality_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.lean:128:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.higherLocalizedStrongTransNaturality_id_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.lean:129:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.higherLocalizedStrongTransNaturality_id_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.lean:130:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransIdentityNaturalityV5_01.higherLocalizedStrongTransNaturality_id_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8629/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.lean:199:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.higherLocalizedStrongTransPresentationNaturality_id_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.lean:200:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.higherLocalizedStrongTransPresentationNaturality_id_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.lean:201:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.higherLocalizedStrongTransPresentationNaturality_comp_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.lean:202:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationCoherenceV5_02.higherLocalizedStrongTransPresentationNaturality_comp_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8630/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:184:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.higherLocalizedStrongTransNaturalityTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:185:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.higherLocalizedStrongTransNaturalityTransport_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:186:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.restrictHigherLocalizedSystem_mapId_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:187:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.restrictHigherLocalizedSystem_mapComp_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:188:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.higherLocalizedStrongTransPresentationIdentityTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.lean:189:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransPresentationTransportV5_03.higherLocalizedStrongTransPresentationCompositionTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8631/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransTransportCompatibilityV5_04
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransTransportCompatibilityV5_04.lean:104:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransTransportCompatibilityV5_04.higherLocalizedStrongTransPresentationNaturality_id_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransTransportCompatibilityV5_04.lean:105:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransTransportCompatibilityV5_04.higherLocalizedStrongTransPresentationNaturality_comp_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8632/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:799:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedIsoHomInvRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:800:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedIsoInvHomRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:801:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.functor_map_cancel_comp' does not depend on any axioms
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:802:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.functor_map_cancel' does not depend on any axioms
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:803:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.functor_map_cancel_comp_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:804:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.functor_map_cancel_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:805:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.comp_iso_hom_inv_cancel' does not depend on any axioms
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:806:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransNaturality_invOfIso_spec_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:807:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.pseudofunctor_inverse_pair_triangle_hom_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:808:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.pseudofunctor_inverse_pair_triangle_inv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:809:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedPseudofunctor_iso_inv_hom_triangle_hom_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:810:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedPseudofunctor_iso_inv_hom_triangle_inv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:811:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransNaturality_hom_inv_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:812:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransNaturality_inv_hom_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:813:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransWForwardNaturalityV5_05' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:814:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransWInverseNaturalityV5_05' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:815:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransNaturality_Winv1_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.lean:816:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWRelationCompatibilityV5_05.higherLocalizedStrongTransNaturality_Winv2_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8633/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedRelationV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedRelationV5_06.lean:164:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedRelationV5_06.higherLocalizedStrongTransPathNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8634/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratorInvarianceV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratorInvarianceV5_06.lean:140:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratorInvarianceV5_06.higherLocalizedGeneratingPathArrowIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratorInvarianceV5_06.lean:141:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratorInvarianceV5_06.higherLocalizedStrongTransPathNaturality_generating_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8635/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06.lean:114:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06.higherLocalizedStrongTransNaturality_comp_transport_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06.lean:115:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06.higherLocalizedStrongTransNaturality_comp_transport_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8636/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.lean:341:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.higherLocalizedStrongTransNaturality_comp_id_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.lean:342:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.higherLocalizedStrongTransNaturality_comp_id_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.lean:343:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCompositionCoherenceV5_06.higherLocalizedStrongTransNaturality_comp_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8637/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:837:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedPathArrowCompIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:838:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedPathArrowIso_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:839:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_generating_invariant_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:840:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:841:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_comp_id_left_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:842:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_comp_id_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:843:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturality_comp_assoc_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:844:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturalityTransport_eq_of_parallel_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:845:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturalityTransport_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:846:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturalityTransport_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:847:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturalityTransport_symm_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:848:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransNaturalityTransport_symm_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:849:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_comp_edge_of_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:850:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:851:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_whiskerLeft_invariant_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:852:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_whiskerRight_invariant_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:853:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedGeneratedCompClosurePathArrowIso' depends on axioms: [propext,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.lean:854:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedCompClosureV5_06.higherLocalizedStrongTransPathNaturality_generatedCompClosure_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8638/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedLocalizationV5_06
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedLocalizationV5_06.lean:213:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedLocalizationV5_06.higherLocalizedGeneratedLocalizationPathArrowIso' depends on axioms: [propext,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransGeneratedLocalizationV5_06.lean:214:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransGeneratedLocalizationV5_06.higherLocalizedStrongTransPathNaturality_generatedLocalization_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8639/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.lean:210:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.higherLocalizedQuotientRepresentativePathArrowIso' depends on axioms: [propext,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.lean:211:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.higherLocalizedStrongTransQuotientRepresentativeNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.lean:212:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.higherLocalizedStrongTransQuotientRepresentativeNaturality_eq_of_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.lean:213:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.higherLocalizedCanonicalStrongTransNaturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.lean:214:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransQuotientNaturalityV5_07.higherLocalizedStrongTransQuotientRepresentativeNaturality_eq_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8640/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:626:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:627:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedStrongTransPathNaturality_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:628:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedStrongTransQuotientRepresentativeNaturality_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:629:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturality_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:630:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:631:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_restrictionSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:632:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturality_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:633:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:634:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_id_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:635:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedStrongTransQuotientRepresentativeNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:636:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturality_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:637:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:638:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransNaturalityOnSource_comp_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:639:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransOneCellCoherenceExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:640:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransOneCellExtensionExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:641:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransCoherenceExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.lean:642:0: 'KUOS.DependentOriginationExactUniversalAmbientStrongTransCoherentExtensionV5_08.higherLocalizedCanonicalStrongTransExtensionExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8641/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientP4ClosureV5_09
+info: formal/KUOS/DependentOriginationExactUniversalAmbientP4ClosureV5_09.lean:92:0: 'KUOS.DependentOriginationExactUniversalAmbientP4ClosureV5_09.exactUniversalAmbientRestrictionStrongTransExtension_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientP4ClosureV5_09.lean:93:0: 'KUOS.DependentOriginationExactUniversalAmbientP4ClosureV5_09.exactUniversalAmbientRestrictionHomEssSurj_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientP4ClosureV5_09.lean:94:0: 'KUOS.DependentOriginationExactUniversalAmbientP4ClosureV5_09.exactUniversalAmbientWhiteheadExistence_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientP4ClosureV5_09.lean:95:0: 'KUOS.DependentOriginationExactUniversalAmbientP4ClosureV5_09.exactUniversalAmbientObjectCoverage_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8642/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10
+info: formal/KUOS/DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.lean:103:0: 'KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.exactUniversalAmbientCanonicalWhiteheadBiequivalenceData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.lean:104:0: 'KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.exactUniversalAmbientCanonicalWhiteheadBiequivalenceData_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.lean:105:0: 'KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.exactUniversalAmbientCanonicalWhiteheadBiequivalenceData_homEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.lean:106:0: 'KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.exactUniversalAmbientCanonicalWhitehead_object_essentially_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.lean:107:0: 'KUOS.DependentOriginationExactUniversalAmbientWhiteheadDataV5_10.exactUniversalAmbientCanonicalWhiteheadExistence_via_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8643/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:172:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientRestrictionHomEquivalence_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:173:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientRestrictionUniversality_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:174:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalRestrictionUniversalTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:175:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:176:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalSource_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:177:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalSource_realization_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:178:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalHomSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:179:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalHomSection_obj_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.lean:180:0: 'KUOS.DependentOriginationExactUniversalAmbientCanonicalSourceV5_11.exactUniversalAmbientCanonicalHomSection_map_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8644/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:308:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionIdIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:309:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionCompIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:310:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionIdIso_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:311:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionIdIso_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:312:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionCompIso_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:313:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientSectionCompIso_inv_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:314:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientCanonicalSectionPseudofunctor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:315:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientCanonicalSectionPseudofunctor_obj_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:316:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientCanonicalSectionPseudofunctor_map_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.lean:317:0: 'KUOS.DependentOriginationExactUniversalAmbientSectionPseudofunctorV5_12.exactUniversalAmbientCanonicalSectionPseudofunctor_map₂_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8645/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:200:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:201:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:202:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:203:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip_map₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:204:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip_mapId_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:205:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtrip_mapComp_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:206:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtripNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:207:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtripCounit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:208:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtripCounit_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.lean:209:0: 'KUOS.DependentOriginationExactUniversalAmbientRoundtripCounitV5_13.exactUniversalAmbientRoundtripCounit_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8646/8667] Replayed KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:342:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:343:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip_obj_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:344:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip_map_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:345:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip_map₂_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:346:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip_mapId_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:347:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtrip_mapComp_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:348:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripUnitApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:349:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripUnitApp_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:350:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripNaturalityLiftIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:351:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:352:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripNaturalityIso_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:353:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripNaturalityIso_hom_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:354:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:355:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripUnit_app_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.lean:356:0: 'KUOS.DependentOriginationExactUniversalSourceAmbientRoundtripUnitV5_14.exactUniversalSourceAmbientRoundtripUnit_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8647/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:159:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.ExactUniversalAmbientBiequivalenceCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:160:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:161:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:162:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_quasiInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:163:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:164:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_counit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:165:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_homEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.lean:166:0: 'KUOS.DependentOriginationExactUniversalAmbientBiequivalenceCertificateV5_15.exactUniversalAmbientBiequivalenceCertificate_object_essentially_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8648/8667] Replayed KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:366:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.doubleIdentityNaturalityIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:367:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.doubleIdentityStrongTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:368:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.doubleIdentityStrongTransIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:369:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalForwardTriangleApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:370:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalForwardTriangleApp_eq_doubleIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:371:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalForwardTriangleStrongTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:372:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalForwardTriangleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:373:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:374:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleApp_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:375:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleStrongTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:376:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleRepresentativeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:377:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleRepresentativeIso_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.lean:378:0: 'KUOS.DependentOriginationExactUniversalAmbientTriangleCoherenceV5_16.exactUniversalQuasiInverseTriangleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8654/8667] Replayed KUOS.DependentOriginationClassificationLocalHomEquivalenceV5_25
+info: formal/KUOS/DependentOriginationClassificationLocalHomEquivalenceV5_25.lean:250:0: 'KUOS.DependentOriginationClassificationLocalHomEquivalenceV5_25.exactUniversalClassificationRealizationHomFullyFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationLocalHomEquivalenceV5_25.lean:251:0: 'KUOS.DependentOriginationClassificationLocalHomEquivalenceV5_25.exactUniversalClassificationRealizationHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8655/8667] Replayed KUOS.DependentOriginationClassificationObjectCoverageV5_26
+info: formal/KUOS/DependentOriginationClassificationObjectCoverageV5_26.lean:239:0: 'KUOS.DependentOriginationClassificationObjectCoverageV5_26.localizedClassificationEquivalenceOfUnderlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationObjectCoverageV5_26.lean:240:0: 'KUOS.DependentOriginationClassificationObjectCoverageV5_26.exactUniversalClassificationRealization_object_essentially_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationObjectCoverageV5_26.lean:241:0: 'KUOS.DependentOriginationClassificationObjectCoverageV5_26.exists_exactUniversalClassificationObject_sameLabel_equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8656/8667] Replayed KUOS.DependentOriginationClassificationWhiteheadBiequivalenceV5_27
+info: formal/KUOS/DependentOriginationClassificationWhiteheadBiequivalenceV5_27.lean:242:0: 'KUOS.DependentOriginationClassificationWhiteheadBiequivalenceV5_27.exactUniversalClassificationRealizationHomEquivalence_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationWhiteheadBiequivalenceV5_27.lean:243:0: 'KUOS.DependentOriginationClassificationWhiteheadBiequivalenceV5_27.exactUniversalClassificationWhiteheadBiequivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationWhiteheadBiequivalenceV5_27.lean:244:0: 'KUOS.DependentOriginationClassificationWhiteheadBiequivalenceV5_27.exactUniversalClassificationWhiteheadBiequivalence_object_essentially_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8657/8667] Replayed KUOS.DependentOriginationClassificationCanonicalSectionV5_28
+info: formal/KUOS/DependentOriginationClassificationCanonicalSectionV5_28.lean:341:0: 'KUOS.DependentOriginationClassificationCanonicalSectionV5_28.exactUniversalClassificationCanonicalSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCanonicalSectionV5_28.lean:342:0: 'KUOS.DependentOriginationClassificationCanonicalSectionV5_28.exactUniversalClassificationCanonicalSection_obj_realize_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCanonicalSectionV5_28.lean:343:0: 'KUOS.DependentOriginationClassificationCanonicalSectionV5_28.exactUniversalClassificationCanonicalSection_map_realize_underlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCanonicalSectionV5_28.lean:344:0: 'KUOS.DependentOriginationClassificationCanonicalSectionV5_28.exactUniversalClassificationCanonicalSection_map₂_realize_underlying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8658/8667] Replayed KUOS.DependentOriginationClassificationUnitCounitCertificateV5_29
+info: formal/KUOS/DependentOriginationClassificationUnitCounitCertificateV5_29.lean:645:0: 'KUOS.DependentOriginationClassificationUnitCounitCertificateV5_29.exactUniversalClassificationTargetRoundtripCounit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationUnitCounitCertificateV5_29.lean:646:0: 'KUOS.DependentOriginationClassificationUnitCounitCertificateV5_29.exactUniversalClassificationSourceRoundtripUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationUnitCounitCertificateV5_29.lean:647:0: 'KUOS.DependentOriginationClassificationUnitCounitCertificateV5_29.exactUniversalClassificationBiequivalenceCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8659/8667] Replayed KUOS.DependentOriginationClassificationTriangleCoherenceV5_30
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:405:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.LocalizedClassificationOneCell.ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:406:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.ExactUniversalClassificationOneCell.ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:407:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationForwardTriangleApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:408:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationForwardTriangleApp_eq_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:409:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationForwardTriangleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:410:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationQuasiInverseTriangleApp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:411:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationQuasiInverseTriangleRepresentativeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationTriangleCoherenceV5_30.lean:412:0: 'KUOS.DependentOriginationClassificationTriangleCoherenceV5_30.exactUniversalClassificationQuasiInverseTriangleModification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8660/8667] Replayed KUOS.DependentOriginationClassificationCoherentBiequivalenceV5_31
+info: formal/KUOS/DependentOriginationClassificationCoherentBiequivalenceV5_31.lean:418:0: 'KUOS.DependentOriginationClassificationCoherentBiequivalenceV5_31.WhiteheadTriangleRepresentativeCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCoherentBiequivalenceV5_31.lean:419:0: 'KUOS.DependentOriginationClassificationCoherentBiequivalenceV5_31.exactUniversalClassificationCoherentBiequivalenceCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCoherentBiequivalenceV5_31.lean:420:0: 'KUOS.DependentOriginationClassificationCoherentBiequivalenceV5_31.exactUniversalClassificationActualForwardTriangle_matches_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationClassificationCoherentBiequivalenceV5_31.lean:421:0: 'KUOS.DependentOriginationClassificationCoherentBiequivalenceV5_31.exactUniversalClassificationActualQuasiInverseTriangle_certificateIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8663/8667] Replayed KUOS.DependentOriginationAlignedExactLiftabilityCollapseV5_32
+info: formal/KUOS/DependentOriginationAlignedExactLiftabilityCollapseV5_32.lean:137:0: 'KUOS.DependentOriginationAlignedExactLiftabilityCollapseV5_32.exactLiftabilityCriterion_implies_ambientAligned_of_alignedAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationAlignedExactLiftabilityCollapseV5_32.lean:138:0: 'KUOS.DependentOriginationAlignedExactLiftabilityCollapseV5_32.exactLiftabilityCriterion_iff_ambientAligned_of_alignedAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationAlignedExactLiftabilityCollapseV5_32.lean:139:0: 'KUOS.DependentOriginationAlignedExactLiftabilityCollapseV5_32.ExactLiftableClassificationObject.exists_labelPreserving_exactUniversalSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationAlignedExactLiftabilityCollapseV5_32.lean:140:0: 'KUOS.DependentOriginationAlignedExactLiftabilityCollapseV5_32.WeakSemanticClassificationObject.exists_labelPreserving_exactUniversalSource_of_exactCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8664/8667] Replayed KUOS.DependentOriginationLocalizedClassificationPresentationCriterionV5_33
+info: formal/KUOS/DependentOriginationLocalizedClassificationPresentationCriterionV5_33.lean:187:0: 'KUOS.DependentOriginationLocalizedClassificationPresentationCriterionV5_33.WeakSemanticClassificationObject.exactLiftabilityCriterion_iff_labelPreservingLocalizedPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationLocalizedClassificationPresentationCriterionV5_33.lean:188:0: 'KUOS.DependentOriginationLocalizedClassificationPresentationCriterionV5_33.ExactLiftableClassificationObject.exactLiftabilityCriterion_iff_labelPreservingLocalizedPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationLocalizedClassificationPresentationCriterionV5_33.lean:189:0: 'KUOS.DependentOriginationLocalizedClassificationPresentationCriterionV5_33.ExactLiftableClassificationObject.exists_labelPreserving_localizedPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8665/8667] Replayed KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34
+info: formal/KUOS/DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.lean:361:0: 'KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.pointwiseComparisonToCoherentEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.lean:362:0: 'KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.exactLiftabilityCriterion_iff_labelPreservingLocalizedCoherentPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.lean:363:0: 'KUOS.DependentOriginationPointwiseComparisonCoherentEquivalenceV5_34.ExactLiftableClassificationObject.exists_labelPreserving_localizedCoherentPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8666/8667] Replayed KUOS.Architecture.DependentOriginationEtaV3
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1355:0: 'KUOS.Architecture.DependentOriginationEtaV3.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1356:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedOfCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1357:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedRefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1358:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1359:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1360:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1361:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1362:0: 'KUOS.Architecture.DependentOriginationEtaV3.alignedLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1363:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1364:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1365:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordUnit_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1366:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordMul_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1367:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordMul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1368:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordMul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1369:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordMul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1370:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1371:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1372:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1373:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1374:0: 'KUOS.Architecture.DependentOriginationEtaV3.wordSquare_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1375:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1376:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseMate_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1377:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseMate_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1378:0: 'KUOS.Architecture.DependentOriginationEtaV3.transportedTriangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1379:0: 'KUOS.Architecture.DependentOriginationEtaV3.localizedPairTriangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1380:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1381:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1382:0: 'KUOS.Architecture.DependentOriginationEtaV3.inverseSquare_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1383:0: 'KUOS.Architecture.DependentOriginationEtaV3.projectWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1384:0: 'KUOS.Architecture.DependentOriginationEtaV3.liftedWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1385:0: 'KUOS.Architecture.DependentOriginationEtaV3.vertexComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1386:0: 'KUOS.Architecture.DependentOriginationEtaV3.edgeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1387:0: 'KUOS.Architecture.DependentOriginationEtaV3.pathSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1388:0: 'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1389:0: 'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1390:0: 'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1391:0: 'KUOS.Architecture.DependentOriginationEtaV3.pathSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1392:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1393:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1394:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1395:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksId' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1396:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1397:0: 'KUOS.Architecture.DependentOriginationEtaV3.cancelMateComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1398:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1399:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1400:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1401:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1402:0: 'KUOS.Architecture.DependentOriginationEtaV3.tracksGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1403:0: 'KUOS.Architecture.DependentOriginationEtaV3.holonomyNecessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1404:0: 'KUOS.Architecture.DependentOriginationEtaV3.factorizationIffFlat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1405:0: 'KUOS.Architecture.DependentOriginationEtaV3.factorizationIffPathIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1406:0: 'KUOS.Architecture.DependentOriginationEtaV3.flatChoiceIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1407:0: 'KUOS.Architecture.DependentOriginationEtaV3.factorizationCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1408:0: 'KUOS.Architecture.DependentOriginationEtaV3.nonfactorizationIffWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1409:0: 'KUOS.Architecture.DependentOriginationEtaV3.octahedralWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1410:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1411:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1412:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1413:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_projects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1414:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalWord_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1415:0: 'KUOS.Architecture.DependentOriginationEtaV3.uniquePhysicalComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1416:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalKernelCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1417:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalFlagComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1418:0: 'KUOS.Architecture.DependentOriginationEtaV3.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1419:0: 'KUOS.Architecture.DependentOriginationEtaV3.rho_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1420:0: 'KUOS.Architecture.DependentOriginationEtaV3.rho_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1421:0: 'KUOS.Architecture.DependentOriginationEtaV3.rho_pullHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1422:0: 'KUOS.Architecture.DependentOriginationEtaV3.descObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1423:0: 'KUOS.Architecture.DependentOriginationEtaV3.descMapComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1424:0: 'KUOS.Architecture.DependentOriginationEtaV3.descMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1425:0: 'KUOS.Architecture.DependentOriginationEtaV3.descMapFaithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1426:0: 'KUOS.Architecture.DependentOriginationEtaV3.descMapFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1427:0: 'KUOS.Architecture.DependentOriginationEtaV3.descComparisonPaste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1428:0: 'KUOS.Architecture.DependentOriginationEtaV3.descIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1429:0: 'KUOS.Architecture.DependentOriginationEtaV3.cancelDescentPostcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1430:0: 'KUOS.Architecture.DependentOriginationEtaV3.descentOfPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1431:0: 'KUOS.Architecture.DependentOriginationEtaV3.stackOfPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1432:0: 'KUOS.Architecture.DependentOriginationEtaV3.representativeLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1433:0: 'KUOS.Architecture.DependentOriginationEtaV3.rawBetweenLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1434:0: 'KUOS.Architecture.DependentOriginationEtaV3.stackBetweenLifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1435:0: 'KUOS.Architecture.DependentOriginationEtaV3.stackLiftIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1436:0: 'KUOS.Architecture.DependentOriginationEtaV3.exactIffRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1437:0: 'KUOS.Architecture.DependentOriginationEtaV3.exactPresentationCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1438:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1439:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV3.lean:1440:0: 'KUOS.Architecture.DependentOriginationEtaV3.physicalExactPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8667/8667] Built KUOS.Architecture.DependentOriginationEtaV4 (20s)
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1741:0: 'KUOS.Architecture.DependentOriginationEtaV4.repCellExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1742:0: 'KUOS.Architecture.DependentOriginationEtaV4.repCatIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1743:0: 'KUOS.Architecture.DependentOriginationEtaV4.repPost' depends on axioms: [propext]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1744:0: 'KUOS.Architecture.DependentOriginationEtaV4.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1745:0: 'KUOS.Architecture.DependentOriginationEtaV4.repMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1746:0: 'KUOS.Architecture.DependentOriginationEtaV4.repModExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1747:0: 'KUOS.Architecture.DependentOriginationEtaV4.repModIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1748:0: 'KUOS.Architecture.DependentOriginationEtaV4.identityChartEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1749:0: 'KUOS.Architecture.DependentOriginationEtaV4.identityChartEvalFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1750:0: 'KUOS.Architecture.DependentOriginationEtaV4.identityChartEvalFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1751:0: 'KUOS.Architecture.DependentOriginationEtaV4.identityChartEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1752:0: 'KUOS.Architecture.DependentOriginationEtaV4.isStackBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1753:0: 'KUOS.Architecture.DependentOriginationEtaV4.generatedTopologyBotIffRetract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1754:0: 'KUOS.Architecture.DependentOriginationEtaV4.generatedTopologyBotIffNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1755:0: 'KUOS.Architecture.DependentOriginationEtaV4.isStackOfRetracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1756:0: 'KUOS.Architecture.DependentOriginationEtaV4.isStackOfGroupoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1757:0: 'KUOS.Architecture.DependentOriginationEtaV4.emptySystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1758:0: 'KUOS.Architecture.DependentOriginationEtaV4.rootOfEmptyChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1759:0: 'KUOS.Architecture.DependentOriginationEtaV4.allStacksIffNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1760:0: 'KUOS.Architecture.DependentOriginationEtaV4.repCellObjEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1761:0: 'KUOS.Architecture.DependentOriginationEtaV4.repAtId' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1762:0: 'KUOS.Architecture.DependentOriginationEtaV4.repAtIdMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1763:0: 'KUOS.Architecture.DependentOriginationEtaV4.repAtIdEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1764:0: 'KUOS.Architecture.DependentOriginationEtaV4.repAtIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1765:0: 'KUOS.Architecture.DependentOriginationEtaV4.repMapUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1766:0: 'KUOS.Architecture.DependentOriginationEtaV4.repHomEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1767:0: 'KUOS.Architecture.DependentOriginationEtaV4.repHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1768:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1769:0: 'KUOS.Architecture.DependentOriginationEtaV4.repArrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1770:0: 'KUOS.Architecture.DependentOriginationEtaV4.repAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1771:0: 'KUOS.Architecture.DependentOriginationEtaV4.repActionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1772:0: 'KUOS.Architecture.DependentOriginationEtaV4.repElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1773:0: 'KUOS.Architecture.DependentOriginationEtaV4.repElementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1774:0: 'KUOS.Architecture.DependentOriginationEtaV4.repExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1775:0: 'KUOS.Architecture.DependentOriginationEtaV4.repCounit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1776:0: 'KUOS.Architecture.DependentOriginationEtaV4.repStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1777:0: 'KUOS.Architecture.DependentOriginationEtaV4.repUnitFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1778:0: 'KUOS.Architecture.DependentOriginationEtaV4.repUnitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1779:0: 'KUOS.Architecture.DependentOriginationEtaV4.repUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1780:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1781:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1782:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEquivalence_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1783:0: 'KUOS.Architecture.DependentOriginationEtaV4.repArrowTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1784:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1785:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1786:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1787:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1788:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluation_interchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1789:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_modification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1790:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1791:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPost_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1792:0: 'KUOS.Architecture.DependentOriginationEtaV4.RepresentablesDescend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1793:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1794:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1795:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackPointExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1796:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackArrowId' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1797:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackArrowComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1798:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackYoneda' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1799:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackArrowEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1800:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1801:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaWith_inverts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1802:0: 'KUOS.Architecture.DependentOriginationEtaV4.reverseFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1803:0: 'KUOS.Architecture.DependentOriginationEtaV4.groupoidDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1804:0: 'KUOS.Architecture.DependentOriginationEtaV4.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1805:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1806:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1807:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1808:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1809:0: 'KUOS.Architecture.DependentOriginationEtaV4.exactOnRetracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1810:0: 'KUOS.Architecture.DependentOriginationEtaV4.exactOnGroupoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1811:0: 'KUOS.Architecture.DependentOriginationEtaV4.unwrapStackHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1812:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1813:0: 'KUOS.Architecture.DependentOriginationEtaV4.uniqueStackArrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1814:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1815:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1816:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluation_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1817:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1818:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1819:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_idNamed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1820:0: 'KUOS.Architecture.DependentOriginationEtaV4.repEvaluationPre_compNamed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1821:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1822:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaInverse_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1823:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaInverse_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1824:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1825:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEvaluationPre_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1826:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedAtlas' depends on axioms: [propext, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1827:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedFaceAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1828:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedFaceChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1829:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1830:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalNonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1831:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1832:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1833:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1834:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalExactIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1835:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalExactFlag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1836:0: 'KUOS.Architecture.DependentOriginationEtaV4.flipHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1837:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1838:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaLift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1839:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1840:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaHom_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1841:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaLiftIsoIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1842:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1843:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalImageIsoIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1844:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalFlagImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1845:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalExactByEta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1846:0: 'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1847:0: 'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1848:0: 'KUOS.Architecture.DependentOriginationEtaV4.recoverFibre_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1849:0: 'KUOS.Architecture.DependentOriginationEtaV4.liftPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1850:0: 'KUOS.Architecture.DependentOriginationEtaV4.flatPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1851:0: 'KUOS.Architecture.DependentOriginationEtaV4.flatRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1852:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1853:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalRecovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1854:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaEquivalence_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1855:0: 'KUOS.Architecture.DependentOriginationEtaV4.recoverTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1856:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1857:0: 'KUOS.Architecture.DependentOriginationEtaV4.indexCellExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1858:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1859:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1860:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1861:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1862:0: 'KUOS.Architecture.DependentOriginationEtaV4.nerveSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1863:0: 'KUOS.Architecture.DependentOriginationEtaV4.nerveEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1864:0: 'KUOS.Architecture.DependentOriginationEtaV4.nerveEvaluation_isEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1865:0: 'KUOS.Architecture.DependentOriginationEtaV4.localizedNerve_isStack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1866:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1867:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackNerveCounit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1868:0: 'KUOS.Architecture.DependentOriginationEtaV4.rawNerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1869:0: 'KUOS.Architecture.DependentOriginationEtaV4.rawNerveComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1870:0: 'KUOS.Architecture.DependentOriginationEtaV4.RepresentedByNerve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1871:0: 'KUOS.Architecture.DependentOriginationEtaV4.presentationNerveComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1872:0: 'KUOS.Architecture.DependentOriginationEtaV4.representedIffExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1873:0: 'KUOS.Architecture.DependentOriginationEtaV4.representedCriterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1874:0: 'KUOS.Architecture.DependentOriginationEtaV4.rawNerve_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1875:0: 'KUOS.Architecture.DependentOriginationEtaV4.rawNerve_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1876:0: 'KUOS.Architecture.DependentOriginationEtaV4.etaRepresentationIffFlat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1877:0: 'KUOS.Architecture.DependentOriginationEtaV4.physicalRepresentationIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1878:0: 'KUOS.Architecture.DependentOriginationEtaV4.orientationObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1879:0: 'KUOS.Architecture.DependentOriginationEtaV4.idAtlas' does not depend on any axioms
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1880:0: 'KUOS.Architecture.DependentOriginationEtaV4.idAtlasDescend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1881:0: 'KUOS.Architecture.DependentOriginationEtaV4.twoPointObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1882:0: 'KUOS.Architecture.DependentOriginationEtaV4.homTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1883:0: 'KUOS.Architecture.DependentOriginationEtaV4.homTransport_obj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1884:0: 'KUOS.Architecture.DependentOriginationEtaV4.homTransport_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1885:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackNerveEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1886:0: 'KUOS.Architecture.DependentOriginationEtaV4.stackNerveEquivalence_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/KUOS/Architecture/DependentOriginationEtaV4.lean:1887:0: 'KUOS.Architecture.DependentOriginationEtaV4.nerveHomEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8667 jobs).

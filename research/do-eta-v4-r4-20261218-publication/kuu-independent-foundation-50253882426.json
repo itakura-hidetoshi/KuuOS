@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1",
+  "check_id": "kuu-independent-foundation",
+  "status": "passed",
+  "return_code": 0,
+  "command": [
+    "python3",
+    "scripts/run_kuu_foundation_check.py"
+  ],
+  "duration_seconds": 9.246,
+  "started_at": "2026-12-18T08:07:58.491011+00:00",
+  "finished_at": "2026-12-18T08:08:07.736741+00:00",
+  "git_sha": "846f11ba1297c9ec70599979758c84c8c6b0a681",
+  "run_id": "50253882426",
+  "run_attempt": "1",
+  "input_digest": "0f6d18a0337d449088b83fa5a685e216e61c4ccfbbfeb5ce7dc44f5fa58f4a5d",
+  "selection_digest": "078e9859883f96976bedecb4532765988e9d6797d12b6b005ccee2d02149e0cb",
+  "validator_digest": "517feed11a1de821ac08128cd079df8b49f94ce3289287dde02cf704850035ad",
+  "full_workflow_scan": false,
+  "log": "artifacts/checks/kuu-independent-foundation/check.log",
+  "launch_error": null,
+  "authority_boundary": "validation != truth; CI pass != theorem authority"
+}

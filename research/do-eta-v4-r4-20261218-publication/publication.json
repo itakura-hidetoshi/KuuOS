@@ -1,0 +1,158 @@
+{
+  "observed_main": "8e8087401022f88094334acf96b644c1d3e9dbb2",
+  "pr": 3811,
+  "merged": true,
+  "merged_at": "2026-12-18T08:34:14Z",
+  "merge_commit": "8e8087401022f88094334acf96b644c1d3e9dbb2",
+  "merge_tree": "0b5d1d743c9e6c3d57933bbfdef5bbd57eddc6b8",
+  "test_commit": "846f11ba1297c9ec70599979758c84c8c6b0a681",
+  "test_tree": "0b5d1d743c9e6c3d57933bbfdef5bbd57eddc6b8",
+  "parents": [
+    "310c5f25a8b825a9ee3e3f8ac21c8e1deb3c495b",
+    "f7f07ecec3d51431acf9470ae1fcb92369c49ab0"
+  ],
+  "candidate": "7e13b047add696d1312842834e7905bfa500eee6",
+  "blob": "1e67d789a2259b3b587985b3020db0a810cc79a3",
+  "source_matches": true,
+  "initial_checks": [
+    [
+      154994105512,
+      "Governance gate and audit summary",
+      "success"
+    ],
+    [
+      154991404408,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      154991404354,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      154991404309,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      154991213932,
+      "Select impacted audit checks",
+      "success"
+    ]
+  ],
+  "checks": [
+    [
+      155008795945,
+      "Governance gate and audit summary",
+      "success"
+    ],
+    [
+      154995741824,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      154995741753,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      154995550202,
+      "Select impacted audit checks",
+      "success"
+    ]
+  ],
+  "main_runs": [
+    [
+      50258670031,
+      "KuuOS GitHub CI Completion Reentry v1.1",
+      "success",
+      "workflow_run"
+    ],
+    [
+      50257993780,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success",
+      "push"
+    ],
+    [
+      50257993856,
+      "Sharded Full Governance Audit v0.2",
+      "success",
+      "push"
+    ],
+    [
+      50257994353,
+      "KuuOS canonical certified Lean project cache v1",
+      "success",
+      "push"
+    ],
+    [
+      50257993778,
+      "KuuOS Runtime Full Check",
+      "success",
+      "push"
+    ],
+    [
+      50257994052,
+      "KuuOS Lean Formal Validation",
+      "success",
+      "push"
+    ]
+  ],
+  "catalog": {
+    "id": 17209491262,
+    "name": "prior-proof-library-v03-8e8087401022f88094334acf96b644c1d3e9dbb2",
+    "digest": "sha256:8eb4ad1409729688b264e7b75528ef2128168985c9cd4e9939d812eb304315e2",
+    "size_in_bytes": 5230081,
+    "expired": false,
+    "workflow_run": {
+      "id": 50257993780,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "main",
+      "head_sha": "8e8087401022f88094334acf96b644c1d3e9dbb2"
+    }
+  },
+  "strict_lean": {
+    "id": 17209345530,
+    "name": "audit-check-lean-formal-50253882426-1",
+    "digest": "sha256:b9a421c5ac05a6e4e04e072c03f5cb1f40748c98f5858ac6310e75c1ac81fbff",
+    "size_in_bytes": 116596,
+    "expired": false,
+    "workflow_run": {
+      "id": 50253882426,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "formal/do-eta-v4-r4-20261218",
+      "head_sha": "f7f07ecec3d51431acf9470ae1fcb92369c49ab0"
+    }
+  },
+  "cache": {
+    "id": 17208954636,
+    "name": "kuuos-verified-lean-project-v1-1125f5e2d54d444dd6dbc56d2ed4ea5ae5a63c5e0f901396d7c53c42eba1da43",
+    "digest": "sha256:3025cc22d3d8f5e7773ecc5f0acbbc68f03edb1da6326040c44ceecbdb9ff0dc",
+    "size_in_bytes": 941255925,
+    "expired": false,
+    "workflow_run": {
+      "id": 50257994353,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "main",
+      "head_sha": "8e8087401022f88094334acf96b644c1d3e9dbb2"
+    }
+  },
+  "cache_byte_verification": "verified_by_50258638056_sha256_size_crc_scope_tar_inventory_and_strict_log_match",
+  "evidence": "6766020c333684372303d82c42649f35c989d59a",
+  "initial_governance": 50252551739,
+  "incremental_governance": 50253882426,
+  "combined_test": 50254223934,
+  "readback_id": "17209047739",
+  "module_olean_in_archive": false,
+  "receipt_digest": "b14862135abc74494a950fb213a4fc664bcfba5b1c058b8a9294da7029568f35",
+  "closure_count": 7703,
+  "closure_sha256": "a624b89c1adbcf57f9c5b8447bb650e993c9452863b751d415440b44b1e72cd7",
+  "catalog_digest": "db532f946623d929cada120968c6a744942079e3b93513ec97934b56971dcbeb",
+  "small_zip_count": 8
+}
