@@ -361,3 +361,4 @@
 - 19.6：[時の依存先・施設・成立](readings/19-06.md)・[Lean単体検査](verification/19-06-lean-web-01.md)。
 - 20.1：[和合の中の先在と和合による産出](readings/20-01.md)・[Lean単体検査](verification/20-01-lean-web-01.md)。
 - 20.2：[和合の中の無果と指定経路による生成](readings/20-02.md)・[Lean単体検査](verification/20-02-lean-web-01.md)。
+- 20.3：[非把捉と不存在をつなぐ条件](readings/20-03.md)・[Lean単体検査](verification/20-03-lean-web-01.md)。
