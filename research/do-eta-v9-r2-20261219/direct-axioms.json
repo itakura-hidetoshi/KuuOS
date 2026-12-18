@@ -1,0 +1,67 @@
+{
+  "compareRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "comparisonOfRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "coneComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "globalLan": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "globalLan_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lanCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lanRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lanRealizationIsEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lanUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalLanRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointwiseLan": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointwiseLan_map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointwiseLan_obj": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

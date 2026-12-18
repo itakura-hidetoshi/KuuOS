@@ -1,0 +1,22 @@
+--- R1
++++ R2
+@@ -75,8 +75,8 @@
+   apply NatTrans.ext
+   funext y
+   let t := ((T.app a).toFunctor.obj x).obj y
+-  change m.app t ≫ 𝟙 _ ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ m.app t
+-  simp only [Category.id_comp, Category.comp_id]
++  change m.app t ≫ 𝟙 _ ≫ H.map (𝟙 t) = (𝟙 _ ≫ F.map (𝟙 t)) ≫ m.app t
++  simp only [CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]
+ 
+ theorem comparisonOfRealization (e : (realize T).IsEquivalence) :
+     (coneComparison X G T Z).IsEquivalence := by
+@@ -99,7 +99,7 @@
+ 
+ /-- The unit is a coherent equivalence on the localized indexing category. -/
+ def lanUnit : Bicategory.Equivalence (indexedDiagram W G) ((stackYoneda W A h).comp (stackExtension W A G)) := by
+-  let e : HigherPointwiseEquivalenceComparison (Context := LocalizedContext W)
++  let e : HigherPointwiseEquivalenceComparison (Context := (LocalizedContext W)ᵒᵖ)
+       (indexedDiagram W G) ((stackYoneda W A h).comp (stackExtension W A G)) :=
+     ⟨(coYonedaStrong W A h G), fun t => coYonedaStrong_isEquivalence W A h G ⟨t⟩⟩
+   let i := pointwiseComparisonToCoherentEquivalence e
