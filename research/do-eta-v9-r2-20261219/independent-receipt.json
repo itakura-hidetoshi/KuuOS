@@ -1,0 +1,133 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 13,
+  "axioms": {
+    "compareRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonOfRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLan_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lanCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lanRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lanRealizationIsEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lanUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalLanRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwiseLan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwiseLan_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwiseLan_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "0b2b2fb37c51c3adaa509242f62f17be396dde28",
+  "candidate_blob": "1df8e0fd47b4f9828ec151a279baba957211e54e",
+  "candidate_head": "0cebc7b5a15ad8682c14276d3060ee2184ea531d",
+  "canonical_publication": false,
+  "compiled_sha256": "e8a2cbd241338fd514b0e8a999326d0041842150d3bf9c6f50067c60ba4990d7",
+  "exact_compared_members": {
+    "base.txt": "9f9c189c0d0d353e718a7f15687e5e8d05e894a333047043ca8d6207e29480de",
+    "candidate-blob.txt": "49d2554790cae472d9e3c5ccb229d2ee07e604fe4699294df33bc7da8d537f54",
+    "candidate.lean": "2bc056a32ee591bc78dca63b372b26f0913a5f75602397760b5e7668e5073820",
+    "closure.txt": "6fb819559d50d298975e0d0ded980a20239229979fd17c666f95821890d629b8",
+    "direct-axioms.json": "8a2b4f5bb37524933e09ac613437322fc070900d993d49243c583648330a15f1",
+    "direct-receipt.json": "55099d4832cc1d7139f1516f955d3fcf30503196b08792f69c3e4fa3bd52f929",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "be58ed0f2f1bc222eef102a0c472b62aae589eedb91d53206120fca374d6d8be",
+    "parents.json": "2a7c3b63b3dfb82678c577eb65c617551eb491c8b453c1a58008a96fd28a4a31",
+    "proposal.txt": "ee4af02f6ef7ac3ca98f7880b47273af8d93ac772b6573b56abe7a5cff67d7d6"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452246,
+  "kan_extension_direct_lean": true,
+  "mcp_axioms": {
+    "comparisonOfRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLan_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lanRealizationIsEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalLanRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwiseLan_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwiseLan_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "75c9acf190a2167d4bc804f909f0f07a08891c65008bc97ce7ae2cbcf16465ab",
+  "recovery_head": "e51c976ad8e61ac3784ca925c484a3871dfe76c9",
+  "recovery_run": "50396265830",
+  "sandbox_runner": 1000452214,
+  "sandbox_zip_sha256": "f12d82830518f9cba9f5889e614c6ec9430ef1c15a433a1f096887309483ec9b",
+  "source_sha256": "2bc056a32ee591bc78dca63b372b26f0913a5f75602397760b5e7668e5073820",
+  "status": "DO_ETA_V9_R2_INDEPENDENT_GREEN",
+  "verify_via_rebuilt_module": true
+}

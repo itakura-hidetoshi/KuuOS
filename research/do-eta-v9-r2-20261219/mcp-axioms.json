@@ -1,0 +1,32 @@
+{
+  "comparisonOfRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "globalLan_functor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lanRealizationIsEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalLanRealization": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointwiseLan_map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointwiseLan_obj": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
