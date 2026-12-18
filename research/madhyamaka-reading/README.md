@@ -354,3 +354,4 @@
 - 18.11：[教化の甘露と理解・適用・結果・来歴の区別](readings/18-11.md)・[Lean単体検査](verification/18-11-lean-web-01.md)。
 - 18.12：[遠離と、現在の教示がなくても働く条件](readings/18-12.md)・[Lean単体検査](verification/18-12-lean-web-01.md)。
 - 19.1：[相待・共在・時制を分ける](readings/19-01.md)・[Lean単体検査](verification/19-01-lean-web-01.md)。
+- 19.2：[指定時点の不在と依存](readings/19-02.md)・[Lean単体検査](verification/19-02-lean-web-01.md)。
