@@ -1,0 +1,113 @@
+{
+  "observed_in_JST": "2026-12-18",
+  "main": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+  "pr": 3807,
+  "merged": true,
+  "merged_at": "2026-12-18T06:23:14Z",
+  "head": "33423ead4cd6fb7ea15507c6b36efe099a603526",
+  "base": "1c4878ffce6d263c6225729b0e277cad58188c80",
+  "test": "cfe99d19fa7a518af61579c857b9f8c3bf82cbdc",
+  "test_and_main_tree": "4c79b1713a4de0a8e12c8a48f51da6c893d81469",
+  "candidate": "fc8e18f68848f7e3149f5bb99abcc0bb92dd2742",
+  "source_blob": "7057280b2f30e66bdbb1c1c34ff12b95535dc403",
+  "catalog_digest": "7062f5e27ee68e9ecbc7f0bad9e1d68905312e7f29dc73bcb2fd77a4da394e1b",
+  "catalog_declarations": 44,
+  "validation": 50235915615,
+  "governance": 50236526843,
+  "evidence": "cfedaccca4379db59f7d74ab31ce536cd97e1e8c",
+  "runs": [
+    {
+      "id": 50240109298,
+      "name": "KuuOS GitHub CI Completion Reentry v1.1",
+      "result": "success",
+      "event": "workflow_run"
+    },
+    {
+      "id": 50239561058,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "result": "success",
+      "event": "push"
+    },
+    {
+      "id": 50239561007,
+      "name": "Sharded Full Governance Audit v0.2",
+      "result": "success",
+      "event": "push"
+    },
+    {
+      "id": 50239561171,
+      "name": "KuuOS Runtime Full Check",
+      "result": "success",
+      "event": "push"
+    },
+    {
+      "id": 50239561057,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "result": "success",
+      "event": "push"
+    },
+    {
+      "id": 50239561197,
+      "name": "KuuOS Lean Formal Validation",
+      "result": "success",
+      "event": "push"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17200369553,
+      "name": "audit-check-lean-formal-50236526843-1",
+      "run": 50236526843,
+      "head": "33423ead4cd6fb7ea15507c6b36efe099a603526",
+      "size_in_bytes": 116365,
+      "digest": "sha256:89d2ef90db92a8baa26ba183ad33aa0cf2275ef2d46471ec791a86d7d643a78f",
+      "verified": "downloaded bytes, SHA-256, size and ZIP CRC"
+    },
+    {
+      "id": 17201291028,
+      "name": "prior-proof-library-v03-b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "run": 50239561058,
+      "head": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "size_in_bytes": 5190213,
+      "digest": "sha256:6823f8ddecec27bd745abb5e0f6a5f9ea0784dac27f0eb01234871da2a1dad47",
+      "verified": "downloaded bytes, SHA-256, size and ZIP CRC"
+    },
+    {
+      "id": 17201212356,
+      "name": "certified-lean-main-diagnostics-50239561057-1",
+      "run": 50239561057,
+      "head": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "size_in_bytes": 237508,
+      "digest": "sha256:a3cbca308597e048474e5465e8609efe14223e68fa6e1f06acff6c6c3c34b1b3",
+      "verified": "downloaded bytes, SHA-256, size and ZIP CRC"
+    },
+    {
+      "id": 17200704047,
+      "name": "kuuos-verified-lean-project-v1-fa6d25fc389e1c5596e3419b5de16b0f5083a3352545498c87d8d2b0f5fb5ffe",
+      "run": 50239561057,
+      "head": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "size_in_bytes": 941255660,
+      "digest": "sha256:beeb1edfd3391c56c50c08a9c3629f129ea77ca231b9ae5a6c54efaffb9d7b05",
+      "verified": "publication steps and artifact metadata only"
+    },
+    {
+      "id": 17201042670,
+      "name": "kuuos-lean-formal-validation-log-50239561197-1",
+      "run": 50239561197,
+      "head": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "size_in_bytes": 301095,
+      "digest": "sha256:642bb696a6677cb4443a4a42f5176858252b62856dd3098fcd0a2f7ab7e60a78",
+      "verified": "downloaded bytes, SHA-256, size and ZIP CRC"
+    },
+    {
+      "id": 17200858094,
+      "name": "main-validation-measurements-50239561197-1",
+      "run": 50239561197,
+      "head": "b150a2d2e9ec61662032dc485940e4d4253bd5f5",
+      "size_in_bytes": 4533,
+      "digest": "sha256:ebfacb0f4c6b6862636a8152c6f9fa4be6b2b70c5960f765d64280455a812ef8",
+      "verified": "downloaded bytes, SHA-256, size and ZIP CRC"
+    }
+  ],
+  "scope": "Strict PR Lean built the module by name. Main root build and cache logs do not alone establish inclusion of the internal module olean. See the independent receipt for proof audits."
+}
