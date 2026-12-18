@@ -1,0 +1,131 @@
+{
+  "observed_main": "e11ae44fff62043f74dd0d74571ebb9c74e590c8",
+  "pr": 3809,
+  "merged": true,
+  "merged_at": "2026-12-18T07:18:41Z",
+  "merge_commit": "e11ae44fff62043f74dd0d74571ebb9c74e590c8",
+  "merge_tree": "8f6f941cc1f43679600872367dd51ecde6de6794",
+  "test_commit": "5ed4f73c1607f46afb194e74ad19a1509b82724b",
+  "test_tree": "8f6f941cc1f43679600872367dd51ecde6de6794",
+  "parents": [
+    "6326e3ff627187a8b9658af103bf8d9122270d2f",
+    "7e4199ba26282670a2c9fee06926bf4e677c00d6"
+  ],
+  "candidate": "42b2fb164b5a1703e31b7fbeeacb2e7b2c79a9de",
+  "blob": "6200c3ee7e954e0ae90af0193122c1a9e600bfbe",
+  "source_matches": true,
+  "checks": [
+    [
+      154971818571,
+      "Governance gate and audit summary",
+      "success"
+    ],
+    [
+      154969528458,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      154969528403,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      154969528400,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      154969369282,
+      "Select impacted audit checks",
+      "success"
+    ]
+  ],
+  "main_runs": [
+    [
+      50247742951,
+      "KuuOS GitHub CI Completion Reentry v1.1",
+      "success",
+      "workflow_run"
+    ],
+    [
+      50247059916,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success",
+      "push"
+    ],
+    [
+      50247059907,
+      "Sharded Full Governance Audit v0.2",
+      "success",
+      "push"
+    ],
+    [
+      50247059835,
+      "KuuOS Runtime Full Check",
+      "success",
+      "push"
+    ],
+    [
+      50247059850,
+      "KuuOS canonical certified Lean project cache v1",
+      "success",
+      "push"
+    ],
+    [
+      50247060055,
+      "KuuOS Lean Formal Validation",
+      "success",
+      "push"
+    ]
+  ],
+  "catalog": {
+    "id": 17204815641,
+    "name": "prior-proof-library-v03-e11ae44fff62043f74dd0d74571ebb9c74e590c8",
+    "digest": "sha256:2675ff61953329384bd4e9af919a21301cb61278a049a982ef1a5e3c0a94731f",
+    "size_in_bytes": 5206712,
+    "expired": false,
+    "workflow_run": {
+      "id": 50247059916,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "main",
+      "head_sha": "e11ae44fff62043f74dd0d74571ebb9c74e590c8"
+    }
+  },
+  "strict_lean": {
+    "id": 17203219864,
+    "name": "audit-check-lean-formal-50245905461-1",
+    "digest": "sha256:ffcc8c155ea820159530d0a8ede166c39f1f810fe6452e6101f67556653cc052",
+    "size_in_bytes": 9807,
+    "expired": false,
+    "workflow_run": {
+      "id": 50245905461,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "formal/do-eta-v3-r4-20261218",
+      "head_sha": "7e4199ba26282670a2c9fee06926bf4e677c00d6"
+    }
+  },
+  "cache": {
+    "id": 17205176083,
+    "name": "kuuos-verified-lean-project-v1-811e4af737e37f3a86387a5b77963dff0dd2e6b0a1447e0e5ce9082264c0962f",
+    "digest": "sha256:494e85bd94e160dff8fe62a236740a40d58406cd223a5a24e42b25a97d988552",
+    "size_in_bytes": 941255746,
+    "expired": false,
+    "workflow_run": {
+      "id": 50247059850,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "main",
+      "head_sha": "e11ae44fff62043f74dd0d74571ebb9c74e590c8"
+    }
+  },
+  "cache_byte_verification": "verified_by_50248046982_sha256_size_crc_scope_tar_inventory_and_strict_log_match",
+  "evidence": "a91685d803cbc9e8fc1c2340235bae6ccd7066d5",
+  "receipt_digest": "748ebfa32ff62162798165bda689dbbd8a3bbb21776c7770c7ff73ac43ed0146",
+  "closure_count": 9168,
+  "closure_sha256": "89ca3e6002468ee51a0cdecacfe37c5b396e573118c3740542a242d252257664",
+  "catalog_digest": "fc7d8e5f260c98285b6c4deb82f198ed27a31ec38e944ee4127355dd06d7e753",
+  "small_zip_count": 7
+}
