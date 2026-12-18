@@ -1,0 +1,1 @@
+Fixed R2 cee8ebac16efce35b24b7e8e0274886ba71a27d6. Initial lean_verify timeout and inconclusive import-only scratch response retained. Rebuild with Lake, verify source diagnostics and explicit import probe before checking each theorem. Same mathematical statements, all checks required.
