@@ -1,0 +1,11 @@
+# Qi v7.31 · Bicategorical reflection
+Direct authorship. Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0.
+
+Base c95d047d29c3044ee6671cd3f4787f69448b0f4d. Catalog 475097f7b19b4e8f141c6e93687ef327f51e05193d6e79f552e1f6cacefc4d5c, ZIP digest and CRC checked. Across 2951 files, lexical declaration record searches for pseudofunctor/strong/lax/oplax transformations and reflection/reflector matched 138 and 77 files respectively. No novelty inference. Source blobs matched catalog for Qi 7.00, 13–17, 21–30 and DO eta 4–8.
+
+Use the 7.26 pattern in the opposite direction with different Hom categories. The 7.28 left adjoint supplies the local functor. The 7.30 compositor takes values in global paths. Apply 7.16 conjugation and 7.30 naturality to arbitrary arrows with one identity. Only isomorphisms admit 7.17 thinness. Insert 7.30 unit via post/pre functors before applying global unitors. No new quotient. The 7.29 forbidden return survives transport by both unitors. This tests only identity components. No biadjunction claim.
+
+At mathlib 5450b53e5ddc75d46418fabb605edbf36bd0beb6 see Bicategory/Functor/Pseudofunctor and NaturalTransformation/{Pseudo,Oplax,Lax}. With identity components the unit points from X followed by identity to identity followed by TX (OplaxTrans direction). StrongTrans needs an iso. Counit is locally invertible, horizontal transformation laws remain open. DO eta density and unique lifting concern Cat-valued stack extensions and modifications, with coverage hypotheses. No identification of those legs with Qi faces or the two units. References: Leinster math/9810017, Lack 0711.4657.
+
+R2 changes only validation infrastructure. R1 run 50396405754 attempts 1 and 2 passed Sandbox, independent checkout of Batteries failed with an SSL timeout before candidate evaluation (155489514254 and 155497459165). Verify both environment archives and unchanged candidate bytes. Fetch the manifest revision directly with bounded git retries and normal TLS verification. Keep parent rebuild, pins, audits, full Lean MCP and same-attempt comparison.
+R3 moves archive checks into the existing authenticated read step after R2 independent job 155504380003 stopped before Lean because gh had no token in the dependency step. No change to candidate, permissions or qualification.
