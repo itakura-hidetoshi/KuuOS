@@ -373,3 +373,4 @@
 - 20.12：[過去因と過去果の固定軸、共在と来歴](readings/20-12.md)・[Lean単体検査](verification/20-12-lean-web-01.md)。
 - 20.13：[既生・共在・新しい接続の区別](readings/20-13.md)・[Lean単体検査](verification/20-13-lean-web-01.md)。
 - 20.14：[三時九組の総括と媒介による時間差](readings/20-14.md)・[Lean単体検査](verification/20-14-lean-web-01.md)。
+- 20.15：[因果の和合と果の新規成立](readings/20-15.md)・[Lean単体検査](verification/20-15-lean-web-01.md)。
