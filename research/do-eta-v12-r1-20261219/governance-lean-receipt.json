@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "check_id": "lean-formal",
+  "status": "passed",
+  "return_code": 0,
+  "command": [
+    "lake",
+    "-KleanArgs=-DwarningAsError=true",
+    "-KleanArgs=-DsorryAsError=true",
+    "build",
+    "KUOS.Architecture.QiC60BicategoricalIdempotenceV7_33"
+  ],
+  "duration_seconds": 1133.744,
+  "started_at": "2026-12-19T02:23:22.113536+00:00",
+  "finished_at": "2026-12-19T02:42:15.857909+00:00",
+  "git_sha": "63e3ac9ab60d300bfed2810eaf62b97243a458be",
+  "run_id": "50430806895",
+  "run_attempt": "1",
+  "input_digest": "81b2b43a30ba6b67c7a5435d3072c66e19cde63c2e9472dee265cd93284d2b88",
+  "selection_digest": "72a068e39a756e8fc8c28aaeac9f9eef9b392a0911c47dd3bc8a023c3c879687",
+  "validator_digest": null,
+  "full_workflow_scan": false,
+  "log": "artifacts/checks/lean-formal/check.log",
+  "launch_error": null,
+  "authority_boundary": "validation != truth; CI pass != theorem authority"
+}

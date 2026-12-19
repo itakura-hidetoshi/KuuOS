@@ -1,0 +1,145 @@
+{
+  "pr": 3828,
+  "head": "a11d2b35b3eb25f2f0e657d528b122ab997a0667",
+  "base": "530d0d72a3c0ee062db56811f8b5c74f458b21c1",
+  "planned_merge": "63e3ac9ab60d300bfed2810eaf62b97243a458be",
+  "canonical": {
+    "sha": "5a613a4a9f9d0294aa2ca2e99138e73ca9169167",
+    "tree": "76f49f4b8d16bbb0f22d0e46ec4edd410fa03126"
+  },
+  "independent_receipt": "99df515b049cd7da5daaf4bb45ee57047cec41e5a18d9968e3332f9d2d43d606",
+  "governance": 50430806895,
+  "checks": [
+    [
+      155603522644,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      155603695223,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      155603695314,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      155611646160,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "main": [
+    [
+      50433346655,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      50433346632,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      50433346592,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      50433346752,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      50433346658,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "catalog_digest": "9cfd9a4415e382a0c5c533bcffb9458b48e0fd840e7f96abf216b51409230dec",
+  "catalog_delta": {
+    "formal/KUOS/Architecture/DependentOriginationEtaV12.lean": "338a01d88dbb7465aafb69d5e22fd23fe3256826"
+  },
+  "declarations": [
+    "PresentsStack",
+    "changeComparison_iff",
+    "changeRealization_iff",
+    "changeSquare",
+    "changeTensor_iff",
+    "densityPreserved",
+    "extensionChange_iff",
+    "physicalDensityPreserved",
+    "presentsStack_iff",
+    "preservesPresented",
+    "tensorTest_iff",
+    "transportTest",
+    "yonedaPreservation_iff"
+  ],
+  "cache_restore": {
+    "artifact": 17288656188,
+    "run": 50433973940,
+    "result": {
+      "artifact_digest": "387531fc93b43ae64e88262de1708c08e17ace21104c95bfb97e618974954585",
+      "artifact_id": 17286803556,
+      "artifact_size": 941255593,
+      "job_id": 155611952050,
+      "run_attempt": 1,
+      "run_id": 50433346592,
+      "scope_digest": "e536895e38cecd88cad2145a2a53a9797b1a18ad01ac0df8350851d00601a66e",
+      "source_head": "5a613a4a9f9d0294aa2ca2e99138e73ca9169167"
+    }
+  },
+  "artifacts": [
+    {
+      "run": 50430806895,
+      "name": "audit-summary-50430806895-1",
+      "id": 17287232483,
+      "digest": "sha256:f78589ceb6114aaf3eb6f42cdc094ec2a58fd12e543c7b2f912635402cfa8203",
+      "size_in_bytes": 7116
+    },
+    {
+      "run": 50430806895,
+      "name": "audit-check-lean-formal-50430806895-1",
+      "id": 17287031637,
+      "digest": "sha256:a946bd9d5e6b78d950e24af3d2c8327ec4a01b80f0a1b873b2b7beac3656ea24",
+      "size_in_bytes": 117671
+    },
+    {
+      "run": 50430806895,
+      "name": "audit-selection-50430806895-1",
+      "id": 17286250961,
+      "digest": "sha256:0bd6294acbbb48d4af034acfd0c3f0ad9df46a0f2a9bb8a0d32ab7b4f63e69af",
+      "size_in_bytes": 5107
+    },
+    {
+      "run": 50430806895,
+      "name": "audit-check-kuu-independent-foundation-50430806895-1",
+      "id": 17285759610,
+      "digest": "sha256:a63207e290524b8df8c49e9f9cb7cdf47f9c369d0727a585a39d97d4940496ea",
+      "size_in_bytes": 24999
+    },
+    {
+      "run": 50433346655,
+      "name": "prior-proof-library-v03-5a613a4a9f9d0294aa2ca2e99138e73ca9169167",
+      "id": 17286967654,
+      "digest": "sha256:384ae92e589ce16c3d5dc6457de61180f94aa684fd103c49df9b564e1e14312d",
+      "size_in_bytes": 5292035
+    },
+    {
+      "run": 50433346592,
+      "name": "kuuos-verified-lean-project-v1-e536895e38cecd88cad2145a2a53a9797b1a18ad01ac0df8350851d00601a66e",
+      "id": 17286803556,
+      "digest": "sha256:387531fc93b43ae64e88262de1708c08e17ace21104c95bfb97e618974954585",
+      "size_in_bytes": 941255593
+    },
+    {
+      "run": 50433346592,
+      "name": "certified-lean-main-diagnostics-50433346592-1",
+      "id": 17286783695,
+      "digest": "sha256:38f1e3e98e533cd47627929f44685ba5c4cf86e6ac88c42cee5073ad16329071",
+      "size_in_bytes": 237696
+    }
+  ]
+}

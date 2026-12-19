@@ -1,0 +1,14 @@
+{
+  "first": "2e8405b3f74997922177e8abcb14dfd39ceee36a",
+  "firstTree": "fe40d87f00c89e6edc533c6525cde50370760898",
+  "firstRun": 50428690098,
+  "originalBase": "d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e",
+  "newBase": {
+    "sha": "530d0d72a3c0ee062db56811f8b5c74f458b21c1",
+    "tree": "39c28cff8d51eb5beef76c9ac62cb0083153f20d"
+  },
+  "newBaseCatalog": 17286220059,
+  "additionalModule": "QiC60BicategoricalIdempotenceV7_33.lean",
+  "finalTree": "76f49f4b8d16bbb0f22d0e46ec4edd410fa03126",
+  "newRun": 50430806895
+}

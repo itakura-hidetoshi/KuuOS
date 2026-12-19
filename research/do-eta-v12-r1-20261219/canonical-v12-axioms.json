@@ -1,0 +1,67 @@
+{
+  "PresentsStack": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "changeComparison_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "changeRealization_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "changeSquare": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "changeTensor_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "extensionChange_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalDensityPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "presentsStack_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesPresented": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "tensorTest_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transportTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "yonedaPreservation_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
