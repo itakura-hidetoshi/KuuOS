@@ -1,0 +1,27 @@
+{
+  "comparison_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesGroupoid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reverseDiagramAssoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

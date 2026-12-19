@@ -1,0 +1,82 @@
+{
+  "InternalUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "comparisonSquare": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "comparison_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exchangeEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "imageLegs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "internalComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legIsoStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesDiagram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesGroupoid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "probes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reverseDiagramAssoc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

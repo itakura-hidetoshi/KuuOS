@@ -1,0 +1,139 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 16,
+  "axioms": {
+    "InternalUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exchangeEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "internalComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIsoStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseDiagramAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6117fbe85160f7bd3687517e8c7bfed3bf21cfff",
+  "candidate_blob": "249a0ec8371b16ab147c8936900fc273dd3cc8b2",
+  "candidate_head": "7d1c09ba71cd8a901a09479bbb02db30d95a2708",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5c7fae5ad63c643c055ea86a73d30bd647046d7e659dff62bc5ed6778c830467",
+    "candidate-blob.txt": "94891b668a0cef6dd3727292cb81b936ca59c3e4571d6e737bd8b5c2cae3c068",
+    "candidate.lean": "f48e982dfcecda9479d8cf47b772668121ed3e39cc57334fd146eafb6d00df87",
+    "closure.txt": "d85d7825452fa78915356813e7ccaed785efb89f62258dc92cea04647227637b",
+    "direct-axioms.json": "08d38287213953d7386a513fcab031ce350e1e40688435f33f9bfce439cf0d85",
+    "direct-receipt.json": "817584ae91507dd126a669378c9a4a460ad0e558f34575aac595c624adaf7b08",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "a3b8244654b4d8b967c017e21512a73899c5c41f111001e1b8e67c974145edfc",
+    "parents.json": "abb466c9a3381df486db4e89eaa5681df26468c18a1d54f06bbf6e93ce309a8b",
+    "proposal.txt": "fcc7e0b873cf6233de38e5538d6a7f187cadb1bb4f76569136bec998045f2a25"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452524,
+  "mcp_axioms": {
+    "comparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseDiagramAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "d06e7b8104888254da0b046057c274423ee8953d89b780f03c2a13c8402aa70a",
+  "sandbox_runner": 1000452516,
+  "sandbox_zip_sha256": "1ac15366b8ee673370377a2ffb2fa83775d306b3f720353fb3b8bc5cbe7950b1",
+  "small_diagram_direct_lean": true,
+  "source_sha256": "f48e982dfcecda9479d8cf47b772668121ed3e39cc57334fd146eafb6d00df87",
+  "status": "DO_ETA_V14_R2_INDEPENDENT_GREEN"
+}

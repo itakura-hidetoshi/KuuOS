@@ -1,0 +1,95 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 16,
+  "axioms": {
+    "InternalUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exchangeEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "internalComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legIsoStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseDiagramAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6117fbe85160f7bd3687517e8c7bfed3bf21cfff",
+  "candidate_blob": "249a0ec8371b16ab147c8936900fc273dd3cc8b2",
+  "candidate_head": "7d1c09ba71cd8a901a09479bbb02db30d95a2708",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "small_diagram_direct_lean": true,
+  "source_sha256": "f48e982dfcecda9479d8cf47b772668121ed3e39cc57334fd146eafb6d00df87",
+  "status": "DO_ETA_V14_R2_DIRECT_LEAN_GREEN"
+}
