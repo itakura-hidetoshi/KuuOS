@@ -1,0 +1,15 @@
+--- prev	2026-12-19 13:41:31.652290964 +0000
++++ v18.lean	2026-12-19 13:41:31.429191726 +0000
+@@ -72,9 +72,9 @@
+   let d := (action F X Y).obj r
+   let E := action F Y Z
+   let V := legs F Z
+-  let i := isoWhiskerRight (actionComposition F Y Z r) (Bicategory.precomp V b)
+-  let j := isoWhiskerLeft E (Bicategory.associatorNatIsoRight b d V).symm
+-  let k := isoWhiskerLeft E ((Bicategory.precomposing P (legs F Y) V).mapIso
++  let i := CategoryTheory.Functor.isoWhiskerRight (actionComposition F Y Z r) (Bicategory.precomp V b)
++  let j := CategoryTheory.Functor.isoWhiskerLeft E (Bicategory.associatorNatIsoRight b d V).symm
++  let k := CategoryTheory.Functor.isoWhiskerLeft E ((Bicategory.precomposing P (legs F Y) V).mapIso
+     (recoverCone F P Y c))
+   exact i ≪≫ j ≪≫ k
+ 
