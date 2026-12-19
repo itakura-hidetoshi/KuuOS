@@ -1,0 +1,1 @@
+Ordinary small diagrams with Cat weights. Test the actual realization via restriction and postcomposition. Requires an internal universal cone and descent of Hom targets for the stack corollary. C60 uses the physical lift. No general stackification or arbitrary bicategorical index claim. Candidate pending validation.
