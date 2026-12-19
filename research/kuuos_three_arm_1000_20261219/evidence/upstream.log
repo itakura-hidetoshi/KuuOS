@@ -1,0 +1,10 @@
+test_adoption_is_internal_and_deterministic (test_kuuos_self_organization_v0_78.SelfOrganizationV078Tests.test_adoption_is_internal_and_deterministic) ... ok
+test_bounded_supervisor_reaches_no_change (test_kuuos_self_organization_v0_78.SelfOrganizationV078Tests.test_bounded_supervisor_reaches_no_change) ... ok
+test_failed_reobservation_restores_source (test_kuuos_self_organization_v0_78.SelfOrganizationV078Tests.test_failed_reobservation_restores_source) ... ok
+test_finite_candidates_exclude_protected_coordinates (test_kuuos_self_organization_v0_78.SelfOrganizationV078Tests.test_finite_candidates_exclude_protected_coordinates) ... ok
+test_stable_state_produces_no_change (test_kuuos_self_organization_v0_78.SelfOrganizationV078Tests.test_stable_state_produces_no_change) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

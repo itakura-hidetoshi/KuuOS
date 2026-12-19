@@ -1,0 +1,9 @@
+test_fixture_does_not_pass_as_live_cycle (__main__.Limits.test_fixture_does_not_pass_as_live_cycle) ... ok
+test_limits (__main__.Limits.test_limits) ... ok
+test_permutations (__main__.Limits.test_permutations) ... ok
+test_tokens (__main__.Limits.test_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.359s
+
+OK
