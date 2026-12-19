@@ -1,0 +1,25 @@
+{
+  "artifact": {
+    "id": 17306264482,
+    "name": "do-eta-v17-diag1-20261219-sandbox-50479857661-1",
+    "size_in_bytes": 37341,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17306264482",
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17306264482/zip",
+    "expired": false,
+    "created_at": "2026-12-19T11:24:14Z",
+    "expires_at": "2027-01-18T11:24:14Z",
+    "updated_at": "2026-12-19T11:24:14Z",
+    "digest": "sha256:4e98417f71c6f2da177a0d1e734b3957425e4de743cc0dd83115fbee5b1b9f75",
+    "workflow_run": {
+      "id": 50479857661,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "validation/do-eta-v17-diag1-20261219",
+      "head_sha": "54fa67f246109c1c7661ac3621ad1457cca796a4"
+    }
+  },
+  "before": "6ce4e50b8b7f1c7f329ce7e9f355523990091913",
+  "after": "3eda275157e2a5c8213a673e8f8dd3262bc60714",
+  "reason": "Bounded diagnostic 50479857661 on R2 found identity maps, an already introduced binder, and expensive unification. Use map_id explicitly, name the introduced index, include groupoid hypotheses and supply all vertices and cones. Limit per-declaration elaboration to 6M.",
+  "job": 155759344481
+}

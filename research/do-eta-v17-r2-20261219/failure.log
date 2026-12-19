@@ -1,0 +1,7 @@
+2026-12-19T11:24:13.5762036Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:53:77: error: unsolved goals
+2026-12-19T11:24:13.5818129Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:58:49: error: This simp argument is unused:
+2026-12-19T11:24:13.5831753Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:145:2: error: 'change' tactic failed, pattern
+2026-12-19T11:24:13.5859787Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:153:16: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+2026-12-19T11:24:13.5908446Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:262:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+2026-12-19T11:24:13.5914506Z formal/KUOS/Architecture/DependentOriginationEtaV17.lean:270:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+2026-12-19T11:24:13.8676255Z ##[error]Process completed with exit code 1.
