@@ -1,0 +1,91 @@
+--- v16r1.lean	2026-12-19 08:13:37.964443087 +0000
++++ v16r2.lean	2026-12-19 08:31:21.888438875 +0000
+@@ -78,6 +78,7 @@
+     funext y
+     let i := LocallyDiscrete.mk (op a.as)
+     let R := (F.obj i).map f
++    let U := (F.obj ⟨op c.as⟩).map f
+     let A := F.map (homOp v)
+     let D := F.map (homOp u)
+     let e := (F.mapComp (homOp v) (homOp u)).hom
+@@ -85,11 +86,11 @@
+     let p := (D.app m).toFunctor.map ((A.naturality f).hom.toNatTrans.app y)
+     let q := (D.naturality f).hom.toNatTrans.app ((A.app l).toFunctor.obj y)
+     have h := congrArg (fun k => k.toNatTrans.app y) (e.as.naturality f)
+-    change (e.as.app m).toNatTrans.app (R.toFunctor.obj y) ≫
++    change (e.as.app m).toNatTrans.app (U.toFunctor.obj y) ≫
+         (𝟙 _ ≫ p ≫ 𝟙 _ ≫ q ≫ 𝟙 _) =
+       t ≫ R.toFunctor.map ((e.as.app l).toNatTrans.app y) at h
+     change T.map t ≫ T.map (R.toFunctor.map ((e.as.app l).toNatTrans.app y ≫ 𝟙 _)) =
+-      T.map ((e.as.app m).toNatTrans.app (R.toFunctor.obj y) ≫ 𝟙 _) ≫ 𝟙 _ ≫
++      T.map ((e.as.app m).toNatTrans.app (U.toFunctor.obj y) ≫ 𝟙 _) ≫ 𝟙 _ ≫
+         T.map p ≫ 𝟙 _ ≫ T.map q ≫ 𝟙 _
+     simp only [Category.id_comp, Category.comp_id] at h ⊢
+     rw [← CategoryTheory.Functor.map_comp, ← h]
+@@ -147,7 +148,7 @@
+   let t := tensorNatural P (fibre F l) R S (fun a x y => (d a x y).hom) hl hr hc
+   exact NatIso.ofComponents (fun s =>
+     let q : Point P (fibre F l) := s
+-    d q.a q.x q.y) (fun _ _ k => t.naturality k)
++    d q.a q.x q.y) (fun k => t.naturality k)
+ 
+ def baseId (l : LocallyDiscrete L) : baseMap F P (𝟙 l) ≅ 𝟭 (tensor P (fibre F l)) := by
+   refine assembleIso F P (l := l) (m := l) _ _ (fun a x y =>
+@@ -173,7 +174,7 @@
+     simp only [Category.comp_id] at e
+     change (baseMap F P (𝟙 l)).map (crossLeg P (fibre F l) u x y) ≫ rightLeg P (fibre F l) a x t =
+       rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x y
+-    rw [baseCross, Category.assoc, ← rightComp, slide]
++    rw [baseCross, Category.assoc, ← rightComp, slide F P (l := l) u x k]
+     exact congrArg (fun r => crossLeg P (fibre F l) u x ((B.map (𝟙 l)).toFunctor.obj y) ≫
+       rightLeg P (fibre F l) a x r) e
+ 
+@@ -207,7 +208,7 @@
+         (baseMap F P g).map ((baseMap F P f).map (crossLeg P (fibre F l) u x y))
+     rw [baseCross, baseCross, (baseMap F P g).map_comp, baseCross, baseRight,
+       Category.assoc, ← rightComp, ← Category.assoc (rightLeg P (fibre F n) b _ k),
+-      ← Category.assoc (rightLeg P (fibre F n) b _ k), slide]
++      ← Category.assoc (rightLeg P (fibre F n) b _ k), slide F P (l := n) u x k]
+     simp only [Category.assoc, ← rightComp]
+     exact congrArg (fun r => crossLeg P (fibre F n) u x ((B.map (f ≫ g)).toFunctor.obj y) ≫
+       rightLeg P (fibre F n) a x r) e
+@@ -304,13 +305,11 @@
+     change (A.map₂ ((α_ f g h).hom)).toNatTrans.app y =
+       (A.mapComp (f ≫ g) h).hom.toNatTrans.app y ≫ (A.map h).toFunctor.map ((A.mapComp f g).hom.toNatTrans.app y) ≫ 𝟙 _ ≫ (A.mapComp g h).inv.toNatTrans.app ((A.map f).toFunctor.obj y) ≫ (A.mapComp f (g ≫ h)).inv.toNatTrans.app y at d
+     change rightLeg P (fibre F o) q.a q.x ((A.map₂ ((α_ f g h).hom)).toNatTrans.app y) =
+-      rightLeg P (fibre F o) q.a q.x ((A.mapComp (f) ≫
+-        rightLeg P (fibre F o) q.a q.x (g) h).hom.toNatTrans.app y) ≫
++      rightLeg P (fibre F o) q.a q.x ((A.mapComp (f ≫ g) h).hom.toNatTrans.app y) ≫
+         rightLeg P (fibre F o) q.a q.x ((A.map h).toFunctor.map ((A.mapComp f g).hom.toNatTrans.app y)) ≫
+         𝟙 _ ≫
+         rightLeg P (fibre F o) q.a q.x ((A.mapComp g h).inv.toNatTrans.app ((A.map f).toFunctor.obj y)) ≫
+-        rightLeg P (fibre F o) q.a q.x ((A.mapComp f (g) ≫
+-        rightLeg P (fibre F o) q.a q.x (h)).inv.toNatTrans.app y)
++        rightLeg P (fibre F o) q.a q.x ((A.mapComp f (g ≫ h)).inv.toNatTrans.app y)
+     rw [d, rightComp]
+     simp only [rightComp, rightId]
+   map₂_left_unitor {l m} f := by
+@@ -477,10 +476,11 @@
+   apply NatTrans.ext
+   funext y
+   let t := crossLeg P (fibre F i) u x y
+-  let z := ((F.map (homOp u)).app i).toFunctor.obj y
++  let z : (fibre F i).obj ⟨op a.as⟩ := ((F.map (homOp u)).app i).toFunctor.obj y
+   change 𝟙 _ ≫ t = (𝟙 _ ≫ t ≫ 𝟙 _ ≫
+     (𝟙 _ ≫ rightLeg P (fibre F i) a x (𝟙 z ≫ 𝟙 _)) ≫ 𝟙 _) ≫ 𝟙 _
+-  simp only [Category.id_comp, Category.comp_id, rightId]
++  simp only [Category.id_comp, Category.comp_id]
++  rw [rightId F P i a x z, Category.comp_id]
+ 
+ def pointUnit (i : LocallyDiscrete L) :
+     pointComparison F (vertex F P) (assembledCone F P) i ≅ 𝟭 (tensor P (fibre F i)) :=
+@@ -490,7 +490,8 @@
+ 
+ theorem pointUniversal (i : LocallyDiscrete L) :
+     (pointComparison F (vertex F P) (assembledCone F P) i).IsEquivalence :=
+-  (CategoryTheory.Functor.isEquivalence_iff_of_iso (pointUnit F P i)).mpr (by infer_instance)
++  (CategoryTheory.Functor.isEquivalence_iff_of_iso (pointUnit F P i)).mpr
++    (CategoryTheory.Equivalence.refl (tensor P (fibre F i))).isEquivalence_functor
+ 
+ section Descent
+ variable {C : Type u} [Category.{u} C] (W : MorphismProperty C)

@@ -1,0 +1,329 @@
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:88:56: error: Application type mismatch: The argument
+  y
+has type
+  ↑((fibre F l).obj { as := op c.as })
+but is expected to have type
+  ↑((F.obj i).obj l)
+in the application
+  R.toFunctor.obj y
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:150:20: error: Type mismatch
+  fun x x_1 k => t.naturality k
+has type
+  ∀ (x : X✝ ⟶ Y✝) (x_1 : ?m.526 x) (k : ?m.527 x x_1 ⟶ ?m.528 x x_1),
+    R.map k ≫ t.app (?m.528 x x_1) = t.app (?m.527 x x_1) ≫ S.map k
+but is expected to have type
+  ∀ (f : X✝ ⟶ Y✝),
+    R.map f ≫
+        ((fun s =>
+              let q := s;
+              d q.a q.x q.y)
+            Y✝).hom =
+      ((fun s =>
+              let q := s;
+              d q.a q.x q.y)
+            X✝).hom ≫
+        S.map f
+the following variables have been introduced by the implicit lambda feature
+  X✝ : ↑(tensor P (fibre F l))
+  Y✝ : ↑(tensor P (fibre F l))
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:176:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rightLeg ?P (fibre ?F ?l) ?b (((Pseudofunctor.toPrelaxFunctor ?P).map ?u).toFunctor.obj ?x) ?k ≫
+    crossLeg ?P (fibre ?F ?l) ?u ?x ?z
+in the target expression
+  crossLeg P (fibre F l) u x (((F.obj { as := op b.as }).map (𝟙 l)).toFunctor.obj y) ≫
+      rightLeg P (fibre F l) a x (((F.map (homOp u)).naturality (𝟙 l)).hom.toNatTrans.app y ≫ t) =
+    rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x y
+
+case refine_3
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l✝ m n l : LocallyDiscrete L
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((fibre F l).obj { as := op b.as })
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+B : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op b.as }
+D : F.obj { as := op b.as } ⟶ F.obj { as := op a.as } := F.map (homOp u)
+k : (B.map (𝟙 l)).toFunctor.obj y ⟶ (𝟙 (B.obj l)).toFunctor.obj y := (B.mapId l).hom.toNatTrans.app y
+t : (A.map (𝟙 l)).toFunctor.obj ((D.app l).toFunctor.obj y) ⟶ (𝟙 (A.obj l)).toFunctor.obj ((D.app l).toFunctor.obj y) :=
+  (A.mapId l).hom.toNatTrans.app ((D.app l).toFunctor.obj y)
+v : ((F.obj { as := op b.as }).map (𝟙 l) ≫ D.app l).toFunctor.obj y ⟶
+  (D.app l ≫ (F.obj { as := op a.as }).map (𝟙 l)).toFunctor.obj y :=
+  (D.naturality (𝟙 l)).hom.toNatTrans.app y
+e : v ≫ t = (D.app l).toFunctor.map k
+⊢ crossLeg P (fibre F l) u x (((F.obj { as := op b.as }).map (𝟙 l)).toFunctor.obj y) ≫
+      rightLeg P (fibre F l) a x (((F.map (homOp u)).naturality (𝟙 l)).hom.toNatTrans.app y ≫ t) =
+    rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x y
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:210:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rightLeg ?P (fibre ?F ?l) ?b (((Pseudofunctor.toPrelaxFunctor ?P).map ?u).toFunctor.obj ?x) ?k ≫
+    crossLeg ?P (fibre ?F ?l) ?u ?x ?z
+in the target expression
+  crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    ((rightLeg P (fibre F n) b ((P.map u).toFunctor.obj x) k ≫
+          crossLeg P (fibre F n) u x
+            (((F.obj { as := op b.as }).map g).toFunctor.obj (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+        rightLeg P (fibre F n) a x
+          (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+      rightLeg P (fibre F n) a x
+        (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+
+case refine_3
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n : LocallyDiscrete L
+f : l ⟶ m
+g : m ⟶ n
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((fibre F l).obj { as := op b.as })
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+B : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op b.as }
+D : F.obj { as := op b.as } ⟶ F.obj { as := op a.as } := F.map (homOp u)
+k : (B.map (f ≫ g)).toFunctor.obj y ⟶ (B.map f ≫ B.map g).toFunctor.obj y := (B.mapComp f g).hom.toNatTrans.app y
+t : (A.map (f ≫ g)).toFunctor.obj ((D.app l).toFunctor.obj y) ⟶
+  (A.map f ≫ A.map g).toFunctor.obj ((D.app l).toFunctor.obj y) :=
+  (A.mapComp f g).hom.toNatTrans.app ((D.app l).toFunctor.obj y)
+v : ((F.obj { as := op b.as }).map (f ≫ g) ≫ D.app n).toFunctor.obj y ⟶
+  (D.app l ≫ (F.obj { as := op a.as }).map (f ≫ g)).toFunctor.obj y :=
+  (D.naturality (f ≫ g)).hom.toNatTrans.app y
+p : ((F.obj { as := op b.as }).map g ≫ D.app n).toFunctor.obj ((B.map f).toFunctor.obj y) ⟶
+  (D.app m ≫ (F.obj { as := op a.as }).map g).toFunctor.obj ((B.map f).toFunctor.obj y) :=
+  (D.naturality g).hom.toNatTrans.app ((B.map f).toFunctor.obj y)
+q : (A.map g).toFunctor.obj (((F.obj { as := op b.as }).map f ≫ D.app m).toFunctor.obj y) ⟶
+  (A.map g).toFunctor.obj ((D.app l ≫ (F.obj { as := op a.as }).map f).toFunctor.obj y) :=
+  (A.map g).toFunctor.map ((D.naturality f).hom.toNatTrans.app y)
+e : v ≫ t = (D.app n).toFunctor.map k ≫ p ≫ q
+⊢ crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    ((rightLeg P (fibre F n) b ((P.map u).toFunctor.obj x) k ≫
+          crossLeg P (fibre F n) u x
+            (((F.obj { as := op b.as }).map g).toFunctor.obj (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+        rightLeg P (fibre F n) a x
+          (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+      rightLeg P (fibre F n) a x
+        (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:274:4: error: 'change' tactic failed, pattern
+  rightLeg P (fibre F n) q.a q.x ((A.map₂ (f ◁ e)).toNatTrans.app y) =
+    rightLeg P (fibre F n) q.a q.x ((A.mapComp f g).hom.toNatTrans.app y) ≫
+      rightLeg P (fibre F n) q.a q.x ((A.map₂ e).toNatTrans.app ((A.map f).toFunctor.obj y)) ≫
+        rightLeg P (fibre F n) q.a q.x ((A.mapComp f h).inv.toNatTrans.app y)
+is not definitionally equal to target
+  (NatTrans.toCatHom₂ (baseCell F P (f ◁ e))).toNatTrans.app s =
+    ((Cat.Hom.isoMk (baseComp F P f g)).hom ≫
+            (baseMap F P f).toCatHom ◁ NatTrans.toCatHom₂ (baseCell F P e) ≫
+              (Cat.Hom.isoMk (baseComp F P f h)).inv).toNatTrans.app
+      s
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:290:4: error: 'change' tactic failed, pattern
+  rightLeg P (fibre F n) q.a q.x ((A.map₂ (e ▷ h)).toNatTrans.app y) =
+    rightLeg P (fibre F n) q.a q.x ((A.mapComp f h).hom.toNatTrans.app y) ≫
+      rightLeg P (fibre F n) q.a q.x ((A.map h).toFunctor.map ((A.map₂ e).toNatTrans.app y)) ≫
+        rightLeg P (fibre F n) q.a q.x ((A.mapComp g h).inv.toNatTrans.app y)
+is not definitionally equal to target
+  (NatTrans.toCatHom₂ (baseCell F P (e ▷ h))).toNatTrans.app s =
+    ((Cat.Hom.isoMk (baseComp F P f h)).hom ≫
+            NatTrans.toCatHom₂ (baseCell F P e) ▷ (baseMap F P h).toCatHom ≫
+              (Cat.Hom.isoMk (baseComp F P g h)).inv).toNatTrans.app
+      s
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:308:8: error: Function expected at
+  rightLeg P (fibre F o) q.a q.x ?m.2018
+but this term has type
+  pt P (fibre F o) q.a q.x ?m.2016 ⟶ pt P (fibre F o) q.a q.x ?m.2017
+
+Note: Expected a function because this term is being applied to the argument
+  h
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:312:40: error: Invalid field notation: Function `Quotient.inv` does not have a usable parameter of type `_root_.Quotient ...` for which to substitute
+  ?m.2194 ≫ rightLeg P (fibre F o) q.a q.x ?m.2211
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:313:39: error: Application type mismatch: The argument
+  h
+has type
+  n ⟶ o
+but is expected to have type
+  ?m.2209 ⟶ ?m.2210
+in the application
+  rightLeg P (fibre F o) q.a q.x h
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:326:4: error: 'change' tactic failed, pattern
+  rightLeg P (fibre F m) q.a q.x ((A.map₂ (λ_ f).hom).toNatTrans.app y) =
+    rightLeg P (fibre F m) q.a q.x ((A.mapComp (𝟙 l) f).hom.toNatTrans.app y) ≫
+      rightLeg P (fibre F m) q.a q.x ((A.map f).toFunctor.map ((A.mapId l).hom.toNatTrans.app y)) ≫
+        𝟙 (pt P (fibre F m) q.a q.x ((A.map f).toFunctor.obj ((𝟙 (A.obj l)).toFunctor.obj y)))
+is not definitionally equal to target
+  (NatTrans.toCatHom₂ (baseCell F P (λ_ f).hom)).toNatTrans.app s =
+    ((Cat.Hom.isoMk (baseComp F P (𝟙 l) f)).hom ≫
+            (Cat.Hom.isoMk (baseId F P l)).hom ▷ (baseMap F P f).toCatHom ≫
+              (λ_ (baseMap F P f).toCatHom).hom).toNatTrans.app
+      s
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:342:4: error: 'change' tactic failed, pattern
+  rightLeg P (fibre F m) q.a q.x ((A.map₂ (ρ_ f).hom).toNatTrans.app y) =
+    rightLeg P (fibre F m) q.a q.x ((A.mapComp f (𝟙 m)).hom.toNatTrans.app y) ≫
+      rightLeg P (fibre F m) q.a q.x ((A.mapId m).hom.toNatTrans.app ((A.map f).toFunctor.obj y)) ≫
+        𝟙 (pt P (fibre F m) q.a q.x ((𝟙 (A.obj m)).toFunctor.obj ((A.map f).toFunctor.obj y)))
+is not definitionally equal to target
+  (NatTrans.toCatHom₂ (baseCell F P (ρ_ f).hom)).toNatTrans.app s =
+    ((Cat.Hom.isoMk (baseComp F P f (𝟙 m))).hom ≫
+            (baseMap F P f).toCatHom ◁ (Cat.Hom.isoMk (baseId F P m)).hom ≫
+              (ρ_ (baseMap F P f).toCatHom).hom).toNatTrans.app
+      s
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:361:4: error: 'change' tactic failed, pattern
+  𝟙 (pt P (fibre F i) a x (((F.obj { as := op a.as }).map (𝟙 i)).toFunctor.obj y)) ≫ k =
+    k ≫
+      𝟙 (pt P (fibre F i) a x ((𝟙 ((F.obj { as := op a.as }).obj i)).toFunctor.obj y)) ≫
+        𝟙 (pt P (fibre F i) a x ((𝟙 ((F.obj { as := op a.as }).obj i)).toFunctor.obj y))
+is not definitionally equal to target
+  ((Iso.refl ((F.obj { as := op a.as }).map (𝟙 i) ≫ (coneRight P (fibre F i) a x).toCatHom)).hom ≫
+            (coneRight P (fibre F i) a x).toCatHom ◁ ((vertex F P).mapId i).hom).toNatTrans.app
+      y =
+    (((F.obj { as := op a.as }).mapId i).hom ▷ (coneRight P (fibre F i) a x).toCatHom ≫
+            (λ_ (coneRight P (fibre F i) a x).toCatHom).hom ≫
+              (ρ_ (coneRight P (fibre F i) a x).toCatHom).inv).toNatTrans.app
+      y
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:369:4: error: 'change' tactic failed, pattern
+  𝟙 (pt P (fibre F k) a x ((A.map (f ≫ g)).toFunctor.obj y)) ≫ t =
+    t ≫
+      𝟙 (pt P (fibre F k) a x ((A.map f ≫ A.map g).toFunctor.obj y)) ≫
+        𝟙 (pt P (fibre F k) a x ((A.map f ≫ A.map g).toFunctor.obj y)) ≫
+          𝟙 (pt P (fibre F k) a x ((A.map f ≫ A.map g).toFunctor.obj y)) ≫
+            (baseMap F P g).map (𝟙 (pt P (fibre F j) a x ((A.map f).toFunctor.obj y))) ≫
+              𝟙 ((baseMap F P g).obj (pt P (fibre F j) a x ((A.map f).toFunctor.obj y)))
+is not definitionally equal to target
+  ((Iso.refl ((F.obj { as := op a.as }).map (f ≫ g) ≫ (coneRight P (fibre F k) a x).toCatHom)).hom ≫
+            (coneRight P (fibre F i) a x).toCatHom ◁ ((vertex F P).mapComp f g).hom).toNatTrans.app
+      y =
+    (((F.obj { as := op a.as }).mapComp f g).hom ▷ (coneRight P (fibre F k) a x).toCatHom ≫
+            (α_ ((F.obj { as := op a.as }).map f) ((F.obj { as := op a.as }).map g)
+                  (coneRight P (fibre F k) a x).toCatHom).hom ≫
+              (F.obj { as := op a.as }).map f ◁
+                  (Iso.refl ((F.obj { as := op a.as }).map g ≫ (coneRight P (fibre F k) a x).toCatHom)).hom ≫
+                (α_ ((F.obj { as := op a.as }).map f) (coneRight P (fibre F j) a x).toCatHom ((vertex F P).map g)).inv ≫
+                  (Iso.refl ((F.obj { as := op a.as }).map f ≫ (coneRight P (fibre F j) a x).toCatHom)).hom ▷
+                      (vertex F P).map g ≫
+                    (α_ (coneRight P (fibre F i) a x).toCatHom ((vertex F P).map f)
+                        ((vertex F P).map g)).hom).toNatTrans.app
+      y
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:471:93: error: unsolved goals
+case h.app.h.app.h
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n i : LocallyDiscrete L
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((F.comp (atPoint i)).obj { as := op b.as })
+t : pt P (fibre F i) b ((P.map u).toFunctor.obj x) y ⟶
+  pt P (fibre F i) a x (((fibre F i).map u.as.op.toLoc).toFunctor.obj y) :=
+  crossLeg P (fibre F i) u x y
+z : ↑((F.obj { as := op a.as }).obj i) := ((F.map (homOp u)).app i).toFunctor.obj y
+⊢ t = t ≫ rightLeg P (fibre F i) a x (𝟙 z)
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:483:49: error: This simp argument is unused:
+  rightId
+
+Hint: Omit it from the simp argument list.
+  simp only [Category.id_comp, Category.comp_id,̵ ̵r̵i̵g̵h̵t̵I̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:493:78: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (𝟭 ↑(tensor P (fibre F i))).IsEquivalence
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'KUOS.Architecture.DependentOriginationEtaV16.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pullTarget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseRight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembleIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseId' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.cellIdAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.vertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injectCell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injections' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balanceIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembledCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.evaluatedCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUniversal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.stackVertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.physicalAssembly' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
