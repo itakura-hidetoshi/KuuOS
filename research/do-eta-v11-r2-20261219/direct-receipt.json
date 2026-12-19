@@ -1,0 +1,55 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 8,
+  "axioms": {
+    "PreservesPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPromotion_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionImage_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6f5aaeaca3bf2d62adaa0f60c325500a337c4a66",
+  "candidate_blob": "eeca9122c57f78b3a380f433433ca07d205f5a49",
+  "candidate_head": "879dbf7fcc7c504e18c926050a032a239e641235",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "promotion_direct_lean": true,
+  "source_sha256": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+  "status": "DO_ETA_V11_R2_DIRECT_LEAN_GREEN"
+}

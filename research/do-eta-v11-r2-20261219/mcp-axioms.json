@@ -1,0 +1,32 @@
+{
+  "componentEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityPromotion_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "extensionImage_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalExtensionImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "promote_hom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "promote_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 8,
+  "axioms": {
+    "PreservesPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPromotion_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionImage_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6f5aaeaca3bf2d62adaa0f60c325500a337c4a66",
+  "candidate_blob": "eeca9122c57f78b3a380f433433ca07d205f5a49",
+  "candidate_head": "879dbf7fcc7c504e18c926050a032a239e641235",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "a8d341d32cb9196f64224c9c45a302a8db1fe4989d038fd0173f98d2df375999",
+    "candidate-blob.txt": "f7483ce2ccc99209ad728a2e62939702354c1231516e4af6b3f5432cd4bb5e6c",
+    "candidate.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "closure.txt": "b79cec50c2f5f281d163e1aa1f05cbaef8be398a122a07da491863f92b4d9cc2",
+    "direct-axioms.json": "bf382a3a350e6b3eef2000b18cd88d65d2a904c6e0c2da09412fffa7a4b23732",
+    "direct-receipt.json": "495daa074e4f2014b69fecb0e0fac566748f878a53b8c52501cc2931a0c9eb4d",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "885442c81e4155e246a3a61563b4cdae16d6342f1cb8b463b9d6269df64e5f6e",
+    "parents.json": "031a168defcc86e725c23fae9f0405bf76b6d9b5de5166cab197ad25dea239ae",
+    "proposal.txt": "0d86e33dec60a4f407e54a82563c7d56e1e5da9bb48da7a0ef05ab38282092fc"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452388,
+  "mcp_axioms": {
+    "componentEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPromotion_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionImage_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalExtensionImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "promote_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "promotion_direct_lean": true,
+  "receipt_digest": "5cd32cca7c6cd047de1e02543727781b48ff551baa34c72c535d66dea139a4f3",
+  "sandbox_runner": 1000452368,
+  "sandbox_zip_sha256": "a857ea359f5cb5fbbae12b96fbe160ee3a0b000c1f81c35e329da42e260fa952",
+  "source_sha256": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+  "status": "DO_ETA_V11_R2_INDEPENDENT_GREEN"
+}
