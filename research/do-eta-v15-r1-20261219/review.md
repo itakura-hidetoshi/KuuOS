@@ -1,0 +1,1 @@
+Arbitrary pointwise comparisons and Cat-valued tests. Representable weights: two-end criterion, existence, transport and physical specialization. No arbitrary internal existence claim. Candidate pending validation.
