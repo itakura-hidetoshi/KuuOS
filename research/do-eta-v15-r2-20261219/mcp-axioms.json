@@ -1,0 +1,57 @@
+{
+  "absoluteTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fibreDetection_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalExistence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointComparison_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "principalTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "principal_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reindexUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "representedUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "testPrincipal_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
