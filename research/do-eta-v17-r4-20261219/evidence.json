@@ -1,0 +1,67 @@
+{
+  "candidate": "3e1be8623a3d93c794321f8fbd480e121ff808d1",
+  "base": "3645a7b981a8c0f62929d472384b642ccd350a0c",
+  "integration": {
+    "tree": "2da3b7072f072de20cff56e6f76c7ecee554174b",
+    "sha": "26d813c59c4535b1e531732081a9f9710925c541",
+    "digest": "e97b71ecc941647ea90dbbc117834d488a868c4154b29b8bcf4f49f0a82fb2d3",
+    "files": 2966,
+    "unchanged": 2965,
+    "changed": [],
+    "added": {
+      "formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean": "838cc79b15dc2c021d8cd07b133f79a5e0f5fef4"
+    },
+    "gap": 0
+  },
+  "runs": {
+    "artifacts": [
+      {
+        "id": 17308969740,
+        "name": "do-eta-v17-r4-20261219-independent-50483565177-1",
+        "size_in_bytes": 1533329,
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17308969740",
+        "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17308969740/zip",
+        "expired": false,
+        "created_at": "2026-12-19T12:28:44Z",
+        "expires_at": "2027-01-18T12:28:42Z",
+        "updated_at": "2026-12-19T12:28:44Z",
+        "digest": "sha256:9773ac56d5264a127071cf950b7bf4ee186796615e8df475db8aab1b3bb4c879",
+        "workflow_run": {
+          "id": 50483565177,
+          "repository_id": 1235298309,
+          "head_repository_id": 1235298309,
+          "head_branch": "validation/do-eta-v17-r4-20261219",
+          "head_sha": "3e1be8623a3d93c794321f8fbd480e121ff808d1"
+        }
+      },
+      {
+        "id": 17308806833,
+        "name": "do-eta-v17-r4-20261219-sandbox-50483565177-1",
+        "size_in_bytes": 542702,
+        "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17308806833",
+        "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17308806833/zip",
+        "expired": false,
+        "created_at": "2026-12-19T12:06:00Z",
+        "expires_at": "2027-01-18T12:05:58Z",
+        "updated_at": "2026-12-19T12:06:00Z",
+        "digest": "sha256:3d06165bce9a6177b34805176505fa9d63bb5aa78341d1215ecddc946102d84a",
+        "workflow_run": {
+          "id": 50483565177,
+          "repository_id": 1235298309,
+          "head_repository_id": 1235298309,
+          "head_branch": "validation/do-eta-v17-r4-20261219",
+          "head_sha": "3e1be8623a3d93c794321f8fbd480e121ff808d1"
+        }
+      }
+    ]
+  },
+  "receipt": "e19ba2cb835c7d712b87932df610ae714f0f1c3b64bcf4b5cef3a7d49c21f467",
+  "failed": [
+    "2d4d68947feed5d45306f5f5fc7c78074d4a5cb2",
+    "d851da4d5ca7b858c4c4c3f5b8296984d7859b5a",
+    "a8e07c0cace1f4d59bbabd9b901f7ffebfa98ed3"
+  ],
+  "diag": "f87f1a29ed931427ac53db3c702f57dee33daf41",
+  "dependencies": 7298,
+  "forbidden": 0
+}

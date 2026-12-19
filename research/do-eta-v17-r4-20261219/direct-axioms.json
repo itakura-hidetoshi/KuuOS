@@ -1,0 +1,87 @@
+{
+  "assembledFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledStack": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compBase": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compareCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evalCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ray": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rayIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rayRecovery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rebuild": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rebuildCell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reconstruct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "recoverCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

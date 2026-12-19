@@ -1,0 +1,100 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 17,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "assembledFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assembledFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assembledPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assembledStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assembledUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compBase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compareCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evalCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rayIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rayRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rebuild": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rebuildCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reconstruct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "3645a7b981a8c0f62929d472384b642ccd350a0c",
+  "candidate_blob": "9ebc24fecef82f5e4da33ed1cd32baa5a88bebac",
+  "candidate_head": "3e1be8623a3d93c794321f8fbd480e121ff808d1",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "a72827c70e694affbce35b823fc377584baad38ae4194c13f99ca0b4b8977a85",
+  "status": "DO_ETA_V17_R4_DIRECT_LEAN_GREEN"
+}

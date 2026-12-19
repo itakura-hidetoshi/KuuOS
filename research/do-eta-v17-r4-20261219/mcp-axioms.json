@@ -1,0 +1,47 @@
+{
+  "assembledFaithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledFull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledStack": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compBase": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evalCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
