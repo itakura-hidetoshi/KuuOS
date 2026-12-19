@@ -397,3 +397,4 @@
 - 梵21.9（漢第八偈）：[空・不空と成壊を支える所依](readings/21-09.md)・[Lean単体検査](verification/21-09-lean-web-01.md)。
 - 梵21.10（漢第九偈）：[一・異と相互不離](readings/21-10.md)・[Lean単体検査](verification/21-10-lean-web-01.md)。
 - 梵21.11（漢第十偈）：[観測・指示対象・検証の区別](readings/21-11.md)・[Lean単体検査](verification/21-11-lean-web-01.md)。
+- 梵21.12（漢第十一偈）：[有無の四枝、作用、未観測](readings/21-12.md)・[Lean単体検査](verification/21-12-lean-web-01.md)。
