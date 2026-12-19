@@ -1,0 +1,85 @@
+--- prev	2026-12-19 19:34:17.385049746 +0000
++++ v19.lean	2026-12-19 19:34:17.163587763 +0000
+@@ -47,14 +47,16 @@
+     (Bicategory.precomp Z (r ≫ e.hom)).IsEquivalence ↔
+       (Bicategory.precomp Z r).IsEquivalence := by
+   letI : (Bicategory.precomp Z e.hom).IsEquivalence := (densityPre e Z).isEquivalence_functor
+-  rw [CategoryTheory.Functor.isEquivalence_iff_of_iso (Bicategory.associatorNatIsoRight r e.hom Z)]
++  have t : (Bicategory.precomp Z (r ≫ e.hom)).IsEquivalence ↔
++      (Bicategory.precomp Z e.hom ⋙ Bicategory.precomp Z r).IsEquivalence :=
++    CategoryTheory.Functor.isEquivalence_iff_of_iso (Bicategory.associatorNatIsoRight r e.hom Z)
+   constructor
+   · intro h
+-    letI := h
+-    exact CategoryTheory.Functor.isEquivalence_of_comp_left (Bicategory.precomp Z e.hom) _
++    letI := t.mp h
++    exact CategoryTheory.Functor.isEquivalence_of_comp_left (Bicategory.precomp Z e.hom) (Bicategory.precomp Z r)
+   · intro h
+     letI := h
+-    infer_instance
++    exact t.mpr (by infer_instance)
+ end Transport
+ 
+ variable {C : Type u} [Category.{u} C] (W : MorphismProperty C)
+@@ -62,15 +64,13 @@
+   (h : RepresentablesDescend W A)
+   (G : Pseudofunctor (LocallyDiscrete (((LocalizedContext W)ᵒᵖ)ᵒᵖ)ᵒᵖ) Cat.{u,u})
+ 
+-local notation "BaseP" => Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u}
+-local notation "St" => DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A
+ 
+-def generators : Pseudofunctor (LocallyDiscrete (((LocalizedContext W)ᵒᵖ)ᵒᵖ)ᵒᵖ) St :=
++def generators : Pseudofunctor (LocallyDiscrete (((LocalizedContext W)ᵒᵖ)ᵒᵖ)ᵒᵖ) (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A) :=
+   (undoDoubleOpposite (L := (LocalizedContext W)ᵒᵖ)).toPseudofunctor.comp (stackYoneda W A h)
+ 
+ def underlying := (generators W A h).comp (completion2Forget (W := W) A).toPseudofunctor
+ 
+-variable (X Z : BaseP)
++variable (X Z : Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u})
+ 
+ def evaluate : legs (underlying W A h) X ⟶ X where
+   app a := (repEvaluation a.as.unop.unop X).toCatHom
+@@ -170,7 +170,7 @@
+       (densityPre (evaluationEquivalence W A h X) Z).isEquivalence_functor
+   exact CategoryTheory.Functor.isEquivalence_of_comp_right D R
+ 
+-theorem denseTest {P : BaseP} (r : P ⟶ X) :
++theorem denseTest {P : Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u}} (r : P ⟶ X) :
+     (internalComparison (underlying W A h) X (r ≫ (evaluationEquivalence W A h X).inv) Z).IsEquivalence ↔
+       (Bicategory.precomp Z r).IsEquivalence := by
+   let D := action (underlying W A h) X Z
+@@ -190,17 +190,17 @@
+     infer_instance
+ 
+ def LocalTests : Prop :=
+-  ∀ (B : St) (P : BaseP) (r : P ⟶ higherStackObjectVal (W := W) A B),
+-    (∀ T : BaseP, T.IsStack A.generatedTopology → (Bicategory.precomp T r).IsEquivalence) →
++  ∀ (B : (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A)) (P : Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u}) (r : P ⟶ higherStackObjectVal (W := W) A B),
++    (∀ T : Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u}, T.IsStack A.generatedTopology → (Bicategory.precomp T r).IsEquivalence) →
+     ∀ D : Cat.{u,u}, (Bicategory.precomp (homDiagram G D) r).IsEquivalence
+ 
+ def AllDensity : Prop :=
+-  ∀ (B : St) (P : BaseP) (a : P ⟶ localizedNerve W A h B),
++  ∀ (B : (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A)) (P : Pseudofunctor (LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) Cat.{u,u}) (a : P ⟶ localizedNerve W A h B),
+     PresentsStack W A h B a → (realize (a ≫ lanCone W A h G B)).IsEquivalence
+ 
+ def AllInternal : Prop :=
+-  ∀ (I : Type u) [Category.{u} I] (J : Pseudofunctor (LocallyDiscrete Iᵒᵖ) St)
+-    (B : St) (P : Pseudofunctor (LocallyDiscrete I) Cat.{u,u})
++  ∀ (I : Type u) [Category.{u} I] (J : Pseudofunctor (LocallyDiscrete Iᵒᵖ) (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A))
++    (B : (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A)) (P : Pseudofunctor (LocallyDiscrete I) Cat.{u,u})
+     (a : P ⟶ legs (J.comp (completion2Forget (W := W) A).toPseudofunctor)
+       (higherStackObjectVal (W := W) A B)),
+     InternalUniversal W A J B a →
+@@ -222,9 +222,9 @@
+     apply (changeRealization_iff a G _ (lanRealizationIsEquivalence W A h G B)).mpr
+     intro D
+     apply (preTest a e (homDiagram G D)).mp
+-    apply hl B P (a ≫ e.hom) _ D
++    refine hl B P (a ≫ e.hom) ?_ D
+     intro T ht
+-    let Y : St := ⟨T, ht⟩
++    let Y : (DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A) := ⟨T, ht⟩
+     exact (preTest a e T).mpr (transportTest a (densityEvaluation W A h Y)
+       ((presentsStack_iff W A h B a).mp ha Y))
+ 
