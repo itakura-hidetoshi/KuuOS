@@ -391,3 +391,4 @@
 - 21.3：[同時性・対象相・排他性](readings/21-03.md)・[Lean単体検査](verification/21-03-lean-web-01.md)。
 - 21.4：[無常の随伴・壊の現起・共通期限](readings/21-04.md)・[Lean単体検査](verification/21-04-lean-web-01.md)。
 - 梵21.5（漢の独立根本偈なし）：[共にあることの対称性と根拠の向き](readings/21-05.md)・[Lean単体検査](verification/21-05-lean-web-01.md)。
+- 梵21.6（漢第五偈）：[共・離の被覆と成立の範囲](readings/21-06.md)・[Lean単体検査](verification/21-06-lean-web-01.md)。
