@@ -1,0 +1,138 @@
+name: DO eta v17 bounded elaboration diagnostic only
+on:
+  push:
+    branches:
+      - validation/do-eta-v17-diag1-20261219
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3645a7b981a8c0f62929d472384b642ccd350a0c
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV17.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
+          test "$(git -C canonical rev-parse HEAD^{tree})" = c2dcd30cd3db94a278344d96a2942038176d1f57
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV16.lean)" = 936c50b904492ef973b1a7b8553f751212597475
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV15.lean)" = 0fa737af4ce933e4d57d312e228620dd2cf92d68
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17303514995" > "$out/catalog.json"
+          jq -e '.id==17303514995 and .size_in_bytes==5310515 and .workflow_run.id==50473853809 and .workflow_run.head_sha=="3645a7b981a8c0f62929d472384b642ccd350a0c" and .digest=="sha256:2a4e3334e91085c944b2f0aecfebefba50bb0991eaebfb869ee3450c3f7e68f4" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/DependentOriginationEtaV17.lean" "$out/candidate.lean"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cand=(Path(os.environ["RUNNER_TEMP"])/"do-eta"/"candidate.lean").read_text()
+          import re
+          assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+          PY
+          test "$(git hash-object "$out/candidate.lean")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
+          cp canonical/formal/KUOS/Architecture/DependentOriginationEtaV16.lean "$out/parent.lean"
+          printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV16.lean":"936c50b904492ef973b1a7b8553f751212597475","formal/KUOS/Architecture/DependentOriginationEtaV15.lean":"0fa737af4ce933e4d57d312e228620dd2cf92d68"}' > "$out/parents.json"
+          test "$(git -C proposal rev-parse HEAD^)" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+          test "$(git -C proposal rev-parse HEAD)" = "$GITHUB_SHA" 
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-3645a7b981a8c0f62929d472384b642ccd350a0c
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50473853806" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17303264868" > "$out/cache-artifact.json"
+          jq -e '.id == 50473853806 and .head_sha == "3645a7b981a8c0f62929d472384b642ccd350a0c" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17303264868 and .size_in_bytes == 941255657 and .digest == "sha256:af2b034b4aa7145a77c6042e519e7efa64e16c68a4d1d395fd8a4cdca10de7c8" and .workflow_run.id == 50473853806 and .workflow_run.head_sha == "3645a7b981a8c0f62929d472384b642ccd350a0c" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=3645a7b981a8c0f62929d472384b642ccd350a0c python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 3645a7b981a8c0f62929d472384b642ccd350a0c 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17303264868
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaV16' 'import KUOS.Architecture.DependentOriginationEtaV15' > "$out/ImportProbe.lean"
+          printf '%s\n' targeted_lake_materialization > "$out/parent-materialization-mode.txt"
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV16 KUOS.Architecture.DependentOriginationEtaV15 2>&1 | tee "$out/parent-build.log"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV16.olean .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV15.olean > "$out/parent-olean.sha256"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV16.lean)" = 936c50b904492ef973b1a7b8553f751212597475
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV15.lean)" = 0fa737af4ce933e4d57d312e228620dd2cf92d68
+          git diff --exit-code
+      - name: Evaluate the tensor assembly in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          target="formal/KUOS/Architecture/DependentOriginationEtaV17.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          sed -i "s/maxHeartbeats 128000000/maxHeartbeats 2000000/" "$target"
+          cp "$target" "$out/diagnostic.lean"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v17-diag1-20261219-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
