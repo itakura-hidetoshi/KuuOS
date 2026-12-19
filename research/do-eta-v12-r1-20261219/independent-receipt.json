@@ -1,0 +1,154 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 13,
+  "axioms": {
+    "PresentsStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeComparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeRealization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeTensor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionChange_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentsStack_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesPresented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorTest_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaPreservation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e",
+  "candidate_blob": "338a01d88dbb7465aafb69d5e22fd23fe3256826",
+  "candidate_head": "88b252ed3639125b9e60a872ba285944248aa746",
+  "canonical_publication": false,
+  "change_weight_direct_lean": true,
+  "exact_compared_members": {
+    "base.txt": "402221beadbb7931c3ce0f93f1c3f3f4b566634b60de8f8e51d0dd01e603e754",
+    "candidate-blob.txt": "a4c82d7dbc5067975ea6b6688e8393ecf3ee0be685a062ab2af958615f07820e",
+    "candidate.lean": "c0daea39268747a7c4f72b72b1b9ae436e7fab87b48fbb210e19f2320145ccde",
+    "closure.txt": "2c9705dd86ef38e17ca54e0fe61ccd9c5b06554bb6f539a3c19a0e501094902c",
+    "direct-axioms.json": "c81fa2a1f268b4fa4b0c5e8a6c50b9e678367f9475c0e2ae0361f52deb01f490",
+    "direct-receipt.json": "4e65e2d36f3c1952fbc2706a3aa20dd1ef6db2bc68a4bb953aa1d428bf5b7a37",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "54f5af7af8c94e2370e6fc65f6a3b2dc73fac04e08c612c03d76335513c9239c",
+    "proposal.txt": "1fd149b247ac9daec0fe114ef8617fb5a86bb90a62f5335512a3679e217fe6dc"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452422,
+  "mcp_axioms": {
+    "changeComparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeRealization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeTensor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionChange_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentsStack_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesPresented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorTest_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaPreservation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "99df515b049cd7da5daaf4bb45ee57047cec41e5a18d9968e3332f9d2d43d606",
+  "sandbox_runner": 1000452421,
+  "sandbox_zip_sha256": "e05df5e359e7fb830ef9508ebd5f978137f56469f5b5a94b2d0db9db622c858f",
+  "source_sha256": "c0daea39268747a7c4f72b72b1b9ae436e7fab87b48fbb210e19f2320145ccde",
+  "status": "DO_ETA_V12_R1_INDEPENDENT_GREEN"
+}

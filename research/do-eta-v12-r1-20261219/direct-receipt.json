@@ -1,0 +1,80 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 13,
+  "axioms": {
+    "PresentsStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeComparison_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeRealization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeTensor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionChange_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDensityPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentsStack_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesPresented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorTest_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaPreservation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e",
+  "candidate_blob": "338a01d88dbb7465aafb69d5e22fd23fe3256826",
+  "candidate_head": "88b252ed3639125b9e60a872ba285944248aa746",
+  "canonical_publication": false,
+  "change_weight_direct_lean": true,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "c0daea39268747a7c4f72b72b1b9ae436e7fab87b48fbb210e19f2320145ccde",
+  "status": "DO_ETA_V12_R1_DIRECT_LEAN_GREEN"
+}
