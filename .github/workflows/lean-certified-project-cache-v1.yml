@@ -85,6 +85,22 @@ jobs:
         run: |
           set -euo pipefail
           timeout --signal=TERM --kill-after=30s 300m bash scripts/build_lean4.sh --no-update --no-cache --target KuuOSFormal 2>&1 | tee certified-strict.log
+          # KuuOSFormal does not import the DO eta extension chain. Keep the
+          # strict parent products and Lake traces in the same certified archive.
+          # V1/V2 are a separate lineage. Discover V3+ from the tracked tree.
+          targets=()
+          while IFS= read -r path; do
+            if [[ "$path" =~ /DependentOriginationEtaV([1-9][0-9]*)\.lean$ ]] && (( BASH_REMATCH[1] >= 3 )); then
+              targets+=("KUOS.Architecture.DependentOriginationEtaV${BASH_REMATCH[1]}")
+            fi
+          done < <(git ls-files 'formal/KUOS/Architecture/DependentOriginationEtaV*.lean' | sort -V)
+          (( ${#targets[@]} > 0 )) || { echo 'No DO eta cache targets found' >&2; exit 1; }
+          start=$SECONDS
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build "${targets[@]}" 2>&1 | tee -a certified-strict.log
+          for target in "${targets[@]}"; do
+            test -s ".lake/build/lib/lean/${target//.//}.olean"
+          done
+          printf 'DO_ETA_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
       - name: Preserve main-only resumable checkpoint
         if: always() && !cancelled() && steps.strict.outcome == 'failure' && github.ref == 'refs/heads/main'
