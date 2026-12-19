@@ -1,0 +1,16 @@
+--- R3
++++ R4
+@@ -146,8 +146,11 @@
+   change 𝟙 _ ≫ ((ray F P Y c a x).naturality f).hom.toNatTrans.app y =
+     ((injection F P a x ≫ reconstruct F P Y c).naturality f).hom.toNatTrans.app y ≫
+       (Y.map f).toFunctor.map (𝟙 (((ray F P Y c a x).app i).toFunctor.obj y))
+-  rw [Category.id_comp, CategoryTheory.Functor.map_id, Category.comp_id]
+-  exact (compBase F P Y (reconstruct F P Y c) a x f y).symm
++  rw [Category.id_comp]
++  let t := ((injection F P a x ≫ reconstruct F P Y c).naturality f).hom.toNatTrans.app y
++  let z := ((ray F P Y c a x).app i).toFunctor.obj y
++  exact (compBase F P Y (reconstruct F P Y c) a x f y).symm.trans
++    ((Category.comp_id t).symm.trans (congrArg (fun v => t ≫ v) ((Y.map f).toFunctor.map_id z).symm))
+ 
+ def recoverCone : (compareCone F P Y).obj (reconstruct F P Y c) ≅ c := by
+   refine Pseudofunctor.StrongTrans.isoMk (fun a => Cat.Hom.isoMk
