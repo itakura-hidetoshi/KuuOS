@@ -1,0 +1,47 @@
+--- prev	2026-12-19 19:56:13.825051398 +0000
++++ v19.lean	2026-12-19 19:56:13.597017066 +0000
+@@ -43,6 +43,9 @@
+ universe v t
+ variable {D : Type u} [Bicategory.{t,v} D] {P X Y : D}
+ 
++def reverseAdjunction (e : Bicategory.Equivalence X Y) : Bicategory.Equivalence Y X :=
++  Bicategory.Equivalence.mkOfAdjointifyCounit (f := e.inv) (g := e.hom) e.counit.symm e.unit.symm
++
+ theorem preTest (r : P ⟶ X) (e : Bicategory.Equivalence X Y) (Z : D) :
+     (Bicategory.precomp Z (r ≫ e.hom)).IsEquivalence ↔
+       (Bicategory.precomp Z r).IsEquivalence := by
+@@ -174,7 +177,7 @@
+     (internalComparison (underlying W A h) X (r ≫ (evaluationEquivalence W A h X).inv) Z).IsEquivalence ↔
+       (Bicategory.precomp Z r).IsEquivalence := by
+   let D := action (underlying W A h) X Z
+-  let e := (evaluationEquivalence W A h X).symm
++  let e := reverseAdjunction (evaluationEquivalence W A h X)
+   let a := r ≫ e.hom
+   let R := Bicategory.precomp (legs (underlying W A h) Z) a
+   letI : D.IsEquivalence := denseAction W A h X Z
+@@ -185,7 +188,7 @@
+     exact (preTest r e Z).mp (transportTest a (evaluationEquivalence W A h Z)
+       (CategoryTheory.Functor.isEquivalence_of_comp_left D R))
+   · intro hr
+-    letI : R.IsEquivalence := transportTest a (evaluationEquivalence W A h Z).symm
++    letI : R.IsEquivalence := transportTest a (reverseAdjunction (evaluationEquivalence W A h Z))
+       ((preTest r e Z).mpr hr)
+     infer_instance
+ 
+@@ -210,7 +213,7 @@
+ theorem densityLocal_iff : AllDensity W A h G ↔ LocalTests W A G := by
+   constructor
+   · intro hd B P r hr D
+-    let e := (densityEvaluation W A h B).symm
++    let e := reverseAdjunction (densityEvaluation W A h B)
+     have ha : PresentsStack W A h B (r ≫ e.hom) :=
+       (presentsStack_iff W A h B (r ≫ e.hom)).mpr fun Y =>
+         (preTest r e _).mpr (hr _ (localizedNerve_isStack W A h Y))
+@@ -265,6 +268,7 @@
+   groupoidAll physicalMarks localizedFaceAtlas H physicalIso physicalNonempty
+ 
+ end
++#print axioms reverseAdjunction
+ #print axioms preTest
+ #print axioms generators
+ #print axioms underlying
