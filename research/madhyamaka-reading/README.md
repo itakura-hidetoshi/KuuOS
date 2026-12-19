@@ -378,3 +378,4 @@
 - 20.17：[果の先在と、不生不滅の根拠](readings/20-17.md)・[Lean単体検査](verification/20-17-lean-web-01.md)。
 - 20.18：[空を生滅の独立した根拠にしない](readings/20-18.md)・[Lean単体検査](verification/20-18-lean-web-01.md)。
 - 20.19：[因果の一・異、等号と依存の区別](readings/20-19.md)・[Lean単体検査](verification/20-19-lean-web-01.md)。
+- 20.20：[能生と所生、因と非因を分ける条件](readings/20-20.md)・[Lean単体検査](verification/20-20-lean-web-01.md)。
