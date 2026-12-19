@@ -1,0 +1,80 @@
+formal/KUOS/Architecture/DependentOriginationEtaV15.lean:54:23: error(lean.invalidField): Invalid field `as`: The environment does not contain `CategoryTheory.Pseudofunctor.StrongTrans.as`, so it is not possible to project the field `as` from an expression
+  m
+of type `b✝.StrongTrans c✝`
+formal/KUOS/Architecture/DependentOriginationEtaV15.lean:54:52: error(lean.invalidField): Invalid field `as`: The environment does not contain `CategoryTheory.Pseudofunctor.StrongTrans.as`, so it is not possible to project the field `as` from an expression
+  m
+of type `b✝.StrongTrans c✝`
+formal/KUOS/Architecture/DependentOriginationEtaV15.lean:67:36: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (λ_ (f.app l)).hom = 𝟙 _a ≫ 𝟙 _a ≫ (λ_ (f.app l)).hom
+Error: Application type mismatch: The argument
+  λ_ (f.app l)
+has type
+  𝟙 (a✝.obj l) ≫ f.app l ≅ f.app l
+but is expected to have type
+  _a ≅ f.app l
+in the application
+  (λ_ (f.app l)).hom
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+X : LocallyDiscrete L ⥤ᵖ Cat
+V : (LocallyDiscrete L ⥤ᵖ Cat) ⥤ᵖ Cat
+l : LocallyDiscrete L
+a✝ b✝ : LocallyDiscrete L ⥤ᵖ Cat
+f : a✝ ⟶ b✝
+⊢ (λ_ (f.app l)).hom = 𝟙 (𝟙 (a✝.obj l) ≫ f.app l) ≫ 𝟙 (𝟙 (a✝.obj l) ≫ f.app l) ≫ (λ_ (f.app l)).hom
+'KUOS.Architecture.DependentOriginationEtaV15.atPoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.testLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.pointComparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.pointComparison_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.fibreUniversal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.reindexUniversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.principalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.principal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.representedCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.representedUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.representedUniversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.testPrincipalIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.testPrincipal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.fibreDetection_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.absoluteTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.stackCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.stackUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.stackPreserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV15.physicalExistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

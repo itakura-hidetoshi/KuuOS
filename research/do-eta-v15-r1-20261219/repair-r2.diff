@@ -1,0 +1,20 @@
+--- v15r1.lean	2026-12-19 05:39:27.067576043 +0000
++++ v15r2.lean	2026-12-19 05:58:57.409538803 +0000
+@@ -50,7 +50,7 @@
+   mapComp _ _ := Iso.refl _
+   map₂_id _ := rfl
+   map₂_comp _ _ := rfl
+-  map₂_whisker_left f m := by
++  map₂_whisker_left {A B C} f {g h} m := by
+     change f.app l ◁ m.as.app l = 𝟙 _ ≫ f.app l ◁ m.as.app l ≫ 𝟙 _
+     rw [Category.id_comp, Category.comp_id]
+   map₂_whisker_right m f := by
+@@ -64,7 +64,7 @@
+       Category.id_comp, Category.id_comp, Category.comp_id]
+   map₂_left_unitor f := by
+     change (λ_ (f.app l)).hom = 𝟙 _ ≫ 𝟙 _ ▷ f.app l ≫ (λ_ (f.app l)).hom
+-    rw [Bicategory.id_whiskerRight, Category.id_comp, Category.id_comp]
++    simp only [Bicategory.id_whiskerRight, Category.id_comp]
+   map₂_right_unitor f := by
+     change (ρ_ (f.app l)).hom = 𝟙 _ ≫ f.app l ◁ 𝟙 _ ≫ (ρ_ (f.app l)).hom
+     rw [Bicategory.whiskerLeft_id, Category.id_comp, Category.id_comp]
