@@ -1,0 +1,42 @@
+name: DO eta v17 certified cache readback
+on:
+  push:
+    branches: [validation/do-eta-v17-cache-readback-20261219]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 26043b455ae16ec48e3d584a787d16c8badf6214
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD^{tree})" = 205c9245e9b3bfe4663b9a41b22dc5f2615b6dd4
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV17.lean)" = 9ebc24fecef82f5e4da33ed1cd32baa5a88bebac
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50489469598" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17310681474" > "$out/cache-artifact.json"
+          jq -e '.id == 50489469598 and .head_sha == "26043b455ae16ec48e3d584a787d16c8badf6214" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17310681474 and .size_in_bytes == 941255833 and .digest == "sha256:a5cde7cbc48562c715a4c17ef5b16ee39160750ced772cbd98f3df5930b1f24b" and .workflow_run.id == 50489469598 and .workflow_run.head_sha == "26043b455ae16ec48e3d584a787d16c8badf6214" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=26043b455ae16ec48e3d584a787d16c8badf6214 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 26043b455ae16ec48e3d584a787d16c8badf6214 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17310681474
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v17-readback
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+
