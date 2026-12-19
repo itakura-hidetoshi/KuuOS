@@ -383,3 +383,7 @@
 - 20.22：[因性・個別帰属・全候補被覆](readings/20-22.md)・[Lean単体検査](verification/20-22-lean-web-01.md)。
 - 20.23：[和合の自己生成と成立後の作用](readings/20-23.md)・[Lean単体検査](verification/20-23-lean-web-01.md)。
 - 20.24：[果の二枝・条件総体・章末三経](readings/20-24.md)・[Lean単体検査](verification/20-24-lean-web-01.md)。
+
+### 観成壊品 第二十一
+
+- 21.1：[成壊の共・離、時刻と来歴](readings/21-01.md)・[Lean単体検査](verification/21-01-lean-web-01.md)。
