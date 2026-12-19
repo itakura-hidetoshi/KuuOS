@@ -1,0 +1,117 @@
+name: Measure strict Qi and DO parent reuse
+on:
+  push:
+    branches: [validation/qi-ci-frontier-baseline-20261220]
+permissions:
+  actions: read
+  contents: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3577a4742797e139deac61549cdf7caa57663837
+          persist-credentials: false
+      - name: Restore trusted main dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ '3577a4742797e139deac61549cdf7caa57663837' }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Restore prior certified overlay for renewal
+        id: certified
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: GITHUB_SHA=$(git rev-parse HEAD) python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 3577a4742797e139deac61549cdf7caa57663837
+      - name: Require verified base
+        run: test "${{ steps.certified.outputs.restored }}" = true
+      - name: Install exact pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Resolve exact pinned dependencies
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Compile full strict Lean project
+        id: strict
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=30s 300m bash scripts/build_lean4.sh --no-update --no-cache --target KuuOSFormal 2>&1 | tee certified-strict.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      - name: Warm strict Qi and DO eta dependencies for downstream builds
+        if: success() && steps.strict.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/frontiers"
+          import re
+          import subprocess
+
+          paths = subprocess.check_output(
+              ["git", "ls-files", "-z", "formal/KUOS/Architecture/"]
+          ).decode().split("\0")
+          for pattern in (r"QiC60[A-Za-z0-9_]*V(\d+)_(\d+)", r"DependentOriginationEtaV(\d+)"):
+              targets = {}
+              for path in paths:
+                  m = re.fullmatch(r"formal/KUOS/Architecture/(" + pattern + r")\.lean", path)
+                  if m:
+                      version = tuple(map(int, m.groups()[1:]))
+                      targets.setdefault(version, []).append("KUOS.Architecture." + m[1])
+              if not targets:
+                  raise SystemExit(f"No tracked frontier for {pattern}")
+              for target in sorted(targets[max(targets)]):
+                  print(target)
+          PY
+          while IFS= read -r target; do
+            start=$SECONDS
+            bash scripts/build_lean4.sh --no-update --no-cache --target "$target" \
+              2>&1 | tee -a certified-frontiers.log
+            stem=".lake/build/lib/lean/${target//./\/}"
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+            echo "$target $((SECONDS-start))s" | tee -a "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/frontiers"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      - name: Replay strict Qi and DO eta dependencies for downstream builds
+        if: success() && steps.strict.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/frontiers"
+          import re
+          import subprocess
+
+          paths = subprocess.check_output(
+              ["git", "ls-files", "-z", "formal/KUOS/Architecture/"]
+          ).decode().split("\0")
+          for pattern in (r"QiC60[A-Za-z0-9_]*V(\d+)_(\d+)", r"DependentOriginationEtaV(\d+)"):
+              targets = {}
+              for path in paths:
+                  m = re.fullmatch(r"formal/KUOS/Architecture/(" + pattern + r")\.lean", path)
+                  if m:
+                      version = tuple(map(int, m.groups()[1:]))
+                      targets.setdefault(version, []).append("KUOS.Architecture." + m[1])
+              if not targets:
+                  raise SystemExit(f"No tracked frontier for {pattern}")
+              for target in sorted(targets[max(targets)]):
+                  print(target)
+          PY
+          while IFS= read -r target; do
+            start=$SECONDS
+            bash scripts/build_lean4.sh --no-update --no-cache --target "$target" \
+              2>&1 | tee -a replay.log
+            stem=".lake/build/lib/lean/${target//./\/}"
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+            echo "$target $((SECONDS-start))s" | tee -a "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/frontiers"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      - name: Require incremental reuse
+        run: |
+          set -eu
+          if grep -E 'Built KUOS.Architecture.(QiC60|DependentOriginationEta)' replay.log; then exit 1; fi
+          du -sh .lake/build
