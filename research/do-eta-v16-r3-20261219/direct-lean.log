@@ -1,0 +1,114 @@
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:213:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?f ≫ ?g) ≫ ?h
+in the target expression
+  crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    crossLeg P (fibre F n) u x ((B.map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).app n).toFunctor.map k) ≫
+        rightLeg P (fibre F n) a x
+            (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y)) ≫
+          rightLeg P (fibre F n) a x
+            (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+
+case refine_3
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n : LocallyDiscrete L
+f : l ⟶ m
+g : m ⟶ n
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((fibre F l).obj { as := op b.as })
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+B : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op b.as }
+D : F.obj { as := op b.as } ⟶ F.obj { as := op a.as } := F.map (homOp u)
+k : (B.map (f ≫ g)).toFunctor.obj y ⟶ (B.map f ≫ B.map g).toFunctor.obj y := (B.mapComp f g).hom.toNatTrans.app y
+t : (A.map (f ≫ g)).toFunctor.obj ((D.app l).toFunctor.obj y) ⟶
+  (A.map f ≫ A.map g).toFunctor.obj ((D.app l).toFunctor.obj y) :=
+  (A.mapComp f g).hom.toNatTrans.app ((D.app l).toFunctor.obj y)
+v : ((F.obj { as := op b.as }).map (f ≫ g) ≫ D.app n).toFunctor.obj y ⟶
+  (D.app l ≫ (F.obj { as := op a.as }).map (f ≫ g)).toFunctor.obj y :=
+  (D.naturality (f ≫ g)).hom.toNatTrans.app y
+p : ((F.obj { as := op b.as }).map g ≫ D.app n).toFunctor.obj ((B.map f).toFunctor.obj y) ⟶
+  (D.app m ≫ (F.obj { as := op a.as }).map g).toFunctor.obj ((B.map f).toFunctor.obj y) :=
+  (D.naturality g).hom.toNatTrans.app ((B.map f).toFunctor.obj y)
+q : (A.map g).toFunctor.obj (((F.obj { as := op b.as }).map f ≫ D.app m).toFunctor.obj y) ⟶
+  (A.map g).toFunctor.obj ((D.app l ≫ (F.obj { as := op a.as }).map f).toFunctor.obj y) :=
+  (A.map g).toFunctor.map ((D.naturality f).hom.toNatTrans.app y)
+e : v ≫ t = (D.app n).toFunctor.map k ≫ p ≫ q
+⊢ crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    crossLeg P (fibre F n) u x ((B.map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).app n).toFunctor.map k) ≫
+        rightLeg P (fibre F n) a x
+            (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y)) ≫
+          rightLeg P (fibre F n) a x
+            (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+'KUOS.Architecture.DependentOriginationEtaV16.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pullTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.cellIdAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.vertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injectCell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injections' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balanceIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembledCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.evaluatedCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUniversal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.stackVertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.physicalAssembly' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

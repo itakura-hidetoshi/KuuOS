@@ -1,0 +1,13 @@
+--- v16r3.lean	2026-12-19 08:48:59.448153532 +0000
++++ v16r4.lean	2026-12-19 09:05:45.780880702 +0000
+@@ -210,8 +210,8 @@
+     rw [baseCross, baseCross, (baseMap F P g).map_comp, baseCross, baseRight,
+       Category.assoc, ← rightComp, ← Category.assoc (rightLeg P (fibre F n) b _ k),
+       ← Category.assoc (rightLeg P (fibre F n) b _ k)]
+-    erw [slide F P (l := n) u x k, Category.assoc, Category.assoc, Category.assoc,
+-      ← rightComp, ← rightComp]
++    erw [slide F P (l := n) u x k, Category.assoc, Category.assoc,
++      ← rightComp F P n a x p q, ← rightComp F P n a x ((D.app n).toFunctor.map k) (p ≫ q)]
+     exact congrArg (fun r => crossLeg P (fibre F n) u x ((B.map (f ≫ g)).toFunctor.obj y) ≫
+       rightLeg P (fibre F n) a x r) e
+ 
