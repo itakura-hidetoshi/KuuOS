@@ -1,0 +1,1 @@
+Base 02595b35ad1cffdfc42fe1d1be27b8feebb11093 catalog 15295f3add93ecf006dcb4ce27e736ca75f3089ef27a3213dbfa0929f3f3f9a5. V12 tests all Yoneda presentations. V14 tests all internal cones. V18 compares against arbitrary targets. Extend v4/v6 evaluation to non-stack targets and reduce both tests to precomposition. No stackification assumed. Pending verification.
