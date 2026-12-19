@@ -1,0 +1,124 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 10,
+  "axioms": {
+    "detectAtEnds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "detectAtEnds_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalPresented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesOnGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesOnRetracts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesStackWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesStackWeightExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "5a613a4a9f9d0294aa2ca2e99138e73ca9169167",
+  "candidate_blob": "9a8c1b6ee1dcc6b6e49249ac0ece023734a4ea76",
+  "candidate_head": "164b77bbae66f9ca3b2f42ba6159ea47e6776aa4",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "0c50b76473276e919ec17e45be3887de232b197f8114ce3512ee0fd8a49afffb",
+    "candidate-blob.txt": "4b3dd8934f0b1aa02672e01d0c1d92f13ba83a3e13c3673494e9157e3107be0e",
+    "candidate.lean": "a3b8244654b4d8b967c017e21512a73899c5c41f111001e1b8e67c974145edfc",
+    "closure.txt": "8f993a4cc3e6de792b5c133bcd598fbb09e344d70ba8634141f17612d1a30f27",
+    "direct-axioms.json": "cfe2eba0261bf265a03e11c4270cf70af85bde16c6f9457fec366fa307d5bb2e",
+    "direct-receipt.json": "cabf54c342f3134154ba74b1ae691d41b5e3873a1cb5db0b987094f1ef05ad83",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "c0daea39268747a7c4f72b72b1b9ae436e7fab87b48fbb210e19f2320145ccde",
+    "parents.json": "676b8b84a662de8dba6d36736561eb62fb97a1d06feaa0e044bdc909a4c783e8",
+    "proposal.txt": "b44bb40aca6618f99789ebd6bacd9d325bb3a660e760b1aa1503a052aab59366"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452476,
+  "mcp_axioms": {
+    "detectAtEnds_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalPresented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesOnGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesOnRetracts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesStackWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservesStackWeightExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "697d307d0a3a36a4889b8db738bc9b96f36405cc55e2c03f2b489164ef6d8373",
+  "sandbox_runner": 1000452475,
+  "sandbox_zip_sha256": "6721b54d29039912755c3d8066e258b608bd087473a705f3ed742d4fab1c3103",
+  "source_sha256": "a3b8244654b4d8b967c017e21512a73899c5c41f111001e1b8e67c974145edfc",
+  "stack_weight_direct_lean": true,
+  "status": "DO_ETA_V13_R1_INDEPENDENT_GREEN"
+}

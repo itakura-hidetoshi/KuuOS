@@ -1,0 +1,42 @@
+{
+  "detectAtEnds_hom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalPresented": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "presentationEquivalence_hom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "presentation_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesOnGroupoid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesOnRetracts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesStackWeight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservesStackWeightExtension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
