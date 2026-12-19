@@ -1,0 +1,102 @@
+formal/KUOS/Architecture/DependentOriginationEtaV14.lean:103:4: error: 'change' tactic failed, pattern
+  (restrictWeight (F.obj i) (F.obj i) G Z (F.map (𝟙 i))).hom.app S ≫ m ▷ R.obj S ≫ (λ_ (R.obj S)).hom =
+    (R.map (Functor.whiskerRight (tensorLeftCell G m ≫ (tensorLeftId G (F.obj i)).hom) S) ≫
+        𝟙 (R.obj (𝟭 ↑(tensor (F.obj i) G) ⋙ S))) ≫
+      𝟙 (R.obj (𝟭 ↑(tensor (F.obj i) G) ⋙ S)) ≫ 𝟙 (R.obj (𝟭 ↑(tensor (F.obj i) G) ⋙ S))
+is not definitionally equal to target
+  ((Cat.Hom.isoMk (restrictWeight (F.obj { as := op a.as }) (F.obj { as := op a.as }) G Z (F.map (homOp (𝟙 a))))).hom ≫
+            (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom ◁
+              ((legs F (homDiagram G Z)).mapId a).hom).toNatTrans.app
+      S =
+    (((homDiagram (F.comp (tensorLeft G)) Z).mapId a).hom ▷ (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom ≫
+            (λ_ (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom).hom ≫
+              (ρ_ (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom).inv).toNatTrans.app
+      S
+formal/KUOS/Architecture/DependentOriginationEtaV14.lean:120:4: error: 'change' tactic failed, pattern
+  (restrictWeight (F.obj { as := op c.as }) (F.obj { as := op a.as }) G Z (F.map (homOp g ≫ homOp f))).hom.app S ≫
+      m ▷ t ≫ (α_ p q t).hom =
+    (R.map (Functor.whiskerRight (tensorLeftCell G m ≫ (tensorLeftComp G p q).hom) S) ≫
+        𝟙 (R.obj ((tensorLeftMap G p ⋙ tensorLeftMap G q) ⋙ S))) ≫
+      𝟙 (R.obj ((tensorLeftMap G p ⋙ tensorLeftMap G q) ⋙ S)) ≫
+        (restrictWeight (F.obj { as := op c.as }) (F.obj { as := op b.as }) G Z p).hom.app (tensorLeftMap G q ⋙ S) ≫
+          𝟙 ((restrictFunctor (F.obj { as := op b.as }) G Z ⋙ precomp (homDiagram G Z) p).obj (tensorLeftMap G q ⋙ S)) ≫
+            p ◁ (restrictWeight (F.obj { as := op b.as }) (F.obj { as := op a.as }) G Z q).hom.app S ≫
+              𝟙 (p ≫ (restrictFunctor (F.obj { as := op a.as }) G Z ⋙ precomp (homDiagram G Z) q).obj S)
+is not definitionally equal to target
+  ((Cat.Hom.isoMk
+                (restrictWeight (F.obj { as := op c.as }) (F.obj { as := op a.as }) G Z (F.map (homOp (f ≫ g))))).hom ≫
+            (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom ◁
+              ((legs F (homDiagram G Z)).mapComp f g).hom).toNatTrans.app
+      S =
+    (((homDiagram (F.comp (tensorLeft G)) Z).mapComp f g).hom ▷
+              (restrictFunctor (F.obj { as := op c.as }) G Z).toCatHom ≫
+            (α_ ((homDiagram (F.comp (tensorLeft G)) Z).map f) ((homDiagram (F.comp (tensorLeft G)) Z).map g)
+                  (restrictFunctor (F.obj { as := op c.as }) G Z).toCatHom).hom ≫
+              (homDiagram (F.comp (tensorLeft G)) Z).map f ◁
+                  (Cat.Hom.isoMk
+                      (restrictWeight (F.obj { as := op c.as }) (F.obj { as := op b.as }) G Z (F.map (homOp g)))).hom ≫
+                (α_ ((homDiagram (F.comp (tensorLeft G)) Z).map f)
+                      (restrictFunctor (F.obj { as := op b.as }) G Z).toCatHom ((legs F (homDiagram G Z)).map g)).inv ≫
+                  (Cat.Hom.isoMk
+                          (restrictWeight (F.obj { as := op b.as }) (F.obj { as := op a.as }) G Z
+                            (F.map (homOp f)))).hom ▷
+                      (legs F (homDiagram G Z)).map g ≫
+                    (α_ (restrictFunctor (F.obj { as := op a.as }) G Z).toCatHom ((legs F (homDiagram G Z)).map f)
+                        ((legs F (homDiagram G Z)).map g)).hom).toNatTrans.app
+      S
+formal/KUOS/Architecture/DependentOriginationEtaV14.lean:221:13: error: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵a̵t̵e̵g̵o̵r̵y̵.̵i̵d̵_̵c̵o̵m̵p̵,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵c̵o̵m̵p̵_̵i̵d̵,̵[̲C̲a̲t̲e̲g̲o̲r̲y̲.̲c̲o̲m̲p̲_̲i̲d̲,̲ CategoryTheory.Functor.map_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KUOS.Architecture.DependentOriginationEtaV14.reverseDiagramAssoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.exchange' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.exchangeEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.imageLegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.legIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.legIsoStrong' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.internalComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.comparisonSquare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.comparison_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.InternalUniversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.preservesDiagram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.preservesGroupoid' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV14.physicalDiagram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,43 @@
+--- v14r1.lean	2026-12-19 04:04:43.894944705 +0000
++++ v14r2.lean	2026-12-19 04:22:47.836988190 +0000
+@@ -102,10 +102,10 @@
+     let m := (F.mapId i).hom
+     change (restrictWeight _ _ G Z (F.map (𝟙 i))).hom.app S ≫
+         (m ▷ R.obj S ≫ (λ_ (R.obj S)).hom) =
+-      (R.map (CategoryTheory.Functor.whiskerRight
+-        (tensorLeftCell G m ≫ (tensorLeftId G (F.obj i)).hom) S) ≫ 𝟙 _) ≫ 𝟙 _ ≫ 𝟙 _
+-    simp only [Category.comp_id, CategoryTheory.Functor.comp_whiskerRight, CategoryTheory.Functor.map_comp]
+-    rw [← Category.assoc, ← restrictWeight_cell, Category.assoc, restrictWeight_id]
++      R.map (CategoryTheory.Functor.whiskerRight
++        (tensorLeftCell G m ≫ (tensorLeftId G (F.obj i)).hom) S) ≫ 𝟙 _ ≫ 𝟙 _
++    simp only [Category.comp_id, CategoryTheory.Functor.whiskerRight_comp, CategoryTheory.Functor.map_comp]
++    rw [← Category.assoc, ← restrictWeight_cell _ _ G Z m S, Category.assoc, restrictWeight_id]
+   naturality_comp {a b c} f g := by
+     apply Cat.Hom₂.ext
+     apply NatTrans.ext
+@@ -119,12 +119,12 @@
+     let t := (restrictFunctor (F.obj i) G Z).obj S
+     change (restrictWeight _ _ G Z (F.map (homOp g ≫ homOp f))).hom.app S ≫
+         (m ▷ t ≫ (α_ p q t).hom) =
+-      (R.map (CategoryTheory.Functor.whiskerRight
+-        (tensorLeftCell G m ≫ (tensorLeftComp G p q).hom) S) ≫ 𝟙 _) ≫ 𝟙 _ ≫
++      R.map (CategoryTheory.Functor.whiskerRight
++        (tensorLeftCell G m ≫ (tensorLeftComp G p q).hom) S) ≫ 𝟙 _ ≫
+         (restrictWeight _ _ G Z p).hom.app (tensorLeftMap G q ⋙ S) ≫ 𝟙 _ ≫
+         (p ◁ (restrictWeight _ _ G Z q).hom.app S) ≫ 𝟙 _
+-    simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.comp_whiskerRight, CategoryTheory.Functor.map_comp]
+-    rw [← Category.assoc, ← restrictWeight_cell, Category.assoc, restrictWeight_comp, Category.assoc]
++    simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.whiskerRight_comp, CategoryTheory.Functor.map_comp]
++    rw [← Category.assoc, ← restrictWeight_cell _ _ G Z m S, Category.assoc, restrictWeight_comp, Category.assoc]
+ 
+ def exchangeEquivalence : Bicategory.Equivalence (homDiagram (F.comp (tensorLeft G)) Z)
+     (legs F (homDiagram G Z)) :=
+@@ -218,7 +218,7 @@
+   change 𝟙 _ ≫ 𝟙 _ =
+     (𝟙 _ ≫ (𝟙 _ ≫ S.map (𝟙 _ ≫ r.map (𝟙 t ≫ 𝟙 _)) ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _) ≫
+       𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
+-  simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_id]
++  simp only [Category.comp_id, CategoryTheory.Functor.map_id]
+ 
+ variable {P : Pseudofunctor (LocallyDiscrete I) Cat.{u,u}} (a : P ⟶ legs F X)
+ 
