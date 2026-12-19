@@ -1,0 +1,127 @@
+{
+  "assembleIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assembledCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "balanceIso": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseCell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseComp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseId": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseMap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseRight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cellIdAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evaluatedCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fibre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "injectCell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "injection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "injections": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalAssembly": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pullTarget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rightComp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rightId": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "slide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stackVertex": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "vertex": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

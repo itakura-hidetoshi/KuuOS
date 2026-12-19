@@ -1,0 +1,42 @@
+{
+  "baseCross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseRight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cellIdAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalAssembly": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pointUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rightComp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rightId": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "slide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

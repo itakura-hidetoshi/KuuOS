@@ -1,0 +1,140 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 25,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "assembleIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assembledCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "balanceIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellIdAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluatedCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "injectCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "injection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "injections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAssembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "slide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackVertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "b01dd1e9880d668a281948fc9b8ec6fc2e8c81ff",
+  "candidate_blob": "936c50b904492ef973b1a7b8553f751212597475",
+  "candidate_head": "e25df2b41e3e20017e8a51a5aa83306f497f2ba2",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "106e83b68c67435aa3b41fa0cfcee32d959d72db53313935fcf44b82a22d4591",
+  "status": "DO_ETA_V16_R4_DIRECT_LEAN_GREEN"
+}
