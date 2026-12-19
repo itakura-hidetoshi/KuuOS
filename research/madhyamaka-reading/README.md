@@ -390,3 +390,4 @@
 - 21.2：[対象の成立を欠く壊、必要条件と来歴](readings/21-02.md)・[Lean単体検査](verification/21-02-lean-web-01.md)。
 - 21.3：[同時性・対象相・排他性](readings/21-03.md)・[Lean単体検査](verification/21-03-lean-web-01.md)。
 - 21.4：[無常の随伴・壊の現起・共通期限](readings/21-04.md)・[Lean単体検査](verification/21-04-lean-web-01.md)。
+- 梵21.5（漢の独立根本偈なし）：[共にあることの対称性と根拠の向き](readings/21-05.md)・[Lean単体検査](verification/21-05-lean-web-01.md)。
