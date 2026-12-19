@@ -377,3 +377,4 @@
 - 20.16：[因に果がないことと、果を生じないこと](readings/20-16.md)・[Lean単体検査](verification/20-16-lean-web-01.md)。
 - 20.17：[果の先在と、不生不滅の根拠](readings/20-17.md)・[Lean単体検査](verification/20-17-lean-web-01.md)。
 - 20.18：[空を生滅の独立した根拠にしない](readings/20-18.md)・[Lean単体検査](verification/20-18-lean-web-01.md)。
+- 20.19：[因果の一・異、等号と依存の区別](readings/20-19.md)・[Lean単体検査](verification/20-19-lean-web-01.md)。
