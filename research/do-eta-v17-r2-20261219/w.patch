@@ -1,0 +1,103 @@
+--- R2
++++ R3
+@@ -1,8 +1,8 @@
+-name: DO eta v17 R2 global weighted universality
++name: DO eta v17 R3 global weighted universality
+ on:
+   push:
+     branches:
+-      - validation/do-eta-v17-r2-20261219
++      - validation/do-eta-v17-r3-20261219
+ permissions:
+   contents: read
+   actions: read
+@@ -38,7 +38,7 @@
+           test "$(cat "$out/base.txt")" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+           git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+           git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV17.lean | tee "$out/candidate-blob.txt"
+-          test "$(cat "$out/candidate-blob.txt")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
++          test "$(cat "$out/candidate-blob.txt")" = fb0942a4ccedba80729effa1636899e2a623b829
+           test "$(git -C canonical rev-parse HEAD^{tree})" = c2dcd30cd3db94a278344d96a2942038176d1f57
+           test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV16.lean)" = 936c50b904492ef973b1a7b8553f751212597475
+           test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV15.lean)" = 0fa737af4ce933e4d57d312e228620dd2cf92d68
+@@ -52,7 +52,7 @@
+           import re
+           assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+           PY
+-          test "$(git hash-object "$out/candidate.lean")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
++          test "$(git hash-object "$out/candidate.lean")" = fb0942a4ccedba80729effa1636899e2a623b829
+           cp canonical/formal/KUOS/Architecture/DependentOriginationEtaV16.lean "$out/parent.lean"
+           printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV16.lean":"936c50b904492ef973b1a7b8553f751212597475","formal/KUOS/Architecture/DependentOriginationEtaV15.lean":"0fa737af4ce933e4d57d312e228620dd2cf92d68"}' > "$out/parents.json"
+           test "$(git -C proposal rev-parse HEAD^)" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+@@ -145,7 +145,7 @@
+               assert set(v) == {"propext","Classical.choice","Quot.sound"},(n,v)
+               axes[n]=v
+           (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+-          rec={"status":"DO_ETA_V17_R2_DIRECT_LEAN_GREEN","base":"3645a7b981a8c0f62929d472384b642ccd350a0c","candidate_blob":"ec2b45a9d3569b975f9345856a8a01ff25e9d519","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":17,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V17_R3_DIRECT_LEAN_GREEN","base":"3645a7b981a8c0f62929d472384b642ccd350a0c","candidate_blob":"fb0942a4ccedba80729effa1636899e2a623b829","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":17,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+           (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+           mkdir -p .lake/build/lib/lean/KUOS/Architecture
+@@ -193,7 +193,7 @@
+         if: always()
+         uses: actions/upload-artifact@v7
+         with:
+-          name: do-eta-v17-r2-20261219-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v17-r3-20261219-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/do-eta/
+           if-no-files-found: error
+           retention-days: 30
+@@ -226,7 +226,7 @@
+           test "$(cat "$out/base.txt")" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+           git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+           git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV17.lean | tee "$out/candidate-blob.txt"
+-          test "$(cat "$out/candidate-blob.txt")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
++          test "$(cat "$out/candidate-blob.txt")" = fb0942a4ccedba80729effa1636899e2a623b829
+           test "$(git -C canonical rev-parse HEAD^{tree})" = c2dcd30cd3db94a278344d96a2942038176d1f57
+           test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV16.lean)" = 936c50b904492ef973b1a7b8553f751212597475
+           test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV15.lean)" = 0fa737af4ce933e4d57d312e228620dd2cf92d68
+@@ -240,7 +240,7 @@
+           import re
+           assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+           PY
+-          test "$(git hash-object "$out/candidate.lean")" = ec2b45a9d3569b975f9345856a8a01ff25e9d519
++          test "$(git hash-object "$out/candidate.lean")" = fb0942a4ccedba80729effa1636899e2a623b829
+           cp canonical/formal/KUOS/Architecture/DependentOriginationEtaV16.lean "$out/parent.lean"
+           printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV16.lean":"936c50b904492ef973b1a7b8553f751212597475","formal/KUOS/Architecture/DependentOriginationEtaV15.lean":"0fa737af4ce933e4d57d312e228620dd2cf92d68"}' > "$out/parents.json"
+           test "$(git -C proposal rev-parse HEAD^)" = 3645a7b981a8c0f62929d472384b642ccd350a0c
+@@ -333,7 +333,7 @@
+               assert set(v) == {"propext","Classical.choice","Quot.sound"},(n,v)
+               axes[n]=v
+           (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+-          rec={"status":"DO_ETA_V17_R2_DIRECT_LEAN_GREEN","base":"3645a7b981a8c0f62929d472384b642ccd350a0c","candidate_blob":"ec2b45a9d3569b975f9345856a8a01ff25e9d519","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":17,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V17_R3_DIRECT_LEAN_GREEN","base":"3645a7b981a8c0f62929d472384b642ccd350a0c","candidate_blob":"fb0942a4ccedba80729effa1636899e2a623b829","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":17,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+           (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+           mkdir -p .lake/build/lib/lean/KUOS/Architecture
+@@ -379,7 +379,7 @@
+           lake env lean formal/VerifyDOEtaV17.lean
+           grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+           git diff --exit-code
+-      - name: Verify 8 actual theorems with pinned Lean MCP
++      - name: Verify 9 actual theorems with pinned Lean MCP
+         working-directory: canonical
+         run: |
+           set -euo pipefail
+@@ -485,7 +485,7 @@
+           rec=json.loads((out/"direct-receipt.json").read_bytes())
+           m=json.loads((out/"mcp-axioms.json").read_bytes())
+           assert len(m)==9 and all(rec["axioms"][n]==v for n,v in m.items())
+-          rec.update(status="DO_ETA_V17_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
++          rec.update(status="DO_ETA_V17_R3_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+           rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+           (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+@@ -493,7 +493,7 @@
+         if: always()
+         uses: actions/upload-artifact@v7
+         with:
+-          name: do-eta-v17-r2-20261219-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v17-r3-20261219-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/do-eta/
+           if-no-files-found: error
+           retention-days: 30

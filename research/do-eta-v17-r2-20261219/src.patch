@@ -1,0 +1,67 @@
+--- R2
++++ R3
+@@ -33,7 +33,7 @@
+ set_option warningAsError true
+ set_option backward.isDefEq.respectTransparency false
+ set_option maxRecDepth 32768
+-set_option maxHeartbeats 128000000
++set_option maxHeartbeats 6000000
+ noncomputable section
+ 
+ universe u w
+@@ -55,7 +55,8 @@
+   let z := ((F.map (homOp u)).app l).toFunctor.obj y
+   let R := ((ray F P Y c a x).app l).toFunctor
+   change 𝟙 _ ≫ t ≫ 𝟙 _ ≫ (𝟙 _ ≫ R.map (𝟙 z ≫ 𝟙 _)) ≫ 𝟙 _ = t
+-  simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_id]
++  simp only [Category.id_comp, Category.comp_id]
++  exact (congrArg (fun v => t ≫ v) (R.map_id z)).trans (Category.comp_id t)
+ 
+ def rayIso (f : l ⟶ m) :
+     baseMap F P f ⋙ pointComparison F Y c m ≅ pointComparison F Y c l ⋙ (Y.map f).toFunctor := by
+@@ -143,14 +144,16 @@
+   apply NatTrans.ext
+   funext y
+   change 𝟙 _ ≫ ((ray F P Y c a x).naturality f).hom.toNatTrans.app y =
+-    ((injection F P a x ≫ reconstruct F P Y c).naturality f).hom.toNatTrans.app y ≫ 𝟙 _
+-  rw [Category.id_comp, Category.comp_id, compBase]
+-  rfl
++    ((injection F P a x ≫ reconstruct F P Y c).naturality f).hom.toNatTrans.app y ≫
++      (Y.map f).toFunctor.map (𝟙 (((ray F P Y c a x).app i).toFunctor.obj y))
++  rw [Category.id_comp, CategoryTheory.Functor.map_id, Category.comp_id]
++  exact (compBase F P Y (reconstruct F P Y c) a x f y).symm
+ 
+ def recoverCone : (compareCone F P Y).obj (reconstruct F P Y c) ≅ c := by
+   refine Pseudofunctor.StrongTrans.isoMk (fun a => Cat.Hom.isoMk
+     (NatIso.ofComponents (rayRecovery F P Y c a) ?_)) ?_
+-  · intro a x z k
++  · rename_i a
++    intro x z k
+     apply Pseudofunctor.StrongTrans.homCategory.ext
+     intro i
+     apply Cat.Hom₂.ext
+@@ -259,11 +262,13 @@
+       (assembledCone (J.comp (completion2Forget (W := W) A).toPseudofunctor) P) :=
+   fun Z _ => assembledUniversal _ P Z
+ 
++include hi hn in
+ theorem assembledPreserved
+     (H : Pseudofunctor (LocallyDiscrete (((LocalizedContext W)ᵒᵖ)ᵒᵖ)ᵒᵖ) Cat.{u,u}) :
+     let K := J.comp (completion2Forget (W := W) A).toPseudofunctor
+     (realize (assembledCone K P ≫ imageLegs K H (vertex K P))).IsEquivalence :=
+-  preservesGroupoid W A J H _ _ (assembledStack P W A J hi hn) hi hn
++  preservesGroupoid (P := P) W A J H (stackVertex P W A J hi hn)
++    (assembledCone (J.comp (completion2Forget (W := W) A).toPseudofunctor) P) (assembledStack P W A J hi hn) hi hn
+ 
+ open Kuu.F112.Physical
+ open KUOS.DependentOriginationPointwiseWAdjointEquivalenceV2_56
+@@ -283,7 +288,8 @@
+   intro K
+   have h := assembledStack Q physicalMarks localizedFaceAtlas D physicalIso physicalNonempty
+   exact ⟨stackVertex Q physicalMarks localizedFaceAtlas D physicalIso physicalNonempty,
+-    assembledCone K Q, h, fun S E k => physicalDiagram S E k D _ _ h⟩
++    assembledCone K Q, h, fun S E k => physicalDiagram (Q := Q) S E k D
++      (stackVertex Q physicalMarks localizedFaceAtlas D physicalIso physicalNonempty) (assembledCone K Q) h⟩
+ end Descent
+ end
+ #print axioms ray
