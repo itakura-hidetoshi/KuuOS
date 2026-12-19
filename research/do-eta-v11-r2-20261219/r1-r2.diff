@@ -1,0 +1,17 @@
+--- r1.lean	2026-12-19 00:19:37.923196132 +0000
++++ r2.lean	2026-12-19 00:19:37.923196132 +0000
+@@ -43,10 +43,10 @@
+     intro U
+     change (pointwiseInverseEquivalence c hc U).inverse.IsEquivalence
+     exact CategoryTheory.Equivalence.isEquivalence_inverse _
+-  let η := pointwiseInverseUnitModification c hc
+-  let ε := alternatingRetractions_counit c d (pointwiseInverseStrongTrans d hd)
+-    η (pointwiseInverseUnitModification d hd)
+-  exact Bicategory.Equivalence.mkOfAdjointifyCounit (f := c) (g := d) η ε
++  let unitIsoLocal := pointwiseInverseUnitModification c hc
++  let counitIsoLocal := alternatingRetractions_counit c d (pointwiseInverseStrongTrans d hd)
++    unitIsoLocal (pointwiseInverseUnitModification d hd)
++  exact Bicategory.Equivalence.mkOfAdjointifyCounit (f := c) (g := d) unitIsoLocal counitIsoLocal
+ 
+ theorem promote_hom (c : R ⟶ S) (hc : ∀ U, (c.app U).toFunctor.IsEquivalence) :
+     (promote c hc).hom = c := rfl

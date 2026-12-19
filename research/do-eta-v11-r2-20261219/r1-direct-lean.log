@@ -1,0 +1,42 @@
+formal/KUOS/Architecture/DependentOriginationEtaV11.lean:47:6: error: Invalid pattern variable: Variable name must be atomic, but `Comonad.counit._@.formal.KUOS.Architecture.DependentOriginationEtaV11.94818737._hygCtx._hyg.137` has multiple components
+formal/KUOS/Architecture/DependentOriginationEtaV11.lean:49:2: error: No goals to be solved
+formal/KUOS/Architecture/DependentOriginationEtaV11.lean:51:0: error: Not a definitional equality: the left-hand side
+  (promote c hc).hom
+is not definitionally equal to the right-hand side
+  c
+formal/KUOS/Architecture/DependentOriginationEtaV11.lean:52:30: error: Type mismatch
+  rfl
+has type
+  ?m.30 = ?m.30
+but is expected to have type
+  (promote c hc).hom = c
+'KUOS.Architecture.DependentOriginationEtaV11.promote' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.promote_hom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.componentEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.promote_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.PreservesPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.densityPromotion_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.extensionImage_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV11.physicalExtensionImage' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
