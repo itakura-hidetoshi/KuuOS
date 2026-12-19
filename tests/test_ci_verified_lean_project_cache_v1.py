@@ -244,5 +244,43 @@ class CacheAuthorityControlRouting(unittest.TestCase):
         self.assertFalse(selected["full_audit_required"])
         self.assertFalse(selected["lean_required"])
 
+
+class FrontierTransportTests(unittest.TestCase):
+    def test_strict_frontiers_before_pack(self):
+        pub = (ROOT / c.PUBLISHER).read_text()
+        warm = pub.index("Warm strict Qi and DO eta")
+        self.assertLess(pub.index("Compile full strict Lean project"), warm)
+        section = pub[warm:pub.index("Verify exact source and pack certified overlay")]
+        self.assertIn("if: success() && steps.strict.outcome == 'success'", section)
+        self.assertIn('bash scripts/build_lean4.sh --no-update --no-cache --target "$target"', section)
+        for ext in ("olean", "trace"):
+            self.assertIn(f'test -s "$stem.{ext}"', section)
+
+    def test_tracked_numeric_frontiers_with_ties_and_missing_family(self):
+        import subprocess
+        import textwrap
+
+        pub = (ROOT / c.PUBLISHER).read_text().split("Warm strict Qi and DO eta", 1)[1]
+        code = textwrap.dedent(pub.split('> "$RUNNER_TEMP/frontiers"\n', 1)[1].split("\n          PY", 1)[0])
+        paths = ["QiC60AV7_9", "QiC60BV7_10", "QiC60CV7_10", "QiC60AV6_99",
+                 "QiC60AV7_99Extra", "DependentOriginationEtaV9", "DependentOriginationEtaV10"]
+
+        def select(names):
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp) / "formal/KUOS/Architecture"
+                root.mkdir(parents=True)
+                subprocess.run(["git", "init", "-q"], cwd=temp, check=True)
+                for name in names:
+                    (root / (name + ".lean")).touch()
+                subprocess.run(["git", "add", "formal"], cwd=temp, check=True)
+                (root / "QiC60IgnoredV9_99.lean").touch()
+                return subprocess.run(["python3", "-c", code], cwd=temp, check=True,
+                                      capture_output=True, text=True).stdout.splitlines()
+
+        self.assertEqual(select(paths), ["KUOS.Architecture." + paths[i] for i in (1, 2, 6)])
+        for names in (paths[:2], paths[-2:]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                select(names)
+
 if __name__=="__main__":
     unittest.main()
