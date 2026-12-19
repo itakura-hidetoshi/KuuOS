@@ -1,0 +1,2 @@
+DO eta v17 R4 | Candidate only. Base 3645a7b981a8c0f62929d472384b642ccd350a0c. Full catalog search including C60, v5–8, v14–16. Use tensorNatural on three generating families, retaining baseCross. Use all points for faithfulness and reconstruct arbitrary modifications. No representability assumption. Stack existence via v16, preservation via v14. No claim about general stackification or final freeness.
+R3 isolated rayRecovery: explicit congrArg for the identity under Y.map f, followed by comp_id and compBase, avoiding rewrite matching across definitional equalities.
