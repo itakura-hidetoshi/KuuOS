@@ -1,0 +1,249 @@
+{
+  "artifacts": [
+    {
+      "id": 17334488099,
+      "name": "do-eta-v20-r3-20261220-independent-50545960643-1",
+      "size_in_bytes": 1625796,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17334488099",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17334488099/zip",
+      "expired": false,
+      "created_at": "2026-12-19T22:46:39Z",
+      "expires_at": "2027-01-18T22:46:37Z",
+      "updated_at": "2026-12-19T22:46:39Z",
+      "digest": "sha256:e93dae865dc5629eb0b241d4d967e37206788055e03a7802a7acd8bb3c1ff94b",
+      "workflow_run": {
+        "id": 50545960643,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v20-r3-20261220",
+        "head_sha": "44450a167ce82a7e3dc9c07cb16d57b256e705f1"
+      }
+    },
+    {
+      "id": 17333622777,
+      "name": "do-eta-v20-r3-20261220-sandbox-50545960643-1",
+      "size_in_bytes": 575310,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17333622777",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17333622777/zip",
+      "expired": false,
+      "created_at": "2026-12-19T22:30:22Z",
+      "expires_at": "2027-01-18T22:30:21Z",
+      "updated_at": "2026-12-19T22:30:22Z",
+      "digest": "sha256:44e18a01a5767b29359ff6a15ce9c78c401019c2d581ff461b06f1264f8228ea",
+      "workflow_run": {
+        "id": 50545960643,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v20-r3-20261220",
+        "head_sha": "44450a167ce82a7e3dc9c07cb16d57b256e705f1"
+      }
+    }
+  ],
+  "run": 50545960643,
+  "jobs": {
+    "jobs": [
+      {
+        "id": 155964071895,
+        "name": "sandbox",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 50545960643,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Bind exact candidate, catalog source scope and certified parent",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Restore dependency workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install exact Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Restore verified current canonical cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify pins, materialize missing parent target, and check actual import",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Evaluate the tensor assembly in actual Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Preserve actual success or failure evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      },
+      {
+        "id": 155970908115,
+        "name": "independent",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 50545960643,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Bind exact candidate, catalog source scope and certified parent",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Restore dependency workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install exact Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Restore verified current canonical cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify pins, materialize missing parent target, and check actual import",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Evaluate the tensor assembly in actual Lean",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Verify 11 actual theorems with pinned Lean MCP",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Bind distinct runner and compare independent records",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Preserve actual success or failure evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  },
+  "prior": {
+    "research/do-eta-v20-r1-20261220/artifacts/17331726030.zip": "972addcab3996a75df4fdbac4e695e68f0785fd6",
+    "research/do-eta-v20-r1-20261220/repair.patch": "dfb1aa32e75ecff36cd5d4843e92ac8bb098f7a4",
+    "research/do-eta-v20-r1-20261220/failure.json": "780bdd8ff2ee394db719305330daaff2b50f669a",
+    "research/do-eta-v20-r2-20261220/workflow.patch": "2c0e30d47349976b20d291c4a5c87a1eaec96f22",
+    "research/do-eta-v20-r2-20261220/probe-error.log": "08a2e5370cf4f2d2c1967663d4b5f2045c89d331",
+    "research/do-eta-v20-r2-20261220/artifacts/17333062452.zip": "688dfd976b98416e934e2223c3598945bfa4c5b3",
+    "research/do-eta-v20-r2-20261220/artifacts/17332111872.zip": "d38992861db4d24b85e7e7bf28551ed0d8493f91",
+    "research/do-eta-v20-r2-20261220/repair.patch": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "research/do-eta-v20-r2-20261220/failure.json": "8163fd69a3aba8483fe3b8584e1612e928d3fe61"
+  },
+  "closure": 7739,
+  "closure_file": "closure.txt inside both artifacts",
+  "verification": "CRC, length, SHA256, embedded sandbox, 11 shared files, receipt digest, axioms and source checked"
+}

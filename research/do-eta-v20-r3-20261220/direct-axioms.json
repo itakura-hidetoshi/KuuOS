@@ -1,0 +1,102 @@
+{
+  "PreservesAllInternal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actualLegs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "along": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assocPair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assocUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fibreSquare": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "groupoidTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "mixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalPresentation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preEquiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "presentationTransport": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sourceChange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sourceEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transportSquare": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transport_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wrap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

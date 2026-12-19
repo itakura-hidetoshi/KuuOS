@@ -1,0 +1,115 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 20,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "PreservesAllInternal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fibreSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sourceChange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sourceEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transport_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "2ff9d404fd022514a4345abf0ef660918bd15992",
+  "candidate_blob": "5b37e5af314ed036eddbd8460a472614d46152bc",
+  "candidate_head": "44450a167ce82a7e3dc9c07cb16d57b256e705f1",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "d796e0f3401e841f7547816bf911b38df3a2bfb28fa0f523a845769c74e404ef",
+  "status": "DO_ETA_V20_R3_DIRECT_LEAN_GREEN"
+}
