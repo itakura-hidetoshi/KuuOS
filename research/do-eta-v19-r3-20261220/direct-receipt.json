@@ -1,0 +1,115 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 20,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "AllDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AllInternal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allInternal_iff_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfTestsDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityLocal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquareAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localOfAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseAdjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "underlying": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "02595b35ad1cffdfc42fe1d1be27b8feebb11093",
+  "candidate_blob": "3bfc92d2719e87f6a18a4787038277724924252a",
+  "candidate_head": "9c99e8775b170e65530c53992f825175431197e9",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "c51bec9dfccf721657071729f3750071e062bb1ee26181b363da1f176e93a61f",
+  "status": "DO_ETA_V19_R3_DIRECT_LEAN_GREEN"
+}

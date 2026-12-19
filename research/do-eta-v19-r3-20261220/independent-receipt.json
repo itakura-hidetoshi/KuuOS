@@ -1,0 +1,184 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 20,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "AllDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AllInternal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allInternal_iff_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfTestsDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityLocal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquareAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localOfAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseAdjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "underlying": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "02595b35ad1cffdfc42fe1d1be27b8feebb11093",
+  "candidate_blob": "3bfc92d2719e87f6a18a4787038277724924252a",
+  "candidate_head": "9c99e8775b170e65530c53992f825175431197e9",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "94f1fa2d3f5e0652ca084ca97358f3abb80d4d065e1dd13291ca1c625b08bfad",
+    "candidate-blob.txt": "b0b4731e9b140677a87173036ee236f64997b4e149872c0e1a52df9209fa6509",
+    "candidate.lean": "c51bec9dfccf721657071729f3750071e062bb1ee26181b363da1f176e93a61f",
+    "closure.txt": "301e7c0e6d1eb9a84ac9259750e795306ca4ed1f003873327226853d4ef870f3",
+    "direct-axioms.json": "6524cd5aed654deb618005a81d74563900c0ea791660477d8213195f608fa128",
+    "direct-receipt.json": "c617bf2445928354156928316d05d50b63196db93e1cca1e696f4a5637999b72",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "04cc1471052b37611f68a9223e773a3ebade1f8654a069c1857360a44daa51db",
+    "parents.json": "d64dcd0dcf3e8da799a2e38fb8603d2bc1c1467c3b707a454b76fa77dc22bf80",
+    "proposal.txt": "372a0bf926ca197c43099b52fdce3efcc1d08a55bb5a8d4652471aac4b757c2d"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000452900,
+  "mcp_axioms": {
+    "allInternal_iff_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allOfTestsDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "densityLocal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localOfAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "9c5f2ed446d6fa1d0ee94e3aefeb86b6bccb7cc38068555a713a58bca0da4feb",
+  "sandbox_runner": 1000452891,
+  "sandbox_zip_sha256": "dbf5a44fd94f732aed25c846318c8901e7de4a779344da9d303e271d6bcb430d",
+  "source_sha256": "c51bec9dfccf721657071729f3750071e062bb1ee26181b363da1f176e93a61f",
+  "status": "DO_ETA_V19_R3_INDEPENDENT_GREEN"
+}

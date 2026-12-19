@@ -1,0 +1,102 @@
+{
+  "AllDensity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "AllInternal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "LocalTests": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allInternal_iff_density": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allOfLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allOfTestsDescend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "denseAction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "denseTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityLocal_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evaluate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evaluationEquivalence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evaluationSquare": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "evaluationSquareAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "generators": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "groupoidAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "localOfAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reverseAdjunction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "underlying": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

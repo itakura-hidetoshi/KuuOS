@@ -1,0 +1,52 @@
+{
+  "allInternal_iff_density": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allOfLocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allOfTestsDescend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "denseAction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "denseTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "densityLocal_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "groupoidAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "localOfAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
