@@ -1,0 +1,203 @@
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:177:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x ((𝟙 (B.obj l)).toFunctor.obj y)
+in the target expression
+  crossLeg P (fibre F l) u x (((F.obj { as := op b.as }).map (𝟙 l)).toFunctor.obj y) ≫
+      rightLeg P (fibre F l) a x (((F.map (homOp u)).naturality (𝟙 l)).hom.toNatTrans.app y ≫ t) =
+    rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x y
+
+case refine_3
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l✝ m n l : LocallyDiscrete L
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((fibre F l).obj { as := op b.as })
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+B : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op b.as }
+D : F.obj { as := op b.as } ⟶ F.obj { as := op a.as } := F.map (homOp u)
+k : (B.map (𝟙 l)).toFunctor.obj y ⟶ (𝟙 (B.obj l)).toFunctor.obj y := (B.mapId l).hom.toNatTrans.app y
+t : (A.map (𝟙 l)).toFunctor.obj ((D.app l).toFunctor.obj y) ⟶ (𝟙 (A.obj l)).toFunctor.obj ((D.app l).toFunctor.obj y) :=
+  (A.mapId l).hom.toNatTrans.app ((D.app l).toFunctor.obj y)
+v : ((F.obj { as := op b.as }).map (𝟙 l) ≫ D.app l).toFunctor.obj y ⟶
+  (D.app l ≫ (F.obj { as := op a.as }).map (𝟙 l)).toFunctor.obj y :=
+  (D.naturality (𝟙 l)).hom.toNatTrans.app y
+e : v ≫ t = (D.app l).toFunctor.map k
+⊢ crossLeg P (fibre F l) u x (((F.obj { as := op b.as }).map (𝟙 l)).toFunctor.obj y) ≫
+      rightLeg P (fibre F l) a x (((F.map (homOp u)).naturality (𝟙 l)).hom.toNatTrans.app y ≫ t) =
+    rightLeg P (fibre F l) b ((P.map u).toFunctor.obj x) k ≫ crossLeg P (fibre F l) u x y
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:211:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rightLeg P (fibre F n) b ((P.map u).toFunctor.obj x) k ≫
+    crossLeg P (fibre F n) u x ((B.map f ≫ B.map g).toFunctor.obj y)
+in the target expression
+  crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    ((rightLeg P (fibre F n) b ((P.map u).toFunctor.obj x) k ≫
+          crossLeg P (fibre F n) u x
+            (((F.obj { as := op b.as }).map g).toFunctor.obj (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+        rightLeg P (fibre F n) a x
+          (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+      rightLeg P (fibre F n) a x
+        (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+
+case refine_3
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n : LocallyDiscrete L
+f : l ⟶ m
+g : m ⟶ n
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((fibre F l).obj { as := op b.as })
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+B : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op b.as }
+D : F.obj { as := op b.as } ⟶ F.obj { as := op a.as } := F.map (homOp u)
+k : (B.map (f ≫ g)).toFunctor.obj y ⟶ (B.map f ≫ B.map g).toFunctor.obj y := (B.mapComp f g).hom.toNatTrans.app y
+t : (A.map (f ≫ g)).toFunctor.obj ((D.app l).toFunctor.obj y) ⟶
+  (A.map f ≫ A.map g).toFunctor.obj ((D.app l).toFunctor.obj y) :=
+  (A.mapComp f g).hom.toNatTrans.app ((D.app l).toFunctor.obj y)
+v : ((F.obj { as := op b.as }).map (f ≫ g) ≫ D.app n).toFunctor.obj y ⟶
+  (D.app l ≫ (F.obj { as := op a.as }).map (f ≫ g)).toFunctor.obj y :=
+  (D.naturality (f ≫ g)).hom.toNatTrans.app y
+p : ((F.obj { as := op b.as }).map g ≫ D.app n).toFunctor.obj ((B.map f).toFunctor.obj y) ⟶
+  (D.app m ≫ (F.obj { as := op a.as }).map g).toFunctor.obj ((B.map f).toFunctor.obj y) :=
+  (D.naturality g).hom.toNatTrans.app ((B.map f).toFunctor.obj y)
+q : (A.map g).toFunctor.obj (((F.obj { as := op b.as }).map f ≫ D.app m).toFunctor.obj y) ⟶
+  (A.map g).toFunctor.obj ((D.app l ≫ (F.obj { as := op a.as }).map f).toFunctor.obj y) :=
+  (A.map g).toFunctor.map ((D.naturality f).hom.toNatTrans.app y)
+e : v ≫ t = (D.app n).toFunctor.map k ≫ p ≫ q
+⊢ crossLeg P (fibre F n) u x (((F.obj { as := op b.as }).map (f ≫ g)).toFunctor.obj y) ≫
+      rightLeg P (fibre F n) a x (((F.map (homOp u)).naturality (f ≫ g)).hom.toNatTrans.app y ≫ t) =
+    ((rightLeg P (fibre F n) b ((P.map u).toFunctor.obj x) k ≫
+          crossLeg P (fibre F n) u x
+            (((F.obj { as := op b.as }).map g).toFunctor.obj (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+        rightLeg P (fibre F n) a x
+          (((F.map (homOp u)).naturality g).hom.toNatTrans.app (((F.obj { as := op b.as }).map f).toFunctor.obj y))) ≫
+      rightLeg P (fibre F n) a x
+        (((F.obj { as := op a.as }).map g).toFunctor.map (((F.map (homOp u)).naturality f).hom.toNatTrans.app y))
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:280:4: error: `simp` made no progress
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:296:4: error: `simp` made no progress
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:314:4: error: `simp` made no progress
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:330:4: error: `simp` made no progress
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:346:4: error: `simp` made no progress
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:362:33: error: unsolved goals
+case h.app.h
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n : LocallyDiscrete L
+a : LocallyDiscrete I
+x : ↑(P.obj a)
+i j k : LocallyDiscrete L
+f : i ⟶ j
+g : j ⟶ k
+y : ↑((F.obj { as := op a.as }).obj i)
+A : LocallyDiscrete L ⥤ᵖ Cat := F.obj { as := op a.as }
+t : pt P (fibre F k) a x ((A.map (f ≫ g)).toFunctor.obj y) ⟶
+  pt P (fibre F k) a x ((A.map f ≫ A.map g).toFunctor.obj y) :=
+  rightLeg P (fibre F k) a x ((A.mapComp f g).hom.toNatTrans.app y)
+⊢ t = t ≫ 𝟙 ((baseMap F P g).obj (pt P (fibre F j) a x ((A.map f).toFunctor.obj y)))
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:483:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ 𝟙 ?m.255
+in the target expression
+  t = t ≫ 𝟙 (pt P (fibre F i) a x z)
+
+case h.app.h.app.h
+I L : Type u
+inst✝¹ : Category.{u, u} I
+inst✝ : Category.{u, u} L
+F : LocallyDiscrete Iᵒᵖ ⥤ᵖ LocallyDiscrete L ⥤ᵖ Cat
+P : LocallyDiscrete I ⥤ᵖ Cat
+l m n i : LocallyDiscrete L
+a b : LocallyDiscrete I
+u : a ⟶ b
+x : ↑(P.obj a)
+y : ↑((F.comp (atPoint i)).obj { as := op b.as })
+t : pt P (fibre F i) b ((P.map u).toFunctor.obj x) y ⟶
+  pt P (fibre F i) a x (((fibre F i).map u.as.op.toLoc).toFunctor.obj y) :=
+  crossLeg P (fibre F i) u x y
+z : ↑((fibre F i).obj { as := op a.as }) := ((F.map (homOp u)).app i).toFunctor.obj y
+⊢ t = t ≫ 𝟙 (pt P (fibre F i) a x z)
+formal/KUOS/Architecture/DependentOriginationEtaV16.lean:494:5: error: Function expected at
+  CategoryTheory.Equivalence.refl
+but this term has type
+  ?m.37 ≌ ?m.37
+
+Note: Expected a function because this term is being applied to the argument
+  (tensor P (fibre F i))
+'KUOS.Architecture.DependentOriginationEtaV16.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pullTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.rightComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseId' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseComp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.cellIdAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.baseCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.vertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injectCell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.injections' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.balanceIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.assembledCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.evaluatedCone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.pointUniversal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.stackVertex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KUOS.Architecture.DependentOriginationEtaV16.physicalAssembly' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
