@@ -1,0 +1,44 @@
+name: DO eta v20 certified cache readback
+on:
+  push:
+    branches: [validation/do-eta-v20-cache-readback-20261220]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3577a4742797e139deac61549cdf7caa57663837
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD^{tree})" = 927f9c499e1c6d3bc1bcb074fb3594c8418a1d13
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV20.lean)" = 5b37e5af314ed036eddbd8460a472614d46152bc
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50552019136" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17334774135" > "$out/cache-artifact.json"
+          jq -e '.id == 50552019136 and .head_sha == "3577a4742797e139deac61549cdf7caa57663837" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17334774135 and .size_in_bytes == 941255709 and .digest == "sha256:f230612f4bf4c3db3dbc4f7a1084a19f4c436171be30864870d4c22b2fe45518" and .workflow_run.id == 50552019136 and .workflow_run.head_sha == "3577a4742797e139deac61549cdf7caa57663837" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=3577a4742797e139deac61549cdf7caa57663837 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 3577a4742797e139deac61549cdf7caa57663837 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17334774135
+          p=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV20.olean
+          if test -f "$p"; then sha256sum "$p"; else echo "v20 olean absent at restored path"; fi | tee "$out/v20-olean.txt"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v20-readback
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+
