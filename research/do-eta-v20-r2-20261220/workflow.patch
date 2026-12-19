@@ -1,0 +1,76 @@
+--- before.yml	2026-12-19 22:08:25.015710686 +0000
++++ after.yml	2026-12-19 22:08:25.017236209 +0000
+@@ -1,8 +1,8 @@
+-name: DO eta v20 R2 weighted comparison transport
++name: DO eta v20 R3 weighted comparison transport
+ on:
+   push:
+     branches:
+-      - validation/do-eta-v20-r2-20261220
++      - validation/do-eta-v20-r3-20261220
+ permissions:
+   contents: read
+   actions: read
+@@ -145,7 +145,7 @@
+               assert set(v) == {"propext","Classical.choice","Quot.sound"},(n,v)
+               axes[n]=v
+           (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+-          rec={"status":"DO_ETA_V20_R2_DIRECT_LEAN_GREEN","base":"2ff9d404fd022514a4345abf0ef660918bd15992","candidate_blob":"5b37e5af314ed036eddbd8460a472614d46152bc","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":20,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V20_R3_DIRECT_LEAN_GREEN","base":"2ff9d404fd022514a4345abf0ef660918bd15992","candidate_blob":"5b37e5af314ed036eddbd8460a472614d46152bc","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":20,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+           (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+           mkdir -p .lake/build/lib/lean/KUOS/Architecture
+@@ -193,7 +193,7 @@
+         if: always()
+         uses: actions/upload-artifact@v7
+         with:
+-          name: do-eta-v20-r2-20261220-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v20-r3-20261220-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/do-eta/
+           if-no-files-found: error
+           retention-days: 30
+@@ -333,7 +333,7 @@
+               assert set(v) == {"propext","Classical.choice","Quot.sound"},(n,v)
+               axes[n]=v
+           (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+-          rec={"status":"DO_ETA_V20_R2_DIRECT_LEAN_GREEN","base":"2ff9d404fd022514a4345abf0ef660918bd15992","candidate_blob":"5b37e5af314ed036eddbd8460a472614d46152bc","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":20,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V20_R3_DIRECT_LEAN_GREEN","base":"2ff9d404fd022514a4345abf0ef660918bd15992","candidate_blob":"5b37e5af314ed036eddbd8460a472614d46152bc","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":20,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+           (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+           mkdir -p .lake/build/lib/lean/KUOS/Architecture
+@@ -375,7 +375,7 @@
+           if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+           lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV20 > "$out/v20-lake.log" 2>&1 || { tail -100 "$out/v20-lake.log"; exit 1; }
+           cp .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV20.olean "$out/lake.olean"
+-          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaV20' '#check KUOS.Architecture.DependentOriginationEtaV20.allInternal_iff_density' > formal/VerifyDOEtaV20.lean
++          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaV20' '#check KUOS.Architecture.DependentOriginationEtaV20.allTransport' > formal/VerifyDOEtaV20.lean
+           lake env lean formal/VerifyDOEtaV20.lean
+           grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+           git diff --exit-code
+@@ -442,7 +442,7 @@
+               probe_result=call_tool(c,"lean_diagnostic_messages",{"file_path":str(probe.relative_to(root)),"timeout_s":2400})
+               save("probe-diagnostics.json",probe_result)
+               pk=structured(probe_result)
+-              assert pk["success"] and not pk["failed_dependencies"] and not pk["timed_out"] and not pk["partial"] and any("allInternal_iff_density" in t['message'] for t in pk["items"]) and not any(t["severity"] in ("warning","error") for t in pk["items"])
++              assert pk["success"] and not pk["failed_dependencies"] and not pk["timed_out"] and not pk["partial"] and any("allTransport" in t['message'] for t in pk["items"]) and not any(t["severity"] in ("warning","error") for t in pk["items"])
+               for n in names:
+                   raw=call_tool(c,"lean_verify",{"file_path":str(probe.relative_to(root)),"theorem_name":"KUOS.Architecture.DependentOriginationEtaV20."+n,"scan_source":False})
+                   save("mcp-verify-"+n+".json",raw);v=structured(raw)
+@@ -485,7 +485,7 @@
+           rec=json.loads((out/"direct-receipt.json").read_bytes())
+           m=json.loads((out/"mcp-axioms.json").read_bytes())
+           assert len(m)==11 and all(rec["axioms"][n]==v for n,v in m.items())
+-          rec.update(status="DO_ETA_V20_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
++          rec.update(status="DO_ETA_V20_R3_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+           rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+           (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+           PY
+@@ -493,7 +493,7 @@
+         if: always()
+         uses: actions/upload-artifact@v7
+         with:
+-          name: do-eta-v20-r2-20261220-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v20-r3-20261220-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/do-eta/
+           if-no-files-found: error
+           retention-days: 30

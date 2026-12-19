@@ -1,0 +1,50 @@
+--- before.lean	2026-12-19 21:30:48.432806801 +0000
++++ after.lean	2026-12-19 21:30:48.433844161 +0000
+@@ -80,11 +80,13 @@
+     let q : Y.obj i ⟶ B := (wrap W A (Y.obj i) B).obj p
+     let t : U.obj ⟨op a.as⟩ := y
+     have e := legConeUnit Y (J.comp V) V (𝟙 _) B i q t
++    have h : ((Y.mapId i).hom ≫ 𝟙 _) = (Y.mapId i).hom := Category.comp_id _
+     change (legChange Y (J.comp V) V (𝟙 _) B (𝟙 i) q).hom.app t ≫
+         (V.map q).toFunctor.map ((b.app i).toFunctor.map
+           ((U.mapId ⟨op a.as⟩).hom.toNatTrans.app t)) =
+-      (V.map₂ ((Y.mapId i).hom ▷ q ≫ (λ_ q).hom)).toNatTrans.app ((b.app i).toFunctor.obj t) ≫
++      (V.map₂ (((Y.mapId i).hom ≫ 𝟙 _) ▷ q ≫ (λ_ q).hom)).toNatTrans.app ((b.app i).toFunctor.obj t) ≫
+         𝟙 _ ≫ 𝟙 _
++    rw [h]
+     simp only [Category.comp_id]
+     exact e
+   naturality_comp {a c d} f g := by
+@@ -104,13 +106,15 @@
+     let q : Y.obj k ⟶ B := (wrap W A (Y.obj k) B).obj p
+     let t : U.obj ⟨op d.as⟩ := y
+     have e := legConeComp Y (J.comp V) V (𝟙 _) B u v q t
++    have h : ((Y.mapComp u v).hom ≫ 𝟙 _) = (Y.mapComp u v).hom := Category.comp_id _
+     change (legChange Y U V b B (u ≫ v) q).hom.app t ≫
+         (V.map q).toFunctor.map ((b.app k).toFunctor.map
+           ((U.mapComp (homOp g) (homOp f)).hom.toNatTrans.app t)) =
+-      (V.map₂ ((Y.mapComp u v).hom ▷ q ≫ (α_ (Y.map u) (Y.map v) q).hom)).toNatTrans.app
++      (V.map₂ (((Y.mapComp u v).hom ≫ 𝟙 _) ▷ q ≫ (α_ (Y.map u) (Y.map v) q).hom)).toNatTrans.app
+         ((b.app i).toFunctor.obj t) ≫ 𝟙 _ ≫
+       (legChange Y U V b B u (Y.map v ≫ q)).hom.app t ≫ 𝟙 _ ≫
+         (legChange Y U V b B v q).hom.app ((U.map u).toFunctor.obj t) ≫ 𝟙 _
++    rw [h]
+     simp only [Category.id_comp, Category.comp_id]
+     exact e
+ 
+@@ -258,8 +262,13 @@
+     (𝟙 _ ≫ R.map (𝟙 _ ≫ H.map (𝟙 _ ≫ 𝟙 _)) ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _) ≫
+       S.map ((e.naturality q).hom.toNatTrans.app (((stackExtension W A G).map g).toFunctor.obj t))
+   simp only [Category.comp_id, Category.id_comp, CategoryTheory.Functor.map_id]
+-  exact (by simpa only [CategoryTheory.Functor.map_comp] using
+-    congrArg S.map (mixed W A G V B e g q t))
++  let c := (V.mapComp g q).hom.toNatTrans.app z
++  let d := (V.map q).toFunctor.map ((e.naturality g).inv.toNatTrans.app t)
++  let k := (e.naturality (g ≫ q)).hom.toNatTrans.app t
++  refine Eq.trans (b := S.map k ≫ S.map c ≫ S.map d) ?_ ?_
++  · exact congrArg (fun m => S.map k ≫ S.map m ≫ S.map d) (Category.comp_id c)
++  · exact (by simpa only [CategoryTheory.Functor.map_comp] using
++      congrArg S.map (mixed W A G V B e g q t))
+ 
+ variable (P : Pseudofunctor (LocallyDiscrete I) Cat.{u,u}) (a : P ⟶ legs (J.comp (completion2Forget (W := W) A).toPseudofunctor) (higherStackObjectVal (W := W) A B))
+ 
