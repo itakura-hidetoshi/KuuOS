@@ -381,3 +381,4 @@
 - 20.20：[能生と所生、因と非因を分ける条件](readings/20-20.md)・[Lean単体検査](verification/20-20-lean-web-01.md)。
 - 20.21：[鏡像・条件での不在・因への帰属](readings/20-21.md)・[Lean単体検査](verification/20-21-lean-web-01.md)。
 - 20.22：[因性・個別帰属・全候補被覆](readings/20-22.md)・[Lean単体検査](verification/20-22-lean-web-01.md)。
+- 20.23：[和合の自己生成と成立後の作用](readings/20-23.md)・[Lean単体検査](verification/20-23-lean-web-01.md)。
