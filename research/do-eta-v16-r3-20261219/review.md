@@ -1,0 +1,1 @@
+Assemble the vertex and cone for arbitrary small weights. Identify each evaluated comparison with identity and specialize to the physical atlas. Global internal universality is separate. Candidate pending validation.
