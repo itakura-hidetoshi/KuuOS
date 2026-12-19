@@ -399,3 +399,4 @@
 - 梵21.11（漢第十偈）：[観測・指示対象・検証の区別](readings/21-11.md)・[Lean単体検査](verification/21-11-lean-web-01.md)。
 - 梵21.12（漢第十一偈）：[有無の四枝、作用、未観測](readings/21-12.md)・[Lean単体検査](verification/21-12-lean-web-01.md)。
 - 梵21.13（漢第十二偈）：[自・他・共と先行論証の適用条件](readings/21-13.md)・[Lean単体検査](verification/21-13-lean-web-01.md)。
+- 梵21.14（漢第十三偈）：[無常・終了・継承の区別](readings/21-14.md)・[Lean単体検査](verification/21-14-lean-web-01.md)。
