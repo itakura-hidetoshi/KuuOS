@@ -248,7 +248,7 @@ class CacheAuthorityControlRouting(unittest.TestCase):
 class FrontierTransportTests(unittest.TestCase):
     def test_strict_frontiers_before_pack(self):
         pub = (ROOT / c.PUBLISHER).read_text()
-        warm = pub.index("Warm strict Qi and DO eta")
+        warm = pub.index("Warm strict Qi")
         self.assertLess(pub.index("Compile full strict Lean project"), warm)
         section = pub[warm:pub.index("Verify exact source and pack certified overlay")]
         self.assertIn("if: success() && steps.strict.outcome == 'success'", section)
@@ -260,7 +260,7 @@ class FrontierTransportTests(unittest.TestCase):
         import subprocess
         import textwrap
 
-        pub = (ROOT / c.PUBLISHER).read_text().split("Warm strict Qi and DO eta", 1)[1]
+        pub = (ROOT / c.PUBLISHER).read_text().split("Warm strict Qi", 1)[1]
         code = textwrap.dedent(pub.split('> "$RUNNER_TEMP/frontiers"\n', 1)[1].split("\n          PY", 1)[0])
         paths = ["QiC60AV7_9", "QiC60BV7_10", "QiC60CV7_10", "QiC60AV6_99",
                  "QiC60AV7_99Extra", "DependentOriginationEtaV9", "DependentOriginationEtaV10"]
@@ -277,8 +277,8 @@ class FrontierTransportTests(unittest.TestCase):
                 return subprocess.run(["python3", "-c", code], cwd=temp, check=True,
                                       capture_output=True, text=True).stdout.splitlines()
 
-        self.assertEqual(select(paths), ["KUOS.Architecture." + paths[i] for i in (1, 2, 6)])
-        for names in (paths[:2], paths[-2:]):
+        self.assertEqual(select(paths), ["KUOS.Architecture." + paths[i] for i in (1, 2)])
+        for names in ([], paths[-2:]):
             with self.assertRaises(subprocess.CalledProcessError):
                 select(names)
 

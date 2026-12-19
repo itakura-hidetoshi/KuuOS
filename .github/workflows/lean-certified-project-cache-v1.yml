@@ -85,10 +85,26 @@ jobs:
         run: |
           set -euo pipefail
           timeout --signal=TERM --kill-after=30s 300m bash scripts/build_lean4.sh --no-update --no-cache --target KuuOSFormal 2>&1 | tee certified-strict.log
+          # KuuOSFormal does not import the DO eta extension chain. Keep the
+          # strict parent products and Lake traces in the same certified archive.
+          # V1/V2 are a separate lineage. Discover V3+ from the tracked tree.
+          targets=()
+          while IFS= read -r path; do
+            if [[ "$path" =~ /DependentOriginationEtaV([1-9][0-9]*)\.lean$ ]] && (( BASH_REMATCH[1] >= 3 )); then
+              targets+=("KUOS.Architecture.DependentOriginationEtaV${BASH_REMATCH[1]}")
+            fi
+          done < <(git ls-files 'formal/KUOS/Architecture/DependentOriginationEtaV*.lean' | sort -V)
+          (( ${#targets[@]} > 0 )) || { echo 'No DO eta cache targets found' >&2; exit 1; }
+          start=$SECONDS
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build "${targets[@]}" 2>&1 | tee -a certified-strict.log
+          for target in "${targets[@]}"; do
+            test -s ".lake/build/lib/lean/${target//.//}.olean"
+          done
+          printf 'DO_ETA_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
-      # The public build stays authoritative. Include internal frontiers only
-      # as reusable build inputs in the same scope-bound main artifact.
-      - name: Warm strict Qi and DO eta dependencies for downstream builds
+      # Keep the public root and DO eta checks intact. Include the latest
+      # internal Qi build graph for downstream strict incremental builds.
+      - name: Warm strict Qi dependencies for downstream builds
         if: success() && steps.strict.outcome == 'success'
         run: |
           set -euo pipefail
@@ -99,17 +115,17 @@ jobs:
           paths = subprocess.check_output(
               ["git", "ls-files", "-z", "formal/KUOS/Architecture/"]
           ).decode().split("\0")
-          for pattern in (r"QiC60[A-Za-z0-9_]*V(\d+)_(\d+)", r"DependentOriginationEtaV(\d+)"):
-              targets = {}
-              for path in paths:
-                  m = re.fullmatch(r"formal/KUOS/Architecture/(" + pattern + r")\.lean", path)
-                  if m:
-                      version = tuple(map(int, m.groups()[1:]))
-                      targets.setdefault(version, []).append("KUOS.Architecture." + m[1])
-              if not targets:
-                  raise SystemExit(f"No tracked frontier for {pattern}")
-              for target in sorted(targets[max(targets)]):
-                  print(target)
+          pattern = r"QiC60[A-Za-z0-9_]*V(\d+)_(\d+)"
+          targets = {}
+          for path in paths:
+              m = re.fullmatch(r"formal/KUOS/Architecture/(" + pattern + r")\.lean", path)
+              if m:
+                  version = tuple(map(int, m.groups()[1:]))
+                  targets.setdefault(version, []).append("KUOS.Architecture." + m[1])
+          if not targets:
+              raise SystemExit(f"No tracked frontier for {pattern}")
+          for target in sorted(targets[max(targets)]):
+              print(target)
           PY
           while IFS= read -r target; do
             start=$SECONDS
