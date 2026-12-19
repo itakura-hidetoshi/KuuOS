@@ -394,3 +394,4 @@
 - 梵21.6（漢第五偈）：[共・離の被覆と成立の範囲](readings/21-06.md)・[Lean単体検査](verification/21-06-lean-web-01.md)。
 - 梵21.7（漢第六偈）：[尽・不尽と相続の所依](readings/21-07.md)・[Lean単体検査](verification/21-07-lean-web-01.md)。
 - 梵21.8（漢第七偈）：[法と成壊の相互条件、所依と存在証拠](readings/21-08.md)・[Lean単体検査](verification/21-08-lean-web-01.md)。
+- 梵21.9（漢第八偈）：[空・不空と成壊を支える所依](readings/21-09.md)・[Lean単体検査](verification/21-09-lean-web-01.md)。
