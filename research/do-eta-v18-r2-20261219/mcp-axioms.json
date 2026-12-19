@@ -1,0 +1,47 @@
+{
+  "arbitraryFibreDetection_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "comparisonTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "globalTwoTarget_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "groupoidDetection_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "internalDetection_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalArbitraryPreserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalDetection_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reconstructedComponent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "twoTarget_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

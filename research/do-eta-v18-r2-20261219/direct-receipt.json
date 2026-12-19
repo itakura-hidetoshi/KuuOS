@@ -1,0 +1,70 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 11,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "actionComposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arbitraryFibreDetection_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalTwoTarget_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidDetection_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "internalDetection_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalArbitraryPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalDetection_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reconstructedComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twoTarget_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "26043b455ae16ec48e3d584a787d16c8badf6214",
+  "candidate_blob": "efadb8bd78685fae0dbc1f9d27fc377084e2e013",
+  "candidate_head": "46616ad9460cfb01628ed93f7911b29209bfeca9",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "04cc1471052b37611f68a9223e773a3ebade1f8654a069c1857360a44daa51db",
+  "status": "DO_ETA_V18_R2_DIRECT_LEAN_GREEN"
+}

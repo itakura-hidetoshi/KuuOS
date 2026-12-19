@@ -1,0 +1,244 @@
+{
+  "run_id": 50494393220,
+  "base": "26043b455ae16ec48e3d584a787d16c8badf6214",
+  "candidate": "46616ad9460cfb01628ed93f7911b29209bfeca9",
+  "blob": "efadb8bd78685fae0dbc1f9d27fc377084e2e013",
+  "artifacts": [
+    {
+      "id": 17313071101,
+      "name": "do-eta-v18-r2-20261219-sandbox-50494393220-1",
+      "size_in_bytes": 223699,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17313071101",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17313071101/zip",
+      "expired": false,
+      "created_at": "2026-12-19T13:56:15Z",
+      "expires_at": "2027-01-18T13:56:14Z",
+      "updated_at": "2026-12-19T13:56:15Z",
+      "digest": "sha256:adfc03757d1240b3f68b2ad61d17fed93a9eeb5b82c68409e071137d87ad0970",
+      "workflow_run": {
+        "id": 50494393220,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v18-r2-20261219",
+        "head_sha": "46616ad9460cfb01628ed93f7911b29209bfeca9"
+      }
+    },
+    {
+      "id": 17312754236,
+      "name": "do-eta-v18-r2-20261219-independent-50494393220-1",
+      "size_in_bytes": 582310,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17312754236",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17312754236/zip",
+      "expired": false,
+      "created_at": "2026-12-19T14:15:19Z",
+      "expires_at": "2027-01-18T14:15:17Z",
+      "updated_at": "2026-12-19T14:15:19Z",
+      "digest": "sha256:6c39f0c430893752b9fab082d09114ec98c1b8a753a350c36c7b4511df5079ab",
+      "workflow_run": {
+        "id": 50494393220,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v18-r2-20261219",
+        "head_sha": "46616ad9460cfb01628ed93f7911b29209bfeca9"
+      }
+    }
+  ],
+  "results": [
+    "94f091d20dd534d90d0b161373695ded719eb5862cea7e923ce878eee11d051b",
+    "7331",
+    "1000452820",
+    "1000452823"
+  ],
+  "failure": "872984a7aa9b5efd15d45ac77f00495aaa1543e5",
+  "repair": "R1 unknown identifier isoWhiskerRight. R2 qualifies all three calls with CategoryTheory.Functor.",
+  "jobs": [
+    {
+      "id": 155803846840,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50494393220,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Evaluate the tensor assembly in actual Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 155808074144,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50494393220,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Evaluate the tensor assembly in actual Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify 9 actual theorems with pinned Lean MCP",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Bind distinct runner and compare independent records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    }
+  ]
+}
