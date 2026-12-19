@@ -1,0 +1,201 @@
+{
+  "status": "R98_R2_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46238469465,
+    "head": "13821f9f0b5bf37d6e28b62056c8c51040d76fdb",
+    "tree": "f6a359eff551a17d22b9dd1c01c4d800cec1de6b",
+    "module": "artifacts.«olean-r97».ConditionalTerminationR97",
+    "olean_sha256": "73eeeff7d31926e845422a196b0aa3c83f8646fcf04bc74d64ff36c5e256dbb4",
+    "olean_bytes": 318288,
+    "artifact_local_id": 15301626254,
+    "artifact_local_name": "codeai-olean-r97-local-46238469465-1",
+    "artifact_local_sha256": "58a8cb47a459b03e529ab57217dbf19b88d1fa43ac1298de556a43a42820826a",
+    "artifact_independent_id": 15301411879,
+    "artifact_independent_name": "codeai-olean-r97-independent-46238469465-1",
+    "artifact_independent_sha256": "560ff62d76ef31bedca07bc815dc3e3c8d868c8e62c86cdefd9987e89d09d651",
+    "direct_digest": "9a21d738e58f2f21667213e04ee552bf015f11ed1c6989962210a23a59410ca7",
+    "mcp_digest": "76687f18ce5cb04227205f674187d03038b5b02824069bca489156b1fc60e5f5",
+    "key": "7a8ec7bc3c1a300ab0061c173ca06a086169d3304a27e4fe1451b60b443af980",
+    "diagnostics_digest": "584508076e1d32b47538a0a5b6fc15eea14189ec9e43e10be9dafbdda33cf93c",
+    "manifest_digest": "fb4238e554f1e0e4cc683aecb0ca99a8927a042112245570479ab10ed209da2c",
+    "replay_digest": "2e232d134552f9d0ee3dec0be3577f97c0f6f6b01f244f54417e205309093442",
+    "sandbox_job_id": 141269687635,
+    "independent_job_id": 141272226327,
+    "certified_audits": 628,
+    "complete_proofs": 529,
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a",
+    "r94_r1_failure_evidence_digest": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "r94_r2_failure_evidence_digest": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "r95_r1_failure_evidence_digest": "06c0a226933ec1a15cb09c3ac7cf9e18034366c923b9d82621eb94262cd8ffc4"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR98.replace_scope",
+    "KuuOSR98.replace_field_idempotent",
+    "KuuOSR98.mask_after_preserved",
+    "KuuOSR98.mask_after_selected",
+    "KuuOSR98.packet_mask_replace_field",
+    "KuuOSR98.proposal_of_need",
+    "KuuOSR98.proposal_some_witness",
+    "KuuOSR98.proposal_none_iff",
+    "KuuOSR98.proposal_sound",
+    "KuuOSR98.proposal_step_check",
+    "KuuOSR98.proposal_decreases",
+    "KuuOSR98.proposal_exists_if_rejected",
+    "KuuOSR98.proposal_obligation_satisfied",
+    "KuuOSR98.proposal_not_repeated",
+    "KuuOSR98.actual_proposal_decreases"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "accepted_no_proposal",
+    "rows_exact_proposal",
+    "pending_exact_proposal",
+    "endpoint_exact_proposal",
+    "cache_joint_exact_proposal",
+    "values_only_need_exact",
+    "ids_only_need_exact",
+    "short_cache_joint_repair",
+    "four_proposals_all_eligible",
+    "defect_sequence_joint_cache",
+    "rows_preserve_unrelated",
+    "replacement_idempotent",
+    "first_obligation_not_repeated",
+    "paired_cache_preserves_noncache",
+    "blocked_no_proposal",
+    "actual_repair_proposal"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_concrete_repair_v1_r2.lean",
+      "sha256": "76503275a952feebe0ae95d85de3f7b5a5a16ab6d89c8ff63ebee384e4456030",
+      "bytes": 9662
+    },
+    {
+      "name": "codeai_registry_concrete_repair_v1_tests_r2.lean",
+      "sha256": "5ac6664ea07b3ee5d09b266ede379d45d5440b720a550c35620d6b5fb1f3812d",
+      "bytes": 4163
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 643,
+    "complete_proofs": 544,
+    "new_mcp": 15,
+    "reused_mcp": 628
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure",
+    "r94-r1-failure",
+    "r94-r2-failure",
+    "r95-r1-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false,
+    "global_termination_proved": false,
+    "monotone_progress_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR98.proposal_some_witness": [
+      "KuuOSR98.proposal_of_need"
+    ],
+    "KuuOSR98.proposal_none_iff": [
+      "KuuOSR94.unified_need_none_iff",
+      "KuuOSR98.proposal_of_need"
+    ],
+    "KuuOSR98.proposal_sound": [
+      "KuuOSR98.proposal_some_witness",
+      "KuuOSR98.packet_mask_replace_field",
+      "KuuOSR98.mask_after_preserved",
+      "KuuOSR98.mask_after_selected"
+    ],
+    "KuuOSR98.proposal_step_check": [
+      "KuuOSR97.repair_step_check_iff",
+      "KuuOSR98.proposal_sound"
+    ],
+    "KuuOSR98.proposal_decreases": [
+      "KuuOSR97.repair_step_decreases",
+      "KuuOSR98.proposal_sound"
+    ],
+    "KuuOSR98.proposal_exists_if_rejected": [
+      "KuuOSR94.unified_need_some_iff_rejected",
+      "KuuOSR98.proposal_of_need"
+    ],
+    "KuuOSR98.proposal_obligation_satisfied": [
+      "KuuOSR98.proposal_of_need",
+      "KuuOSR96.matched_field_satisfies_need",
+      "KuuOSR98.packet_mask_replace_field",
+      "KuuOSR98.mask_after_selected"
+    ],
+    "KuuOSR98.proposal_not_repeated": [
+      "KuuOSR95.satisfied_need_not_repeated",
+      "KuuOSR98.proposal_obligation_satisfied"
+    ],
+    "KuuOSR98.actual_proposal_decreases": [
+      "KuuOSR98.proposal_decreases"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/lean_probes/codeai_registry_conditional_termination_v1.lean": "c000fc10cdbdb3dd8a361617608674836f020ce7ce0009a3e8925b66395bd7a5",
+    "scripts/lean_probes/codeai_registry_conditional_termination_v1_tests.lean": "14e9312cd8daea0ff38213cbc4f64ab49db1fa3577ec894ff79e378440eeecd8",
+    "scripts/lean_probes/R97_candidate_manifest.json": "3b27d1b68067994cae5c8faf3cb85f9f7c005b89a9d25467b6a1ccb8a39152ba",
+    "scripts/check_codeai_olean_registry_conditional_termination_v1_r97.py": "405a667793ed11df3cffe6e824e3724f7240d294b912ae0e772e70e004af4ea5",
+    ".github/workflows/codeai-olean-registry-conditional-termination-v1-r97.yml": "ea91d4b18d63881b675fa14357703c1cb30978a51b83193af5699c41783822c3",
+    "scripts/lean_probes/codeai_registry_concrete_repair_v1.lean": "10afef163c8b796a45a7d3c95161a6a96755deea2315054c001e7ddbbf3d4c28",
+    "scripts/lean_probes/codeai_registry_concrete_repair_v1_tests.lean": "de5ea9901b78eb58fdd662de9c54cedd21fc81533e3388a84d26625fca9e6a91",
+    "scripts/lean_probes/R98_candidate_manifest.json": "188a617c5f977f4f7bacd5c7c59e4d47f160766f6b0190a24e1ec6732448d619",
+    "scripts/check_codeai_olean_registry_concrete_repair_v1_r98.py": "7d262be04e2ac1349aa55a7caa764f4c255af7b1ed09a16816a7523eaddc9bb5",
+    ".github/workflows/codeai-olean-registry-concrete-repair-v1-r98.yml": "fab9b01d74bd5b51785e93c4f390fcbf5cf768b8287867bdc367b1362dae1bce"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP workflow/run, both jobs and decoded logs, artifacts and exact Git tree",
+    "workflow_completed_at": "2026-11-29T07:52:55Z",
+    "independent_marker": "R97_INDEPENDENT_CONDITIONAL_TERMINATION_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "R98 constructs a pure proposal by copying the selected component from the fixed reference. Cache IDs and values are repaired together as a paired list; no minimality or independently editable cache projection claim. Proposal soundness and strict decrease are scoped to the fixed context; iteration, operational authorization and live registry writes remain outside scope. R2 retains R1 exact failure evidence and all theorem statements; the same 16 comparison predicates are retained, with rows_preserve_unrelated decomposed into finite projections. R1 is not a certified parent.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT",
+  "r98_r1_failure": {
+    "path": "scripts/lean_probes/R98_R1_failure_evidence.json",
+    "sha256": "6a317e082111ddba6d160dc00d4b82a6f0b03b98e0bc693d989cfcf401dd1562",
+    "run_id": 46242330540,
+    "artifact_id": 15303225338
+  }
+}

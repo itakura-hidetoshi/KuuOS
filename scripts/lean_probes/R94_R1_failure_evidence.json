@@ -1,0 +1,108 @@
+{
+  "schema": "kuuos.codeai.r94.r1.failure-evidence.v1",
+  "head": "af8b02e0980a51e0b816b9453452fe20d99566eb",
+  "tree": "c4b80ad25893970e5e0d4479e606d1a53ca2383e",
+  "run_id": 46227685037,
+  "attempt": 1,
+  "sandbox_job_id": 141236306276,
+  "independent_job_id": 141237950214,
+  "workflow_conclusion": "failure",
+  "failed_step": 13,
+  "failed_step_name": "Verify R94 registry unified obligations",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15296607707,
+  "artifact_name": "codeai-olean-r94-local-46227685037-1",
+  "artifact_sha256": "73c025627128be43e1f7f9fbeaeb11da4a78955e1a1f39f038856b1152c8dcc1",
+  "decoded_log_sha256": "752a67526b077048b7a100dc78fa769c4f1b99a3e602bd698355b10ddebfece5",
+  "diagnostics": [
+    {
+      "line": 73,
+      "column": 9,
+      "log_line": "2026-11-29T05:13:03.1970992Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:73:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "context": [
+        "2026-11-29T05:13:03.1972247Z   deriveTerminalNeed (batchKeys xs) routes endpoint packet",
+        "2026-11-29T05:13:03.1972502Z in the target expression",
+        "2026-11-29T05:13:03.1972691Z   (match Except.ok endpoint with",
+        "2026-11-29T05:13:03.1972878Z     | Except.error a =>",
+        "2026-11-29T05:13:03.1973293Z       Option.map (fun x => UnifiedNeed.history x.1 x.2) (deriveNeed (batchKeys xs) reg xs packet.2.1 packet.2.2.1)",
+        "2026-11-29T05:13:03.1973692Z     | Except.ok endpoint =>",
+        "2026-11-29T05:13:03.1974052Z       Option.map UnifiedNeed.terminal (deriveTerminalNeed (batchKeys xs) routes endpoint packet)) =",
+        "2026-11-29T05:13:03.1974470Z     some (UnifiedNeed.terminal need)",
+        "2026-11-29T05:13:03.1974619Z ",
+        "2026-11-29T05:13:03.1974946Z ι : Type w",
+        "2026-11-29T05:13:03.1975123Z κ : Type v"
+      ]
+    },
+    {
+      "line": 90,
+      "column": 6,
+      "log_line": "2026-11-29T05:13:03.1983173Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:90:6: error: Type mismatch",
+      "context": [
+        "2026-11-29T05:13:03.1983685Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:90:6: error: Type mismatch",
+        "2026-11-29T05:13:03.1991364Z     if __name__=='__main__':main()",
+        "2026-11-29T05:13:03.1991550Z                             ^^^^^^",
+        "2026-11-29T05:13:03.1992395Z     out.mkdir(parents=True,exist_ok=False);d=direct(a,out)",
+        "2026-11-29T05:13:03.1992650Z                                              ^^^^^^^^^^^^^",
+        "2026-11-29T05:13:03.1993850Z     log=r81.run_lean_with_diagnostics(['--root='+str(root),'-o',str(cap/(MODULE+'.olean'))],p,source)",
+        "2026-11-29T05:13:03.1994213Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      ]
+    },
+    {
+      "line": 93,
+      "column": 6,
+      "log_line": "2026-11-29T05:13:03.2000562Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:93:6: error: Type mismatch",
+      "context": [
+        "2026-11-29T05:13:03.2000920Z   hp",
+        "2026-11-29T05:13:03.2001050Z has type",
+        "2026-11-29T05:13:03.2001337Z   Option.map terminalNeedIssue (some n) = diagnoseTerminal (batchKeys xs) routes endpoint packet",
+        "2026-11-29T05:13:03.2001704Z but is expected to have type",
+        "2026-11-29T05:13:03.2001903Z   Option.map unifiedNeedIssue",
+        "2026-11-29T05:13:03.2002090Z       (match Except.ok endpoint with",
+        "2026-11-29T05:13:03.2002288Z       | Except.error a =>",
+        "2026-11-29T05:13:03.2002607Z         Option.map (fun x => UnifiedNeed.history x.1 x.2) (deriveNeed (batchKeys xs) reg xs packet.2.1 packet.2.2.1)",
+        "2026-11-29T05:13:03.2002963Z       | Except.ok endpoint =>",
+        "2026-11-29T05:13:03.2003270Z         Option.map UnifiedNeed.terminal (deriveTerminalNeed (batchKeys xs) routes endpoint packet)) =",
+        "2026-11-29T05:13:03.2003613Z     match Except.ok endpoint with"
+      ]
+    },
+    {
+      "line": 158,
+      "column": 10,
+      "log_line": "2026-11-29T05:13:03.2004888Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:158:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "context": [
+        "2026-11-29T05:13:03.2005450Z   deriveTerminalNeed (batchKeys xs) routes endpoint packet",
+        "2026-11-29T05:13:03.2005864Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:93:6: error: Type mismatch",
+        "2026-11-29T05:13:03.2006224Z   hp",
+        "2026-11-29T05:13:03.2006362Z has type",
+        "2026-11-29T05:13:03.2006646Z   Option.map terminalNeedIssue (some n) = diagnoseTerminal (batchKeys xs) routes endpoint packet",
+        "2026-11-29T05:13:03.2006991Z but is expected to have type",
+        "2026-11-29T05:13:03.2007187Z   Option.map unifiedNeedIssue",
+        "2026-11-29T05:13:03.2007388Z       (match Except.ok endpoint with",
+        "2026-11-29T05:13:03.2007591Z       | Except.error a =>",
+        "2026-11-29T05:13:03.2008096Z         Option.map (fun x => UnifiedNeed.history x.1 x.2) (deriveNeed (batchKeys xs) reg xs packet.2.1 packet.2.2.1)",
+        "2026-11-29T05:13:03.2008601Z       | Except.ok endpoint =>"
+      ]
+    },
+    {
+      "line": 162,
+      "column": 10,
+      "log_line": "2026-11-29T05:13:03.2022019Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r94/UnifiedObligationsR94.lean:162:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "context": [
+        "2026-11-29T05:13:03.2022555Z   deriveTerminalNeed (batchKeys xs) routes endpoint packet",
+        "2026-11-29T05:13:03.2022802Z in the target expression",
+        "2026-11-29T05:13:03.2023044Z   (match Except.ok endpoint with",
+        "2026-11-29T05:13:03.2023230Z     | Except.error a =>",
+        "2026-11-29T05:13:03.2023548Z       Option.map (fun x => UnifiedNeed.history x.1 x.2) (deriveNeed (batchKeys xs) reg xs packet.2.1 packet.2.2.1)",
+        "2026-11-29T05:13:03.2023907Z     | Except.ok endpoint =>",
+        "2026-11-29T05:13:03.2024200Z       Option.map UnifiedNeed.terminal (deriveTerminalNeed (batchKeys xs) routes endpoint packet)) =",
+        "2026-11-29T05:13:03.2024530Z     some need",
+        "2026-11-29T05:13:03.2024612Z ",
+        "2026-11-29T05:13:03.2024674Z case ok.some",
+        "2026-11-29T05:13:03.2024823Z ι : Type w"
+      ]
+    }
+  ],
+  "source_sha256": "df162256f288d47719aced9f6edc4c6cb918f6a82cc078d6c181da414b1c2c98",
+  "scope": "Observed GitHub MCP decoded job log and metadata. Only excerpts retained here; archive bytes not downloaded or rehashed locally.",
+  "repair": "Expose selected Except.ok branch before rewriting; use explicit equality of nested Option.map and terminalNeedIssue. No statement changes."
+}

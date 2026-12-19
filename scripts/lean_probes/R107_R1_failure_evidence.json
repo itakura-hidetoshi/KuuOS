@@ -1,0 +1,115 @@
+{
+  "schema": "kuuos.codeai.r107.r1.failure-evidence.v1",
+  "head": "3970412ffe3e4381c9c657ffd974e406c539ef5e",
+  "tree": "7bf87705bb7859b9d68bc34e2e6d0284a0063950",
+  "run_id": 46314655705,
+  "attempt": 1,
+  "sandbox_job_id": 141508675724,
+  "independent_job_id": 141511833327,
+  "workflow_conclusion": "failure",
+  "failed_step": 13,
+  "failed_step_name": "Verify R107 registry context schedule",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15331357518,
+  "artifact_name": "codeai-olean-r107-local-46314655705-1",
+  "artifact_sha256": "973b8ac133ff320759dbe713333df001d0ac303263878a56f7543dbabb1ec903",
+  "decoded_log_sha256": "0e6941a8751592dd9ffab3ac1ace46f8795a0bd5bdbb5c046b4b9629119ab702",
+  "diagnostics": [
+    {
+      "line": 120,
+      "column": 2,
+      "log_line": "2026-11-29T22:01:33.6091101Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:120:2: error: omega could not prove the goal:",
+      "context": [
+        "2026-11-29T22:01:33.6098265Z a possible counterexample may satisfy the constraints",
+        "2026-11-29T22:01:33.6102507Z   i ≥ 0",
+        "2026-11-29T22:01:33.6104971Z   h ≥ 0",
+        "2026-11-29T22:01:33.6107568Z   g ≥ 0",
+        "2026-11-29T22:01:33.6108105Z   f ≥ 0",
+        "2026-11-29T22:01:33.6110873Z   e ≥ 0",
+        "2026-11-29T22:01:33.6113325Z   e - f ≥ 0",
+        "2026-11-29T22:01:33.6115616Z   d ≥ 0",
+        "2026-11-29T22:01:33.6117873Z   c ≥ 0",
+        "2026-11-29T22:01:33.6120402Z   c - d ≥ 0",
+        "2026-11-29T22:01:33.6120984Z   b ≥ 0",
+        "2026-11-29T22:01:33.6123450Z   a ≥ 0",
+        "2026-11-29T22:01:33.6125866Z   a - b ≥ 0",
+        "2026-11-29T22:01:33.6133210Z   a + c + e - g - h - i ≤ -1",
+        "2026-11-29T22:01:33.6135786Z where",
+        "2026-11-29T22:01:33.6141479Z  a := ↑s.1.length",
+        "2026-11-29T22:01:33.6144603Z  b := ↑(scopeCount (coverageOf s.1))",
+        "2026-11-29T22:01:33.6150974Z  c := ↑s.2.1.length",
+        "2026-11-29T22:01:33.6154633Z  d := ↑(scopeCount (coverageOf s.2.1))",
+        "2026-11-29T22:01:33.6158114Z  e := ↑s.2.2.length",
+        "2026-11-29T22:01:33.6167641Z  f := ↑(scopeCount (coverageOf s.2.2))",
+        "2026-11-29T22:01:33.6173863Z  g := ↑(scopeCount (coverageOf s.1, coverageOf s.2.1, coverageOf s.2.2).1)",
+        "2026-11-29T22:01:33.6176468Z  h := ↑(scopeCount (coverageOf s.1, coverageOf s.2.1, coverageOf s.2.2).2.1)",
+        "2026-11-29T22:01:33.6177182Z  i := ↑(scopeCount (coverageOf s.1, coverageOf s.2.1, coverageOf s.2.2).2.2)"
+      ]
+    },
+    {
+      "line": 291,
+      "column": 27,
+      "log_line": "2026-11-29T22:01:33.6181965Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:291:27: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ids` could not be determined",
+      "context": [
+        "2026-11-29T22:01:33.6184187Z ",
+        "2026-11-29T22:01:33.6184405Z Hint: Using one of these would be unambiguous:",
+        "2026-11-29T22:01:33.6188018Z   [apply] `RingHomCompTriple.ids`",
+        "2026-11-29T22:01:33.6190181Z   [apply] `RingHomInvPair.ids`",
+        "2026-11-29T22:01:33.6192883Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:291:27: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ids` could not be determined",
+        "2026-11-29T22:01:33.6195392Z ",
+        "2026-11-29T22:01:33.6195562Z Hint: Using one of these would be unambiguous:",
+        "2026-11-29T22:01:33.6197941Z   [apply] `RingHomCompTriple.ids`"
+      ]
+    },
+    {
+      "line": 291,
+      "column": 27,
+      "log_line": "2026-11-29T22:01:33.6192883Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:291:27: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ids` could not be determined",
+      "context": [
+        "2026-11-29T22:01:33.6195392Z ",
+        "2026-11-29T22:01:33.6195562Z Hint: Using one of these would be unambiguous:",
+        "2026-11-29T22:01:33.6197941Z   [apply] `RingHomCompTriple.ids`",
+        "2026-11-29T22:01:33.6200402Z   [apply] `RingHomInvPair.ids`",
+        "2026-11-29T22:01:33.6204323Z   [apply] `RingHomIsometric.ids`",
+        "2026-11-29T22:01:33.6209868Z Traceback (most recent call last):",
+        "2026-11-29T22:01:33.6272761Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_context_schedule_v1_r107.py\", line 356, in <module>",
+        "2026-11-29T22:01:33.6275632Z     if __name__=='__main__':main()"
+      ]
+    },
+    {
+      "line": 291,
+      "column": 32,
+      "log_line": "2026-11-29T22:01:33.6348480Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:291:32: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ids` could not be determined",
+      "context": [
+        "2026-11-29T22:01:33.6351400Z ",
+        "2026-11-29T22:01:33.6351615Z Hint: Using one of these would be unambiguous:",
+        "2026-11-29T22:01:33.6352060Z   [apply] `RingHomCompTriple.ids`",
+        "2026-11-29T22:01:33.6354339Z   [apply] `RingHomInvPair.ids`",
+        "2026-11-29T22:01:33.6356621Z   [apply] `RingHomIsometric.ids`",
+        "2026-11-29T22:01:33.6361265Z   [apply] `RingHomSurjective.ids`",
+        "2026-11-29T22:01:33.6363591Z   [apply] `MatchMask.ids`",
+        "2026-11-29T22:01:33.6365718Z   [apply] `RepairField.ids`"
+      ]
+    },
+    {
+      "line": 291,
+      "column": 32,
+      "log_line": "2026-11-29T22:01:33.6369884Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r107/ContextScheduleR107.lean:291:32: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ids` could not be determined",
+      "context": [
+        "2026-11-29T22:01:33.6375181Z ",
+        "2026-11-29T22:01:33.6378240Z Hint: Using one of these would be unambiguous:",
+        "2026-11-29T22:01:33.6385084Z   [apply] `RingHomCompTriple.ids`",
+        "2026-11-29T22:01:33.6400797Z   [apply] `RingHomInvPair.ids`",
+        "2026-11-29T22:01:33.6405650Z   [apply] `RingHomIsometric.ids`",
+        "2026-11-29T22:01:33.6411312Z   [apply] `RingHomSurjective.ids`",
+        "2026-11-29T22:01:33.6420096Z   [apply] `MatchMask.ids`",
+        "2026-11-29T22:01:33.6428018Z   [apply] `RepairField.ids`"
+      ]
+    }
+  ],
+  "unique_diagnostic_locations": 3,
+  "source_sha256": "c1e3a2341af24945b084eb444fb63a802fdc42d50a158a43476f725628d83ec1",
+  "tests_sha256": "50e3abcda396c92bc7248da919a3ed488d930e9ce444d51964182bd5ee19ad76",
+  "scope": "GitHub MCP observed exact failed run and step, decoded logs and artifact metadata; failed artifact not a certified parent, archive bytes not rehashed locally.",
+  "repair": "Replace only the failed schedule_coverage_count_le_length proof body tail by explicit definitional reduction and Nat.add_le_add. Qualify RepairField.ids in the two append-list expressions. Preserve all theorem signatures, definitions, comparison predicates and R1 records."
+}

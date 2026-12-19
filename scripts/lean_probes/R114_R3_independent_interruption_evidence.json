@@ -1,0 +1,475 @@
+{
+  "schema": "kuuos.codeai.r114.r3.independent-interruption.v1",
+  "origin": {
+    "run_id": 46423602259,
+    "attempt": 1,
+    "head": "25323b2a3ba370127d47562f57be4418898e3a19",
+    "tree": "bef29aa08101116149053a68cf493c32fca7a033",
+    "workflow_conclusion": "failure",
+    "sandbox_job_id": 141864774967,
+    "independent_job_id": 141879403502,
+    "sandbox_conclusion": "success",
+    "independent_conclusion": "failure",
+    "observed_step14_status": "in_progress",
+    "observed_step14_conclusion": null,
+    "observed_upload_status": "pending",
+    "observed_independent_artifact_available": false,
+    "independent_job_log_status": "unavailable: repeated HTTP 404 BlobNotFound",
+    "independent_failure_cause": "NO_DATA",
+    "independent_compile_success": "NO_DATA",
+    "original_independent_scope_observation": "NO_DATA"
+  },
+  "observed_jobs": {
+    "sandbox": {
+      "id": 141864774967,
+      "run_id": 46423602259,
+      "head_sha": "25323b2a3ba370127d47562f57be4418898e3a19",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T12:57:36Z",
+      "completed_at": "2026-11-30T13:23:11Z",
+      "runner_name": "GitHub Actions 1000443167",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:57:37Z",
+          "completed_at": "2026-11-30T12:57:39Z"
+        },
+        {
+          "name": "Reserve disk on disposable runner (unused SDKs only)",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:57:39Z",
+          "completed_at": "2026-11-30T12:58:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:58:57Z",
+          "completed_at": "2026-11-30T12:59:02Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:59:02Z",
+          "completed_at": "2026-11-30T12:59:05Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:59:05Z",
+          "completed_at": "2026-11-30T12:59:05Z"
+        },
+        {
+          "name": "Install pinned Lean",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:59:05Z",
+          "completed_at": "2026-11-30T12:59:16Z"
+        },
+        {
+          "name": "Run actions/cache/restore@v5",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:59:16Z",
+          "completed_at": "2026-11-30T12:59:17Z"
+        },
+        {
+          "name": "Restore verified canonical project olean archive",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T12:59:17Z",
+          "completed_at": "2026-11-30T13:01:06Z"
+        },
+        {
+          "name": "Require verified archive and fixed proof scope",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:01:06Z",
+          "completed_at": "2026-11-30T13:01:06Z"
+        },
+        {
+          "name": "Require pinned mathlib for selected typed application",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:01:06Z",
+          "completed_at": "2026-11-30T13:02:12Z"
+        },
+        {
+          "name": "Verify and extract exact R113 certified archives",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:02:12Z",
+          "completed_at": "2026-11-30T13:06:46Z"
+        },
+        {
+          "name": "Verify fixed R114 candidate source hashes",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:06:46Z",
+          "completed_at": "2026-11-30T13:06:46Z"
+        },
+        {
+          "name": "Verify R114 registry unit schedule",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:06:46Z",
+          "completed_at": "2026-11-30T13:19:03Z"
+        },
+        {
+          "name": "Install actual Lean MCP launcher",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:19:03Z",
+          "completed_at": "2026-11-30T13:19:23Z"
+        },
+        {
+          "name": "Actual Lean MCP R114 new declarations and exact prior receipt reuse",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:19:23Z",
+          "completed_at": "2026-11-30T13:20:18Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:20:18Z",
+          "completed_at": "2026-11-30T13:23:07Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "number": 30,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:07Z",
+          "completed_at": "2026-11-30T13:23:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "number": 31,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:07Z",
+          "completed_at": "2026-11-30T13:23:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "number": 32,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:07Z",
+          "completed_at": "2026-11-30T13:23:07Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 33,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:07Z",
+          "completed_at": "2026-11-30T13:23:07Z"
+        }
+      ]
+    },
+    "independent": {
+      "id": 141879403502,
+      "run_id": 46423602259,
+      "head_sha": "25323b2a3ba370127d47562f57be4418898e3a19",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-30T13:23:13Z",
+      "completed_at": "2026-11-30T13:36:22Z",
+      "runner_name": "GitHub Actions 1000443175",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:13Z",
+          "completed_at": "2026-11-30T13:23:16Z"
+        },
+        {
+          "name": "Reserve disk on disposable runner (unused SDKs only)",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:23:16Z",
+          "completed_at": "2026-11-30T13:24:34Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:34Z",
+          "completed_at": "2026-11-30T13:24:39Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:39Z",
+          "completed_at": "2026-11-30T13:24:42Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:42Z",
+          "completed_at": "2026-11-30T13:24:42Z"
+        },
+        {
+          "name": "Install pinned Lean",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:42Z",
+          "completed_at": "2026-11-30T13:24:52Z"
+        },
+        {
+          "name": "Run actions/cache/restore@v5",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:52Z",
+          "completed_at": "2026-11-30T13:24:52Z"
+        },
+        {
+          "name": "Restore verified canonical project olean archive",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:24:52Z",
+          "completed_at": "2026-11-30T13:25:57Z"
+        },
+        {
+          "name": "Require verified archive and fixed proof scope",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:25:57Z",
+          "completed_at": "2026-11-30T13:25:57Z"
+        },
+        {
+          "name": "Require pinned mathlib for selected typed application",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:25:57Z",
+          "completed_at": "2026-11-30T13:27:00Z"
+        },
+        {
+          "name": "Verify and extract exact R113 certified archives",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:27:00Z",
+          "completed_at": "2026-11-30T13:30:44Z"
+        },
+        {
+          "name": "Verify fixed R114 candidate source hashes",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:30:44Z",
+          "completed_at": "2026-11-30T13:30:44Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T13:30:44Z",
+          "completed_at": "2026-11-30T13:32:35Z"
+        },
+        {
+          "name": "Independently verify R114 registry unit schedule",
+          "number": 14,
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-11-30T13:32:35Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "number": 15,
+          "status": "pending",
+          "conclusion": null,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "number": 28,
+          "status": "pending",
+          "conclusion": null,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "number": 29,
+          "status": "pending",
+          "conclusion": null,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "number": 30,
+          "status": "pending",
+          "conclusion": null,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  },
+  "sandbox_artifact": {
+    "id": 15382796474,
+    "name": "codeai-olean-r114-r3-local-46423602259-1",
+    "sha256": "be5614d76e48647efa1b57a3159d0d4aed8a5ad266a1ccb2691c8e63565c808b",
+    "bytes": 583048705
+  },
+  "sandbox_direct": {
+    "audits": 913,
+    "comparisons": [
+      {
+        "actual_next_unit": true,
+        "finish_preserved": true,
+        "next_admitted": true,
+        "priority_left": true,
+        "priority_outside": true,
+        "priority_right": true,
+        "stop_budget": true,
+        "unit_count": true,
+        "unit_empty": true,
+        "unit_head_exact": true,
+        "unit_matches": true,
+        "unit_partition": true,
+        "unit_progress": true,
+        "unit_ready": true,
+        "unit_tail": true,
+        "unit_tail_exact": true
+      }
+    ],
+    "complete_proofs": 814,
+    "direct_digest": "917efd2f02dd990e3db71c0433ded1e7b23fedd6a5adae5aff64262e02df4790",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 604952,
+          "name": "UnitScheduleR114.olean",
+          "sha256": "2c958d97104a9904a8b2313dda28f79125434a8acdaaf038009ce232d19bc9be"
+        }
+      ],
+      "imported_audits": 913,
+      "imported_complete_proofs": 814,
+      "imported_replay_digest": "b2e25ac027cbaad5d2a8716fedee145f12c0e0805e61a92e129141be2219749d",
+      "module": "artifacts.«olean-r114».UnitScheduleR114",
+      "module_path": "artifacts/olean-r114/UnitScheduleR114.olean",
+      "parent_imported_replay_digest": "30f99dc44616b77c7e53c14222f06dff6ed8d62b6b65d7adef47136284b4cfb6",
+      "parent_independent_run": 46399049194,
+      "parent_module": "artifacts.«olean-r113».RemainingScheduleR113",
+      "parent_olean_sha256": "9e520fb2d4185ce6f4987491e0559efff960b084af1c325e83aaa7b619a6986c",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r114.incremental-compiled-proof.v1",
+      "source_sha256": "c2e8ba1605d7101cf9ae1c33898c41cc5aa3d310588c7c5e487fe18dbb82b710",
+      "view_sha256": "428475172aca261add743cf72260c4a269d2ef62c0d1fabca46221117248bb04"
+    }
+  },
+  "sandbox_mcp": {
+    "audited": 913,
+    "mcp_digest": "9872f277552ebb96bfbce24730e596f86eaaa3ed4c44cf045096694f947ef372",
+    "new_actual_mcp_audits": 21,
+    "reused_actual_mcp_audits": 892
+  },
+  "sandbox_diagnostics": [
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "error"
+    },
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "warning"
+    }
+  ],
+  "sandbox_decoded_log_sha256": "a6232ef9e07cd5e3b0d2c5d9450b6dada33cfab9de839322db7651152e7aa7f9",
+  "source_pins": {
+    "scripts/lean_probes/codeai_registry_unit_schedule_v1_r3.lean": "1b8dc401a46e8ba3b3cc68dd5ff57aa9844fd4d7690008d511400236edc79d30",
+    "scripts/lean_probes/codeai_registry_unit_schedule_v1_tests.lean": "fac99bdb406deb2fe8ca0ab6b19bf8cbe382f3a53382d6d80a52c64f562de074",
+    "scripts/lean_probes/R114_R3_candidate_manifest.json": "8ebc07f993c63f85b5bd97e514fb877df87804fa42a6d3084e36788255c31f70",
+    "scripts/check_codeai_olean_registry_unit_schedule_v1_r114_r3.py": "4456f273334e48cd1ca88367ec4421076092b2176f50da135d9b406482d5611d",
+    ".github/workflows/codeai-olean-registry-unit-schedule-v1-r114-r3.yml": "2a66ada407e907062d378396de090e120931a858d7be0c8017e01a7180496b98",
+    "scripts/lean_probes/R114_R1_failure_evidence.json": "a269f15643c7221347fb021e03c0c92d15bdafb64a85cf724ffc657e0a5ab1cf",
+    "scripts/lean_probes/R114_R2_failure_evidence.json": "22792cbb82fb0e64b91d61ac4bb775afee3db18ffc8a234e6464a4f157a22280",
+    "scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2_recovery.py": "30284a76712777b46505742e07682b988adc4751850c1b5fb1257cf3775e8e9d"
+  },
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "origin_artifact_metadata_verified": true,
+  "origin_archive_bytes_verified_in_this_chat": false,
+  "design": {
+    "sandbox_lean_reexecution": false,
+    "sandbox_mcp_reexecution": false,
+    "new_independent_compilation_required": true,
+    "old_independent_compilation_reused": false,
+    "old_independent_failure_cause_asserted": false,
+    "parent_gate": "unmodified R114 R3 admit",
+    "parent_extraction_release": "only verified, disposable runner-local R113 extractions, after original admission succeeds",
+    "sandbox_extraction_timing": "after new independent direct completion",
+    "independent_verification": "unmodified R114 R3 direct and independent comparators",
+    "proof_authority": false,
+    "action_authority": false
+  }
+}
