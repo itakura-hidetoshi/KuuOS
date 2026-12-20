@@ -1,0 +1,9 @@
+# Direct authorship and reuse review
+
+Canonical main 22392cd7c034ca72b7977ce70a3248c9683fd9c9. Catalog 17375644692 (sha256:41468f04fdcc17a7fcfb7fc0b2fde00b5add4e682f9dd39ad78f79a70d7adc18), 3006 files. Searched declaration names across the catalog for promote, ringLaws, glueOperations, binaryCongr, ringEquivalence, CommRingObj, preservesRing, ringDescent, representedAt, familyCellExt and modificationAt. No claim of novelty from search alone.
+
+- V4 77d269d676e81691331ed5c09a669cb34de61703 supplies restrictions, binaryCongr, sectionTest and ringLaws on arrows into sectionStack.
+- V5 a5c32557761f54fcdad7f870b4d2a528e25a9bc8 glueOperations gives existential lifts for two operations. It does not specify the inverse of V6. Reuse jointFamily, isoFromMap and targetThin for the actual chosen inverse.
+- V6 623a9cc92c2e0a022715dccbb30f8d394ff6e89a supplies represented, componentIso, familyThin and familyCellExt. Eta V6 modificationAt exposes the counit component. Eta V11 promote is already a dependency of represented.
+- New bridges lift the operations to pseudonatural transformations out of P, give invertible modifications for both directions and lift the laws on both sides. Thinness is used only at the observation targets. No new quotient, phase origin or inversion of raw incidences. The proof does not assert that P or its source is thin.
+- R1 Sandbox passed. The 9449-line transitive closure contains actual proof dependencies, with no matches for the monitored forbidden patterns. No changes to public roots, validators or pins in the formal diff. check.py rechecks ZIPs, candidate, runner distinction, nested archive, compared members, receipt and closure. Publication evidence is separate.

@@ -1,0 +1,154 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 16,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "backwardOp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcCongr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcPull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcRestrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalOp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localOp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "22392cd7c034ca72b7977ce70a3248c9683fd9c9",
+  "candidate_blob": "d810febe1f4f51e8d7304da196fcee47c66acce9",
+  "candidate_head": "5afad1801b4f1d50431b7375ca367b14a2c46ec9",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "d57ca2da205f5e20c5a48c449552416eeb5104affb9c4fa2ff6cb92f04ed8b0e",
+    "candidate-blob.txt": "c2d29f41438fe57aa2b92e072f11b16f6339304f0da9b77e64403c62ae6afb4c",
+    "candidate.lean": "9b884336fcc8a706579f185daee10dcbba1b02b92ba122163675344e4f401b02",
+    "closure.txt": "01595b31257094783c5fa83ef0c01500e781acdb3aa7d258ae6a7939a8235250",
+    "direct-axioms.json": "c59d7deb0f2e6aaf1a71547d7d4dc47dfe404edda6c3bcf8914578d7e154825c",
+    "direct-receipt.json": "b4399177ce77293194c23fcb448321c1ceb344a9fdce60945c932d27efeed376",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "010e9f581570ab4d63f6f5890059ad84b53bba9fc5165eb228025d8f70166166",
+    "proposal.txt": "751e3b07e344e9f465f05c42bcfedbd3ae9008af91ff109bbffc03f496428861"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455219,
+  "mcp_axioms": {
+    "calcCongr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcPull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "calcRestrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "69250d3b3c6dcae691e1626c0d9ad3652093202fc4340725c850d0d32ddd2149",
+  "sandbox_runner": 1000455217,
+  "sandbox_zip_sha256": "4756b3d8710a26fa5cd4be1f3f63082a30eaa23570f3783e9132872c1b4b41cf",
+  "source_sha256": "9b884336fcc8a706579f185daee10dcbba1b02b92ba122163675344e4f401b02",
+  "status": "C60_PHASE_V7_R1_INDEPENDENT_GREEN"
+}
