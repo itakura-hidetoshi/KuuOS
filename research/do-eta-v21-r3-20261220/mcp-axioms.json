@@ -1,0 +1,57 @@
+{
+  "groupoidRecovery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "indexedPair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "indexedUnit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nerveUniversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physicalRecovery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preservation_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "recoverOfAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "recovery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reverseBridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "standardOfAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "standard_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

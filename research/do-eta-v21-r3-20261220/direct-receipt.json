@@ -1,0 +1,120 @@
+{
+  "actual_mcp_evaluation": false,
+  "all_declarations": 21,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "StandardPreservation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "indexedUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "matchAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "matchCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveLegEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerveUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "preservation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverOfAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restricted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionBridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseBridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standardOfAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standard_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "5c6d29a8bd815d2401290b6dd138a2c0975172e3",
+  "candidate_blob": "a65b4a9cdaa77de5e778d3599fccb2ee4bc93d09",
+  "candidate_head": "e45f80357143d0cc3280ce771e0d0652ae50b77f",
+  "canonical_publication": false,
+  "global_strict_three_category_constructed": false,
+  "independent_ci": false,
+  "source_sha256": "35ab3b5cfe593d8f13ae18dd21115237fa3635c4f1e5230ea0f64280c0e4e5da",
+  "status": "DO_ETA_V21_R3_DIRECT_LEAN_GREEN"
+}
