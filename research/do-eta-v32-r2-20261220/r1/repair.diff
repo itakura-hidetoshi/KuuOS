@@ -1,0 +1,43 @@
+--- R1
++++ R2
+@@ -5,7 +5,7 @@
+ /-! Pseudofunctorial reflection and universal arrows into the full bicategory of stacks.
+ Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+ namespace KUOS.Architecture.DependentOriginationEtaV32
+-open CategoryTheory Opposite
++open CategoryTheory CategoryTheory.Bicategory Opposite
+ open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
+ open KUOS.Architecture.DependentOriginationEtaV31
+ open KUOS.Architecture.DependentOriginationEtaV22
+@@ -36,8 +36,10 @@
+   apply Cat.Hom₂.ext
+   apply NatTrans.ext
+   funext x i
+-  change 𝟙 _ ≫ 𝟙 _ = 𝟙 _ ≫ (F.map f).toFunctor.map (𝟙 (x (back J f i)))
+-  rw [(F.map f).toFunctor.map_id (x (back J f i))]
++  let t := ((𝟙 F).naturality f).hom.toNatTrans.app (x (back J f i))
++  change 𝟙 _ ≫ t = t ≫ (F.map f).toFunctor.map (𝟙 (x (back J f i)))
++  rw [(F.map f).toFunctor.map_id (x (back J f i)), Category.id_comp]
++  exact (Category.comp_id t).symm
+ 
+ def comparisonComp (p : F ⟶ G) (q : G ⟶ H) :
+     onStrong J F H (p ≫ q) ≅ onStrong J F G p ≫ onStrong J G H q := by
+@@ -50,7 +52,8 @@
+   let t := ((p ≫ q).naturality f).hom.toNatTrans.app y
+   change 𝟙 _ ≫ t = t ≫ (H.map f).toFunctor.map (𝟙 ((q.app X).toFunctor.obj ((p.app X).toFunctor.obj y)))
+   rw [(H.map f).toFunctor.map_id ((q.app X).toFunctor.obj ((p.app X).toFunctor.obj y)),
+-    Category.id_comp, Category.comp_id]
++    Category.id_comp]
++  exact (Category.comp_id t).symm
+ 
+ def reflection : Pseudofunctor (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) where
+   obj := reflectSystem J
+@@ -190,7 +193,7 @@
+ 
+ def homAdjunction (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) :
+     ((reflector J hi).obj F ⟶ T) ≌ (F ⟶ (inclusion J).obj T) :=
+-  (forgetHom (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) _ T).trans (stackHomEquivalence J F T.val T.property)
++  (forgetHom (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) ((reflector J hi).obj F) T).trans (stackHomEquivalence J F T.val T.property)
+ 
+ theorem universalArrow (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) :
+     ((forgetHom (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) ((reflector J hi).obj F) T).functor ⋙
