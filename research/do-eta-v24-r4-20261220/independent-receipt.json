@@ -1,0 +1,379 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 48,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "assocPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModelCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaModelReturn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaReverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseComp_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseId_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modelCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modelReturn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalInverseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalInverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalReverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseOplax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePseudo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sourceCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "square_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetLax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e71a16c702ed6c9d11af26c9be5908cfcfd4ab76",
+  "candidate_blob": "8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd",
+  "candidate_head": "622adecc87dae8e5143c3e83ae05a81ba6ae95a0",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "13cd1384c7c486d408a15e50e431e97f563c5b333daf64f3f4d940d1a5bde892",
+    "candidate-blob.txt": "cd6db748d1c29bd9d0c48bae4238d7ab18095e75704f27276d81fc30fea4dd88",
+    "candidate.lean": "9b4e72a37acbf44f989b8bca0ab0b7393e9424a90f8ffa7b1a58d98e35a693d3",
+    "closure.txt": "82e4a06438e486a71b5528d075cfdd6446feee0fe1c562ef62ae7c7ff8ce24a2",
+    "direct-axioms.json": "25f504c79eafe5b642a4e7af26bf4ca00293756a6f936a2110514a313b7c18e8",
+    "direct-receipt.json": "7ec7dd16bd77a7e5502defbc695d17e54a420cd960704fd33481f646187518ba",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "a6a600ebb1698fd00df64eb768e797525ed323307401166cd5fa39792ea6cb23",
+    "parents.json": "a9c3a319d07ff287e2689175aa2c40eeb74674d35b2927c998c2f389e6790534",
+    "proposal.txt": "7152b5db3f47c349910871fb434c3297605e55e60462c4e31069d54691a33d0c"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454243,
+  "mcp_axioms": {
+    "assocPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaInverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaReverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseComp_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseId_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalInverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalReverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "square_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "95de09dc2a3d6020af00ed2bcc548ab3f0bfeecd3d7063455920b04d9a77be3e",
+  "sandbox_runner": 1000454240,
+  "sandbox_zip_sha256": "ed04fa1bf175582d8b94a57fe02d506f09c04f6c64aee16bf30914c8bd51a00c",
+  "source_sha256": "9b4e72a37acbf44f989b8bca0ab0b7393e9424a90f8ffa7b1a58d98e35a693d3",
+  "status": "DO_ETA_V24_R4_INDEPENDENT_GREEN"
+}
