@@ -1,0 +1,678 @@
+{
+  "pr": 3852,
+  "validation_base": "05c0f02d67d8a979422f3e57a53aef8c96221700",
+  "formal_base": "7d584b79196aa4372098dd8b558adf6cb316d8c8",
+  "head": "3f4fc2b103ec681cf3e4f23c008a834737f5c351",
+  "validation": "a7affb15b84ea60d6fa8380d81ba420c81b88b4e",
+  "main": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708",
+  "candidate": "2fe58fa4fd69613922c1cb7813c421a76e48566d",
+  "blob": "b39dda289b377fab08a01223990134ab5da43f87",
+  "receipt": "d2fc6f64161fca28f4f9389b56109dc54c90c2fcaf7b43b30b43b4876368ac57",
+  "certified": "609f6892023d3e30f61a6a2720a06498b9a16933",
+  "governance": [
+    {
+      "id": 156034247157,
+      "name": "Select impacted audit checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50568348708,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out repository with history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Test exact comparison commit resolution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Resolve comparison refs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Select checks with fail-closed fallback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Route verified additive F112 imports (fail closed)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Classify certified one-file historical Lean fast path",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Upload selection receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Python 3.12 for focused static checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Run selected static checks without another runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Upload inline static check receipts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Check out repository with history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156034396857,
+      "name": "Independent Kuu core and retained public proof API",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50568348708,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download selection receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run selected check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Upload check receipt and log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 156034396881,
+      "name": "Workflow consolidation integrity",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50568348708,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download selection receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run selected check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Upload check receipt and log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 156034396901,
+      "name": "Strict Lean formal validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50568348708,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Download selection receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Restore validated parent/main Lake workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore shared lean-action Lake cache on main cache miss",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Report shared lean-action cache restore",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Report Lake workspace cache restore",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified F112 parent project build overlay",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Report F112 parent project build restore",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Restore PR-local Lean build overlay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Report PR-local Lean build overlay restore",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Restore verified canonical Lean project artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Restore verified base overlay for additive Lean PR",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Restore bounded verified PR lineage overlay",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Validate pinned Lean bootstrap syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Set up pinned Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Resolve pinned Lake dependencies only when missing",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Run selected Lean check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Save PR-local Lean build overlay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Verify committed dependency manifest remains canonical",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Upload Lean receipt and log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        }
+      ]
+    },
+    {
+      "id": 156035890076,
+      "name": "Governance gate and audit summary",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50568348708,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Download selection receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download check receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build audit summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Publish report in job summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Upload audit summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Publish Lean and CI completion receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "main_runs": [
+    {
+      "id": 50568940400,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 165,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940400/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940400/logs",
+      "workflow_id": 428635024
+    },
+    {
+      "id": 50568940375,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2569,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940375/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940375/logs",
+      "workflow_id": 303408970
+    },
+    {
+      "id": 50568940398,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4309,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940398/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940398/logs",
+      "workflow_id": 280942338
+    },
+    {
+      "id": 50568940314,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 3732,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940314/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940314/logs",
+      "workflow_id": 298015464
+    },
+    {
+      "id": 50568940381,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 205,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940381/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50568940381/logs",
+      "workflow_id": 430313810
+    }
+  ],
+  "catalog": {
+    "catalog_digest": "cb5fa1009631c3a74e869448a8cdc194df6ca0e1fd290b72e2a87cb99af60c82",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 2977,
+    "named_declaration_preview_count": 36938,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 2979,
+    "source_head_as_observed_by_caller": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708",
+    "source_subtrees": {
+      "formal": "dd094d6461c59fb9d4cc8c59b6d3b95d0113f9ce",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "5ecbac573a4f32091a4180de6c9958a8c5a5a5ed"
+  },
+  "prior_unchanged": 2976,
+  "readback": "4d6dacd71329093da182881457d8c53bc1fce934",
+  "run": {
+    "id": 50569636281,
+    "name": "DO eta v22 certified cache readback",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 1,
+    "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50569636281/jobs",
+    "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50569636281/logs",
+    "workflow_id": 460949285
+  },
+  "cache_verified_on_actions": {
+    "artifact_digest": "d01ca4feb2e3fcb5943478f86f197b5248d355f661d71b650e8768252485ab23",
+    "artifact_id": 17342124290,
+    "artifact_size": 1024439703,
+    "job_id": 156036095915,
+    "run_attempt": 1,
+    "run_id": 50568940381,
+    "scope_digest": "1c255fe5dedeba03b6e7c4c6b4496b216a91173e0ca9ff89375571757810defe",
+    "source_head": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708"
+  },
+  "olean": "3961f1534acc0e472e6347449206f5093d9f1986fec61da86487d80ad15817c1  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV22.olean\n",
+  "events": [
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878705625",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878791409",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878801273",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878804765",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878848276",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878862157",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878884131",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7878920256"
+  ],
+  "zip_sha256_size_crc_and_git_blob": [
+    {
+      "id": 17342411861,
+      "name": "audit-check-lean-formal-50568348708-1",
+      "size_in_bytes": 20754,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342411861",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342411861/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:10:33Z",
+      "expires_at": "2027-01-03T02:10:32Z",
+      "updated_at": "2026-12-20T02:10:33Z",
+      "digest": "sha256:b0a267211ebe30db160d6307b1d972983c6453656fcd78b2fc6e64a9c5a27ace",
+      "workflow_run": {
+        "id": 50568348708,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/do-eta-v22-r3-20261220",
+        "head_sha": "3f4fc2b103ec681cf3e4f23c008a834737f5c351"
+      },
+      "blob": "57ca96b85ffae55280a04f6f6a38a9b297c764b0"
+    },
+    {
+      "id": 17343025103,
+      "name": "prior-proof-library-v03-a7b433aa7c211ca48bdc0ccefaee8ff1925ec708",
+      "size_in_bytes": 5341449,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343025103",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343025103/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:11:34Z",
+      "expires_at": "2027-01-19T02:11:33Z",
+      "updated_at": "2026-12-20T02:11:34Z",
+      "digest": "sha256:89665a176ce67c3b299ec177c763fe302148b650d899c10aa7e2a7e70260db82",
+      "workflow_run": {
+        "id": 50568940400,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708"
+      },
+      "blob": "3f4963287f4fafa01cad86ebad3637ffb43c9d72"
+    },
+    {
+      "id": 17343075381,
+      "name": "main-validation-measurements-50568940314-1",
+      "size_in_bytes": 4533,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343075381",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343075381/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:16:18Z",
+      "expires_at": "2027-01-03T02:16:17Z",
+      "updated_at": "2026-12-20T02:16:18Z",
+      "digest": "sha256:e54cf777bbc2060d4a15c5744055f686e65944d0f74c06e0aeb3d46d57cadc11",
+      "workflow_run": {
+        "id": 50568940314,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708"
+      },
+      "blob": "e05087965d40c8587eaa9f39f5a47ae1752d9ed3"
+    },
+    {
+      "id": 17342443089,
+      "name": "kuuos-lean-formal-validation-log-50568940314-1",
+      "size_in_bytes": 301339,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342443089",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342443089/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:16:19Z",
+      "expires_at": "2027-01-03T02:16:18Z",
+      "updated_at": "2026-12-20T02:16:19Z",
+      "digest": "sha256:fc7844238963bcbf0b8da3c59585e829c73e2cd23a6e1aee8ad59484f27a0d8e",
+      "workflow_run": {
+        "id": 50568940314,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708"
+      },
+      "blob": "21a69553f1d1b43554d8444f115e615995e8b296"
+    },
+    {
+      "id": 17342592107,
+      "name": "certified-lean-main-diagnostics-50568940381-1",
+      "size_in_bytes": 374568,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342592107",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342592107/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:18:09Z",
+      "expires_at": "2027-01-03T02:18:07Z",
+      "updated_at": "2026-12-20T02:18:09Z",
+      "digest": "sha256:ccd7fc114c65d4b612ab128bc87105f146fe20802d92d311d31e83044b382355",
+      "workflow_run": {
+        "id": 50568940381,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708"
+      },
+      "blob": "31588b9ea217a33233f6fa04025233e423231614"
+    },
+    {
+      "id": 17343250164,
+      "name": "do-eta-v22-readback",
+      "size_in_bytes": 2983,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343250164",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17343250164/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:21:03Z",
+      "expires_at": "2027-01-19T02:21:02Z",
+      "updated_at": "2026-12-20T02:21:03Z",
+      "digest": "sha256:5ee5e15a48d5e817691f41946f63f52f065dbec7edcc203bfe2c0b09ae572513",
+      "workflow_run": {
+        "id": 50569636281,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v22-cache-readback-20261220",
+        "head_sha": "4d6dacd71329093da182881457d8c53bc1fce934"
+      },
+      "blob": "6bd7421c6534cdc9cdee1c2c751b7aed6967b9c6"
+    }
+  ]
+}
