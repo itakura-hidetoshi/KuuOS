@@ -1,0 +1,124 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 11,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "criterionOfWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence_essential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWhiteheadBiequivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWhiteheadBiequivalence_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWhiteheadBiequivalence_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whiteheadCriterion_roundtrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whiteheadOfCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whiteheadOfCriterion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708",
+  "candidate_blob": "7b67cbea63b832a2b8c97641c6327c3682df7bf9",
+  "candidate_head": "7bfa9124a3611dd87b6c022a131970f5bf228475",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "598cc2a0e00b24e36223c4462a0c0b1335ad5f78a1ac96d58b70e76f693e1244",
+    "candidate-blob.txt": "ba7545854145ee5e88e33fa6a4c264a4b1ca5d136974e110ce969c4bd64144ce",
+    "candidate.lean": "a6a600ebb1698fd00df64eb768e797525ed323307401166cd5fa39792ea6cb23",
+    "closure.txt": "28b3d9f78dabdab965a14cb6e7e6a0427cf5f5ade33c1a8c5cdcaaa76ccf0ad4",
+    "direct-axioms.json": "bcbfa9679f08e7148e13680bdf5092e7acf91c8e362c71ebf7eb75294fcc069e",
+    "direct-receipt.json": "32e432e281d222a106237e3260d41bb1afc280e8a1c5c4f2435ffb1ea221ee56",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "5fd074363c889ec0143803eeb0a5714ba0e08672a37ee7cc02b0cce8c4183890",
+    "parents.json": "f0b899dbc89d75b1c49043b22a32bd0c0ceca7c5ed63ee7450c18db0030c7afa",
+    "proposal.txt": "86ce86e3bd8304303bab5b11cea7e41de6bbdcb6d0a0aca727c41f34f0c06357"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454184,
+  "mcp_axioms": {
+    "etaWhiteheadBiequivalence_essential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaWhiteheadBiequivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWhiteheadBiequivalence_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalWhiteheadBiequivalence_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whiteheadCriterion_roundtrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whiteheadOfCriterion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "42e236462fd1d0007f7f0f0c892612cd5e4976ef674ef367ef3538d9a1beae99",
+  "sandbox_runner": 1000454183,
+  "sandbox_zip_sha256": "42cc1322aea944ce8f54ff41834b22ef94b8fc8d83c36eafac3faa364c3a1eba",
+  "source_sha256": "a6a600ebb1698fd00df64eb768e797525ed323307401166cd5fa39792ea6cb23",
+  "status": "DO_ETA_V23_R3_INDEPENDENT_GREEN"
+}

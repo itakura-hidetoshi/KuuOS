@@ -1,0 +1,277 @@
+{
+  "runs": [
+    {
+      "id": 50571875612,
+      "name": "DO eta v23 R3 Whitehead biequivalence certificate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50571875612/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50571875612/logs",
+      "workflow_id": 460962469
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156045473889,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50571875612,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Evaluate the tensor assembly in actual Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156046894166,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50571875612,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Evaluate the tensor assembly in actual Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify 7 actual theorems with pinned Lean MCP",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Bind distinct runner and compare independent records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17344445763,
+      "name": "do-eta-v23-r3-20261220-independent-50571875612-1",
+      "size_in_bytes": 409152,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17344445763",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17344445763/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:55:33Z",
+      "expires_at": "2027-01-19T02:55:32Z",
+      "updated_at": "2026-12-20T02:55:33Z",
+      "digest": "sha256:52a1047e35263fc16bb6475e3a01de70342ec009b201fb10edf758b87b06f88d",
+      "workflow_run": {
+        "id": 50571875612,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v23-r3-20261220",
+        "head_sha": "7bfa9124a3611dd87b6c022a131970f5bf228475"
+      }
+    },
+    {
+      "id": 17342894674,
+      "name": "do-eta-v23-r3-20261220-sandbox-50571875612-1",
+      "size_in_bytes": 167556,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342894674",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17342894674/zip",
+      "expired": false,
+      "created_at": "2026-12-20T02:49:15Z",
+      "expires_at": "2027-01-19T02:49:13Z",
+      "updated_at": "2026-12-20T02:49:15Z",
+      "digest": "sha256:42cc1322aea944ce8f54ff41834b22ef94b8fc8d83c36eafac3faa364c3a1eba",
+      "workflow_run": {
+        "id": 50571875612,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v23-r3-20261220",
+        "head_sha": "7bfa9124a3611dd87b6c022a131970f5bf228475"
+      }
+    }
+  ],
+  "sha256_size_crc": true,
+  "matched_members": 11,
+  "closure": 7749,
+  "forbidden": 0,
+  "validation_base": "a7b433aa7c211ca48bdc0ccefaee8ff1925ec708",
+  "parallel_main": "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012",
+  "parallel_delta": [
+    "formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean"
+  ],
+  "catalog": {
+    "catalog_digest": "9efced24ab5bd7989fe450101a352cd11d7daa6b8a761ea1a63e0f7ea19192a8",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 2978,
+    "named_declaration_preview_count": 36953,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 2980,
+    "source_head_as_observed_by_caller": "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012",
+    "source_subtrees": {
+      "formal": "31b9168246f54272b357a1c9b4fdec9d19eb15c0",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "b8b52607c00f49766284c49fbb0537a1ff3a23df"
+  },
+  "prior_unchanged": 2977
+}
