@@ -1,0 +1,14 @@
+--- R2
++++ R3
+@@ -235,8 +235,9 @@
+ def leftModification :
+     @CategoryTheory.Iso (Pseudofunctor.StrongTrans (reflector.{u,v,a,b} J hi) (reflector.{u,v,a,b} J hi))
+       (Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (reflector.{u,v,a,b} J hi)))
+-      (leftTriangle.{u,v,a,b} J hi) (Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi)) :=
+-  (Bicategory.postcomp (reflector.{u,v,a,b} J hi) (leftCounitLeg J hi)).mapIso (exchangeModification J hi) ≪≫
++      (leftTriangle.{u,v,a,b} J hi) (Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi)) := by
++  letI := Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (reflector.{u,v,a,b} J hi))
++  exact (Bicategory.postcomp (reflector.{u,v,a,b} J hi) (leftCounitLeg J hi)).mapIso (exchangeModification J hi) ≪≫
+     modelModification J hi
+ 
+ end

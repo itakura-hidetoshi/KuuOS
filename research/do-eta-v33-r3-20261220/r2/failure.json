@@ -1,0 +1,25 @@
+{
+  "run": 50610977580,
+  "candidate": "0d05a16714a83628ea2983c49cff0d36a37bee07",
+  "artifact": {
+    "id": 17359957668,
+    "name": "do-eta-v33-r2-20261220-sandbox-50610977580-1",
+    "size_in_bytes": 37502,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17359957668",
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17359957668/zip",
+    "expired": false,
+    "created_at": "2026-12-20T10:08:35Z",
+    "expires_at": "2027-01-19T10:08:34Z",
+    "updated_at": "2026-12-20T10:08:35Z",
+    "digest": "sha256:50fcdde3fc5d28b8f35ae524bb8e5008700bdd8ea93647824421cf34a84c3073",
+    "workflow_run": {
+      "id": 50610977580,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "validation/do-eta-v33-r2-20261220",
+      "head_sha": "19805a93b3b5d68cd954510fad162f1353b92157"
+    },
+    "blob": "f150c8d6dcb5fdc5c1e15c67ecf487fe3a6fac7f"
+  },
+  "reason": "Supply the StrongTrans hom category locally for the final vertical composition of the whiskered exchange with the model contraction. All other nineteen declarations passed direct Lean."
+}
