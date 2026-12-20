@@ -1,0 +1,16 @@
+--- v26r2.lean	2026-12-20 05:13:41.013800555 +0000
++++ v26r3.lean	2026-12-20 05:19:21.723209445 +0000
+@@ -260,11 +260,13 @@
+ 
+ /-- Use Mathlib's modification categories at these two universe boundaries,
+ as in the generic v5.89 and v5.94 expansions. -/
++@[reducible]
+ def sourceModifications :
+     Category (Pseudofunctor.StrongTrans (Pseudofunctor.id L) (sourceRoundtrip (datum E))) :=
+   Pseudofunctor.StrongTrans.homCategory (B := L) (C := L)
+     (F := Pseudofunctor.id L) (G := sourceRoundtrip (datum E))
+ 
++@[reducible]
+ def targetModifications :
+     Category (Pseudofunctor.StrongTrans (targetRoundtrip (datum E)) (Pseudofunctor.id M)) :=
+   Pseudofunctor.StrongTrans.homCategory (B := M) (C := M)

@@ -1,0 +1,141 @@
+{
+  "candidate": "cb2a097cfaaae1d936b54d2e4109d2e32a695017",
+  "blob": "ec88d83e321b92d4e44e7369062dc04282df31e4",
+  "jobs": [
+    {
+      "id": 156085689186,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 50584828478,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify both swallowtail equations in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156087011600,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50584828478,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "runs": [
+    {
+      "id": 50584828478,
+      "name": "DO eta v26 R2 Both swallowtail laws for the native Whitehead inverse",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50584828478/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50584828478/logs",
+      "workflow_id": 461042860
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17348823037,
+      "name": "do-eta-v26-r2-20261220-sandbox-50584828478-1",
+      "size_in_bytes": 40737,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17348823037",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17348823037/zip",
+      "expired": false,
+      "created_at": "2026-12-20T05:18:51Z",
+      "expires_at": "2027-01-19T05:18:49Z",
+      "updated_at": "2026-12-20T05:18:51Z",
+      "digest": "sha256:0ff6a6d1e0a8dafc8fa2ff6cf5c7573b63f94a00f754bf523e01c1d086d98b93",
+      "workflow_run": {
+        "id": 50584828478,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v26-r2-20261220",
+        "head_sha": "cb2a097cfaaae1d936b54d2e4109d2e32a695017"
+      }
+    }
+  ],
+  "zip_sha256_size_crc": true,
+  "canonical_publication": false,
+  "repair": "The Lean 4.30.0-rc2 class checker requires a reducibility attribute for both aliases of Mathlib's homCategory. Mark only sourceModifications and targetModifications reducible. No change to any proof, declaration body, statement, premise or validation threshold.",
+  "repaired_blob": "f9915e383b66223dba270d1e2c62836da7a5e971",
+  "patch_sha256": "6adaa94409e53fd087889c6f6d050733d9ec8157d218c7cad4cc8aed14872e03"
+}
