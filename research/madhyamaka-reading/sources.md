@@ -599,3 +599,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 22.9（第308回）
 
 [固定CBETA根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2672-L2673) L2672–2673（30b06–07）、[青目共有釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2679-L2682) L2679途中「又所受五陰」〜L2682「又他性亦無。」。同じ行末の「復次：」は次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L693–694、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L889–890、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4138–4156（分割根本4140・4145、別解の再掲4150・4154、4158は次偈）。
+
+### 22.10（第309回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2682-L2686) L2682末「復次：」、根本L2683–2684（30b17–18）、青目L2685〜L2686途中「而說空如來？」。後続の問いは次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L695–696、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L892–893、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4158–4176（根本4159・4163、対論中の再掲4167–4168、4166の頁標識を除外、4178次）。

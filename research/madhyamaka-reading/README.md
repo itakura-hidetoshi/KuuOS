@@ -419,3 +419,4 @@
 - 22.7：[所受の役割、取る関係、素材の存在を分ける](readings/22-07.md)・[Lean単体検査](verification/22-07-lean-web-01.md)。
 - 22.8：[五枝の探索と、依拠に基づく施設を分ける](readings/22-08.md)・[Lean単体検査](verification/22-08-lean-web-01.md)。
 - 22.9：[条件による成立と、他性を独立の根拠とする主張を分ける](readings/22-09.md)・[Lean単体検査](verification/22-09-lean-web-01.md)。
+- 22.10：[空なる所受に依拠して施設することの難](readings/22-10.md)・[Lean単体検査](verification/22-10-lean-web-01.md)。
