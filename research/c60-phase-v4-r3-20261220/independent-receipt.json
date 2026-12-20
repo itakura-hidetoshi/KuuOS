@@ -1,0 +1,209 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 25,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryCongr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "carrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "constantSystem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "glueRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftData": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "numeral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oppositeMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sectionTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sumAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "times": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e42d7552293756827b5d132d0ddd7d5cc6e12c0a",
+  "candidate_blob": "77d269d676e81691331ed5c09a669cb34de61703",
+  "candidate_head": "bab8957cbea4d76fe8d84c55b3dc0a18b3ef0387",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "9c65ee8b0b40233f7b7f0fe8bfc390237757fff261bc3bfa2532064e11ee7c92",
+    "candidate-blob.txt": "184c9c3c9c00677447bde2e62e018344ce2b46d09ea8c91f7960cb76813870db",
+    "candidate.lean": "ed50e0f837dc17e879fd4038cc29bb7d06176e35bf0b2824157a999640651d61",
+    "closure.txt": "e4ec24b91ff31365c0e7e3fe0768953347ae83bdcccc7389ff88c55583eb8383",
+    "direct-axioms.json": "d1f3d99ef0b4b5a54e7dcae9798afff142b5494c5e6afdfef8b0ed80f8a820bf",
+    "direct-receipt.json": "3c940d40d6c1802292a2932335f273895250b3c9632838b901fafaecef3dd912",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+    "parents.json": "20a2bc475023f8eb7fb3aea4f405504f265cb3b01cc301bc13471f7cd8077a95",
+    "proposal.txt": "ef85cc10c9a5286e1ccbb2603c170c20f256c13f25abbbe702c94df858e40f82"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455109,
+  "mcp_axioms": {
+    "binaryCongr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "glueRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sectionTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1c16b4cff199aaf71f18b27156f0779dcec6821946f5bd495b6815e587b3a83d",
+  "sandbox_runner": 1000455107,
+  "sandbox_zip_sha256": "48d50b9966f22c6e52abb8b3e2197c385599751bdf47e870e7ac5a8c384695ba",
+  "source_sha256": "ed50e0f837dc17e879fd4038cc29bb7d06176e35bf0b2824157a999640651d61",
+  "status": "C60_PHASE_V4_R3_INDEPENDENT_GREEN"
+}

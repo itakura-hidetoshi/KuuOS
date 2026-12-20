@@ -1,0 +1,10 @@
+# C60 phase v4 reuse and repair audit
+
+Base e42d7552293756827b5d132d0ddd7d5cc6e12c0a. Repository catalog 17364143932, sha256:7278dfe3defc397ba63e3109424152de460a60a2ccadefc54905ec3025724c1d, 3003 files. Searched for sectionStack, constantStack, discreteStack, stackProduct, binaryProduct, terminalStack, CommRingObj, repCellExt, restrictStack, evalDetect, localTest and probeThin. No matching full statement for ringLaws or glueRing identified.
+
+* C60PhaseObservationV1 (4b746d067f0528e0da8775c73fa8b2dd47e05f6b) supplies the sheaf and sectionStack. D(R(U)) uses the very same definition up to reduction. Neither a change of gauge nor a choice of a canonical phase occurs in the proof. The torsor is retained upstream, not claimed as a logical premise for abstract ring identities.
+* DependentOriginationEtaV4 (1e67d789a2259b3b587985b3020db0a810cc79a3) supplies repCellExt and repCatIso for discrete sources. cellExt and cellIso generalize the source only.
+* C60PhaseObservationV2 (9c09d6edbb9779fd325b85211c5db4ab0ad08c6d) supplies the restriction arrows. The computational rule for restriction is precomposition, hence the five comparisons by reflexivity after evaluation.
+* C60PhaseObservationV3 (ab81c8c890d72ca6f7a5c121bbf9a60bbd58b17a) supplies effective for any indexed open cover at a fixed physical probe. Its proof uses evaluation and uniqueness of sheaf gluing. New binaryCongr and restrictions transport these lifts to local sums and products.
+* R1 failed at the explicit universe annotation in a local notation. R2 inlined the type. R2 then failed in two Subsingleton inference sites for homs of bundled discrete categories. R3 supplies the exact instance as in repCellExt. No weakening of conclusions. Validation workflow stays outside the formal diff.
+* check.py verifies the source blobs for all attempts, checks the successful nested ZIP, receipt and compared members, and tests the declaration closure (9222 lines) for named dependencies and exclusions. This audit concerns these declarations and the specified exclusion patterns. It is not a claim of independence for all of KuuOS.
