@@ -1,0 +1,14 @@
+--- before.lean	2026-12-20 02:38:38.119999247 +0000
++++ after.lean	2026-12-20 02:38:38.122217872 +0000
+@@ -8,8 +8,11 @@
+ open CategoryTheory CategoryTheory.Bicategory
+ open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
+ open KUOS.Architecture.DependentOriginationEtaV22
++open KUOS.Architecture.DependentOriginationEtaV20
++open KUOS.Architecture.DependentOriginationEtaV19
+ open KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89
+ open KUOS.DependentOriginationGeneratedRefinementTopologyV2_4
++open KUOS.DependentOriginationLocalizedSheafUniversalityV2_6
+ open KUOS.DependentOriginationHigherStackCarrierV2_9
+ open KUOS.DependentOriginationHigherLocalizationInterfaceV2_10
+ 

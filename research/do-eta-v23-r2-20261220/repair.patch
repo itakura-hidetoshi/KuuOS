@@ -1,0 +1,11 @@
+--- before.lean	2026-12-20 02:43:51.169123563 +0000
++++ after.lean	2026-12-20 02:43:51.170653008 +0000
+@@ -10,6 +10,8 @@
+ open KUOS.Architecture.DependentOriginationEtaV22
+ open KUOS.Architecture.DependentOriginationEtaV20
+ open KUOS.Architecture.DependentOriginationEtaV19
++open KUOS.Architecture.DependentOriginationEtaV4
++open KUOS.Architecture.DependentOriginationEtaV3
+ open KUOS.DependentOriginationExactUniversalLabelledBiequivalenceV4_89
+ open KUOS.DependentOriginationGeneratedRefinementTopologyV2_4
+ open KUOS.DependentOriginationLocalizedSheafUniversalityV2_6
