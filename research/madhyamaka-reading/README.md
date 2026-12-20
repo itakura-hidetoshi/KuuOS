@@ -415,3 +415,4 @@
 - 22.3：[構成上の依存、名称の適用、役割を分ける](readings/22-03.md)・[Lean単体検査](verification/22-03-lean-web-01.md)。
 - 22.4：[他性の基準と二枝の被覆を分ける](readings/22-04.md)・[Lean単体検査](verification/22-04-lean-web-01.md)。
 - 22.5：[先にいる主体と条件によって成立する役割](readings/22-05.md)・[Lean単体検査](verification/22-05-lean-web-01.md)。
+- 22.6：[先行資格が必要な作用と、関係から成立する役割](readings/22-06.md)・[Lean単体検査](verification/22-06-lean-web-01.md)。
