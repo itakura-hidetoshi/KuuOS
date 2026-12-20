@@ -1,0 +1,58 @@
+--- previous
++++ candidate
+@@ -126,12 +126,13 @@
+     let t := (F.mapComp f g).hom.toNatTrans.app x
+     change 𝟙 _ ≫ t = t ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫
+       (F.map g).toFunctor.map (𝟙 ((F.map f).toFunctor.obj x)) ≫ 𝟙 _
+-    simp only [Functor.map_id, Category.id_comp, Category.comp_id]
++    rw [(F.map g).toFunctor.map_id ((F.map f).toFunctor.obj x)]
++    simp only [Category.id_comp, Category.comp_id]
+ 
+ theorem liveEquivalence (X : Site) (i : Live J X) :
+     ((diagonal J F).app X).toFunctor.IsEquivalence := by
+   let e := CategoryTheory.Equivalence.mk ((diagonal J F).app X).toFunctor
+-    (CategoryTheory.Pi.eval (fun _ : Live J X => F.obj X) i)
++    (CategoryTheory.Pi.eval (fun _ : Live J X => F.obj X) (⟨i.down⟩ : Live J X))
+     (Iso.refl _) (Iso.refl _)
+   exact e.isEquivalence_functor
+ 
+@@ -172,7 +173,7 @@
+   · exact liveEquivalence J G X ⟨hc⟩
+ 
+ def onStrong (T : F ⟶ G) : reflectSystem J F ⟶ reflectSystem J G where
+-  app X := familyMap (id : Live J X → Live J X) (T.app X)
++  app X := familyMap (fun i : Live J X => (⟨i.down⟩ : Live J X)) (T.app X)
+   naturality f := familyIso (back J f) (T.naturality f)
+   naturality_naturality {X Y f g} m := by
+     apply Cat.Hom₂.ext
+@@ -193,7 +194,7 @@
+ def onHom : (F ⟶ G) ⥤ (reflectSystem J F ⟶ reflectSystem J G) where
+   obj := onStrong J F G
+   map m := { as := {
+-    app := fun X => familyCell (id : Live J X → Live J X) (m.as.app X)
++    app := fun X => familyCell (fun i : Live J X => (⟨i.down⟩ : Live J X)) (m.as.app X)
+     naturality := by
+       intro X Y f
+       apply Cat.Hom₂.ext
+@@ -220,7 +221,9 @@
+   change 𝟙 _ ≫ (𝟙 _ ≫ t ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _) =
+     (𝟙 _ ≫ (T.app Y).toFunctor.map (𝟙 ((F.map f).toFunctor.obj x)) ≫
+       𝟙 _ ≫ t ≫ 𝟙 _) ≫ (G.map f).toFunctor.map (𝟙 ((T.app X).toFunctor.obj x))
+-  simp only [Functor.map_id, Category.id_comp, Category.comp_id]
++  rw [(T.app Y).toFunctor.map_id ((F.map f).toFunctor.obj x),
++    (G.map f).toFunctor.map_id ((T.app X).toFunctor.obj x)]
++  simp only [Category.id_comp, Category.comp_id]
+ 
+ def reflectedSquare (T : reflectSystem J F ⟶ G) :
+     onStrong J F G (diagonal J F ≫ T) ≅ T ≫ diagonal J G := by
+@@ -233,7 +236,9 @@
+   change 𝟙 _ ≫ (𝟙 _ ≫ t ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _) =
+     (𝟙 _ ≫ (T.app Y).toFunctor.map (𝟙 (((reflectSystem J F).map f).toFunctor.obj x)) ≫
+       𝟙 _ ≫ t ≫ 𝟙 _) ≫ (G.map f).toFunctor.map (𝟙 ((T.app X).toFunctor.obj x))
+-  simp only [Functor.map_id, Category.id_comp, Category.comp_id]
++  rw [(T.app Y).toFunctor.map_id (((reflectSystem J F).map f).toFunctor.obj x),
++    (G.map f).toFunctor.map_id ((T.app X).toFunctor.obj x)]
++  simp only [Category.id_comp, Category.comp_id]
+ 
+ def diagonalComparison :
+     onHom J F G ⋙ Bicategory.precomp (reflectSystem J G) (diagonal J F) ≅

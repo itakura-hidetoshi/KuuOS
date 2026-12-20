@@ -1,0 +1,6 @@
+{
+  "source": "43ba32aa8a30547a0b9d78690eb1e4e71dba4165",
+  "run": 50600546264,
+  "artifact": 17355467470,
+  "reason": "Expose PLift constructors on evaluation and the action on transformations and modifications. Use the three concrete functor identity laws. Preserve all theorem statements."
+}

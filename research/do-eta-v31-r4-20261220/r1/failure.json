@@ -1,0 +1,6 @@
+{
+  "source": "3fe2a5cf0ea1ebd66cf7ad9981446776312518ae",
+  "run": 50600101961,
+  "artifact": 17355373139,
+  "reason": "Expand the explicit Cat universe in place of the rejected Sys notation. Use mathlib Pi projections, precomposition and pi' to assemble the family functor. The original direct familyMap used only propext and Quot.sound."
+}
