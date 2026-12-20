@@ -1,0 +1,114 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 8,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "admissibleFibreTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atlasStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyCoverIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptySieveTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forcedTerminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "ce30ad2a393fcbbbfa8dc556c7e51e2b8e99f3a1",
+  "candidate_blob": "c5f254d4ee90731e1149a0105f28e05bb80b431a",
+  "candidate_head": "b8294e74384e65df4b0d54f6e84b5c714ef6a676",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5bb27bdef4584c79a3f5bfaba7d5d5cc3262443bb458eb059f76d36c2374faa5",
+    "candidate-blob.txt": "dd49a820dfe48a8b379ddfc956b863c6407c3b198399cc487cbfcdc7eec39a2c",
+    "candidate.lean": "6823c3582f7bbc4d37d81ce1714c9cb915b60fd75274cad145c2db970f3d05af",
+    "closure.txt": "a559125b0412604f5fc48c063dae0326c1f44b83e9d71365090a38d5dbd375fa",
+    "direct-axioms.json": "e5641698a4854838ac683139698803db242633765c8f7b24d77c4d6204176204",
+    "direct-receipt.json": "c1783482134945d60e911d56369b4c5d70311eea89bf380e94c97c83db23a90c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "16ff85f85bab09329a65c8cdac3f541c82e0852cf8a9836a9329dab2436de62e",
+    "parents.json": "496f2f6680cf0add3acb58997d9b40871f43e843511126da78c65e17c330c939",
+    "proposal.txt": "3af337cbfc4312dea8dfb7b6de50330e2f7c5619165a81fcc6d365b716c29324"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454678,
+  "mcp_axioms": {
+    "admissibleFibreTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atlasStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyCoverIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptySieveTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forcedTerminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "groupoidStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "9c3716d07b0e8d3552e2fecad268bc43baa222849ad9b47ec6a966a3c685f2af",
+  "sandbox_runner": 1000454675,
+  "sandbox_zip_sha256": "84b0fa6e77ae7b94f8119ab6ebda7efcb0249253c9b120ee582cb4e6499d8348",
+  "source_sha256": "6823c3582f7bbc4d37d81ce1714c9cb915b60fd75274cad145c2db970f3d05af",
+  "status": "DO_ETA_V30_R1_INDEPENDENT_GREEN"
+}

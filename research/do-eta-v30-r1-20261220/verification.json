@@ -1,0 +1,49 @@
+{
+  "run": 50595678591,
+  "artifacts": [
+    {
+      "id": 17354276121,
+      "name": "do-eta-v30-r1-20261220-independent-50595678591-1",
+      "size_in_bytes": 531187,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17354276121",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17354276121/zip",
+      "expired": false,
+      "created_at": "2026-12-20T07:30:11Z",
+      "expires_at": "2027-01-19T07:30:09Z",
+      "updated_at": "2026-12-20T07:30:11Z",
+      "digest": "sha256:a00c2ce56c216432bb61d96e957bd129a60caa80328f970107d30689586d4fd8",
+      "workflow_run": {
+        "id": 50595678591,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v30-r1-20261220",
+        "head_sha": "b8294e74384e65df4b0d54f6e84b5c714ef6a676"
+      }
+    },
+    {
+      "id": 17354130482,
+      "name": "do-eta-v30-r1-20261220-sandbox-50595678591-1",
+      "size_in_bytes": 194539,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17354130482",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17354130482/zip",
+      "expired": false,
+      "created_at": "2026-12-20T07:23:33Z",
+      "expires_at": "2027-01-19T07:23:33Z",
+      "updated_at": "2026-12-20T07:23:33Z",
+      "digest": "sha256:84b0fa6e77ae7b94f8119ab6ebda7efcb0249253c9b120ee582cb4e6499d8348",
+      "workflow_run": {
+        "id": 50595678591,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v30-r1-20261220",
+        "head_sha": "b8294e74384e65df4b0d54f6e84b5c714ef6a676"
+      }
+    }
+  ],
+  "closure": 4235,
+  "forbidden": 0,
+  "zip_crc_sha256_size_checked": true,
+  "receipt_digest": "9c3716d07b0e8d3552e2fecad268bc43baa222849ad9b47ec6a966a3c685f2af",
+  "candidate_blob": "c5f254d4ee90731e1149a0105f28e05bb80b431a",
+  "validation_head": "b8294e74384e65df4b0d54f6e84b5c714ef6a676"
+}
