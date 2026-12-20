@@ -1,0 +1,21 @@
+# MMK 22.3・Lean Web単体検査
+- 日付：2026-12-20 JST。状態：passed_lean_web。
+- 環境：[Lean Web](https://live.lean-lang.org/) / MathlibDemo.lean / Latest Mathlib with Lean v4.38.0-rc2 / All Messages。
+- 対象：[Ch22V03.lean](../lean/Ch22V03.lean)、UTF-8 4674 bytes、Git blob d8c7b582fdadba7e297889bb4d84213210519e8c、SHA-256 ad8ffc117bc955c861227c61adaefd447ad2ae39618f156760219420c305b69e。講評反映後の編集中の実テキストを読戻し照合した。
+- 結果：以下の15宣言の #print axioms が全て公理依存なし。All Messages にエラーまたは警告なし。ブラウザ検査のため CLI 終了コードなし。固定正本の CI や本番実行を代替しない。
+
+- `relaxed_preserves_inventory`：[]
+- `relaxed_does_not_support_fist`：[]
+- `dependency_witness_refutes_independence`：[]
+- `designation_without_independence`：[]
+- `inventory_does_not_fix_designation`：[]
+- `role_with_context`：[]
+- `designation_does_not_fix_role`：[]
+- `no_role_without_ground`：[]
+- `label_without_supported_application`：[]
+- `supported_name_without_independence`：[]
+- `weak_observation_allows_independence`：[]
+- `essential_excludes_independence`：[]
+- `same_configuration_different_context`：[]
+- `supported_name_does_not_grant_role`：[]
+- `same_display_distinct_ground`：[]
