@@ -1,0 +1,11 @@
+# DO η v26 — Swallowtail laws on the original Whitehead inverse
+
+Lean candidate authored by Codex for Hidetoshi Itakura. Validation only until independently verified. The candidate adds a single leaf. No changes to the canonical validator, foundational definitions or existing proofs.
+
+## Reuse review
+
+Searched all 2,983 source entries and 37,104 lexical declaration previews of catalog 17347754808 at ec4b10a5a55c40ad0edc09fb078f7f92f7afc2ca for swallowtails, interchangers, triangle pastes, naturality, comparison and coherence. The lexical search is a discovery aid. Checked the selected source bodies, including v24–25 and the original v5.59, 64–68, 88–89, 91–92, 94–99 and 101. Both bicategories retain separate object, 1-cell and 2-cell universes. The v5.101 application is specific to another forward functor and chosen inverse. Only its generic carrier is used here. The two v5.92 and v5.99 conjugation identities are generic for two successive, potentially distinct, equivalences. They compare exactly the edges obtained after transport. No identity comparison is assumed strict.
+
+Reuse v5.59 on the v25 certificate, and keep its representatives, contractions and native transformations. Build the components following v5.68 and v5.95 directly from the unit and counit self-naturality, the associators and the respective composition comparisons. For the source law, transfer along v24 comparison squares adjusted by the v25 image of the unit, then reflect via local faithfulness. For the target law, cancel the invertible triangle comparison and use the inverse contraction square. Use the generic paste expansions v5.89 and v5.94. Only after the component equations do we transfer modification naturality as in v5.97 and use extensionality for the v5.65 and v5.66 predicates. No equations are imposed on general noninvertible 2-cells.
+
+The application uses the v22–25 Cat-valued systems, groupoidal localization, nonempty chart families and the physical C60 specialization. Maintain strict Kuu, same root, higher evidence and obstructions. There is no new quotient, topology reconstruction, or general arbitrary-target universality claim. Check the actual transitive closure and exact axiom sets on both runners.
