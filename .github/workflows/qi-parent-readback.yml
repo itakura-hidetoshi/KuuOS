@@ -1,0 +1,91 @@
+name: Qi cache readback and additive build timing
+on:
+  push:
+    branches: [validation/qi-verified-parent-readback-20261220]
+permissions:
+  contents: read
+  actions: read
+env:
+  BASE: c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+jobs:
+  readback:
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [direct, additive]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c
+          persist-credentials: false
+      - name: Check observation base
+        run: test "$(git rev-parse HEAD)" = "$BASE"
+      - name: Restore trusted main dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Read certified main overlay directly
+        if: matrix.path == 'direct'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" | tee "$RUNNER_TEMP/restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$RUNNER_TEMP/restore.log"
+      - name: Create disposable local import-only merge fixture
+        if: matrix.path == 'additive'
+        run: |
+          set -euo pipefail
+          git config user.name "Local cache measurement"
+          git config user.email "measurement@example.invalid"
+          echo 'import KUOS.Architecture.QiC60FactorBudgetV7_41' > formal/KUOS/Architecture/CacheReadbackProbe.lean
+          git add formal/KUOS/Architecture/CacheReadbackProbe.lean
+          tree=$(git write-tree)
+          head=$(git commit-tree "$tree" -p "$BASE" -m 'Local import fixture')
+          merge=$(git commit-tree "$tree" -p "$BASE" -p "$head" -m 'Local merge fixture')
+          git checkout --detach "$merge"
+          echo "FIXTURE=$head" >> "$GITHUB_ENV"
+      - name: Exercise actual additive overlay verifier
+        if: matrix.path == 'additive'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/ci_verified_pr_base_overlay_v1.py --root "$PWD" --base "$BASE" --head "$FIXTURE" --merge "$(git rev-parse HEAD)" --report "$RUNNER_TEMP/overlay.json"
+      - name: Install exact pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Resolve exact pinned dependencies
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Test import and require zero rebuilt Qi ancestors
+        env:
+          MODE: ${{ matrix.path }}
+        run: |
+          set -euo pipefail
+          for module in QiC60FactorBudgetV7_41 DependentOriginationEtaV20; do
+            stem=".lake/build/lib/lean/KUOS/Architecture/$module"
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+            echo "import KUOS.Architecture.$module" >> "$RUNNER_TEMP/Published.lean"
+          done
+          start=$SECONDS
+          lake env lean "$RUNNER_TEMP/Published.lean"
+          echo "IMPORT_SECONDS=$((SECONDS-start))"
+          target=KUOS.Architecture.QiC60FactorBudgetV7_41
+          if [[ "$MODE" == additive ]]; then target=KUOS.Architecture.CacheReadbackProbe; fi
+          start=$SECONDS
+          bash scripts/build_lean4.sh --no-update --no-cache --target "$target" > "$RUNNER_TEMP/log" 2>&1 || { tail -60 "$RUNNER_TEMP/log"; exit 1; }
+          grep -E '^Build completed successfully' "$RUNNER_TEMP/log"
+          if grep -E 'Built KUOS.Architecture.QiC60' "$RUNNER_TEMP/log"; then exit 1; fi
+          if [[ "$MODE" == additive ]]; then grep -F 'Built KUOS.Architecture.CacheReadbackProbe' "$RUNNER_TEMP/log"; fi
+          echo "QI_REBUILT=0 STRICT_SECONDS=$((SECONDS-start))"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
