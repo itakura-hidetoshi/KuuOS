@@ -1,0 +1,14 @@
+{
+  "run": 50575560271,
+  "job": 156057035903,
+  "head": "43ffff132519ab4cadbb5c812178fbb6e2ac4ae1",
+  "artifact": 17344743573,
+  "digest": "sha256:e13210d1a2e4f7ec623a6414256a0063d8ef5e1c68d5042a31ac8221ae90969c",
+  "size": 29800,
+  "crc": "verified",
+  "failure": "unused binders in two naturality fields",
+  "lines": [
+    90,
+    102
+  ]
+}

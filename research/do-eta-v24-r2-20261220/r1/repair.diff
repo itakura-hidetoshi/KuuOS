@@ -1,0 +1,20 @@
+--- R1.lean
++++ R2.lean
+@@ -87,7 +87,7 @@
+ def modelCounit : Pseudofunctor.StrongTrans (targetModel E) (Pseudofunctor.id M) where
+   app X := (cover E X).hom
+   naturality {X Y} p := ConjugationCounit.naturalityIso (cover E X) (cover E Y) p
+-  naturality_naturality {X Y p q} m := ConjugationCounit.naturality (cover E X) (cover E Y) m
++  naturality_naturality {X Y _ _} m := ConjugationCounit.naturality (cover E X) (cover E Y) m
+   naturality_id X :=
+     (ConjugationCounit.naturality_hom_comp_whiskerLeft_id
+       (cover E X) (cover E X) (𝟙 X)).trans (ConjugationCounit.id (cover E X))
+@@ -99,7 +99,7 @@
+ def modelReturn : Pseudofunctor.StrongTrans (Pseudofunctor.id M) (targetModel E) where
+   app X := (cover E X).inv
+   naturality {X Y} p := ConjugationUnit.naturalityIso (cover E X) (cover E Y) p
+-  naturality_naturality {X Y p q} m := ConjugationUnit.naturality (cover E X) (cover E Y) m
++  naturality_naturality {X Y _ _} m := ConjugationUnit.naturality (cover E X) (cover E Y) m
+   naturality_id X := ConjugationUnit.id (cover E X)
+   naturality_comp {X Y Z} p q := ConjugationUnit.comp (cover E X) (cover E Y) (cover E Z) p q
+ 
