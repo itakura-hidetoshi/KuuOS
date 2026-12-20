@@ -1,0 +1,94 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 6,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "emptyWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "necessaryCharts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictedTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sharpBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sharpFlatness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "testLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "2d2899283862b2158a970e386b0f41cb78236c8b",
+  "candidate_blob": "9cf7b6f3fab718b0b41eb6574702ce830aed312e",
+  "candidate_head": "f963715d61d0a902c996a728c0983fbfd613aa48",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "b88080e20b74d53d029299c6b0bd07f98dd0253970e33987171150b366f116d0",
+    "candidate-blob.txt": "34d57b539e91e2024b6a8cc7d5c114b50513efdf89756df7ade210a78d5f6d52",
+    "candidate.lean": "16ff85f85bab09329a65c8cdac3f541c82e0852cf8a9836a9329dab2436de62e",
+    "closure.txt": "83a28a7042875621d27230162690665b98424d3225b7b1b56fcfd7ee7a34f70c",
+    "direct-axioms.json": "380f290425565d2bdbd53cca9f772408c9525fdc886f22d1d10037078de8d007",
+    "direct-receipt.json": "c63efac5c6167578bace2f5d5b76adb5b91a9d166b7180b3baa1df6ad1518fce",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "415357263519af3e53f2ee35a6ea1c77fd492f7b056b1543f9b8a0e379611fc4",
+    "parents.json": "6173dd4a3af60b21a356f15381b577cd6338c9da90983c1669c95199a622f05b",
+    "proposal.txt": "fb77471b5c4223707e4e8d00e82c32e1d026384fdaa05eb084bf79fca50e9135"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454609,
+  "mcp_axioms": {
+    "emptyWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "necessaryCharts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictedTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sharpBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sharpFlatness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "testLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "fed2a162617c96f0b229402854c69feb990accf4feb3fc146c175278f5027d5a",
+  "sandbox_runner": 1000454595,
+  "sandbox_zip_sha256": "7f42b49b10c4aa422406833a490e8a0c2c71f426ca919580f3ec651fd5c1960e",
+  "source_sha256": "16ff85f85bab09329a65c8cdac3f541c82e0852cf8a9836a9329dab2436de62e",
+  "status": "DO_ETA_V29_R1_INDEPENDENT_GREEN"
+}

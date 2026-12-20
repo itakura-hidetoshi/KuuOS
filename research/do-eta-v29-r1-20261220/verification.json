@@ -1,0 +1,49 @@
+{
+  "run": 50592614710,
+  "artifacts": [
+    {
+      "id": 17352282881,
+      "name": "do-eta-v29-r1-20261220-independent-50592614710-1",
+      "size_in_bytes": 329256,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352282881",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352282881/zip",
+      "expired": false,
+      "created_at": "2026-12-20T06:55:24Z",
+      "expires_at": "2027-01-19T06:55:23Z",
+      "updated_at": "2026-12-20T06:55:24Z",
+      "digest": "sha256:8f2b0ab9cc6ad1b8355a8ca31410866b6c8f66b2f9e486e9722c014c9cee65e7",
+      "workflow_run": {
+        "id": 50592614710,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v29-r1-20261220",
+        "head_sha": "f963715d61d0a902c996a728c0983fbfd613aa48"
+      }
+    },
+    {
+      "id": 17352154120,
+      "name": "do-eta-v29-r1-20261220-sandbox-50592614710-1",
+      "size_in_bytes": 129337,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352154120",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352154120/zip",
+      "expired": false,
+      "created_at": "2026-12-20T06:48:19Z",
+      "expires_at": "2027-01-19T06:48:18Z",
+      "updated_at": "2026-12-20T06:48:19Z",
+      "digest": "sha256:7f42b49b10c4aa422406833a490e8a0c2c71f426ca919580f3ec651fd5c1960e",
+      "workflow_run": {
+        "id": 50592614710,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v29-r1-20261220",
+        "head_sha": "f963715d61d0a902c996a728c0983fbfd613aa48"
+      }
+    }
+  ],
+  "closure": 4547,
+  "forbidden": 0,
+  "zip_crc_sha256_size_checked": true,
+  "receipt_digest": "fed2a162617c96f0b229402854c69feb990accf4feb3fc146c175278f5027d5a",
+  "candidate_blob": "9cf7b6f3fab718b0b41eb6574702ce830aed312e",
+  "validation_head": "f963715d61d0a902c996a728c0983fbfd613aa48"
+}
