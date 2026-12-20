@@ -406,3 +406,4 @@
 - 梵21.18（漢第十七偈）：[時刻・来歴・継承証拠を分ける](readings/21-18.md)・[Lean単体検査](verification/21-18-lean-web-01.md)。
 - 梵21.19（漢第十八偈）：[同じ境界と二有の共存を分ける](readings/21-19.md)・[Lean単体検査](verification/21-19-lean-web-01.md)。
 - 梵21.20（漢第十九偈）：[同時・同一者・同じ蘊を分ける](readings/21-20.md)・[Lean単体検査](verification/21-20-lean-web-01.md)。
+- 梵21.21（漢第二十偈・章末）：[三方式の被覆と反証の範囲](readings/21-21.md)・[Lean単体検査](verification/21-21-lean-web-01.md)。
