@@ -1,0 +1,45 @@
+--- previous
++++ candidate
+@@ -22,11 +22,9 @@
+ variable {I J : Type} {A B : Cat.{a,b}} (r : J → I)
+ 
+ def familyMap (f : A ⟶ B) : Cat.of (I → A) ⟶ Cat.of (J → B) :=
+-  CategoryTheory.Functor.toCatHom
+-    { obj := fun x j => f.toFunctor.obj (x (r j))
+-      map := fun m j => f.toFunctor.map (m (r j))
+-      map_id := by intro x; funext j; exact f.toFunctor.map_id _
+-      map_comp := by intros; funext j; exact f.toFunctor.map_comp _ _ }
++  (Functor.pi' (C := fun _ : J => B) (fun j : J =>
++    ((Bicategory.precomp B
++      (CategoryTheory.Pi.eval (fun _ : I => A) (r j)).toCatHom).obj f).toFunctor)).toCatHom
+ 
+ def familyCell {f g : A ⟶ B} (e : f ⟶ g) : familyMap r f ⟶ familyMap r g :=
+   NatTrans.toCatHom₂
+@@ -50,16 +48,15 @@
+ 
+ variable {K : Type u} [Category.{v} K] (J : GrothendieckTopology K)
+ local notation "Site" => LocallyDiscrete Kᵒᵖ
+-local notation "Sys" => Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}
+ 
+ abbrev Live (X : Site) := PLift (¬ (⊥ : Sieve X.as.unop) ∈ J X.as.unop)
+ 
+ def back {X Y : Site} (f : X ⟶ Y) (i : Live J Y) : Live J X :=
+   ⟨fun h => i.down (by simpa only [Sieve.pullback_bot] using J.pullback_stable f.as.unop h)⟩
+ 
+-variable (F G : Sys)
++variable (F G : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})
+ 
+-def reflectSystem : Sys where
++def reflectSystem : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} where
+   obj X := Cat.of (Live J X → F.obj X)
+   map f := familyMap (back J f) (F.map f)
+   map₂ {X Y f g} m := familyCell (back J f) (F.map₂ m)
+@@ -316,7 +313,7 @@
+ 
+ theorem stackification (hi : ∀ {X Y : K} (g : X ⟶ Y), IsIso g) :
+     (reflectSystem J F).IsStack J ∧
+-      ∀ T : Sys, T.IsStack J → (Bicategory.precomp T (diagonal J F)).IsEquivalence :=
++      ∀ T : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}, T.IsStack J → (Bicategory.precomp T (diagonal J F)).IsEquivalence :=
+   ⟨stackResult J F hi, fun T h => universal J F T h⟩
+ 
+ end
