@@ -591,3 +591,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 22.7（第306回）
 
 [固定CBETA根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2668-L2669) L2668–2669（30b02–03）、[青目共有釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2676-L2677) L2676途中「又不受五陰者」からL2677途中「無有無受而名為如來。」まで。後続の「又如來一異」は含めない。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L689–690、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L884–885、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4123–4130（分割根本4125・4128、4126は注釈、4130は同じ偈の終了標識。4132は次偈）。
+
+### 22.8（第307回）
+
+[固定CBETA根本](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2670-L2671) L2670–2671（30b04–05）、[青目共有釈](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2677-L2679) L2677途中「又如來一異」〜L2679途中「云何於五陰中說有如來？」。後続「又所受五陰」は次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L691–692、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L886–887、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4132–4136（連続した根本4134–4135。4136中の頁標識を本文から除外、4138は次偈）。
