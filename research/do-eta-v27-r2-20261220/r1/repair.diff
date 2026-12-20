@@ -1,0 +1,38 @@
+--- v27r1.lean	2026-12-20 05:51:06.233269669 +0000
++++ v27r2.lean	2026-12-20 05:55:38.293838064 +0000
+@@ -12,6 +12,7 @@
+ open KUOS.Architecture.DependentOriginationEtaV23
+ open KUOS.Architecture.DependentOriginationEtaV22
+ open KUOS.Architecture.DependentOriginationEtaV4
++open KUOS.Architecture.DependentOriginationEtaV3
+ open KUOS.DependentOriginationCoherentBiadjunctionMathlibAdjunctionBridgeV5_102.Generic
+ open KUOS.DependentOriginationNativeAdjunctionLosslessReturnV5_103.Generic
+ open KUOS.DependentOriginationCoherentBiadjunctionNativeMatesTwoCellNaturalityV5_108.Generic
+@@ -43,7 +44,7 @@
+ def mateIso (p : X ⟶ Y) :
+     r X ≫ P.map p ≅ Q.map p ≫ r Y := by
+   letI : IsIso (mateEquiv (D X) (D Y) (t.naturality p).hom) := by
+-    rw [mateEquiv_apply, Adjunction.homEquiv₂_apply, Adjunction.homEquiv₁_apply]
++    rw [Bicategory.mateEquiv_apply, Adjunction.homEquiv₂_apply, Adjunction.homEquiv₁_apply]
+     infer_instance
+   exact asIso (mateEquiv (D X) (D Y) (t.naturality p).hom)
+ 
+@@ -114,7 +115,7 @@
+   let j := mateIso t r D p
+   have m := (mateEquiv_eq_iff (D X) (D Y) i.hom j.hom).mp rfl
+   rw [Adjunction.homEquiv₁_symm_apply, Adjunction.homEquiv₂_apply] at m
+-  have z := congrArg (fun k => k ≫ u ◁ j.inv ≫ (α_ u (r X) g).inv) m.symm
++  have z := congrArg (fun k => k ≫ t.app X ◁ j.inv ≫ (α_ (t.app X) (r X) (P.map p)).inv) m.symm
+   change g ◁ (D Y).unit ≫ (α_ g v (r Y)).inv ≫ i.hom ▷ r Y ≫
+     (α_ u h (r Y)).hom ≫ u ◁ j.inv ≫ (α_ u (r X) g).inv =
+     ((ρ_ g).hom ≫ (λ_ g).inv) ≫ (D X).unit ▷ g
+@@ -143,7 +144,8 @@
+   have n := ((D Y).homEquiv₂).symm_apply_apply
+     ((α_ (r X) g v).hom ≫ (D X).homEquiv₁ i.hom)
+   rw [m, Adjunction.homEquiv₂_symm_apply, Adjunction.homEquiv₁_apply] at n
+-  have z := congrArg (fun k => (α_ h (r Y) v).inv ≫ j.inv ▷ v ≫ k ≫ (λ_ h).inv) n
++  have z := congrArg (fun k => (α_ (Q.map p) (r Y) (t.app Y)).inv ≫
++    j.inv ▷ t.app Y ≫ k ≫ (λ_ (Q.map p)).inv) n
+   simp only [Category.assoc, Bicategory.inv_hom_whiskerRight_assoc, Iso.inv_hom_id_assoc,
+     Iso.hom_inv_id, Category.comp_id] at z
+   change h ◁ (D Y).counit ≫ (ρ_ h).hom ≫ (λ_ h).inv =
