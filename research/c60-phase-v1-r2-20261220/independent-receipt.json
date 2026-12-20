@@ -1,0 +1,144 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 16,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "base60": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeFrame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "detect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localTorsor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observationsSheaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readCovariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringSheaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sectionEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sectionStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sectionSystem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supportMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "710b940096c8aec9af7a1c4c793400796cecc598",
+  "candidate_blob": "4b746d067f0528e0da8775c73fa8b2dd47e05f6b",
+  "candidate_head": "b531f5bcfeec20d9ed2019387e95245f0b53f3dc",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "6c60202a165b69aa70305ec2c5c797761dedc2519ef07475da75b73a3fdaa5e6",
+    "candidate-blob.txt": "90e07b2b6d9d64e441b89d11ad6b1725a57d52814a1af3050078d071a15c86d9",
+    "candidate.lean": "c688d1b83c857e4ae2900921d397426f8d384c8c40c95e9a36a973928c4eb6ac",
+    "closure.txt": "69d28b1fdbd376e2b4204a17f287c58825592491155c8fa4b1eb79d4e8eb07d9",
+    "direct-axioms.json": "ec762d5632039a4d802e9e6748e8a6902118fc8f74bca9e4356ede8e6def91d2",
+    "direct-receipt.json": "142832f57ea4b79d0912fa883aa8b845d1addd868161cd26eb1e45ba6b105e4c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+    "parents.json": "a814070460395f625f54895804c83de2a9701438df655988526a09a08aeb3ec6",
+    "proposal.txt": "b01a1bf766bf056be99ace6304124eeb673c14e56c97a3469db670abd0fdd998"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454996,
+  "mcp_axioms": {
+    "changeFrame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "detect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observationsSheaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readCovariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supportMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "f08394cc62f0813f10dbe05c37492587cb63510a9016da3f3484f0098d4eb8a1",
+  "sandbox_runner": 1000454957,
+  "sandbox_zip_sha256": "f08f03bf43f2d58f8329deb6d71ec4de045568db4b49923c361fe1ded7a259b4",
+  "source_sha256": "c688d1b83c857e4ae2900921d397426f8d384c8c40c95e9a36a973928c4eb6ac",
+  "status": "C60_PHASE_V1_R2_INDEPENDENT_GREEN"
+}

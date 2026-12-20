@@ -1,0 +1,123 @@
+{
+  "base": "710b940096c8aec9af7a1c4c793400796cecc598",
+  "r1": {
+    "sha": "81abc9c3d942d6dffb4f9168f7d1879abc580596",
+    "tree": "a7f4ecf71435d6acc44304df2a0a629c67f734e1",
+    "branch": "validation/c60-phase-v1-r1-20261220",
+    "elements": [
+      {
+        "path": "formal/KUOS/Architecture/C60PhaseObservationV1.lean",
+        "sha": "7d034c08f83b97906439ecac3a55344b759081f5",
+        "type": "blob",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/c60-phase-v1-r1-20261220.yml",
+        "sha": "9e27ac413fedc840dd6053f8cc1d74eed9d51377",
+        "type": "blob",
+        "mode": "100644"
+      }
+    ]
+  },
+  "r2": {
+    "sha": "b531f5bcfeec20d9ed2019387e95245f0b53f3dc",
+    "tree": "989c96cb30e32a3fc51f45d1d6d8b372bf08b67a",
+    "branch": "validation/c60-phase-v1-r2-20261220",
+    "elements": [
+      {
+        "path": "formal/KUOS/Architecture/C60PhaseObservationV1.lean",
+        "sha": "4b746d067f0528e0da8775c73fa8b2dd47e05f6b",
+        "type": "blob",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/c60-phase-v1-r2-20261220.yml",
+        "sha": "7e9c481e4ab94856f7385ecf22df702b6352385f",
+        "type": "blob",
+        "mode": "100644"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17360632844,
+      "name": "c60-phase-v1-r1-20261220-sandbox-50612493228-1",
+      "size_in_bytes": 125216,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17360632844",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17360632844/zip",
+      "expired": false,
+      "created_at": "2026-12-20T10:23:57Z",
+      "expires_at": "2027-01-19T10:23:56Z",
+      "updated_at": "2026-12-20T10:23:57Z",
+      "digest": "sha256:ff3b482829e33298fd80f83748f2c0a753b753da3b19c11ce7dd7f8fdaa69fe2",
+      "workflow_run": {
+        "id": 50612493228,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v1-r1-20261220",
+        "head_sha": "81abc9c3d942d6dffb4f9168f7d1879abc580596"
+      }
+    },
+    {
+      "id": 17361351255,
+      "name": "c60-phase-v1-r2-20261220-sandbox-50613133363-1",
+      "size_in_bytes": 339982,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17361351255",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17361351255/zip",
+      "expired": false,
+      "created_at": "2026-12-20T10:31:41Z",
+      "expires_at": "2027-01-19T10:31:39Z",
+      "updated_at": "2026-12-20T10:31:41Z",
+      "digest": "sha256:f08f03bf43f2d58f8329deb6d71ec4de045568db4b49923c361fe1ded7a259b4",
+      "workflow_run": {
+        "id": 50613133363,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v1-r2-20261220",
+        "head_sha": "b531f5bcfeec20d9ed2019387e95245f0b53f3dc"
+      }
+    },
+    {
+      "id": 17361042789,
+      "name": "c60-phase-v1-r2-20261220-independent-50613133363-1",
+      "size_in_bytes": 895976,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17361042789",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17361042789/zip",
+      "expired": false,
+      "created_at": "2026-12-20T10:36:04Z",
+      "expires_at": "2027-01-19T10:36:03Z",
+      "updated_at": "2026-12-20T10:36:04Z",
+      "digest": "sha256:8174d102e995ba7d0a1e079dd4df911fd1ac6cec60d09428321b9791a5727dd9",
+      "workflow_run": {
+        "id": 50613133363,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v1-r2-20261220",
+        "head_sha": "b531f5bcfeec20d9ed2019387e95245f0b53f3dc"
+      }
+    }
+  ],
+  "formal": {
+    "head": "49d97ea75eb680de851c9b5fa9a993989c72c882",
+    "tree": "349c5823adf67459d27ff94951df10ac492aed6f",
+    "diff": [
+      {
+        "filename": "formal/KUOS/Architecture/DependentOriginationEtaV33.lean",
+        "status": "added",
+        "additions": 264,
+        "deletions": 0,
+        "changes": 264,
+        "previous_filename": null
+      },
+      {
+        "filename": "formal/KUOS/Architecture/QiC60PrimitiveCancellationV7_54.lean",
+        "status": "added",
+        "additions": 351,
+        "deletions": 0,
+        "changes": 351,
+        "previous_filename": null
+      }
+    ],
+    "catalog": 17361026759
+  }
+}

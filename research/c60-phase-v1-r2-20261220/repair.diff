@@ -1,0 +1,129 @@
+--- R1
++++ R2
+@@ -23,14 +23,14 @@
+ set_option maxRecDepth 4096
+ noncomputable section
+ 
+-local notation "Base60" => (@TopCat.of Dart ⊥)
++def base60 : TopCat := @TopCat.of Dart ⊥
+ 
+ /-- Every physical cell sees precisely its incident vertices. -/
+-def support (s : Site) : Opens Base60 :=
++def support (s : Site) : Opens base60 :=
+   ⟨{d : Dart | Site.vertex d ≤ s}, by trivial⟩
+ 
+ theorem supportMono {s t : Site} (h : s ≤ t) : support s ≤ support t :=
+-  fun _ hd => le_trans (show Site.vertex _ ≤ s from hd) h
++  fun d hd => le_trans (show Site.vertex d ≤ s from hd) h
+ 
+ /-- Actual pentagon sections, with no duplicate positions. -/
+ def chart (g : NativeC60FivePhaseGauge) (v : Vertex) :
+@@ -41,13 +41,15 @@
+   · intro s t h
+     have inj : ∀ w : Vertex, ∀ i j : Slot, incidentDart w i = incidentDart w j → i = j := by
+       decide
+-    exact inj v s t (congrArg Subtype.val h)
++    exact inj v s t (congrArg (fun x : ↥(support (.face (.pentagon v))) => x.val) h)
+   · rintro ⟨d, hd⟩
+     change Dart.endpoint d = v at hd
+     have cover : ∀ x : Dart, ∃ i : Slot, incidentDart x.endpoint i = x := by decide
+     obtain ⟨i, hi⟩ := cover d
+-    exact ⟨i, Subtype.ext (hd ▸ hi : incidentDart v i = d)⟩
++    rw [hd] at hi
++    exact ⟨i, Subtype.ext hi⟩
+ 
++@[reducible]
+ def localTorsor (g : NativeC60FivePhaseGauge) (v : Vertex) :
+     AddTorsor FivePhase ↥(support (.face (.pentagon v))) := by
+   let e := chart g v
+@@ -81,7 +83,7 @@
+   exact (sub_add_cancel _ _).symm
+ 
+ /-- Pullback of all observations, with pointwise ring operations. -/
+-def observations : Base60.Presheaf CommRingCat.{0} where
++def observations : TopCat.Presheaf CommRingCat.{0} base60 where
+   obj U := CommRingCat.of (U.unop → FivePhase)
+   map {_ _} i := CommRingCat.ofHom {
+     toFun := fun f => f ∘ i.unop
+@@ -89,15 +91,15 @@
+     map_mul' := fun _ _ => rfl
+     map_zero' := rfl
+     map_add' := fun _ _ => rfl }
+-  map_id _ := by ext; rfl
+-  map_comp _ _ := by ext; rfl
++  map_id _ := by apply CommRingCat.hom_ext; apply RingHom.ext; intro f; rfl
++  map_comp _ _ := by apply CommRingCat.hom_ext; apply RingHom.ext; intro f; rfl
+ 
+ theorem observationsSheaf : observations.IsSheaf := by
+   apply (CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget
+-    (Opens.grothendieckTopology Base60) observations (forget CommRingCat)).mpr
+-  exact TopCat.Presheaf.toType_isSheaf Base60 FivePhase
++    (Opens.grothendieckTopology base60) observations (forget CommRingCat)).mpr
++  exact TopCat.Presheaf.toType_isSheaf base60 FivePhase
+ 
+-def ringSheaf : TopCat.Sheaf CommRingCat.{0} Base60 :=
++def ringSheaf : TopCat.Sheaf CommRingCat.{0} base60 :=
+   ⟨observations, observationsSheaf⟩
+ 
+ def readChart (g : NativeC60FivePhaseGauge) (v : Vertex) :
+@@ -114,7 +116,7 @@
+     readChart g v f p = readChart h v f (p + g v - h v) :=
+   congrArg f (changeFrame g h v p)
+ 
+-def sectionSystem (U : Opens Base60) :
++def sectionSystem (U : Opens base60) :
+     Pseudofunctor (LocallyDiscrete ((PhysicalLocalizationᵒᵖ)ᵒᵖ)) Cat.{0,0} where
+   obj _ := Cat.of (Discrete (ringSheaf.obj.obj (op U)))
+   map _ := 𝟙 _
+@@ -129,15 +131,15 @@
+   map₂_left_unitor _ := by apply repCellExt
+   map₂_right_unitor _ := by apply repCellExt
+ 
+-def sectionStack (U : Opens Base60) :
++def sectionStack (U : Opens base60) :
+     DependentOriginationCompletion2.{0,0,0,0,0} (W := physicalMarks) localizedFaceAtlas :=
+   ⟨sectionSystem U, isStackOfGroupoid localizedFaceAtlas physicalIso physicalNonempty _⟩
+ 
+-def sectionEvaluation (s : Site) (U : Opens Base60) :
++def sectionEvaluation (s : Site) (U : Opens base60) :
+     (physicalEta.obj ⟨s⟩ ⟶ sectionStack U) ≌ Discrete (ringSheaf.obj.obj (op U)) :=
+   physicalEvaluation s (sectionStack U)
+ 
+-theorem detect (s : Site) (U : Opens Base60) (f g : ringSheaf.obj.obj (op U)) :
++theorem detect (s : Site) (U : Opens base60) (f g : ringSheaf.obj.obj (op U)) :
+     Nonempty ((sectionEvaluation s U).inverse.obj ⟨f⟩ ≅
+       (sectionEvaluation s U).inverse.obj ⟨g⟩) ↔ f = g := by
+   constructor
+@@ -148,7 +150,26 @@
+   · rintro rfl
+     exact ⟨Iso.refl _⟩
+ 
++/-- The twelve genuine chart readouts jointly detect the global DO class. -/
++theorem globalTest (s : Site) (g : NativeC60FivePhaseGauge)
++    (f h : ringSheaf.obj.obj (op ⊤)) :
++    Nonempty ((sectionEvaluation s ⊤).inverse.obj ⟨f⟩ ≅
++      (sectionEvaluation s ⊤).inverse.obj ⟨h⟩) ↔
++    ∀ v : Vertex,
++      let i : support (.face (.pentagon v)) ⟶ ⊤ := homOfLE le_top
++      readChart g v (observations.map i.op f) = readChart g v (observations.map i.op h) := by
++  rw [detect]
++  constructor
++  · rintro rfl v
++    rfl
++  · intro e
++    funext x
++    let d : Dart := x.val
++    let y : ↥(support (.face (.pentagon (Dart.endpoint d)))) := ⟨d, rfl⟩
++    exact congrFun ((readChart g (Dart.endpoint d)).injective (e (Dart.endpoint d))) y
++
+ end
++#print axioms base60
+ #print axioms support
+ #print axioms supportMono
+ #print axioms chart
+@@ -163,4 +184,5 @@
+ #print axioms sectionStack
+ #print axioms sectionEvaluation
+ #print axioms detect
++#print axioms globalTest
+ end KUOS.Architecture.C60PhaseObservationV1

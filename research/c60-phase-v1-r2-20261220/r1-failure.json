@@ -1,0 +1,6 @@
+{
+  "run": 50612493228,
+  "sha": "81abc9c3d942d6dffb4f9168f7d1879abc580596",
+  "reason": "Lean failed to synthesize the topology on the reduced carrier, resolve the notation as a presheaf and accept a class-valued definition without reducibility.",
+  "repair": "Bundle the topology as base60, mark localTorsor reducible, use explicit types and hom extensionality. Added globalTest."
+}
