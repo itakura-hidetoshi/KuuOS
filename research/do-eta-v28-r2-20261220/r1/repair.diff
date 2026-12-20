@@ -1,0 +1,243 @@
+--- v28r1.lean	2026-12-20 06:19:21.848739328 +0000
++++ v28r2.lean	2026-12-20 06:25:36.902726750 +0000
+@@ -35,13 +35,136 @@
+ noncomputable section
+ universe u w
+ 
+-section General
++section Independent
+ variable {C : Type u} [Category.{u} C] (W : MorphismProperty C)
+   (A : RefinementAtlas.{u,u,w} (LocalizedContext W))
+   (hi : ∀ {x y : LocalizedContext W} (g : x ⟶ y), IsIso g)
+   (hn : ∀ x, Nonempty (A.Index x))
+   (R : RawHigherContextualSystem.{u,u,u,u} (Context := C))
+ 
++/-- The Whitehead data are transported only along an equivalence of
++membership predicates. No arrows or higher witnesses are quotiented. -/
++def withMembership
++    (S : RawHigherContextualSystem.{u,u,u,u} (Context := C) → Prop)
++    (e : ∀ T, HasHigherLocalizationFactorization (W := W) T ↔ S T) :
++    WhiteheadBiequivalenceData
++      (InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val))
++      (InducedBicategory _ (fun x : Subtype S => x.val)) := by
++  have eq : (fun T => HasHigherLocalizationFactorization (W := W) T) = S :=
++    funext (fun T => propext (e T))
++  subst S
++  exact etaWhiteheadBiequivalence W A hi hn
++
++/-- Forgetting the membership proof preserves the entire pseudofunctor,
++including its action on noninvertible cells and both comparisons. -/
++theorem withMembership_forget
++    (S : RawHigherContextualSystem.{u,u,u,u} (Context := C) → Prop)
++    (e : ∀ T, HasHigherLocalizationFactorization (W := W) T ↔ S T) :
++    (withMembership W A hi hn S e).forward.comp
++      (InducedBicategory.forget (F := fun x : Subtype S => x.val)).toPseudofunctor =
++    (etaRestriction W A hi hn).comp (InducedBicategory.forget (F := fun x : Subtype
++      (fun T : RawHigherContextualSystem.{u,u,u,u} (Context := C) =>
++        HasHigherLocalizationFactorization (W := W) T) => x.val)).toPseudofunctor := by
++  have eq : (fun T => HasHigherLocalizationFactorization (W := W) T) = S :=
++    funext (fun T => propext (e T))
++  subst S
++  rfl
++
++theorem presentationIffExtension :
++    HasExactHigherDependentOriginationPresentation (W := W) A R ↔
++      CocontinuousExtension W A hi hn R :=
++  (exactOnGroupoid W A hi hn R).trans (essentialImage W A hi hn R).symm
++
++include hi hn in
++/-- Weak admissibility supplies an actual choice. Only the evaluation of
++generated loops is tested. -/
++theorem presentationIffAllChoices :
++    HasExactHigherDependentOriginationPresentation (W := W) A R ↔
++      IsHigherWAdmissible W R ∧
++        ∀ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D := by
++  rw [exactOnGroupoid W A hi hn R]
++  constructor
++  · intro h
++    obtain ⟨a, _⟩ := (factorizationCriterion W R).mp h
++    exact ⟨a, fun D => (factorizationIffFlat W R D).mp h⟩
++  · rintro ⟨a, h⟩
++    exact (factorizationCriterion W R).mpr ⟨a, h _⟩
++
++include hi hn in
++theorem presentationIffOneChoice :
++    HasExactHigherDependentOriginationPresentation (W := W) A R ↔
++      ∃ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D := by
++  rw [exactOnGroupoid W A hi hn R]
++  constructor
++  · intro h
++    obtain ⟨a, k⟩ := (factorizationCriterion W R).mp h
++    exact ⟨pointwiseWAdjointEquivalenceDataOfAdmissible W a, k⟩
++  · rintro ⟨D, k⟩
++    exact (factorizationIffFlat W R D).mpr k
++
++def presentationWhitehead :
++    WhiteheadBiequivalenceData
++      (InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val))
++      (InducedBicategory _ (fun x : Subtype
++        (fun T : RawHigherContextualSystem.{u,u,u,u} (Context := C) =>
++          HasExactHigherDependentOriginationPresentation (W := W) A T) => x.val)) :=
++  withMembership W A hi hn (HasExactHigherDependentOriginationPresentation (W := W) A)
++    (fun T => (exactOnGroupoid W A hi hn T).symm)
++
++def presentationRestriction := (presentationWhitehead W A hi hn).forward
++def presentationReverse := reversePseudo (presentationWhitehead W A hi hn)
++
++theorem presentationRestriction_forget :
++    (presentationRestriction W A hi hn).comp
++      (InducedBicategory.forget (F := fun x : Subtype
++        (fun T : RawHigherContextualSystem.{u,u,u,u} (Context := C) =>
++          HasExactHigherDependentOriginationPresentation (W := W) A T) => x.val)).toPseudofunctor =
++    (etaRestriction W A hi hn).comp (InducedBicategory.forget (F := fun x : Subtype
++      (fun T : RawHigherContextualSystem.{u,u,u,u} (Context := C) =>
++        HasHigherLocalizationFactorization (W := W) T) => x.val)).toPseudofunctor :=
++  withMembership_forget W A hi hn (HasExactHigherDependentOriginationPresentation (W := W) A)
++    (fun T => (exactOnGroupoid W A hi hn T).symm)
++
++theorem presentationRestriction_obj
++    (X : InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val)) :
++    ((presentationRestriction W A hi hn).obj X).val = (eta W A hi hn).comp X.val :=
++  congrArg (fun F : Pseudofunctor
++      (InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val))
++      (RawHigherContextualSystem.{u,u,u,u} (Context := C)) => F.obj X) (presentationRestriction_forget W A hi hn)
++
++def presentationCoherent := coherent (presentationWhitehead W A hi hn)
++def presentationUnit := unitEquivalence (presentationWhitehead W A hi hn)
++def presentationCounit := counitEquivalence (presentationWhitehead W A hi hn)
++
++theorem presentationUniversal :
++    LocalAndEssential (presentationRestriction W A hi hn) ∧
++    LocalAndEssential (presentationReverse W A hi hn) ∧
++    (∃ i : Bicategory.Equivalence (Pseudofunctor.id _)
++        (Pseudofunctor.comp (presentationRestriction W A hi hn) (presentationReverse W A hi hn)),
++      i.hom = (presentationCoherent W A hi hn).datum.base.unit) ∧
++    (∃ j : Bicategory.Equivalence
++        (Pseudofunctor.comp (presentationReverse W A hi hn) (presentationRestriction W A hi hn))
++        (Pseudofunctor.id _),
++      j.hom = (presentationCoherent W A hi hn).datum.base.counit) ∧
++    ForwardSwallowtailPredicate (presentationCoherent W A hi hn).datum
++      (presentationCoherent W A hi hn).forwardInterchanger ∧
++    ReverseSwallowtailPredicate (presentationCoherent W A hi hn).datum
++      (presentationCoherent W A hi hn).reverseInterchanger := by
++  let E := presentationWhitehead W A hi hn
++  exact ⟨criterionOfWhitehead E, reverseCriterion E, (actualRoundtrips E).1,
++    (actualRoundtrips E).2, (coherent E).forward_swallowtail, (coherent E).reverse_swallowtail⟩
++
++end Independent
++
++/- The v4.50 named realization uses the same universe for chart indices
++and the objects of the value categories in this application. -/
++section General
++variable {C : Type u} [Category.{u} C] (W : MorphismProperty C)
++  (A : RefinementAtlas.{u,u,u} (LocalizedContext W))
++  (hi : ∀ {x y : LocalizedContext W} (g : x ⟶ y), IsIso g)
++  (hn : ∀ x, Nonempty (A.Index x))
++  (R : RawHigherContextualSystem.{u,u,u,u} (Context := C))
++
+ /-- Relate the two v4.50 interfaces via the original stack lift. -/
+ theorem admissibleIffPresentation :
+     IsHigherDependentOriginationAdmissible (W := W) A R ↔
+@@ -66,60 +189,20 @@
+ theorem admissibleIffAllChoices :
+     IsHigherDependentOriginationAdmissible (W := W) A R ↔
+       IsHigherWAdmissible W R ∧
+-        ∀ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D := by
+-  rw [admissibleIffFactorization W A hi hn R]
+-  constructor
+-  · intro h
+-    obtain ⟨a, _⟩ := (factorizationCriterion W R).mp h
+-    exact ⟨a, fun D => (factorizationIffFlat W R D).mp h⟩
+-  · rintro ⟨a, h⟩
+-    exact (factorizationCriterion W R).mpr ⟨a, h _⟩
++        ∀ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D :=
++  (admissibleIffPresentation W A R).trans (presentationIffAllChoices W A hi hn R)
+ 
+ include hi hn in
+ theorem admissibleIffOneChoice :
+     IsHigherDependentOriginationAdmissible (W := W) A R ↔
+-      ∃ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D := by
+-  rw [admissibleIffFactorization W A hi hn R]
+-  constructor
+-  · intro h
+-    obtain ⟨a, k⟩ := (factorizationCriterion W R).mp h
+-    exact ⟨pointwiseWAdjointEquivalenceDataOfAdmissible W a, k⟩
+-  · rintro ⟨D, k⟩
+-    exact (factorizationIffFlat W R D).mpr k
++      ∃ D : PointwiseWAdjointEquivalenceData (W := W) R, GeneratedHolonomyTrivial W R D :=
++  (admissibleIffPresentation W A R).trans (presentationIffOneChoice W A hi hn R)
+ 
+ theorem admissibleIffNerve :
+     IsHigherDependentOriginationAdmissible (W := W) A R ↔
+       RepresentedByNerve W A (groupoidDescent W A hi hn) R :=
+   (admissibleIffPresentation W A R).trans (representedIffExact W A _ R).symm
+ 
+-/-- The Whitehead data are transported only along an equivalence of
+-membership predicates. No arrows or higher witnesses are quotiented. -/
+-def withMembership
+-    (S : RawHigherContextualSystem.{u,u,u,u} (Context := C) → Prop)
+-    (e : ∀ T, HasHigherLocalizationFactorization (W := W) T ↔ S T) :
+-    WhiteheadBiequivalenceData
+-      (InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val))
+-      (InducedBicategory _ (fun x : Subtype S => x.val)) := by
+-  have eq : (fun T => HasHigherLocalizationFactorization (W := W) T) = S :=
+-    funext (fun T => propext (e T))
+-  subst S
+-  exact etaWhiteheadBiequivalence W A hi hn
+-
+-/-- Forgetting the membership proof preserves the entire pseudofunctor,
+-including its action on noninvertible cells and both comparisons. -/
+-theorem withMembership_forget
+-    (S : RawHigherContextualSystem.{u,u,u,u} (Context := C) → Prop)
+-    (e : ∀ T, HasHigherLocalizationFactorization (W := W) T ↔ S T) :
+-    (withMembership W A hi hn S e).forward.comp
+-      (InducedBicategory.forget (F := fun x : Subtype S => x.val)).toPseudofunctor =
+-    (etaRestriction W A hi hn).comp (InducedBicategory.forget (F := fun x : Subtype
+-      (fun T : RawHigherContextualSystem.{u,u,u,u} (Context := C) =>
+-        HasHigherLocalizationFactorization (W := W) T) => x.val)).toPseudofunctor := by
+-  have eq : (fun T => HasHigherLocalizationFactorization (W := W) T) = S :=
+-    funext (fun T => propext (e T))
+-  subst S
+-  rfl
+-
+ def admissibleWhitehead :
+     WhiteheadBiequivalenceData
+       (InducedBicategory _ (fun x : Subtype (PreservesAllInternal W A) => x.val))
+@@ -179,7 +262,7 @@
+ open KUOS.DependentOriginationQuotientRelationIsoExistenceV2_58
+ 
+ variable {C : Type u} [Category.{u} C] (W : MorphismProperty C)
+-  (A : RefinementAtlas.{u,u,w} (LocalizedContext W))
++  (A : RefinementAtlas.{u,u,u} (LocalizedContext W))
+   (hi : ∀ {x y : LocalizedContext W} (g : x ⟶ y), IsIso g)
+   (hn : ∀ x, Nonempty (A.Index x))
+   (R : RawHigherContextualSystem.{u,u,u,u} (Context := C))
+@@ -264,14 +347,26 @@
+ end Physical
+ 
+ end
++#print axioms withMembership
++#print axioms withMembership_forget
++#print axioms presentationIffExtension
++#print axioms presentationIffAllChoices
++#print axioms presentationIffOneChoice
++#print axioms presentationWhitehead
++#print axioms presentationRestriction
++#print axioms presentationReverse
++#print axioms presentationRestriction_forget
++#print axioms presentationRestriction_obj
++#print axioms presentationCoherent
++#print axioms presentationUnit
++#print axioms presentationCounit
++#print axioms presentationUniversal
+ #print axioms admissibleIffPresentation
+ #print axioms admissibleIffFactorization
+ #print axioms admissibleIffExtension
+ #print axioms admissibleIffAllChoices
+ #print axioms admissibleIffOneChoice
+ #print axioms admissibleIffNerve
+-#print axioms withMembership
+-#print axioms withMembership_forget
+ #print axioms admissibleWhitehead
+ #print axioms admissibleRestriction
+ #print axioms admissibleReverse
