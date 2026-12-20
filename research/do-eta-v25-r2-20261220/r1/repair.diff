@@ -1,0 +1,97 @@
+--- v25r1.lean	2026-12-20 04:16:49.983211516 +0000
++++ v25r2.lean	2026-12-20 04:23:05.082173589 +0000
+@@ -85,9 +85,10 @@
+   simp only [counitCell, Iso.trans_hom, whiskerRightIso_hom, Category.assoc]
+   rw [← Category.assoc, ← comp_whiskerRight, edgeCell, comp_whiskerRight,
+     Category.assoc, (modelCounit E).naturality_naturality]
++  rfl
+ 
+ theorem counitId (X : M) :
+-    (counitCell E (𝟙 X)).hom ≫ (modelCounit E).app X ◁ 𝟙 (𝟙 X) =
++    (counitCell E (𝟙 X)).hom ≫ (modelCounit E).app X ◁ ((Pseudofunctor.id M).mapId X).hom =
+       ((actualTarget E).mapId X).hom ▷ (modelCounit E).app X ≫
+         (λ_ ((modelCounit E).app X)).hom ≫ (ρ_ ((modelCounit E).app X)).inv := by
+   rw [counitCell, Iso.trans_hom, whiskerRightIso_hom, Category.assoc,
+@@ -101,8 +102,15 @@
+         (actualTarget E).map p ◁ (counitCell E q).hom ≫
+         (α_ ((actualTarget E).map p) ((modelCounit E).app Y) q).inv ≫
+         (counitCell E p).hom ▷ q ≫ (α_ ((modelCounit E).app X) p q).hom := by
+-  rw [counitCell E (p ≫ q), Iso.trans_hom, whiskerRightIso_hom, Category.assoc,
+-    (modelCounit E).naturality_comp, ← Category.assoc, ← comp_whiskerRight,
++  have hm : ((modelCounit E).naturality (p ≫ q)).hom ≫
++      (modelCounit E).app X ◁ 𝟙 (p ≫ q) =
++      ((targetModel E).mapComp p q).hom ▷ (modelCounit E).app Z ≫
++        (α_ ((targetModel E).map p) ((targetModel E).map q) ((modelCounit E).app Z)).hom ≫
++        (targetModel E).map p ◁ ((modelCounit E).naturality q).hom ≫
++        (α_ ((targetModel E).map p) ((modelCounit E).app Y) q).inv ≫
++        ((modelCounit E).naturality p).hom ▷ q ≫ (α_ ((modelCounit E).app X) p q).hom :=
++    (modelCounit E).naturality_comp p q
++  rw [counitCell, Iso.trans_hom, whiskerRightIso_hom, Category.assoc, hm, ← Category.assoc, ← comp_whiskerRight,
+     ← edgeComp, comp_whiskerRight, Category.assoc]
+   apply congrArg (fun k => ((actualTarget E).mapComp p q).hom ▷ (modelCounit E).app Z ≫ k)
+   calc
+@@ -134,8 +142,8 @@
+     square E j i m.inv n.inv := by
+   rw [square_iff] at s ⊢
+   apply (cancel_epi (E.forward.map₂Iso m).hom).mp
+-  change E.forward.map₂ m ≫ E.forward.map₂ m.inv ≫ i.hom =
+-    E.forward.map₂ m ≫ j.hom ≫ n.inv
++  change E.forward.map₂ m.hom ≫ E.forward.map₂ m.inv ≫ i.hom =
++    E.forward.map₂ m.hom ≫ j.hom ≫ n.inv
+   rw [← Category.assoc, ← E.forward.map₂_comp, m.hom_inv_id, E.forward.map₂_id,
+     Category.id_comp, ← Category.assoc, s, Category.assoc, n.hom_inv_id, Category.comp_id]
+ 
+@@ -331,7 +339,7 @@
+     Iso.refl_hom, id_whiskerRight, Category.comp_id, Category.assoc] at h
+   change ((E.forward.mapComp p (liftedComponent E B)).inv ≫
+       E.forward.map₂ (unitCell E p).hom ≫
+-      (E.forward.mapComp (liftedComponent E A) ((actualSource E).map p)).hom) ≫ _ = _
++      (E.forward.mapComp (liftedComponent E A) ((inverseAction E).map (E.forward.map p))).hom) ≫ _ = _
+   simp only [Category.assoc]
+   rw [h, Iso.inv_hom_id_assoc]
+ 
+@@ -348,11 +356,11 @@
+   let y := cover E (E.forward.obj B)
+   let t := (targetModel E).map g
+   let s := (actualTarget E).map g
+-  let i := (componentImage E A).hom
++  let i : u ⟶ x.inv := (componentImage E A).hom
+   let j := (componentImage E B).hom
+   let k := (point E g).hom
+   let m := ((forwardUnit E).naturality p).hom
+-  let n := ((modelCounit E).naturality g).hom
++  let n : t ≫ y.hom ⟶ x.hom ≫ g := ((modelCounit E).naturality g).hom
+   let r := ((unitModel E).naturality p).hom
+   have h : m ≫ u ◁ k ≫ i ▷ t = g ◁ j ≫ r := forwardUnitImage E p
+   change ((α_ g v y.hom).inv ≫ m ▷ y.hom ≫ (α_ u s y.hom).hom ≫
+@@ -417,7 +425,12 @@
+       ((targetModel E).map₂Iso (point E p)).hom
+     simp only [bridge, middle, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+       whiskerLeft_comp, Category.assoc]
+-    rw [← whisker_exchange (atReverse E X).hom ((targetModel E).map₂Iso (point E p)).hom]
++    exact congrArg (fun z =>
++      (E.forward.mapComp (liftedComponent E ((reversePseudo E).obj X))
++        ((inverseAction E).map ((actualTarget E).map p))).hom ≫
++      E.forward.map (liftedComponent E ((reversePseudo E).obj X)) ◁
++        (point E ((actualTarget E).map p)).hom ≫ z)
++      (whisker_exchange (atReverse E X).hom ((targetModel E).map₂Iso (point E p)).hom)
+   rw [square_iff, i, ← Category.assoc]
+   apply Eq.trans (congrArg (fun k => k ≫ (modelReturn E).app ((targetModel E).obj X) ◁
+       (targetModel E).map₂ (point E p).hom) h)
+@@ -431,6 +444,7 @@
+   rw [h']
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Iso.refl_hom,
+     id_whiskerRight, Category.comp_id, Category.assoc]
++  rfl
+ 
+ theorem reverseMiddleSquare (p : X ⟶ Y) :
+     square E (bridge E (middle E p) (atCounit E Y))
+@@ -438,7 +452,7 @@
+       ((((reversePseudo E).mapComp ((actualTarget E).map p) (cover E Y).hom).inv) ≫
+         (reversePseudo E).map₂ ((point E p).hom ▷ (cover E Y).hom))
+       ((targetModel E).mapComp ((targetModel E).map p) (cover E Y).hom).inv := by
+-  let g := (actualTarget E).map p
++  let g := E.forward.map ((inverseAction E).map p)
+   let u := (cover E Y).hom
+   have h := vertical (invertSquare E (inverseComp E g u) ((targetModel E).mapComp g u)
+       (compSquare E g u)) (cellSquare E ((point E p).hom ▷ u))
