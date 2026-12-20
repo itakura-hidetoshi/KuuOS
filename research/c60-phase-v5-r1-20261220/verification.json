@@ -1,0 +1,62 @@
+{
+  "base": "b93b45ef12a17a589c6a6c5ed77060f0d54035cc",
+  "artifacts": [
+    {
+      "id": 17368860142,
+      "name": "c60-phase-v5-r1-20261220-sandbox-50630987045-1",
+      "size_in_bytes": 370659,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17368860142",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17368860142/zip",
+      "expired": false,
+      "created_at": "2026-12-20T13:34:10Z",
+      "expires_at": "2027-01-19T13:34:09Z",
+      "updated_at": "2026-12-20T13:34:10Z",
+      "digest": "sha256:b52e0467df1341c5801f35325cfc516dab66c6c62ec310fb31ad25e96c2c0493",
+      "workflow_run": {
+        "id": 50630987045,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v5-r1-20261220",
+        "head_sha": "2ac236b925812e5b954db18399071e4aa6bac616"
+      }
+    },
+    {
+      "id": 17368418971,
+      "name": "c60-phase-v5-r1-20261220-independent-50630987045-1",
+      "size_in_bytes": 990265,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17368418971",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17368418971/zip",
+      "expired": false,
+      "created_at": "2026-12-20T13:45:34Z",
+      "expires_at": "2027-01-19T13:45:33Z",
+      "updated_at": "2026-12-20T13:45:34Z",
+      "digest": "sha256:6f3379b311eb31c8580b56588755f492bdcb94027d1140a8004c4c17be258ba1",
+      "workflow_run": {
+        "id": 50630987045,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v5-r1-20261220",
+        "head_sha": "2ac236b925812e5b954db18399071e4aa6bac616"
+      }
+    }
+  ],
+  "r1": {
+    "sha": "2ac236b925812e5b954db18399071e4aa6bac616",
+    "tree": "296bb3ea554a9160ce6ca3ab0948e2d308c14fff",
+    "branch": "validation/c60-phase-v5-r1-20261220",
+    "elements": [
+      {
+        "path": "formal/KUOS/Architecture/C60PhaseObservationV5.lean",
+        "sha": "a5c32557761f54fcdad7f870b4d2a528e25a9bc8",
+        "type": "blob",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/c60-phase-v5-r1-20261220.yml",
+        "sha": "06d0c665b7193b299e9cad7efc6c732c22c51c16",
+        "type": "blob",
+        "mode": "100644"
+      }
+    ]
+  }
+}

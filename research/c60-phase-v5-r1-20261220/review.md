@@ -1,0 +1,9 @@
+# Direct authorship and reuse review
+
+Canonical main b93b45ef12a17a589c6a6c5ed77060f0d54035cc, catalog 17366869625 (sha256:1d1fbe2835a26431bc511c570131dc5e63a3d5b737f411ed1d461aeb4298701a), 3004 files. Searched declaration names across the catalog including sectionStack, generalizedDescent, effectiveDescent, sectionTest, liftData, descentEquivalence, glueRing and probeThin. This bounds the search, with no claim of novelty.
+
+- V1 4b746d067f0528e0da8775c73fa8b2dd47e05f6b supplies the actual function sheaf and sectionStack. V2 9c09d6edbb9779fd325b85211c5db4ab0ad08c6d supplies restrictStack.
+- V3 ab81c8c890d72ca6f7a5c121bbf9a60bbd58b17a effective and descent use sectionEvaluation at a physical probe. Their input cannot be replaced directly by arbitrary X. We adapt their full subcategory, postcomposition and full/faithful/essentially surjective proof pattern. V3 effective is not a proof dependency.
+- V4 77d269d676e81691331ed5c09a669cb34de61703 supplies sectionTest, liftData, thin, restrictions and binaryCongr. V4 R1/R2 elaboration issues with universe notation and bundled discrete homs are avoided using the explicit stack type and certified thinness. No new choice of phase, quotient, inversion of raw incidences, or replacement of the strict Kuu foundation.
+- New step is assembling glued sections coherently using both morphism and base-change compatibility. This uses TopCat.Sheaf.existsUnique_gluing' and eq_of_locally_eq'. The 9080-line closure includes both. No match for the audited forbidden dependency patterns. No changes to validators or public roots in the formal diff.
+- R1 passed directly. check.py rechecks the two validation ZIPs, nested archive, candidate, compared members, runner distinction, recorded axioms and declaration dependencies. Governance and canonical publication receipts are separate.
