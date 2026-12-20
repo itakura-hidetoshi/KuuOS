@@ -1,0 +1,7 @@
+# DO η v24 R4 正本公開記録
+
+PR #3856 を a92dda2807fd2235f07acc21fc7e95b7a22b65ea にマージ。検証base e71a16c702ed6c9d11af26c9be5908cfcfd4ab76 の全2,979 Leanソースは正式base adb0fa6b3d11a7bfea79b9934df12438fd0cec9d に維持された。テストマージ b82f68c2bdb5965a55c5437620e0635e0748958d からマージ後の差分は空。R4候補と同一の8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd を追加した。部分構成のR2は研究証拠に限定した。
+
+PR Governanceは5ジョブとも成功。対象は KUOS.Architecture.DependentOriginationEtaV24 で、warningAsError と sorryAsError を有効にした。mainの5ワークフローはすべて成功。通常のmain集約検証と追加モジュールの検証を区別する。キャッシュ生成の certified-strict.log が v24 をビルドした。正本カタログは2,981ファイル・37,030宣言プレビュー・解析漏れ0。正式baseの2,980ファイルは全blob一致。認証キャッシュ本体はActions上で照合・復元し、v24のoleanハッシュを別ジョブで取得した。ZIP一覧はMCPで実バイトを検証し研究記録に保存した範囲を示す。
+
+v24でFの逆擬関手Rと逆向き局所同値・本質的全射性を得た。v25の課題は、共役の余単位を実合成に移し、始域の単位を持ち上げ、両三角の実合成に対する可逆修正を構成すること。v5.29、v5.31、v5.49–57、v5.61–62 の型を照合した。高次のswallowtail条件、一般サイト、任意値域には拡張していない。
