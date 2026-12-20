@@ -1,0 +1,139 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 17,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "choiceIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "choiceTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refineApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinedCompatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinementEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinementPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "returnIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseOpIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseScalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringRefinement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triangleIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "viaGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "4885593e0cfe9bc71568d902befa2ce1bbc0c617",
+  "candidate_blob": "a7b1d0d77d533480924683d8ca310e320fc9b0cf",
+  "candidate_head": "b03409dd2811f0ebf8c6623a91c6d5ca620e43fe",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5189c3ca55690884f6fa48cd786b4f4b745f7e09929308cb9a7b91fa875105ab",
+    "candidate-blob.txt": "489d8bd4507b6ff20c4d8020a24fb821c18e93a80119b71c626b0453e96a8516",
+    "candidate.lean": "831866ce34b7d1110aade4bee3a22a5d1a8c94454c989f0b74f7130ce394df5e",
+    "closure.txt": "ca6db9e930b09b5757c3a2a31e656ef851091ccc550a09f1c1e8af69bf935f4c",
+    "direct-axioms.json": "f2b10ddb44cfc02c3d785b98ce58ad5bb4a3e665bb7e6f4ed3368def140c21aa",
+    "direct-receipt.json": "97ac60001e4686e52389ee4edba109f895bfae7e5212db8bd73ba11ed291a1f6",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "fe8452f9f67bcef6114104b80f1fb53516819c9d30af7d99922ebe6885a6112c",
+    "proposal.txt": "051b31801680ce6dc0053c6a33d6bfaedc472805cfee39f55a9843019c592376"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455532,
+  "mcp_axioms": {
+    "choiceTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinedCompatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refinementPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "acb51fed68241b4e62ecb6325bf680bfecf5ac47f881a8ecfa880ef266fde407",
+  "sandbox_runner": 1000455531,
+  "sandbox_zip_sha256": "7b1dd80a5aa0f99406474cd9c625d8911ebe6c93512fc90968e8bbe4384128c4",
+  "source_sha256": "831866ce34b7d1110aade4bee3a22a5d1a8c94454c989f0b74f7130ce394df5e",
+  "status": "C60_PHASE_V10_R2_INDEPENDENT_GREEN"
+}
