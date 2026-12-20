@@ -1,0 +1,212 @@
+--- R3.lean
++++ R4.lean
+@@ -176,69 +176,72 @@
+ section Transfer
+ variable {L : Type a} [Bicategory.{c,b} L]
+   {M : Type d} [Bicategory.{f,e} M]
+-  {A B C D : L} (F : Pseudofunctor L M)
++  {A B C D : L} (H : WhiteheadBiequivalenceData L M)
+   {p p' p'' : A ⟶ B} {q q' : B ⟶ C} {r : C ⟶ D}
+-  {x x' x'' : F.obj A ⟶ F.obj B} {y y' : F.obj B ⟶ F.obj C}
+-  {z : F.obj C ⟶ F.obj D}
+-
+-def bridge (i : F.map p ≅ x) (j : F.map q ≅ y) :
+-    F.map (p ≫ q) ≅ x ≫ y :=
+-  F.mapComp p q ≪≫ Bicategory.whiskerLeftIso (F.map p) j ≪≫
++  {x x' x'' : H.forward.obj A ⟶ H.forward.obj B} {y y' : H.forward.obj B ⟶ H.forward.obj C}
++  {z : H.forward.obj C ⟶ H.forward.obj D}
++
++def bridge (i : H.forward.map p ≅ x) (j : H.forward.map q ≅ y) :
++    H.forward.map (p ≫ q) ≅ x ≫ y :=
++  H.forward.mapComp p q ≪≫ Bicategory.whiskerLeftIso (H.forward.map p) j ≪≫
+     Bicategory.whiskerRightIso i y
+ 
+-def square (i : F.map p ≅ x) (j : F.map p' ≅ x') (m : p ⟶ p') (n : x ⟶ x') : Prop :=
+-  F.map₂ m ≫ j.hom = i.hom ≫ n
+-
+-variable {F}
+-theorem vertical {i : F.map p ≅ x} {j : F.map p' ≅ x'} {k : F.map p'' ≅ x''}
++def square (i : H.forward.map p ≅ x) (j : H.forward.map p' ≅ x') (m : p ⟶ p') (n : x ⟶ x') : Prop :=
++  (localEquiv H A B).functor.map m ≫ j.hom = i.hom ≫ n
++
++theorem square_iff (i : H.forward.map p ≅ x) (j : H.forward.map p' ≅ x') (m : p ⟶ p') (n : x ⟶ x') :
++    square H i j m n ↔ H.forward.map₂ m ≫ j.hom = i.hom ≫ n := Iff.rfl
++
++variable {H}
++theorem vertical {i : H.forward.map p ≅ x} {j : H.forward.map p' ≅ x'} {k : H.forward.map p'' ≅ x''}
+     {m : p ⟶ p'} {n : x ⟶ x'} {m' : p' ⟶ p''} {n' : x' ⟶ x''}
+-    (s : square F i j m n) (t : square F j k m' n') :
+-    square F i k (m ≫ m') (n ≫ n') := by
+-  unfold square at *
+-  rw [F.map₂_comp, Category.assoc, t, ← Category.assoc, s, Category.assoc]
+-
+-theorem leftPaste (i : F.map p ≅ x) {j : F.map q ≅ y} {k : F.map q' ≅ y'}
+-    {m : q ⟶ q'} {n : y ⟶ y'} (s : square F j k m n) :
+-    square F (bridge F i j) (bridge F i k) (p ◁ m) (x ◁ n) := by
+-  unfold square at *
++    (s : square H i j m n) (t : square H j k m' n') :
++    square H i k (m ≫ m') (n ≫ n') := by
++  simp only [square_iff] at *
++  rw [H.forward.map₂_comp, Category.assoc, t, ← Category.assoc, s, Category.assoc]
++
++theorem leftPaste (i : H.forward.map p ≅ x) {j : H.forward.map q ≅ y} {k : H.forward.map q' ≅ y'}
++    {m : q ⟶ q'} {n : y ⟶ y'} (s : square H j k m n) :
++    square H (bridge H i j) (bridge H i k) (p ◁ m) (x ◁ n) := by
++  simp only [square_iff] at *
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-    F.map₂_whisker_left, Category.assoc, Iso.inv_hom_id_assoc]
+-  rw [← Category.assoc (F.map p ◁ F.map₂ m), ← Bicategory.whiskerLeft_comp, s,
++    H.forward.map₂_whisker_left, Category.assoc, Iso.inv_hom_id_assoc]
++  rw [← Category.assoc (H.forward.map p ◁ H.forward.map₂ m), ← Bicategory.whiskerLeft_comp, s,
+     Bicategory.whiskerLeft_comp, Category.assoc, Bicategory.whisker_exchange i.hom n]
+ 
+-theorem rightPaste {i : F.map p ≅ x} {j : F.map p' ≅ x'}
+-    {m : p ⟶ p'} {n : x ⟶ x'} (s : square F i j m n) (k : F.map q ≅ y) :
+-    square F (bridge F i k) (bridge F j k) (m ▷ q) (n ▷ y) := by
+-  unfold square at *
++theorem rightPaste {i : H.forward.map p ≅ x} {j : H.forward.map p' ≅ x'}
++    {m : p ⟶ p'} {n : x ⟶ x'} (s : square H i j m n) (k : H.forward.map q ≅ y) :
++    square H (bridge H i k) (bridge H j k) (m ▷ q) (n ▷ y) := by
++  simp only [square_iff] at *
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-    F.map₂_whisker_right, Category.assoc, Iso.inv_hom_id_assoc]
+-  rw [← Category.assoc (F.map₂ m ▷ F.map q),
+-    ← Bicategory.whisker_exchange (F.map₂ m) k.hom, Category.assoc,
++    H.forward.map₂_whisker_right, Category.assoc, Iso.inv_hom_id_assoc]
++  rw [← Category.assoc (H.forward.map₂ m ▷ H.forward.map q),
++    ← Bicategory.whisker_exchange (H.forward.map₂ m) k.hom, Category.assoc,
+     ← Bicategory.comp_whiskerRight, s, Bicategory.comp_whiskerRight]
+ 
+-theorem assocPaste (i : F.map p ≅ x) (j : F.map q ≅ y) (k : F.map r ≅ z) :
+-    square F (bridge F (bridge F i j) k) (bridge F i (bridge F j k))
++theorem assocPaste (i : H.forward.map p ≅ x) (j : H.forward.map q ≅ y) (k : H.forward.map r ≅ z) :
++    square H (bridge H (bridge H i j) k) (bridge H i (bridge H j k))
+       (α_ p q r).hom (α_ x y z).hom := by
+-  unfold square
++  rw [square_iff]
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-    F.map₂_associator, Bicategory.whiskerLeft_comp, Bicategory.comp_whiskerRight,
++    H.forward.map₂_associator, Bicategory.whiskerLeft_comp, Bicategory.comp_whiskerRight,
+     Category.assoc, Iso.inv_hom_id_assoc, Bicategory.whiskerLeft_inv_hom_assoc]
+-  rw [Bicategory.whisker_exchange_assoc (F.mapComp p q).hom k.hom]
++  rw [Bicategory.whisker_exchange_assoc (H.forward.mapComp p q).hom k.hom]
+   bicategory
+ 
+-theorem leftUnitPaste (i : F.map p ≅ x) :
+-    square F (bridge F (F.mapId A) i) i (λ_ p).hom (λ_ x).hom := by
+-  unfold square
++theorem leftUnitPaste (i : H.forward.map p ≅ x) :
++    square H (bridge H (H.forward.mapId A) i) i (λ_ p).hom (λ_ x).hom := by
++  rw [square_iff]
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-    F.map₂_left_unitor, Category.assoc]
+-  rw [Bicategory.whisker_exchange_assoc (F.mapId A).hom i.hom]
++    H.forward.map₂_left_unitor, Category.assoc]
++  rw [Bicategory.whisker_exchange_assoc (H.forward.mapId A).hom i.hom]
+   bicategory
+ 
+-theorem rightUnitPaste (i : F.map p ≅ x) :
+-    square F (bridge F i (F.mapId B)) i (ρ_ p).hom (ρ_ x).hom := by
+-  unfold square
++theorem rightUnitPaste (i : H.forward.map p ≅ x) :
++    square H (bridge H i (H.forward.mapId B)) i (ρ_ p).hom (ρ_ x).hom := by
++  rw [square_iff]
+   simp only [bridge, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-    F.map₂_right_unitor, Category.assoc]
++    H.forward.map₂_right_unitor, Category.assoc]
+   bicategory
+ 
+ end Transfer
+@@ -254,38 +257,40 @@
+   (comparison E X Y).app p
+ 
+ theorem cellSquare {p q : X ⟶ Y} (m : p ⟶ q) :
+-    square E.forward (point E p) (point E q)
++    square E (point E p) (point E q)
+       ((inverseAction E).map₂ m) ((targetModel E).map₂ m) :=
+   comparisonNatural E m
+ 
+ theorem idSquare (X : M) :
+-    square E.forward (point E (𝟙 X)) (E.forward.mapId (representative E X))
++    square E (point E (𝟙 X)) (E.forward.mapId (representative E X))
+       (inverseId E X).hom ((targetModel E).mapId X).hom := by
+-  unfold square
++  rw [square_iff]
+   rw [inverseId_image]
+   simp only [unitImage, point, Iso.trans_hom, Iso.symm_hom, Category.assoc,
+     Iso.inv_hom_id, Category.comp_id]
+ 
+ theorem compSquare (p : X ⟶ Y) (q : Y ⟶ Z) :
+-    square E.forward (point E (p ≫ q)) (bridge E.forward (point E p) (point E q))
++    square E (point E (p ≫ q)) (bridge E (point E p) (point E q))
+       (inverseComp E p q).hom ((targetModel E).mapComp p q).hom := by
+-  unfold square
++  rw [square_iff]
+   rw [inverseComp_image]
+   simp only [pairImage, point, bridge, Iso.trans_hom, Iso.symm_hom,
+     whiskerLeftIso_hom, whiskerRightIso_hom, Category.assoc, Iso.inv_hom_id_assoc,
+-    Bicategory.whiskerLeft_inv_hom_assoc, Bicategory.inv_hom_whiskerRight, Category.comp_id]
++    Bicategory.whiskerLeft_inv_hom_assoc, Bicategory.inv_hom_whiskerRight]
++  exact congrArg (fun k => ((comparison E X Z).app (p ≫ q)).hom ≫ k)
++    (Category.comp_id ((targetModel E).mapComp p q).hom)
+ 
+ theorem reflectSquare {A B : L} {p q : A ⟶ B}
+     {x y : E.forward.obj A ⟶ E.forward.obj B}
+     {i : E.forward.map p ≅ x} {j : E.forward.map q ≅ y}
+     {m m' : p ⟶ q} {n n' : x ⟶ y}
+-    (s : square E.forward i j m n) (t : square E.forward i j m' n') (h : n = n') :
++    (s : square E i j m n) (t : square E i j m' n') (h : n = n') :
+     m = m' := by
+   letI := (criterionOfWhitehead E).1 A B
+   apply (E.forward.mapFunctor A B).map_injective
+   change E.forward.map₂ m = E.forward.map₂ m'
+   apply (cancel_mono j.hom).mp
+-  unfold square at s t
++  rw [square_iff] at s t
+   exact s.trans ((congrArg (fun k => i.hom ≫ k) h).trans t.symm)
+ 
+ def reverseOplax : OplaxFunctor M L where
+@@ -311,19 +316,19 @@
+         (vertical (compSquare E p (q ≫ r)) (leftPaste (point E p) (compSquare E q r))))
+       (vertical (compSquare E (p ≫ q) r)
+         (vertical (rightPaste (compSquare E p q) (point E r))
+-          (assocPaste (point E p) (point E q) (point E r))))
++          (assocPaste (H := E) (point E p) (point E q) (point E r))))
+       ((targetModel E).toOplax.map₂_associator p q r)
+   map₂_leftUnitor := by
+     intro X Y p
+     exact reflectSquare E (cellSquare E (λ_ p).hom)
+       (vertical (compSquare E (𝟙 X) p)
+-        (vertical (rightPaste (idSquare E X) (point E p)) (leftUnitPaste (point E p))))
++        (vertical (rightPaste (idSquare E X) (point E p)) (leftUnitPaste (H := E) (point E p))))
+       ((targetModel E).toOplax.map₂_leftUnitor p)
+   map₂_rightUnitor := by
+     intro X Y p
+     exact reflectSquare E (cellSquare E (ρ_ p).hom)
+       (vertical (compSquare E p (𝟙 Y))
+-        (vertical (leftPaste (point E p) (idSquare E Y)) (rightUnitPaste (point E p))))
++        (vertical (leftPaste (point E p) (idSquare E Y)) (rightUnitPaste (H := E) (point E p))))
+       ((targetModel E).toOplax.map₂_rightUnitor p)
+ 
+ def reversePseudo : Pseudofunctor M L :=
+@@ -357,10 +362,10 @@
+   letI : (E.forward.mapFunctor Y Y).IsEquivalence := (criterionOfWhitehead E).1 Y Y
+   let unit : 𝟙 X ≅ p ≫ q :=
+     (E.forward.mapFunctor X X).preimageIso
+-      (E.forward.mapId X ≪≫ t.counit.symm ≪≫ (bridge E.forward u v).symm)
++      (E.forward.mapId X ≪≫ t.counit.symm ≪≫ (bridge E u v).symm)
+   let counit : q ≫ p ≅ 𝟙 Y :=
+     (E.forward.mapFunctor Y Y).preimageIso
+-      (bridge E.forward v u ≪≫ t.unit.symm ≪≫ (E.forward.mapId Y).symm)
++      (bridge E v u ≪≫ t.unit.symm ≪≫ (E.forward.mapId Y).symm)
+   exact Bicategory.Equivalence.mkOfAdjointifyCounit (f := p) (g := q) unit counit
+ 
+ theorem reverseCriterion : LocalAndEssential (reversePseudo E) :=
+@@ -432,6 +437,7 @@
+ #print axioms inverseComp_image
+ #print axioms bridge
+ #print axioms square
++#print axioms square_iff
+ #print axioms vertical
+ #print axioms leftPaste
+ #print axioms rightPaste

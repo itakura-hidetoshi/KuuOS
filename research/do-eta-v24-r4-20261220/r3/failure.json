@@ -1,0 +1,13 @@
+{
+  "run": 50576138714,
+  "attempt": 1,
+  "job": 156058841834,
+  "head": "346f33fb16c8b984d14aa3eabc48524fb7eb9520",
+  "blob": "4e9ac2fafb11bec6b6b431ec257d1548ca30e867",
+  "artifact": 17344774111,
+  "digest": "sha256:6c78046da1172ffcd5d59bae7627183d228a79077a73358bc617beddc8a452ee",
+  "bytes": 32262,
+  "zip_blob": "9543e22189a0aebec408916cd8e3a5065670a916",
+  "crc": "pass",
+  "failure": "compSquare residual identity and unused simp argument. Two pure auxiliary declarations have empty axiom sets. R4 formulates squares under the local equivalence and proves square_iff definitionally. Independent skipped."
+}
