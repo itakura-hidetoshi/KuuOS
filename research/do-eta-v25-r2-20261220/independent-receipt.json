@@ -1,0 +1,454 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 58,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "actualCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actualUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contractionSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaTriangles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaTriangles_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaTriangles_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardContraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardUnitImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invertSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modelContraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTriangles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTriangles_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTriangles_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseContraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCounitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseMiddleSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triangleImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triangles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "a92dda2807fd2235f07acc21fc7e95b7a22b65ea",
+  "candidate_blob": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e",
+  "candidate_head": "e1d93c3e1f0b53db3003dd7402682759e5fac765",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "de3b9448f51ba9d119cbf6b448f7db1922d9a8e361562ed08d150480928cd4cc",
+    "candidate-blob.txt": "686bd7c203bfef721b20a6e8390b5427d370d2d0e31d2b7359d55fce5137972e",
+    "candidate.lean": "6dd1e378886118f0f6e5d082ad9b1d265f51733cb2e3341f0d9672b9b8381b55",
+    "closure.txt": "24ae809b52891f5b5711329e4966b49962cba4b2676c10baebb9c9e8ec03c3f0",
+    "direct-axioms.json": "f8d7c694d649fe80545e7b8b467009a7c96bca4a234bb72ddd2b403edb0acbc6",
+    "direct-receipt.json": "e99f019b644f5b0b785a27df04185cd70ca52f110d53c5e7a28181faf55e94ee",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "9b4e72a37acbf44f989b8bca0ab0b7393e9424a90f8ffa7b1a58d98e35a693d3",
+    "parents.json": "7a4056c0be874817eebfe09975354ddd1e858fc46d8d399f6c1ae36b9a84f924",
+    "proposal.txt": "7bbef42b9577ef0b7c0e9278f4ca67afb8b36f7f6c3c3ffde9ff24bc2d800704"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454313,
+  "mcp_axioms": {
+    "baseCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contractionSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edgeId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaTriangles_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaTriangles_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardUnitImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invertSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTriangles_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalTriangles_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCounitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseMiddleSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "cdfdc4287bd67dedc75ec3e7bb13fb069909ddbb52d6481cd75effc7f7586ebf",
+  "sandbox_runner": 1000454308,
+  "sandbox_zip_sha256": "25c793a50a579d24f32ec4c0dfdc9ff8b6d503027e11e2d18088bee822333822",
+  "source_sha256": "6dd1e378886118f0f6e5d082ad9b1d265f51733cb2e3341f0d9672b9b8381b55",
+  "status": "DO_ETA_V25_R2_INDEPENDENT_GREEN"
+}

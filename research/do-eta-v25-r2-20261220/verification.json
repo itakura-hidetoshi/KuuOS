@@ -1,0 +1,329 @@
+{
+  "runs": [
+    {
+      "id": 50580479166,
+      "name": "DO eta v25 R2 Native unit and counit with both triangle modifications",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50580479166/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50580479166/logs",
+      "workflow_id": 461016515
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156072304400,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50580479166,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify the actual composite transformations in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156073580352,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50580479166,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify the actual composite transformations in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify 26 actual theorems with pinned Lean MCP",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Bind distinct runner and compare independent records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17347107972,
+      "name": "do-eta-v25-r2-20261220-sandbox-50580479166-1",
+      "size_in_bytes": 717811,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17347107972",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17347107972/zip",
+      "expired": false,
+      "created_at": "2026-12-20T04:28:04Z",
+      "expires_at": "2027-01-19T04:28:03Z",
+      "updated_at": "2026-12-20T04:28:04Z",
+      "digest": "sha256:25c793a50a579d24f32ec4c0dfdc9ff8b6d503027e11e2d18088bee822333822",
+      "workflow_run": {
+        "id": 50580479166,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v25-r2-20261220",
+        "head_sha": "e1d93c3e1f0b53db3003dd7402682759e5fac765"
+      }
+    },
+    {
+      "id": 17346978861,
+      "name": "do-eta-v25-r2-20261220-independent-50580479166-1",
+      "size_in_bytes": 2049872,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17346978861",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17346978861/zip",
+      "expired": false,
+      "created_at": "2026-12-20T04:32:47Z",
+      "expires_at": "2027-01-19T04:32:46Z",
+      "updated_at": "2026-12-20T04:32:47Z",
+      "digest": "sha256:06d2f56172977fc8bb727c539945181fa4ebe59e39af1d66a5e1b32b23800baf",
+      "workflow_run": {
+        "id": 50580479166,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v25-r2-20261220",
+        "head_sha": "e1d93c3e1f0b53db3003dd7402682759e5fac765"
+      }
+    }
+  ],
+  "validation_base": "a92dda2807fd2235f07acc21fc7e95b7a22b65ea",
+  "parallel_main": "a92dda2807fd2235f07acc21fc7e95b7a22b65ea",
+  "candidate_blob": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e",
+  "parents": {
+    "formal/KUOS/Architecture/DependentOriginationEtaV24.lean": "8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd",
+    "formal/KUOS/Architecture/DependentOriginationEtaV23.lean": "7b67cbea63b832a2b8c97641c6327c3682df7bf9"
+  },
+  "catalog": {
+    "catalog_digest": "9ddb4f2835a86ff26cf53564c00bce028c48f32fbabcf17a29c086ce1623357c",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 2981,
+    "named_declaration_preview_count": 37030,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 2983,
+    "source_head_as_observed_by_caller": "a92dda2807fd2235f07acc21fc7e95b7a22b65ea",
+    "source_subtrees": {
+      "formal": "9b61613244345e23115968aee0214020cfbf1fdf",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "1e752a24b266a609fb076c5c38c97e08228fc33c"
+  },
+  "prior_unchanged": 2981,
+  "parallel_delta": [],
+  "sha256_size_crc": {
+    "17347107972.zip": {
+      "sha256": "25c793a50a579d24f32ec4c0dfdc9ff8b6d503027e11e2d18088bee822333822",
+      "size": 717811,
+      "crc": true,
+      "blob": "a9e922917691555ee4d9143fe1f6c68d460460ff"
+    },
+    "17346978861.zip": {
+      "sha256": "06d2f56172977fc8bb727c539945181fa4ebe59e39af1d66a5e1b32b23800baf",
+      "size": 2049872,
+      "crc": true,
+      "blob": "d4805cfd3063e71c2878e1a4c100edf38d456586"
+    }
+  },
+  "matched_members": 11,
+  "closure": 8024,
+  "closure_sha256": "24ae809b52891f5b5711329e4966b49962cba4b2676c10baebb9c9e8ec03c3f0",
+  "forbidden": 0,
+  "history": [
+    {
+      "candidate": "ec93d2c19ad3ae57a9f00663c14748c2a579ea70",
+      "blob": "d8ffbeaa5eb97cbfe9225afc5c8ac99ecc38c10b",
+      "tree": "15c96ee4e39c1e2b6a79062558577145f3e781b1",
+      "run": 50579927491,
+      "status": "failure",
+      "artifacts": [
+        17346519325
+      ],
+      "repair_commit": "e1d93c3e1f0b53db3003dd7402682759e5fac765",
+      "repair_path": "research/do-eta-v25-r2-20261220/r1/",
+      "repair": "Match the identity pseudofunctor comparison on the nose and expose the model composition law. Use both hom projections in invertSquare. Align the forward cell with inverseAction and type the interchange boundaries. Apply exchange under the two explicit prefixes of the reverse bridge, close the definitional equality, and retain the same unfolded edge for mapComp cancellation. No hypotheses changed."
+    },
+    {
+      "candidate": "e1d93c3e1f0b53db3003dd7402682759e5fac765",
+      "blob": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e",
+      "tree": "3d3dde301c03a37dc2ab17f3a40967542a85b2c1",
+      "run": 50580479166,
+      "status": "success",
+      "artifacts": [
+        17347107972,
+        17346978861
+      ]
+    }
+  ],
+  "completion_inbox": [
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7880401784",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7880528276"
+  ],
+  "primary_import": {
+    "path": "https://github.com/itakura-hidetoshi/KuuOS/blob/adb0fa6b3d11a7bfea79b9934df12438fd0cec9d/formal/KUOS/DependentOriginationStrongTransModificationPostcompositionV5_62.lean",
+    "blob": "738d31e14dc4194ab933f5a926e798819b5d9cad"
+  },
+  "reuse_search": "21 12 EtaV23, EtaV24, QiC60CoherentZeroBiadjunctionV7_35, ClassificationCoherentBiequivalenceV5_31, ClassificationUnitCounitCertificateV5_29, ClassificationWhiteheadBiequivalenceV5_27, CoherentBiequivalenceV5_57, IncoherentBiadjunctionV5_59, WhiteheadBiequivalenceV5_45, ExactUniversalAmbientCoverageReductionV4_90, ExactUniversalAmbientWhiteheadDataV5_10, ExactUniversalLabelledBiequivalenceV4_89\n22 9 CoherentBiadjunctionNativeMatesIdentityV5_107, ReverseConjugationFourCellV5_98, ReverseSwallowtailActualLiftV5_100, StrongTransModificationPostcompositionV5_62, StrongTransPostcompositionVcompComparisonV5_71, PolygonNativeC60AQFullPentagonPhysicalNativeGK4AATripleComparison, PolygonNativeC60AQFullPentagonPhysicalNativeGK4ABBackwardFiberNormalForm, PolygonNativeC60AQFullPentagonPhysicalNativeGK4ADTripleNonfaithfulness, PolygonNativeC60AQFullPentagonPhysicalNativeGK4AEKernelForgetful\n68 16 QiC60SharedEdgeArbitraryStrictConeBicategoryV6_38, QiC60SharedEdgeHorizontalDescentV6_34, QiC60SharedEdgeNonStrictHorizontalDescentV6_48, QiC60SharedEdgeNonStrictIsomorphismV6_52, QiC60SharedEdgeStrictInverseV6_37, CoherentBiadjunctionActualLiftF33MateCoherenceV5_130, CoherentBiadjunctionActualLiftFiniteHorizontalExchangeV5_133, CoherentBiadjunctionActualLiftHorizontalExchangeV5_131, ExactUniversalAmbientStrongTransGeneratedCompClosureV5_06, ExactUniversalAmbientStrongTransPresentationTransportV5_03, ExactUniversalAmbientStrongTransTransportCompatibilityV5_04, ExactUniversalAmbientStrongTransWInverseNaturalityV4_98, ExactUniversalAmbientStrongTransWRelationCompatibilityV5_05, ExactUniversalAmbientStrongTransWhiskerCompatibilityV5_06, PointwiseComparisonCoherentEquivalenceV5_34, StrongTransPostcompositionVcompComparisonV5_71\n222 66 EtaV24, EtaV5, QiC60BicategoricalIdempotenceV7_33, QiC60DirectionalCoherenceV7_34, QiWuxingGK5CHP77TriangleOverlapEightCellObstructionV4_93, QiWuxingGK5CHP77TypedRawCongruenceCompletionV5_50, QiWuxingGK5CHP77UnitDiamondFourTorsionObstructionV5_00, QiWuxingGK5CHP77UnitDiamondMinimalHigherCompletionV5_01, ArbitraryTrianglePresentationV2_25, AtomicTwoSimplexUniversalScalingObstructionV1_94, C60KuuPhysicalFlagSourceBridgeV5_262, CanonicalTypeAHigherMaxPrismRigidityV1_116, CanonicalTypeAThreeAdditionObstructionV1_111, ClassificationCoherentBiequivalenceV5_31, ClassificationTriangleCoherenceV5_30, CoherentBiadjunctionActualLiftF33MateCoherenceV5_130, CoherentBiadjunctionArbitraryModificationMatesV5_113, CoherentBiadjunctionF32NonstrictPentagonTriangleMatesV5_130, CoherentBiadjunctionNativeMatesCompositionV5_105, CoherentBiadjunctionNativeMatesIdentityV5_107, CoherentBiadjunctionNativeMatesTwoCellNaturalityV5_108, CoherentBiadjunctionNativeMatesV5_104, CoherentBiadjunctionNativeRightMateTriangleModificationsV5_111, CoherentBiadjunctionSourceCompositorCorrectedMatesV5_109, CoherentBiadjunctionSwallowtailModificationExchangeV5_112, CoherentBiadjunctionTargetCompositorCorrectedMatesV5_106, CoherentNormalizedScaledModelEquivalenceV1_32, DiscreteBaseObstructionEliminationV2_43, DoubleDeloopi\n26 9 EtaV24, QiC60SharedEdgeArbitraryNonStrictHomDescentV6_53, QiC60SharedEdgeNonStrictPseudofunctorDescentV6_43, QiC60SharedEdgeNonStrictPseudofunctorFactorizationV6_44, CoherenceDefectsV2_65, CoherentBiadjunctionBiComparisonMateNaturalityV5_119, CoherentBiadjunctionFiniteMateComparisonChainsV5_122, CoherentBiadjunctionGlobalHorizontalMateNaturalityV5_118, PolygonNativeC60AQFullPentagonPhysicalNativeGK5MArbitraryTreeAssociator\nformal/KUOS/DependentOriginationClassificationCoherentBiequivalenceV5_31.lean\nformal/KUOS/DependentOriginationClassificationUnitCounitCertificateV5_29.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftCoherentBiequivalenceV5_57.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftForwardTriangleModificationV5_52.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInverseNaturalityV5_47.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInversePrelaxV5_46.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInversePseudofunctorV5_48.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInverseTriangleCounitV5_54.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInverseTriangleModificationV5_56.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInverseTriangleUnitV5_53.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftQuasiInverseTriangleV5_55.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftSourceUnitV5_50.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftTargetCounitV5_49.lean\nformal/KUOS/DependentOriginationExactLiftableActualLiftTriangleComponentsV5_51.lean\n"
+}
