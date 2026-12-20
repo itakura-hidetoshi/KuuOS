@@ -1,0 +1,7 @@
+# Direct authorship and reuse review
+
+Main 94c75f66aaa0eafca444a2d3e95b373acc4850f1. Catalog 17390152148 at a2572a529cfe27b8d0e55dc2ac29ba1ef34cab51, SHA256 a9448531aad80863f0807402d8ddd28ebf7a5a9c07c5ba60e9e8d7a5d8edc685. Only the cache publisher changed since that catalog. Same formal tree f35887307c03019e0898664aad4c4437fabcd58c and lean tree. Searched 3008 files by declaration names including powers, CommRingObj, internalRing, obsRing, descRing, descentRing, represented, scalarReturn, projectAll and globalLaws. This search does not certify novelty.
+
+V8 7e553298cb4574cb5e0186b0bfa3e4e5dfc00ff1 provides the global projection test for arbitrary powers, terminal uniqueness, both sets of laws and scalar return. V7 d810febe1f4f51e8d7304da196fcee47c66acce9 provides preservation on arbitrary generalized elements. V6 623a9cc92c2e0a022715dccbb30f8d394ff6e89a represented is retained, including its inverse. Eta v6 densityPost is oriented from local to global, so use its symmetric equivalence. New obligations are transporting the product, representing the operations by arrows, and packaging the laws and descent comparisons. No new quotient, phase origin, validator or root change in the formal diff.
+
+R1 passed. The exact candidate was checked twice with distinct runners using the current certified project cache 17392600775. check.py verifies the two archives, nested sandbox, compared bytes, axiom sets, receipt and monitored exclusions in the 9568-line declaration closure. Timings use first and last job log timestamps and exclude queue time.
