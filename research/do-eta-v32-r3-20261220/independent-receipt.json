@@ -1,0 +1,104 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 12,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "comparisonComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homAdjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idempotent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "iterate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitInto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "cff39d62f3826d473100ef9f33ab6a7d25c69f50",
+  "candidate_blob": "f9a129c857dfd12c6f8705e3890b276b290936d7",
+  "candidate_head": "0c8dd922cdf4c8040539172745a91fccd862a549",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "157cd8c01fc2f0e767d549a45a098d4479e7c29179a6ce49ea5c5dd1130e6802",
+    "candidate-blob.txt": "ef255d5dc0a879888a5753f23a0feeecec788bdd6036e8cea0006188e552e504",
+    "candidate.lean": "9f31e84ae0ef2e5eef2a66aa4909ed021d3e6815ab0ebe25145e9fb26539c0c2",
+    "closure.txt": "95d0b70fe4f67848af2d8a49771c69bb7a8343a03bf1cab57849308644c6856b",
+    "direct-axioms.json": "6cf54fc8ed4f7f0360baab7a0145b3a34c3a81081b3948f0a5eaecee4dc5007d",
+    "direct-receipt.json": "be11f48390ce4cd54f2dae5298a8d6675044452e993e1668412cd8bcb7a03899",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "0e824226f85a3f2bb9d5d359800501bab23477b064ee22c8a119c01463963694",
+    "parents.json": "4e70f59ac5e65e91734f659b0b58e078c545675ae30af98d87d9e14e1bf4f939",
+    "proposal.txt": "cebf13f7b5ead4d82eb01d6c91bde1b7fcebbd9e3dd730519585eb163d2707fb"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454874,
+  "mcp_axioms": {
+    "idempotent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "5bf3eab589ce611b2e42133b3a59cab0ff48d1b54eb36899d8902b7b7540e9d4",
+  "sandbox_runner": 1000454869,
+  "sandbox_zip_sha256": "cb7ad2deefdbfef6675b9ba67cea2e1f76d5d89f57c5634e887e4e426da49551",
+  "source_sha256": "9f31e84ae0ef2e5eef2a66aa4909ed021d3e6815ab0ebe25145e9fb26539c0c2",
+  "status": "DO_ETA_V32_R3_INDEPENDENT_GREEN"
+}
