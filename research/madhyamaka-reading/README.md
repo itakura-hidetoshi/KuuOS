@@ -411,3 +411,4 @@
 ### 観如来品 第二十二
 
 - 22.1：[五方式と依存的な指定](readings/22-01.md)・[Lean単体検査](verification/22-01-lean-web-01.md)。
+- 22.2：[依存する施設と他性の根拠](readings/22-02.md)・[Lean単体検査](verification/22-02-lean-web-01.md)。
