@@ -1,0 +1,189 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 20,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "CocontinuousExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAndEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "essentialImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaHomEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaOnObjects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forgetHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictedEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "05c0f02d67d8a979422f3e57a53aef8c96221700",
+  "candidate_blob": "b39dda289b377fab08a01223990134ab5da43f87",
+  "candidate_head": "2fe58fa4fd69613922c1cb7813c421a76e48566d",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "63a47793c03439b91fbd5a0faa8664ad25ccc09eaef1f0e8539e04c73f749b3e",
+    "candidate-blob.txt": "9defe7924ba52924df121704d8161e3892c36ebf415a7861032d2498ca5ffc71",
+    "candidate.lean": "5fd074363c889ec0143803eeb0a5714ba0e08672a37ee7cc02b0cce8c4183890",
+    "closure.txt": "428f9775a0b5e418a7eca18d886d31a7d183b9b58abd0e06ddee96e8ed6cb914",
+    "direct-axioms.json": "cc73ae3d061bccb764995449e044359dddb14b9b4133e968d2be2d3b463a0452",
+    "direct-receipt.json": "573ab7f2e55c53ff37fe08f5528b8987dab534087fb572f68c19959dfa579b7f",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "35ab3b5cfe593d8f13ae18dd21115237fa3635c4f1e5230ea0f64280c0e4e5da",
+    "parents.json": "9ef9a208ddd6538ee5ae54351d0fdbfcf93fd501356def3fe89055b5ba39314c",
+    "proposal.txt": "e70034f9ca5563f1d38f3a24601b9e6cc6d92af571783e7b000ede6f26c7445b"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454099,
+  "mcp_axioms": {
+    "essentialImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaHomEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "d2fc6f64161fca28f4f9389b56109dc54c90c2fcaf7b43b30b43b4876368ac57",
+  "sandbox_runner": 1000454086,
+  "sandbox_zip_sha256": "c0180a16b3c81e5103235720b8f444849bdbf198d831db932f0ec069cd6537a1",
+  "source_sha256": "5fd074363c889ec0143803eeb0a5714ba0e08672a37ee7cc02b0cce8c4183890",
+  "status": "DO_ETA_V22_R3_INDEPENDENT_GREEN"
+}
