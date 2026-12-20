@@ -615,3 +615,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 22.13（第312回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2707-L2719) L2707途中の対論〜L2708末、根本L2709–2710（30c13–14）、青目釈L2711–2719末。L2720は次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L701–702、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L900–901、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4216–4221（根本4218–4219、4222次）。
+
+### 22.14（第313回）
+
+[CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2720-L2724) 根本 L2720–2721（30c24–25）、青目 L2722–2724末。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L703–704、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L903–904、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4222–4227（根本 L4224–4225）。
